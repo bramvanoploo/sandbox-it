@@ -1,4 +1,5 @@
 pub mod discovery;
+pub mod launcher;
 pub mod paths;
 pub mod profiles;
 pub mod sidecar;
@@ -20,6 +21,8 @@ pub fn run() {
             profiles::delete_profile,
             discovery::discover_installed_apps,
             discovery::autocomplete_command,
+            launcher::install_launcher,
+            launcher::remove_launcher,
         ])
         .run(tauri::generate_context!())
         .expect("error while running sandbox-it");
