@@ -1,0 +1,343 @@
+<script lang="ts">
+  import { ChevronDown, ChevronRight, FolderPlus, Plus, Trash2 } from '@lucide/svelte';
+  import Badge from '$lib/components/ui/badge/Badge.svelte';
+  import Button from '$lib/components/ui/button/Button.svelte';
+  import Card from '$lib/components/ui/card/Card.svelte';
+  import Input from '$lib/components/ui/input/Input.svelte';
+  import Switch from '$lib/components/ui/switch/Switch.svelte';
+  import { discoveryApi } from '$lib/api/discovery';
+  import { profilesApi } from '$lib/api/profiles';
+  import type { AppProfile, CapabilitiesConfig } from '$lib/types/profile';
+
+  interface Props {
+    profile: AppProfile;
+    onUpdated: (profile: AppProfile) => void;
+  }
+
+  let { profile, onUpdated }: Props = $props();
+
+  let newDomain = $state('');
+  let showProtectedPaths = $state(false);
+  let saving = $state(false);
+  let saveError = $state<string | null>(null);
+
+  type NetworkMode = 'offline' | 'allowlist' | 'open';
+
+  const networkMode = $derived<NetworkMode>(
+    profile.sandbox.network.disabled
+      ? 'open'
+      : profile.sandbox.network.allowedDomains.length > 0
+        ? 'allowlist'
+        : 'offline',
+  );
+
+  const capabilitiesMeta: Array<{
+    key: keyof CapabilitiesConfig;
+    label: string;
+    subtitle: string;
+  }> = [
+    {
+      key: 'display',
+      label: 'Display & Windows',
+      subtitle: 'Show graphical windows on Wayland or X11.',
+    },
+    {
+      key: 'gpu',
+      label: 'GPU Acceleration',
+      subtitle: 'Allow hardware graphics rendering (/dev/dri or Metal).',
+    },
+    {
+      key: 'audioPlayback',
+      label: 'Audio Output (Speakers)',
+      subtitle: 'Play sound through your speakers or headphones.',
+    },
+    {
+      key: 'audioCapture',
+      label: 'Microphone (Audio Input)',
+      subtitle: 'Record audio from microphones and audio interfaces.',
+    },
+    {
+      key: 'videoCapture',
+      label: 'Camera (Video Input)',
+      subtitle: 'Access connected webcams (/dev/video*).',
+    },
+    {
+      key: 'desktopPortals',
+      label: 'Desktop Portals & File Pickers',
+      subtitle: 'Let the app open native file dialogs and links via D-Bus.',
+    },
+    {
+      key: 'clipboard',
+      label: 'Clipboard',
+      subtitle: 'Copy and paste between this app and the desktop.',
+    },
+    {
+      key: 'pty',
+      label: 'Terminal (PTY)',
+      subtitle: 'Allow interactive terminal prompts and text-UI rendering.',
+    },
+  ];
+
+  function cloneProfile(): AppProfile {
+    return JSON.parse(JSON.stringify(profile)) as AppProfile;
+  }
+
+  async function persist(mutated: AppProfile) {
+    mutated.customized = true;
+    saving = true;
+    saveError = null;
+    try {
+      const saved = await profilesApi.saveProfile(mutated);
+      onUpdated(saved);
+    } catch (err) {
+      saveError = err instanceof Error ? err.message : String(err);
+    } finally {
+      saving = false;
+    }
+  }
+
+  async function addWritableFolder() {
+    const picked = await discoveryApi.pickFolder('Allow app to read & write folder');
+    if (!picked) return;
+    const next = cloneProfile();
+    if (!next.sandbox.filesystem.allowWrite.includes(picked)) {
+      next.sandbox.filesystem.allowWrite.push(picked);
+      await persist(next);
+    }
+  }
+
+  async function removeWritableFolder(folder: string) {
+    const next = cloneProfile();
+    next.sandbox.filesystem.allowWrite = next.sandbox.filesystem.allowWrite.filter(
+      (item) => item !== folder,
+    );
+    await persist(next);
+  }
+
+  async function setNetworkMode(mode: NetworkMode) {
+    const next = cloneProfile();
+    if (mode === 'open') {
+      next.sandbox.network.disabled = true;
+      next.sandbox.network.allowedDomains = [];
+    } else if (mode === 'offline') {
+      delete next.sandbox.network.disabled;
+      next.sandbox.network.allowedDomains = [];
+    } else {
+      delete next.sandbox.network.disabled;
+    }
+    await persist(next);
+  }
+
+  async function addAllowedDomain() {
+    const domain = newDomain.trim();
+    if (!domain) return;
+    const next = cloneProfile();
+    delete next.sandbox.network.disabled;
+    if (!next.sandbox.network.allowedDomains.includes(domain)) {
+      next.sandbox.network.allowedDomains.push(domain);
+    }
+    newDomain = '';
+    await persist(next);
+  }
+
+  async function removeAllowedDomain(domain: string) {
+    const next = cloneProfile();
+    next.sandbox.network.allowedDomains = next.sandbox.network.allowedDomains.filter(
+      (d) => d !== domain,
+    );
+    await persist(next);
+  }
+
+  async function toggleCapability(key: keyof CapabilitiesConfig, checked: boolean) {
+    const next = cloneProfile();
+    const caps: CapabilitiesConfig = next.sandbox.capabilities ?? {
+      display: false,
+      gpu: false,
+      audioPlayback: false,
+      audioCapture: false,
+      videoCapture: false,
+      desktopPortals: false,
+      clipboard: false,
+      pty: false,
+    };
+    caps[key] = checked;
+    next.sandbox.capabilities = caps;
+    await persist(next);
+  }
+</script>
+
+<div class="space-y-4">
+  {#if saveError}
+    <div
+      class="rounded-md border border-destructive/30 bg-destructive/10 p-2.5 text-xs text-destructive"
+    >
+      {saveError}
+    </div>
+  {/if}
+
+  <!-- Files & Folders -->
+  <Card class="p-4 space-y-3">
+    <div class="flex items-center justify-between gap-2">
+      <div>
+        <h3 class="text-sm font-semibold">Files & Folders</h3>
+        <p class="text-xs text-muted-foreground">
+          Folders this app is allowed to modify. Everything else stays read-only or hidden.
+        </p>
+      </div>
+      <Button variant="outline" size="sm" onclick={addWritableFolder} disabled={saving}>
+        <FolderPlus class="size-3.5" />
+        Add Folder
+      </Button>
+    </div>
+
+    {#if profile.sandbox.filesystem.allowWrite.length === 0}
+      <p class="text-xs text-muted-foreground">No writable folders configured (strict read-only).</p>
+    {:else}
+      <div class="divide-y divide-border rounded-md border border-border">
+        {#each profile.sandbox.filesystem.allowWrite as folder (folder)}
+          <div class="flex items-center justify-between gap-2 px-3 py-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <Badge variant="outline">Read / Write</Badge>
+              <span class="text-xs font-mono truncate">{folder}</span>
+            </div>
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="Remove folder"
+              onclick={() => removeWritableFolder(folder)}
+              disabled={saving}
+            >
+              <Trash2 class="size-3.5 text-muted-foreground" />
+            </Button>
+          </div>
+        {/each}
+      </div>
+    {/if}
+
+    <div class="pt-1">
+      <button
+        type="button"
+        class="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground cursor-pointer"
+        onclick={() => (showProtectedPaths = !showProtectedPaths)}
+      >
+        {#if showProtectedPaths}
+          <ChevronDown class="size-3.5" />
+        {:else}
+          <ChevronRight class="size-3.5" />
+        {/if}
+        Protected sensitive locations ({profile.sandbox.filesystem.denyRead.length} hidden)
+      </button>
+
+      {#if showProtectedPaths}
+        <div class="mt-2 flex flex-wrap gap-1.5">
+          {#each profile.sandbox.filesystem.denyRead as hiddenPath (hiddenPath)}
+            <Badge variant="secondary" class="font-mono">{hiddenPath}</Badge>
+          {/each}
+        </div>
+      {/if}
+    </div>
+  </Card>
+
+  <!-- Network -->
+  <Card class="p-4 space-y-3">
+    <div>
+      <h3 class="text-sm font-semibold">Network</h3>
+      <p class="text-xs text-muted-foreground">
+        Control whether this app can access the internet or only specific websites.
+      </p>
+    </div>
+
+    <div class="inline-flex rounded-md border border-border bg-muted/60 p-0.5">
+      {#each [
+        { id: 'offline' as const, label: 'Offline' },
+        { id: 'allowlist' as const, label: 'Allowed Websites' },
+        { id: 'open' as const, label: 'Open Internet' },
+      ] as opt}
+        <button
+          type="button"
+          disabled={saving}
+          onclick={() => setNetworkMode(opt.id)}
+          class="rounded px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer {networkMode ===
+          opt.id
+            ? 'bg-card text-foreground shadow-xs'
+            : 'text-muted-foreground hover:text-foreground'}"
+        >
+          {opt.label}
+        </button>
+      {/each}
+    </div>
+
+    {#if networkMode === 'allowlist' || !profile.sandbox.network.disabled}
+      <div class="space-y-2 pt-1">
+        <form
+          class="flex items-center gap-1.5"
+          onsubmit={(e) => {
+            e.preventDefault();
+            void addAllowedDomain();
+          }}
+        >
+          <Input
+            bind:value={newDomain}
+            placeholder="Add domain or host:port (e.g. api.openai.com:443, *.npmjs.org)"
+            class="font-mono"
+          />
+          <Button type="submit" variant="outline" size="sm" disabled={saving || !newDomain.trim()}>
+            <Plus class="size-3.5" />
+            Allow
+          </Button>
+        </form>
+
+        {#if profile.sandbox.network.allowedDomains.length > 0}
+          <div class="divide-y divide-border rounded-md border border-border">
+            {#each profile.sandbox.network.allowedDomains as domain (domain)}
+              <div class="flex items-center justify-between gap-2 px-3 py-1.5">
+                <span class="text-xs font-mono truncate">{domain}</span>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Remove domain"
+                  onclick={() => removeAllowedDomain(domain)}
+                  disabled={saving}
+                >
+                  <Trash2 class="size-3.5 text-muted-foreground" />
+                </Button>
+              </div>
+            {/each}
+          </div>
+        {/if}
+      </div>
+    {:else}
+      <p class="text-xs text-muted-foreground">
+        Outbound internet is unrestricted while files, credentials, and hardware remain sandboxed.
+      </p>
+    {/if}
+  </Card>
+
+  <!-- Hardware & Desktop -->
+  <Card class="p-4 space-y-3">
+    <div>
+      <h3 class="text-sm font-semibold">Hardware & Desktop</h3>
+      <p class="text-xs text-muted-foreground">
+        Device and desktop capabilities granted to this application.
+      </p>
+    </div>
+
+    <div class="divide-y divide-border rounded-md border border-border">
+      {#each capabilitiesMeta as item (item.key)}
+        {@const checked = profile.sandbox.capabilities?.[item.key] ?? false}
+        <div class="flex items-center justify-between gap-4 px-3 py-2.5">
+          <div class="min-w-0">
+            <p class="text-xs font-medium">{item.label}</p>
+            <p class="text-[11px] text-muted-foreground">{item.subtitle}</p>
+          </div>
+          <Switch
+            aria-label={item.label}
+            {checked}
+            disabled={saving}
+            onchange={(nextVal) => toggleCapability(item.key, nextVal)}
+          />
+        </div>
+      {/each}
+    </div>
+  </Card>
+</div>
