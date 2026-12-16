@@ -1,0 +1,495 @@
+use tauri::image::Image;
+use tauri::menu::{Menu, MenuBuilder, MenuItemBuilder, SubmenuBuilder};
+use tauri::tray::{TrayIcon, TrayIconBuilder};
+use tauri::{AppHandle, Emitter, Manager};
+
+use crate::profiles::presets::{list_categories, CategoryDefinition};
+use crate::profiles::schema::{AppProfile, ProtectionLevel};
+use crate::profiles::store::ProfileStore;
+use crate::sessions::{SessionManager, SessionMode, SessionSummary};
+
+const TRAY_ID: &str = "sandbox-it-tray";
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum TrayState {
+    Idle,
+    Strict,
+    Balanced,
+    Attention,
+    Bypassed,
+}
+
+fn blend_pixel(buf: &mut [u8], x: i32, y: i32, rgba: [u8; 4]) {
+    if !(0..32).contains(&x) || !(0..32).contains(&y) {
+        return;
+    }
+    let idx = ((y as usize) * 32 + (x as usize)) * 4;
+    buf[idx..idx + 4].copy_from_slice(&rgba);
+}
+
+fn inside_shield(nx: f32, ny: f32) -> bool {
+    if !(-0.68..=0.72).contains(&ny) {
+        return false;
+    }
+    let half_w = if ny < -0.15 {
+        0.52
+    } else {
+        let t = (ny + 0.15) / 0.87;
+        0.52 * (1.0 - t * t).max(0.0)
+    };
+    nx.abs() <= half_w
+}
+
+pub fn render_tray_icon_rgba(state: TrayState) -> (Vec<u8>, u32, u32) {
+    let mut buf = vec![0u8; 32 * 32 * 4];
+    let shield_fg = [235, 238, 245, 255];
+
+    for y in 0..32i32 {
+        let ny = (y as f32 - 15.5) / 15.5;
+        for x in 0..32i32 {
+            let nx = (x as f32 - 15.5) / 15.5;
+            if !inside_shield(nx, ny) {
+                continue;
+            }
+            let is_border = !inside_shield(nx - 0.14, ny)
+                || !inside_shield(nx + 0.14, ny)
+                || !inside_shield(nx, ny - 0.14)
+                || !inside_shield(nx, ny + 0.14);
+
+            match state {
+                TrayState::Idle => {
+                    if is_border {
+                        blend_pixel(&mut buf, x, y, shield_fg);
+                    }
+                }
+                TrayState::Bypassed => {
+                    // Slashed shield
+                    let on_slash = (nx - ny).abs() < 0.11;
+                    if !on_slash {
+                        blend_pixel(&mut buf, x, y, shield_fg);
+                    }
+                }
+                TrayState::Strict | TrayState::Balanced | TrayState::Attention => {
+                    blend_pixel(&mut buf, x, y, shield_fg);
+                }
+            }
+        }
+    }
+
+    // Inner glyph to differentiate Strict (lock notch) vs Balanced (check) even without color
+    match state {
+        TrayState::Strict => {
+            for y in 12..19 {
+                for x in 13..19 {
+                    blend_pixel(&mut buf, x, y, [24, 24, 27, 255]);
+                }
+            }
+        }
+        TrayState::Balanced => {
+            for (dx, dy) in [(-3, 1), (-2, 2), (-1, 3), (0, 2), (1, 1), (2, 0), (3, -1)] {
+                blend_pixel(&mut buf, 16 + dx, 15 + dy, [24, 24, 27, 255]);
+                blend_pixel(&mut buf, 16 + dx, 16 + dy, [24, 24, 27, 255]);
+            }
+        }
+        _ => {}
+    }
+
+    // Status dot in bottom-right corner
+    let dot_color = match state {
+        TrayState::Idle => None,
+        TrayState::Strict => Some([34, 197, 94, 255]),     // Green
+        TrayState::Balanced => Some([59, 130, 246, 255]),  // Blue
+        TrayState::Attention => Some([245, 158, 11, 255]), // Amber
+        TrayState::Bypassed => Some([239, 68, 68, 255]),   // Red
+    };
+
+    if let Some(dot) = dot_color {
+        for y in 20..31i32 {
+            for x in 20..31i32 {
+                let dx = (x as f32) - 25.0;
+                let dy = (y as f32) - 25.0;
+                let dist = (dx * dx + dy * dy).sqrt();
+                if dist <= 4.3 {
+                    blend_pixel(&mut buf, x, y, dot);
+                } else if dist <= 5.5 {
+                    blend_pixel(&mut buf, x, y, [18, 20, 26, 255]);
+                }
+            }
+        }
+    }
+
+    (buf, 32, 32)
+}
+
+pub fn compute_tray_state(
+    sessions: &[SessionSummary],
+    pending_asks: usize,
+    profiles: &[AppProfile],
+    categories: &[CategoryDefinition],
+) -> TrayState {
+    if sessions.iter().any(|s| s.mode == SessionMode::Bypassed) {
+        return TrayState::Bypassed;
+    }
+
+    if pending_asks > 0 || sessions.iter().any(|s| s.blocked_count > 0) {
+        return TrayState::Attention;
+    }
+
+    let Some(primary) = sessions.first() else {
+        return TrayState::Idle;
+    };
+
+    if let Some(profile) = profiles.iter().find(|p| p.id == primary.profile_id) {
+        if !profile.customized {
+            if let Some(cat) = categories.iter().find(|c| c.id == profile.category) {
+                if let Some(preset) = cat.presets.iter().find(|pr| pr.id == profile.preset_id) {
+                    if preset.protection_level == ProtectionLevel::Strict {
+                        return TrayState::Strict;
+                    }
+                }
+            }
+        }
+    }
+
+    TrayState::Balanced
+}
+
+fn focus_and_navigate(app: &AppHandle, profile_id: Option<&str>, tab: &str) {
+    if let Some(window) = app.get_webview_window("main") {
+        let _ = window.show();
+        let _ = window.unminimize();
+        let _ = window.set_focus();
+    }
+    if let Some(id) = profile_id {
+        let _ = app.emit(
+            "sandbox-it://navigate",
+            serde_json::json!({ "profileId": id, "tab": tab }),
+        );
+    }
+}
+
+fn build_tray_menu(
+    app: &AppHandle,
+    sessions: &[SessionSummary],
+    pending_asks: usize,
+    profiles: &[AppProfile],
+    categories: &[CategoryDefinition],
+) -> Result<Menu<tauri::Wry>, String> {
+    let mut builder = MenuBuilder::new(app);
+
+    if let Some(active) = sessions.first() {
+        let status_label = match active.mode {
+            SessionMode::Bypassed => format!("{} — Unprotected (Bypassed)", active.profile_name),
+            SessionMode::Sandboxed => format!("{} — Protected ({})", active.profile_name, active.preset_id),
+        };
+        builder = builder
+            .text("header_noop", status_label)
+            .separator();
+
+        if let Some(profile) = profiles.iter().find(|p| p.id == active.profile_id) {
+            if let Some(cat) = categories.iter().find(|c| c.id == profile.category) {
+                let mut preset_sub = SubmenuBuilder::new(app, "Switch Protection Level");
+                for preset in &cat.presets {
+                    let marker = if preset.id == profile.preset_id && !profile.customized {
+                        "● "
+                    } else {
+                        "○ "
+                    };
+                    let item_id = format!("preset:{}:{}", profile.id, preset.id);
+                    preset_sub = preset_sub.text(item_id, format!("{marker}{}", preset.label));
+                }
+                builder = builder.item(&preset_sub.build().map_err(|e| e.to_string())?);
+            }
+        }
+
+        if active.mode == SessionMode::Bypassed {
+            builder = builder.text(
+                format!("reenable:{}", active.profile_id),
+                "Re-enable Sandbox (Restart)",
+            );
+        } else {
+            builder = builder.text(
+                format!("disable:{}", active.profile_id),
+                "Disable Sandbox (Restart Unprotected)…",
+            );
+        }
+
+        builder = builder.separator();
+
+        if pending_asks > 0 {
+            builder = builder.text(
+                format!("open-prompts:{}", active.profile_id),
+                format!("{pending_asks} permission prompt(s) waiting…"),
+            );
+        }
+        if active.blocked_count > 0 {
+            builder = builder.text(
+                format!("open-activity:{}", active.profile_id),
+                format!("{} action(s) blocked — View Activity", active.blocked_count),
+            );
+        }
+
+        builder = builder.text(
+            format!("open-app:{}", active.profile_id),
+            format!("Open {} Settings…", active.profile_name),
+        );
+
+        if sessions.len() > 1 {
+            let mut others = SubmenuBuilder::new(app, format!("Other Running Apps ({})", sessions.len() - 1));
+            for other in sessions.iter().skip(1) {
+                others = others.text(
+                    format!("open-app:{}", other.profile_id),
+                    format!("{} — {}", other.profile_name, other.preset_id),
+                );
+            }
+            builder = builder
+                .separator()
+                .item(&others.build().map_err(|e| e.to_string())?);
+        }
+    } else {
+        let header = MenuItemBuilder::with_id("header_idle", "Sandbox-It — Idle")
+            .enabled(false)
+            .build(app)
+            .map_err(|e| e.to_string())?;
+        builder = builder.item(&header).separator();
+
+        if !profiles.is_empty() {
+            let mut quick = SubmenuBuilder::new(app, "Launch Protected App");
+            for p in profiles.iter().take(8) {
+                quick = quick.text(format!("launch:{}", p.id), &p.name);
+            }
+            builder = builder.item(&quick.build().map_err(|e| e.to_string())?).separator();
+        }
+    }
+
+    builder
+        .text("open-main", "Open Sandbox-It")
+        .text("quit-tray", "Quit Tray (keeps running apps alive)")
+        .build()
+        .map_err(|e| e.to_string())
+}
+
+pub fn init_tray(app: &AppHandle) -> Result<(), String> {
+    let (rgba, w, h) = render_tray_icon_rgba(TrayState::Idle);
+    let icon = Image::new_owned(rgba, w, h);
+
+    let manager = app.state::<SessionManager>();
+    let sessions = manager.list_sessions();
+    let asks = manager.list_pending_asks().len();
+    let profiles = ProfileStore::from_default_paths()
+        .and_then(|s| s.list())
+        .unwrap_or_default();
+    let cats = list_categories();
+    let menu = build_tray_menu(app, &sessions, asks, &profiles, &cats)?;
+
+    TrayIconBuilder::with_id(TRAY_ID)
+        .icon(icon)
+        .tooltip("Sandbox-It")
+        .menu(&menu)
+        .on_menu_event(|app, event| {
+            let id = event.id().as_ref();
+            if id == "open-main" {
+                focus_and_navigate(app, None, "overview");
+            } else if id == "quit-tray" {
+                // Intentionally exits UI/tray without killing detached/sidecar processes
+                app.exit(0);
+            } else if let Some(pid) = id.strip_prefix("open-app:") {
+                focus_and_navigate(app, Some(pid), "overview");
+            } else if let Some(pid) = id.strip_prefix("open-activity:") {
+                focus_and_navigate(app, Some(pid), "activity");
+            } else if let Some(pid) = id.strip_prefix("open-prompts:") {
+                focus_and_navigate(app, Some(pid), "prompts");
+            } else if let Some(pid) = id.strip_prefix("launch:") {
+                let app_c = app.clone();
+                let pid = pid.to_string();
+                std::thread::spawn(move || {
+                    if let Ok(profile) = ProfileStore::from_default_paths().and_then(|s| s.get(&pid)) {
+                        let _ = app_c.state::<SessionManager>().launch_sandboxed(&app_c, profile);
+                    }
+                });
+            } else if let Some(pid) = id.strip_prefix("disable:") {
+                let app_c = app.clone();
+                let pid = pid.to_string();
+                std::thread::spawn(move || {
+                    let _ = app_c.state::<SessionManager>().restart_unprotected(&app_c, &pid);
+                });
+            } else if let Some(pid) = id.strip_prefix("reenable:") {
+                let app_c = app.clone();
+                let pid = pid.to_string();
+                std::thread::spawn(move || {
+                    let mgr = app_c.state::<SessionManager>();
+                    let _ = mgr.stop_session(&app_c, &pid);
+                    if let Ok(profile) = ProfileStore::from_default_paths().and_then(|s| s.get(&pid)) {
+                        let _ = mgr.launch_sandboxed(&app_c, profile);
+                    }
+                });
+            } else if let Some(rest) = id.strip_prefix("preset:") {
+                if let Some((pid, preset_id)) = rest.split_once(':') {
+                    let app_c = app.clone();
+                    let pid = pid.to_string();
+                    let preset_id = preset_id.to_string();
+                    std::thread::spawn(move || {
+                        let mgr = app_c.state::<SessionManager>();
+                        let seccomp = crate::sidecar::resolve_seccomp_path(&app_c);
+                        if let Ok(store) = ProfileStore::from_default_paths() {
+                            if let Ok(existing) = store.get(&pid) {
+                                let _ = mgr.stop_session(&app_c, &pid);
+                                if let Ok(updated) = store.apply_preset(
+                                    &pid,
+                                    existing.category,
+                                    &preset_id,
+                                    false,
+                                    seccomp.as_deref(),
+                                ) {
+                                    let _ = app_c.emit("sandbox-it://profile-updated", &updated);
+                                    let _ = mgr.launch_sandboxed(&app_c, updated);
+                                }
+                            }
+                        }
+                    });
+                }
+            }
+        })
+        .build(app)
+        .map_err(|e| format!("Failed to initialize tray icon: {e}"))?;
+
+    Ok(())
+}
+
+pub fn refresh_tray(app: &AppHandle) {
+    let Some(tray): Option<TrayIcon<tauri::Wry>> = app.tray_by_id(TRAY_ID) else {
+        return;
+    };
+
+    let manager = app.state::<SessionManager>();
+    let sessions = manager.list_sessions();
+    let asks = manager.list_pending_asks().len();
+    let profiles = ProfileStore::from_default_paths()
+        .and_then(|s| s.list())
+        .unwrap_or_default();
+    let cats = list_categories();
+
+    let state = compute_tray_state(&sessions, asks, &profiles, &cats);
+    let (rgba, w, h) = render_tray_icon_rgba(state);
+    let _ = tray.set_icon(Some(Image::new_owned(rgba, w, h)));
+
+    if let Ok(menu) = build_tray_menu(app, &sessions, asks, &profiles, &cats) {
+        let _ = tray.set_menu(Some(menu));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::profiles::presets::list_categories;
+    use crate::profiles::schema::{
+        AppCategory, AppTarget, AppType, FilesystemConfig, LauncherState, NetworkConfig,
+        PromptsConfig, SandboxRuntimeConfig,
+    };
+    use crate::sessions::SessionMode;
+
+    fn mk_profile(id: &str, category: AppCategory, preset_id: &str, customized: bool) -> AppProfile {
+        AppProfile {
+            schema_version: 1,
+            id: id.to_string(),
+            name: id.to_string(),
+            app_type: AppType::Gui,
+            category,
+            preset_id: preset_id.to_string(),
+            customized,
+            icon: None,
+            target: AppTarget {
+                command: "/bin/true".to_string(),
+                parameters: vec![],
+                args: vec![],
+                working_dir: None,
+                chromium_proxy_hint: false,
+            },
+            launcher: LauncherState::default(),
+            prompts: PromptsConfig::default(),
+            sandbox: SandboxRuntimeConfig {
+                capabilities: None,
+                network: NetworkConfig::default(),
+                filesystem: FilesystemConfig::default(),
+                credentials: None,
+                seccomp: None,
+            },
+        }
+    }
+
+    fn mk_session(id: &str, preset_id: &str, mode: SessionMode, blocked: usize) -> SessionSummary {
+        SessionSummary {
+            profile_id: id.to_string(),
+            profile_name: id.to_string(),
+            pid: 1234,
+            mode,
+            preset_id: preset_id.to_string(),
+            started_at: "2026-12-17T00:00:00.000Z".to_string(),
+            blocked_count: blocked,
+            pending_ask_count: 0,
+        }
+    }
+
+    #[test]
+    fn test_compute_tray_state_priority_order() {
+        let cats = list_categories();
+        let profiles = vec![
+            mk_profile("audacity", AppCategory::AudioProduction, "offline-studio", false),
+            mk_profile("firefox", AppCategory::WebBrowser, "safe-browsing", false),
+        ];
+
+        assert_eq!(compute_tray_state(&[], 0, &profiles, &cats), TrayState::Idle);
+
+        let strict_session = vec![mk_session("audacity", "offline-studio", SessionMode::Sandboxed, 0)];
+        assert_eq!(
+            compute_tray_state(&strict_session, 0, &profiles, &cats),
+            TrayState::Strict
+        );
+
+        let balanced_session = vec![mk_session("firefox", "safe-browsing", SessionMode::Sandboxed, 0)];
+        assert_eq!(
+            compute_tray_state(&balanced_session, 0, &profiles, &cats),
+            TrayState::Balanced
+        );
+
+        let attention_session = vec![mk_session("audacity", "offline-studio", SessionMode::Sandboxed, 2)];
+        assert_eq!(
+            compute_tray_state(&attention_session, 0, &profiles, &cats),
+            TrayState::Attention
+        );
+        assert_eq!(
+            compute_tray_state(&strict_session, 1, &profiles, &cats),
+            TrayState::Attention
+        );
+
+        let bypassed_session = vec![mk_session("audacity", "offline-studio", SessionMode::Bypassed, 0)];
+        assert_eq!(
+            compute_tray_state(&bypassed_session, 1, &profiles, &cats),
+            TrayState::Bypassed
+        );
+    }
+
+    #[test]
+    fn test_render_tray_icon_rgba_produces_valid_32x32_images_for_all_states() {
+        let states = [
+            TrayState::Idle,
+            TrayState::Strict,
+            TrayState::Balanced,
+            TrayState::Attention,
+            TrayState::Bypassed,
+        ];
+        let mut rendered = Vec::new();
+        for state in states {
+            let (rgba, w, h) = render_tray_icon_rgba(state);
+            assert_eq!((w, h), (32, 32));
+            assert_eq!(rgba.len(), 32 * 32 * 4);
+            assert!(rgba.iter().any(|&b| b > 0));
+            rendered.push(rgba);
+        }
+        for i in 0..rendered.len() {
+            for j in (i + 1)..rendered.len() {
+                assert_ne!(rendered[i], rendered[j], "states {i} and {j} look identical");
+            }
+        }
+    }
+}
