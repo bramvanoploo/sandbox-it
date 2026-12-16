@@ -13,11 +13,12 @@
 
   interface Props {
     profile: AppProfile;
+    isMacOS?: boolean;
     onUpdated: (profile: AppProfile) => void;
     onDeleted: (id: string) => void;
   }
 
-  let { profile, onUpdated, onDeleted }: Props = $props();
+  let { profile, isMacOS = false, onUpdated, onDeleted }: Props = $props();
 
   let name = $state('');
   let command = $state('');
@@ -123,14 +124,21 @@
     <div class="flex items-center justify-between gap-4">
       <div>
         <div class="flex items-center gap-2">
-          <h3 class="text-sm font-semibold">Desktop Application Shortcut</h3>
+          <h3 class="text-sm font-semibold">
+            {isMacOS ? 'macOS Applications Shortcut' : 'Desktop Application Shortcut'}
+          </h3>
           {#if profile.launcher.installed}
             <Badge variant="success">Installed</Badge>
           {/if}
         </div>
         <p class="text-xs text-muted-foreground">
-          Adds "{profile.name} (Sandboxed)" to your app launcher so clicking it starts protected
-          automatically.
+          {#if isMacOS}
+            Creates "{profile.name} (Sandboxed).app" in ~/Applications so Spotlight and Finder
+            launch it protected.
+          {:else}
+            Adds "{profile.name} (Sandboxed)" to your app launcher so clicking it starts protected
+            automatically.
+          {/if}
         </p>
       </div>
       <Switch
@@ -140,6 +148,12 @@
         onchange={toggleDesktopLauncher}
       />
     </div>
+    {#if isMacOS}
+      <p class="text-[11px] text-muted-foreground">
+        macOS privacy permissions (Camera, Microphone, Screen Recording) attach separately to the
+        wrapper app in System Settings.
+      </p>
+    {/if}
     {#if profile.launcher.installed && profile.launcher.path}
       <p class="text-[11px] font-mono text-muted-foreground truncate">
         {profile.launcher.path}

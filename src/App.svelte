@@ -106,6 +106,10 @@
     (envResult?.hostEnvironment.platform ?? 'linux') === 'linux',
   );
 
+  const isMacOS = $derived(
+    envResult?.hostEnvironment.platform === 'macos',
+  );
+
   const envHasIssues = $derived(
     Boolean(envError) ||
       (envResult?.dependencies.errors.length ?? 0) > 0 ||
@@ -607,6 +611,7 @@
           {:else if activeTab === 'launch'}
             <LaunchTab
               profile={selectedProfile}
+              {isMacOS}
               onUpdated={handleProfileUpdated}
               onDeleted={handleProfileDeleted}
             />
