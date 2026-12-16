@@ -1,0 +1,560 @@
+<script lang="ts">
+  import { onMount } from 'svelte';
+  import {
+    AppWindow,
+    ArrowLeft,
+    ArrowRight,
+    Check,
+    ChevronDown,
+    ChevronRight,
+    FolderOpen,
+    Search,
+    ShieldCheck,
+    Terminal,
+  } from '@lucide/svelte';
+  import Badge from '$lib/components/ui/badge/Badge.svelte';
+  import Button from '$lib/components/ui/button/Button.svelte';
+  import Card from '$lib/components/ui/card/Card.svelte';
+  import Input from '$lib/components/ui/input/Input.svelte';
+  import CommandAutocompleteInput from '$lib/components/CommandAutocompleteInput.svelte';
+  import ParametersEditor from '$lib/components/ParametersEditor.svelte';
+  import { discoveryApi } from '$lib/api/discovery';
+  import { profilesApi } from '$lib/api/profiles';
+  import type { DiscoveredApp } from '$lib/types/discovery';
+  import type {
+    AppCategory,
+    AppProfile,
+    AppType,
+    CategoryDefinition,
+    CommandParameter,
+  } from '$lib/types/profile';
+
+  interface Props {
+    categories: CategoryDefinition[];
+    onCreated: (profile: AppProfile) => void;
+    onCancel: () => void;
+  }
+
+  let { categories, onCreated, onCancel }: Props = $props();
+
+  let step = $state<1 | 2 | 3>(1);
+  let mode = $state<'desktop' | 'terminal'>('desktop');
+
+  let installedApps = $state<DiscoveredApp[]>([]);
+  let loadingApps = $state(true);
+  let appSearch = $state('');
+  let selectedDesktopId = $state<string | null>(null);
+
+  let appName = $state('');
+  let command = $state('');
+  let appType = $state<AppType>('gui');
+  let icon = $state<string | null>(null);
+  let parameters = $state<CommandParameter[]>([]);
+  let workingDir = $state('');
+  let showLaunchExtras = $state(false);
+
+  let selectedCategory = $state<AppCategory>('ai-agent');
+  let selectedPresetId = $state<string>('project-only');
+
+  let submitting = $state(false);
+  let submitError = $state<string | null>(null);
+
+  const filteredApps = $derived.by(() => {
+    const q = appSearch.trim().toLowerCase();
+    if (!q) return installedApps;
+    return installedApps.filter(
+      (app) =>
+        app.name.toLowerCase().includes(q) ||
+        app.command.toLowerCase().includes(q) ||
+        (app.comment?.toLowerCase().includes(q) ?? false),
+    );
+  });
+
+  const activeCategoryDef = $derived(
+    categories.find((c) => c.id === selectedCategory) ?? categories[0],
+  );
+
+  const step1Valid = $derived(appName.trim().length > 0 && command.trim().length > 0);
+
+  function basename(path: string): string {
+    const clean = path.trim().replace(/\/+$/, '');
+    const parts = clean.split('/');
+    return parts[parts.length - 1] || clean;
+  }
+
+  function suggestCategoryForDesktopApp(app: DiscoveredApp): AppCategory {
+    const cats = app.categories.map((c) => c.toLowerCase());
+    const nameLower = app.name.toLowerCase();
+    if (cats.includes('webbrowser') || /firefox|chrom|brave|vivaldi|zen/.test(nameLower)) {
+      return 'web-browser';
+    }
+    if (cats.includes('audiovideo') || cats.includes('audio') || /audacity|ardour|reaper|bitwig/.test(nameLower)) {
+      return /obs|kdenlive|blender|shotcut|gimp/.test(nameLower)
+        ? 'video-creative'
+        : 'audio-production';
+    }
+    if (cats.includes('video') || cats.includes('graphics')) {
+      return 'video-creative';
+    }
+    if (app.terminal) {
+      return 'ai-agent';
+    }
+    return 'productivity-chat';
+  }
+
+  function selectInstalledApp(app: DiscoveredApp) {
+    selectedDesktopId = app.id;
+    appName = app.name;
+    command = app.command;
+    icon = app.icon ?? null;
+    appType = app.terminal ? 'tui' : 'gui';
+    parameters = app.args.map((arg) => ({ flag: arg, value: null }));
+
+    const guessedCategory = suggestCategoryForDesktopApp(app);
+    chooseCategory(guessedCategory);
+  }
+
+  async function browseExecutable() {
+    const picked = await discoveryApi.pickExecutableFile();
+    if (!picked) return;
+    selectedDesktopId = null;
+    command = picked;
+    if (!appName.trim()) {
+      appName = basename(picked);
+    }
+    if (mode === 'desktop') {
+      appType = 'gui';
+    }
+  }
+
+  async function browseWorkingFolder() {
+    const picked = await discoveryApi.pickFolder('Select app working folder');
+    if (picked) {
+      workingDir = picked;
+    }
+  }
+
+  function chooseMode(nextMode: 'desktop' | 'terminal') {
+    mode = nextMode;
+    if (nextMode === 'terminal' && appType === 'gui') {
+      appType = 'tui';
+      chooseCategory('ai-agent');
+    } else if (nextMode === 'desktop') {
+      appType = 'gui';
+    }
+  }
+
+  function chooseCategory(catId: AppCategory) {
+    selectedCategory = catId;
+    const def = categories.find((c) => c.id === catId);
+    if (!def) return;
+    const rec = def.presets.find((p) => p.recommended) ?? def.presets[0];
+    if (rec) {
+      selectedPresetId = rec.id;
+    }
+    if (!workingDir.trim() && def.defaultFolders.length > 0) {
+      workingDir = def.defaultFolders[0];
+    }
+  }
+
+  function looksLikeChromium(cmd: string): boolean {
+    const lower = cmd.toLowerCase();
+    return /chrom|brave|electron|vivaldi|edge|opera/.test(lower);
+  }
+
+  async function createProfile() {
+    if (!step1Valid || !activeCategoryDef) return;
+    submitting = true;
+    submitError = null;
+    try {
+      const profile = await profilesApi.createFromPreset({
+        name: appName.trim(),
+        appType,
+        category: selectedCategory,
+        presetId: selectedPresetId,
+        icon,
+        command: command.trim(),
+        parameters,
+        workingDir: workingDir.trim() || null,
+        chromiumProxyHint: looksLikeChromium(command),
+      });
+      onCreated(profile);
+    } catch (err) {
+      submitError = err instanceof Error ? err.message : String(err);
+    } finally {
+      submitting = false;
+    }
+  }
+
+  function handleWindowKeydown(e: KeyboardEvent) {
+    if (e.key === 'Escape') {
+      onCancel();
+    }
+  }
+
+  onMount(async () => {
+    chooseCategory(selectedCategory);
+    try {
+      installedApps = await discoveryApi.listInstalledApps();
+    } catch {
+      installedApps = [];
+    } finally {
+      loadingApps = false;
+    }
+  });
+</script>
+
+<svelte:window onkeydown={handleWindowKeydown} />
+
+<div class="max-w-3xl w-full mx-auto space-y-4">
+  <div class="flex items-center justify-between gap-3">
+    <div>
+      <h2 class="text-base font-semibold">Add Application</h2>
+      <p class="text-xs text-muted-foreground">
+        Pick your app and how it's used — Sandbox-It configures safe permissions automatically.
+      </p>
+    </div>
+    <Button variant="ghost" size="sm" onclick={onCancel}>Cancel</Button>
+  </div>
+
+  <!-- 3-Step Indicator -->
+  <div class="grid grid-cols-3 gap-2">
+    {#each [
+      { num: 1 as const, label: '1. Application' },
+      { num: 2 as const, label: '2. Category' },
+      { num: 3 as const, label: '3. Protection' },
+    ] as item}
+      <button
+        type="button"
+        disabled={item.num > 1 && !step1Valid}
+        onclick={() => {
+          if (item.num === 1 || step1Valid) step = item.num;
+        }}
+        class="flex items-center gap-2 rounded-md border px-3 py-2 text-xs font-medium transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed {step ===
+        item.num
+          ? 'border-primary bg-primary/10 text-foreground'
+          : step > item.num
+            ? 'border-border bg-card text-foreground'
+            : 'border-border bg-card/50 text-muted-foreground'}"
+      >
+        <span
+          class="size-5 rounded-full flex items-center justify-center text-[11px] font-semibold {step >=
+          item.num
+            ? 'bg-primary text-primary-foreground'
+            : 'bg-muted text-muted-foreground'}"
+        >
+          {#if step > item.num}
+            <Check class="size-3" />
+          {:else}
+            {item.num}
+          {/if}
+        </span>
+        {item.label}
+      </button>
+    {/each}
+  </div>
+
+  {#if step === 1}
+    <Card class="p-4 space-y-4">
+      <div class="inline-flex rounded-md border border-border bg-muted/60 p-0.5">
+        <button
+          type="button"
+          onclick={() => chooseMode('desktop')}
+          class="inline-flex items-center gap-1.5 rounded px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer {mode ===
+          'desktop'
+            ? 'bg-card text-foreground shadow-xs'
+            : 'text-muted-foreground hover:text-foreground'}"
+        >
+          <AppWindow class="size-3.5" />
+          Desktop Application
+        </button>
+        <button
+          type="button"
+          onclick={() => chooseMode('terminal')}
+          class="inline-flex items-center gap-1.5 rounded px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer {mode ===
+          'terminal'
+            ? 'bg-card text-foreground shadow-xs'
+            : 'text-muted-foreground hover:text-foreground'}"
+        >
+          <Terminal class="size-3.5" />
+          Terminal / CLI Tool
+        </button>
+      </div>
+
+      {#if mode === 'desktop'}
+        <div class="space-y-2.5">
+          <div class="flex items-center gap-2">
+            <div class="relative flex-1">
+              <Search
+                class="size-3.5 text-muted-foreground absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              />
+              <Input
+                placeholder="Filter installed applications…"
+                class="pl-8"
+                bind:value={appSearch}
+              />
+            </div>
+            <Button variant="outline" size="sm" onclick={browseExecutable}>
+              <FolderOpen class="size-3.5" />
+              Browse for executable…
+            </Button>
+          </div>
+
+          <div class="max-h-56 overflow-auto rounded-md border border-border divide-y divide-border">
+            {#if loadingApps}
+              <p class="p-3 text-xs text-muted-foreground">Scanning installed applications…</p>
+            {:else if filteredApps.length === 0}
+              <p class="p-3 text-xs text-muted-foreground">
+                No matching desktop apps found. Use <strong>Browse for executable…</strong> to pick
+                any binary or AppImage.
+              </p>
+            {:else}
+              {#each filteredApps as app (app.desktopFile)}
+                <button
+                  type="button"
+                  onclick={() => selectInstalledApp(app)}
+                  class="w-full text-left px-3 py-2 flex items-center justify-between gap-3 transition-colors cursor-pointer {selectedDesktopId ===
+                  app.id
+                    ? 'bg-primary/10'
+                    : 'hover:bg-accent/50'}"
+                >
+                  <div class="min-w-0">
+                    <p class="text-xs font-medium truncate">{app.name}</p>
+                    <p class="text-[11px] text-muted-foreground truncate">
+                      {app.comment || app.command}
+                    </p>
+                  </div>
+                  {#if selectedDesktopId === app.id}
+                    <Badge variant="default">Selected</Badge>
+                  {/if}
+                </button>
+              {/each}
+            {/if}
+          </div>
+
+          {#if command}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              <div class="space-y-1">
+                <label for="wizard-desktop-name" class="text-xs font-medium">Display Name</label>
+                <Input id="wizard-desktop-name" bind:value={appName} placeholder="Application name" />
+              </div>
+              <div class="space-y-1">
+                <label for="wizard-desktop-cmd" class="text-xs font-medium">Executable</label>
+                <Input id="wizard-desktop-cmd" bind:value={command} class="font-mono" />
+              </div>
+            </div>
+          {/if}
+        </div>
+      {:else}
+        <div class="space-y-3">
+          <div class="space-y-1">
+            <label for="wizard-cli-cmd" class="text-xs font-medium">Command or Binary / Script</label>
+            <CommandAutocompleteInput
+              bind:value={command}
+              placeholder="Type a command (Tab autocompletes) or browse…"
+              onchange={(next) => {
+                if (!appName.trim() && next.trim() && !next.endsWith('/')) {
+                  appName = basename(next);
+                }
+              }}
+              onBrowse={browseExecutable}
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="space-y-1">
+              <label for="wizard-cli-name" class="text-xs font-medium">Display Name</label>
+              <Input
+                id="wizard-cli-name"
+                bind:value={appName}
+                placeholder="e.g. OpenCode"
+              />
+            </div>
+
+            <div class="space-y-1">
+              <span class="text-xs font-medium block">Terminal Behavior</span>
+              <div class="inline-flex rounded-md border border-border bg-muted/60 p-0.5">
+                <button
+                  type="button"
+                  onclick={() => (appType = 'tui')}
+                  class="rounded px-2.5 py-1 text-xs font-medium cursor-pointer {appType === 'tui'
+                    ? 'bg-card text-foreground shadow-xs'
+                    : 'text-muted-foreground'}"
+                >
+                  Interactive (TUI)
+                </button>
+                <button
+                  type="button"
+                  onclick={() => (appType = 'cli')}
+                  class="rounded px-2.5 py-1 text-xs font-medium cursor-pointer {appType === 'cli'
+                    ? 'bg-card text-foreground shadow-xs'
+                    : 'text-muted-foreground'}"
+                >
+                  Command / Service (CLI)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      {/if}
+
+      <div class="border-t border-border pt-3 space-y-2">
+        <button
+          type="button"
+          class="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground cursor-pointer"
+          onclick={() => (showLaunchExtras = !showLaunchExtras)}
+        >
+          {#if showLaunchExtras}
+            <ChevronDown class="size-3.5" />
+          {:else}
+            <ChevronRight class="size-3.5" />
+          {/if}
+          Launch parameters & working folder (optional)
+        </button>
+
+        {#if showLaunchExtras}
+          <div class="space-y-3 pt-1">
+            <div class="space-y-1">
+              <span class="text-xs font-medium block">Parameters</span>
+              <ParametersEditor bind:parameters />
+            </div>
+            <div class="space-y-1">
+              <label for="wizard-workdir" class="text-xs font-medium">Working Folder</label>
+              <div class="flex items-center gap-1.5">
+                <Input
+                  id="wizard-workdir"
+                  bind:value={workingDir}
+                  placeholder="~/Projects"
+                  class="font-mono"
+                />
+                <Button variant="outline" size="sm" onclick={browseWorkingFolder}>
+                  <FolderOpen class="size-3.5" />
+                  Browse…
+                </Button>
+              </div>
+            </div>
+          </div>
+        {/if}
+      </div>
+
+      <div class="flex justify-end">
+        <Button onclick={() => (step = 2)} disabled={!step1Valid}>
+          Next: Category
+          <ArrowRight class="size-3.5" />
+        </Button>
+      </div>
+    </Card>
+  {:else if step === 2}
+    <Card class="p-4 space-y-4">
+      <div>
+        <h3 class="text-sm font-semibold">What kind of app is {appName || 'this'}?</h3>
+        <p class="text-xs text-muted-foreground">
+          This ensures the hardware it genuinely needs (like speakers, mic, or terminal) stays
+          working.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        {#each categories as cat (cat.id)}
+          <button
+            type="button"
+            onclick={() => chooseCategory(cat.id)}
+            class="text-left rounded-lg border p-3 space-y-1 transition-colors cursor-pointer {selectedCategory ===
+            cat.id
+              ? 'border-primary bg-primary/10'
+              : 'border-border bg-card hover:bg-accent/50'}"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold">{cat.label}</span>
+              {#if selectedCategory === cat.id}
+                <Badge variant="default">Selected</Badge>
+              {/if}
+            </div>
+            <p class="text-[11px] text-muted-foreground leading-relaxed">{cat.description}</p>
+          </button>
+        {/each}
+      </div>
+
+      <div class="flex items-center justify-between">
+        <Button variant="outline" size="sm" onclick={() => (step = 1)}>
+          <ArrowLeft class="size-3.5" />
+          Back
+        </Button>
+        <Button onclick={() => (step = 3)}>
+          Next: Protection Level
+          <ArrowRight class="size-3.5" />
+        </Button>
+      </div>
+    </Card>
+  {:else if activeCategoryDef}
+    <Card class="p-4 space-y-4">
+      <div>
+        <h3 class="text-sm font-semibold">Choose a protection level</h3>
+        <p class="text-xs text-muted-foreground">
+          Tailored for <strong>{activeCategoryDef.label}</strong>. You can adjust any detail later.
+        </p>
+      </div>
+
+      <div class="space-y-1">
+        <label for="wizard-step3-folder" class="text-xs font-medium">
+          {activeCategoryDef.folderPromptLabel}
+        </label>
+        <div class="flex items-center gap-1.5">
+          <Input
+            id="wizard-step3-folder"
+            bind:value={workingDir}
+            placeholder={activeCategoryDef.defaultFolders[0] ?? '~/Projects'}
+            class="font-mono"
+          />
+          <Button variant="outline" size="sm" onclick={browseWorkingFolder}>
+            <FolderOpen class="size-3.5" />
+            Browse…
+          </Button>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        {#each activeCategoryDef.presets as preset (preset.id)}
+          <button
+            type="button"
+            onclick={() => (selectedPresetId = preset.id)}
+            class="w-full text-left rounded-lg border p-3 space-y-1 transition-colors cursor-pointer {selectedPresetId ===
+            preset.id
+              ? 'border-primary bg-primary/10'
+              : 'border-border bg-card hover:bg-accent/50'}"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold">{preset.label}</span>
+                {#if preset.recommended}
+                  <Badge variant="success">Recommended</Badge>
+                {/if}
+              </div>
+              <Badge variant="outline" class="capitalize">{preset.protectionLevel}</Badge>
+            </div>
+            <p class="text-xs text-muted-foreground">{preset.summary}</p>
+          </button>
+        {/each}
+      </div>
+
+      {#if submitError}
+        <div
+          class="rounded-md border border-destructive/30 bg-destructive/10 p-2.5 text-xs text-destructive"
+        >
+          {submitError}
+        </div>
+      {/if}
+
+      <div class="flex items-center justify-between">
+        <Button variant="outline" size="sm" onclick={() => (step = 2)} disabled={submitting}>
+          <ArrowLeft class="size-3.5" />
+          Back
+        </Button>
+        <Button onclick={createProfile} disabled={submitting}>
+          <ShieldCheck class="size-3.5" />
+          {submitting ? 'Creating…' : 'Create Sandbox Profile'}
+        </Button>
+      </div>
+    </Card>
+  {/if}
+</div>
