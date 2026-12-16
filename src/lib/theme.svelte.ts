@@ -1,0 +1,154 @@
+import { invoke } from '@tauri-apps/api/core';
+import type { SystemTheme, ThemeMode } from './types/sandbox';
+import { contrastForeground, normalizeHexColor } from './theme-color';
+
+const STORAGE_KEY = 'sandbox-it.theme-mode';
+
+const OVERRIDE_VARS = [
+  '--primary',
+  '--primary-foreground',
+  '--ring',
+  '--background',
+  '--foreground',
+  '--card',
+  '--card-foreground',
+  '--popover',
+  '--popover-foreground',
+  '--border',
+  '--input',
+  '--muted',
+  '--secondary',
+  '--accent',
+] as const;
+
+function readStoredMode(): ThemeMode {
+  if (typeof window === 'undefined') return 'system-full';
+  const saved = window.localStorage.getItem(STORAGE_KEY);
+  if (
+    saved === 'system-full' ||
+    saved === 'system-accent' ||
+    saved === 'light' ||
+    saved === 'dark'
+  ) {
+    return saved;
+  }
+  return 'system-full';
+}
+
+function clearOverrides(root: HTMLElement) {
+  for (const name of OVERRIDE_VARS) {
+    root.style.removeProperty(name);
+  }
+}
+
+class ThemeStore {
+  mode = $state<ThemeMode>(readStoredMode());
+  systemTheme = $state<SystemTheme | null>(null);
+  prefersDark = $state<boolean>(
+    typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches,
+  );
+
+  private initialized = false;
+
+  get effectiveScheme(): 'light' | 'dark' {
+    if (this.mode === 'light' || this.mode === 'dark') {
+      return this.mode;
+    }
+    return this.systemTheme?.colorScheme ?? (this.prefersDark ? 'dark' : 'light');
+  }
+
+  get sourceLabel(): string {
+    if (this.mode === 'light') return 'Manual (Light)';
+    if (this.mode === 'dark') return 'Manual (Dark)';
+    const src = this.systemTheme?.source ?? 'system';
+    return this.mode === 'system-accent' ? `${src} (Accent only)` : src;
+  }
+
+  async init() {
+    if (this.initialized || typeof window === 'undefined') return;
+    this.initialized = true;
+
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    mq.addEventListener('change', (ev) => {
+      this.prefersDark = ev.matches;
+      this.apply();
+    });
+
+    this.apply();
+    await this.refreshSystemTheme();
+  }
+
+  async refreshSystemTheme() {
+    try {
+      this.systemTheme = await invoke<SystemTheme>('get_system_theme');
+    } catch {
+      this.systemTheme = {
+        colorScheme: this.prefersDark ? 'dark' : 'light',
+        accentColor: null,
+        source: 'browser-fallback',
+        palette: null,
+      };
+    }
+    this.apply();
+  }
+
+  setMode(next: ThemeMode) {
+    this.mode = next;
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem(STORAGE_KEY, next);
+    }
+    this.apply();
+  }
+
+  apply() {
+    if (typeof document === 'undefined') return;
+    const root = document.documentElement;
+    clearOverrides(root);
+
+    const isDark = this.effectiveScheme === 'dark';
+    root.classList.toggle('dark', isDark);
+
+    if (this.mode === 'light' || this.mode === 'dark' || !this.systemTheme) {
+      return;
+    }
+
+    const accent = normalizeHexColor(this.systemTheme.accentColor);
+    if (accent) {
+      root.style.setProperty('--primary', accent);
+      root.style.setProperty('--primary-foreground', contrastForeground(accent));
+      root.style.setProperty('--ring', accent);
+    }
+
+    if (this.mode === 'system-full' && this.systemTheme.palette) {
+      const p = this.systemTheme.palette;
+      const bg = normalizeHexColor(p.background);
+      const fg = normalizeHexColor(p.foreground);
+      const card = normalizeHexColor(p.card);
+      const border = normalizeHexColor(p.border);
+      const muted = normalizeHexColor(p.muted);
+
+      if (bg) root.style.setProperty('--background', bg);
+      if (fg) {
+        root.style.setProperty('--foreground', fg);
+        root.style.setProperty('--card-foreground', fg);
+        root.style.setProperty('--popover-foreground', fg);
+      }
+      if (card) {
+        root.style.setProperty('--card', card);
+        root.style.setProperty('--popover', card);
+      }
+      if (border) {
+        root.style.setProperty('--border', border);
+        root.style.setProperty('--input', border);
+      }
+      if (muted) {
+        root.style.setProperty('--muted', muted);
+        root.style.setProperty('--secondary', muted);
+        root.style.setProperty('--accent', muted);
+      }
+    }
+  }
+}
+
+export const themeStore = new ThemeStore();
