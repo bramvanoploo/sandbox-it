@@ -376,9 +376,20 @@ pub fn complete_command_path(
 
 #[tauri::command]
 pub async fn discover_installed_apps() -> Vec<DiscoveredApp> {
-    tauri::async_runtime::spawn_blocking(|| scan_desktop_dirs(&default_desktop_dirs()))
-        .await
-        .unwrap_or_default()
+    tauri::async_runtime::spawn_blocking(|| {
+        #[cfg(target_os = "macos")]
+        {
+            crate::macos_discovery::scan_macos_app_dirs(
+                &crate::macos_discovery::default_macos_app_dirs(),
+            )
+        }
+        #[cfg(not(target_os = "macos"))]
+        {
+            scan_desktop_dirs(&default_desktop_dirs())
+        }
+    })
+    .await
+    .unwrap_or_default()
 }
 
 #[tauri::command]
