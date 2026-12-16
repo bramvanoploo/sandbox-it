@@ -1,0 +1,442 @@
+use serde::Serialize;
+use std::fs;
+use std::io::Read;
+use std::process::{Command, Stdio};
+use std::time::{Duration, Instant};
+
+#[derive(Debug, Clone, Serialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct ThemePalette {
+    pub background: Option<String>,
+    pub foreground: Option<String>,
+    pub card: Option<String>,
+    pub border: Option<String>,
+    pub muted: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct SystemTheme {
+    pub color_scheme: String,
+    pub accent_color: Option<String>,
+    pub source: String,
+    pub palette: Option<ThemePalette>,
+}
+
+pub fn normalize_hex_color(raw: &str) -> Option<String> {
+    let s = raw.trim();
+    if s.len() != 7 || !s.starts_with('#') {
+        return None;
+    }
+    if !s.bytes().skip(1).all(|b| b.is_ascii_hexdigit()) {
+        return None;
+    }
+    Some(s.to_ascii_lowercase())
+}
+
+fn parse_rgb_csv(raw: &str) -> Option<String> {
+    let mut parts = raw.trim().split(',').map(|p| p.trim().parse::<u8>().ok());
+    let r = parts.next()??;
+    let g = parts.next()??;
+    let b = parts.next()??;
+    if parts.next().is_some() {
+        return None;
+    }
+    Some(format!("#{r:02x}{g:02x}{b:02x}"))
+}
+
+fn hex_is_dark(hex: &str) -> bool {
+    let Some(norm) = normalize_hex_color(hex) else {
+        return true;
+    };
+    let r = u8::from_str_radix(&norm[1..3], 16).unwrap_or(0) as f64;
+    let g = u8::from_str_radix(&norm[3..5], 16).unwrap_or(0) as f64;
+    let b = u8::from_str_radix(&norm[5..7], 16).unwrap_or(0) as f64;
+    let luma = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    luma < 128.0
+}
+
+pub fn parse_omarchy_colors_toml(content: &str) -> Option<(Option<String>, ThemePalette)> {
+    let table: toml::Table = toml::from_str(content).ok()?;
+    let get_hex = |key: &str| {
+        table
+            .get(key)
+            .and_then(|v| v.as_str())
+            .and_then(normalize_hex_color)
+    };
+
+    let accent = get_hex("accent").or_else(|| get_hex("color4"));
+    let background = get_hex("background");
+    let foreground = get_hex("foreground");
+    let card = get_hex("color0").or_else(|| background.clone());
+    let border = get_hex("color8");
+    let muted = get_hex("color0");
+
+    if accent.is_none() && background.is_none() && foreground.is_none() {
+        return None;
+    }
+
+    Some((
+        accent,
+        ThemePalette {
+            background,
+            foreground,
+            card,
+            border,
+            muted,
+        },
+    ))
+}
+
+pub fn parse_kdeglobals_colors(content: &str) -> Option<(Option<String>, ThemePalette)> {
+    let mut section = String::new();
+    let mut accent: Option<String> = None;
+    let mut background: Option<String> = None;
+    let mut foreground: Option<String> = None;
+    let mut card: Option<String> = None;
+    let mut border: Option<String> = None;
+
+    for raw_line in content.lines() {
+        let line = raw_line.trim();
+        if line.is_empty() || line.starts_with('#') || line.starts_with(';') {
+            continue;
+        }
+        if line.starts_with('[') && line.ends_with(']') {
+            section = line[1..line.len() - 1].to_string();
+            continue;
+        }
+        let Some((key, val)) = line.split_once('=') else {
+            continue;
+        };
+        let key = key.trim();
+        let val = val.trim();
+
+        match (section.as_str(), key) {
+            ("General", "AccentColor") => {
+                if let Some(hex) = parse_rgb_csv(val) {
+                    accent = Some(hex);
+                }
+            }
+            ("Colors:Window", "BackgroundNormal") => background = parse_rgb_csv(val),
+            ("Colors:Window", "ForegroundNormal") => foreground = parse_rgb_csv(val),
+            ("Colors:Window", "BackgroundAlternate") => card = parse_rgb_csv(val),
+            ("Colors:Window", "DecorationFocus") => {
+                if accent.is_none() {
+                    accent = parse_rgb_csv(val);
+                }
+            }
+            ("Colors:View", "ForegroundInactive") => {
+                if border.is_none() {
+                    border = parse_rgb_csv(val);
+                }
+            }
+            _ => {}
+        }
+    }
+
+    if accent.is_none() && background.is_none() && foreground.is_none() {
+        return None;
+    }
+
+    Some((
+        accent,
+        ThemePalette {
+            background,
+            foreground,
+            card: card.clone(),
+            border,
+            muted: card,
+        },
+    ))
+}
+
+pub fn parse_portal_color_scheme(output: &str) -> Option<String> {
+    if output.contains("uint32 1") {
+        Some("dark".to_string())
+    } else if output.contains("uint32 2") {
+        Some("light".to_string())
+    } else {
+        None
+    }
+}
+
+pub fn parse_portal_accent_color(output: &str) -> Option<String> {
+    let start = output.rfind('(')?;
+    let end = output[start..].find(')')? + start;
+    let inner = &output[start + 1..end];
+    let nums: Vec<f64> = inner
+        .split(',')
+        .filter_map(|part| part.trim().parse::<f64>().ok())
+        .collect();
+    if nums.len() != 3 || nums.iter().any(|n| !n.is_finite() || *n < 0.0 || *n > 1.0) {
+        return None;
+    }
+    let to_byte = |v: f64| (v.clamp(0.0, 1.0) * 255.0).round() as u8;
+    Some(format!(
+        "#{:02x}{:02x}{:02x}",
+        to_byte(nums[0]),
+        to_byte(nums[1]),
+        to_byte(nums[2])
+    ))
+}
+
+fn run_cmd_with_timeout(program: &str, args: &[&str], timeout: Duration) -> Option<String> {
+    let mut child = Command::new(program)
+        .args(args)
+        .stdout(Stdio::piped())
+        .stderr(Stdio::null())
+        .spawn()
+        .ok()?;
+
+    let deadline = Instant::now() + timeout;
+    loop {
+        match child.try_wait() {
+            Ok(Some(status)) => {
+                if !status.success() {
+                    return None;
+                }
+                let mut buf = String::new();
+                if let Some(mut stdout) = child.stdout.take() {
+                    let _ = stdout.read_to_string(&mut buf);
+                }
+                return Some(buf);
+            }
+            Ok(None) => {
+                if Instant::now() >= deadline {
+                    let _ = child.kill();
+                    let _ = child.wait();
+                    return None;
+                }
+                std::thread::sleep(Duration::from_millis(15));
+            }
+            Err(_) => {
+                let _ = child.kill();
+                return None;
+            }
+        }
+    }
+}
+
+fn detect_system_theme() -> SystemTheme {
+    #[cfg(target_os = "macos")]
+    {
+        let dark = run_cmd_with_timeout(
+            "defaults",
+            &["read", "-g", "AppleInterfaceStyle"],
+            Duration::from_millis(500),
+        )
+        .map(|s| s.trim().eq_ignore_ascii_case("dark"))
+        .unwrap_or(false);
+
+        return SystemTheme {
+            color_scheme: if dark { "dark" } else { "light" }.to_string(),
+            accent_color: None,
+            source: "macos".to_string(),
+            palette: None,
+        };
+    }
+
+    #[cfg(not(target_os = "macos"))]
+    {
+        let timeout = Duration::from_millis(800);
+
+        let portal_scheme = run_cmd_with_timeout(
+            "gdbus",
+            &[
+                "call",
+                "--session",
+                "--dest",
+                "org.freedesktop.portal.Desktop",
+                "--object-path",
+                "/org/freedesktop/portal/desktop",
+                "--method",
+                "org.freedesktop.portal.Settings.Read",
+                "org.freedesktop.appearance",
+                "color-scheme",
+            ],
+            timeout,
+        )
+        .and_then(|out| parse_portal_color_scheme(&out));
+
+        let portal_accent = run_cmd_with_timeout(
+            "gdbus",
+            &[
+                "call",
+                "--session",
+                "--dest",
+                "org.freedesktop.portal.Desktop",
+                "--object-path",
+                "/org/freedesktop/portal/desktop",
+                "--method",
+                "org.freedesktop.portal.Settings.Read",
+                "org.freedesktop.appearance",
+                "accent-color",
+            ],
+            timeout,
+        )
+        .and_then(|out| parse_portal_accent_color(&out));
+
+        let gsettings_scheme = if portal_scheme.is_none() {
+            run_cmd_with_timeout(
+                "gsettings",
+                &["get", "org.gnome.desktop.interface", "color-scheme"],
+                timeout,
+            )
+            .and_then(|out| {
+                let lower = out.to_ascii_lowercase();
+                if lower.contains("dark") {
+                    Some("dark".to_string())
+                } else if lower.contains("light") || lower.contains("default") {
+                    Some("light".to_string())
+                } else {
+                    None
+                }
+            })
+        } else {
+            None
+        };
+
+        if let Some(cfg_dir) = dirs::config_dir() {
+            let omarchy_path = cfg_dir.join("omarchy/current/theme/colors.toml");
+            if let Ok(content) = fs::read_to_string(&omarchy_path) {
+                if let Some((accent, palette)) = parse_omarchy_colors_toml(&content) {
+                    let scheme = portal_scheme
+                        .or(gsettings_scheme)
+                        .or_else(|| {
+                            palette
+                                .background
+                                .as_deref()
+                                .map(|bg| if hex_is_dark(bg) { "dark" } else { "light" }.into())
+                        })
+                        .unwrap_or_else(|| "dark".to_string());
+                    return SystemTheme {
+                        color_scheme: scheme,
+                        accent_color: accent.or(portal_accent),
+                        source: "omarchy".to_string(),
+                        palette: Some(palette),
+                    };
+                }
+            }
+
+            let kde_path = cfg_dir.join("kdeglobals");
+            if let Ok(content) = fs::read_to_string(&kde_path) {
+                if let Some((accent, palette)) = parse_kdeglobals_colors(&content) {
+                    let scheme = portal_scheme
+                        .or(gsettings_scheme)
+                        .or_else(|| {
+                            palette
+                                .background
+                                .as_deref()
+                                .map(|bg| if hex_is_dark(bg) { "dark" } else { "light" }.into())
+                        })
+                        .unwrap_or_else(|| "dark".to_string());
+                    return SystemTheme {
+                        color_scheme: scheme,
+                        accent_color: accent.or(portal_accent),
+                        source: "kde".to_string(),
+                        palette: Some(palette),
+                    };
+                }
+            }
+        }
+
+        let source = if portal_scheme.is_some() || portal_accent.is_some() {
+            "xdg-portal"
+        } else if gsettings_scheme.is_some() {
+            "gsettings"
+        } else {
+            "default"
+        };
+
+        SystemTheme {
+            color_scheme: portal_scheme
+                .or(gsettings_scheme)
+                .unwrap_or_else(|| "dark".to_string()),
+            accent_color: portal_accent,
+            source: source.to_string(),
+            palette: None,
+        }
+    }
+}
+
+#[tauri::command]
+pub async fn get_system_theme() -> SystemTheme {
+    tauri::async_runtime::spawn_blocking(detect_system_theme)
+        .await
+        .unwrap_or(SystemTheme {
+            color_scheme: "dark".to_string(),
+            accent_color: None,
+            source: "fallback".to_string(),
+            palette: None,
+        })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_reject_invalid_hex_color() {
+        assert_eq!(normalize_hex_color("#3b82f6"), Some("#3b82f6".to_string()));
+        assert_eq!(normalize_hex_color("#AABBCC"), Some("#aabbcc".to_string()));
+        assert_eq!(normalize_hex_color("not-a-color"), None);
+        assert_eq!(normalize_hex_color("#12345"), None);
+        assert_eq!(normalize_hex_color("#zzzzzz"), None);
+        assert_eq!(normalize_hex_color("rgb(0,0,0); color: red"), None);
+    }
+
+    #[test]
+    fn test_parse_omarchy_colors_toml() {
+        let sample = r##"
+accent = "#7aa2f7"
+background = "#1a1b26"
+foreground = "#c0caf5"
+color0 = "#15161e"
+color8 = "#414868"
+"##;
+        let (accent, palette) =
+            parse_omarchy_colors_toml(sample).expect("valid colors.toml should parse");
+        assert_eq!(accent.as_deref(), Some("#7aa2f7"));
+        assert_eq!(palette.background.as_deref(), Some("#1a1b26"));
+        assert_eq!(palette.foreground.as_deref(), Some("#c0caf5"));
+        assert_eq!(palette.card.as_deref(), Some("#15161e"));
+        assert_eq!(palette.border.as_deref(), Some("#414868"));
+    }
+
+    #[test]
+    fn test_parse_kdeglobals_colors() {
+        let sample = r#"
+[General]
+AccentColor=61,174,233
+
+[Colors:Window]
+BackgroundNormal=35,38,41
+ForegroundNormal=239,240,241
+BackgroundAlternate=49,54,59
+"#;
+        let (accent, palette) =
+            parse_kdeglobals_colors(sample).expect("valid kdeglobals should parse");
+        assert_eq!(accent.as_deref(), Some("#3daee9"));
+        assert_eq!(palette.background.as_deref(), Some("#232629"));
+        assert_eq!(palette.foreground.as_deref(), Some("#eff0f1"));
+        assert_eq!(palette.card.as_deref(), Some("#31363b"));
+    }
+
+    #[test]
+    fn test_parse_portal_color_scheme_and_accent() {
+        assert_eq!(
+            parse_portal_color_scheme("(<<uint32 1>>,)"),
+            Some("dark".to_string())
+        );
+        assert_eq!(
+            parse_portal_color_scheme("(<<uint32 2>>,)"),
+            Some("light".to_string())
+        );
+        assert_eq!(parse_portal_color_scheme("(<<uint32 0>>,)"), None);
+
+        assert_eq!(
+            parse_portal_accent_color("(<<(0.23137255, 0.50980392, 0.96470588)>>,)"),
+            Some("#3b82f6".to_string())
+        );
+    }
+}
