@@ -1,0 +1,498 @@
+use serde::{Deserialize, Serialize};
+use std::fs;
+use std::io::ErrorKind;
+use std::path::{Path, PathBuf};
+
+use super::presets::build_preset_sandbox;
+use super::schema::{
+    slugify_profile_id, sync_profile_invariants, validate_profile_id, AppCategory, AppProfile,
+    AppTarget, AppType, CommandParameter, LauncherState, PromptsConfig, SeccompConfig,
+};
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateProfileInput {
+    #[serde(default)]
+    pub id: Option<String>,
+    pub name: String,
+    pub app_type: AppType,
+    pub category: AppCategory,
+    pub preset_id: String,
+    #[serde(default)]
+    pub icon: Option<String>,
+    pub command: String,
+    #[serde(default)]
+    pub parameters: Vec<CommandParameter>,
+    #[serde(default)]
+    pub working_dir: Option<String>,
+    #[serde(default)]
+    pub chromium_proxy_hint: bool,
+}
+
+#[derive(Debug, Clone)]
+pub struct ProfileStore {
+    pub profiles_dir: PathBuf,
+    pub runtime_dir: PathBuf,
+}
+
+fn atomic_write_json<T: Serialize>(path: &Path, value: &T) -> Result<(), String> {
+    if let Some(parent) = path.parent() {
+        fs::create_dir_all(parent)
+            .map_err(|err| format!("Failed to create directory {}: {err}", parent.display()))?;
+    }
+
+    let tmp_name = format!(
+        "{}.tmp.{}",
+        path.file_name()
+            .and_then(|n| n.to_str())
+            .unwrap_or("profile"),
+        std::process::id()
+    );
+    let tmp_path = path.with_file_name(tmp_name);
+
+    let bytes = serde_json::to_vec_pretty(value)
+        .map_err(|err| format!("Failed to serialize {}: {err}", path.display()))?;
+
+    if let Err(err) = fs::write(&tmp_path, bytes) {
+        let _ = fs::remove_file(&tmp_path);
+        return Err(format!("Failed to write {}: {err}", tmp_path.display()));
+    }
+
+    if let Err(err) = fs::rename(&tmp_path, path) {
+        let _ = fs::remove_file(&tmp_path);
+        return Err(format!("Failed to finalize {}: {err}", path.display()));
+    }
+
+    Ok(())
+}
+
+impl ProfileStore {
+    pub fn new(profiles_dir: PathBuf, runtime_dir: PathBuf) -> Self {
+        Self {
+            profiles_dir,
+            runtime_dir,
+        }
+    }
+
+    pub fn from_default_paths() -> Result<Self, String> {
+        Ok(Self::new(
+            crate::paths::profiles_dir()?,
+            crate::paths::runtime_configs_dir()?,
+        ))
+    }
+
+    fn profile_path(&self, id: &str) -> Result<PathBuf, String> {
+        validate_profile_id(id)?;
+        Ok(self.profiles_dir.join(format!("{id}.json")))
+    }
+
+    fn runtime_path(&self, id: &str) -> Result<PathBuf, String> {
+        validate_profile_id(id)?;
+        Ok(self.runtime_dir.join(format!("{id}.sandbox.json")))
+    }
+
+    fn next_unique_id(&self, base_name: &str) -> String {
+        let base = slugify_profile_id(base_name);
+        if !self.profiles_dir.join(format!("{base}.json")).exists() {
+            return base;
+        }
+        let mut n = 2usize;
+        loop {
+            let suffix = format!("-{n}");
+            let max_base = 64usize.saturating_sub(suffix.len());
+            let prefix: String = base.chars().take(max_base).collect();
+            let candidate = format!("{}{suffix}", prefix.trim_end_matches('-'));
+            if !self.profiles_dir.join(format!("{candidate}.json")).exists() {
+                return candidate;
+            }
+            n += 1;
+        }
+    }
+
+    pub fn list(&self) -> Result<Vec<AppProfile>, String> {
+        let entries = match fs::read_dir(&self.profiles_dir) {
+            Ok(rd) => rd,
+            Err(err) if err.kind() == ErrorKind::NotFound => return Ok(vec![]),
+            Err(err) => {
+                return Err(format!(
+                    "Failed to read profiles directory {}: {err}",
+                    self.profiles_dir.display()
+                ))
+            }
+        };
+
+        let mut profiles = Vec::new();
+        for entry in entries {
+            let entry =
+                entry.map_err(|err| format!("Failed reading profile directory entry: {err}"))?;
+            let path = entry.path();
+            if !path.is_file() {
+                continue;
+            }
+            if path.extension().and_then(|e| e.to_str()) != Some("json") {
+                continue;
+            }
+
+            let raw = fs::read_to_string(&path)
+                .map_err(|err| format!("Failed reading {}: {err}", path.display()))?;
+            let profile: AppProfile = serde_json::from_str(&raw)
+                .map_err(|err| format!("Invalid profile JSON in {}: {err}", path.display()))?;
+            profiles.push(profile);
+        }
+
+        profiles.sort_by(|a, b| {
+            a.name
+                .to_lowercase()
+                .cmp(&b.name.to_lowercase())
+                .then_with(|| a.id.cmp(&b.id))
+        });
+
+        Ok(profiles)
+    }
+
+    pub fn get(&self, id: &str) -> Result<AppProfile, String> {
+        let path = self.profile_path(id)?;
+        let raw = fs::read_to_string(&path).map_err(|err| {
+            if err.kind() == ErrorKind::NotFound {
+                format!("Profile '{id}' not found")
+            } else {
+                format!("Failed reading profile '{id}': {err}")
+            }
+        })?;
+        serde_json::from_str(&raw)
+            .map_err(|err| format!("Invalid profile JSON in {}: {err}", path.display()))
+    }
+
+    pub fn save(
+        &self,
+        profile: &mut AppProfile,
+        seccomp_apply_path: Option<&Path>,
+    ) -> Result<AppProfile, String> {
+        let profile_path = self.profile_path(&profile.id)?;
+        let runtime_path = self.runtime_path(&profile.id)?;
+        sync_profile_invariants(profile);
+
+        atomic_write_json(&profile_path, profile)?;
+
+        let mut runtime_cfg = profile.sandbox.clone();
+        if let Some(seccomp_path) = seccomp_apply_path {
+            let has_custom = runtime_cfg
+                .seccomp
+                .as_ref()
+                .and_then(|s| s.apply_path.as_ref())
+                .is_some();
+            if !has_custom {
+                runtime_cfg.seccomp = Some(SeccompConfig {
+                    apply_path: Some(seccomp_path.to_string_lossy().into_owned()),
+                });
+            }
+        }
+        atomic_write_json(&runtime_path, &runtime_cfg)?;
+
+        Ok(profile.clone())
+    }
+
+    pub fn create_from_preset(
+        &self,
+        input: CreateProfileInput,
+        seccomp_apply_path: Option<&Path>,
+    ) -> Result<AppProfile, String> {
+        let command = input.command.trim().to_string();
+        if command.is_empty() {
+            return Err("Command / executable path cannot be empty".to_string());
+        }
+        let name = input.name.trim().to_string();
+        if name.is_empty() {
+            return Err("Application name cannot be empty".to_string());
+        }
+
+        let id = match input.id {
+            Some(explicit) => {
+                validate_profile_id(&explicit)?;
+                if self.profiles_dir.join(format!("{explicit}.json")).exists() {
+                    return Err(format!("Profile '{explicit}' already exists"));
+                }
+                explicit
+            }
+            None => self.next_unique_id(&name),
+        };
+
+        let working_dir = input
+            .working_dir
+            .map(|w| w.trim().to_string())
+            .filter(|w| !w.is_empty());
+
+        let sandbox = build_preset_sandbox(input.category, &input.preset_id, working_dir.as_deref())?;
+
+        let mut profile = AppProfile {
+            schema_version: 1,
+            id,
+            name,
+            app_type: input.app_type,
+            category: input.category,
+            preset_id: input.preset_id,
+            customized: false,
+            icon: input.icon.filter(|s| !s.trim().is_empty()),
+            target: AppTarget {
+                command,
+                parameters: input.parameters,
+                args: vec![],
+                working_dir,
+                chromium_proxy_hint: input.chromium_proxy_hint,
+            },
+            launcher: LauncherState::default(),
+            prompts: PromptsConfig::default(),
+            sandbox,
+        };
+
+        self.save(&mut profile, seccomp_apply_path)
+    }
+
+    pub fn apply_preset(
+        &self,
+        id: &str,
+        category: AppCategory,
+        preset_id: &str,
+        keep_prompt_overrides: bool,
+        seccomp_apply_path: Option<&Path>,
+    ) -> Result<AppProfile, String> {
+        let mut profile = self.get(id)?;
+        let mut next_sandbox = build_preset_sandbox(
+            category,
+            preset_id,
+            profile.target.working_dir.as_deref(),
+        )?;
+
+        if keep_prompt_overrides {
+            if next_sandbox.network.disabled != Some(true) {
+                for domain in &profile.prompts.always_allowed_network {
+                    if !next_sandbox.network.allowed_domains.contains(domain) {
+                        next_sandbox.network.allowed_domains.push(domain.clone());
+                    }
+                }
+            }
+            for path in &profile.prompts.always_allowed_filesystem {
+                if !next_sandbox.filesystem.allow_write.contains(path) {
+                    next_sandbox.filesystem.allow_write.push(path.clone());
+                }
+            }
+        } else {
+            profile.prompts.always_allowed_network.clear();
+            profile.prompts.always_allowed_filesystem.clear();
+        }
+
+        profile.category = category;
+        profile.preset_id = preset_id.to_string();
+        profile.customized = false;
+        profile.sandbox = next_sandbox;
+
+        self.save(&mut profile, seccomp_apply_path)
+    }
+
+    pub fn delete(&self, id: &str) -> Result<(), String> {
+        let profile_path = self.profile_path(id)?;
+        let runtime_path = self.runtime_path(id)?;
+
+        fs::remove_file(&profile_path).map_err(|err| {
+            if err.kind() == ErrorKind::NotFound {
+                format!("Profile '{id}' not found")
+            } else {
+                format!("Failed deleting profile '{id}': {err}")
+            }
+        })?;
+
+        match fs::remove_file(&runtime_path) {
+            Ok(()) => Ok(()),
+            Err(err) if err.kind() == ErrorKind::NotFound => Ok(()),
+            Err(err) => Err(format!(
+                "Deleted profile '{id}', but failed removing runtime config {}: {err}",
+                runtime_path.display()
+            )),
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::fs;
+    use std::time::{SystemTime, UNIX_EPOCH};
+
+    struct TempStoreDir {
+        root: PathBuf,
+    }
+
+    impl TempStoreDir {
+        fn new(tag: &str) -> Self {
+            let unique = SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .unwrap()
+                .as_nanos();
+            let root = std::env::temp_dir().join(format!("sandbox-it-store-{tag}-{unique}"));
+            fs::create_dir_all(&root).unwrap();
+            Self { root }
+        }
+
+        fn store(&self) -> ProfileStore {
+            ProfileStore::new(self.root.join("profiles"), self.root.join("runtime"))
+        }
+    }
+
+    impl Drop for TempStoreDir {
+        fn drop(&mut self) {
+            let _ = fs::remove_dir_all(&self.root);
+        }
+    }
+
+    fn make_input(name: &str) -> CreateProfileInput {
+        CreateProfileInput {
+            id: None,
+            name: name.to_string(),
+            app_type: AppType::Gui,
+            category: AppCategory::AudioProduction,
+            preset_id: "offline-studio".to_string(),
+            icon: Some("audacity".to_string()),
+            command: "/usr/bin/audacity".to_string(),
+            parameters: vec![CommandParameter {
+                flag: "--new-instance".to_string(),
+                value: None,
+            }],
+            working_dir: Some("~/Music".to_string()),
+            chromium_proxy_hint: false,
+        }
+    }
+
+    #[test]
+    fn test_save_and_get_writes_dual_files_atomically() {
+        let tmp = TempStoreDir::new("dual");
+        let store = tmp.store();
+        let seccomp = PathBuf::from("/usr/lib/sandbox-it/apply-seccomp");
+
+        let created = store
+            .create_from_preset(make_input("Audacity"), Some(&seccomp))
+            .expect("create should succeed");
+        assert_eq!(created.id, "audacity");
+        assert_eq!(created.target.args, vec!["--new-instance"]);
+
+        let loaded = store.get("audacity").expect("get should succeed");
+        assert_eq!(loaded.name, "Audacity");
+
+        let runtime_path = store.runtime_dir.join("audacity.sandbox.json");
+        assert!(runtime_path.is_file());
+        let runtime_raw: serde_json::Value =
+            serde_json::from_str(&fs::read_to_string(&runtime_path).unwrap()).unwrap();
+        let obj = runtime_raw.as_object().unwrap();
+        assert!(!obj.contains_key("schemaVersion"));
+        assert!(!obj.contains_key("prompts"));
+        assert!(!obj.contains_key("target"));
+        assert_eq!(
+            obj["seccomp"]["applyPath"],
+            "/usr/lib/sandbox-it/apply-seccomp"
+        );
+    }
+
+    #[test]
+    fn test_list_returns_sorted_profiles_and_ignores_non_json() {
+        let tmp = TempStoreDir::new("list");
+        let store = tmp.store();
+
+        store
+            .create_from_preset(make_input("Zed"), None)
+            .expect("create zed");
+        store
+            .create_from_preset(make_input("Audacity"), None)
+            .expect("create audacity");
+        fs::write(store.profiles_dir.join("audacity.json.tmp.999"), b"junk").unwrap();
+        fs::write(store.profiles_dir.join("README.txt"), b"ignore").unwrap();
+
+        let listed = store.list().expect("list should succeed");
+        let names: Vec<_> = listed.iter().map(|p| p.name.as_str()).collect();
+        assert_eq!(names, vec!["Audacity", "Zed"]);
+    }
+
+    #[test]
+    fn test_delete_removes_both_profile_and_runtime_files() {
+        let tmp = TempStoreDir::new("delete");
+        let store = tmp.store();
+
+        store
+            .create_from_preset(make_input("Audacity"), None)
+            .expect("create");
+        assert!(store.profiles_dir.join("audacity.json").is_file());
+        assert!(store.runtime_dir.join("audacity.sandbox.json").is_file());
+
+        store.delete("audacity").expect("delete should succeed");
+        assert!(!store.profiles_dir.join("audacity.json").exists());
+        assert!(!store.runtime_dir.join("audacity.sandbox.json").exists());
+        assert!(store.delete("audacity").is_err());
+    }
+
+    #[test]
+    fn test_store_rejects_traversal_id() {
+        let tmp = TempStoreDir::new("traversal");
+        let store = tmp.store();
+
+        assert!(store.get("../secret").is_err());
+        assert!(store.delete("../secret").is_err());
+
+        let mut bad_input = make_input("Evil");
+        bad_input.id = Some("../evil".to_string());
+        assert!(store.create_from_preset(bad_input, None).is_err());
+    }
+
+    #[test]
+    fn test_apply_preset_resets_sandbox_and_clears_prompt_overrides() {
+        let tmp = TempStoreDir::new("apply");
+        let store = tmp.store();
+
+        let mut profile = store
+            .create_from_preset(make_input("Audacity"), None)
+            .expect("create");
+        profile.customized = true;
+        profile
+            .sandbox
+            .network
+            .allowed_domains
+            .push("custom.example.com:443".to_string());
+        profile
+            .prompts
+            .always_allowed_network
+            .push("custom.example.com:443".to_string());
+        store.save(&mut profile, None).expect("save customized");
+
+        let reset = store
+            .apply_preset(
+                "audacity",
+                AppCategory::AudioProduction,
+                "connected-studio",
+                false,
+                None,
+            )
+            .expect("apply_preset");
+        assert!(!reset.customized);
+        assert_eq!(reset.preset_id, "connected-studio");
+        assert_eq!(reset.sandbox.network.disabled, Some(true));
+        assert!(reset.prompts.always_allowed_network.is_empty());
+        assert!(reset.prompts.always_allowed_filesystem.is_empty());
+    }
+
+    #[test]
+    fn test_unique_id_deduplication() {
+        let tmp = TempStoreDir::new("dedup");
+        let store = tmp.store();
+
+        let first = store
+            .create_from_preset(make_input("OpenCode"), None)
+            .expect("first");
+        let second = store
+            .create_from_preset(make_input("OpenCode"), None)
+            .expect("second");
+        let third = store
+            .create_from_preset(make_input("OpenCode"), None)
+            .expect("third");
+
+        assert_eq!(first.id, "opencode");
+        assert_eq!(second.id, "opencode-2");
+        assert_eq!(third.id, "opencode-3");
+    }
+}

@@ -9,6 +9,13 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             sidecar::check_env,
             theme::get_system_theme,
+            profiles::list_categories,
+            profiles::list_profiles,
+            profiles::get_profile,
+            profiles::create_profile_from_preset,
+            profiles::save_profile,
+            profiles::apply_preset_to_profile,
+            profiles::delete_profile,
         ])
         .run(tauri::generate_context!())
         .expect("error while running sandbox-it");

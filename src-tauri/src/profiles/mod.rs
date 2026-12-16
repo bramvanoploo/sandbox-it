@@ -1,2 +1,82 @@
 pub mod presets;
 pub mod schema;
+pub mod store;
+
+use crate::sidecar::resolve_seccomp_path;
+use presets::CategoryDefinition;
+use schema::{AppCategory, AppProfile};
+use store::{CreateProfileInput, ProfileStore};
+
+#[tauri::command]
+pub fn list_categories() -> Vec<CategoryDefinition> {
+    presets::list_categories()
+}
+
+#[tauri::command]
+pub async fn list_profiles() -> Result<Vec<AppProfile>, String> {
+    tauri::async_runtime::spawn_blocking(|| ProfileStore::from_default_paths()?.list())
+        .await
+        .map_err(|err| format!("list_profiles worker panicked: {err}"))?
+}
+
+#[tauri::command]
+pub async fn get_profile(id: String) -> Result<AppProfile, String> {
+    tauri::async_runtime::spawn_blocking(move || ProfileStore::from_default_paths()?.get(&id))
+        .await
+        .map_err(|err| format!("get_profile worker panicked: {err}"))?
+}
+
+#[tauri::command]
+pub async fn create_profile_from_preset(
+    app: tauri::AppHandle,
+    input: CreateProfileInput,
+) -> Result<AppProfile, String> {
+    let seccomp = resolve_seccomp_path(&app);
+    tauri::async_runtime::spawn_blocking(move || {
+        ProfileStore::from_default_paths()?.create_from_preset(input, seccomp.as_deref())
+    })
+    .await
+    .map_err(|err| format!("create_profile_from_preset worker panicked: {err}"))?
+}
+
+#[tauri::command]
+pub async fn save_profile(
+    app: tauri::AppHandle,
+    mut profile: AppProfile,
+) -> Result<AppProfile, String> {
+    let seccomp = resolve_seccomp_path(&app);
+    tauri::async_runtime::spawn_blocking(move || {
+        ProfileStore::from_default_paths()?.save(&mut profile, seccomp.as_deref())
+    })
+    .await
+    .map_err(|err| format!("save_profile worker panicked: {err}"))?
+}
+
+#[tauri::command]
+pub async fn apply_preset_to_profile(
+    app: tauri::AppHandle,
+    id: String,
+    category: AppCategory,
+    preset_id: String,
+    keep_prompt_overrides: bool,
+) -> Result<AppProfile, String> {
+    let seccomp = resolve_seccomp_path(&app);
+    tauri::async_runtime::spawn_blocking(move || {
+        ProfileStore::from_default_paths()?.apply_preset(
+            &id,
+            category,
+            &preset_id,
+            keep_prompt_overrides,
+            seccomp.as_deref(),
+        )
+    })
+    .await
+    .map_err(|err| format!("apply_preset_to_profile worker panicked: {err}"))?
+}
+
+#[tauri::command]
+pub async fn delete_profile(id: String) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || ProfileStore::from_default_paths()?.delete(&id))
+        .await
+        .map_err(|err| format!("delete_profile worker panicked: {err}"))?
+}
