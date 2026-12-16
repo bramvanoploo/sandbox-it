@@ -123,10 +123,18 @@ pub fn remove_launcher_in_dir(
     store.save(&mut profile, seccomp)
 }
 
+#[cfg(not(target_os = "macos"))]
 fn user_applications_dir() -> Result<PathBuf, String> {
     dirs::data_local_dir()
         .map(|d| d.join("applications"))
         .ok_or_else(|| "Could not determine user applications directory".to_string())
+}
+
+#[cfg(target_os = "macos")]
+fn user_macos_applications_dir() -> Result<PathBuf, String> {
+    dirs::home_dir()
+        .map(|h| h.join("Applications"))
+        .ok_or_else(|| "Could not determine user home directory".to_string())
 }
 
 #[tauri::command]
@@ -134,10 +142,25 @@ pub async fn install_launcher(app: tauri::AppHandle, id: String) -> Result<AppPr
     let seccomp = resolve_seccomp_path(&app);
     tauri::async_runtime::spawn_blocking(move || {
         let store = ProfileStore::from_default_paths()?;
-        let apps_dir = user_applications_dir()?;
         let exe = std::env::current_exe()
             .map_err(|err| format!("Could not resolve sandbox-it executable path: {err}"))?;
-        install_launcher_in_dir(&store, &id, &apps_dir, &exe, seccomp.as_deref())
+
+        #[cfg(target_os = "macos")]
+        {
+            let apps_dir = user_macos_applications_dir()?;
+            crate::macos_launcher::install_macos_launcher_in_dir(
+                &store,
+                &id,
+                &apps_dir,
+                &exe,
+                seccomp.as_deref(),
+            )
+        }
+        #[cfg(not(target_os = "macos"))]
+        {
+            let apps_dir = user_applications_dir()?;
+            install_launcher_in_dir(&store, &id, &apps_dir, &exe, seccomp.as_deref())
+        }
     })
     .await
     .map_err(|err| format!("install_launcher worker panicked: {err}"))?
@@ -148,8 +171,22 @@ pub async fn remove_launcher(app: tauri::AppHandle, id: String) -> Result<AppPro
     let seccomp = resolve_seccomp_path(&app);
     tauri::async_runtime::spawn_blocking(move || {
         let store = ProfileStore::from_default_paths()?;
-        let apps_dir = user_applications_dir()?;
-        remove_launcher_in_dir(&store, &id, &apps_dir, seccomp.as_deref())
+
+        #[cfg(target_os = "macos")]
+        {
+            let apps_dir = user_macos_applications_dir()?;
+            crate::macos_launcher::remove_macos_launcher_in_dir(
+                &store,
+                &id,
+                &apps_dir,
+                seccomp.as_deref(),
+            )
+        }
+        #[cfg(not(target_os = "macos"))]
+        {
+            let apps_dir = user_applications_dir()?;
+            remove_launcher_in_dir(&store, &id, &apps_dir, seccomp.as_deref())
+        }
     })
     .await
     .map_err(|err| format!("remove_launcher worker panicked: {err}"))?

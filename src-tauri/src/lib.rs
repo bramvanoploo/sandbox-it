@@ -3,6 +3,7 @@ pub mod bridge;
 pub mod discovery;
 pub mod launcher;
 pub mod macos_discovery;
+pub mod macos_launcher;
 pub mod paths;
 pub mod profiles;
 pub mod sessions;
