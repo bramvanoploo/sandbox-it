@@ -6,6 +6,7 @@ dist/
 
 # Tauri / Rust build artifacts
 src-tauri/target/
+src-tauri/gen/
 
 # Compiled sidecar binaries & copied seccomp vendor artifacts
 src-tauri/binaries/srt-sidecar-*

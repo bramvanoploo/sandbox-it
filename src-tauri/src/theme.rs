@@ -39,6 +39,8 @@ fn parse_rgb_csv(raw: &str) -> Option<String> {
     let r = parts.next()??;
     let g = parts.next()??;
     let b = parts.next()??;
+    // Allow optional 4th alpha component found in some kdeglobals entries, reject 5+
+    let _alpha = parts.next();
     if parts.next().is_some() {
         return None;
     }
@@ -56,6 +58,21 @@ fn hex_is_dark(hex: &str) -> bool {
     luma < 128.0
 }
 
+pub fn resolve_palette_color_scheme(
+    background: Option<&str>,
+    portal_scheme: Option<String>,
+    gsettings_scheme: Option<String>,
+) -> String {
+    if let Some(bg) = background {
+        if normalize_hex_color(bg).is_some() {
+            return if hex_is_dark(bg) { "dark" } else { "light" }.to_string();
+        }
+    }
+    portal_scheme
+        .or(gsettings_scheme)
+        .unwrap_or_else(|| "dark".to_string())
+}
+
 pub fn parse_omarchy_colors_toml(content: &str) -> Option<(Option<String>, ThemePalette)> {
     let table: toml::Table = toml::from_str(content).ok()?;
     let get_hex = |key: &str| {
@@ -68,9 +85,19 @@ pub fn parse_omarchy_colors_toml(content: &str) -> Option<(Option<String>, Theme
     let accent = get_hex("accent").or_else(|| get_hex("color4"));
     let background = get_hex("background");
     let foreground = get_hex("foreground");
-    let card = get_hex("color0").or_else(|| background.clone());
+    let color0 = get_hex("color0");
     let border = get_hex("color8");
-    let muted = get_hex("color0");
+
+    // Only reuse ANSI color0 as card/muted surface if its dark/light polarity matches background.
+    // On light terminal themes, ANSI color0 is often near-black and would clash with dark text.
+    let safe_color0 = match (&background, &color0) {
+        (Some(bg), Some(c0)) if hex_is_dark(bg) == hex_is_dark(c0) => Some(c0.clone()),
+        (None, Some(c0)) => Some(c0.clone()),
+        _ => None,
+    };
+
+    let card = safe_color0.clone().or_else(|| background.clone());
+    let muted = safe_color0;
 
     if accent.is_none() && background.is_none() && foreground.is_none() {
         return None;
@@ -125,7 +152,7 @@ pub fn parse_kdeglobals_colors(content: &str) -> Option<(Option<String>, ThemePa
                     accent = parse_rgb_csv(val);
                 }
             }
-            ("Colors:View", "ForegroundInactive") => {
+            ("Colors:View", "BackgroundAlternate") => {
                 if border.is_none() {
                     border = parse_rgb_csv(val);
                 }
@@ -217,6 +244,52 @@ fn run_cmd_with_timeout(program: &str, args: &[&str], timeout: Duration) -> Opti
     }
 }
 
+#[cfg(not(target_os = "macos"))]
+fn query_portal_appearance(timeout: Duration) -> (Option<String>, Option<String>) {
+    let raw_scheme = run_cmd_with_timeout(
+        "gdbus",
+        &[
+            "call",
+            "--session",
+            "--dest",
+            "org.freedesktop.portal.Desktop",
+            "--object-path",
+            "/org/freedesktop/portal/desktop",
+            "--method",
+            "org.freedesktop.portal.Settings.Read",
+            "org.freedesktop.appearance",
+            "color-scheme",
+        ],
+        timeout,
+    );
+
+    // If the first portal probe failed or timed out, skip the second to avoid stacking delays.
+    let Some(scheme_out) = raw_scheme else {
+        return (None, None);
+    };
+
+    let portal_scheme = parse_portal_color_scheme(&scheme_out);
+    let portal_accent = run_cmd_with_timeout(
+        "gdbus",
+        &[
+            "call",
+            "--session",
+            "--dest",
+            "org.freedesktop.portal.Desktop",
+            "--object-path",
+            "/org/freedesktop/portal/desktop",
+            "--method",
+            "org.freedesktop.portal.Settings.Read",
+            "org.freedesktop.appearance",
+            "accent-color",
+        ],
+        timeout,
+    )
+    .and_then(|out| parse_portal_accent_color(&out));
+
+    (portal_scheme, portal_accent)
+}
+
 fn detect_system_theme() -> SystemTheme {
     #[cfg(target_os = "macos")]
     {
@@ -238,43 +311,40 @@ fn detect_system_theme() -> SystemTheme {
 
     #[cfg(not(target_os = "macos"))]
     {
-        let timeout = Duration::from_millis(800);
+        let timeout = Duration::from_millis(600);
 
-        let portal_scheme = run_cmd_with_timeout(
-            "gdbus",
-            &[
-                "call",
-                "--session",
-                "--dest",
-                "org.freedesktop.portal.Desktop",
-                "--object-path",
-                "/org/freedesktop/portal/desktop",
-                "--method",
-                "org.freedesktop.portal.Settings.Read",
-                "org.freedesktop.appearance",
-                "color-scheme",
-            ],
-            timeout,
-        )
-        .and_then(|out| parse_portal_color_scheme(&out));
+        // Fast path: check local native theme palette files first before spawning D-Bus/CLI probes.
+        if let Some(cfg_dir) = dirs::config_dir() {
+            let omarchy_path = cfg_dir.join("omarchy/current/theme/colors.toml");
+            if let Ok(content) = fs::read_to_string(&omarchy_path) {
+                if let Some((accent, palette)) = parse_omarchy_colors_toml(&content) {
+                    let scheme =
+                        resolve_palette_color_scheme(palette.background.as_deref(), None, None);
+                    return SystemTheme {
+                        color_scheme: scheme,
+                        accent_color: accent,
+                        source: "omarchy".to_string(),
+                        palette: Some(palette),
+                    };
+                }
+            }
 
-        let portal_accent = run_cmd_with_timeout(
-            "gdbus",
-            &[
-                "call",
-                "--session",
-                "--dest",
-                "org.freedesktop.portal.Desktop",
-                "--object-path",
-                "/org/freedesktop/portal/desktop",
-                "--method",
-                "org.freedesktop.portal.Settings.Read",
-                "org.freedesktop.appearance",
-                "accent-color",
-            ],
-            timeout,
-        )
-        .and_then(|out| parse_portal_accent_color(&out));
+            let kde_path = cfg_dir.join("kdeglobals");
+            if let Ok(content) = fs::read_to_string(&kde_path) {
+                if let Some((accent, palette)) = parse_kdeglobals_colors(&content) {
+                    let scheme =
+                        resolve_palette_color_scheme(palette.background.as_deref(), None, None);
+                    return SystemTheme {
+                        color_scheme: scheme,
+                        accent_color: accent,
+                        source: "kde".to_string(),
+                        palette: Some(palette),
+                    };
+                }
+            }
+        }
+
+        let (portal_scheme, portal_accent) = query_portal_appearance(timeout);
 
         let gsettings_scheme = if portal_scheme.is_none() {
             run_cmd_with_timeout(
@@ -296,50 +366,6 @@ fn detect_system_theme() -> SystemTheme {
             None
         };
 
-        if let Some(cfg_dir) = dirs::config_dir() {
-            let omarchy_path = cfg_dir.join("omarchy/current/theme/colors.toml");
-            if let Ok(content) = fs::read_to_string(&omarchy_path) {
-                if let Some((accent, palette)) = parse_omarchy_colors_toml(&content) {
-                    let scheme = portal_scheme
-                        .or(gsettings_scheme)
-                        .or_else(|| {
-                            palette
-                                .background
-                                .as_deref()
-                                .map(|bg| if hex_is_dark(bg) { "dark" } else { "light" }.into())
-                        })
-                        .unwrap_or_else(|| "dark".to_string());
-                    return SystemTheme {
-                        color_scheme: scheme,
-                        accent_color: accent.or(portal_accent),
-                        source: "omarchy".to_string(),
-                        palette: Some(palette),
-                    };
-                }
-            }
-
-            let kde_path = cfg_dir.join("kdeglobals");
-            if let Ok(content) = fs::read_to_string(&kde_path) {
-                if let Some((accent, palette)) = parse_kdeglobals_colors(&content) {
-                    let scheme = portal_scheme
-                        .or(gsettings_scheme)
-                        .or_else(|| {
-                            palette
-                                .background
-                                .as_deref()
-                                .map(|bg| if hex_is_dark(bg) { "dark" } else { "light" }.into())
-                        })
-                        .unwrap_or_else(|| "dark".to_string());
-                    return SystemTheme {
-                        color_scheme: scheme,
-                        accent_color: accent.or(portal_accent),
-                        source: "kde".to_string(),
-                        palette: Some(palette),
-                    };
-                }
-            }
-        }
-
         let source = if portal_scheme.is_some() || portal_accent.is_some() {
             "xdg-portal"
         } else if gsettings_scheme.is_some() {
@@ -349,9 +375,7 @@ fn detect_system_theme() -> SystemTheme {
         };
 
         SystemTheme {
-            color_scheme: portal_scheme
-                .or(gsettings_scheme)
-                .unwrap_or_else(|| "dark".to_string()),
+            color_scheme: resolve_palette_color_scheme(None, portal_scheme, gsettings_scheme),
             accent_color: portal_accent,
             source: source.to_string(),
             palette: None,
@@ -437,6 +461,47 @@ BackgroundAlternate=49,54,59
         assert_eq!(
             parse_portal_accent_color("(<<(0.23137255, 0.50980392, 0.96470588)>>,)"),
             Some("#3b82f6".to_string())
+        );
+    }
+
+    #[test]
+    fn test_omarchy_dark_background_beats_gsettings_default_scheme() {
+        let scheme = resolve_palette_color_scheme(
+            Some("#1a1b26"),
+            None,
+            Some("light".to_string()),
+        );
+        assert_eq!(scheme, "dark");
+
+        let light_scheme = resolve_palette_color_scheme(
+            Some("#fafafa"),
+            Some("dark".to_string()),
+            None,
+        );
+        assert_eq!(light_scheme, "light");
+    }
+
+    #[test]
+    fn test_omarchy_light_theme_does_not_use_dark_color0_as_card() {
+        let sample = r##"
+accent = "#2563eb"
+background = "#fafafa"
+foreground = "#18181b"
+color0 = "#15161e"
+color8 = "#71717a"
+"##;
+        let (_accent, palette) =
+            parse_omarchy_colors_toml(sample).expect("light colors.toml should parse");
+        assert_eq!(palette.background.as_deref(), Some("#fafafa"));
+        assert_ne!(
+            palette.card.as_deref(),
+            Some("#15161e"),
+            "dark ANSI color0 must not be used as card surface on a light theme"
+        );
+        assert_ne!(
+            palette.muted.as_deref(),
+            Some("#15161e"),
+            "dark ANSI color0 must not be used as muted surface on a light theme"
         );
     }
 }

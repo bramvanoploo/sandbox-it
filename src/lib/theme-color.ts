@@ -12,17 +12,24 @@ function srgbToLinear(channel: number): number {
   return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
 }
 
+function relativeLuminance(hex: string): number {
+  const r = Number.parseInt(hex.slice(1, 3), 16);
+  const g = Number.parseInt(hex.slice(3, 5), 16);
+  const b = Number.parseInt(hex.slice(5, 7), 16);
+  return 0.2126 * srgbToLinear(r) + 0.7152 * srgbToLinear(g) + 0.0722 * srgbToLinear(b);
+}
+
+export function isDarkHexColor(hex: string): boolean {
+  const normalized = normalizeHexColor(hex);
+  if (!normalized) return true;
+  return relativeLuminance(normalized) < 0.2;
+}
+
 export function contrastForeground(hex: string): '#000000' | '#ffffff' {
   const normalized = normalizeHexColor(hex);
   if (!normalized) return '#ffffff';
 
-  const r = Number.parseInt(normalized.slice(1, 3), 16);
-  const g = Number.parseInt(normalized.slice(3, 5), 16);
-  const b = Number.parseInt(normalized.slice(5, 7), 16);
-
-  // WCAG 2.1 relative luminance; pick whichever of black/white yields higher contrast ratio
-  const luminance =
-    0.2126 * srgbToLinear(r) + 0.7152 * srgbToLinear(g) + 0.0722 * srgbToLinear(b);
+  const luminance = relativeLuminance(normalized);
   const contrastWithWhite = (1.0 + 0.05) / (luminance + 0.05);
   const contrastWithBlack = (luminance + 0.05) / (0.0 + 0.05);
 

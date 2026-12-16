@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { contrastForeground, normalizeHexColor } from './theme-color';
+import { contrastForeground, isDarkHexColor, normalizeHexColor } from './theme-color';
 
 describe('normalizeHexColor', () => {
   it('accepts valid 6-digit hex colors and normalizes lowercase', () => {
@@ -27,5 +27,14 @@ describe('contrastForeground', () => {
     expect(contrastForeground('#2563eb')).toBe('#ffffff'); // blue
     expect(contrastForeground('#1e1b4b')).toBe('#ffffff'); // deep indigo
     expect(contrastForeground('#000000')).toBe('#ffffff');
+  });
+});
+
+describe('isDarkHexColor', () => {
+  it('detects dark vs light background hex polarity accurately', () => {
+    expect(isDarkHexColor('#1a1b26')).toBe(true);
+    expect(isDarkHexColor('#232629')).toBe(true);
+    expect(isDarkHexColor('#fafafa')).toBe(false);
+    expect(isDarkHexColor('#eff1f5')).toBe(false);
   });
 });

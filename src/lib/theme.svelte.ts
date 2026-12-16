@@ -1,6 +1,6 @@
 import { invoke } from '@tauri-apps/api/core';
 import type { SystemTheme, ThemeMode } from './types/sandbox';
-import { contrastForeground, normalizeHexColor } from './theme-color';
+import { contrastForeground, isDarkHexColor, normalizeHexColor } from './theme-color';
 
 const STORAGE_KEY = 'sandbox-it.theme-mode';
 
@@ -18,19 +18,25 @@ const OVERRIDE_VARS = [
   '--input',
   '--muted',
   '--secondary',
+  '--secondary-foreground',
   '--accent',
+  '--accent-foreground',
 ] as const;
 
 function readStoredMode(): ThemeMode {
   if (typeof window === 'undefined') return 'system-full';
-  const saved = window.localStorage.getItem(STORAGE_KEY);
-  if (
-    saved === 'system-full' ||
-    saved === 'system-accent' ||
-    saved === 'light' ||
-    saved === 'dark'
-  ) {
-    return saved;
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (
+      saved === 'system-full' ||
+      saved === 'system-accent' ||
+      saved === 'light' ||
+      saved === 'dark'
+    ) {
+      return saved;
+    }
+  } catch {
+    // Ignore storage access failures in restricted webviews
   }
   return 'system-full';
 }
@@ -54,6 +60,10 @@ class ThemeStore {
   get effectiveScheme(): 'light' | 'dark' {
     if (this.mode === 'light' || this.mode === 'dark') {
       return this.mode;
+    }
+    if (this.mode === 'system-full') {
+      const bg = normalizeHexColor(this.systemTheme?.palette?.background);
+      if (bg) return isDarkHexColor(bg) ? 'dark' : 'light';
     }
     return this.systemTheme?.colorScheme ?? (this.prefersDark ? 'dark' : 'light');
   }
@@ -96,7 +106,11 @@ class ThemeStore {
   setMode(next: ThemeMode) {
     this.mode = next;
     if (typeof window !== 'undefined') {
-      window.localStorage.setItem(STORAGE_KEY, next);
+      try {
+        window.localStorage.setItem(STORAGE_KEY, next);
+      } catch {
+        // Ignore storage failures
+      }
     }
     this.apply();
   }
@@ -137,15 +151,23 @@ class ThemeStore {
       if (card) {
         root.style.setProperty('--card', card);
         root.style.setProperty('--popover', card);
+        if (!fg) {
+          const cardFg = contrastForeground(card);
+          root.style.setProperty('--card-foreground', cardFg);
+          root.style.setProperty('--popover-foreground', cardFg);
+        }
       }
       if (border) {
         root.style.setProperty('--border', border);
         root.style.setProperty('--input', border);
       }
       if (muted) {
+        const mutedFg = contrastForeground(muted);
         root.style.setProperty('--muted', muted);
         root.style.setProperty('--secondary', muted);
+        root.style.setProperty('--secondary-foreground', mutedFg);
         root.style.setProperty('--accent', muted);
+        root.style.setProperty('--accent-foreground', mutedFg);
       }
     }
   }
