@@ -1,0 +1,824 @@
+use serde::Serialize;
+
+use super::schema::{
+    AppCategory, AppType, CapabilitiesConfig, FilesystemConfig, NetworkConfig, ProtectionLevel,
+    SandboxRuntimeConfig,
+};
+
+#[derive(Debug, Clone, Serialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct PresetDefinition {
+    pub id: String,
+    pub label: String,
+    pub summary: String,
+    pub protection_level: ProtectionLevel,
+    pub recommended: bool,
+}
+
+#[derive(Debug, Clone, Serialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct CategoryDefinition {
+    pub id: AppCategory,
+    pub label: String,
+    pub description: String,
+    pub default_app_type: AppType,
+    pub folder_prompt_label: String,
+    pub default_folders: Vec<String>,
+    pub presets: Vec<PresetDefinition>,
+}
+
+const BASELINE_DENY_READ: &[&str] = &[
+    "~/.ssh",
+    "~/.aws",
+    "~/.gnupg",
+    "~/.config/gcloud",
+    "~/.kube",
+];
+const BASELINE_DENY_WRITE: &[&str] = &[".env"];
+
+fn preset(
+    id: &str,
+    label: &str,
+    summary: &str,
+    protection_level: ProtectionLevel,
+    recommended: bool,
+) -> PresetDefinition {
+    PresetDefinition {
+        id: id.to_string(),
+        label: label.to_string(),
+        summary: summary.to_string(),
+        protection_level,
+        recommended,
+    }
+}
+
+fn push_unique(list: &mut Vec<String>, item: &str) {
+    let trimmed = item.trim();
+    if !trimmed.is_empty() && !list.iter().any(|existing| existing == trimmed) {
+        list.push(trimmed.to_string());
+    }
+}
+
+fn base_filesystem(primary_folders: &[&str], include_primary: bool) -> FilesystemConfig {
+    let mut allow_write = Vec::new();
+    if include_primary {
+        for folder in primary_folders {
+            push_unique(&mut allow_write, folder);
+        }
+    }
+    push_unique(&mut allow_write, "/tmp");
+
+    FilesystemConfig {
+        disabled: None,
+        deny_read: BASELINE_DENY_READ.iter().map(|s| (*s).to_string()).collect(),
+        allow_read: None,
+        allow_write,
+        deny_write: BASELINE_DENY_WRITE.iter().map(|s| (*s).to_string()).collect(),
+        allow_devices: None,
+    }
+}
+
+fn open_internet_network() -> NetworkConfig {
+    NetworkConfig {
+        disabled: Some(true),
+        allowed_domains: vec![],
+        denied_domains: vec![],
+        ..Default::default()
+    }
+}
+
+fn offline_network() -> NetworkConfig {
+    NetworkConfig {
+        disabled: None,
+        allowed_domains: vec![],
+        denied_domains: vec![],
+        ..Default::default()
+    }
+}
+
+fn allowlist_network(domains: &[&str], allow_local_binding: Option<bool>) -> NetworkConfig {
+    NetworkConfig {
+        disabled: None,
+        allowed_domains: domains.iter().map(|d| (*d).to_string()).collect(),
+        denied_domains: vec![],
+        allow_local_binding,
+        ..Default::default()
+    }
+}
+
+pub fn list_categories() -> Vec<CategoryDefinition> {
+    vec![
+        CategoryDefinition {
+            id: AppCategory::AiAgent,
+            label: "AI Agent / Coding Assistant".to_string(),
+            description: "Terminal AI assistants and coding harnesses working inside a project folder.".to_string(),
+            default_app_type: AppType::Tui,
+            folder_prompt_label: "Project / Workspace folder".to_string(),
+            default_folders: vec!["~/Projects".to_string()],
+            presets: vec![
+                preset(
+                    "project-only",
+                    "Project Only",
+                    "Can edit your chosen project folder and talk to major AI APIs; protects SSH & cloud keys.",
+                    ProtectionLevel::Strict,
+                    true,
+                ),
+                preset(
+                    "local-offline",
+                    "Local / Offline AI",
+                    "Can edit your chosen project folder and connect only to local model servers on localhost.",
+                    ProtectionLevel::Strict,
+                    false,
+                ),
+                preset(
+                    "full-dev",
+                    "Full Dev Environment",
+                    "Can edit your project folder and reach AI APIs plus npm, PyPI, crates.io, and GitHub.",
+                    ProtectionLevel::Balanced,
+                    false,
+                ),
+            ],
+        },
+        CategoryDefinition {
+            id: AppCategory::WebBrowser,
+            label: "Web Browser".to_string(),
+            description: "Desktop browsers isolated from personal files and credentials.".to_string(),
+            default_app_type: AppType::Gui,
+            folder_prompt_label: "Downloads folder".to_string(),
+            default_folders: vec!["~/Downloads".to_string()],
+            presets: vec![
+                preset(
+                    "safe-browsing",
+                    "Safe Browsing",
+                    "Full web access and Downloads folder; blocks personal home folders, mic, and camera.",
+                    ProtectionLevel::Balanced,
+                    true,
+                ),
+                preset(
+                    "meetings-ready",
+                    "Meetings & Calls Ready",
+                    "Same file protection as Safe Browsing, plus microphone and webcam access for calls.",
+                    ProtectionLevel::Open,
+                    false,
+                ),
+            ],
+        },
+        CategoryDefinition {
+            id: AppCategory::AudioProduction,
+            label: "Audio / Music Production".to_string(),
+            description: "DAWs and audio tools — audio input and output hardware always stay enabled.".to_string(),
+            default_app_type: AppType::Gui,
+            folder_prompt_label: "Audio / Music projects folder".to_string(),
+            default_folders: vec!["~/Music".to_string()],
+            presets: vec![
+                preset(
+                    "offline-studio",
+                    "Offline Studio",
+                    "Full mic and speaker access plus your Music folder, with no internet access.",
+                    ProtectionLevel::Strict,
+                    true,
+                ),
+                preset(
+                    "connected-studio",
+                    "Connected Studio",
+                    "Full mic and speaker access, Music folder, and internet for plugins and updates.",
+                    ProtectionLevel::Balanced,
+                    false,
+                ),
+            ],
+        },
+        CategoryDefinition {
+            id: AppCategory::VideoCreative,
+            label: "Video / Creative Studio".to_string(),
+            description: "Video editors, OBS, Blender, and graphics apps needing GPU, camera, and mic.".to_string(),
+            default_app_type: AppType::Gui,
+            folder_prompt_label: "Media / Project folder".to_string(),
+            default_folders: vec!["~/Videos".to_string(), "~/Pictures".to_string()],
+            presets: vec![
+                preset(
+                    "offline-studio",
+                    "Offline Studio",
+                    "Full GPU, camera, mic, and media folders, with no internet access.",
+                    ProtectionLevel::Strict,
+                    true,
+                ),
+                preset(
+                    "streaming-cloud",
+                    "Streaming & Cloud",
+                    "Full GPU, camera, mic, media folders, and open internet for streaming or uploads.",
+                    ProtectionLevel::Balanced,
+                    false,
+                ),
+            ],
+        },
+        CategoryDefinition {
+            id: AppCategory::ProductivityChat,
+            label: "Productivity, Chat & Office".to_string(),
+            description: "Note apps, office suites, and messaging apps.".to_string(),
+            default_app_type: AppType::Gui,
+            folder_prompt_label: "Documents / Vault folder".to_string(),
+            default_folders: vec!["~/Documents".to_string()],
+            presets: vec![
+                preset(
+                    "documents-offline",
+                    "Documents Only (Offline)",
+                    "Can read and edit your chosen Documents folder with no internet, mic, or camera.",
+                    ProtectionLevel::Strict,
+                    false,
+                ),
+                preset(
+                    "connected-app",
+                    "Connected App",
+                    "Can access your chosen folder, Downloads, and the internet; no mic or camera.",
+                    ProtectionLevel::Balanced,
+                    true,
+                ),
+                preset(
+                    "calls-ready",
+                    "Calls & Screen Share Ready",
+                    "Connected App plus microphone and camera for voice or video meetings.",
+                    ProtectionLevel::Open,
+                    false,
+                ),
+            ],
+        },
+        CategoryDefinition {
+            id: AppCategory::CliTool,
+            label: "Command-Line Tool / Script".to_string(),
+            description: "Terminal utilities and scripts without GUI, audio, camera, or GPU hardware.".to_string(),
+            default_app_type: AppType::Cli,
+            folder_prompt_label: "Working folder".to_string(),
+            default_folders: vec!["~/Projects".to_string()],
+            presets: vec![
+                preset(
+                    "offline-readonly",
+                    "Offline Read-Only",
+                    "Can read files and write only to /tmp, with no internet access.",
+                    ProtectionLevel::Strict,
+                    true,
+                ),
+                preset(
+                    "offline-readwrite",
+                    "Offline Read / Write",
+                    "Can read and edit your chosen working folder and /tmp, with no internet access.",
+                    ProtectionLevel::Strict,
+                    false,
+                ),
+                preset(
+                    "connected-tool",
+                    "Connected Tool",
+                    "Can read and edit your chosen working folder and reach the internet.",
+                    ProtectionLevel::Balanced,
+                    false,
+                ),
+            ],
+        },
+        CategoryDefinition {
+            id: AppCategory::BackgroundService,
+            label: "Background Service / MCP Server".to_string(),
+            description: "Headless background tools and local MCP servers with no display or hardware access.".to_string(),
+            default_app_type: AppType::Cli,
+            folder_prompt_label: "Data / Working folder".to_string(),
+            default_folders: vec!["~/Projects".to_string()],
+            presets: vec![
+                preset(
+                    "localhost-only",
+                    "Localhost Only",
+                    "Can access its working folder and bind or talk on localhost only; no internet.",
+                    ProtectionLevel::Strict,
+                    true,
+                ),
+                preset(
+                    "api-connected",
+                    "API Connected",
+                    "Localhost access plus specific API domains you add under Permissions.",
+                    ProtectionLevel::Balanced,
+                    false,
+                ),
+            ],
+        },
+    ]
+}
+
+fn resolved_folder<'a>(working_dir: Option<&'a str>, fallback: &'a str) -> &'a str {
+    match working_dir {
+        Some(dir) if !dir.trim().is_empty() => dir.trim(),
+        _ => fallback,
+    }
+}
+
+pub fn build_preset_sandbox(
+    category: AppCategory,
+    preset_id: &str,
+    working_dir: Option<&str>,
+) -> Result<SandboxRuntimeConfig, String> {
+    match (category, preset_id) {
+        (AppCategory::AiAgent, "project-only") => {
+            let folder = resolved_folder(working_dir, "~/Projects");
+            Ok(SandboxRuntimeConfig {
+                capabilities: Some(CapabilitiesConfig {
+                    pty: true,
+                    ..Default::default()
+                }),
+                network: allowlist_network(
+                    &[
+                        "api.anthropic.com:443",
+                        "api.openai.com:443",
+                        "generativelanguage.googleapis.com:443",
+                    ],
+                    None,
+                ),
+                filesystem: base_filesystem(&[folder], true),
+                credentials: None,
+                seccomp: None,
+            })
+        }
+        (AppCategory::AiAgent, "local-offline") => {
+            let folder = resolved_folder(working_dir, "~/Projects");
+            Ok(SandboxRuntimeConfig {
+                capabilities: Some(CapabilitiesConfig {
+                    pty: true,
+                    ..Default::default()
+                }),
+                network: allowlist_network(
+                    &["localhost:11434", "127.0.0.1:1234", "localhost:8080"],
+                    None,
+                ),
+                filesystem: base_filesystem(&[folder], true),
+                credentials: None,
+                seccomp: None,
+            })
+        }
+        (AppCategory::AiAgent, "full-dev") => {
+            let folder = resolved_folder(working_dir, "~/Projects");
+            Ok(SandboxRuntimeConfig {
+                capabilities: Some(CapabilitiesConfig {
+                    pty: true,
+                    ..Default::default()
+                }),
+                network: allowlist_network(
+                    &[
+                        "api.anthropic.com:443",
+                        "api.openai.com:443",
+                        "generativelanguage.googleapis.com:443",
+                        "registry.npmjs.org:443",
+                        "pypi.org:443",
+                        "crates.io:443",
+                        "github.com:443",
+                    ],
+                    None,
+                ),
+                filesystem: base_filesystem(&[folder], true),
+                credentials: None,
+                seccomp: None,
+            })
+        }
+
+        (AppCategory::WebBrowser, "safe-browsing") => {
+            let folder = resolved_folder(working_dir, "~/Downloads");
+            Ok(SandboxRuntimeConfig {
+                capabilities: Some(CapabilitiesConfig {
+                    display: true,
+                    gpu: true,
+                    audio_playback: true,
+                    desktop_portals: true,
+                    clipboard: true,
+                    ..Default::default()
+                }),
+                network: open_internet_network(),
+                filesystem: base_filesystem(&[folder], true),
+                credentials: None,
+                seccomp: None,
+            })
+        }
+        (AppCategory::WebBrowser, "meetings-ready") => {
+            let folder = resolved_folder(working_dir, "~/Downloads");
+            Ok(SandboxRuntimeConfig {
+                capabilities: Some(CapabilitiesConfig {
+                    display: true,
+                    gpu: true,
+                    audio_playback: true,
+                    audio_capture: true,
+                    video_capture: true,
+                    desktop_portals: true,
+                    clipboard: true,
+                    ..Default::default()
+                }),
+                network: open_internet_network(),
+                filesystem: base_filesystem(&[folder], true),
+                credentials: None,
+                seccomp: None,
+            })
+        }
+
+        (AppCategory::AudioProduction, "offline-studio") => {
+            let folder = resolved_folder(working_dir, "~/Music");
+            Ok(SandboxRuntimeConfig {
+                capabilities: Some(CapabilitiesConfig {
+                    display: true,
+                    gpu: true,
+                    audio_playback: true,
+                    audio_capture: true,
+                    desktop_portals: true,
+                    ..Default::default()
+                }),
+                network: offline_network(),
+                filesystem: base_filesystem(&[folder], true),
+                credentials: None,
+                seccomp: None,
+            })
+        }
+        (AppCategory::AudioProduction, "connected-studio") => {
+            let folder = resolved_folder(working_dir, "~/Music");
+            Ok(SandboxRuntimeConfig {
+                capabilities: Some(CapabilitiesConfig {
+                    display: true,
+                    gpu: true,
+                    audio_playback: true,
+                    audio_capture: true,
+                    desktop_portals: true,
+                    ..Default::default()
+                }),
+                network: open_internet_network(),
+                filesystem: base_filesystem(&[folder], true),
+                credentials: None,
+                seccomp: None,
+            })
+        }
+
+        (AppCategory::VideoCreative, "offline-studio") => {
+            let fs = match working_dir {
+                Some(dir) if !dir.trim().is_empty() => base_filesystem(&[dir.trim()], true),
+                _ => base_filesystem(&["~/Videos", "~/Pictures"], true),
+            };
+            Ok(SandboxRuntimeConfig {
+                capabilities: Some(CapabilitiesConfig {
+                    display: true,
+                    gpu: true,
+                    audio_playback: true,
+                    audio_capture: true,
+                    video_capture: true,
+                    desktop_portals: true,
+                    ..Default::default()
+                }),
+                network: offline_network(),
+                filesystem: fs,
+                credentials: None,
+                seccomp: None,
+            })
+        }
+        (AppCategory::VideoCreative, "streaming-cloud") => {
+            let fs = match working_dir {
+                Some(dir) if !dir.trim().is_empty() => base_filesystem(&[dir.trim()], true),
+                _ => base_filesystem(&["~/Videos", "~/Pictures"], true),
+            };
+            Ok(SandboxRuntimeConfig {
+                capabilities: Some(CapabilitiesConfig {
+                    display: true,
+                    gpu: true,
+                    audio_playback: true,
+                    audio_capture: true,
+                    video_capture: true,
+                    desktop_portals: true,
+                    ..Default::default()
+                }),
+                network: open_internet_network(),
+                filesystem: fs,
+                credentials: None,
+                seccomp: None,
+            })
+        }
+
+        (AppCategory::ProductivityChat, "documents-offline") => {
+            let folder = resolved_folder(working_dir, "~/Documents");
+            Ok(SandboxRuntimeConfig {
+                capabilities: Some(CapabilitiesConfig {
+                    display: true,
+                    gpu: true,
+                    audio_playback: true,
+                    desktop_portals: true,
+                    clipboard: true,
+                    ..Default::default()
+                }),
+                network: offline_network(),
+                filesystem: base_filesystem(&[folder], true),
+                credentials: None,
+                seccomp: None,
+            })
+        }
+        (AppCategory::ProductivityChat, "connected-app") => {
+            let folder = resolved_folder(working_dir, "~/Documents");
+            Ok(SandboxRuntimeConfig {
+                capabilities: Some(CapabilitiesConfig {
+                    display: true,
+                    gpu: true,
+                    audio_playback: true,
+                    desktop_portals: true,
+                    clipboard: true,
+                    ..Default::default()
+                }),
+                network: open_internet_network(),
+                filesystem: base_filesystem(&[folder, "~/Downloads"], true),
+                credentials: None,
+                seccomp: None,
+            })
+        }
+        (AppCategory::ProductivityChat, "calls-ready") => {
+            let folder = resolved_folder(working_dir, "~/Documents");
+            Ok(SandboxRuntimeConfig {
+                capabilities: Some(CapabilitiesConfig {
+                    display: true,
+                    gpu: true,
+                    audio_playback: true,
+                    audio_capture: true,
+                    video_capture: true,
+                    desktop_portals: true,
+                    clipboard: true,
+                    ..Default::default()
+                }),
+                network: open_internet_network(),
+                filesystem: base_filesystem(&[folder, "~/Downloads"], true),
+                credentials: None,
+                seccomp: None,
+            })
+        }
+
+        (AppCategory::CliTool, "offline-readonly") => Ok(SandboxRuntimeConfig {
+            capabilities: Some(CapabilitiesConfig {
+                pty: true,
+                ..Default::default()
+            }),
+            network: offline_network(),
+            filesystem: base_filesystem(&[], false),
+            credentials: None,
+            seccomp: None,
+        }),
+        (AppCategory::CliTool, "offline-readwrite") => {
+            let folder = resolved_folder(working_dir, "~/Projects");
+            Ok(SandboxRuntimeConfig {
+                capabilities: Some(CapabilitiesConfig {
+                    pty: true,
+                    ..Default::default()
+                }),
+                network: offline_network(),
+                filesystem: base_filesystem(&[folder], true),
+                credentials: None,
+                seccomp: None,
+            })
+        }
+        (AppCategory::CliTool, "connected-tool") => {
+            let folder = resolved_folder(working_dir, "~/Projects");
+            Ok(SandboxRuntimeConfig {
+                capabilities: Some(CapabilitiesConfig {
+                    pty: true,
+                    ..Default::default()
+                }),
+                network: open_internet_network(),
+                filesystem: base_filesystem(&[folder], true),
+                credentials: None,
+                seccomp: None,
+            })
+        }
+
+        (AppCategory::BackgroundService, "localhost-only") => {
+            let folder = resolved_folder(working_dir, "~/Projects");
+            Ok(SandboxRuntimeConfig {
+                capabilities: Some(CapabilitiesConfig::default()),
+                network: allowlist_network(&["localhost", "127.0.0.1"], Some(true)),
+                filesystem: base_filesystem(&[folder], true),
+                credentials: None,
+                seccomp: None,
+            })
+        }
+        (AppCategory::BackgroundService, "api-connected") => {
+            let folder = resolved_folder(working_dir, "~/Projects");
+            Ok(SandboxRuntimeConfig {
+                capabilities: Some(CapabilitiesConfig::default()),
+                network: allowlist_network(&["localhost", "127.0.0.1"], Some(true)),
+                filesystem: base_filesystem(&[folder], true),
+                credentials: None,
+                seccomp: None,
+            })
+        }
+
+        _ => Err(format!(
+            "Unknown preset '{preset_id}' for category '{category:?}'"
+        )),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::fs;
+    use std::path::PathBuf;
+    use std::process::Command;
+    use std::time::{SystemTime, UNIX_EPOCH};
+
+    const UNIVERSAL_DENY_READ: &[&str] = &[
+        "~/.ssh",
+        "~/.aws",
+        "~/.gnupg",
+        "~/.config/gcloud",
+        "~/.kube",
+    ];
+
+    fn all_presets_for(cat: AppCategory) -> Vec<PresetDefinition> {
+        list_categories()
+            .into_iter()
+            .find(|c| c.id == cat)
+            .expect("category should exist")
+            .presets
+    }
+
+    #[test]
+    fn test_all_seven_categories_have_valid_presets() {
+        let categories = list_categories();
+        assert_eq!(categories.len(), 7);
+
+        let mut total_presets = 0;
+        for cat in &categories {
+            assert!(
+                (2..=3).contains(&cat.presets.len()),
+                "category {:?} must have 2-3 presets",
+                cat.id
+            );
+            let rec_count = cat.presets.iter().filter(|p| p.recommended).count();
+            assert_eq!(
+                rec_count, 1,
+                "category {:?} must have exactly 1 recommended preset",
+                cat.id
+            );
+            for preset in &cat.presets {
+                let cfg = build_preset_sandbox(cat.id, &preset.id, Some("~/CustomDir"))
+                    .expect("preset build should succeed");
+                assert!(cfg.capabilities.is_some());
+                total_presets += 1;
+            }
+        }
+        assert_eq!(total_presets, 17);
+    }
+
+    #[test]
+    fn test_audio_production_never_blocks_audio_hardware() {
+        for preset in all_presets_for(AppCategory::AudioProduction) {
+            let cfg = build_preset_sandbox(AppCategory::AudioProduction, &preset.id, None)
+                .expect("audio preset should build");
+            let caps = cfg.capabilities.expect("capabilities required");
+            assert!(
+                caps.audio_playback,
+                "audioPlayback must stay enabled in {}",
+                preset.id
+            );
+            assert!(
+                caps.audio_capture,
+                "audioCapture must stay enabled in {}",
+                preset.id
+            );
+        }
+    }
+
+    #[test]
+    fn test_cli_tool_disables_all_gui_and_media_hardware() {
+        for preset in all_presets_for(AppCategory::CliTool) {
+            let cfg = build_preset_sandbox(AppCategory::CliTool, &preset.id, None)
+                .expect("cli preset should build");
+            let caps = cfg.capabilities.expect("capabilities required");
+            assert!(caps.pty);
+            assert!(!caps.display);
+            assert!(!caps.gpu);
+            assert!(!caps.audio_playback);
+            assert!(!caps.audio_capture);
+            assert!(!caps.video_capture);
+            assert!(!caps.desktop_portals);
+            assert!(!caps.clipboard);
+        }
+    }
+
+    #[test]
+    fn test_background_service_disables_all_capabilities() {
+        for preset in all_presets_for(AppCategory::BackgroundService) {
+            let cfg =
+                build_preset_sandbox(AppCategory::BackgroundService, &preset.id, None)
+                    .expect("service preset should build");
+            let caps = cfg.capabilities.expect("capabilities required");
+            assert_eq!(caps, CapabilitiesConfig::default());
+        }
+    }
+
+    #[test]
+    fn test_universal_credential_guardrails_present_on_all_presets() {
+        for cat in list_categories() {
+            for preset in cat.presets {
+                let cfg = build_preset_sandbox(cat.id, &preset.id, None).unwrap();
+                for path in UNIVERSAL_DENY_READ {
+                    assert!(
+                        cfg.filesystem.deny_read.iter().any(|p| p == path),
+                        "missing {path} in denyRead for {:?}/{}",
+                        cat.id,
+                        preset.id
+                    );
+                }
+                assert!(
+                    cfg.filesystem.deny_write.iter().any(|p| p == ".env"),
+                    "missing .env in denyWrite for {:?}/{}",
+                    cat.id,
+                    preset.id
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn test_open_internet_presets_use_network_disabled_true() {
+        let open_internet_cases = [
+            (AppCategory::WebBrowser, "safe-browsing"),
+            (AppCategory::WebBrowser, "meetings-ready"),
+            (AppCategory::AudioProduction, "connected-studio"),
+            (AppCategory::VideoCreative, "streaming-cloud"),
+            (AppCategory::ProductivityChat, "connected-app"),
+            (AppCategory::ProductivityChat, "calls-ready"),
+            (AppCategory::CliTool, "connected-tool"),
+        ];
+
+        for (cat, preset_id) in open_internet_cases {
+            let cfg = build_preset_sandbox(cat, preset_id, None).unwrap();
+            assert_eq!(
+                cfg.network.disabled,
+                Some(true),
+                "{cat:?}/{preset_id} must use network.disabled = true"
+            );
+            assert!(cfg.network.allowed_domains.is_empty());
+        }
+
+        for cat in list_categories() {
+            for preset in cat.presets {
+                let cfg = build_preset_sandbox(cat.id, &preset.id, None).unwrap();
+                assert!(
+                    !cfg.network
+                        .allowed_domains
+                        .iter()
+                        .any(|d| d == "*" || d.starts_with("*:")),
+                    "invalid wildcard in {:?}/{}",
+                    cat.id,
+                    preset.id
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn test_unknown_preset_returns_error() {
+        assert!(build_preset_sandbox(AppCategory::AiAgent, "nonexistent", None).is_err());
+    }
+
+    #[test]
+    fn test_all_presets_pass_live_srt_sidecar_strict_schema() {
+        let triple = env!("TAURI_ENV_TARGET_TRIPLE");
+        let manifest_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+        let sidecar = manifest_dir
+            .join("binaries")
+            .join(format!("srt-sidecar-{triple}"));
+
+        // Only run live sidecar check when compiled binary (not 0-byte stub) is present
+        let is_real_binary = fs::metadata(&sidecar).map(|m| m.len() > 1024).unwrap_or(false);
+        assert!(
+            is_real_binary,
+            "compiled srt-sidecar expected at {} (run ./scripts/build-sidecar.sh)",
+            sidecar.display()
+        );
+
+        let unique = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let tmp_dir = std::env::temp_dir().join(format!("sandbox-it-presets-zod-{unique}"));
+        fs::create_dir_all(&tmp_dir).unwrap();
+
+        for cat in list_categories() {
+            for preset in cat.presets {
+                let cfg = build_preset_sandbox(cat.id, &preset.id, Some("~/Projects")).unwrap();
+                let settings_path = tmp_dir.join(format!("{}.json", preset.id));
+                let json = serde_json::to_vec(&cfg).unwrap();
+                fs::write(&settings_path, json).unwrap();
+
+                let output = Command::new(&sidecar)
+                    .arg("--check-env")
+                    .arg("--settings")
+                    .arg(&settings_path)
+                    .output()
+                    .expect("srt-sidecar should execute");
+
+                assert!(
+                    output.status.success(),
+                    "srt-sidecar rejected {:?}/{}: stderr={}",
+                    cat.id,
+                    preset.id,
+                    String::from_utf8_lossy(&output.stderr)
+                );
+            }
+        }
+
+        let _ = fs::remove_dir_all(&tmp_dir);
+    }
+}
