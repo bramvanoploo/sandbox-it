@@ -1,3 +1,4 @@
+pub mod activity;
 pub mod discovery;
 pub mod launcher;
 pub mod paths;
