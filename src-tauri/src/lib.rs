@@ -1,15 +1,26 @@
 pub mod activity;
+pub mod bridge;
 pub mod discovery;
 pub mod launcher;
 pub mod paths;
 pub mod profiles;
+pub mod sessions;
 pub mod sidecar;
 pub mod theme;
+pub mod tray;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
+        .manage(sessions::SessionManager::default())
+        .setup(|app| {
+            bridge::start_daemon_socket_server(app.handle().clone());
+            if let Err(err) = tray::init_tray(app.handle()) {
+                eprintln!("sandbox-it tray init warning: {err}");
+            }
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
             sidecar::check_env,
             theme::get_system_theme,
@@ -24,6 +35,16 @@ pub fn run() {
             discovery::autocomplete_command,
             launcher::install_launcher,
             launcher::remove_launcher,
+            sessions::launch_app,
+            sessions::stop_app,
+            sessions::restart_with_preset,
+            sessions::restart_unprotected,
+            sessions::list_sessions,
+            sessions::list_activity,
+            sessions::clear_activity,
+            sessions::list_pending_asks,
+            sessions::respond_to_ask,
+            sessions::allow_blocked_domain,
         ])
         .run(tauri::generate_context!())
         .expect("error while running sandbox-it");

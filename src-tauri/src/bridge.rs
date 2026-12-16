@@ -1,0 +1,338 @@
+use serde::{Deserialize, Serialize};
+use std::fs::{self, File};
+use std::io::{BufRead, BufReader, Write};
+use std::path::Path;
+use std::process::{Child, Command};
+use std::sync::mpsc;
+use tauri::{AppHandle, Manager};
+
+#[cfg(unix)]
+use std::os::unix::fs::PermissionsExt;
+#[cfg(unix)]
+use std::os::unix::io::{FromRawFd, RawFd};
+#[cfg(unix)]
+use std::os::unix::net::{UnixListener, UnixStream};
+#[cfg(unix)]
+use std::os::unix::process::CommandExt;
+
+use crate::profiles::store::ProfileStore;
+use crate::sessions::{build_sidecar_args, expand_tilde_working_dir, SessionManager};
+use crate::sidecar::resolve_sidecar_path_headless;
+
+#[derive(Debug, Serialize, Deserialize)]
+#[serde(tag = "type", rename_all = "snake_case")]
+enum BridgeClientMsg {
+    Hello {
+        #[serde(rename = "profileId")]
+        profile_id: String,
+        pid: u32,
+    },
+    SidecarEvent {
+        line: String,
+    },
+}
+
+#[derive(Debug, Serialize, Deserialize)]
+#[serde(tag = "type", rename_all = "snake_case")]
+enum BridgeServerMsg {
+    ControlLine { line: String },
+    Stop,
+}
+
+#[cfg(unix)]
+pub fn start_daemon_socket_server(app: AppHandle) {
+    let Ok(sock_path) = crate::paths::daemon_socket_path() else {
+        return;
+    };
+    if let Some(parent) = sock_path.parent() {
+        let _ = fs::create_dir_all(parent);
+        let _ = fs::set_permissions(parent, fs::Permissions::from_mode(0o700));
+    }
+    let _ = fs::remove_file(&sock_path);
+
+    let Ok(listener) = UnixListener::bind(&sock_path) else {
+        return;
+    };
+    let _ = fs::set_permissions(&sock_path, fs::Permissions::from_mode(0o600));
+
+    std::thread::spawn(move || {
+        for stream in listener.incoming().flatten() {
+            let app_clone = app.clone();
+            std::thread::spawn(move || {
+                handle_bridge_client(app_clone, stream);
+            });
+        }
+    });
+}
+
+#[cfg(not(unix))]
+pub fn start_daemon_socket_server(_app: AppHandle) {}
+
+#[cfg(unix)]
+fn handle_bridge_client(app: AppHandle, stream: UnixStream) {
+    let Ok(writer_stream) = stream.try_clone() else {
+        return;
+    };
+    let reader = BufReader::new(stream);
+    let mut lines = reader.lines();
+
+    let Some(Ok(first_line)) = lines.next() else {
+        return;
+    };
+    let Ok(BridgeClientMsg::Hello { profile_id, pid }) = serde_json::from_str(&first_line) else {
+        return;
+    };
+
+    let Ok(profile) = ProfileStore::from_default_paths().and_then(|s| s.get(&profile_id)) else {
+        return;
+    };
+
+    let (send_line_tx, send_line_rx) = mpsc::channel::<String>();
+    let (stop_tx, stop_rx) = mpsc::channel::<()>();
+
+    let manager = app.state::<SessionManager>();
+    let session_id = manager.register_bridge_session(&app, profile, pid, send_line_tx, stop_tx);
+
+    // Writer thread pushing ControlLine / Stop messages back to `--run` client
+    std::thread::spawn(move || {
+        let mut out = writer_stream;
+        loop {
+            if stop_rx.try_recv().is_ok() {
+                if let Ok(raw) = serde_json::to_string(&BridgeServerMsg::Stop) {
+                    let _ = writeln!(out, "{raw}");
+                    let _ = out.flush();
+                }
+                break;
+            }
+            match send_line_rx.recv_timeout(std::time::Duration::from_millis(100)) {
+                Ok(line) => {
+                    if let Ok(raw) = serde_json::to_string(&BridgeServerMsg::ControlLine { line }) {
+                        if writeln!(out, "{raw}").is_err() || out.flush().is_err() {
+                            break;
+                        }
+                    }
+                }
+                Err(mpsc::RecvTimeoutError::Timeout) => continue,
+                Err(mpsc::RecvTimeoutError::Disconnected) => break,
+            }
+        }
+    });
+
+    for line in lines.map_while(Result::ok) {
+        if let Ok(BridgeClientMsg::SidecarEvent { line: ev_line }) = serde_json::from_str(&line) {
+            manager.handle_sidecar_line(&app, &profile_id, &ev_line);
+        }
+    }
+
+    manager.remove_session_if_id(&app, &profile_id, session_id);
+}
+
+#[cfg(unix)]
+fn create_pipe_pair() -> Result<(RawFd, RawFd), String> {
+    let mut fds = [0 as libc::c_int; 2];
+    if unsafe { libc::pipe(fds.as_mut_ptr()) } != 0 {
+        return Err(format!(
+            "Failed to create pipe: {}",
+            std::io::Error::last_os_error()
+        ));
+    }
+    Ok((fds[0], fds[1]))
+}
+
+pub fn run_headless_profile(profile_id: &str) -> i32 {
+    let store = match ProfileStore::from_default_paths() {
+        Ok(s) => s,
+        Err(e) => {
+            eprintln!("sandbox-it: {e}");
+            return 1;
+        }
+    };
+    let mut profile = match store.get(profile_id) {
+        Ok(p) => p,
+        Err(e) => {
+            eprintln!("sandbox-it: {e}");
+            return 1;
+        }
+    };
+
+    let sidecar_path = match resolve_sidecar_path_headless() {
+        Ok(p) => p,
+        Err(e) => {
+            eprintln!("sandbox-it: {e}");
+            return 1;
+        }
+    };
+
+    let runtime_path = match crate::paths::runtime_configs_dir() {
+        Ok(dir) => dir.join(format!("{}.sandbox.json", profile.id)),
+        Err(e) => {
+            eprintln!("sandbox-it: {e}");
+            return 1;
+        }
+    };
+
+    if profile.target.chromium_proxy_hint
+        && profile.sandbox.network.disabled != Some(true)
+        && !profile
+            .target
+            .args
+            .iter()
+            .any(|a| a.starts_with("--proxy-server"))
+    {
+        profile
+            .target
+            .args
+            .push("--proxy-server=http://127.0.0.1:3128".to_string());
+    }
+
+    let work_dir = expand_tilde_working_dir(
+        profile.target.working_dir.as_deref(),
+        dirs::home_dir().as_deref(),
+    )
+    .filter(|d| d.is_dir());
+
+    #[cfg(unix)]
+    if let Ok(sock_path) = crate::paths::daemon_socket_path() {
+        if let Ok(stream) = UnixStream::connect(&sock_path) {
+            return run_with_tray_bridge(&sidecar_path, &runtime_path, &profile, work_dir.as_deref(), stream);
+        }
+    }
+
+    // Standalone fallback: launch srt-sidecar directly preserving TTY/stdio
+    let args = build_sidecar_args(&runtime_path, &profile, None, None);
+    let mut cmd = Command::new(&sidecar_path);
+    cmd.args(&args);
+    if let Some(dir) = work_dir.as_deref() {
+        cmd.current_dir(dir);
+    }
+
+    match cmd.status() {
+        Ok(status) => status.code().unwrap_or(1),
+        Err(err) => {
+            eprintln!("sandbox-it: failed to execute {}: {err}", sidecar_path.display());
+            1
+        }
+    }
+}
+
+#[cfg(unix)]
+fn run_with_tray_bridge(
+    sidecar_path: &Path,
+    runtime_path: &Path,
+    profile: &crate::profiles::schema::AppProfile,
+    work_dir: Option<&Path>,
+    mut stream: UnixStream,
+) -> i32 {
+    let Ok((events_r, events_w)) = create_pipe_pair() else {
+        return 1;
+    };
+    let Ok((control_r, control_w)) = create_pipe_pair() else {
+        unsafe {
+            libc::close(events_r);
+            libc::close(events_w);
+        }
+        return 1;
+    };
+
+    let args = build_sidecar_args(runtime_path, profile, Some(3), Some(4));
+    let mut cmd = Command::new(sidecar_path);
+    cmd.args(&args);
+    if let Some(dir) = work_dir {
+        cmd.current_dir(dir);
+    }
+
+    unsafe {
+        cmd.pre_exec(move || {
+            if libc::dup2(events_w, 3) < 0 {
+                return Err(std::io::Error::last_os_error());
+            }
+            if libc::dup2(control_r, 4) < 0 {
+                return Err(std::io::Error::last_os_error());
+            }
+            let _ = libc::fcntl(3, libc::F_SETFD, 0);
+            let _ = libc::fcntl(4, libc::F_SETFD, 0);
+            if events_w > 4 {
+                libc::close(events_w);
+            }
+            if control_r > 4 {
+                libc::close(control_r);
+            }
+            libc::close(events_r);
+            libc::close(control_w);
+            Ok(())
+        });
+    }
+
+    let mut child: Child = match cmd.spawn() {
+        Ok(c) => c,
+        Err(err) => {
+            unsafe {
+                libc::close(events_r);
+                libc::close(events_w);
+                libc::close(control_r);
+                libc::close(control_w);
+            }
+            eprintln!("sandbox-it: failed to start sidecar: {err}");
+            return 1;
+        }
+    };
+
+    unsafe {
+        libc::close(events_w);
+        libc::close(control_r);
+    }
+
+    let pid = child.id();
+    if let Ok(hello) = serde_json::to_string(&BridgeClientMsg::Hello {
+        profile_id: profile.id.clone(),
+        pid,
+    }) {
+        let _ = writeln!(stream, "{hello}");
+        let _ = stream.flush();
+    }
+
+    let Ok(sock_reader_stream) = stream.try_clone() else {
+        unsafe {
+            libc::close(events_r);
+            libc::close(control_w);
+        }
+        return child.wait().ok().and_then(|s| s.code()).unwrap_or(1);
+    };
+
+    // Relay daemon control/stop messages -> sidecar control_w
+    std::thread::spawn(move || {
+        let mut ctrl_file = unsafe { File::from_raw_fd(control_w) };
+        let reader = BufReader::new(sock_reader_stream);
+        for line in reader.lines().map_while(Result::ok) {
+            if let Ok(msg) = serde_json::from_str::<BridgeServerMsg>(&line) {
+                match msg {
+                    BridgeServerMsg::ControlLine { line: ctrl } => {
+                        if writeln!(ctrl_file, "{ctrl}").is_err() || ctrl_file.flush().is_err() {
+                            break;
+                        }
+                    }
+                    BridgeServerMsg::Stop => {
+                        unsafe {
+                            libc::kill(pid as libc::pid_t, libc::SIGTERM);
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+    });
+
+    // Relay sidecar events_r -> daemon socket
+    let mut sock_writer = stream;
+    let ev_file = unsafe { File::from_raw_fd(events_r) };
+    let ev_reader = BufReader::new(ev_file);
+    for line in ev_reader.lines().map_while(Result::ok) {
+        if let Ok(msg) = serde_json::to_string(&BridgeClientMsg::SidecarEvent { line }) {
+            if writeln!(sock_writer, "{msg}").is_err() || sock_writer.flush().is_err() {
+                break;
+            }
+        }
+    }
+
+    child.wait().ok().and_then(|s| s.code()).unwrap_or(0)
+}

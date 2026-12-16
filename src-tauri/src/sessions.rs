@@ -1,0 +1,1088 @@
+use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
+use std::fs::File;
+use std::io::{BufRead, BufReader, Write};
+use std::path::{Path, PathBuf};
+use std::process::{Child, Command, Stdio};
+use std::sync::mpsc::{self, Sender};
+use std::sync::{Arc, Mutex};
+use tauri::{AppHandle, Emitter, Manager};
+
+#[cfg(unix)]
+use std::os::unix::io::{FromRawFd, RawFd};
+#[cfg(unix)]
+use std::os::unix::process::CommandExt;
+
+use crate::activity::{
+    append_rotated_jsonl, now_iso_timestamp, parse_sidecar_event, ActivityEntry, ActivityKind,
+    ActivityOutcome, ActivityStore, ParsedSidecarEvent, PendingAsk,
+};
+use crate::profiles::schema::{AppCategory, AppProfile};
+use crate::profiles::store::ProfileStore;
+use crate::sidecar::{resolve_seccomp_path, resolve_sidecar_path};
+
+const MAX_LOG_FILE_BYTES: u64 = 2 * 1024 * 1024;
+
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "lowercase")]
+pub enum SessionMode {
+    Sandboxed,
+    Bypassed,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct SessionSummary {
+    pub profile_id: String,
+    pub profile_name: String,
+    pub pid: u32,
+    pub mode: SessionMode,
+    pub preset_id: String,
+    pub started_at: String,
+    pub blocked_count: usize,
+    pub pending_ask_count: usize,
+}
+
+#[derive(Debug, Clone, Copy, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum AskDecision {
+    AllowOnce,
+    AllowSession,
+    AlwaysAllow,
+    NeverAsk,
+    Deny,
+}
+
+pub enum SessionControl {
+    Pipe(Sender<String>),
+    Bridge {
+        send_line: Sender<String>,
+        stop_signal: Sender<()>,
+    },
+}
+
+pub struct ActiveSession {
+    pub summary: SessionSummary,
+    pub control: Option<SessionControl>,
+    pub runtime_profile: AppProfile,
+    pub session_id: u64,
+}
+
+pub struct SessionManager {
+    sessions: Arc<Mutex<HashMap<String, ActiveSession>>>,
+    activity: Arc<Mutex<ActivityStore>>,
+    pending_asks: Arc<Mutex<HashMap<String, PendingAsk>>>,
+    next_session_id: Arc<Mutex<u64>>,
+}
+
+impl Default for SessionManager {
+    fn default() -> Self {
+        Self {
+            sessions: Arc::new(Mutex::new(HashMap::new())),
+            activity: Arc::new(Mutex::new(ActivityStore::default())),
+            pending_asks: Arc::new(Mutex::new(HashMap::new())),
+            next_session_id: Arc::new(Mutex::new(1)),
+        }
+    }
+}
+
+pub fn format_ask_response_json(
+    request_id: &str,
+    allow: bool,
+    reason: Option<&str>,
+) -> Result<String, String> {
+    let mut obj = serde_json::json!({
+        "type": "ask_response",
+        "requestId": request_id,
+        "allow": allow,
+    });
+    if let Some(r) = reason {
+        obj["reason"] = serde_json::Value::String(r.to_string());
+    }
+    serde_json::to_string(&obj).map_err(|e| format!("Failed serializing ask_response: {e}"))
+}
+
+pub fn expand_tilde_working_dir(raw: Option<&str>, home_dir: Option<&Path>) -> Option<PathBuf> {
+    let trimmed = raw?.trim();
+    if trimmed.is_empty() {
+        return None;
+    }
+    if trimmed == "~" {
+        return home_dir.map(Path::to_path_buf);
+    }
+    if let Some(rest) = trimmed.strip_prefix("~/") {
+        return home_dir.map(|h| h.join(rest));
+    }
+    Some(PathBuf::from(trimmed))
+}
+
+pub fn build_sidecar_args(
+    settings_path: &Path,
+    profile: &AppProfile,
+    events_fd: Option<i32>,
+    control_fd: Option<i32>,
+) -> Vec<String> {
+    let mut args = vec![
+        "--settings".to_string(),
+        settings_path.to_string_lossy().into_owned(),
+    ];
+
+    if let Some(fd) = events_fd {
+        args.push("--events-fd".to_string());
+        args.push(fd.to_string());
+    }
+    if let Some(fd) = control_fd {
+        args.push("--control-fd".to_string());
+        args.push(fd.to_string());
+    }
+
+    let ask_network_active = events_fd.is_some()
+        && control_fd.is_some()
+        && profile.prompts.enabled
+        && profile.prompts.network
+        && profile.sandbox.network.disabled != Some(true);
+
+    if ask_network_active {
+        args.push("--ask-network".to_string());
+    }
+
+    args.push("--".to_string());
+    args.push(profile.target.command.clone());
+    args.extend(profile.target.args.iter().cloned());
+    args
+}
+
+pub fn format_host_port(host: &str, port: u16) -> String {
+    if host.contains(':') && !host.starts_with('[') {
+        format!("[{host}]:{port}")
+    } else {
+        format!("{host}:{port}")
+    }
+}
+
+#[cfg(unix)]
+fn create_pipe_pair() -> Result<(RawFd, RawFd), String> {
+    let mut fds = [0 as libc::c_int; 2];
+    if unsafe { libc::pipe(fds.as_mut_ptr()) } != 0 {
+        return Err(format!(
+            "Failed to create OS pipe: {}",
+            std::io::Error::last_os_error()
+        ));
+    }
+    Ok((fds[0], fds[1]))
+}
+
+fn prepare_command_with_target(
+    program: &str,
+    args: &[String],
+    working_dir: Option<&str>,
+    chromium_proxy_hint: bool,
+    network_filtered: bool,
+) -> Command {
+    let mut cmd = Command::new(program);
+    cmd.args(args);
+    if chromium_proxy_hint && network_filtered {
+        // Only hint if user didn't already pass proxy flags
+        if !args.iter().any(|a| a.starts_with("--proxy-server")) {
+            cmd.arg("--proxy-server=http://127.0.0.1:3128");
+        }
+    }
+    if let Some(dir) = expand_tilde_working_dir(working_dir, dirs::home_dir().as_deref()) {
+        if dir.is_dir() {
+            cmd.current_dir(dir);
+        }
+    }
+    cmd
+}
+
+impl SessionManager {
+    fn allocate_session_id(&self) -> u64 {
+        let mut guard = self.next_session_id.lock().unwrap();
+        let id = *guard;
+        *guard += 1;
+        id
+    }
+
+    pub fn list_sessions(&self) -> Vec<SessionSummary> {
+        let sessions = self.sessions.lock().unwrap();
+        let activity = self.activity.lock().unwrap();
+        let asks = self.pending_asks.lock().unwrap();
+
+        let mut list: Vec<SessionSummary> = sessions
+            .values()
+            .map(|s| {
+                let mut summary = s.summary.clone();
+                summary.blocked_count = activity.blocked_count(&summary.profile_id);
+                summary.pending_ask_count = asks
+                    .values()
+                    .filter(|a| a.profile_id == summary.profile_id)
+                    .count();
+                summary
+            })
+            .collect();
+
+        list.sort_by(|a, b| b.started_at.cmp(&a.started_at));
+        list
+    }
+
+    pub fn list_activity(&self, profile_id: &str) -> Vec<ActivityEntry> {
+        self.activity.lock().unwrap().list(profile_id)
+    }
+
+    pub fn clear_activity(&self, profile_id: &str) {
+        self.activity.lock().unwrap().clear(profile_id);
+    }
+
+    pub fn list_pending_asks(&self) -> Vec<PendingAsk> {
+        let asks = self.pending_asks.lock().unwrap();
+        let mut items: Vec<PendingAsk> = asks.values().cloned().collect();
+        items.sort_by(|a, b| a.timestamp.cmp(&b.timestamp));
+        items
+    }
+
+    fn emit_sessions_and_refresh_tray(&self, app: &AppHandle) {
+        let _ = app.emit("sandbox-it://sessions-changed", self.list_sessions());
+        crate::tray::refresh_tray(app);
+    }
+
+    pub fn record_synthetic_activity(
+        &self,
+        app: &AppHandle,
+        profile_id: &str,
+        outcome: ActivityOutcome,
+        kind: ActivityKind,
+        target: String,
+        reason: Option<String>,
+    ) {
+        let ts = now_iso_timestamp();
+        let entry = ActivityEntry {
+            id: 0,
+            profile_id: profile_id.to_string(),
+            timestamp: ts.clone(),
+            last_seen: ts,
+            count: 1,
+            outcome,
+            kind,
+            target,
+            reason,
+            rule: None,
+            raw_line: String::new(),
+        };
+        let pushed = self.activity.lock().unwrap().push(entry);
+        if let Ok(logs_dir) = crate::paths::logs_dir() {
+            let _ = append_rotated_jsonl(
+                &logs_dir.join(format!("{profile_id}.jsonl")),
+                &pushed,
+                MAX_LOG_FILE_BYTES,
+            );
+        }
+        let _ = app.emit("sandbox-it://activity-batch", vec![pushed]);
+    }
+
+    pub fn handle_sidecar_line(&self, app: &AppHandle, profile_id: &str, line: &str) {
+        match parse_sidecar_event(profile_id, line) {
+            ParsedSidecarEvent::Activity(entry) => {
+                let pushed = self.activity.lock().unwrap().push(entry);
+                if let Ok(logs_dir) = crate::paths::logs_dir() {
+                    let _ = append_rotated_jsonl(
+                        &logs_dir.join(format!("{profile_id}.jsonl")),
+                        &pushed,
+                        MAX_LOG_FILE_BYTES,
+                    );
+                }
+                let is_blocked = pushed.outcome == ActivityOutcome::Blocked;
+                let _ = app.emit("sandbox-it://activity-batch", vec![pushed]);
+                if is_blocked {
+                    self.emit_sessions_and_refresh_tray(app);
+                }
+            }
+            ParsedSidecarEvent::Ask(ask) => {
+                let host_port = format_host_port(&ask.host, ask.port);
+                let is_muted = {
+                    let sessions = self.sessions.lock().unwrap();
+                    sessions
+                        .get(profile_id)
+                        .map(|s| {
+                            s.runtime_profile
+                                .prompts
+                                .muted_network
+                                .iter()
+                                .any(|m| m == &host_port || m == &ask.host)
+                        })
+                        .unwrap_or(false)
+                };
+
+                if is_muted {
+                    if let Ok(resp) =
+                        format_ask_response_json(&ask.request_id, false, Some("muted-by-user"))
+                    {
+                        self.send_control_line(profile_id, resp);
+                    }
+                    return;
+                }
+
+                self.pending_asks
+                    .lock()
+                    .unwrap()
+                    .insert(ask.request_id.clone(), ask.clone());
+                let _ = app.emit("sandbox-it://ask-prompt", &ask);
+                self.emit_sessions_and_refresh_tray(app);
+            }
+            ParsedSidecarEvent::Exit { code, signal } => {
+                let msg = match (code, signal) {
+                    (Some(c), _) => format!("Exited (code {c})"),
+                    (None, Some(sig)) => format!("Exited (signal {sig})"),
+                    _ => "Exited".to_string(),
+                };
+                self.record_synthetic_activity(
+                    app,
+                    profile_id,
+                    ActivityOutcome::Info,
+                    ActivityKind::Session,
+                    msg,
+                    None,
+                );
+            }
+            ParsedSidecarEvent::Ignore => {}
+        }
+    }
+
+    fn send_control_line(&self, profile_id: &str, line: String) {
+        let sessions = self.sessions.lock().unwrap();
+        if let Some(session) = sessions.get(profile_id) {
+            match &session.control {
+                Some(SessionControl::Pipe(tx)) => {
+                    let _ = tx.send(line);
+                }
+                Some(SessionControl::Bridge { send_line, .. }) => {
+                    let _ = send_line.send(line);
+                }
+                None => {}
+            }
+        }
+    }
+
+    pub fn remove_session_if_id(&self, app: &AppHandle, profile_id: &str, session_id: u64) {
+        let removed = {
+            let mut sessions = self.sessions.lock().unwrap();
+            if sessions
+                .get(profile_id)
+                .map(|s| s.session_id == session_id)
+                .unwrap_or(false)
+            {
+                sessions.remove(profile_id);
+                true
+            } else {
+                false
+            }
+        };
+
+        if removed {
+            self.pending_asks
+                .lock()
+                .unwrap()
+                .retain(|_, ask| ask.profile_id != profile_id);
+            self.emit_sessions_and_refresh_tray(app);
+        }
+    }
+
+    pub fn register_bridge_session(
+        &self,
+        app: &AppHandle,
+        profile: AppProfile,
+        pid: u32,
+        send_line: Sender<String>,
+        stop_signal: Sender<()>,
+    ) -> u64 {
+        let session_id = self.allocate_session_id();
+        let summary = SessionSummary {
+            profile_id: profile.id.clone(),
+            profile_name: profile.name.clone(),
+            pid,
+            mode: SessionMode::Sandboxed,
+            preset_id: profile.preset_id.clone(),
+            started_at: now_iso_timestamp(),
+            blocked_count: 0,
+            pending_ask_count: 0,
+        };
+
+        self.sessions.lock().unwrap().insert(
+            profile.id.clone(),
+            ActiveSession {
+                summary,
+                control: Some(SessionControl::Bridge {
+                    send_line,
+                    stop_signal,
+                }),
+                runtime_profile: profile,
+                session_id,
+            },
+        );
+        self.emit_sessions_and_refresh_tray(app);
+        session_id
+    }
+
+    pub fn launch_sandboxed(
+        &self,
+        app: &AppHandle,
+        mut profile: AppProfile,
+    ) -> Result<SessionSummary, String> {
+        let existing_pid = {
+            let sessions = self.sessions.lock().unwrap();
+            sessions.get(&profile.id).map(|s| s.summary.pid)
+        };
+        if let Some(pid) = existing_pid {
+            return Err(format!(
+                "{} is already running (PID {pid}). Stop it first.",
+                profile.name
+            ));
+        }
+
+        // Ensure runtime .sandbox.json is fresh with resolved seccomp path
+        let seccomp = resolve_seccomp_path(app);
+        let store = ProfileStore::from_default_paths()?;
+        profile = store.save(&mut profile, seccomp.as_deref())?;
+
+        let sidecar_path = resolve_sidecar_path(app)?;
+        let runtime_path = crate::paths::runtime_configs_dir()?
+            .join(format!("{}.sandbox.json", profile.id));
+
+        #[cfg(not(unix))]
+        {
+            let _ = (sidecar_path, runtime_path);
+            return Err("Live pipe session launching is currently supported on Unix (Linux/macOS) only".to_string());
+        }
+
+        #[cfg(unix)]
+        {
+            let (events_r, events_w) = create_pipe_pair()?;
+            let (control_r, control_w) = create_pipe_pair()?;
+
+            let mut sidecar_profile = profile.clone();
+            if sidecar_profile.target.chromium_proxy_hint
+                && sidecar_profile.sandbox.network.disabled != Some(true)
+                && !sidecar_profile
+                    .target
+                    .args
+                    .iter()
+                    .any(|a| a.starts_with("--proxy-server"))
+            {
+                sidecar_profile
+                    .target
+                    .args
+                    .push("--proxy-server=http://127.0.0.1:3128".to_string());
+            }
+
+            let args = build_sidecar_args(&runtime_path, &sidecar_profile, Some(3), Some(4));
+            let mut cmd = Command::new(&sidecar_path);
+            cmd.args(&args)
+                .stdin(Stdio::null())
+                .stdout(Stdio::null())
+                .stderr(Stdio::null());
+
+            if let Some(dir) = expand_tilde_working_dir(
+                profile.target.working_dir.as_deref(),
+                dirs::home_dir().as_deref(),
+            ) {
+                if dir.is_dir() {
+                    cmd.current_dir(dir);
+                }
+            }
+
+            unsafe {
+                cmd.pre_exec(move || {
+                    if libc::dup2(events_w, 3) < 0 {
+                        return Err(std::io::Error::last_os_error());
+                    }
+                    if libc::dup2(control_r, 4) < 0 {
+                        return Err(std::io::Error::last_os_error());
+                    }
+                    let _ = libc::fcntl(3, libc::F_SETFD, 0);
+                    let _ = libc::fcntl(4, libc::F_SETFD, 0);
+                    if events_w > 4 {
+                        libc::close(events_w);
+                    }
+                    if control_r > 4 {
+                        libc::close(control_r);
+                    }
+                    libc::close(events_r);
+                    libc::close(control_w);
+                    Ok(())
+                });
+            }
+
+            let mut child: Child = match cmd.spawn() {
+                Ok(c) => c,
+                Err(err) => {
+                    unsafe {
+                        libc::close(events_r);
+                        libc::close(events_w);
+                        libc::close(control_r);
+                        libc::close(control_w);
+                    }
+                    return Err(format!("Failed to start srt-sidecar: {err}"));
+                }
+            };
+
+            // Parent closes child ends of pipes
+            unsafe {
+                libc::close(events_w);
+                libc::close(control_r);
+            }
+
+            let pid = child.id();
+            let session_id = self.allocate_session_id();
+            let (ctrl_tx, ctrl_rx) = mpsc::channel::<String>();
+
+            let summary = SessionSummary {
+                profile_id: profile.id.clone(),
+                profile_name: profile.name.clone(),
+                pid,
+                mode: SessionMode::Sandboxed,
+                preset_id: profile.preset_id.clone(),
+                started_at: now_iso_timestamp(),
+                blocked_count: 0,
+                pending_ask_count: 0,
+            };
+
+            self.sessions.lock().unwrap().insert(
+                profile.id.clone(),
+                ActiveSession {
+                    summary: summary.clone(),
+                    control: Some(SessionControl::Pipe(ctrl_tx)),
+                    runtime_profile: profile.clone(),
+                    session_id,
+                },
+            );
+
+            // Control writer thread
+            std::thread::spawn(move || {
+                let mut file = unsafe { File::from_raw_fd(control_w) };
+                while let Ok(line) = ctrl_rx.recv() {
+                    if writeln!(file, "{line}").is_err() || file.flush().is_err() {
+                        break;
+                    }
+                }
+            });
+
+            // Events reader + child reaper thread
+            let app_clone = app.clone();
+            let profile_id = profile.id.clone();
+            std::thread::spawn(move || {
+                let file = unsafe { File::from_raw_fd(events_r) };
+                let reader = BufReader::new(file);
+                let manager = app_clone.state::<SessionManager>();
+                for line in reader.lines().map_while(Result::ok) {
+                    manager.handle_sidecar_line(&app_clone, &profile_id, &line);
+                }
+                let _ = child.wait();
+                manager.remove_session_if_id(&app_clone, &profile_id, session_id);
+            });
+
+            self.emit_sessions_and_refresh_tray(app);
+            Ok(summary)
+        }
+    }
+
+    pub fn stop_session(&self, app: &AppHandle, profile_id: &str) -> Result<(), String> {
+        let (pid, bridge_stop) = {
+            let sessions = self.sessions.lock().unwrap();
+            let Some(s) = sessions.get(profile_id) else {
+                return Ok(());
+            };
+            let stop_tx = match &s.control {
+                Some(SessionControl::Bridge { stop_signal, .. }) => Some(stop_signal.clone()),
+                _ => None,
+            };
+            (s.summary.pid, stop_tx)
+        };
+
+        if let Some(tx) = bridge_stop {
+            let _ = tx.send(());
+        }
+
+        #[cfg(unix)]
+        {
+            if pid > 0 {
+                unsafe {
+                    libc::kill(pid as libc::pid_t, libc::SIGTERM);
+                }
+            }
+        }
+
+        // Wait briefly for clean exit, otherwise drop from map
+        for _ in 0..20 {
+            if !self.sessions.lock().unwrap().contains_key(profile_id) {
+                return Ok(());
+            }
+            std::thread::sleep(std::time::Duration::from_millis(50));
+        }
+
+        self.sessions.lock().unwrap().remove(profile_id);
+        self.pending_asks
+            .lock()
+            .unwrap()
+            .retain(|_, ask| ask.profile_id != profile_id);
+        self.emit_sessions_and_refresh_tray(app);
+        Ok(())
+    }
+
+    pub fn restart_unprotected(
+        &self,
+        app: &AppHandle,
+        profile_id: &str,
+    ) -> Result<SessionSummary, String> {
+        self.stop_session(app, profile_id)?;
+        let profile = ProfileStore::from_default_paths()?.get(profile_id)?;
+
+        let mut cmd = prepare_command_with_target(
+            &profile.target.command,
+            &profile.target.args,
+            profile.target.working_dir.as_deref(),
+            false,
+            false,
+        );
+        cmd.stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .stderr(Stdio::null());
+
+        let mut child = cmd.spawn().map_err(|err| {
+            format!(
+                "Failed to launch {} without sandbox: {err}",
+                profile.target.command
+            )
+        })?;
+
+        let pid = child.id();
+        let session_id = self.allocate_session_id();
+        let summary = SessionSummary {
+            profile_id: profile.id.clone(),
+            profile_name: profile.name.clone(),
+            pid,
+            mode: SessionMode::Bypassed,
+            preset_id: profile.preset_id.clone(),
+            started_at: now_iso_timestamp(),
+            blocked_count: 0,
+            pending_ask_count: 0,
+        };
+
+        self.sessions.lock().unwrap().insert(
+            profile.id.clone(),
+            ActiveSession {
+                summary: summary.clone(),
+                control: None,
+                runtime_profile: profile.clone(),
+                session_id,
+            },
+        );
+
+        self.record_synthetic_activity(
+            app,
+            &profile.id,
+            ActivityOutcome::Info,
+            ActivityKind::Session,
+            "Restarted without sandbox (unprotected)".to_string(),
+            None,
+        );
+
+        let app_clone = app.clone();
+        let pid_key = profile.id.clone();
+        std::thread::spawn(move || {
+            let _ = child.wait();
+            app_clone
+                .state::<SessionManager>()
+                .remove_session_if_id(&app_clone, &pid_key, session_id);
+        });
+
+        self.emit_sessions_and_refresh_tray(app);
+        Ok(summary)
+    }
+
+    pub fn respond_to_ask(
+        &self,
+        app: &AppHandle,
+        request_id: &str,
+        decision: AskDecision,
+    ) -> Result<(), String> {
+        let ask = self
+            .pending_asks
+            .lock()
+            .unwrap()
+            .remove(request_id)
+            .ok_or_else(|| format!("Pending ask '{request_id}' not found or already resolved"))?;
+
+        let host_port = format_host_port(&ask.host, ask.port);
+
+        match decision {
+            AskDecision::AllowOnce => {
+                let msg = format_ask_response_json(&ask.request_id, true, None)?;
+                self.send_control_line(&ask.profile_id, msg);
+            }
+            AskDecision::AllowSession => {
+                let updated_cfg_line = {
+                    let mut sessions = self.sessions.lock().unwrap();
+                    sessions.get_mut(&ask.profile_id).and_then(|s| {
+                        if !s
+                            .runtime_profile
+                            .sandbox
+                            .network
+                            .allowed_domains
+                            .contains(&host_port)
+                        {
+                            s.runtime_profile
+                                .sandbox
+                                .network
+                                .allowed_domains
+                                .push(host_port.clone());
+                        }
+                        serde_json::to_string(&s.runtime_profile.sandbox).ok()
+                    })
+                };
+                if let Some(cfg_line) = updated_cfg_line {
+                    self.send_control_line(&ask.profile_id, cfg_line);
+                }
+                let msg = format_ask_response_json(&ask.request_id, true, None)?;
+                self.send_control_line(&ask.profile_id, msg);
+            }
+            AskDecision::AlwaysAllow => {
+                let seccomp = resolve_seccomp_path(app);
+                let store = ProfileStore::from_default_paths()?;
+                let mut profile = store.get(&ask.profile_id)?;
+                if !profile
+                    .sandbox
+                    .network
+                    .allowed_domains
+                    .contains(&host_port)
+                {
+                    profile
+                        .sandbox
+                        .network
+                        .allowed_domains
+                        .push(host_port.clone());
+                }
+                if !profile
+                    .prompts
+                    .always_allowed_network
+                    .contains(&host_port)
+                {
+                    profile.prompts.always_allowed_network.push(host_port.clone());
+                }
+                let saved = store.save(&mut profile, seccomp.as_deref())?;
+                if let Some(s) = self.sessions.lock().unwrap().get_mut(&ask.profile_id) {
+                    s.runtime_profile = saved.clone();
+                }
+                if let Ok(cfg_line) = serde_json::to_string(&saved.sandbox) {
+                    self.send_control_line(&ask.profile_id, cfg_line);
+                }
+                let msg = format_ask_response_json(&ask.request_id, true, None)?;
+                self.send_control_line(&ask.profile_id, msg);
+                let _ = app.emit("sandbox-it://profile-updated", &saved);
+            }
+            AskDecision::NeverAsk => {
+                let seccomp = resolve_seccomp_path(app);
+                let store = ProfileStore::from_default_paths()?;
+                let mut profile = store.get(&ask.profile_id)?;
+                if !profile.prompts.muted_network.contains(&host_port) {
+                    profile.prompts.muted_network.push(host_port.clone());
+                }
+                let saved = store.save(&mut profile, seccomp.as_deref())?;
+                if let Some(s) = self.sessions.lock().unwrap().get_mut(&ask.profile_id) {
+                    s.runtime_profile = saved.clone();
+                }
+                let msg =
+                    format_ask_response_json(&ask.request_id, false, Some("muted-by-user"))?;
+                self.send_control_line(&ask.profile_id, msg);
+                let _ = app.emit("sandbox-it://profile-updated", &saved);
+            }
+            AskDecision::Deny => {
+                let msg = format_ask_response_json(&ask.request_id, false, Some("denied-by-user"))?;
+                self.send_control_line(&ask.profile_id, msg);
+            }
+        }
+
+        self.emit_sessions_and_refresh_tray(app);
+        Ok(())
+    }
+
+    pub fn allow_blocked_domain(
+        &self,
+        app: &AppHandle,
+        profile_id: &str,
+        host_port: &str,
+        permanent: bool,
+    ) -> Result<(), String> {
+        let target = host_port.trim().to_string();
+        if target.is_empty() {
+            return Err("Domain/host cannot be empty".to_string());
+        }
+
+        if permanent {
+            let seccomp = resolve_seccomp_path(app);
+            let store = ProfileStore::from_default_paths()?;
+            let mut profile = store.get(profile_id)?;
+            if !profile.sandbox.network.allowed_domains.contains(&target) {
+                profile.sandbox.network.allowed_domains.push(target.clone());
+            }
+            profile.customized = true;
+            let saved = store.save(&mut profile, seccomp.as_deref())?;
+            if let Some(s) = self.sessions.lock().unwrap().get_mut(profile_id) {
+                s.runtime_profile = saved.clone();
+            }
+            if let Ok(cfg_line) = serde_json::to_string(&saved.sandbox) {
+                self.send_control_line(profile_id, cfg_line);
+            }
+            let _ = app.emit("sandbox-it://profile-updated", &saved);
+        } else {
+            let cfg_line = {
+                let mut sessions = self.sessions.lock().unwrap();
+                sessions.get_mut(profile_id).and_then(|s| {
+                    if !s
+                        .runtime_profile
+                        .sandbox
+                        .network
+                        .allowed_domains
+                        .contains(&target)
+                    {
+                        s.runtime_profile
+                            .sandbox
+                            .network
+                            .allowed_domains
+                            .push(target.clone());
+                    }
+                    serde_json::to_string(&s.runtime_profile.sandbox).ok()
+                })
+            };
+            if let Some(line) = cfg_line {
+                self.send_control_line(profile_id, line);
+            }
+        }
+
+        Ok(())
+    }
+}
+
+#[tauri::command]
+pub async fn launch_app(app: AppHandle, id: String) -> Result<SessionSummary, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let profile = ProfileStore::from_default_paths()?.get(&id)?;
+        app.state::<SessionManager>().launch_sandboxed(&app, profile)
+    })
+    .await
+    .map_err(|e| format!("launch_app worker panicked: {e}"))?
+}
+
+#[tauri::command]
+pub async fn stop_app(app: AppHandle, id: String) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || app.state::<SessionManager>().stop_session(&app, &id))
+        .await
+        .map_err(|e| format!("stop_app worker panicked: {e}"))?
+}
+
+#[tauri::command]
+pub async fn restart_with_preset(
+    app: AppHandle,
+    id: String,
+    category: AppCategory,
+    preset_id: String,
+) -> Result<AppProfile, String> {
+    let seccomp = resolve_seccomp_path(&app);
+    tauri::async_runtime::spawn_blocking(move || {
+        let manager = app.state::<SessionManager>();
+        let was_running = manager
+            .list_sessions()
+            .iter()
+            .any(|s| s.profile_id == id);
+        if was_running {
+            manager.stop_session(&app, &id)?;
+        }
+        let updated = ProfileStore::from_default_paths()?.apply_preset(
+            &id,
+            category,
+            &preset_id,
+            false,
+            seccomp.as_deref(),
+        )?;
+        let _ = app.emit("sandbox-it://profile-updated", &updated);
+        if was_running {
+            manager.launch_sandboxed(&app, updated.clone())?;
+        }
+        Ok(updated)
+    })
+    .await
+    .map_err(|e| format!("restart_with_preset worker panicked: {e}"))?
+}
+
+#[tauri::command]
+pub async fn restart_unprotected(app: AppHandle, id: String) -> Result<SessionSummary, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        app.state::<SessionManager>().restart_unprotected(&app, &id)
+    })
+    .await
+    .map_err(|e| format!("restart_unprotected worker panicked: {e}"))?
+}
+
+#[tauri::command]
+pub fn list_sessions(app: AppHandle) -> Vec<SessionSummary> {
+    app.state::<SessionManager>().list_sessions()
+}
+
+#[tauri::command]
+pub fn list_activity(app: AppHandle, profile_id: String) -> Vec<ActivityEntry> {
+    app.state::<SessionManager>().list_activity(&profile_id)
+}
+
+#[tauri::command]
+pub fn clear_activity(app: AppHandle, profile_id: String) -> Result<(), String> {
+    app.state::<SessionManager>().clear_activity(&profile_id);
+    if let Ok(logs_dir) = crate::paths::logs_dir() {
+        let p = logs_dir.join(format!("{profile_id}.jsonl"));
+        let r = PathBuf::from(format!("{}.1", p.display()));
+        let _ = std::fs::remove_file(p);
+        let _ = std::fs::remove_file(r);
+    }
+    crate::tray::refresh_tray(&app);
+    Ok(())
+}
+
+#[tauri::command]
+pub fn list_pending_asks(app: AppHandle) -> Vec<PendingAsk> {
+    app.state::<SessionManager>().list_pending_asks()
+}
+
+#[tauri::command]
+pub async fn respond_to_ask(
+    app: AppHandle,
+    request_id: String,
+    decision: AskDecision,
+) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        app.state::<SessionManager>()
+            .respond_to_ask(&app, &request_id, decision)
+    })
+    .await
+    .map_err(|e| format!("respond_to_ask worker panicked: {e}"))?
+}
+
+#[tauri::command]
+pub async fn allow_blocked_domain(
+    app: AppHandle,
+    profile_id: String,
+    host_port: String,
+    permanent: bool,
+) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        app.state::<SessionManager>().allow_blocked_domain(
+            &app,
+            &profile_id,
+            &host_port,
+            permanent,
+        )
+    })
+    .await
+    .map_err(|e| format!("allow_blocked_domain worker panicked: {e}"))?
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::profiles::schema::{
+        AppCategory, AppTarget, AppType, FilesystemConfig, LauncherState, NetworkConfig,
+        PromptsConfig, SandboxRuntimeConfig,
+    };
+
+    fn dummy_profile(prompts_enabled: bool, network_disabled: Option<bool>) -> AppProfile {
+        AppProfile {
+            schema_version: 1,
+            id: "opencode".to_string(),
+            name: "OpenCode".to_string(),
+            app_type: AppType::Tui,
+            category: AppCategory::AiAgent,
+            preset_id: "project-only".to_string(),
+            customized: false,
+            icon: None,
+            target: AppTarget {
+                command: "/usr/bin/opencode".to_string(),
+                parameters: vec![],
+                args: vec!["--model".to_string(), "gpt".to_string()],
+                working_dir: Some("~/Projects".to_string()),
+                chromium_proxy_hint: false,
+            },
+            launcher: LauncherState::default(),
+            prompts: PromptsConfig {
+                enabled: prompts_enabled,
+                network: prompts_enabled,
+                ..Default::default()
+            },
+            sandbox: SandboxRuntimeConfig {
+                capabilities: None,
+                network: NetworkConfig {
+                    disabled: network_disabled,
+                    allowed_domains: vec!["api.openai.com:443".to_string()],
+                    denied_domains: vec![],
+                    ..Default::default()
+                },
+                filesystem: FilesystemConfig::default(),
+                credentials: None,
+                seccomp: None,
+            },
+        }
+    }
+
+    #[test]
+    fn test_format_ask_response_json_allow_and_deny() {
+        let allow = format_ask_response_json("req-1", true, None).unwrap();
+        let allow_val: serde_json::Value = serde_json::from_str(&allow).unwrap();
+        assert_eq!(allow_val["type"], "ask_response");
+        assert_eq!(allow_val["requestId"], "req-1");
+        assert_eq!(allow_val["allow"], true);
+
+        let deny = format_ask_response_json("req-2", false, Some("user-denied")).unwrap();
+        let deny_val: serde_json::Value = serde_json::from_str(&deny).unwrap();
+        assert_eq!(deny_val["allow"], false);
+        assert_eq!(deny_val["reason"], "user-denied");
+    }
+
+    #[test]
+    fn test_expand_tilde_working_dir() {
+        let home = Path::new("/home/alice");
+        assert_eq!(
+            expand_tilde_working_dir(Some("~"), Some(home)),
+            Some(PathBuf::from("/home/alice"))
+        );
+        assert_eq!(
+            expand_tilde_working_dir(Some("~/Projects/foo"), Some(home)),
+            Some(PathBuf::from("/home/alice/Projects/foo"))
+        );
+        assert_eq!(
+            expand_tilde_working_dir(Some("/tmp"), Some(home)),
+            Some(PathBuf::from("/tmp"))
+        );
+        assert_eq!(expand_tilde_working_dir(Some("   "), Some(home)), None);
+    }
+
+    #[test]
+    fn test_build_sidecar_args_includes_ask_network_only_when_enabled_and_network_active() {
+        let cfg = Path::new("/cfg/opencode.sandbox.json");
+
+        let with_ask = dummy_profile(true, None);
+        let args_ask = build_sidecar_args(cfg, &with_ask, Some(3), Some(4));
+        assert!(args_ask.contains(&"--ask-network".to_string()));
+        assert!(args_ask.windows(2).any(|w| w == ["--events-fd", "3"]));
+        assert!(args_ask.windows(2).any(|w| w == ["--control-fd", "4"]));
+        assert!(args_ask.ends_with(&[
+            "--".to_string(),
+            "/usr/bin/opencode".to_string(),
+            "--model".to_string(),
+            "gpt".to_string()
+        ]));
+
+        let net_disabled = dummy_profile(true, Some(true));
+        let args_no_ask = build_sidecar_args(cfg, &net_disabled, Some(3), Some(4));
+        assert!(!args_no_ask.contains(&"--ask-network".to_string()));
+
+        let standalone = dummy_profile(false, None);
+        let args_standalone = build_sidecar_args(cfg, &standalone, None, None);
+        assert!(!args_standalone.contains(&"--events-fd".to_string()));
+        assert!(!args_standalone.contains(&"--ask-network".to_string()));
+    }
+}

@@ -168,7 +168,7 @@ pub fn seccomp_candidates(
     candidates
 }
 
-pub fn resolve_sidecar_path(_app: &tauri::AppHandle) -> Result<PathBuf, String> {
+pub fn resolve_sidecar_path_headless() -> Result<PathBuf, String> {
     let exe_dir = std::env::current_exe()
         .ok()
         .and_then(|exe| exe.parent().map(Path::to_path_buf));
@@ -185,6 +185,10 @@ pub fn resolve_sidecar_path(_app: &tauri::AppHandle) -> Result<PathBuf, String> 
             "srt-sidecar binary not found (searched: {searched}). Run `pnpm build:sidecar` first."
         )
     })
+}
+
+pub fn resolve_sidecar_path(_app: &tauri::AppHandle) -> Result<PathBuf, String> {
+    resolve_sidecar_path_headless()
 }
 
 pub fn resolve_seccomp_path(app: &tauri::AppHandle) -> Option<PathBuf> {
