@@ -1,26 +1,32 @@
 <script lang="ts">
-  import { ArrowDownUp, Info, Search } from '@lucide/svelte';
+  import { ArrowDownUp, Check, Info, Search, Trash2 } from '@lucide/svelte';
+  import Badge from '$lib/components/ui/badge/Badge.svelte';
   import Button from '$lib/components/ui/button/Button.svelte';
   import Card from '$lib/components/ui/card/Card.svelte';
   import Input from '$lib/components/ui/input/Input.svelte';
+  import { filterAndSortActivity, sessionsApi } from '$lib/api/sessions';
   import type { AppProfile } from '$lib/types/profile';
+  import type { ActivityEntry, ActivityKind } from '$lib/types/session';
 
   interface Props {
     profile: AppProfile;
+    entries: ActivityEntry[];
     isLinux: boolean;
+    onCleared: () => void;
   }
 
-  let { profile, isLinux }: Props = $props();
+  let { profile, entries, isLinux, onCleared }: Props = $props();
 
   type OutcomeFilter = 'all' | 'blocked' | 'allowed';
-  type EventTypeFilter = 'network' | 'files' | 'system' | 'session';
 
   let outcome = $state<OutcomeFilter>('all');
-  let selectedTypes = $state<Set<EventTypeFilter>>(
+  let selectedTypes = $state<Set<ActivityKind>>(
     new Set(['network', 'files', 'system', 'session']),
   );
   let keyword = $state('');
   let newestFirst = $state(true);
+  let allowingTarget = $state<string | null>(null);
+  let actionMessage = $state<string | null>(null);
 
   const linuxFilesTelemetryLimited = $derived.by(() => {
     if (!isLinux) return false;
@@ -29,7 +35,16 @@
     return c.display || c.audioPlayback || c.audioCapture || c.desktopPortals;
   });
 
-  function toggleType(kind: EventTypeFilter) {
+  const visibleEntries = $derived(
+    filterAndSortActivity(entries, {
+      outcome,
+      kinds: selectedTypes,
+      keyword,
+      newestFirst,
+    }),
+  );
+
+  function toggleType(kind: ActivityKind) {
     const next = new Set(selectedTypes);
     if (next.has(kind)) {
       if (next.size > 1) next.delete(kind);
@@ -37,6 +52,25 @@
       next.add(kind);
     }
     selectedTypes = next;
+  }
+
+  async function allowEntry(entry: ActivityEntry) {
+    if (entry.kind !== 'network') return;
+    allowingTarget = entry.target;
+    actionMessage = null;
+    try {
+      await sessionsApi.allowBlockedDomain(profile.id, entry.target, true);
+      actionMessage = `Allowed ${entry.target} in ${profile.name}'s rules.`;
+    } catch (err) {
+      actionMessage = err instanceof Error ? err.message : String(err);
+    } finally {
+      allowingTarget = null;
+    }
+  }
+
+  async function clearLog() {
+    await sessionsApi.clearActivity(profile.id);
+    onCleared();
   }
 </script>
 
@@ -63,15 +97,22 @@
         {/each}
       </div>
 
-      <!-- Timestamp sort -->
-      <Button
-        variant="outline"
-        size="sm"
-        onclick={() => (newestFirst = !newestFirst)}
-      >
-        <ArrowDownUp class="size-3.5" />
-        {newestFirst ? 'Newest first' : 'Oldest first'}
-      </Button>
+      <div class="flex items-center gap-1.5">
+        <Button
+          variant="outline"
+          size="sm"
+          onclick={() => (newestFirst = !newestFirst)}
+        >
+          <ArrowDownUp class="size-3.5" />
+          {newestFirst ? 'Newest first' : 'Oldest first'}
+        </Button>
+        {#if entries.length > 0}
+          <Button variant="ghost" size="sm" onclick={clearLog}>
+            <Trash2 class="size-3.5" />
+            Clear
+          </Button>
+        {/if}
+      </div>
     </div>
 
     <!-- Event type chips + keyword search -->
@@ -114,12 +155,67 @@
       </div>
     {/if}
 
-    <div class="rounded-md border border-dashed border-border py-10 px-4 text-center space-y-1">
-      <p class="text-xs font-medium">No activity events recorded yet for {profile.name}</p>
-      <p class="text-[11px] text-muted-foreground">
-        Live blocked and allowed events will stream here once Milestone 4 session launching is
-        connected.
-      </p>
-    </div>
+    {#if actionMessage}
+      <div class="rounded-md border border-border bg-muted/50 px-3 py-2 text-xs">
+        {actionMessage}
+      </div>
+    {/if}
+
+    {#if visibleEntries.length === 0}
+      <div class="rounded-md border border-dashed border-border py-10 px-4 text-center space-y-1">
+        <p class="text-xs font-medium">
+          {entries.length === 0
+            ? `No activity events recorded yet for ${profile.name}`
+            : 'No events match your current filters'}
+        </p>
+        <p class="text-[11px] text-muted-foreground">
+          Launch {profile.name} to see live blocked and allowed events here.
+        </p>
+      </div>
+    {:else}
+      <div class="max-h-96 overflow-auto divide-y divide-border rounded-md border border-border">
+        {#each visibleEntries as entry (entry.id)}
+          <div class="flex items-center justify-between gap-3 px-3 py-2 text-xs">
+            <div class="min-w-0 space-y-0.5">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                {#if entry.outcome === 'blocked'}
+                  <Badge variant="destructive">Blocked</Badge>
+                {:else if entry.outcome === 'allowed'}
+                  <Badge variant="success">Allowed</Badge>
+                {:else}
+                  <Badge variant="secondary">Session</Badge>
+                {/if}
+                <Badge variant="outline" class="capitalize">{entry.kind}</Badge>
+                {#if entry.count > 1}
+                  <Badge variant="secondary">×{entry.count}</Badge>
+                {/if}
+                <span class="font-mono font-medium truncate">{entry.target}</span>
+              </div>
+              <p class="text-[11px] text-muted-foreground truncate">
+                {new Date(entry.lastSeen).toLocaleTimeString()}
+                {#if entry.reason}
+                  · {entry.reason}
+                {/if}
+                {#if entry.rule}
+                  · rule: <span class="font-mono">{entry.rule}</span>
+                {/if}
+              </p>
+            </div>
+
+            {#if entry.outcome === 'blocked' && entry.kind === 'network'}
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={allowingTarget === entry.target}
+                onclick={() => allowEntry(entry)}
+              >
+                <Check class="size-3" />
+                Allow
+              </Button>
+            {/if}
+          </div>
+        {/each}
+      </div>
+    {/if}
   </Card>
 </div>

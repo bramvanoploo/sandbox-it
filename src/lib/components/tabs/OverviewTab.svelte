@@ -4,17 +4,19 @@
   import Button from '$lib/components/ui/button/Button.svelte';
   import Card from '$lib/components/ui/card/Card.svelte';
   import { profilesApi } from '$lib/api/profiles';
+  import { sessionsApi } from '$lib/api/sessions';
   import type { AppProfile, CategoryDefinition, PresetDefinition } from '$lib/types/profile';
 
   interface Props {
     profile: AppProfile;
     category: CategoryDefinition | undefined;
     isLinux: boolean;
+    isRunning: boolean;
     onUpdated: (profile: AppProfile) => void;
     onNavigateTab: (tab: 'permissions' | 'prompts' | 'activity' | 'launch') => void;
   }
 
-  let { profile, category, isLinux, onUpdated, onNavigateTab }: Props = $props();
+  let { profile, category, isLinux, isRunning, onUpdated, onNavigateTab }: Props = $props();
 
   let pendingPreset = $state<PresetDefinition | null>(null);
   let applying = $state(false);
@@ -59,12 +61,9 @@
     applying = true;
     applyError = null;
     try {
-      const updated = await profilesApi.applyPreset(
-        profile.id,
-        profile.category,
-        preset.id,
-        false,
-      );
+      const updated = isRunning
+        ? await sessionsApi.restartWithPreset(profile.id, profile.category, preset.id)
+        : await profilesApi.applyPreset(profile.id, profile.category, preset.id, false);
       pendingPreset = null;
       onUpdated(updated);
     } catch (err) {
@@ -76,7 +75,7 @@
 
   function handlePresetClick(preset: PresetDefinition) {
     if (preset.id === profile.presetId && !profile.customized) return;
-    if (profile.customized) {
+    if (profile.customized || isRunning) {
       pendingPreset = preset;
     } else {
       void applyPreset(preset);
@@ -147,7 +146,16 @@
           class="rounded-md border border-amber-500/40 bg-amber-500/10 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
         >
           <p class="text-xs">
-            Switching to <strong>{pendingPreset.label}</strong> will replace your custom permissions.
+            {#if isRunning && profile.customized}
+              Switching to <strong>{pendingPreset.label}</strong> will restart {profile.name} and
+              replace your custom permissions.
+            {:else if isRunning}
+              Switching to <strong>{pendingPreset.label}</strong> will restart {profile.name} to
+              apply the new sandbox boundaries.
+            {:else}
+              Switching to <strong>{pendingPreset.label}</strong> will replace your custom
+              permissions.
+            {/if}
           </p>
           <div class="flex items-center gap-1.5 shrink-0">
             <Button
@@ -156,14 +164,14 @@
               onclick={() => (pendingPreset = null)}
               disabled={applying}
             >
-              Keep Custom Settings
+              Keep Current
             </Button>
             <Button
               size="sm"
               onclick={() => pendingPreset && applyPreset(pendingPreset)}
               disabled={applying}
             >
-              Switch to {pendingPreset.label}
+              {isRunning ? `Restart with ${pendingPreset.label}` : `Switch to ${pendingPreset.label}`}
             </Button>
           </div>
         </div>

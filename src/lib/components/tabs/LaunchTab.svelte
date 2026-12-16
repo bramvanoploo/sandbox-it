@@ -1,5 +1,6 @@
 <script lang="ts">
   import { FolderOpen, Save, Trash2 } from '@lucide/svelte';
+  import Badge from '$lib/components/ui/badge/Badge.svelte';
   import Button from '$lib/components/ui/button/Button.svelte';
   import Card from '$lib/components/ui/card/Card.svelte';
   import Input from '$lib/components/ui/input/Input.svelte';
@@ -7,6 +8,7 @@
   import ParametersEditor from '$lib/components/ParametersEditor.svelte';
   import { discoveryApi } from '$lib/api/discovery';
   import { profilesApi } from '$lib/api/profiles';
+  import { sessionsApi } from '$lib/api/sessions';
   import type { AppProfile, AppType, CommandParameter } from '$lib/types/profile';
 
   interface Props {
@@ -25,6 +27,7 @@
   let chromiumProxyHint = $state(false);
 
   let saving = $state(false);
+  let togglingLauncher = $state(false);
   let saveError = $state<string | null>(null);
   let confirmDelete = $state(false);
   let deleting = $state(false);
@@ -48,6 +51,21 @@
   async function browseWorkingDir() {
     const picked = await discoveryApi.pickFolder('Select working folder');
     if (picked) workingDir = picked;
+  }
+
+  async function toggleDesktopLauncher(installed: boolean) {
+    togglingLauncher = true;
+    saveError = null;
+    try {
+      const updated = installed
+        ? await sessionsApi.installLauncher(profile.id)
+        : await sessionsApi.removeLauncher(profile.id);
+      onUpdated(updated);
+    } catch (err) {
+      saveError = err instanceof Error ? err.message : String(err);
+    } finally {
+      togglingLauncher = false;
+    }
   }
 
   async function saveLaunchSettings() {
@@ -79,6 +97,9 @@
     deleting = true;
     saveError = null;
     try {
+      if (profile.launcher.installed) {
+        await sessionsApi.removeLauncher(profile.id);
+      }
       await profilesApi.deleteProfile(profile.id);
       onDeleted(profile.id);
     } catch (err) {
@@ -96,6 +117,35 @@
       {saveError}
     </div>
   {/if}
+
+  <!-- Desktop Shortcut -->
+  <Card class="p-4 space-y-2.5">
+    <div class="flex items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2">
+          <h3 class="text-sm font-semibold">Desktop Application Shortcut</h3>
+          {#if profile.launcher.installed}
+            <Badge variant="success">Installed</Badge>
+          {/if}
+        </div>
+        <p class="text-xs text-muted-foreground">
+          Adds "{profile.name} (Sandboxed)" to your app launcher so clicking it starts protected
+          automatically.
+        </p>
+      </div>
+      <Switch
+        aria-label="Desktop Application Shortcut"
+        checked={profile.launcher.installed}
+        disabled={togglingLauncher}
+        onchange={toggleDesktopLauncher}
+      />
+    </div>
+    {#if profile.launcher.installed && profile.launcher.path}
+      <p class="text-[11px] font-mono text-muted-foreground truncate">
+        {profile.launcher.path}
+      </p>
+    {/if}
+  </Card>
 
   <Card class="p-4 space-y-3">
     <div class="flex items-center justify-between gap-2">
