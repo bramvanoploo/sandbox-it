@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Frontend build output
+dist/
+
+# Tauri / Rust build artifacts
+src-tauri/target/
+
+# Compiled sidecar binaries & copied seccomp vendor artifacts
+src-tauri/binaries/srt-sidecar-*
+src-tauri/binaries/vendor/
+
+# Superpowers scratch workspace
+.superpowers/
+
+# OS / Editor
+.DS_Store
+*.swp
