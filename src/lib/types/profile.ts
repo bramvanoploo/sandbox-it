@@ -1,0 +1,129 @@
+export type AppType = 'gui' | 'tui' | 'cli';
+
+export type AppCategory =
+  | 'ai-agent'
+  | 'web-browser'
+  | 'audio-production'
+  | 'video-creative'
+  | 'productivity-chat'
+  | 'cli-tool'
+  | 'background-service';
+
+export type ProtectionLevel = 'strict' | 'balanced' | 'open';
+
+export interface CommandParameter {
+  flag: string;
+  value?: string | null;
+}
+
+export interface AppTarget {
+  command: string;
+  parameters: CommandParameter[];
+  args: string[];
+  workingDir?: string | null;
+  chromiumProxyHint: boolean;
+}
+
+export interface LauncherState {
+  installed: boolean;
+  path?: string | null;
+}
+
+export interface PromptsConfig {
+  enabled: boolean;
+  network: boolean;
+  filesystem: boolean;
+  mutedNetwork: string[];
+  mutedFilesystem: string[];
+  alwaysAllowedNetwork: string[];
+  alwaysAllowedFilesystem: string[];
+}
+
+export interface CapabilitiesConfig {
+  display: boolean;
+  gpu: boolean;
+  audioPlayback: boolean;
+  audioCapture: boolean;
+  videoCapture: boolean;
+  desktopPortals: boolean;
+  clipboard: boolean;
+  pty: boolean;
+}
+
+export interface NetworkConfig {
+  disabled?: boolean;
+  allowedDomains: string[];
+  deniedDomains: string[];
+  allowedPorts?: number[];
+  deniedPorts?: number[];
+  allowLocalBinding?: boolean;
+  allowAllUnixSockets?: boolean;
+  allowUnixSockets?: string[];
+}
+
+export interface FilesystemConfig {
+  disabled?: boolean;
+  denyRead: string[];
+  allowRead?: string[];
+  allowWrite: string[];
+  denyWrite: string[];
+  allowDevices?: string[];
+}
+
+export interface SeccompConfig {
+  applyPath?: string;
+}
+
+export interface SandboxRuntimeConfig {
+  capabilities?: CapabilitiesConfig;
+  network: NetworkConfig;
+  filesystem: FilesystemConfig;
+  credentials?: Record<string, unknown>;
+  seccomp?: SeccompConfig;
+}
+
+export interface AppProfile {
+  schemaVersion: number;
+  id: string;
+  name: string;
+  appType: AppType;
+  category: AppCategory;
+  presetId: string;
+  customized: boolean;
+  icon?: string | null;
+  target: AppTarget;
+  launcher: LauncherState;
+  prompts: PromptsConfig;
+  sandbox: SandboxRuntimeConfig;
+}
+
+export interface PresetDefinition {
+  id: string;
+  label: string;
+  summary: string;
+  protectionLevel: ProtectionLevel;
+  recommended: boolean;
+}
+
+export interface CategoryDefinition {
+  id: AppCategory;
+  label: string;
+  description: string;
+  defaultAppType: AppType;
+  folderPromptLabel: string;
+  defaultFolders: string[];
+  presets: PresetDefinition[];
+}
+
+export interface CreateProfileInput {
+  id?: string | null;
+  name: string;
+  appType: AppType;
+  category: AppCategory;
+  presetId: string;
+  icon?: string | null;
+  command: string;
+  parameters: CommandParameter[];
+  workingDir?: string | null;
+  chromiumProxyHint?: boolean;
+}
