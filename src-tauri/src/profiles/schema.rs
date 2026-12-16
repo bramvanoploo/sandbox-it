@@ -1,0 +1,410 @@
+use serde::{Deserialize, Serialize};
+
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "lowercase")]
+pub enum AppType {
+    Gui,
+    Tui,
+    Cli,
+}
+
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "kebab-case")]
+pub enum AppCategory {
+    AiAgent,
+    WebBrowser,
+    AudioProduction,
+    VideoCreative,
+    ProductivityChat,
+    CliTool,
+    BackgroundService,
+}
+
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "kebab-case")]
+pub enum ProtectionLevel {
+    Strict,
+    Balanced,
+    Open,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct CommandParameter {
+    pub flag: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub value: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct AppTarget {
+    pub command: String,
+    #[serde(default)]
+    pub parameters: Vec<CommandParameter>,
+    #[serde(default)]
+    pub args: Vec<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub working_dir: Option<String>,
+    #[serde(default)]
+    pub chromium_proxy_hint: bool,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct LauncherState {
+    #[serde(default)]
+    pub installed: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub path: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct PromptsConfig {
+    #[serde(default)]
+    pub enabled: bool,
+    #[serde(default)]
+    pub network: bool,
+    #[serde(default)]
+    pub filesystem: bool,
+    #[serde(default)]
+    pub muted_network: Vec<String>,
+    #[serde(default)]
+    pub muted_filesystem: Vec<String>,
+    #[serde(default)]
+    pub always_allowed_network: Vec<String>,
+    #[serde(default)]
+    pub always_allowed_filesystem: Vec<String>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct CapabilitiesConfig {
+    #[serde(default)]
+    pub display: bool,
+    #[serde(default)]
+    pub gpu: bool,
+    #[serde(default)]
+    pub audio_playback: bool,
+    #[serde(default)]
+    pub audio_capture: bool,
+    #[serde(default)]
+    pub video_capture: bool,
+    #[serde(default)]
+    pub desktop_portals: bool,
+    #[serde(default)]
+    pub clipboard: bool,
+    #[serde(default)]
+    pub pty: bool,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct NetworkConfig {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub disabled: Option<bool>,
+    #[serde(default)]
+    pub allowed_domains: Vec<String>,
+    #[serde(default)]
+    pub denied_domains: Vec<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub allowed_ports: Option<Vec<u16>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub denied_ports: Option<Vec<u16>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub allow_local_binding: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub allow_all_unix_sockets: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub allow_unix_sockets: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct FilesystemConfig {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub disabled: Option<bool>,
+    #[serde(default)]
+    pub deny_read: Vec<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub allow_read: Option<Vec<String>>,
+    #[serde(default)]
+    pub allow_write: Vec<String>,
+    #[serde(default)]
+    pub deny_write: Vec<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub allow_devices: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct SeccompConfig {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub apply_path: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct SandboxRuntimeConfig {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub capabilities: Option<CapabilitiesConfig>,
+    pub network: NetworkConfig,
+    pub filesystem: FilesystemConfig,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub credentials: Option<serde_json::Value>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub seccomp: Option<SeccompConfig>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct AppProfile {
+    pub schema_version: u32,
+    pub id: String,
+    pub name: String,
+    pub app_type: AppType,
+    pub category: AppCategory,
+    pub preset_id: String,
+    #[serde(default)]
+    pub customized: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub icon: Option<String>,
+    pub target: AppTarget,
+    #[serde(default)]
+    pub launcher: LauncherState,
+    #[serde(default)]
+    pub prompts: PromptsConfig,
+    pub sandbox: SandboxRuntimeConfig,
+}
+
+pub fn validate_profile_id(id: &str) -> Result<(), String> {
+    if id.is_empty() || id.len() > 64 {
+        return Err("Profile ID must be between 1 and 64 characters".to_string());
+    }
+    let mut bytes = id.bytes();
+    let Some(first) = bytes.next() else {
+        return Err("Profile ID cannot be empty".to_string());
+    };
+    if !matches!(first, b'a'..=b'z' | b'0'..=b'9') {
+        return Err(
+            "Profile ID must start with a lowercase ASCII letter or digit (a-z, 0-9)".to_string(),
+        );
+    }
+    if !bytes.all(|b| matches!(b, b'a'..=b'z' | b'0'..=b'9' | b'-' | b'_')) {
+        return Err(
+            "Profile ID may only contain lowercase letters, digits, '-' and '_'".to_string(),
+        );
+    }
+    Ok(())
+}
+
+pub fn slugify_profile_id(name: &str) -> String {
+    let mut slug = String::with_capacity(name.len().min(64));
+    let mut prev_dash = false;
+
+    for ch in name.chars() {
+        if slug.len() >= 64 {
+            break;
+        }
+        if ch.is_ascii_alphanumeric() {
+            slug.push(ch.to_ascii_lowercase());
+            prev_dash = false;
+        } else if !prev_dash && !slug.is_empty() {
+            slug.push('-');
+            prev_dash = true;
+        }
+    }
+
+    let trimmed = slug.trim_matches('-').to_string();
+    if trimmed.is_empty() {
+        "app".to_string()
+    } else {
+        trimmed
+    }
+}
+
+pub fn serialize_parameters(params: &[CommandParameter]) -> Vec<String> {
+    let mut args = Vec::new();
+    for param in params {
+        let flag = param.flag.trim();
+        if flag.is_empty() {
+            continue;
+        }
+        args.push(flag.to_string());
+        if let Some(val) = param.value.as_deref() {
+            let trimmed_val = val.trim();
+            if !trimmed_val.is_empty() {
+                args.push(trimmed_val.to_string());
+            }
+        }
+    }
+    args
+}
+
+pub fn sync_profile_invariants(profile: &mut AppProfile) {
+    profile.schema_version = 1;
+    profile.target.args = serialize_parameters(&profile.target.parameters);
+
+    let allowed_domains = &profile.sandbox.network.allowed_domains;
+    profile
+        .prompts
+        .always_allowed_network
+        .retain(|entry| allowed_domains.iter().any(|d| d == entry));
+
+    let allow_write = &profile.sandbox.filesystem.allow_write;
+    let allow_read = profile.sandbox.filesystem.allow_read.as_deref().unwrap_or(&[]);
+    profile
+        .prompts
+        .always_allowed_filesystem
+        .retain(|entry| {
+            allow_write.iter().any(|p| p == entry) || allow_read.iter().any(|p| p == entry)
+        });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn sample_profile() -> AppProfile {
+        AppProfile {
+            schema_version: 99,
+            id: "opencode-agent".to_string(),
+            name: "OpenCode".to_string(),
+            app_type: AppType::Tui,
+            category: AppCategory::AiAgent,
+            preset_id: "project-only".to_string(),
+            customized: false,
+            icon: None,
+            target: AppTarget {
+                command: "/usr/bin/opencode".to_string(),
+                parameters: vec![
+                    CommandParameter {
+                        flag: "--port".to_string(),
+                        value: Some("8080".to_string()),
+                    },
+                    CommandParameter {
+                        flag: "--verbose".to_string(),
+                        value: None,
+                    },
+                ],
+                args: vec![],
+                working_dir: Some("~/Projects".to_string()),
+                chromium_proxy_hint: false,
+            },
+            launcher: LauncherState::default(),
+            prompts: PromptsConfig {
+                enabled: true,
+                network: true,
+                filesystem: false,
+                muted_network: vec![],
+                muted_filesystem: vec![],
+                always_allowed_network: vec![
+                    "api.openai.com:443".to_string(),
+                    "removed.example.com:443".to_string(),
+                ],
+                always_allowed_filesystem: vec![
+                    "~/Projects".to_string(),
+                    "~/Secret".to_string(),
+                ],
+            },
+            sandbox: SandboxRuntimeConfig {
+                capabilities: Some(CapabilitiesConfig {
+                    pty: true,
+                    ..Default::default()
+                }),
+                network: NetworkConfig {
+                    allowed_domains: vec!["api.openai.com:443".to_string()],
+                    denied_domains: vec![],
+                    ..Default::default()
+                },
+                filesystem: FilesystemConfig {
+                    deny_read: vec!["~/.ssh".to_string()],
+                    allow_write: vec!["~/Projects".to_string()],
+                    deny_write: vec![".env".to_string()],
+                    ..Default::default()
+                },
+                credentials: None,
+                seccomp: None,
+            },
+        }
+    }
+
+    #[test]
+    fn test_validate_profile_id_accepts_valid_and_rejects_traversal() {
+        assert!(validate_profile_id("opencode-agent").is_ok());
+        assert!(validate_profile_id("app_1").is_ok());
+        assert!(validate_profile_id("0tool").is_ok());
+
+        assert!(validate_profile_id("").is_err());
+        assert!(validate_profile_id("../etc").is_err());
+        assert!(validate_profile_id("My App").is_err());
+        assert!(validate_profile_id("a/b").is_err());
+        assert!(validate_profile_id("-leading-dash").is_err());
+        assert!(validate_profile_id(&"a".repeat(65)).is_err());
+    }
+
+    #[test]
+    fn test_slugify_profile_id() {
+        assert_eq!(slugify_profile_id("Audacity Studio!"), "audacity-studio");
+        assert_eq!(slugify_profile_id("  ---  "), "app");
+        assert_eq!(slugify_profile_id(""), "app");
+        assert_eq!(slugify_profile_id("Claude_Code 2.0"), "claude-code-2-0");
+    }
+
+    #[test]
+    fn test_serialize_parameters() {
+        let params = vec![
+            CommandParameter {
+                flag: " --port ".to_string(),
+                value: Some(" 8080 ".to_string()),
+            },
+            CommandParameter {
+                flag: "--verbose".to_string(),
+                value: None,
+            },
+            CommandParameter {
+                flag: "   ".to_string(),
+                value: Some("ignored".to_string()),
+            },
+            CommandParameter {
+                flag: "--empty-val".to_string(),
+                value: Some("   ".to_string()),
+            },
+        ];
+        assert_eq!(
+            serialize_parameters(&params),
+            vec!["--port", "8080", "--verbose", "--empty-val"]
+        );
+    }
+
+    #[test]
+    fn test_sync_profile_invariants_prunes_orphaned_prompt_allows() {
+        let mut profile = sample_profile();
+        sync_profile_invariants(&mut profile);
+
+        assert_eq!(profile.schema_version, 1);
+        assert_eq!(profile.target.args, vec!["--port", "8080", "--verbose"]);
+        assert_eq!(
+            profile.prompts.always_allowed_network,
+            vec!["api.openai.com:443"]
+        );
+        assert_eq!(profile.prompts.always_allowed_filesystem, vec!["~/Projects"]);
+    }
+
+    #[test]
+    fn test_sandbox_runtime_config_omits_none_fields() {
+        let profile = sample_profile();
+        let json = serde_json::to_value(&profile.sandbox).expect("should serialize");
+        let obj = json.as_object().expect("must be object");
+
+        assert!(!obj.contains_key("credentials"));
+        assert!(!obj.contains_key("seccomp"));
+        let net = obj["network"].as_object().unwrap();
+        assert!(!net.contains_key("disabled"));
+        assert!(!net.contains_key("allowedPorts"));
+        let fs = obj["filesystem"].as_object().unwrap();
+        assert!(!fs.contains_key("disabled"));
+        assert!(!fs.contains_key("allowRead"));
+    }
+}

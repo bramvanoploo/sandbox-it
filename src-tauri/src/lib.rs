@@ -1,4 +1,5 @@
 pub mod paths;
+pub mod profiles;
 pub mod sidecar;
 pub mod theme;
 
