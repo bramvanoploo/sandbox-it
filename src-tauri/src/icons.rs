@@ -1,0 +1,209 @@
+use std::collections::HashMap;
+use std::path::{Path, PathBuf};
+use std::sync::{Mutex, OnceLock};
+
+const MAX_ICON_BYTES: u64 = 2 * 1024 * 1024;
+const B64: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+
+pub fn base64_encode(bytes: &[u8]) -> String {
+    let mut out = String::with_capacity((bytes.len() + 2) / 3 * 4);
+    for chunk in bytes.chunks(3) {
+        let b = [
+            chunk[0],
+            chunk.get(1).copied().unwrap_or(0),
+            chunk.get(2).copied().unwrap_or(0),
+        ];
+        out.push(B64[(b[0] >> 2) as usize] as char);
+        out.push(B64[(((b[0] & 0x03) << 4) | (b[1] >> 4)) as usize] as char);
+        if chunk.len() > 1 {
+            out.push(B64[(((b[1] & 0x0f) << 2) | (b[2] >> 6)) as usize] as char);
+        }
+        if chunk.len() > 2 {
+            out.push(B64[(b[2] & 0x3f) as usize] as char);
+        }
+        if chunk.len() == 1 {
+            out.push_str("==");
+        } else if chunk.len() == 2 {
+            out.push('=');
+        }
+    }
+    out
+}
+
+fn is_valid_icon_name(name: &str) -> bool {
+    !name.is_empty()
+        && !name.contains("..")
+        && name
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '+' | '.'))
+}
+
+fn walk(dir: &Path, depth: u32, out: &mut Vec<PathBuf>) {
+    if depth > 3 {
+        return;
+    }
+    let Ok(entries) = std::fs::read_dir(dir) else {
+        return;
+    };
+    let mut paths: Vec<PathBuf> = entries.flatten().map(|e| e.path()).collect();
+    paths.sort();
+    for path in paths {
+        let Ok(meta) = path.metadata() else { continue };
+        let file_name = path.file_name().and_then(|n| n.to_str()).unwrap_or("");
+        if meta.is_dir() {
+            if !file_name.starts_with('.') {
+                walk(&path, depth + 1, out);
+            }
+        } else if meta.is_file()
+            && (file_name.ends_with(".svg") || file_name.ends_with(".png"))
+        {
+            out.push(path);
+        }
+    }
+}
+
+pub fn find_icon_file(name: &str, dirs: &[PathBuf]) -> Option<PathBuf> {
+    if !is_valid_icon_name(name) {
+        return None;
+    }
+    let mut candidates = Vec::new();
+    for dir in dirs {
+        walk(dir, 0, &mut candidates);
+    }
+    candidates
+        .iter()
+        .find(|p| p.extension().and_then(|e| e.to_str()) == Some("svg"))
+        .or_else(|| candidates.iter().find(|p| p.extension().and_then(|e| e.to_str()) == Some("png")))
+        .cloned()
+}
+
+pub fn icon_data_url(name: &str, dirs: &[PathBuf]) -> Option<String> {
+    let path = find_icon_file(name, dirs)?;
+    if std::fs::metadata(&path).ok()?.len() > MAX_ICON_BYTES {
+        return None;
+    }
+    let bytes = std::fs::read(&path).ok()?;
+    let mime = match path.extension().and_then(|e| e.to_str())? {
+        "svg" => "image/svg+xml",
+        "png" => "image/png",
+        _ => return None,
+    };
+    Some(format!("data:{mime};base64,{}", base64_encode(&bytes)))
+}
+
+static ICON_CACHE: OnceLock<Mutex<HashMap<String, Option<String>>>> = OnceLock::new();
+
+#[cfg(target_os = "linux")]
+fn icon_dirs() -> Vec<PathBuf> {
+    let mut dirs = Vec::new();
+    let data_home = std::env::var_os("XDG_DATA_HOME")
+        .map(PathBuf::from)
+        .or_else(dirs::data_local_dir)
+        .unwrap_or_default();
+    dirs.push(data_home.join("icons"));
+    if let Some(raw) = std::env::var_os("XDG_DATA_DIRS") {
+        dirs.extend(std::env::split_paths(&raw).map(|d| d.join("icons")));
+    }
+    dirs.push(PathBuf::from("/usr/share/icons"));
+    dirs.push(PathBuf::from("/usr/share/pixmaps"));
+    dirs
+}
+
+#[tauri::command]
+pub fn get_app_icon(name: String) -> Option<String> {
+    #[cfg(target_os = "linux")]
+    {
+        let cache = ICON_CACHE.get_or_init(Default::default);
+        if let Some(hit) = cache.lock().unwrap().get(&name) {
+            return hit.clone();
+        }
+        let result = icon_data_url(&name, &icon_dirs());
+        cache.lock().unwrap().insert(name, result.clone());
+        result
+    }
+    #[cfg(not(target_os = "linux"))]
+    {
+        let _ = name;
+        None
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{base64_encode, find_icon_file, icon_data_url};
+    use std::path::PathBuf;
+
+    fn tmp_dir(name: &str) -> PathBuf {
+        let dir = std::env::temp_dir().join(format!("srt-icons-test-{name}"));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).expect("create temp dir");
+        dir
+    }
+
+    #[test]
+    fn base64_known_vectors() {
+        assert_eq!(base64_encode(b""), "");
+        assert_eq!(base64_encode(b"f"), "Zg==");
+        assert_eq!(base64_encode(b"fo"), "Zm8=");
+        assert_eq!(base64_encode(b"foobar"), "Zm9vYmFy");
+        assert_eq!(base64_encode(&[0xff, 0xd8, 0xff]), "/9j/");
+    }
+
+    #[test]
+    fn finds_svg_before_png() {
+        let dir = tmp_dir("svg-png");
+        std::fs::create_dir_all(dir.join("theme/48x48/apps")).unwrap();
+        std::fs::create_dir_all(dir.join("theme/scalable/apps")).unwrap();
+        std::fs::write(dir.join("theme/48x48/apps/foo.png"), b"png").unwrap();
+        std::fs::write(dir.join("theme/scalable/apps/foo.svg"), b"<svg/>").unwrap();
+        let found = find_icon_file("foo", &[dir]).expect("svg should be found");
+        assert!(found.to_string_lossy().ends_with("foo.svg"));
+    }
+
+    #[test]
+    fn finds_png_when_svg_missing() {
+        let dir = tmp_dir("png-only");
+        std::fs::create_dir_all(dir.join("theme/48x48/apps")).unwrap();
+        std::fs::write(dir.join("theme/48x48/apps/foo.png"), b"png").unwrap();
+        let found = find_icon_file("foo", &[dir]).expect("png should be found");
+        assert!(found.to_string_lossy().ends_with("foo.png"));
+    }
+
+    #[test]
+    fn ignores_files_beyond_depth_3() {
+        let dir = tmp_dir("too-deep");
+        std::fs::create_dir_all(dir.join("a/b/c/d")).unwrap();
+        std::fs::write(dir.join("a/b/c/d/foo.svg"), b"<svg/>").unwrap();
+        assert!(find_icon_file("foo", &[dir]).is_none());
+    }
+
+    #[test]
+    fn rejects_path_traversal_names() {
+        let dir = tmp_dir("traversal");
+        assert!(find_icon_file("../../etc/passwd", &[dir.clone()]).is_none());
+        assert!(find_icon_file("..", &[dir.clone()]).is_none());
+        assert!(find_icon_file("", &[dir]).is_none());
+    }
+
+    #[test]
+    fn unknown_name_is_none() {
+        let dir = tmp_dir("unknown");
+        assert!(find_icon_file("definitely-not-an-icon", &[dir]).is_none());
+    }
+
+    #[test]
+    fn oversize_files_are_skipped() {
+        let dir = tmp_dir("oversize");
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(dir.join("huge.svg"), vec![b'a'; 3 * 1024 * 1024]).unwrap();
+        assert!(icon_data_url("huge", &[dir]).is_none());
+    }
+
+    #[test]
+    fn data_url_shape() {
+        let dir = tmp_dir("data-url");
+        std::fs::write(dir.join("foo.svg"), b"<svg/>").unwrap();
+        let url = icon_data_url("foo", &[dir]).expect("data url");
+        assert!(url.starts_with("data:image/svg+xml;base64,"));
+    }
+}

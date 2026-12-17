@@ -2,6 +2,7 @@ pub mod activity;
 pub mod bridge;
 pub mod catalog;
 pub mod discovery;
+pub mod icons;
 pub mod launcher;
 pub mod macos_discovery;
 pub mod macos_launcher;
@@ -104,6 +105,7 @@ pub fn run() {
             sessions::deny_blocked_domain,
             settings::get_app_settings,
             settings::set_app_settings,
+            icons::get_app_icon,
         ])
         .build(tauri::generate_context!())
         .expect("error while building sandbox-it")
