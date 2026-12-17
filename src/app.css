@@ -6,7 +6,7 @@
 :root {
   color-scheme: light;
   --radius: 0.5rem;
-  --background: #fafafa;
+  --background: #f4f4f5;
   --foreground: #18181b;
   --card: #ffffff;
   --card-foreground: #18181b;
@@ -22,14 +22,14 @@
   --accent-foreground: #18181b;
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
-  --border: #e4e4e7;
-  --input: #e4e4e7;
+  --border: #d4d4d8;
+  --input: #d4d4d8;
   --ring: #2563eb;
 }
 
 .dark {
   color-scheme: dark;
-  --background: #0f1115;
+  --background: #0b0e12;
   --foreground: #f4f4f5;
   --card: #161920;
   --card-foreground: #f4f4f5;
@@ -45,8 +45,8 @@
   --accent-foreground: #f4f4f5;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: #272b36;
-  --input: #272b36;
+  --border: #313847;
+  --input: #313847;
   --ring: #3b82f6;
 }
 
