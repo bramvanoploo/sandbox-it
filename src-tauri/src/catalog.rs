@@ -1,0 +1,310 @@
+use rusqlite::{params, Connection, OptionalExtension};
+use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
+use std::path::Path;
+use tauri::Manager;
+
+use crate::profiles::schema::{AppCategory, AppType, CapabilitiesConfig};
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CatalogLookupQuery {
+    pub desktop_id: Option<String>,
+    pub flatpak_id: Option<String>,
+    pub bundle_id: Option<String>,
+    pub binary: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CatalogPresetOverride {
+    pub summary: String,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct CatalogDefaults {
+    #[serde(default)]
+    pub chromium_proxy_hint: Option<bool>,
+    #[serde(default)]
+    pub working_dir: Option<String>,
+    #[serde(default)]
+    pub extra_allow_write: Vec<String>,
+    #[serde(default)]
+    pub extra_allowed_domains: Vec<String>,
+    #[serde(default)]
+    pub note: Option<String>,
+    #[serde(default)]
+    pub extra_capabilities: Option<CapabilitiesConfig>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ResolvedCatalogApp {
+    pub id: String,
+    pub name: String,
+    pub category: AppCategory,
+    pub app_type: AppType,
+    pub tier: String,
+    pub defaults: CatalogDefaults,
+    pub presets: HashMap<String, CatalogPresetOverride>,
+}
+
+/// Mirrors normalizeMatcher in scripts/build-catalog.ts.
+fn normalize(kind: &str, value: &str) -> String {
+    let mut v = value.trim().to_lowercase();
+    if kind == "desktop_id" {
+        if let Some(stripped) = v.strip_suffix(".desktop") {
+            v = stripped.to_string();
+        }
+    }
+    if kind == "binary" {
+        if let Some(idx) = v.rfind('/') {
+            v = v[idx + 1..].to_string();
+        }
+    }
+    v
+}
+
+#[derive(Debug, Deserialize)]
+struct CatalogPayload {
+    #[serde(default)]
+    defaults: CatalogDefaults,
+    #[serde(default)]
+    presets: HashMap<String, CatalogPresetOverride>,
+}
+
+struct RawAppRow {
+    id: String,
+    name: String,
+    category: String,
+    app_type: String,
+    tier: String,
+    payload_json: String,
+}
+
+fn find_by_matcher(conn: &Connection, kind: &str, value: &str) -> Option<ResolvedCatalogApp> {
+    let normalized = normalize(kind, value);
+    if normalized.is_empty() {
+        return None;
+    }
+    let raw = conn
+        .query_row(
+            "SELECT a.id, a.name, a.category, a.app_type, a.tier, a.payload_json \
+             FROM matchers m JOIN apps a ON a.id = m.app_id \
+             WHERE m.kind = ?1 AND m.value = ?2",
+            params![kind, normalized],
+            |row| {
+                Ok(RawAppRow {
+                    id: row.get(0)?,
+                    name: row.get(1)?,
+                    category: row.get(2)?,
+                    app_type: row.get(3)?,
+                    tier: row.get(4)?,
+                    payload_json: row.get(5)?,
+                })
+            },
+        )
+        .optional()
+        .ok()
+        .flatten()?;
+
+    let payload: CatalogPayload = serde_json::from_str(&raw.payload_json).ok()?;
+    Some(ResolvedCatalogApp {
+        id: raw.id,
+        name: raw.name,
+        category: serde_json::from_str(&format!("\"{}\"", raw.category)).ok()?,
+        app_type: serde_json::from_str(&format!("\"{}\"", raw.app_type)).ok()?,
+        tier: raw.tier,
+        defaults: payload.defaults,
+        presets: payload.presets,
+    })
+}
+
+pub fn lookup_in_db(conn: &Connection, query: &CatalogLookupQuery) -> Option<ResolvedCatalogApp> {
+    // Precedence: desktop_id → flatpak_id → bundle_id → binary.
+    for (kind, value) in [
+        ("desktop_id", query.desktop_id.as_deref()),
+        ("flatpak_id", query.flatpak_id.as_deref()),
+        ("bundle_id", query.bundle_id.as_deref()),
+        ("binary", query.binary.as_deref()),
+    ] {
+        let Some(value) = value else { continue };
+        if let Some(app) = find_by_matcher(conn, kind, value) {
+            return Some(app);
+        }
+    }
+    None
+}
+
+pub fn open_catalog_db(db_path: &Path) -> Result<Connection, String> {
+    Connection::open_with_flags(db_path, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY)
+        .map_err(|err| format!("Failed to open catalog database {}: {err}", db_path.display()))
+}
+
+#[tauri::command]
+pub async fn lookup_catalog_app(
+    app: tauri::AppHandle,
+    query: CatalogLookupQuery,
+) -> Result<Option<ResolvedCatalogApp>, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let resource_dir = app
+            .path()
+            .resource_dir()
+            .map_err(|err| format!("Failed to resolve resource dir: {err}"))?;
+        let db_path = resource_dir.join("catalog.db");
+        if !db_path.is_file() {
+            return Ok(None);
+        }
+        let conn = open_catalog_db(&db_path)?;
+        Ok(lookup_in_db(&conn, &query))
+    })
+    .await
+    .map_err(|err| format!("lookup_catalog_app worker panicked: {err}"))?
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::fs;
+    use std::time::{SystemTime, UNIX_EPOCH};
+
+    struct TempDb {
+        path: std::path::PathBuf,
+    }
+
+    impl TempDb {
+        fn new() -> Self {
+            let unique = SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .unwrap()
+                .as_nanos();
+            let path = std::env::temp_dir().join(format!("sandbox-it-catalog-{unique}.db"));
+            let conn = Connection::open(&path).unwrap();
+            conn.execute_batch(
+                "CREATE TABLE apps (id TEXT PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL, \
+                 app_type TEXT NOT NULL, tier TEXT NOT NULL, payload_json TEXT NOT NULL); \
+                 CREATE TABLE matchers (kind TEXT NOT NULL, value TEXT NOT NULL, app_id TEXT NOT NULL, \
+                 PRIMARY KEY (kind, value));",
+            )
+            .unwrap();
+            conn.execute(
+                "INSERT INTO apps VALUES ('firefox', 'Firefox', 'web-browser', 'gui', 'curated', ?1)",
+                params![serde_json::json!({
+                    "defaults": { "extra_allow_write": [], "extra_allowed_domains": [] },
+                    "presets": {},
+                })
+                .to_string()],
+            )
+            .unwrap();
+            conn.execute(
+                "INSERT INTO matchers VALUES ('desktop_id', 'firefox', 'firefox')",
+                params![],
+            )
+            .unwrap();
+            conn.execute(
+                "INSERT INTO matchers VALUES ('binary', 'firefox-browser', 'firefox')",
+                params![],
+            )
+            .unwrap();
+            Self { path }
+        }
+
+        fn conn(&self) -> Connection {
+            open_catalog_db(&self.path).expect("temp catalog db should open")
+        }
+    }
+
+    impl Drop for TempDb {
+        fn drop(&mut self) {
+            let _ = fs::remove_file(&self.path);
+        }
+    }
+
+    #[test]
+    fn test_desktop_id_wins_over_binary() {
+        let db = TempDb::new();
+        let conn = db.conn();
+        let hit = lookup_in_db(
+            &conn,
+            &CatalogLookupQuery {
+                desktop_id: Some("firefox".into()),
+                flatpak_id: None,
+                bundle_id: None,
+                binary: Some("firefox-browser".into()),
+            },
+        )
+        .expect("desktop_id hit");
+        assert_eq!(hit.id, "firefox");
+        assert_eq!(hit.category, AppCategory::WebBrowser);
+        assert_eq!(hit.app_type, AppType::Gui);
+    }
+
+    #[test]
+    fn test_matcher_values_are_normalized() {
+        let db = TempDb::new();
+        let conn = db.conn();
+        let hit = lookup_in_db(
+            &conn,
+            &CatalogLookupQuery {
+                desktop_id: Some("Firefox.DESKTOP".into()),
+                flatpak_id: None,
+                bundle_id: None,
+                binary: None,
+            },
+        )
+        .expect("normalized desktop id hit");
+        assert_eq!(hit.id, "firefox");
+
+        let miss = lookup_in_db(
+            &conn,
+            &CatalogLookupQuery {
+                desktop_id: None,
+                flatpak_id: None,
+                bundle_id: None,
+                binary: Some("/usr/bin/Firefox".into()),
+            },
+        );
+        assert!(miss.is_none(), "basename of unrelated path must not match");
+    }
+
+    #[test]
+    fn test_compiled_catalog_db_resolves_curated_entries() {
+        let db_path = Path::new(env!("CARGO_MANIFEST_DIR")).join("resources/catalog.db");
+        assert!(
+            db_path.is_file(),
+            "compiled catalog.db expected at {} (run pnpm catalog:build)",
+            db_path.display()
+        );
+        let conn = open_catalog_db(&db_path).unwrap();
+
+        let firefox = lookup_in_db(
+            &conn,
+            &CatalogLookupQuery {
+                desktop_id: Some("firefox".into()),
+                flatpak_id: None,
+                bundle_id: None,
+                binary: None,
+            },
+        )
+        .expect("firefox should be in the curated catalog");
+        assert_eq!(firefox.category, AppCategory::WebBrowser);
+        assert_eq!(firefox.presets.len(), 0);
+
+        let antigravity = lookup_in_db(
+            &conn,
+            &CatalogLookupQuery {
+                desktop_id: Some("antigravity".into()),
+                flatpak_id: None,
+                bundle_id: None,
+                binary: Some("antigravity".into()),
+            },
+        )
+        .expect("antigravity should be in the curated catalog");
+        assert_eq!(antigravity.category, AppCategory::AiAgent);
+        assert!(antigravity
+            .defaults
+            .extra_allow_write
+            .iter()
+            .any(|p| p == "~/.config/Antigravity"));
+        assert_eq!(antigravity.defaults.chromium_proxy_hint, Some(true));
+    }
+}

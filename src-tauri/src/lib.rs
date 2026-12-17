@@ -1,5 +1,6 @@
 pub mod activity;
 pub mod bridge;
+pub mod catalog;
 pub mod discovery;
 pub mod launcher;
 pub mod macos_discovery;
@@ -35,6 +36,7 @@ pub fn run() {
             profiles::delete_profile,
             discovery::discover_installed_apps,
             discovery::autocomplete_command,
+            catalog::lookup_catalog_app,
             launcher::install_launcher,
             launcher::remove_launcher,
             sessions::launch_app,

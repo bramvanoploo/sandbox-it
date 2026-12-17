@@ -38,7 +38,8 @@
       "binaries/srt-sidecar"
     ],
     "resources": [
-      "binaries/vendor/**/*"
+      "binaries/vendor/**/*",
+      "resources/catalog.db"
     ]
   }
 }
