@@ -178,7 +178,7 @@
         </p>
       </div>
     {:else}
-      <div class="max-h-96 overflow-auto divide-y divide-border rounded-md border border-border">
+      <div class="max-h-96 overflow-auto divide-y divide-border rounded-md border border-border bg-muted/60">
         {#each visibleEntries as entry (entry.id)}
           <div class="flex items-center justify-between gap-3 px-3 py-2 text-xs">
             <div class="min-w-0 space-y-0.5">

@@ -358,7 +358,7 @@
             </Button>
           </div>
 
-          <div class="max-h-56 overflow-auto rounded-md border border-border divide-y divide-border">
+          <div class="max-h-56 overflow-auto rounded-md border border-border divide-y divide-border bg-muted/60">
             {#if loadingApps}
               <p class="p-3 text-xs text-muted-foreground">Scanning installed applications…</p>
             {:else if filteredApps.length === 0}

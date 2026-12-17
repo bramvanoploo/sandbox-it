@@ -138,7 +138,7 @@
       </p>
     </div>
 
-    <div class="divide-y divide-border rounded-md border border-border">
+    <div class="divide-y divide-border rounded-md border border-border bg-muted/60">
       <div class="flex items-center justify-between gap-4 px-3 py-2.5">
         <div>
           <p class="text-xs font-medium">Ask me when blocked actions happen</p>
@@ -212,7 +212,7 @@
         No remembered "Always allow" or "Never ask again" choices yet.
       </p>
     {:else}
-      <div class="divide-y divide-border rounded-md border border-border">
+      <div class="divide-y divide-border rounded-md border border-border bg-muted/60">
         {#each profile.prompts.alwaysAllowedNetwork as item (item)}
           <div class="flex items-center justify-between gap-2 px-3 py-2">
             <div class="flex items-center gap-2 min-w-0">

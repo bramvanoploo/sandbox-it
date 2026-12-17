@@ -250,7 +250,7 @@
     {#if profile.sandbox.filesystem.allowWrite.length === 0}
       <p class="text-xs text-muted-foreground">No writable folders configured (strict read-only).</p>
     {:else}
-      <div class="divide-y divide-border rounded-md border border-border">
+      <div class="divide-y divide-border rounded-md border border-border bg-muted/60">
         {#each profile.sandbox.filesystem.allowWrite as folder (folder)}
           <div class="flex items-center justify-between gap-2 px-3 py-2">
             <div class="flex items-center gap-2 min-w-0">
@@ -345,7 +345,7 @@
         </form>
 
         {#if profile.sandbox.network.allowedDomains.length > 0}
-          <div class="divide-y divide-border rounded-md border border-border">
+          <div class="divide-y divide-border rounded-md border border-border bg-muted/60">
             {#each profile.sandbox.network.allowedDomains as domain (domain)}
               <div class="flex items-center justify-between gap-2 px-3 py-1.5">
                 <span class="text-xs font-mono truncate">{domain}</span>
@@ -384,7 +384,7 @@
           </form>
 
           {#if profile.sandbox.network.deniedDomains.length > 0}
-            <div class="divide-y divide-border rounded-md border border-border">
+            <div class="divide-y divide-border rounded-md border border-border bg-muted/60">
               {#each profile.sandbox.network.deniedDomains as domain (domain)}
                 <div class="flex items-center justify-between gap-2 px-3 py-1.5">
                   <span class="text-xs font-mono truncate">{domain}</span>
@@ -419,7 +419,7 @@
       </p>
     </div>
 
-    <div class="divide-y divide-border rounded-md border border-border">
+    <div class="divide-y divide-border rounded-md border border-border bg-muted/60">
       {#each capabilitiesMeta as item (item.key)}
         {@const checked = profile.sandbox.capabilities?.[item.key] ?? false}
         <div class="flex items-center justify-between gap-4 px-3 py-2.5">
