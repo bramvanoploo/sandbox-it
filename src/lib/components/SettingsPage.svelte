@@ -19,6 +19,10 @@
   ];
 
   function handleScaleInput(e: Event) {
+    settingsStore.setScale(Number((e.currentTarget as HTMLInputElement).value), false);
+  }
+
+  function handleScaleCommit(e: Event) {
     settingsStore.setScale(Number((e.currentTarget as HTMLInputElement).value));
   }
 </script>
@@ -40,6 +44,7 @@
         step="0.05"
         value={settingsStore.scale}
         oninput={handleScaleInput}
+        onchange={handleScaleCommit}
         aria-label="Interface scale"
         class="flex-1 min-w-28 accent-(--primary) cursor-pointer"
       />
@@ -78,7 +83,7 @@
             onchange={(e) =>
               themeStore.setMode((e.currentTarget as HTMLSelectElement).value as ThemeMode)}
           >
-            {#each themeOptions as option}
+            {#each themeOptions as option (option.value)}
               <option value={option.value}>{option.label}</option>
             {/each}
           </select>

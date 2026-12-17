@@ -16,8 +16,8 @@
   $effect(() => {
     const name = icon;
     imgFailed = false;
+    dataUrl = null;
     if (!name) {
-      dataUrl = null;
       return;
     }
     if (resolveIconCache.has(name)) {
@@ -27,11 +27,11 @@
     void invoke<string | null>('get_app_icon', { name }).then(
       (url) => {
         resolveIconCache.set(name, url);
-        dataUrl = url;
+        if (icon === name) dataUrl = url;
       },
       () => {
         resolveIconCache.set(name, null);
-        dataUrl = null;
+        if (icon === name) dataUrl = null;
       },
     );
   });

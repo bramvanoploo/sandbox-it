@@ -107,12 +107,16 @@ pub fn get_app_settings() -> AppSettings {
     load_settings()
 }
 
+fn sanitize_and_save(settings: &mut AppSettings, path: &Path) -> Result<(), String> {
+    sanitize(settings);
+    save_settings_to(path, settings)
+}
+
 #[tauri::command]
 pub fn set_app_settings(mut settings: AppSettings) -> Result<(), String> {
-    sanitize(&mut settings);
     // Side effect first: if it fails, nothing is persisted and the UI revert stays truthful.
     apply_autostart(settings.start_on_login)?;
-    save_settings(&settings)
+    sanitize_and_save(&mut settings, &settings_path()?)
 }
 
 #[cfg(test)]
@@ -190,6 +194,22 @@ mod tests {
         assert!(loaded.start_on_login);
         assert!(!loaded.start_hidden);
         assert!(!loaded.close_to_tray);
+    }
+
+    #[test]
+    fn set_sanitizes_before_persisting() {
+        let path = tmp_path("sanitize-on-set");
+        let mut settings = AppSettings {
+            start_on_login: false,
+            start_hidden: false,
+            close_to_tray: false,
+            scale: 9.0,
+            theme_mode: "neon".to_string(),
+        };
+        sanitize_and_save(&mut settings, &path).unwrap();
+        let loaded = load_settings_from(&path);
+        assert_eq!(loaded.scale, 1.5);
+        assert_eq!(loaded.theme_mode, "system-full");
     }
 
     #[test]

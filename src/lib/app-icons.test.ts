@@ -25,5 +25,6 @@ describe('category fallback icons', () => {
     expect(fallbackIconFor('web-browser')).toBe(CATEGORY_FALLBACK_ICONS['web-browser']);
     expect(fallbackIconFor(null)).toBeDefined();
     expect(fallbackIconFor(undefined)).toBeDefined();
+    expect(fallbackIconFor('bogus' as AppCategory)).toBe(CATEGORY_FALLBACK_ICONS['desktop-utility']);
   });
 });

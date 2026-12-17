@@ -51,6 +51,23 @@ describe('settingsStore scale', () => {
     expect(settingsStore.scale).toBe(1.5);
   });
 
+  it('previewing scale updates zoom without persisting', () => {
+    const zoomCalls: number[] = [];
+    currentWebview = () => ({
+      setZoom: async (scale: number) => {
+        zoomCalls.push(scale);
+      },
+    });
+    invokeImpl = async (cmd) => {
+      throw new Error(`unexpected command ${cmd}`);
+    };
+
+    settingsStore.setScale(1.1, false);
+
+    expect(settingsStore.scale).toBe(1.1);
+    expect(zoomCalls).toContain(1.1);
+  });
+
   it('does not throw when the webview API is unavailable (browser dev)', () => {
     currentWebview = () => {
       throw new TypeError('window.__TAURI_INTERNALS__ is undefined');

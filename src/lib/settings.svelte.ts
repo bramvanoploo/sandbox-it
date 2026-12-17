@@ -29,9 +29,11 @@ class SettingsStore {
     }
   }
 
-  setScale(next: number): void {
-    void this.setAppSetting('scale', clampScale(next));
+  setScale(next: number, persist = true): void {
+    const clamped = clampScale(next);
+    this.appSettings = { ...this.appSettings, scale: clamped };
     this.apply();
+    if (persist) void this.setAppSetting('scale', clamped);
   }
 
   private apply() {
