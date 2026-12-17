@@ -73,6 +73,33 @@ fn atomic_write_json<T: Serialize>(path: &Path, value: &T) -> Result<(), String>
     Ok(())
 }
 
+pub fn ensure_runtime_app_data_allow_write(
+    profile_id: &str,
+    runtime_cfg: &mut super::schema::SandboxRuntimeConfig,
+) {
+    #[cfg(target_os = "linux")]
+    {
+        if runtime_cfg.filesystem.disabled == Some(true) {
+            return;
+        }
+        if let Ok(app_data) = crate::paths::app_data_dir(profile_id) {
+            let path_str = app_data.to_string_lossy().into_owned();
+            if !runtime_cfg
+                .filesystem
+                .allow_write
+                .iter()
+                .any(|p| p == &path_str)
+            {
+                runtime_cfg.filesystem.allow_write.push(path_str);
+            }
+        }
+    }
+    #[cfg(not(target_os = "linux"))]
+    {
+        let _ = (profile_id, runtime_cfg);
+    }
+}
+
 impl ProfileStore {
     pub fn new(profiles_dir: PathBuf, runtime_dir: PathBuf) -> Self {
         Self {
@@ -182,6 +209,13 @@ impl ProfileStore {
         atomic_write_json(&profile_path, profile)?;
 
         let mut runtime_cfg = profile.sandbox.clone();
+        ensure_runtime_app_data_allow_write(&profile.id, &mut runtime_cfg);
+        // Chromium sends unauthenticated proxy requests; the runtime blocks
+        // plain HTTP otherwise (407/403). Only for the runtime config, never
+        // the stored profile.
+        if profile.target.chromium_proxy_hint && runtime_cfg.network.disabled != Some(true) {
+            runtime_cfg.network.allow_unauthenticated_http_proxy = Some(true);
+        }
         if let Some(seccomp_path) = seccomp_apply_path {
             let has_custom = runtime_cfg
                 .seccomp
@@ -605,6 +639,48 @@ mod tests {
         assert!(
             profile.sandbox.network.allowed_domains.iter().any(|d| d == "example.com:443"),
             "valid domain must survive"
+        );
+    }
+
+    #[test]
+    fn test_chromium_hint_sets_unauthenticated_proxy_on_runtime_only() {
+        let tmp = TempStoreDir::new("chromium-hint");
+        let store = tmp.store();
+
+        let mut input = make_input("Chrome");
+        input.category = AppCategory::AiAgent;
+        input.preset_id = "project-only".to_string();
+        input.app_type = AppType::Tui;
+        input.chromium_proxy_hint = true;
+        store.create_from_preset(input, None).expect("create hinted profile");
+
+        let runtime_raw: serde_json::Value = serde_json::from_str(
+            &fs::read_to_string(store.runtime_dir.join("chrome.sandbox.json")).unwrap(),
+        )
+        .unwrap();
+        assert_eq!(runtime_raw["network"]["allowUnauthenticatedHttpProxy"], true);
+
+        let profile_raw: serde_json::Value =
+            serde_json::from_str(&fs::read_to_string(store.profiles_dir.join("chrome.json")).unwrap()).unwrap();
+        assert!(
+            profile_raw["sandbox"]["network"]
+                .get("allowUnauthenticatedHttpProxy")
+                .is_none(),
+            "stored profile must stay untouched"
+        );
+
+        store
+            .create_from_preset(make_input("Firefox"), None)
+            .expect("create unhinted profile");
+        let plain_raw: serde_json::Value = serde_json::from_str(
+            &fs::read_to_string(store.runtime_dir.join("firefox.sandbox.json")).unwrap(),
+        )
+        .unwrap();
+        assert!(
+            plain_raw["network"]
+                .get("allowUnauthenticatedHttpProxy")
+                .is_none(),
+            "unhinted profiles must not get the flag"
         );
     }
 

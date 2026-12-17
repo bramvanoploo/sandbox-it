@@ -22,6 +22,12 @@ pub fn logs_dir() -> Result<PathBuf, String> {
         .ok_or_else(|| "Could not determine user local data directory".to_string())
 }
 
+pub fn app_data_dir(profile_id: &str) -> Result<PathBuf, String> {
+    dirs::data_local_dir()
+        .map(|base| base.join(APP_DIR_NAME).join("app-data").join(profile_id))
+        .ok_or_else(|| "Could not determine user local data directory".to_string())
+}
+
 pub fn daemon_socket_path() -> Result<PathBuf, String> {
     #[cfg(target_os = "linux")]
     let base = dirs::runtime_dir().or_else(dirs::cache_dir);
@@ -42,6 +48,7 @@ mod tests {
         let profiles = profiles_dir().expect("profiles_dir should succeed");
         let runtime = runtime_configs_dir().expect("runtime_configs_dir should succeed");
         let logs = logs_dir().expect("logs_dir should succeed");
+        let app_data = app_data_dir("demo").expect("app_data_dir should succeed");
         let socket = daemon_socket_path().expect("daemon_socket_path should succeed");
 
         assert!(
@@ -55,6 +62,10 @@ mod tests {
         assert!(
             logs.ends_with("sandbox-it/logs"),
             "unexpected logs dir: {logs:?}"
+        );
+        assert!(
+            app_data.ends_with("sandbox-it/app-data/demo"),
+            "unexpected app_data dir: {app_data:?}"
         );
         assert!(
             socket.ends_with("sandbox-it/daemon.sock"),

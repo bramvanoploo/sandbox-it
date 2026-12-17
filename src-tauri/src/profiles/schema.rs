@@ -120,6 +120,11 @@ pub struct NetworkConfig {
     pub allow_all_unix_sockets: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub allow_unix_sockets: Option<Vec<String>>,
+    #[serde(
+        rename = "allowUnauthenticatedHttpProxy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub allow_unauthenticated_http_proxy: Option<bool>,
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]

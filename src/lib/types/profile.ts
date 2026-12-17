@@ -61,6 +61,7 @@ export interface NetworkConfig {
   allowLocalBinding?: boolean;
   allowAllUnixSockets?: boolean;
   allowUnixSockets?: string[];
+  allowUnauthenticatedHttpProxy?: boolean;
 }
 
 export interface FilesystemConfig {

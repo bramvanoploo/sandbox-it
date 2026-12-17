@@ -16,7 +16,9 @@ use std::os::unix::net::{UnixListener, UnixStream};
 use std::os::unix::process::CommandExt;
 
 use crate::profiles::store::ProfileStore;
-use crate::sessions::{build_sidecar_args, expand_tilde_working_dir, SessionManager};
+use crate::sessions::{
+    build_sidecar_args, expand_tilde_working_dir, prepare_app_data_env, SessionManager,
+};
 use crate::sidecar::resolve_sidecar_path_headless;
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -171,6 +173,18 @@ pub fn run_headless_profile(profile_id: &str) -> i32 {
         }
     };
 
+    // Ensure runtime .sandbox.json includes isolated per-profile app-data allowWrite,
+    // preserving any previously resolved seccomp applyPath.
+    let existing_seccomp = fs::read_to_string(&runtime_path)
+        .ok()
+        .and_then(|raw| serde_json::from_str::<crate::profiles::schema::SandboxRuntimeConfig>(&raw).ok())
+        .and_then(|cfg| cfg.seccomp)
+        .and_then(|s| s.apply_path)
+        .map(std::path::PathBuf::from);
+    if let Ok(updated) = store.save(&mut profile, existing_seccomp.as_deref()) {
+        profile = updated;
+    }
+
     if profile.target.chromium_proxy_hint
         && profile.sandbox.network.disabled != Some(true)
         && !profile
@@ -202,6 +216,7 @@ pub fn run_headless_profile(profile_id: &str) -> i32 {
     let args = build_sidecar_args(&runtime_path, &profile, None, None);
     let mut cmd = Command::new(&sidecar_path);
     cmd.args(&args);
+    prepare_app_data_env(&profile.id, &mut cmd);
     if let Some(dir) = work_dir.as_deref() {
         cmd.current_dir(dir);
     }
@@ -237,6 +252,7 @@ fn run_with_tray_bridge(
     let args = build_sidecar_args(runtime_path, profile, Some(3), Some(4));
     let mut cmd = Command::new(sidecar_path);
     cmd.args(&args);
+    prepare_app_data_env(&profile.id, &mut cmd);
     if let Some(dir) = work_dir {
         cmd.current_dir(dir);
     }
