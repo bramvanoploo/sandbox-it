@@ -8,6 +8,7 @@ pub mod macos_launcher;
 pub mod paths;
 pub mod profiles;
 pub mod sessions;
+pub mod settings;
 pub mod sidecar;
 pub mod theme;
 pub mod tray;
@@ -64,6 +65,8 @@ pub fn run() {
             sessions::respond_to_ask,
             sessions::allow_blocked_domain,
             sessions::deny_blocked_domain,
+            settings::get_app_settings,
+            settings::set_app_settings,
         ])
         .build(tauri::generate_context!())
         .expect("error while building sandbox-it")
