@@ -169,7 +169,11 @@ pub async fn lookup_catalog_app(
             .path()
             .resource_dir()
             .map_err(|err| format!("Failed to resolve resource dir: {err}"))?;
-        let db_path = resource_dir.join("catalog.db");
+        let mut db_path = resource_dir.join("catalog.db");
+        if !db_path.is_file() {
+            // Dev fallback: tauri dev doesn't always stage bundle.resources next to the binary.
+            db_path = Path::new(env!("CARGO_MANIFEST_DIR")).join("resources/catalog.db");
+        }
         if !db_path.is_file() {
             return Ok(None);
         }
