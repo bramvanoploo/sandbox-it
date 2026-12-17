@@ -21,6 +21,7 @@ describe('buildCatalogLookupQuery', () => {
   it('maps desktop id and command basename to lookup fields', () => {
     expect(buildCatalogLookupQuery(app())).toEqual({
       desktopId: 'firefox',
+      flatpakId: 'firefox',
       bundleId: 'firefox',
       binary: 'firefox',
     });

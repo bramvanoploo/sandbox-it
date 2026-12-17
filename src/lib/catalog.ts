@@ -13,8 +13,10 @@ export function buildCatalogLookupQuery(app: DiscoveredApp): CatalogLookupQuery 
   const binary = commandBasename(app.command);
   return {
     desktopId: id || undefined,
-    // macOS discovery reports the CFBundleIdentifier as id; sending it under both
-    // kinds lets the Rust precedence order resolve either platform.
+    // Linux flatpak desktop files are named <flatpak-id>.desktop and macOS discovery
+    // reports the CFBundleIdentifier as id; sending the id under all three kinds lets
+    // the Rust precedence order resolve any platform.
+    flatpakId: id || undefined,
     bundleId: id || undefined,
     binary: binary || undefined,
   };

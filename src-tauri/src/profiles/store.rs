@@ -237,11 +237,20 @@ impl ProfileStore {
         )?;
 
         // Catalog deltas: additive only (mirror of scripts/build-catalog.ts applyDeltas).
+        // Trust boundary: skip blank entries and wildcard domains, which would defeat
+        // network isolation (the build script rejects them via the runtime schema).
         for path in &input.extra_allow_write {
-            super::presets::push_unique(&mut sandbox.filesystem.allow_write, path);
+            let trimmed = path.trim();
+            if !trimmed.is_empty() {
+                super::presets::push_unique(&mut sandbox.filesystem.allow_write, trimmed);
+            }
         }
         for domain in &input.extra_allowed_domains {
-            super::presets::push_unique(&mut sandbox.network.allowed_domains, domain);
+            let trimmed = domain.trim();
+            if trimmed.is_empty() || trimmed.contains('*') || trimmed.contains(' ') {
+                continue;
+            }
+            super::presets::push_unique(&mut sandbox.network.allowed_domains, trimmed);
         }
         if let Some(extra) = input.extra_capabilities {
             let caps = sandbox.capabilities.get_or_insert_with(Default::default);
@@ -573,6 +582,29 @@ mod tests {
         assert!(
             profile.sandbox.filesystem.deny_read.iter().any(|p| p == "~/.ssh"),
             "baseline deny list must survive the merge"
+        );
+    }
+
+    #[test]
+    fn test_delta_guard_skips_blank_and_wildcard_entries() {
+        let tmp = TempStoreDir::new("delta-guard");
+        let store = tmp.store();
+
+        let mut input = make_input("Weird");
+        input.category = AppCategory::AiAgent;
+        input.preset_id = "project-only".to_string();
+        input.app_type = AppType::Tui;
+        input.extra_allow_write = vec!["".to_string(), "  ".to_string()];
+        input.extra_allowed_domains = vec!["*".to_string(), "example.com:443".to_string()];
+
+        let profile = store.create_from_preset(input, None).expect("create with hostile deltas");
+        assert!(
+            !profile.sandbox.filesystem.allow_write.iter().any(|p| p.trim().is_empty()),
+            "blank allow-write entries must be skipped"
+        );
+        assert!(
+            profile.sandbox.network.allowed_domains.iter().any(|d| d == "example.com:443"),
+            "valid domain must survive"
         );
     }
 

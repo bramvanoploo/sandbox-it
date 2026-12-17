@@ -7,7 +7,14 @@ import { mkdir, readdir } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { z } from 'zod';
-import { SandboxRuntimeConfigSchema } from '../../sandbox-runtime/src/sandbox/sandbox-config.js';
+
+// Mirrors scripts/build-sidecar.sh: override the sibling checkout location via SANDBOX_RUNTIME_DIR.
+const RUNTIME_DIR =
+  process.env.SANDBOX_RUNTIME_DIR ??
+  resolve(dirname(fileURLToPath(import.meta.url)), '../../sandbox-runtime');
+const { SandboxRuntimeConfigSchema } = await import(
+  pathToFileURL(join(RUNTIME_DIR, 'src/sandbox/sandbox-config.js')).href
+);
 
 export const CATEGORIES = [
   'ai-agent',
@@ -505,6 +512,10 @@ async function main(): Promise<void> {
   const validateOnly = process.argv.includes('--validate-only');
   const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
   const rawEntries = await loadCatalogEntries(join(repoRoot, 'catalog'));
+  if (rawEntries.length === 0) {
+    console.error('✗ no catalog entries found under catalog/apps/');
+    process.exit(1);
+  }
 
   const errors: string[] = [];
   const valid: CatalogEntry[] = [];

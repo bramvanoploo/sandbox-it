@@ -63,6 +63,7 @@
 
   let catalogHit = $state<ResolvedCatalogApp | null>(null);
   let showCategoryPicker = $state(false);
+  let lookupSeq = 0;
 
   let submitting = $state(false);
   let submitError = $state<string | null>(null);
@@ -115,7 +116,9 @@
     catalogHit = null;
     showCategoryPicker = false;
 
+    const seq = ++lookupSeq;
     const hit = await lookupByQuery(buildCatalogLookupQuery(app));
+    if (seq !== lookupSeq) return;
     if (hit) {
       applyCatalogHit(hit);
       return;
@@ -154,8 +157,17 @@
     if (!binary) return;
     catalogHit = null;
     showCategoryPicker = false;
+    const seq = ++lookupSeq;
     const hit = await lookupByQuery({ binary });
-    if (hit) applyCatalogHit(hit);
+    if (seq !== lookupSeq) return;
+    if (hit) {
+      applyCatalogHit(hit);
+    } else {
+      // A miss must not keep a previous app's category/preset selected.
+      selectedCategory = null;
+      selectedPresetId = '';
+      suggestedCategory = null;
+    }
   }
 
   async function browseExecutable() {
@@ -576,6 +588,9 @@
             type="button"
             class="underline cursor-pointer text-muted-foreground hover:text-foreground"
             onclick={() => {
+              // Override = reject recognition: drop deltas, banner and preset overrides,
+              // and fall back to the full 3-step flow.
+              catalogHit = null;
               showCategoryPicker = true;
               step = 2;
             }}
