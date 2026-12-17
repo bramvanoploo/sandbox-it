@@ -4,12 +4,36 @@ use serde::{Deserialize, Serialize};
 
 use crate::paths;
 
-#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(default)]
 pub struct AppSettings {
     pub start_on_login: bool,
     pub start_hidden: bool,
     pub close_to_tray: bool,
+    pub scale: f64,
+    pub theme_mode: String,
+}
+
+impl Default for AppSettings {
+    fn default() -> Self {
+        Self {
+            start_on_login: false,
+            start_hidden: false,
+            close_to_tray: false,
+            scale: 1.0,
+            theme_mode: "system-full".to_string(),
+        }
+    }
+}
+
+fn sanitize(settings: &mut AppSettings) {
+    settings.scale = settings.scale.clamp(0.8, 1.5);
+    if !matches!(
+        settings.theme_mode.as_str(),
+        "system-full" | "system-accent" | "light" | "dark"
+    ) {
+        settings.theme_mode = "system-full".to_string();
+    }
 }
 
 fn settings_path() -> Result<PathBuf, String> {
@@ -23,10 +47,12 @@ pub fn load_settings() -> AppSettings {
 }
 
 pub fn load_settings_from(path: &Path) -> AppSettings {
-    std::fs::read_to_string(path)
+    let mut settings = std::fs::read_to_string(path)
         .ok()
         .and_then(|raw| serde_json::from_str(&raw).ok())
-        .unwrap_or_default()
+        .unwrap_or_default();
+    sanitize(&mut settings);
+    settings
 }
 
 pub fn save_settings(settings: &AppSettings) -> Result<(), String> {
@@ -82,7 +108,8 @@ pub fn get_app_settings() -> AppSettings {
 }
 
 #[tauri::command]
-pub fn set_app_settings(settings: AppSettings) -> Result<(), String> {
+pub fn set_app_settings(mut settings: AppSettings) -> Result<(), String> {
+    sanitize(&mut settings);
     // Side effect first: if it fails, nothing is persisted and the UI revert stays truthful.
     apply_autostart(settings.start_on_login)?;
     save_settings(&settings)
@@ -113,15 +140,46 @@ mod tests {
     }
 
     #[test]
-    fn round_trip_preserves_values() {
-        let path = tmp_path("roundtrip");
+    fn round_trip_preserves_all_fields() {
+        let path = tmp_path("roundtrip-all");
         let settings = AppSettings {
             start_on_login: true,
             start_hidden: false,
             close_to_tray: true,
+            scale: 1.25,
+            theme_mode: "dark".to_string(),
         };
         save_settings_to(&path, &settings).unwrap();
         assert_eq!(load_settings_from(&path), settings);
+    }
+
+    #[test]
+    fn out_of_range_scale_is_clamped() {
+        let path = tmp_path("scale-clamp");
+        std::fs::write(&path, r#"{"scale": 5.0}"#).unwrap();
+        assert_eq!(load_settings_from(&path).scale, 1.5);
+        std::fs::write(&path, r#"{"scale": 0.1}"#).unwrap();
+        assert_eq!(load_settings_from(&path).scale, 0.8);
+    }
+
+    #[test]
+    fn invalid_theme_mode_falls_back_to_default() {
+        let path = tmp_path("theme-invalid");
+        std::fs::write(&path, r#"{"theme_mode": "neon"}"#).unwrap();
+        assert_eq!(load_settings_from(&path).theme_mode, "system-full");
+    }
+
+    #[test]
+    fn partial_file_gets_sane_defaults() {
+        let path = tmp_path("partial-sane");
+        std::fs::write(
+            &path,
+            r#"{"start_on_login": true, "start_hidden": false, "close_to_tray": true}"#,
+        )
+        .unwrap();
+        let loaded = load_settings_from(&path);
+        assert_eq!(loaded.scale, 1.0);
+        assert_eq!(loaded.theme_mode, "system-full");
     }
 
     #[test]
