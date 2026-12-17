@@ -2,9 +2,7 @@
   import { onMount } from 'svelte';
   import { invoke } from '@tauri-apps/api/core';
   import {
-    ChevronDown,
     Info,
-    Palette,
     Play,
     Plus,
     RefreshCw,
@@ -23,6 +21,7 @@
   import AboutPage from '$lib/components/AboutPage.svelte';
   import AskPromptModal from '$lib/components/AskPromptModal.svelte';
   import AddAppWizard from '$lib/components/wizard/AddAppWizard.svelte';
+  import AppIcon from '$lib/components/AppIcon.svelte';
   import OverviewTab from '$lib/components/tabs/OverviewTab.svelte';
   import PermissionsTab from '$lib/components/tabs/PermissionsTab.svelte';
   import PromptsTab from '$lib/components/tabs/PromptsTab.svelte';
@@ -33,7 +32,7 @@
   import { themeStore } from '$lib/theme.svelte';
   import { settingsStore } from '$lib/settings.svelte';
   import type { AppProfile, CategoryDefinition } from '$lib/types/profile';
-  import type { CheckEnvResult, ThemeMode } from '$lib/types/sandbox';
+  import type { CheckEnvResult } from '$lib/types/sandbox';
   import type { ActivityEntry, AskDecision, PendingAsk, SessionSummary } from '$lib/types/session';
 
   type MainView = 'app' | 'wizard' | 'diagnostics' | 'settings' | 'about';
@@ -59,13 +58,6 @@
   let envResult = $state<CheckEnvResult | null>(null);
   let envError = $state<string | null>(null);
   let envLoading = $state(false);
-
-  const themeOptions: Array<{ value: ThemeMode; label: string }> = [
-    { value: 'system-full', label: 'System (Full)' },
-    { value: 'system-accent', label: 'System (Accent)' },
-    { value: 'light', label: 'Light' },
-    { value: 'dark', label: 'Dark' },
-  ];
 
   const filteredProfiles = $derived.by(() => {
     const q = sidebarSearch.trim().toLowerCase();
@@ -388,6 +380,7 @@
                     title={live.mode === 'bypassed' ? 'Running unprotected' : 'Running protected'}
                   ></span>
                 {/if}
+                <AppIcon icon={item.icon} category={item.category} class="size-4 shrink-0" />
                 <span class="text-xs font-medium truncate">{item.name}</span>
               </div>
               {#if item.customized}
@@ -459,37 +452,13 @@
         class="h-12 px-5 border-b border-border bg-card/50 flex items-center justify-between gap-3 shrink-0"
       >
         <h2 class="text-sm font-semibold">System & Diagnostics</h2>
-        <div class="flex items-center gap-2">
-          <div class="flex items-center gap-1.5">
-            <Palette class="size-3.5 text-muted-foreground" />
-            <label class="sr-only" for="theme-mode-select">Theme mode</label>
-            <div class="relative">
-              <select
-                id="theme-mode-select"
-                class="h-8 rounded-md border border-input bg-card px-2 pr-7 text-xs text-foreground appearance-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                value={themeStore.mode}
-                onchange={(e) =>
-                  themeStore.setMode((e.currentTarget as HTMLSelectElement).value as ThemeMode)}
-              >
-                {#each themeOptions as option}
-                  <option value={option.value}>{option.label}</option>
-                {/each}
-              </select>
-              <ChevronDown class="size-3.5 text-muted-foreground absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
-            </div>
-          </div>
-          <Button variant="outline" size="sm" onclick={runCheckEnv} disabled={envLoading}>
-            <RefreshCw class="size-3.5 {envLoading ? 'animate-spin' : ''}" />
-            Re-check
-          </Button>
-        </div>
+        <Button variant="outline" size="sm" onclick={runCheckEnv} disabled={envLoading}>
+          <RefreshCw class="size-3.5 {envLoading ? 'animate-spin' : ''}" />
+          Re-check
+        </Button>
       </header>
       <div class="flex-1 overflow-auto p-5">
         <div class="max-w-4xl mx-auto space-y-4">
-          <div class="flex items-center justify-between">
-            <p class="text-xs text-muted-foreground">Detected system theme source:</p>
-            <Badge variant="outline">{themeStore.sourceLabel}</Badge>
-          </div>
           <HostDiagnosticsCard result={envResult} error={envError} loading={envLoading} />
         </div>
       </div>
@@ -543,6 +512,7 @@
         <div class="flex items-center justify-between gap-3">
           <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
+              <AppIcon icon={selectedProfile.icon} category={selectedProfile.category} class="size-5" />
               <h2 class="text-base font-semibold truncate">{selectedProfile.name}</h2>
               <Badge variant="outline">{selectedPresetLabel}</Badge>
               {#if selectedProfile.customized}

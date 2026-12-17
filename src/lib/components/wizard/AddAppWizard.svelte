@@ -18,6 +18,7 @@
   import Input from '$lib/components/ui/input/Input.svelte';
   import CommandAutocompleteInput from '$lib/components/CommandAutocompleteInput.svelte';
   import ParametersEditor from '$lib/components/ParametersEditor.svelte';
+  import AppIcon from '$lib/components/AppIcon.svelte';
   import { discoveryApi } from '$lib/api/discovery';
   import { profilesApi } from '$lib/api/profiles';
   import { catalogApi } from '$lib/api/catalog';
@@ -376,11 +377,18 @@
                     ? 'bg-primary/10'
                     : 'hover:bg-accent/50'}"
                 >
-                  <div class="min-w-0">
-                    <p class="text-xs font-medium truncate">{app.name}</p>
-                    <p class="text-[11px] text-muted-foreground truncate">
-                      {app.comment || app.command}
-                    </p>
+                  <div class="flex items-center gap-2 min-w-0">
+                    <AppIcon
+                      icon={app.icon}
+                      category={suggestCategoryForApp(app) ?? 'desktop-utility'}
+                      class="size-4 shrink-0"
+                    />
+                    <div class="min-w-0">
+                      <p class="text-xs font-medium truncate">{app.name}</p>
+                      <p class="text-[11px] text-muted-foreground truncate">
+                        {app.comment || app.command}
+                      </p>
+                    </div>
                   </div>
                   {#if selectedDesktopId === app.id}
                     <Badge variant="default">Selected</Badge>
