@@ -260,8 +260,7 @@
   }
 
   onMount(() => {
-    void themeStore.init();
-    void settingsStore.init();
+    void settingsStore.init().then(() => themeStore.init());
     void runCheckEnv();
     void loadInitialData();
 
@@ -318,7 +317,7 @@
   });
 </script>
 
-<svelte:window onkeydown={handleGlobalKeydown} />
+<svelte:window onkeydown={handleGlobalKeydown} oncontextmenu={(e) => e.preventDefault()} />
 
 {#if activeAsk}
   <AskPromptModal

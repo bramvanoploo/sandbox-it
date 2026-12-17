@@ -1,22 +1,13 @@
 import { invoke } from '@tauri-apps/api/core';
 import { getCurrentWebview } from '@tauri-apps/api/webview';
-import { type AppSettings, clampScale, DEFAULT_APP_SETTINGS, DEFAULT_SCALE, parseScale } from './settings';
-
-const STORAGE_KEY = 'sandbox-it.ui-scale';
-
-function readStoredScale(): number {
-  if (typeof window === 'undefined') return DEFAULT_SCALE;
-  try {
-    return parseScale(window.localStorage.getItem(STORAGE_KEY)) ?? DEFAULT_SCALE;
-  } catch {
-    // Ignore storage access failures in restricted webviews
-    return DEFAULT_SCALE;
-  }
-}
+import { type AppSettings, clampScale, DEFAULT_APP_SETTINGS } from './settings';
 
 class SettingsStore {
-  scale = $state(readStoredScale());
   appSettings = $state<AppSettings>({ ...DEFAULT_APP_SETTINGS });
+
+  get scale(): number {
+    return this.appSettings.scale;
+  }
 
   async init(): Promise<void> {
     try {
@@ -27,7 +18,7 @@ class SettingsStore {
     this.apply();
   }
 
-  async setAppSetting(key: keyof AppSettings, value: boolean): Promise<void> {
+  async setAppSetting(key: keyof AppSettings, value: boolean | string | number): Promise<void> {
     const previous = this.appSettings;
     this.appSettings = { ...previous, [key]: value };
     try {
@@ -39,14 +30,7 @@ class SettingsStore {
   }
 
   setScale(next: number): void {
-    this.scale = clampScale(next);
-    if (typeof window !== 'undefined') {
-      try {
-        window.localStorage.setItem(STORAGE_KEY, String(this.scale));
-      } catch {
-        // Ignore storage failures
-      }
-    }
+    void this.setAppSetting('scale', clampScale(next));
     this.apply();
   }
 

@@ -1,8 +1,7 @@
 import { invoke } from '@tauri-apps/api/core';
+import { settingsStore } from './settings.svelte';
 import type { SystemTheme, ThemeMode } from './types/sandbox';
 import { contrastForeground, isDarkHexColor, normalizeHexColor } from './theme-color';
-
-const STORAGE_KEY = 'sandbox-it.theme-mode';
 
 const OVERRIDE_VARS = [
   '--primary',
@@ -23,24 +22,6 @@ const OVERRIDE_VARS = [
   '--accent-foreground',
 ] as const;
 
-function readStoredMode(): ThemeMode {
-  if (typeof window === 'undefined') return 'system-full';
-  try {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (
-      saved === 'system-full' ||
-      saved === 'system-accent' ||
-      saved === 'light' ||
-      saved === 'dark'
-    ) {
-      return saved;
-    }
-  } catch {
-    // Ignore storage access failures in restricted webviews
-  }
-  return 'system-full';
-}
-
 function clearOverrides(root: HTMLElement) {
   for (const name of OVERRIDE_VARS) {
     root.style.removeProperty(name);
@@ -48,7 +29,6 @@ function clearOverrides(root: HTMLElement) {
 }
 
 class ThemeStore {
-  mode = $state<ThemeMode>(readStoredMode());
   systemTheme = $state<SystemTheme | null>(null);
   prefersDark = $state<boolean>(
     typeof window !== 'undefined' &&
@@ -56,6 +36,10 @@ class ThemeStore {
   );
 
   private initialized = false;
+
+  get mode(): ThemeMode {
+    return settingsStore.appSettings.theme_mode;
+  }
 
   get effectiveScheme(): 'light' | 'dark' {
     if (this.mode === 'light' || this.mode === 'dark') {
@@ -104,14 +88,7 @@ class ThemeStore {
   }
 
   setMode(next: ThemeMode) {
-    this.mode = next;
-    if (typeof window !== 'undefined') {
-      try {
-        window.localStorage.setItem(STORAGE_KEY, next);
-      } catch {
-        // Ignore storage failures
-      }
-    }
+    void settingsStore.setAppSetting('theme_mode', next);
     this.apply();
   }
 
