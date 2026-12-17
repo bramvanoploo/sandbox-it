@@ -32,7 +32,7 @@ pub struct CatalogDefaults {
 }
 
 /// payload_json stores authoring keys as snake_case; the JS boundary sees camelCase.
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Default, Deserialize)]
 struct CatalogPayloadDefaults {
     #[serde(default)]
     chromium_proxy_hint: Option<bool>,
@@ -79,7 +79,7 @@ fn normalize(kind: &str, value: &str) -> String {
 #[derive(Debug, Deserialize)]
 struct CatalogPayload {
     #[serde(default)]
-    defaults: CatalogDefaults,
+    defaults: CatalogPayloadDefaults,
     #[serde(default)]
     presets: HashMap<String, CatalogPresetOverride>,
 }
@@ -126,7 +126,14 @@ fn find_by_matcher(conn: &Connection, kind: &str, value: &str) -> Option<Resolve
         category: serde_json::from_str(&format!("\"{}\"", raw.category)).ok()?,
         app_type: serde_json::from_str(&format!("\"{}\"", raw.app_type)).ok()?,
         tier: raw.tier,
-        defaults: payload.defaults,
+        defaults: CatalogDefaults {
+            chromium_proxy_hint: payload.defaults.chromium_proxy_hint,
+            working_dir: payload.defaults.working_dir,
+            extra_allow_write: payload.defaults.extra_allow_write,
+            extra_allowed_domains: payload.defaults.extra_allowed_domains,
+            note: payload.defaults.note,
+            extra_capabilities: payload.defaults.extra_capabilities,
+        },
         presets: payload.presets,
     })
 }

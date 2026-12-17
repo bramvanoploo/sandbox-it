@@ -20,7 +20,10 @@
   import ParametersEditor from '$lib/components/ParametersEditor.svelte';
   import { discoveryApi } from '$lib/api/discovery';
   import { profilesApi } from '$lib/api/profiles';
+  import { catalogApi } from '$lib/api/catalog';
   import { suggestCategoryForApp } from '$lib/category-detection';
+  import { buildCatalogLookupQuery, commandBasename, presetSummaryFor } from '$lib/catalog';
+  import type { CatalogLookupQuery, ResolvedCatalogApp } from '$lib/types/catalog';
   import type { DiscoveredApp } from '$lib/types/discovery';
   import type {
     AppCategory,
@@ -58,6 +61,9 @@
   let suggestedCategory = $state<AppCategory | null>(null);
   let selectedPresetId = $state<string>('');
 
+  let catalogHit = $state<ResolvedCatalogApp | null>(null);
+  let showCategoryPicker = $state(false);
+
   let submitting = $state(false);
   let submitError = $state<string | null>(null);
 
@@ -76,6 +82,20 @@
     selectedCategory ? categories.find((c) => c.id === selectedCategory) ?? null : null,
   );
 
+  // Catalog hit → 2-step flow (Application → Protection); miss → 3-step fallback.
+  const stepItems = $derived(
+    catalogHit && !showCategoryPicker
+      ? ([
+          { num: 1, label: '1. Application' },
+          { num: 2, label: '2. Protection' },
+        ] as const)
+      : ([
+          { num: 1, label: '1. Application' },
+          { num: 2, label: '2. Category' },
+          { num: 3, label: '3. Protection' },
+        ] as const),
+  );
+
   const step1Valid = $derived(appName.trim().length > 0 && command.trim().length > 0);
   const step2Valid = $derived(selectedCategory !== null);
 
@@ -85,13 +105,21 @@
     return parts[parts.length - 1] || clean;
   }
 
-  function selectInstalledApp(app: DiscoveredApp) {
+  async function selectInstalledApp(app: DiscoveredApp) {
     selectedDesktopId = app.id;
     appName = app.name;
     command = app.command;
     icon = app.icon ?? null;
     appType = app.terminal ? 'tui' : 'gui';
     parameters = app.args.map((arg) => ({ flag: arg, value: null }));
+    catalogHit = null;
+    showCategoryPicker = false;
+
+    const hit = await lookupByQuery(buildCatalogLookupQuery(app));
+    if (hit) {
+      applyCatalogHit(hit);
+      return;
+    }
 
     const guess = suggestCategoryForApp(app);
     suggestedCategory = guess;
@@ -101,6 +129,33 @@
       selectedCategory = null;
       selectedPresetId = '';
     }
+  }
+
+  async function lookupByQuery(query: CatalogLookupQuery): Promise<ResolvedCatalogApp | null> {
+    try {
+      return await catalogApi.lookup(query);
+    } catch {
+      return null;
+    }
+  }
+
+  function applyCatalogHit(hit: ResolvedCatalogApp) {
+    catalogHit = hit;
+    suggestedCategory = hit.category;
+    chooseCategory(hit.category);
+    appType = hit.appType;
+    if (hit.defaults.workingDir) {
+      workingDir = hit.defaults.workingDir;
+    }
+  }
+
+  async function lookupExecutable(command: string) {
+    const binary = commandBasename(command);
+    if (!binary) return;
+    catalogHit = null;
+    showCategoryPicker = false;
+    const hit = await lookupByQuery({ binary });
+    if (hit) applyCatalogHit(hit);
   }
 
   async function browseExecutable() {
@@ -115,6 +170,7 @@
     if (mode === 'desktop') {
       appType = 'gui';
     }
+    await lookupExecutable(picked);
   }
 
   async function browseWorkingFolder() {
@@ -166,7 +222,10 @@
         command: command.trim(),
         parameters,
         workingDir: workingDir.trim() || null,
-        chromiumProxyHint: looksLikeChromium(command),
+        chromiumProxyHint: catalogHit?.defaults.chromiumProxyHint ?? looksLikeChromium(command),
+        extraAllowWrite: catalogHit?.defaults.extraAllowWrite,
+        extraAllowedDomains: catalogHit?.defaults.extraAllowedDomains,
+        extraCapabilities: catalogHit?.defaults.extraCapabilities ?? undefined,
       });
       onCreated(profile);
     } catch (err) {
@@ -206,13 +265,9 @@
     <Button variant="ghost" size="sm" onclick={onCancel}>Cancel</Button>
   </div>
 
-  <!-- 3-Step Indicator -->
-  <div class="grid grid-cols-3 gap-2">
-    {#each [
-      { num: 1 as const, label: '1. Application' },
-      { num: 2 as const, label: '2. Category' },
-      { num: 3 as const, label: '3. Protection' },
-    ] as item}
+  <!-- Step Indicator (2 steps on catalog hit, 3 on miss) -->
+  <div class="grid gap-2" style="grid-template-columns: repeat({stepItems.length}, minmax(0, 1fr));">
+    {#each stepItems as item}
       <button
         type="button"
         disabled={(item.num > 1 && !step1Valid) || (item.num === 3 && !step2Valid)}
@@ -343,10 +398,11 @@
             <CommandAutocompleteInput
               bind:value={command}
               placeholder="Type a command (Tab autocompletes) or browse…"
-              onchange={(next) => {
+              onchange={async (next) => {
                 if (!appName.trim() && next.trim() && !next.endsWith('/')) {
                   appName = basename(next);
                 }
+                await lookupExecutable(next);
               }}
               onBrowse={browseExecutable}
             />
@@ -430,12 +486,12 @@
 
       <div class="flex justify-end">
         <Button onclick={() => (step = 2)} disabled={!step1Valid}>
-          Next: Category
+          {catalogHit && !showCategoryPicker ? 'Next: Protection' : 'Next: Category'}
           <ArrowRight class="size-3.5" />
         </Button>
       </div>
     </Card>
-  {:else if step === 2}
+  {:else if step === 2 && (showCategoryPicker || !catalogHit)}
     <Card class="p-4 space-y-4">
       <div>
         <h3 class="text-sm font-semibold">What kind of app is {appName || 'this'}?</h3>
@@ -488,7 +544,13 @@
           <ArrowLeft class="size-3.5" />
           Back
         </Button>
-        <Button onclick={() => (step = 3)} disabled={!step2Valid}>
+        <Button
+          onclick={() => {
+            showCategoryPicker = false;
+            step = 3;
+          }}
+          disabled={!step2Valid}
+        >
           Next: Protection Level
           <ArrowRight class="size-3.5" />
         </Button>
@@ -502,6 +564,26 @@
           Tailored for <strong>{activeCategoryDef.label}</strong>. You can adjust any detail later.
         </p>
       </div>
+
+      {#if catalogHit}
+        <div
+          class="rounded-md border border-primary/30 bg-primary/5 px-3 py-2 text-xs flex items-center gap-2 flex-wrap"
+        >
+          <span>
+            Recognized as <strong>{catalogHit.name}</strong> ({activeCategoryDef.label})
+          </span>
+          <button
+            type="button"
+            class="underline cursor-pointer text-muted-foreground hover:text-foreground"
+            onclick={() => {
+              showCategoryPicker = true;
+              step = 2;
+            }}
+          >
+            Change category
+          </button>
+        </div>
+      {/if}
 
       <div class="space-y-1">
         <label for="wizard-step3-folder" class="text-xs font-medium">
@@ -540,7 +622,7 @@
               </div>
               <Badge variant="outline" class="capitalize">{preset.protectionLevel}</Badge>
             </div>
-            <p class="text-xs text-muted-foreground">{preset.summary}</p>
+            <p class="text-xs text-muted-foreground">{presetSummaryFor(preset, catalogHit)}</p>
           </button>
         {/each}
       </div>
@@ -554,7 +636,12 @@
       {/if}
 
       <div class="flex items-center justify-between">
-        <Button variant="outline" size="sm" onclick={() => (step = 2)} disabled={submitting}>
+        <Button
+          variant="outline"
+          size="sm"
+          onclick={() => (step = catalogHit && !showCategoryPicker ? 1 : 2)}
+          disabled={submitting}
+        >
           <ArrowLeft class="size-3.5" />
           Back
         </Button>
