@@ -8,6 +8,7 @@
     Plus,
     RefreshCw,
     Search,
+    Settings,
     ShieldAlert,
     ShieldCheck,
     SlidersHorizontal,
@@ -17,6 +18,7 @@
   import Button from '$lib/components/ui/button/Button.svelte';
   import Input from '$lib/components/ui/input/Input.svelte';
   import HostDiagnosticsCard from '$lib/components/HostDiagnosticsCard.svelte';
+  import SettingsPage from '$lib/components/SettingsPage.svelte';
   import AskPromptModal from '$lib/components/AskPromptModal.svelte';
   import AddAppWizard from '$lib/components/wizard/AddAppWizard.svelte';
   import OverviewTab from '$lib/components/tabs/OverviewTab.svelte';
@@ -27,11 +29,12 @@
   import { profilesApi } from '$lib/api/profiles';
   import { sessionsApi } from '$lib/api/sessions';
   import { themeStore } from '$lib/theme.svelte';
+  import { settingsStore } from '$lib/settings.svelte';
   import type { AppProfile, CategoryDefinition } from '$lib/types/profile';
   import type { CheckEnvResult, ThemeMode } from '$lib/types/sandbox';
   import type { ActivityEntry, AskDecision, PendingAsk, SessionSummary } from '$lib/types/session';
 
-  type MainView = 'app' | 'wizard' | 'diagnostics';
+  type MainView = 'app' | 'wizard' | 'diagnostics' | 'settings';
   type AppTab = 'overview' | 'permissions' | 'prompts' | 'activity' | 'launch';
 
   let categories = $state<CategoryDefinition[]>([]);
@@ -256,6 +259,7 @@
 
   onMount(() => {
     void themeStore.init();
+    void settingsStore.init();
     void runCheckEnv();
     void loadInitialData();
 
@@ -397,7 +401,7 @@
       {/if}
     </nav>
 
-    <div class="p-2 border-t border-border">
+    <div class="p-2 border-t border-border space-y-1">
       <button
         type="button"
         onclick={() => (mainView = 'diagnostics')}
@@ -413,6 +417,17 @@
         {#if envHasIssues}
           <span class="size-2 rounded-full bg-amber-500" title="Environment notes"></span>
         {/if}
+      </button>
+      <button
+        type="button"
+        onclick={() => (mainView = 'settings')}
+        class="w-full flex items-center gap-2 rounded-md px-2.5 py-2 text-xs font-medium transition-colors cursor-pointer {mainView ===
+        'settings'
+          ? 'bg-primary/12 text-foreground'
+          : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground'}"
+      >
+        <Settings class="size-3.5" />
+        Settings
       </button>
     </div>
   </aside>
@@ -466,7 +481,14 @@
           <HostDiagnosticsCard result={envResult} error={envError} loading={envLoading} />
         </div>
       </div>
-    {:else if loadError}
+      {:else if mainView === 'settings'}
+        <header class="h-12 px-5 border-b border-border bg-card/50 flex items-center shrink-0">
+          <h2 class="text-sm font-semibold">Settings</h2>
+        </header>
+        <div class="flex-1 overflow-auto p-5">
+          <SettingsPage />
+        </div>
+      {:else if loadError}
       <div class="flex-1 flex items-center justify-center p-6">
         <div class="max-w-md text-center space-y-2">
           <p class="text-sm font-semibold text-destructive">Failed to load applications</p>
