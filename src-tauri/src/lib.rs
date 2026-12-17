@@ -29,6 +29,7 @@ pub fn run() {
 
     builder
         .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_opener::init())
         .manage(sessions::SessionManager::default())
         .setup(|app| {
             bridge::start_daemon_socket_server(app.handle().clone());
