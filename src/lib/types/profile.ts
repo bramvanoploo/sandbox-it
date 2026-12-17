@@ -77,11 +77,29 @@ export interface SeccompConfig {
   applyPath?: string;
 }
 
+export type CredentialMode = 'deny' | 'mask';
+
+export interface CredentialFileConfig {
+  path: string;
+  mode: CredentialMode;
+}
+
+export interface CredentialEnvVarConfig {
+  name: string;
+  mode: CredentialMode;
+}
+
+export interface CredentialsConfig {
+  files?: CredentialFileConfig[];
+  envVars?: CredentialEnvVarConfig[];
+  allowPlaintextInject?: boolean;
+}
+
 export interface SandboxRuntimeConfig {
   capabilities?: CapabilitiesConfig;
   network: NetworkConfig;
   filesystem: FilesystemConfig;
-  credentials?: Record<string, unknown>;
+  credentials?: CredentialsConfig;
   seccomp?: SeccompConfig;
 }
 
