@@ -33,8 +33,13 @@ class SettingsStore {
   }
 
   private apply() {
-    // No-op outside Tauri (plain browser dev); native zoom applies the scale there.
-    void getCurrentWebview().setZoom(this.scale).catch(() => {});
+    try {
+      void getCurrentWebview()
+        .setZoom(this.scale)
+        .catch((err) => console.warn('Failed to apply interface scale', err));
+    } catch {
+      // Outside Tauri (browser dev) there is no webview to scale.
+    }
   }
 }
 

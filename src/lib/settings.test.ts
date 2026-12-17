@@ -31,4 +31,8 @@ describe('parseScale', () => {
   it('rejects missing stored values', () => {
     expect(parseScale(null)).toBeNull();
   });
+
+  it('rejects whitespace-only stored values', () => {
+    expect(parseScale('   ')).toBeNull();
+  });
 });

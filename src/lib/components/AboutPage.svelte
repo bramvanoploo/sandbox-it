@@ -39,12 +39,16 @@
 
     <p class="text-xs text-muted-foreground mt-4">Developed by Bram van Oploo.</p>
 
-    <div class="flex items-center gap-2 mt-4">
-      <Button variant="outline" size="sm" onclick={() => openUrl(REPO_URL)}>
+    <div class="flex flex-wrap items-center gap-2 mt-4">
+      <Button variant="outline" size="sm" onclick={() => void openUrl(REPO_URL).catch(console.warn)}>
         <ExternalLink class="size-3.5" />
         GitHub
       </Button>
-      <Button variant="outline" size="sm" onclick={() => openUrl(ISSUES_URL)}>
+      <Button
+        variant="outline"
+        size="sm"
+        onclick={() => void openUrl(ISSUES_URL).catch(console.warn)}
+      >
         <ExternalLink class="size-3.5" />
         Report an issue
       </Button>

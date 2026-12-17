@@ -7,7 +7,7 @@ export function clampScale(value: number): number {
 }
 
 export function parseScale(raw: string | null): number | null {
-  if (!raw) return null;
+  if (!raw?.trim()) return null;
   const parsed = Number(raw);
   if (!Number.isFinite(parsed)) return null;
   return clampScale(parsed);

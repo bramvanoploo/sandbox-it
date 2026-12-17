@@ -19,7 +19,7 @@
       </p>
     </div>
 
-    <div class="flex items-center gap-3">
+    <div class="flex flex-wrap items-center gap-3">
       <input
         type="range"
         min={MIN_SCALE}
@@ -28,7 +28,7 @@
         value={settingsStore.scale}
         oninput={handleScaleInput}
         aria-label="Interface scale"
-        class="flex-1 accent-(--primary) cursor-pointer"
+        class="flex-1 min-w-28 accent-(--primary) cursor-pointer"
       />
       <span class="text-xs tabular-nums w-10 text-right text-muted-foreground">
         {Math.round(settingsStore.scale * 100)}%
