@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ArrowDownUp, Check, Info, Search, Trash2 } from '@lucide/svelte';
+  import { ArrowDownUp, Ban, Check, Info, Search, Trash2 } from '@lucide/svelte';
   import Badge from '$lib/components/ui/badge/Badge.svelte';
   import Button from '$lib/components/ui/button/Button.svelte';
   import Card from '$lib/components/ui/card/Card.svelte';
@@ -26,6 +26,7 @@
   let keyword = $state('');
   let newestFirst = $state(true);
   let allowingTarget = $state<string | null>(null);
+  let blockingTarget = $state<string | null>(null);
   let actionMessage = $state<string | null>(null);
 
   const linuxFilesTelemetryLimited = $derived.by(() => {
@@ -68,6 +69,20 @@
     }
   }
 
+  async function denyEntry(entry: ActivityEntry) {
+    if (entry.kind !== 'network') return;
+    blockingTarget = entry.target;
+    actionMessage = null;
+    try {
+      await sessionsApi.denyBlockedDomain(profile.id, entry.target, true);
+      actionMessage = `Blocked ${entry.target} in ${profile.name}'s rules.`;
+    } catch (err) {
+      actionMessage = err instanceof Error ? err.message : String(err);
+    } finally {
+      blockingTarget = null;
+    }
+  }
+
   async function clearLog() {
     await sessionsApi.clearActivity(profile.id);
     onCleared();
@@ -83,7 +98,7 @@
           { id: 'all' as const, label: 'All' },
           { id: 'blocked' as const, label: 'Blocked' },
           { id: 'allowed' as const, label: 'Allowed' },
-        ] as item}
+        ] as item (item.id)}
           <button
             type="button"
             onclick={() => (outcome = item.id)}
@@ -123,7 +138,7 @@
           { id: 'files' as const, label: 'Files' },
           { id: 'system' as const, label: 'System & Devices' },
           { id: 'session' as const, label: 'Session & Rules' },
-        ] as chip}
+        ] as chip (chip.id)}
           {@const active = selectedTypes.has(chip.id)}
           <button
             type="button"
@@ -203,15 +218,26 @@
             </div>
 
             {#if entry.outcome === 'blocked' && entry.kind === 'network'}
-              <Button
-                variant="outline"
-                size="sm"
-                disabled={allowingTarget === entry.target}
-                onclick={() => allowEntry(entry)}
-              >
-                <Check class="size-3" />
-                Allow
-              </Button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={allowingTarget === entry.target}
+                  onclick={() => allowEntry(entry)}
+                >
+                  <Check class="size-3" />
+                  Allow
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={blockingTarget === entry.target}
+                  onclick={() => denyEntry(entry)}
+                >
+                  <Ban class="size-3" />
+                  Block
+                </Button>
+              </div>
             {/if}
           </div>
         {/each}

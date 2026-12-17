@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ChevronDown, ChevronRight, FolderPlus, Plus, Trash2 } from '@lucide/svelte';
+  import { Ban, ChevronDown, ChevronRight, FolderPlus, Plus, Trash2 } from '@lucide/svelte';
   import Badge from '$lib/components/ui/badge/Badge.svelte';
   import Button from '$lib/components/ui/button/Button.svelte';
   import Card from '$lib/components/ui/card/Card.svelte';
@@ -17,6 +17,7 @@
   let { profile, onUpdated }: Props = $props();
 
   let newDomain = $state('');
+  let newDeniedDomain = $state('');
   let showProtectedPaths = $state(false);
   let saving = $state(false);
   let saveError = $state<string | null>(null);
@@ -128,11 +129,36 @@
     await persist(next);
   }
 
+  function domainRuleError(input: string): string | null {
+    const domain = input
+      .trim()
+      .toLowerCase()
+      .replace(/^https?:\/\//, '')
+      .replace(/\/.*$/, '');
+    const octet = '(?:25[0-5]|2[0-4]\\d|1\\d{2}|[1-9]?\\d)';
+    const host = `(?:localhost|(?:${octet}\\.){3}${octet}|\\[[0-9a-f:]+\\]|(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)`;
+    if (!new RegExp(`^(?:\\*\\.)?${host}(?::\\d{1,5})?$`).test(domain)) {
+      return 'Invalid website rule: use a domain, *.example.com, host:port, or an IP — no URLs.';
+    }
+    return null;
+  }
+
   async function addAllowedDomain() {
-    const domain = newDomain.trim();
-    if (!domain) return;
+    const error = domainRuleError(newDomain);
+    if (error) {
+      saveError = error;
+      return;
+    }
+    const domain = newDomain
+      .trim()
+      .toLowerCase()
+      .replace(/^https?:\/\//, '')
+      .replace(/\/.*$/, '');
     const next = cloneProfile();
     delete next.sandbox.network.disabled;
+    next.sandbox.network.deniedDomains = next.sandbox.network.deniedDomains.filter(
+      (d) => d !== domain,
+    );
     if (!next.sandbox.network.allowedDomains.includes(domain)) {
       next.sandbox.network.allowedDomains.push(domain);
     }
@@ -143,6 +169,37 @@
   async function removeAllowedDomain(domain: string) {
     const next = cloneProfile();
     next.sandbox.network.allowedDomains = next.sandbox.network.allowedDomains.filter(
+      (d) => d !== domain,
+    );
+    await persist(next);
+  }
+
+  async function addDeniedDomain() {
+    const error = domainRuleError(newDeniedDomain);
+    if (error) {
+      saveError = error;
+      return;
+    }
+    const domain = newDeniedDomain
+      .trim()
+      .toLowerCase()
+      .replace(/^https?:\/\//, '')
+      .replace(/\/.*$/, '');
+    const next = cloneProfile();
+    if (!next.sandbox.network.deniedDomains.includes(domain)) {
+      next.sandbox.network.deniedDomains.push(domain);
+    }
+    next.sandbox.network.allowedDomains = next.sandbox.network.allowedDomains.filter(
+      (d) => d !== domain,
+    );
+    delete next.sandbox.network.disabled;
+    newDeniedDomain = '';
+    await persist(next);
+  }
+
+  async function removeDeniedDomain(domain: string) {
+    const next = cloneProfile();
+    next.sandbox.network.deniedDomains = next.sandbox.network.deniedDomains.filter(
       (d) => d !== domain,
     );
     await persist(next);
@@ -252,7 +309,7 @@
         { id: 'offline' as const, label: 'Offline' },
         { id: 'allowlist' as const, label: 'Allowed Websites' },
         { id: 'open' as const, label: 'Open Internet' },
-      ] as opt}
+      ] as opt (opt.id)}
         <button
           type="button"
           disabled={saving}
@@ -305,6 +362,46 @@
             {/each}
           </div>
         {/if}
+
+        <div class="space-y-2 pt-2">
+          <p class="text-xs font-medium">Blocked Websites</p>
+          <form
+            class="flex items-center gap-1.5"
+            onsubmit={(e) => {
+              e.preventDefault();
+              void addDeniedDomain();
+            }}
+          >
+            <Input
+              bind:value={newDeniedDomain}
+              placeholder="Block domain or host:port (overrides allowed)"
+              class="font-mono"
+            />
+            <Button type="submit" variant="outline" size="sm" disabled={saving || !newDeniedDomain.trim()}>
+              <Ban class="size-3.5" />
+              Block
+            </Button>
+          </form>
+
+          {#if profile.sandbox.network.deniedDomains.length > 0}
+            <div class="divide-y divide-border rounded-md border border-border">
+              {#each profile.sandbox.network.deniedDomains as domain (domain)}
+                <div class="flex items-center justify-between gap-2 px-3 py-1.5">
+                  <span class="text-xs font-mono truncate">{domain}</span>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label="Remove blocked domain"
+                    onclick={() => removeDeniedDomain(domain)}
+                    disabled={saving}
+                  >
+                    <Trash2 class="size-3.5 text-muted-foreground" />
+                  </Button>
+                </div>
+              {/each}
+            </div>
+          {/if}
+        </div>
       </div>
     {:else}
       <p class="text-xs text-muted-foreground">
