@@ -1,0 +1,35 @@
+# Development
+
+## Prerequisites
+
+- **pnpm** (frontend), **bun** (sidecar + catalog scripts), **Rust toolchain** (Tauri backend)
+- A sibling checkout of the sandbox engine: `../sandbox-runtime` (override with `SANDBOX_RUNTIME_DIR`)
+- On Linux: `bwrap` and `socat` for running sandboxed apps
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `pnpm dev` / `pnpm tauri dev` | Vite dev server / full Tauri app with hot reload |
+| `pnpm build` | Frontend production build (`dist/`) |
+| `pnpm build:sidecar` | Compile `srt-sidecar` + copy `apply-seccomp` into `src-tauri/binaries/` |
+| `pnpm catalog:build` / `pnpm catalog:validate` | Compile `catalog/apps/*.toml` → `catalog.db` / validate only |
+| `pnpm check` | `svelte-check` type checking |
+| `pnpm test` | Vitest (frontend, `src/lib/*.test.ts`) |
+| `pnpm test:catalog` | Bun tests for catalog scripts (`scripts/`) |
+| `cd src-tauri && cargo test` | Rust unit tests (paths, settings, presets, catalog, window logic) |
+
+`pnpm tauri build` runs `catalog:build && build` first (configured as `beforeBuildCommand`).
+
+## Full verification
+
+```bash
+pnpm catalog:validate && pnpm check && pnpm test && pnpm test:catalog \
+  && pnpm build && (cd src-tauri && cargo test && cargo check)
+```
+
+## Notes
+
+- Generated catalog TOMLs are committed source (see `.gitignore`); only intermediates (`catalog/cache/`, `candidates.json`, quarantine/classification logs) are ignored.
+- The sidecar binary and vendored seccomp helper are gitignored; rebuild them with `pnpm build:sidecar` after changing the runtime checkout.
+- Profile/settings shapes live in `src-tauri/src/profiles/` (Rust, source of truth for validation) and `src/lib/types/` (TypeScript mirrors).

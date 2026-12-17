@@ -1,0 +1,50 @@
+# Architecture
+
+Sandbox-It is a **Tauri v2** desktop app: a Rust backend plus a Svelte 5 / TypeScript / Tailwind CSS v4 frontend (shadcn-svelte components). It never implements OS sandboxing itself — all enforcement is delegated to the `@bramvanoploo/sandbox-runtime` engine through a compiled headless sidecar.
+
+## The sidecar
+
+`scripts/build-sidecar.sh` compiles the runtime's `src/cli.ts` with `bun build --compile` into `src-tauri/binaries/srt-sidecar-<target-triple>`, bundled by Tauri as an `externalBin`. On Linux it also copies the vendored `apply-seccomp` helper to `src-tauri/binaries/vendor/seccomp/<arch>/`, resolved relative to the sidecar binary at runtime.
+
+The GUI talks to the sidecar over its CLI contract:
+
+- `srt-sidecar --check-env [--settings <path>]` — JSON environment report: dependency errors/warnings, host environment (display server, audio daemon, GPU/video devices, userns restriction, WSL version), resolved capability warnings. Powers the **System & Diagnostics** page.
+- `srt-sidecar --settings <config.json> [--events-fd <fd>] [--control-fd <fd>] -- <command…>` — launches the app inside the sandbox.
+  - `--events-fd` streams NDJSON events: `ready`, `violation` (network / filesystem / seccomp), `config_updated` / `config_error`, `exit`.
+  - `--control-fd` accepts full `SandboxRuntimeConfig` updates to hot-swap network rules in a running session (used by the on-the-fly allow/deny buttons).
+
+Native launchers invoke **only the sidecar** (`srt-sidecar --settings <resolved.json> -- <cmd>`), never the GUI, so launching is fast and invisible.
+
+## Backend (Rust)
+
+`src-tauri/src` modules:
+
+- `profiles/` — profile store (`~/.config/sandbox-it/profiles/<id>.json`), category & preset definitions (`presets.rs`: 9 categories, 21 presets), strict schema validation.
+- `sessions.rs` — `SessionManager`: launches/stops sandboxed apps, tracks live sessions (protected vs. bypassed), aggregates activity, relays permission asks from running apps.
+- `bridge.rs` — daemon socket server so external processes (e.g. launchers) can reach the GUI's session manager.
+- `discovery.rs` / `macos_discovery.rs` — installed-app scanning (XDG `.desktop` files on Linux; `/Applications` bundles on macOS) and command autocomplete.
+- `catalog.rs` — indexed lookup into the bundled `catalog.db` SQLite resource.
+- `launcher.rs` / `macos_launcher.rs` — install/remove native launchers (`.desktop` entries; wrapper `.app` bundles in `~/Applications`).
+- `sidecar.rs` — resolves the sidecar and seccomp binary, runs `--check-env`, spawns sessions.
+- `settings.rs`, `theme.rs`, `tray.rs`, `icons.rs`, `activity.rs`, `paths.rs` — app settings (autostart, start-hidden, close-to-tray, scale, theme), tray menu, freedesktop icon resolution, activity log, data paths.
+
+Frontend commands are registered in `lib.rs` (`invoke_handler`): profiles CRUD, categories, discovery, catalog lookup, launcher install/remove, session launch/stop/restart, activity, asks, blocked-domain allow/deny, settings, icons.
+
+## Data layout
+
+| Path | Contents |
+| --- | --- |
+| `~/.config/sandbox-it/` | `settings.json`, `profiles/*.json`, `runtime/*.json` (resolved `SandboxRuntimeConfig` per app) |
+| `~/.local/share/sandbox-it/` | `logs/`, `app-data/<profile-id>/` (per-app data inside the sandbox) |
+| `$XDG_RUNTIME_DIR/sandbox-it/daemon.sock` (fallback `~/.cache/…`) | GUI daemon socket |
+
+## Platform adapters
+
+- **Linux** — sandboxing via bubblewrap + seccomp; launchers are `.desktop` files in `~/.local/share/applications` (`Terminal=true` for CLI/TUI apps). Chromium/Electron apps that ignore proxy env vars get a `--proxy-server` hint when network rules exist. WSL2/WSLg supported (`/mnt/wslg`, `/dev/dxg`); the diagnostics page flags `usernsRestricted` hosts (Ubuntu 24.04+ AppArmor).
+- **macOS** — sandboxing via the runtime's macOS adapter; launchers are wrapper `.app` bundles (Info.plist + icon) in `~/Applications`. macOS TCC permissions (camera, mic, screen recording) and Gatekeeper attach to the wrapper.
+
+## Frontend
+
+`src/` — Svelte 5 runes, shadcn-svelte UI. `App.svelte` is a master–detail layout: sidebar with the app list, search (Ctrl+F), and views for the add-app wizard, diagnostics, settings, about. Selected apps show five tabs: **Overview**, **Permissions**, **Prompts**, **Activity**, **Launch**. State lives in `src/lib/*.svelte.ts` stores; typed API wrappers in `src/lib/api/`.
+
+For the full engine-side specification, see `../sandbox-runtime/specs/sandbox-runtime-spec.md`; design rationale for this repo lives in `docs/HANDOFF.md`.

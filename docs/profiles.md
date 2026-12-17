@@ -1,0 +1,58 @@
+# Profiles
+
+A profile is the per-app configuration: metadata, launcher state, prompt policy, and the sandbox policy. The sandbox policy maps **1:1** to the runtime's `SandboxRuntimeConfig` — the GUI never translates platform-specific sandbox rules itself.
+
+Stored at `~/.config/sandbox-it/profiles/<id>.json`; the resolved runtime config for a session is written to `~/.config/sandbox-it/runtime/<id>.json` and passed to the sidecar via `--settings`.
+
+## Example
+
+```jsonc
+{
+  "schemaVersion": 1,
+  "id": "google-chrome",
+  "name": "Google Chrome",
+  "appType": "gui",              // gui | tui | cli
+  "category": "web-browser",     // one of the 9 categories
+  "presetId": "safe-browsing",   // active preset
+  "customized": true,            // true once you edit beyond the preset
+  "icon": "google-chrome",
+  "target": {
+    "command": "/usr/bin/google-chrome-stable",
+    "parameters": [],            // extra CLI flags shown in Launch tab
+    "args": [],
+    "workingDir": "~/Downloads",
+    "chromiumProxyHint": true    // pass --proxy-server to Chromium/Electron apps
+  },
+  "launcher": { "installed": false },
+  "prompts": {
+    "enabled": true,
+    "network": true, "filesystem": false,
+    "mutedNetwork": [], "mutedFilesystem": [],
+    "alwaysAllowedNetwork": [], "alwaysAllowedFilesystem": []
+  },
+  "sandbox": {
+    "capabilities": {
+      "display": true, "gpu": true, "audioPlayback": true,
+      "audioCapture": false, "videoCapture": false,
+      "desktopPortals": true, "clipboard": true, "pty": false
+    },
+    "network": {
+      "allowedDomains": ["www.google.com", "ogads-pa.clients6.google.com:443"],
+      "deniedDomains": ["update.googleapis.com:443"]
+    },
+    "filesystem": {
+      "denyRead": ["~/.ssh", "~/.aws", "~/.gnupg"],
+      "allowWrite": ["~/Downloads", "/tmp"],
+      "denyWrite": [".env"]
+    }
+  }
+}
+```
+
+`network.allowedDomains` entries accept `domain`, `*.domain`, bare `host:port`, IPv4 and IPv6 (`::1`, `[::1]`) forms, plus `allowedPorts`/`deniedPorts`. "Open internet" is expressed as `network.disabled = true`, never a `*` wildcard. `credentials` (host injection for secrets) is supported by the schema but not yet edited in the GUI.
+
+## Categories & presets
+
+Nine categories — `ai-agent`, `web-browser`, `audio-production`, `video-creative`, `productivity-chat`, `system-utility`, `desktop-utility`, `cli-tool`, `background-service` — each with presets (21 total) defined in `src-tauri/src/profiles/presets.rs`. Presets come in `strict` / `balanced` / `open` protection levels and each category has a folder prompt label (e.g. "Downloads folder" for browsers). Every resolved preset passes the runtime's strict Zod validation before it is saved.
+
+See `docs/CATALOG_HANDOFF.md` for how catalog entries inherit from these categories and override only their deltas.
