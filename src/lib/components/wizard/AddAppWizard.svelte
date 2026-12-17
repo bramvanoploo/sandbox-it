@@ -19,7 +19,7 @@
   import CommandAutocompleteInput from '$lib/components/CommandAutocompleteInput.svelte';
   import ParametersEditor from '$lib/components/ParametersEditor.svelte';
   import AppIcon from '$lib/components/AppIcon.svelte';
-  import { discoveryApi } from '$lib/api/discovery';
+  import { discoveryApi, type DiscoveryProgress } from '$lib/api/discovery';
   import { profilesApi } from '$lib/api/profiles';
   import { catalogApi } from '$lib/api/catalog';
   import { suggestCategoryForApp } from '$lib/category-detection';
@@ -47,6 +47,7 @@
 
   let installedApps = $state<DiscoveredApp[]>([]);
   let loadingApps = $state(true);
+  let scanProgress = $state<DiscoveryProgress | null>(null);
   let appSearch = $state('');
   let selectedDesktopId = $state<string | null>(null);
 
@@ -255,12 +256,16 @@
   }
 
   onMount(async () => {
+    const unlisten = await discoveryApi.onDiscoveryProgress((progress) => {
+      scanProgress = progress;
+    });
     try {
       installedApps = await discoveryApi.listInstalledApps();
     } catch {
       installedApps = [];
     } finally {
       loadingApps = false;
+      unlisten();
     }
   });
 </script>
@@ -280,7 +285,7 @@
 
   <!-- Step Indicator (2 steps on catalog hit, 3 on miss) -->
   <div class="grid gap-2" style="grid-template-columns: repeat({stepItems.length}, minmax(0, 1fr));">
-    {#each stepItems as item}
+    {#each stepItems as item (item.num)}
       <button
         type="button"
         disabled={(item.num > 1 && !step1Valid) || (item.num === 3 && !step2Valid)}
@@ -361,7 +366,26 @@
 
           <div class="max-h-56 overflow-auto rounded-md border border-border divide-y divide-border bg-muted/60">
             {#if loadingApps}
-              <p class="p-3 text-xs text-muted-foreground">Scanning installed applications…</p>
+              <div class="p-3 space-y-2">
+                <p class="text-xs text-muted-foreground">Scanning installed applications…</p>
+                {#if scanProgress && scanProgress.total > 0}
+                  <div
+                    class="h-1.5 rounded-full bg-muted overflow-hidden"
+                    role="progressbar"
+                    aria-valuenow={Math.round((scanProgress.done / scanProgress.total) * 100)}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                  >
+                    <div
+                      class="h-full rounded-full bg-primary transition-[width] duration-150"
+                      style="width: {Math.round((scanProgress.done / scanProgress.total) * 100)}%"
+                    ></div>
+                  </div>
+                  <p class="text-[11px] text-muted-foreground tabular-nums">
+                    {scanProgress.done} / {scanProgress.total}
+                  </p>
+                {/if}
+              </div>
             {:else if filteredApps.length === 0}
               <p class="p-3 text-xs text-muted-foreground">
                 No matching desktop apps found. Use <strong>Browse for executable…</strong> to pick

@@ -2,6 +2,7 @@ use serde::Serialize;
 use std::collections::HashSet;
 use std::fs;
 use std::path::{Path, PathBuf};
+use tauri::Emitter;
 
 #[cfg(unix)]
 use std::os::unix::fs::PermissionsExt;
@@ -235,8 +236,30 @@ pub fn parse_desktop_entry(content: &str, path: &Path) -> Option<DiscoveredApp> 
 }
 
 pub fn scan_desktop_dirs(dirs: &[PathBuf]) -> Vec<DiscoveredApp> {
+    scan_desktop_dirs_with_progress(dirs, |_, _| {})
+}
+
+const PROGRESS_STRIDE: usize = 8;
+
+pub fn scan_desktop_dirs_with_progress(
+    dirs: &[PathBuf],
+    mut on_progress: impl FnMut(usize, usize),
+) -> Vec<DiscoveredApp> {
+    let total = dirs
+        .iter()
+        .filter_map(|dir| fs::read_dir(dir).ok())
+        .flatten()
+        .filter(|entry| {
+            entry
+                .as_ref()
+                .map(|e| e.path().extension().and_then(|x| x.to_str()) == Some("desktop"))
+                .unwrap_or(false)
+        })
+        .count();
+
     let mut seen_ids = HashSet::new();
     let mut apps = Vec::new();
+    let mut done = 0;
 
     for dir in dirs {
         let Ok(entries) = fs::read_dir(dir) else {
@@ -250,6 +273,10 @@ pub fn scan_desktop_dirs(dirs: &[PathBuf]) -> Vec<DiscoveredApp> {
         paths.sort();
 
         for path in paths {
+            done += 1;
+            if done % PROGRESS_STRIDE == 0 || done == total {
+                on_progress(done, total);
+            }
             let Ok(content) = fs::read_to_string(&path) else {
                 continue;
             };
@@ -396,9 +423,15 @@ pub fn complete_command_path(
     matches
 }
 
+#[derive(Clone, Serialize)]
+struct DiscoveryProgress {
+    done: usize,
+    total: usize,
+}
+
 #[tauri::command]
-pub async fn discover_installed_apps() -> Vec<DiscoveredApp> {
-    tauri::async_runtime::spawn_blocking(|| {
+pub async fn discover_installed_apps(app: tauri::AppHandle) -> Vec<DiscoveredApp> {
+    tauri::async_runtime::spawn_blocking(move || {
         #[cfg(target_os = "macos")]
         {
             crate::macos_discovery::scan_macos_app_dirs(
@@ -407,7 +440,9 @@ pub async fn discover_installed_apps() -> Vec<DiscoveredApp> {
         }
         #[cfg(not(target_os = "macos"))]
         {
-            scan_desktop_dirs(&default_desktop_dirs())
+            scan_desktop_dirs_with_progress(&default_desktop_dirs(), |done, total| {
+                let _ = app.emit("discovery-progress", DiscoveryProgress { done, total });
+            })
         }
     })
     .await
@@ -534,6 +569,31 @@ Exec=/opt/firefox/firefox --private-window
         assert_eq!(apps[0].name, "Alacritty");
         assert_eq!(apps[1].name, "Audacity Custom");
         assert_eq!(apps[1].command, "/usr/local/bin/audacity");
+    }
+
+    #[test]
+    fn test_scan_reports_real_progress() {
+        let tmp = TempDiscoveryDir::new("progress");
+        let dir = tmp.root.join("apps");
+        fs::create_dir_all(&dir).unwrap();
+        for i in 0..5 {
+            fs::write(
+                dir.join(format!("app{i}.desktop")),
+                format!("[Desktop Entry]\nType=Application\nName=App{i}\nExec=/bin/true\n"),
+            )
+            .unwrap();
+        }
+
+        let mut events: Vec<(usize, usize)> = Vec::new();
+        let apps = scan_desktop_dirs_with_progress(&[dir], |done, total| {
+            events.push((done, total));
+        });
+
+        assert_eq!(apps.len(), 5);
+        assert_eq!(events.last(), Some(&(5, 5)));
+        for pair in events.windows(2) {
+            assert!(pair[1].0 > pair[0].0);
+        }
     }
 
     #[test]

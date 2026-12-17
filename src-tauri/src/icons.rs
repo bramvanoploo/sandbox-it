@@ -127,16 +127,15 @@ fn icon_dirs() -> Vec<PathBuf> {
     dirs
 }
 
-#[tauri::command]
-pub fn get_app_icon(name: String) -> Option<String> {
+fn resolve_app_icon(name: &str) -> Option<String> {
     #[cfg(target_os = "linux")]
     {
         let cache = ICON_CACHE.get_or_init(Default::default);
-        if let Some(hit) = cache.lock().unwrap().get(&name) {
+        if let Some(hit) = cache.lock().unwrap().get(name) {
             return hit.clone();
         }
-        let result = icon_data_url(&name, &icon_dirs());
-        cache.lock().unwrap().insert(name, result.clone());
+        let result = icon_data_url(name, &icon_dirs());
+        cache.lock().unwrap().insert(name.to_string(), result.clone());
         result
     }
     #[cfg(not(target_os = "linux"))]
@@ -144,6 +143,15 @@ pub fn get_app_icon(name: String) -> Option<String> {
         let _ = name;
         None
     }
+}
+
+// Async so the icon-tree walk never runs on Tauri's main thread (sync commands
+// block window events and IPC — that was the UI lock-up).
+#[tauri::command]
+pub async fn get_app_icon(name: String) -> Option<String> {
+    tauri::async_runtime::spawn_blocking(move || resolve_app_icon(&name))
+        .await
+        .unwrap_or(None)
 }
 
 #[cfg(test)]
