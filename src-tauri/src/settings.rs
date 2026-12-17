@@ -5,6 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::paths;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
+#[serde(default)]
 pub struct AppSettings {
     pub start_on_login: bool,
     pub start_hidden: bool,
@@ -53,7 +54,11 @@ pub fn apply_autostart(enabled: bool) -> Result<(), String> {
         .join("autostart")
         .join("sandbox-it.desktop");
     if enabled {
-        let exec = std::env::current_exe().map_err(|e| e.to_string())?;
+        // AppImage runs from a transient mount; APPIMAGE points at the real file.
+        let exec = std::env::var_os("APPIMAGE")
+            .map(PathBuf::from)
+            .or_else(|| std::env::current_exe().ok())
+            .ok_or_else(|| "Could not determine the executable path".to_string())?;
         std::fs::create_dir_all(file.parent().unwrap()).map_err(|e| e.to_string())?;
         std::fs::write(&file, render_autostart_entry(&exec.to_string_lossy()))
             .map_err(|e| e.to_string())
@@ -78,8 +83,9 @@ pub fn get_app_settings() -> AppSettings {
 
 #[tauri::command]
 pub fn set_app_settings(settings: AppSettings) -> Result<(), String> {
-    save_settings(&settings)?;
-    apply_autostart(settings.start_on_login)
+    // Side effect first: if it fails, nothing is persisted and the UI revert stays truthful.
+    apply_autostart(settings.start_on_login)?;
+    save_settings(&settings)
 }
 
 #[cfg(test)]
@@ -116,6 +122,16 @@ mod tests {
         };
         save_settings_to(&path, &settings).unwrap();
         assert_eq!(load_settings_from(&path), settings);
+    }
+
+    #[test]
+    fn partial_json_fills_missing_fields_with_defaults() {
+        let path = tmp_path("partial");
+        std::fs::write(&path, r#"{"start_on_login": true}"#).unwrap();
+        let loaded = load_settings_from(&path);
+        assert!(loaded.start_on_login);
+        assert!(!loaded.start_hidden);
+        assert!(!loaded.close_to_tray);
     }
 
     #[test]

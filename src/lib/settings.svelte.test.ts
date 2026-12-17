@@ -1,5 +1,6 @@
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { settingsStore } from './settings.svelte';
+import { DEFAULT_APP_SETTINGS } from './settings';
 
 const storage = new Map<string, string>();
 vi.stubGlobal('window', {
@@ -14,7 +15,10 @@ vi.mock('@tauri-apps/api/webview', () => ({
   getCurrentWebview: () => currentWebview(),
 }));
 
-let invokeImpl: (cmd: string, args?: Record<string, unknown>) => Promise<unknown>;
+let invokeImpl: (cmd: string, args?: Record<string, unknown>) => Promise<unknown> = async (cmd) => {
+  if (cmd === 'get_app_settings') return { ...DEFAULT_APP_SETTINGS };
+  throw new Error(`unexpected command ${cmd}`);
+};
 vi.mock('@tauri-apps/api/core', () => ({
   invoke: (cmd: string, args?: Record<string, unknown>) => invokeImpl(cmd, args),
 }));
@@ -65,8 +69,12 @@ describe('settingsStore', () => {
 });
 
 describe('app settings', () => {
-  it('init() loads app settings', async () => {
+  beforeEach(() => {
+    settingsStore.appSettings = { ...DEFAULT_APP_SETTINGS };
     currentWebview = () => ({ setZoom: async () => {} });
+  });
+
+  it('init() loads app settings', async () => {
     invokeImpl = async (cmd) => {
       if (cmd === 'get_app_settings') {
         return { start_on_login: true, start_hidden: false, close_to_tray: true };
@@ -76,8 +84,11 @@ describe('app settings', () => {
 
     await settingsStore.init();
 
-    expect(settingsStore.appSettings.start_on_login).toBe(true);
-    expect(settingsStore.appSettings.close_to_tray).toBe(true);
+    expect(settingsStore.appSettings).toEqual({
+      start_on_login: true,
+      start_hidden: false,
+      close_to_tray: true,
+    });
   });
 
   it('setAppSetting updates optimistically and persists the full object', async () => {
@@ -93,18 +104,17 @@ describe('app settings', () => {
     expect(settingsStore.appSettings.start_hidden).toBe(true);
     const call = calls.find((c) => c.cmd === 'set_app_settings');
     expect(call?.args).toEqual({
-      settings: { start_on_login: true, start_hidden: true, close_to_tray: true },
+      settings: { start_on_login: false, start_hidden: true, close_to_tray: false },
     });
   });
 
   it('reverts when set_app_settings fails', async () => {
-    const before = { ...settingsStore.appSettings };
     invokeImpl = async () => {
       throw new Error('invoke failed');
     };
 
-    await settingsStore.setAppSetting('start_hidden', false);
+    await settingsStore.setAppSetting('start_hidden', true);
 
-    expect(settingsStore.appSettings).toEqual(before);
+    expect(settingsStore.appSettings).toEqual(DEFAULT_APP_SETTINGS);
   });
 });

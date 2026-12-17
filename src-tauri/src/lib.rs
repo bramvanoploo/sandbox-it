@@ -61,15 +61,18 @@ pub fn run() {
                 if should_show_window(settings::load_settings().start_hidden, tray_ok) {
                     let _ = window.show();
                 }
-                let tray_window = window.clone();
-                window.on_window_event(move |event| {
-                    if let tauri::WindowEvent::CloseRequested { api, .. } = event {
-                        if settings::load_settings().close_to_tray {
-                            api.prevent_close();
-                            let _ = tray_window.hide();
+                if tray_ok {
+                    // Without a tray there is no way back from a hidden window.
+                    let tray_window = window.clone();
+                    window.on_window_event(move |event| {
+                        if let tauri::WindowEvent::CloseRequested { api, .. } = event {
+                            if settings::load_settings().close_to_tray {
+                                api.prevent_close();
+                                let _ = tray_window.hide();
+                            }
                         }
-                    }
-                });
+                    });
+                }
             }
             Ok(())
         })
