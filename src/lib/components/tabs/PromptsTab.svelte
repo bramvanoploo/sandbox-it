@@ -11,9 +11,10 @@
     profile: AppProfile;
     isLinux: boolean;
     onUpdated: (profile: AppProfile) => void;
+    onOpenPermissions: () => void;
   }
 
-  let { profile, isLinux, onUpdated }: Props = $props();
+  let { profile, isLinux, onUpdated, onOpenPermissions }: Props = $props();
 
   let saving = $state(false);
   let saveError = $state<string | null>(null);
@@ -172,14 +173,18 @@
       <div class="flex items-center justify-between gap-4 px-3 py-2.5">
         <div>
           <p class="text-xs font-medium">Files & Folders</p>
-          <p class="text-[11px] text-muted-foreground">
-            {#if linuxFsPromptsBlocked}
-              Not available on Linux when Display or Audio is enabled — add folders under
-              Permissions.
-            {:else}
+          {#if linuxFsPromptsBlocked}
+            <p class="text-[11px] text-muted-foreground">
+              Prompts cannot be shown on Linux while Display or Audio is enabled — blocked file
+              access stays enforced, but the sandbox can only block, not ask. Allow folders you need
+              under Permissions.
+            </p>
+            <Button variant="outline" size="sm" class="mt-1.5" onclick={onOpenPermissions}>Open Permissions</Button>
+          {:else}
+            <p class="text-[11px] text-muted-foreground">
               Prompt per unique path when blocked (allowing requires restarting the app).
-            {/if}
-          </p>
+            </p>
+          {/if}
         </div>
         <Switch
           aria-label="Files & Folders prompts"

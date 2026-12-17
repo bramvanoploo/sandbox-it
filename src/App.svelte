@@ -600,7 +600,12 @@
           {:else if activeTab === 'permissions'}
             <PermissionsTab profile={selectedProfile} onUpdated={handleProfileUpdated} />
           {:else if activeTab === 'prompts'}
-            <PromptsTab profile={selectedProfile} {isLinux} onUpdated={handleProfileUpdated} />
+            <PromptsTab
+              profile={selectedProfile}
+              {isLinux}
+              onUpdated={handleProfileUpdated}
+              onOpenPermissions={() => (activeTab = 'permissions')}
+            />
           {:else if activeTab === 'activity'}
             <ActivityTab
               profile={selectedProfile}
