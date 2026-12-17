@@ -74,6 +74,11 @@ export const sessionsApi = {
     hostPort: string,
     permanent: boolean,
   ): Promise<void> => invoke('allow_blocked_domain', { profileId, hostPort, permanent }),
+  denyBlockedDomain: (
+    profileId: string,
+    hostPort: string,
+    permanent: boolean,
+  ): Promise<void> => invoke('deny_blocked_domain', { profileId, hostPort, permanent }),
   installLauncher: (id: string): Promise<AppProfile> => invoke('install_launcher', { id }),
   removeLauncher: (id: string): Promise<AppProfile> => invoke('remove_launcher', { id }),
 

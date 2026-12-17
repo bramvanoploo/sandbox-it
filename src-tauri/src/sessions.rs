@@ -920,25 +920,19 @@ impl SessionManager {
         Ok(())
     }
 
-    pub fn allow_blocked_domain(
+    fn set_domain_rule(
         &self,
         app: &AppHandle,
         profile_id: &str,
-        host_port: &str,
+        target: &str,
+        allow: bool,
         permanent: bool,
     ) -> Result<(), String> {
-        let target = host_port.trim().to_string();
-        if target.is_empty() {
-            return Err("Domain/host cannot be empty".to_string());
-        }
-
         if permanent {
             let seccomp = resolve_seccomp_path(app);
             let store = ProfileStore::from_default_paths()?;
             let mut profile = store.get(profile_id)?;
-            if !profile.sandbox.network.allowed_domains.contains(&target) {
-                profile.sandbox.network.allowed_domains.push(target.clone());
-            }
+            apply_domain_rule(&mut profile.sandbox.network, target, allow);
             profile.customized = true;
             let saved = store.save(&mut profile, seccomp.as_deref())?;
             if let Some(s) = self.sessions.lock().unwrap().get_mut(profile_id) {
@@ -951,29 +945,45 @@ impl SessionManager {
         } else {
             let cfg_line = {
                 let mut sessions = self.sessions.lock().unwrap();
-                sessions.get_mut(profile_id).and_then(|s| {
-                    if !s
-                        .runtime_profile
-                        .sandbox
-                        .network
-                        .allowed_domains
-                        .contains(&target)
-                    {
-                        s.runtime_profile
-                            .sandbox
-                            .network
-                            .allowed_domains
-                            .push(target.clone());
-                    }
+                sessions.get_mut(profile_id).map(|s| {
+                    apply_domain_rule(&mut s.runtime_profile.sandbox.network, target, allow);
                     serde_json::to_string(&s.runtime_profile.sandbox).ok()
                 })
             };
-            if let Some(line) = cfg_line {
+            if let Some(line) = cfg_line.flatten() {
                 self.send_control_line(profile_id, line);
             }
         }
 
         Ok(())
+    }
+
+    pub fn allow_blocked_domain(
+        &self,
+        app: &AppHandle,
+        profile_id: &str,
+        host_port: &str,
+        permanent: bool,
+    ) -> Result<(), String> {
+        let target = host_port.trim().to_string();
+        if target.is_empty() {
+            return Err("Domain/host cannot be empty".to_string());
+        }
+        self.set_domain_rule(app, profile_id, &target, true, permanent)
+    }
+
+    pub fn deny_blocked_domain(
+        &self,
+        app: &AppHandle,
+        profile_id: &str,
+        host_port: &str,
+        permanent: bool,
+    ) -> Result<(), String> {
+        let target = host_port.trim().to_string();
+        if target.is_empty() {
+            return Err("Domain/host cannot be empty".to_string());
+        }
+        self.set_domain_rule(app, profile_id, &target, false, permanent)
     }
 }
 
@@ -1110,6 +1120,21 @@ pub async fn allow_blocked_domain(
     })
     .await
     .map_err(|e| format!("allow_blocked_domain worker panicked: {e}"))?
+}
+
+#[tauri::command]
+pub async fn deny_blocked_domain(
+    app: AppHandle,
+    profile_id: String,
+    host_port: String,
+    permanent: bool,
+) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        app.state::<SessionManager>()
+            .deny_blocked_domain(&app, &profile_id, &host_port, permanent)
+    })
+    .await
+    .map_err(|e| format!("deny_blocked_domain worker panicked: {e}"))?
 }
 
 #[cfg(test)]

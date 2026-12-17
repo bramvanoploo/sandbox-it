@@ -62,6 +62,7 @@ pub fn run() {
             sessions::list_pending_asks,
             sessions::respond_to_ask,
             sessions::allow_blocked_domain,
+            sessions::deny_blocked_domain,
         ])
         .build(tauri::generate_context!())
         .expect("error while building sandbox-it")
