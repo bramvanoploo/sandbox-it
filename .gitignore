@@ -12,6 +12,12 @@ src-tauri/gen/
 src-tauri/binaries/srt-sidecar-*
 src-tauri/binaries/vendor/
 
+# Catalog pipeline intermediates (generated/ TOMLs are catalog source and DO commit)
+catalog/candidates.json
+catalog/cache/
+catalog/quarantine.jsonl
+catalog/classification-log.jsonl
+
 # Superpowers scratch workspace
 .superpowers/
 

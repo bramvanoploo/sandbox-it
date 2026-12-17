@@ -1,0 +1,203 @@
+#!/usr/bin/env bun
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { loadCatalogEntries } from './build-catalog';
+
+export type CandidateSource = 'flathub' | 'formula' | 'cask';
+
+export interface Candidate {
+  id: string;
+  name: string;
+  summary: string;
+  source: CandidateSource;
+  flatpakId?: string;
+  binary?: string;
+}
+
+export function slugify(input: string): string {
+  return input
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+export function normalizeFlathub(
+  repoName: string,
+  appstream?: { name?: string; summary?: string },
+): Candidate {
+  const last = repoName.split('.').pop() ?? repoName;
+  return {
+    id: slugify(repoName),
+    name: appstream?.name || last,
+    summary: appstream?.summary ?? '',
+    source: 'flathub',
+    flatpakId: repoName,
+  };
+}
+
+function isRecordWithName(value: unknown, key: string): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && typeof value[key] === 'string';
+}
+
+export function normalizeFormulae(json: unknown[]): Candidate[] {
+  return json.filter((f) => isRecordWithName(f, 'name')).map((f) => {
+    const name = f.name as string;
+    return {
+      id: slugify(name),
+      name,
+      summary: typeof f.desc === 'string' ? f.desc : '',
+      source: 'formula' as const,
+      binary: name,
+    };
+  });
+}
+
+export function normalizeCasks(json: unknown[]): Candidate[] {
+  return json.filter((c) => isRecordWithName(c, 'token')).map((c) => {
+    const token = c.token as string;
+    const name = typeof c.name === 'string' ? c.name : token;
+    return {
+      id: slugify(token),
+      name,
+      summary: typeof c.desc === 'string' ? c.desc : '',
+      source: 'cask' as const,
+      binary: token,
+    };
+  });
+}
+
+const SOURCE_PRIORITY: Record<CandidateSource, number> = { cask: 0, formula: 1, flathub: 2 };
+
+export function dedupeAndFilter(candidates: Candidate[], curatedMatcherValues: Set<string>): Candidate[] {
+  const kept = new Map<string, Candidate>();
+  for (const candidate of candidates) {
+    const key = (candidate.binary ?? candidate.flatpakId ?? '').toLowerCase();
+    if (!key || curatedMatcherValues.has(key)) continue;
+    const existing = kept.get(key);
+    if (!existing || SOURCE_PRIORITY[candidate.source] < SOURCE_PRIORITY[existing.source]) {
+      kept.set(key, candidate);
+    }
+  }
+  return [...kept.values()];
+}
+
+export function writeCandidates(candidates: Candidate[], path: string): void {
+  mkdirSync(join(path, '..'), { recursive: true });
+  writeFileSync(
+    path,
+    JSON.stringify({ generatedAt: new Date().toISOString(), candidates }, null, 2) + '\n',
+  );
+}
+
+// --- fetch layer (network; exercised by the real run, not unit tests) ---
+
+function ghToken(): string | undefined {
+  try {
+    const result = Bun.spawnSync(['gh', 'auth', 'token']);
+    if (result.exitCode === 0) return result.stdout.toString().trim();
+  } catch {
+    // fall through to env
+  }
+  return process.env.GITHUB_TOKEN;
+}
+
+async function listFlathubRepos(): Promise<string[]> {
+  const token = ghToken();
+  const repos: string[] = [];
+  for (let page = 1; ; page++) {
+    const res = await fetch(`https://api.github.com/orgs/flathub/repos?per_page=100&page=${page}`, {
+      headers: token ? { authorization: `Bearer ${token}` } : {},
+    });
+    if (!res.ok) throw new Error(`GitHub org list failed: ${res.status} ${res.statusText}`);
+    const batch = (await res.json()) as Array<{ name: string }>;
+    repos.push(...batch.map((r) => r.name));
+    if (batch.length < 100) break;
+  }
+  return repos;
+}
+
+async function flathubMetadata(id: string, cacheDir: string): Promise<{ name?: string; summary?: string } | undefined> {
+  const cachePath = join(cacheDir, `${slugify(id)}.json`);
+  if (existsSync(cachePath)) {
+    try {
+      return JSON.parse(readFileSync(cachePath, 'utf8')) as { name?: string; summary?: string };
+    } catch {
+      // stale/corrupt cache: refetch below
+    }
+  }
+  const res = await fetch(`https://flathub.org/api/v2/appstream/${id}`);
+  if (!res.ok) return undefined;
+  const data = (await res.json()) as { name?: string; summary?: string };
+  mkdirSync(cacheDir, { recursive: true });
+  writeFileSync(cachePath, JSON.stringify({ name: data.name, summary: data.summary }));
+  return { name: data.name, summary: data.summary };
+}
+
+async function brewJson(url: string): Promise<unknown[]> {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`${url} failed: ${res.status} ${res.statusText}`);
+  return (await res.json()) as unknown[];
+}
+
+async function mapWithConcurrency<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {
+  const results: R[] = new Array(items.length);
+  let next = 0;
+  const workers = Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (next < items.length) {
+      const i = next++;
+      results[i] = await fn(items[i]);
+    }
+  });
+  await Promise.all(workers);
+  return results;
+}
+
+function curatedMatcherValues(entries: unknown[]): Set<string> {
+  const values = new Set<string>();
+  for (const entry of entries) {
+    const match = (entry as { match?: Record<string, string[]> }).match ?? {};
+    for (const list of Object.values(match)) {
+      for (const value of list) values.add(value.toLowerCase());
+    }
+  }
+  return values;
+}
+
+async function main(): Promise<void> {
+  const args = process.argv.slice(2);
+  const sampleIdx = args.indexOf('--sample');
+  const sample = sampleIdx >= 0 ? Number(args[sampleIdx + 1]) : undefined;
+
+  const root = join(import.meta.dir, '..');
+  const catalogDir = join(root, 'catalog');
+  const cacheDir = join(catalogDir, 'cache');
+
+  const repos = await listFlathubRepos();
+  console.log(`flathub repos: ${repos.length}`);
+  const ids = sample ? repos.slice(0, sample) : repos;
+  const flathubCandidates = await mapWithConcurrency(ids, 4, (id) => flathubMetadata(id, cacheDir).then((meta) => normalizeFlathub(id, meta)));
+
+  const [formulaJson, caskJson] = await Promise.all([
+    brewJson('https://formulae.brew.sh/api/formula.json'),
+    brewJson('https://formulae.brew.sh/api/cask.json'),
+  ]);
+  let formulae = normalizeFormulae(formulaJson);
+  let casks = normalizeCasks(caskJson);
+  if (sample) {
+    formulae = formulae.slice(0, sample);
+    casks = casks.slice(0, sample);
+  }
+
+  const curated = curatedMatcherValues(await loadCatalogEntries(catalogDir));
+  const candidates = dedupeAndFilter([...flathubCandidates, ...casks, ...formulae], curated);
+  console.log(`curated matchers: ${curated.size}; candidates after dedupe: ${candidates.length}`);
+  writeCandidates(candidates, join(catalogDir, 'candidates.json'));
+  console.log('wrote catalog/candidates.json');
+}
+
+if (import.meta.main) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}
