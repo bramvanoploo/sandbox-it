@@ -2,14 +2,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { settingsStore } from './settings.svelte';
 import { DEFAULT_APP_SETTINGS } from './settings';
 
-const storage = new Map<string, string>();
-vi.stubGlobal('window', {
-  localStorage: {
-    getItem: (key: string) => storage.get(key) ?? null,
-    setItem: (key: string, value: string) => void storage.set(key, value),
-  },
-});
-
 let currentWebview: () => { setZoom: (scale: number) => Promise<void> };
 vi.mock('@tauri-apps/api/webview', () => ({
   getCurrentWebview: () => currentWebview(),
@@ -17,37 +9,49 @@ vi.mock('@tauri-apps/api/webview', () => ({
 
 let invokeImpl: (cmd: string, args?: Record<string, unknown>) => Promise<unknown> = async (cmd) => {
   if (cmd === 'get_app_settings') return { ...DEFAULT_APP_SETTINGS };
+  if (cmd === 'set_app_settings') return undefined;
   throw new Error(`unexpected command ${cmd}`);
 };
 vi.mock('@tauri-apps/api/core', () => ({
   invoke: (cmd: string, args?: Record<string, unknown>) => invokeImpl(cmd, args),
 }));
 
-describe('settingsStore', () => {
-  it('scales, persists, and applies native zoom', async () => {
+describe('settingsStore scale', () => {
+  beforeEach(() => {
+    settingsStore.appSettings = { ...DEFAULT_APP_SETTINGS };
+    currentWebview = () => ({ setZoom: async () => {} });
+  });
+
+  it('persists scale through set_app_settings and applies native zoom', () => {
     const zoomCalls: number[] = [];
+    const calls: Array<{ cmd: string; args?: Record<string, unknown> }> = [];
     currentWebview = () => ({
       setZoom: async (scale: number) => {
         zoomCalls.push(scale);
       },
     });
+    invokeImpl = async (cmd, args) => {
+      calls.push({ cmd, args });
+      if (cmd === 'set_app_settings') return undefined;
+      throw new Error(`unexpected command ${cmd}`);
+    };
 
     settingsStore.setScale(1.25);
 
     expect(settingsStore.scale).toBe(1.25);
-    expect(storage.get('sandbox-it.ui-scale')).toBe('1.25');
     expect(zoomCalls).toContain(1.25);
+    const call = calls.find((c) => c.cmd === 'set_app_settings');
+    expect(call?.args).toEqual({
+      settings: { ...DEFAULT_APP_SETTINGS, scale: 1.25 },
+    });
   });
 
-  it('clamps out-of-range input', async () => {
-    currentWebview = () => ({ setZoom: async () => {} });
-
+  it('clamps out-of-range input', () => {
     settingsStore.setScale(2);
-
     expect(settingsStore.scale).toBe(1.5);
   });
 
-  it('does not throw when the webview API is unavailable (browser dev)', async () => {
+  it('does not throw when the webview API is unavailable (browser dev)', () => {
     currentWebview = () => {
       throw new TypeError('window.__TAURI_INTERNALS__ is undefined');
     };
@@ -56,7 +60,7 @@ describe('settingsStore', () => {
     expect(settingsStore.scale).toBe(1.1);
   });
 
-  it('swallows zoom permission failures', async () => {
+  it('swallows zoom permission failures', () => {
     currentWebview = () => ({
       setZoom: async () => {
         throw new Error('core:webview:allow-set-webview-zoom not granted');
@@ -77,7 +81,13 @@ describe('app settings', () => {
   it('init() loads app settings', async () => {
     invokeImpl = async (cmd) => {
       if (cmd === 'get_app_settings') {
-        return { start_on_login: true, start_hidden: false, close_to_tray: true };
+        return {
+          start_on_login: true,
+          start_hidden: false,
+          close_to_tray: true,
+          scale: 1.5,
+          theme_mode: 'light',
+        };
       }
       throw new Error(`unexpected command ${cmd}`);
     };
@@ -88,6 +98,8 @@ describe('app settings', () => {
       start_on_login: true,
       start_hidden: false,
       close_to_tray: true,
+      scale: 1.5,
+      theme_mode: 'light',
     });
   });
 
@@ -104,7 +116,13 @@ describe('app settings', () => {
     expect(settingsStore.appSettings.start_hidden).toBe(true);
     const call = calls.find((c) => c.cmd === 'set_app_settings');
     expect(call?.args).toEqual({
-      settings: { start_on_login: false, start_hidden: true, close_to_tray: false },
+      settings: {
+        start_on_login: false,
+        start_hidden: true,
+        close_to_tray: false,
+        scale: 1,
+        theme_mode: 'system-full',
+      },
     });
   });
 
@@ -114,6 +132,16 @@ describe('app settings', () => {
     };
 
     await settingsStore.setAppSetting('start_hidden', true);
+
+    expect(settingsStore.appSettings).toEqual(DEFAULT_APP_SETTINGS);
+  });
+
+  it('reverts string values (theme mode) when persistence fails', async () => {
+    invokeImpl = async () => {
+      throw new Error('invoke failed');
+    };
+
+    await settingsStore.setAppSetting('theme_mode', 'dark');
 
     expect(settingsStore.appSettings).toEqual(DEFAULT_APP_SETTINGS);
   });
