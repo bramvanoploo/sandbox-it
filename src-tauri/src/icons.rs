@@ -127,22 +127,103 @@ fn icon_dirs() -> Vec<PathBuf> {
     dirs
 }
 
-fn resolve_app_icon(name: &str) -> Option<String> {
-    #[cfg(target_os = "linux")]
-    {
-        let cache = ICON_CACHE.get_or_init(Default::default);
-        if let Some(hit) = cache.lock().unwrap().get(name) {
-            return hit.clone();
+// icns helpers stay cross-platform so their tests run on every host; only
+// resolve_app_icon picks the platform dir list.
+#[allow(dead_code)]
+const PNG_MAGIC: &[u8] = b"\x89PNG\r\n\x1a\n";
+
+/// `.icns` tiles embed whole PNGs; the webview cannot decode JPEG2000 tiles,
+/// so take the largest embedded PNG and fall back to the category icon otherwise.
+#[allow(dead_code)]
+fn extract_largest_png(bytes: &[u8]) -> Option<Vec<u8>> {
+    let mut best: Option<Vec<u8>> = None;
+    for i in 0..bytes.len().saturating_sub(8) {
+        if &bytes[i..i + 8] != PNG_MAGIC {
+            continue;
         }
-        let result = icon_data_url(name, &icon_dirs());
-        cache.lock().unwrap().insert(name.to_string(), result.clone());
-        result
+        let Some(idx) = bytes[i + 8..].windows(4).position(|w| w == b"IEND") else {
+            continue;
+        };
+        let tile = &bytes[i..i + 8 + idx + 4];
+        if tile.len() > MAX_ICON_BYTES as usize {
+            continue;
+        }
+        if best.as_ref().is_none_or(|b| tile.len() > b.len()) {
+            best = Some(tile.to_vec());
+        }
     }
-    #[cfg(not(target_os = "linux"))]
-    {
-        let _ = name;
-        None
+    best
+}
+
+#[allow(dead_code)]
+fn icns_file_in(dir: &Path, name: &str) -> Option<PathBuf> {
+    let exact = dir.join(format!("{name}.icns"));
+    if exact.is_file() {
+        return Some(exact);
     }
+    std::fs::read_dir(dir)
+        .ok()?
+        .flatten()
+        .map(|e| e.path())
+        .find(|p| p.extension().and_then(|e| e.to_str()) == Some("icns"))
+}
+
+#[allow(dead_code)]
+fn icns_data_url(name: &str, dirs: &[PathBuf]) -> Option<String> {
+    if !is_valid_icon_name(name) {
+        return None;
+    }
+    for dir in dirs {
+        let Some(path) = icns_file_in(dir, name) else {
+            continue;
+        };
+        if std::fs::metadata(&path).ok()?.len() > MAX_ICON_BYTES {
+            continue;
+        }
+        let Ok(bytes) = std::fs::read(&path) else {
+            continue;
+        };
+        let png = extract_largest_png(&bytes)?;
+        return Some(format!("data:image/png;base64,{}", base64_encode(&png)));
+    }
+    None
+}
+
+#[allow(dead_code)]
+fn macos_icns_dirs(name: &str) -> Vec<PathBuf> {
+    let mut bases = vec![PathBuf::from("/Applications"), PathBuf::from("/System/Applications")];
+    if let Some(home) = dirs::home_dir() {
+        bases.push(home.join("Applications"));
+    }
+    bases
+        .into_iter()
+        .map(|b| b.join(format!("{name}.app/Contents/Resources")))
+        .collect()
+}
+
+#[cfg(target_os = "linux")]
+fn platform_icon_data_url(name: &str) -> Option<String> {
+    icon_data_url(name, &icon_dirs())
+}
+
+#[cfg(target_os = "macos")]
+fn platform_icon_data_url(name: &str) -> Option<String> {
+    icns_data_url(name, &macos_icns_dirs(name))
+}
+
+#[cfg(not(any(target_os = "linux", target_os = "macos")))]
+fn platform_icon_data_url(_name: &str) -> Option<String> {
+    None
+}
+
+fn resolve_app_icon(name: &str) -> Option<String> {
+    let cache = ICON_CACHE.get_or_init(Default::default);
+    if let Some(hit) = cache.lock().unwrap().get(name) {
+        return hit.clone();
+    }
+    let result = platform_icon_data_url(name);
+    cache.lock().unwrap().insert(name.to_string(), result.clone());
+    result
 }
 
 // Async so the icon-tree walk never runs on Tauri's main thread (sync commands
@@ -156,7 +237,10 @@ pub async fn get_app_icon(name: String) -> Option<String> {
 
 #[cfg(test)]
 mod tests {
-    use super::{base64_encode, find_icon_file, icon_data_url};
+    use super::{
+        base64_encode, extract_largest_png, find_icon_file, icns_data_url, icon_data_url,
+        PNG_MAGIC,
+    };
     use std::path::PathBuf;
 
     fn tmp_dir(name: &str) -> PathBuf {
@@ -243,6 +327,40 @@ mod tests {
         std::fs::write(dir.join("foo.png"), b"png").unwrap();
         let url = icon_data_url("foo", &[dir]).expect("png fallback");
         assert!(url.starts_with("data:image/png;base64,"));
+    }
+
+    fn synthetic_icns(tile_len: usize) -> Vec<u8> {
+        let mut out = b"icns????".to_vec();
+        out.extend(PNG_MAGIC);
+        out.extend(vec![0u8; tile_len]);
+        out.extend(b"IEND\xaeB`\x82");
+        out
+    }
+
+    #[test]
+    fn extract_largest_png_prefers_bigger_tile() {
+        let data = [synthetic_icns(8), synthetic_icns(64), synthetic_icns(16)].concat();
+        let got = extract_largest_png(&data).expect("png tile");
+        assert_eq!(got.len(), 8 + 64 + 4);
+    }
+
+    #[test]
+    fn extract_largest_png_none_without_magic() {
+        assert!(extract_largest_png(b"icns????no tiles here").is_none());
+    }
+
+    #[test]
+    fn icns_data_url_extracts_embedded_png() {
+        let dir = tmp_dir("icns");
+        std::fs::write(dir.join("foo.icns"), synthetic_icns(32)).unwrap();
+        let url = icns_data_url("foo", &[dir]).expect("data url from icns");
+        assert!(url.starts_with("data:image/png;base64,"));
+    }
+
+    #[test]
+    fn icns_data_url_none_without_icns_file() {
+        let dir = tmp_dir("icns-missing");
+        assert!(icns_data_url("foo", &[dir]).is_none());
     }
 
     #[test]
