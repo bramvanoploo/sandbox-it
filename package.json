@@ -9,6 +9,9 @@
     "preview": "vite preview",
     "check": "svelte-check --tsconfig ./tsconfig.json",
     "test": "vitest run",
+    "test:catalog": "bun test scripts/",
+    "catalog:build": "bun scripts/build-catalog.ts",
+    "catalog:validate": "bun scripts/build-catalog.ts --validate-only",
     "tauri": "tauri",
     "build:sidecar": "./scripts/build-sidecar.sh"
   },
@@ -33,6 +36,7 @@
     "tw-animate-css": "^1.5.0",
     "typescript": "^5.9.3",
     "vite": "^8.4.4",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "zod": "^3.25.76"
   }
 }
