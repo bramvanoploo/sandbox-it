@@ -3,6 +3,7 @@
   import { invoke } from '@tauri-apps/api/core';
   import {
     ChevronDown,
+    Info,
     Palette,
     Play,
     Plus,
@@ -19,6 +20,7 @@
   import Input from '$lib/components/ui/input/Input.svelte';
   import HostDiagnosticsCard from '$lib/components/HostDiagnosticsCard.svelte';
   import SettingsPage from '$lib/components/SettingsPage.svelte';
+  import AboutPage from '$lib/components/AboutPage.svelte';
   import AskPromptModal from '$lib/components/AskPromptModal.svelte';
   import AddAppWizard from '$lib/components/wizard/AddAppWizard.svelte';
   import OverviewTab from '$lib/components/tabs/OverviewTab.svelte';
@@ -34,7 +36,7 @@
   import type { CheckEnvResult, ThemeMode } from '$lib/types/sandbox';
   import type { ActivityEntry, AskDecision, PendingAsk, SessionSummary } from '$lib/types/session';
 
-  type MainView = 'app' | 'wizard' | 'diagnostics' | 'settings';
+  type MainView = 'app' | 'wizard' | 'diagnostics' | 'settings' | 'about';
   type AppTab = 'overview' | 'permissions' | 'prompts' | 'activity' | 'launch';
 
   let categories = $state<CategoryDefinition[]>([]);
@@ -429,6 +431,17 @@
         <Settings class="size-3.5" />
         Settings
       </button>
+      <button
+        type="button"
+        onclick={() => (mainView = 'about')}
+        class="w-full flex items-center gap-2 rounded-md px-2.5 py-2 text-xs font-medium transition-colors cursor-pointer {mainView ===
+        'about'
+          ? 'bg-primary/12 text-foreground'
+          : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground'}"
+      >
+        <Info class="size-3.5" />
+        About
+      </button>
     </div>
   </aside>
 
@@ -487,6 +500,13 @@
         </header>
         <div class="flex-1 overflow-auto p-5">
           <SettingsPage />
+        </div>
+      {:else if mainView === 'about'}
+        <header class="h-12 px-5 border-b border-border bg-card/50 flex items-center shrink-0">
+          <h2 class="text-sm font-semibold">About</h2>
+        </header>
+        <div class="flex-1 overflow-auto p-5">
+          <AboutPage />
         </div>
       {:else if loadError}
       <div class="flex-1 flex items-center justify-center p-6">
