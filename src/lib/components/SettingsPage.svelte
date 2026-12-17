@@ -2,8 +2,11 @@
   import { RotateCcw } from '@lucide/svelte';
   import Button from '$lib/components/ui/button/Button.svelte';
   import Card from '$lib/components/ui/card/Card.svelte';
+  import Switch from '$lib/components/ui/switch/Switch.svelte';
   import { MAX_SCALE, MIN_SCALE } from '$lib/settings';
   import { settingsStore } from '$lib/settings.svelte';
+
+  let { isMacOS }: { isMacOS: boolean } = $props();
 
   function handleScaleInput(e: Event) {
     settingsStore.setScale(Number((e.currentTarget as HTMLInputElement).value));
@@ -42,6 +45,57 @@
         <RotateCcw class="size-3.5" />
         Reset
       </Button>
+    </div>
+  </Card>
+
+  <Card class="p-5 space-y-3">
+    <div>
+      <h3 class="text-sm font-semibold">Application</h3>
+      <p class="text-xs text-muted-foreground mt-0.5">
+        How Sandbox-It behaves on this machine.
+      </p>
+    </div>
+
+    {#if !isMacOS}
+      <div class="flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-xs font-medium">Start on login</p>
+          <p class="text-xs text-muted-foreground">
+            Launch Sandbox-It automatically when you sign in.
+          </p>
+        </div>
+        <Switch
+          checked={settingsStore.appSettings.start_on_login}
+          aria-label="Start on login"
+          onchange={(checked) => void settingsStore.setAppSetting('start_on_login', checked)}
+        />
+      </div>
+    {/if}
+
+    <div class="flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <p class="text-xs font-medium">Start hidden</p>
+        <p class="text-xs text-muted-foreground">Start tray-only — no window appears.</p>
+      </div>
+      <Switch
+        checked={settingsStore.appSettings.start_hidden}
+        aria-label="Start hidden"
+        onchange={(checked) => void settingsStore.setAppSetting('start_hidden', checked)}
+      />
+    </div>
+
+    <div class="flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <p class="text-xs font-medium">Close to tray</p>
+        <p class="text-xs text-muted-foreground">
+          Closing the window keeps Sandbox-It and running apps in the background.
+        </p>
+      </div>
+      <Switch
+        checked={settingsStore.appSettings.close_to_tray}
+        aria-label="Close to tray"
+        onchange={(checked) => void settingsStore.setAppSetting('close_to_tray', checked)}
+      />
     </div>
   </Card>
 </div>

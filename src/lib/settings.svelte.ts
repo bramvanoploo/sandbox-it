@@ -1,5 +1,6 @@
+import { invoke } from '@tauri-apps/api/core';
 import { getCurrentWebview } from '@tauri-apps/api/webview';
-import { clampScale, DEFAULT_SCALE, parseScale } from './settings';
+import { type AppSettings, clampScale, DEFAULT_APP_SETTINGS, DEFAULT_SCALE, parseScale } from './settings';
 
 const STORAGE_KEY = 'sandbox-it.ui-scale';
 
@@ -15,9 +16,26 @@ function readStoredScale(): number {
 
 class SettingsStore {
   scale = $state(readStoredScale());
+  appSettings = $state<AppSettings>({ ...DEFAULT_APP_SETTINGS });
 
   async init(): Promise<void> {
+    try {
+      this.appSettings = await invoke<AppSettings>('get_app_settings');
+    } catch {
+      // Keep defaults outside Tauri or when loading fails.
+    }
     this.apply();
+  }
+
+  async setAppSetting(key: keyof AppSettings, value: boolean): Promise<void> {
+    const previous = this.appSettings;
+    this.appSettings = { ...previous, [key]: value };
+    try {
+      await invoke('set_app_settings', { settings: this.appSettings });
+    } catch (err) {
+      this.appSettings = previous;
+      console.warn('Failed to save app settings', err);
+    }
   }
 
   setScale(next: number): void {

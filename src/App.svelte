@@ -499,7 +499,7 @@
           <h2 class="text-sm font-semibold">Settings</h2>
         </header>
         <div class="flex-1 overflow-auto p-5">
-          <SettingsPage />
+          <SettingsPage {isMacOS} />
         </div>
       {:else if mainView === 'about'}
         <header class="h-12 px-5 border-b border-border bg-card/50 flex items-center shrink-0">
