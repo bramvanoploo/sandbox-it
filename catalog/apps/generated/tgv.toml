@@ -1,0 +1,11 @@
+id = "tgv"
+name = "tgv"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["tgv"]
+
+[defaults]
+note = "Terminal genome browser; vim-like keybindings"

@@ -1,0 +1,11 @@
+id = "font-koulen"
+name = "font-koulen"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-koulen"]
+
+[defaults]
+note = "Font cask; Khmer/Latin display typeface files"

@@ -1,0 +1,11 @@
+id = "io-github-phase1geo-minder"
+name = "Minder"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.phase1geo.minder"]
+
+[defaults]
+note = "Mind-mapping / idea visualization GUI"

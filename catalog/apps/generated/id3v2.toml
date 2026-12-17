@@ -1,0 +1,11 @@
+id = "id3v2"
+name = "id3v2"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["id3v2"]
+
+[defaults]
+note = "Command-line ID3 tag editor"

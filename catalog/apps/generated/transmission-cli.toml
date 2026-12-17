@@ -1,0 +1,11 @@
+id = "transmission-cli"
+name = "transmission-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["transmission-cli"]
+
+[defaults]
+note = "BitTorrent client; outbound peer/tracker connections."

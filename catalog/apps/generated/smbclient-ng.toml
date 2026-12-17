@@ -1,0 +1,8 @@
+id = "smbclient-ng"
+name = "smbclient-ng"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["smbclient-ng"]

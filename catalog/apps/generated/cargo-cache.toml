@@ -1,0 +1,12 @@
+id = "cargo-cache"
+name = "cargo-cache"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cargo-cache"]
+
+[defaults]
+extra_allow_write = ["~/.cargo/registry", "~/.cargo/git", "~/.cargo/bin"]
+note = "Inspects and prunes the local cargo cache; no network needed."

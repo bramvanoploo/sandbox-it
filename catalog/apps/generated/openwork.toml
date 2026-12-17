@@ -1,0 +1,11 @@
+id = "openwork"
+name = "openwork"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["openwork"]
+
+[defaults]
+note = "GUI wrapper for the OpenCode coding agent"

@@ -1,0 +1,11 @@
+id = "zulufx"
+name = "zulufx"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zulufx"]
+
+[defaults]
+note = "Zulu JDK with JavaFX; java/javac CLI"

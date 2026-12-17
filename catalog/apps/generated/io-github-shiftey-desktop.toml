@@ -1,0 +1,12 @@
+id = "io-github-shiftey-desktop"
+name = "GitHub Desktop"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.shiftey.Desktop"]
+
+[defaults]
+extra_allowed_domains = ["github.com"]
+note = "Needs network access to github.com for clone/push/pull."

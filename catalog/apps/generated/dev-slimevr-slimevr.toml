@@ -1,0 +1,11 @@
+id = "dev-slimevr-slimevr"
+name = "SlimeVR"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.slimevr.SlimeVR"]
+
+[defaults]
+note = "VR full-body tracking server; runs persistently in background"

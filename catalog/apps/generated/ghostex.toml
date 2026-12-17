@@ -1,0 +1,8 @@
+id = "ghostex"
+name = "ghostex"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ghostex"]

@@ -1,0 +1,11 @@
+id = "net-sourceforge-pdfchain"
+name = "PDF Chain"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sourceforge.pdfchain"]
+
+[defaults]
+note = "GUI front-end for PDFtk"

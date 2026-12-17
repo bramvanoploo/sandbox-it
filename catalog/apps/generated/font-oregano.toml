@@ -1,0 +1,11 @@
+id = "font-oregano"
+name = "font-oregano"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-oregano"]
+
+[defaults]
+note = "Font cask: installs font files only, no executable."

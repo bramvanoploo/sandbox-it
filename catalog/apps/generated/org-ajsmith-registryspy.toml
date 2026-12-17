@@ -1,0 +1,11 @@
+id = "org-ajsmith-registryspy"
+name = "Registry Spy"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.ajsmith.RegistrySpy"]
+
+[defaults]
+note = "Read-only browsing of Windows registry hives."

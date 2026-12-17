@@ -1,0 +1,8 @@
+id = "epilogue-playback"
+name = "epilogue-playback"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["epilogue-playback"]

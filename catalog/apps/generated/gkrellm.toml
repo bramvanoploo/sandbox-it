@@ -1,0 +1,11 @@
+id = "gkrellm"
+name = "gkrellm"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gkrellm"]
+
+[defaults]
+note = "GTK system monitor docklet"

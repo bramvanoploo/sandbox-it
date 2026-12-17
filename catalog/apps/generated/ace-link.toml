@@ -1,0 +1,11 @@
+id = "ace-link"
+name = "ace-link"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ace-link"]
+
+[defaults]
+note = "Menu bar helper that hands Ace Stream links to an external player"

@@ -1,0 +1,11 @@
+id = "telari"
+name = "telari"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["telari"]
+
+[defaults]
+note = "Markdown reader"

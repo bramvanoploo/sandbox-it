@@ -1,0 +1,11 @@
+id = "font-happy-monkey"
+name = "font-happy-monkey"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-happy-monkey"]
+
+[defaults]
+note = "Font package; no runtime interface."

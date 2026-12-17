@@ -1,0 +1,11 @@
+id = "virtiofsd"
+name = "virtiofsd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["virtiofsd"]
+
+[defaults]
+note = "Runs as a vhost-user daemon; needs virtio-fs mount setup."

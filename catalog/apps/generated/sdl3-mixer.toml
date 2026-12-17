@@ -1,0 +1,11 @@
+id = "sdl3-mixer"
+name = "sdl3_mixer"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sdl3_mixer"]
+
+[defaults]
+note = "SDL audio library; no standalone binary"

@@ -1,0 +1,11 @@
+id = "bookmacster-beta"
+name = "bookmacster@beta"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bookmacster@beta"]
+
+[defaults]
+note = "Beta build of BookMacster"

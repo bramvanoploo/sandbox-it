@@ -1,0 +1,11 @@
+id = "com-github-jms55-sandbox"
+name = "Sandbox"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.jms55.Sandbox"]
+
+[defaults]
+note = "Falling-sand simulation game"

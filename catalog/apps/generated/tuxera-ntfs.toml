@@ -1,0 +1,11 @@
+id = "tuxera-ntfs"
+name = "tuxera-ntfs"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tuxera-ntfs"]
+
+[defaults]
+note = "File system driver; requires elevated privileges"

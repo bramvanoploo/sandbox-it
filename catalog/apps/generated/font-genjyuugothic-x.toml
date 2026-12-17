@@ -1,0 +1,11 @@
+id = "font-genjyuugothic-x"
+name = "font-genjyuugothic-x"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-genjyuugothic-x"]
+
+[defaults]
+note = "Font cask: installs font files system-wide; no executable."

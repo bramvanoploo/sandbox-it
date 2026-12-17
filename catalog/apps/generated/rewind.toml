@@ -1,0 +1,11 @@
+id = "rewind"
+name = "rewind"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["rewind"]
+
+[defaults]
+note = "Continuously records screen and audio; sensitive data"

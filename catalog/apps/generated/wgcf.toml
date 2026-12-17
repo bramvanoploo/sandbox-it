@@ -1,0 +1,8 @@
+id = "wgcf"
+name = "wgcf"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wgcf"]

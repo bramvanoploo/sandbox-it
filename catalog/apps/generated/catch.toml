@@ -1,0 +1,11 @@
+id = "catch"
+name = "catch"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["catch"]
+
+[defaults]
+note = "Broadcatching/torrent media downloader"

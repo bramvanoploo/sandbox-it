@@ -1,0 +1,11 @@
+id = "font-dm-serif-display"
+name = "font-dm-serif-display"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-dm-serif-display"]
+
+[defaults]
+note = "Font package; no executable, installs typeface files"

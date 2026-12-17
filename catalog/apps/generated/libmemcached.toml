@@ -1,0 +1,11 @@
+id = "libmemcached"
+name = "libmemcached"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmemcached"]
+
+[defaults]
+note = "Client library for memcached; no standalone executable."

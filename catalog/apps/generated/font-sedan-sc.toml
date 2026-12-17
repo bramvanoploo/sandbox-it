@@ -1,0 +1,12 @@
+id = "font-sedan-sc"
+name = "font-sedan-sc"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-sedan-sc"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; small-caps variant typeface."

@@ -1,0 +1,11 @@
+id = "font-smokum"
+name = "font-smokum"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-smokum"]
+
+[defaults]
+note = "Font cask; installs font files only, no executable"

@@ -1,0 +1,8 @@
+id = "likec4"
+name = "likec4"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["likec4"]

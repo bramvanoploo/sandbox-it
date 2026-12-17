@@ -1,0 +1,8 @@
+id = "gifski"
+name = "gifski"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gifski"]

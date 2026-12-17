@@ -1,0 +1,11 @@
+id = "pro-vpup-vpuppr-extension-mouse-tracker"
+name = "mouse-tracker"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["pro.vpup.vpuppr.Extension.mouse-tracker"]
+
+[defaults]
+note = "Browser extension for mouse tracking."

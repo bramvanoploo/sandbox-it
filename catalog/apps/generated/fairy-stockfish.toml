@@ -1,0 +1,11 @@
+id = "fairy-stockfish"
+name = "fairy-stockfish"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fairy-stockfish"]
+
+[defaults]
+note = "UCI chess engine, driven via stdin/stdout"

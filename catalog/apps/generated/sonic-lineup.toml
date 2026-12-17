@@ -1,0 +1,8 @@
+id = "sonic-lineup"
+name = "sonic-lineup"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sonic-lineup"]

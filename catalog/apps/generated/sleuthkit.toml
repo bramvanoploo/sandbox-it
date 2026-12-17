@@ -1,0 +1,8 @@
+id = "sleuthkit"
+name = "sleuthkit"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sleuthkit"]

@@ -1,0 +1,11 @@
+id = "vcluster"
+name = "vcluster"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vcluster"]
+
+[defaults]
+note = "Manages virtual k8s clusters inside a host cluster namespace; needs kubeconfig access."

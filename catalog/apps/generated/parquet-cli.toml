@@ -1,0 +1,8 @@
+id = "parquet-cli"
+name = "parquet-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["parquet-cli"]

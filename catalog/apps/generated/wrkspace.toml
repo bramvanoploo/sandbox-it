@@ -1,0 +1,11 @@
+id = "wrkspace"
+name = "wrkspace"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["wrkspace"]
+
+[defaults]
+note = "Dev environment bootstrapper: Docker, scripts, editor, URLs"

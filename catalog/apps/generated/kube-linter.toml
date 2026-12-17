@@ -1,0 +1,11 @@
+id = "kube-linter"
+name = "kube-linter"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kube-linter"]
+
+[defaults]
+note = "Static analysis of Kubernetes YAML and Helm charts."

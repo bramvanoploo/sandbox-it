@@ -1,0 +1,12 @@
+id = "font-delicious-handrawn"
+name = "font-delicious-handrawn"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-delicious-handrawn"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs typeface files only."

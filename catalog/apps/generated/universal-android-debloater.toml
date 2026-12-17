@@ -1,0 +1,11 @@
+id = "universal-android-debloater"
+name = "universal-android-debloater"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["universal-android-debloater"]
+
+[defaults]
+note = "Requires adb on PATH and a connected device"

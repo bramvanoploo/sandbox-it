@@ -1,0 +1,11 @@
+id = "gplugin"
+name = "gplugin"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gplugin"]
+
+[defaults]
+note = "GObject plugin-system library; no user-facing binary"

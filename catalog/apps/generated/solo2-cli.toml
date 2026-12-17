@@ -1,0 +1,8 @@
+id = "solo2-cli"
+name = "solo2-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["solo2-cli"]

@@ -1,0 +1,11 @@
+id = "maxwell"
+name = "maxwell"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["maxwell"]
+
+[defaults]
+note = "Daemon streaming MySQL binlogs to Kafka; needs MySQL and Kafka access"

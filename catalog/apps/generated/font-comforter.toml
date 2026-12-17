@@ -1,0 +1,11 @@
+id = "font-comforter"
+name = "font-comforter"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-comforter"]
+
+[defaults]
+note = "Font cask: installs font files only, no executable."

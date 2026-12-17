@@ -1,0 +1,8 @@
+id = "page-codeberg-lo-vely-nucleus"
+name = "Nucleus"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.lo_vely.Nucleus"]

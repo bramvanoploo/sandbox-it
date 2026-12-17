@@ -1,0 +1,11 @@
+id = "font-ibm-plex-sans-kr"
+name = "font-ibm-plex-sans-kr"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-ibm-plex-sans-kr"]
+
+[defaults]
+note = "IBM Plex Sans Korean typeface installed to ~/Library/Fonts"

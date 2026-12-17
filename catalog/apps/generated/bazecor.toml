@@ -1,0 +1,11 @@
+id = "bazecor"
+name = "bazecor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bazecor"]
+
+[defaults]
+note = "Graphical configurator for Dygma Raise keyboards."

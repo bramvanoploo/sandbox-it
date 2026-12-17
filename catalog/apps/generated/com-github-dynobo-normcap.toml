@@ -1,0 +1,11 @@
+id = "com-github-dynobo-normcap"
+name = "NormCap"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.dynobo.normcap"]
+
+[defaults]
+note = "Screen-region OCR capture helper"

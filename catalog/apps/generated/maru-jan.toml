@@ -1,0 +1,11 @@
+id = "maru-jan"
+name = "maru-jan"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["maru-jan"]
+
+[defaults]
+note = "Online mahjong game; network access required."

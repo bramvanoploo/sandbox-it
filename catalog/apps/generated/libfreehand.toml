@@ -1,0 +1,11 @@
+id = "libfreehand"
+name = "libfreehand"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libfreehand"]
+
+[defaults]
+note = "FreeHand document import library; no executable."

@@ -1,0 +1,8 @@
+id = "ott"
+name = "ott"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ott"]

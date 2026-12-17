@@ -1,0 +1,11 @@
+id = "metview"
+name = "metview"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["metview"]
+
+[defaults]
+note = "Meteorological GUI workstation; may need ECMWF/Metview data access."

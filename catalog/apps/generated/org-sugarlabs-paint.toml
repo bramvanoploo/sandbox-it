@@ -1,0 +1,8 @@
+id = "org-sugarlabs-paint"
+name = "Paint"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.sugarlabs.Paint"]

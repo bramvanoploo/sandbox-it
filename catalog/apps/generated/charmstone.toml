@@ -1,0 +1,8 @@
+id = "charmstone"
+name = "charmstone"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["charmstone"]

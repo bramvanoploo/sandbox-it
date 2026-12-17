@@ -1,0 +1,11 @@
+id = "org-kde-kopete"
+name = "kopete"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.kopete"]
+
+[defaults]
+note = "KDE multi-protocol instant messenger"

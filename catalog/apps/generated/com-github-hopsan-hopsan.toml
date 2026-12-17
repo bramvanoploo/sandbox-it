@@ -1,0 +1,8 @@
+id = "com-github-hopsan-hopsan"
+name = "Hopsan"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.hopsan.Hopsan"]

@@ -1,0 +1,11 @@
+id = "moon-buggy"
+name = "moon-buggy"
+category = "desktop-utility"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["moon-buggy"]
+
+[defaults]
+note = "Console driving game"

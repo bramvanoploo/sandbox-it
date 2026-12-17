@@ -1,0 +1,11 @@
+id = "rdfind"
+name = "rdfind"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rdfind"]
+
+[defaults]
+note = "Needs read access to scanned directories; writes results to current directory by default."

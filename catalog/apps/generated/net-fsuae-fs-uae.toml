@@ -1,0 +1,11 @@
+id = "net-fsuae-fs-uae"
+name = "FS-UAE"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.fsuae.FS-UAE"]
+
+[defaults]
+note = "Amiga emulator; needs ROM/disk image paths"

@@ -1,0 +1,11 @@
+id = "chordpotion"
+name = "chordpotion"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["chordpotion"]
+
+[defaults]
+note = "MIDI/AU plug-in for chord-to-riff transformation"

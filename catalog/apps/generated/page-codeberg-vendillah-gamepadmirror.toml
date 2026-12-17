@@ -1,0 +1,11 @@
+id = "page-codeberg-vendillah-gamepadmirror"
+name = "Gamepad Mirror"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.vendillah.GamepadMirror"]
+
+[defaults]
+note = "Visualizes gamepad input state."

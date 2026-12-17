@@ -1,0 +1,11 @@
+id = "pkl-lsp"
+name = "pkl-lsp"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pkl-lsp"]
+
+[defaults]
+note = "Language server over stdio"

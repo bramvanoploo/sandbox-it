@@ -1,0 +1,11 @@
+id = "k2tf"
+name = "k2tf"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["k2tf"]
+
+[defaults]
+note = "Converts Kubernetes YAML manifests to Terraform HCL."

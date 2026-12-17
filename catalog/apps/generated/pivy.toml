@@ -1,0 +1,11 @@
+id = "pivy"
+name = "pivy"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pivy"]
+
+[defaults]
+note = "Python bindings library; no standalone executable"

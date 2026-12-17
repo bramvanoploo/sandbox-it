@@ -1,0 +1,8 @@
+id = "org-gnome-gitlab-cheywood-buffer"
+name = "Buffer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.gitlab.cheywood.Buffer"]

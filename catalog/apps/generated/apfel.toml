@@ -1,0 +1,11 @@
+id = "apfel"
+name = "apfel"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["apfel"]
+
+[defaults]
+note = "Apple Intelligence CLI plus OpenAI-compatible local API server."

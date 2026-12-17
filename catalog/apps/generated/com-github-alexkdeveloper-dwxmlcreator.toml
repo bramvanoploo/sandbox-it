@@ -1,0 +1,11 @@
+id = "com-github-alexkdeveloper-dwxmlcreator"
+name = "dwxmlcreator"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.alexkdeveloper.dwxmlcreator"]
+
+[defaults]
+note = "Small GUI helper for generating DWG/DXF XML files"

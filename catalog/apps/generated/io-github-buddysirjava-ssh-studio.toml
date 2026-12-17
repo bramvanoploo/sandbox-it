@@ -1,0 +1,11 @@
+id = "io-github-buddysirjava-ssh-studio"
+name = "SSH Studio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.BuddySirJava.SSH-Studio"]
+
+[defaults]
+note = "Editor for ssh_config files; may need ~/.ssh access."

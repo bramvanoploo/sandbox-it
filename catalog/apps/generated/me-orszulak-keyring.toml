@@ -1,0 +1,8 @@
+id = "me-orszulak-keyring"
+name = "Keyring"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["me.orszulak.keyring"]

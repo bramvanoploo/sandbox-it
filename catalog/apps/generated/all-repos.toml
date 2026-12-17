@@ -1,0 +1,11 @@
+id = "all-repos"
+name = "all-repos"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["all-repos"]
+
+[defaults]
+note = "Batch git clone/rewrite tool; needs repo host access"

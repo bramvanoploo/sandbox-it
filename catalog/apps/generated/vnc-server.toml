@@ -1,0 +1,8 @@
+id = "vnc-server"
+name = "vnc-server"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vnc-server"]

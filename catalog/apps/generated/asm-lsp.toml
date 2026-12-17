@@ -1,0 +1,11 @@
+id = "asm-lsp"
+name = "asm-lsp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["asm-lsp"]
+
+[defaults]
+note = "Language server, typically run over stdio by an editor"

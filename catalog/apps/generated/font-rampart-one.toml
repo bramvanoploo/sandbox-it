@@ -1,0 +1,11 @@
+id = "font-rampart-one"
+name = "font-rampart-one"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-rampart-one"]
+
+[defaults]
+note = "Font files only; no GUI, installed to system font directory"

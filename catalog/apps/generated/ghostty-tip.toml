@@ -1,0 +1,11 @@
+id = "ghostty-tip"
+name = "ghostty@tip"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ghostty@tip"]
+
+[defaults]
+note = "Bleeding-edge tip build of Ghostty"

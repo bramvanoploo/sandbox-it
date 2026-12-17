@@ -1,0 +1,11 @@
+id = "font-playwrite-au-tas-guides"
+name = "font-playwrite-au-tas-guides"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-au-tas-guides"]
+
+[defaults]
+note = "Font package (Tasmania handwriting font with guides), no executable"

@@ -1,0 +1,11 @@
+id = "gtree"
+name = "gtree"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gtree"]
+
+[defaults]
+note = "Generates directory trees from Markdown or code"

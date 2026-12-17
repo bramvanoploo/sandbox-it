@@ -1,0 +1,12 @@
+id = "com-dingtalk-dingtalk"
+name = "DingTalk"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.dingtalk.DingTalk"]
+
+[defaults]
+extra_allowed_domains = ["dingtalk.com", "alicdn.com"]
+note = "Team chat/work platform; needs network access to DingTalk endpoints."

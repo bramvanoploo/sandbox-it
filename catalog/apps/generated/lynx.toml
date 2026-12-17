@@ -1,0 +1,8 @@
+id = "lynx"
+name = "lynx"
+category = "web-browser"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["lynx"]

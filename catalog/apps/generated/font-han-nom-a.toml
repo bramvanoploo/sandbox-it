@@ -1,0 +1,11 @@
+id = "font-han-nom-a"
+name = "font-han-nom-a"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-han-nom-a"]
+
+[defaults]
+note = "Font package; no runtime interface."

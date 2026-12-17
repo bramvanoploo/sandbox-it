@@ -1,0 +1,11 @@
+id = "aws-lc"
+name = "aws-lc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aws-lc"]
+
+[defaults]
+note = "Cryptographic library; no interactive executable"

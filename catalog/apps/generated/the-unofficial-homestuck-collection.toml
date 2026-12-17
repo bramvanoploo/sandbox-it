@@ -1,0 +1,8 @@
+id = "the-unofficial-homestuck-collection"
+name = "the-unofficial-homestuck-collection"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["the-unofficial-homestuck-collection"]

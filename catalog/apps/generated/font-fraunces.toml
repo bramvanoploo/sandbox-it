@@ -1,0 +1,12 @@
+id = "font-fraunces"
+name = "font-fraunces"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-fraunces"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Variable typeface installed to user font directory"

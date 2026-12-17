@@ -1,0 +1,12 @@
+id = "skopeo"
+name = "skopeo"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["skopeo"]
+
+[defaults]
+extra_allowed_domains = ["docker.io", "registry-1.docker.io", "quay.io", "ghcr.io", "gcr.io"]
+note = "Pulls/pushes container images from remote registries"

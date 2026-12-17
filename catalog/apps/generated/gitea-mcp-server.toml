@@ -1,0 +1,11 @@
+id = "gitea-mcp-server"
+name = "gitea-mcp-server"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gitea-mcp-server"]
+
+[defaults]
+note = "MCP stdio server talking to a Gitea instance"

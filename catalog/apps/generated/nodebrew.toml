@@ -1,0 +1,11 @@
+id = "nodebrew"
+name = "nodebrew"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nodebrew"]
+
+[defaults]
+extra_allow_write = ["~/.nodebrew"]

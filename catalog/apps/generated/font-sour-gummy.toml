@@ -1,0 +1,11 @@
+id = "font-sour-gummy"
+name = "font-sour-gummy"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-sour-gummy"]
+
+[defaults]
+note = "Font files installed to system font directory"

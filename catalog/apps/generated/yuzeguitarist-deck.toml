@@ -1,0 +1,8 @@
+id = "yuzeguitarist-deck"
+name = "yuzeguitarist-deck"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["yuzeguitarist-deck"]

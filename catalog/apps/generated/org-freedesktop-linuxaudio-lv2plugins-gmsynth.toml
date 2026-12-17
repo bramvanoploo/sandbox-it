@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-lv2plugins-gmsynth"
+name = "gmsynth"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Lv2Plugins.gmsynth"]
+
+[defaults]
+note = "LV2 plugin; loaded by an audio host rather than run standalone"

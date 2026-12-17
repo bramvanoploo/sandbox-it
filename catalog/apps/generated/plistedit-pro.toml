@@ -1,0 +1,8 @@
+id = "plistedit-pro"
+name = "plistedit-pro"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["plistedit-pro"]

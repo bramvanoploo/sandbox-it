@@ -1,0 +1,8 @@
+id = "jetbrains-air"
+name = "jetbrains-air"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["jetbrains-air"]

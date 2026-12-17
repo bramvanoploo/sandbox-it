@@ -1,0 +1,11 @@
+id = "scotch"
+name = "scotch"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["scotch"]
+
+[defaults]
+note = "Library package for graph partitioning/ordering"

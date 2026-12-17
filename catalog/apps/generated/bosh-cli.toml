@@ -1,0 +1,8 @@
+id = "bosh-cli"
+name = "bosh-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bosh-cli"]

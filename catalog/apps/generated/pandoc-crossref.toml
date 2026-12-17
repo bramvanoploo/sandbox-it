@@ -1,0 +1,8 @@
+id = "pandoc-crossref"
+name = "pandoc-crossref"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pandoc-crossref"]

@@ -1,0 +1,11 @@
+id = "podman-desktop"
+name = "podman-desktop"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["podman-desktop"]
+
+[defaults]
+note = "GUI front-end for podman containers"

@@ -1,0 +1,11 @@
+id = "org-sil-bloom"
+name = "Bloom"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.sil.Bloom"]
+
+[defaults]
+note = "Desktop publishing tool for literacy materials"

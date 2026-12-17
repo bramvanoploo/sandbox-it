@@ -1,0 +1,8 @@
+id = "elgato-capture-device-utility"
+name = "elgato-capture-device-utility"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["elgato-capture-device-utility"]

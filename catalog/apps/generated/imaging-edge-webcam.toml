@@ -1,0 +1,8 @@
+id = "imaging-edge-webcam"
+name = "imaging-edge-webcam"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["imaging-edge-webcam"]

@@ -1,0 +1,8 @@
+id = "io-github-sniper1720-khushu"
+name = "Khushu"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.sniper1720.khushu"]

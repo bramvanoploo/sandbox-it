@@ -1,0 +1,11 @@
+id = "py3cairo"
+name = "py3cairo"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["py3cairo"]
+
+[defaults]
+note = "Python binding library for Cairo; no GUI"

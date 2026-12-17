@@ -1,0 +1,11 @@
+id = "font-playwrite-at-guides"
+name = "font-playwrite-at-guides"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-at-guides"]
+
+[defaults]
+note = "Font package (Austrian handwriting font with guides), no executable"

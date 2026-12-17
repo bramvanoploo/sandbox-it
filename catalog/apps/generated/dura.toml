@@ -1,0 +1,11 @@
+id = "dura"
+name = "dura"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dura"]
+
+[defaults]
+note = "Automated Git-commit backups of working directories."

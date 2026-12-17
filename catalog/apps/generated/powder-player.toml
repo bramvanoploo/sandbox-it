@@ -1,0 +1,11 @@
+id = "powder-player"
+name = "powder-player"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["powder-player"]
+
+[defaults]
+note = "Torrent client with streaming playback; needs broad network access"

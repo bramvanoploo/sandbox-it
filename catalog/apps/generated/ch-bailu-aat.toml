@@ -1,0 +1,8 @@
+id = "ch-bailu-aat"
+name = "AAT"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ch.bailu.aat"]

@@ -1,0 +1,11 @@
+id = "cityhash"
+name = "cityhash"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cityhash"]
+
+[defaults]
+note = "Hashing library, no standalone binary"

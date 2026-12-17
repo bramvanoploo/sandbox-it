@@ -1,0 +1,8 @@
+id = "io-github-naikari-naikari"
+name = "Naikari: Eye of Chaos"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.naikari.Naikari"]

@@ -1,0 +1,11 @@
+id = "console-bridge"
+name = "console_bridge"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["console_bridge"]
+
+[defaults]
+note = "ROS logging library, no executable"

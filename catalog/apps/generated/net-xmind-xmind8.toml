@@ -1,0 +1,11 @@
+id = "net-xmind-xmind8"
+name = "XMind 8"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.xmind.XMind8"]
+
+[defaults]
+note = "Mind mapping tool"

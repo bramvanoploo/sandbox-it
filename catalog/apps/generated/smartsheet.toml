@@ -1,0 +1,8 @@
+id = "smartsheet"
+name = "smartsheet"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["smartsheet"]

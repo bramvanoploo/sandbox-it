@@ -1,0 +1,12 @@
+id = "org-kde-kamoso"
+name = "Kamoso"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.kamoso"]
+
+[defaults]
+note = "Webcam photo/video capture"
+extra_allow_write = ["xdg-desktop-por:xdp-desktop"]

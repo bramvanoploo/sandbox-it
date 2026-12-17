@@ -1,0 +1,12 @@
+id = "font-redacted"
+name = "font-redacted"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-redacted"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font-only cask; placeholder font, no executable"

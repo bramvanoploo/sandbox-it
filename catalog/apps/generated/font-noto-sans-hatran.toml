@@ -1,0 +1,11 @@
+id = "font-noto-sans-hatran"
+name = "font-noto-sans-hatran"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-hatran"]
+
+[defaults]
+note = "Font files only; no executable, installed to system font dir."

@@ -1,0 +1,11 @@
+id = "bqlog"
+name = "bqlog"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bqlog"]
+
+[defaults]
+note = "Logging library, not an end-user app"

@@ -1,0 +1,11 @@
+id = "amethyst"
+name = "amethyst"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["amethyst"]
+
+[defaults]
+note = "Tiling window manager; requires accessibility permissions."

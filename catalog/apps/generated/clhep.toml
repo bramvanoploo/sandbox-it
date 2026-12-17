@@ -1,0 +1,11 @@
+id = "clhep"
+name = "clhep"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["clhep"]
+
+[defaults]
+note = "Physics class library, no user interface"

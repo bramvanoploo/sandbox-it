@@ -1,0 +1,8 @@
+id = "orbiton"
+name = "orbiton"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["orbiton"]

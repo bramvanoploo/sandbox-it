@@ -1,0 +1,11 @@
+id = "font-monomakh"
+name = "font-monomakh"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-monomakh"]
+
+[defaults]
+note = "Font cask; installs typeface files into system font directories."

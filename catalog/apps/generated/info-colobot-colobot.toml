@@ -1,0 +1,11 @@
+id = "info-colobot-colobot"
+name = "Colobot"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["info.colobot.Colobot"]
+
+[defaults]
+note = "Game; writes save data to user config dir."

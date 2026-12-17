@@ -1,0 +1,11 @@
+id = "freetex"
+name = "freetex"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["freetex"]
+
+[defaults]
+note = "OCR-style math formula recognition helper"

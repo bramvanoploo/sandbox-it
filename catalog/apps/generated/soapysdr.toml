@@ -1,0 +1,11 @@
+id = "soapysdr"
+name = "soapysdr"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["soapysdr"]
+
+[defaults]
+note = "SDR support library, no GUI"

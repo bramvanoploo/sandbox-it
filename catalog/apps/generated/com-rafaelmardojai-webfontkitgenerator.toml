@@ -1,0 +1,11 @@
+id = "com-rafaelmardojai-webfontkitgenerator"
+name = "Webfont Bundler"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.rafaelmardojai.WebfontKitGenerator"]
+
+[defaults]
+note = "GUI helper to bundle fonts into @font-face kits"

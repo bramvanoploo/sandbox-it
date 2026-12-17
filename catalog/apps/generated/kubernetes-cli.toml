@@ -1,0 +1,11 @@
+id = "kubernetes-cli"
+name = "kubernetes-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kubernetes-cli"]
+
+[defaults]
+note = "kubectl; needs kubeconfig and cluster access"

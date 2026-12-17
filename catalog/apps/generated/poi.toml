@@ -1,0 +1,12 @@
+id = "poi"
+name = "poi"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["poi"]
+
+[defaults]
+extra_allowed_domains = ["dmm.com"]
+note = "Needs DMM game API access"

@@ -1,0 +1,11 @@
+id = "font-rufina"
+name = "font-rufina"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-rufina"]
+
+[defaults]
+note = "Font cask: installs typeface files only, no executable"

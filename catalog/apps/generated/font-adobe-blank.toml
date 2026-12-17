@@ -1,0 +1,11 @@
+id = "font-adobe-blank"
+name = "font-adobe-blank"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-adobe-blank"]
+
+[defaults]
+note = "Blank-glyph test font; no executable"

@@ -1,0 +1,11 @@
+id = "defold-beta"
+name = "defold@beta"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["defold@beta"]
+
+[defaults]
+note = "Game engine editor, beta channel"

@@ -1,0 +1,11 @@
+id = "mecab-ko"
+name = "mecab-ko"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mecab-ko"]
+
+[defaults]
+note = "Korean morphological analyzer CLI"

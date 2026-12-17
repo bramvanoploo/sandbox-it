@@ -1,0 +1,12 @@
+id = "rattler-build"
+name = "rattler-build"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rattler-build"]
+
+[defaults]
+extra_allow_write = ["~/.rattler", "~/.cache/rattler"]
+note = "Caches conda packages and build artifacts"

@@ -1,0 +1,8 @@
+id = "eu-jumplink-learn6502"
+name = "Learn 6502"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["eu.jumplink.Learn6502"]

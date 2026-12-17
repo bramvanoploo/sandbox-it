@@ -1,0 +1,11 @@
+id = "groove-omnidialer"
+name = "groove-omnidialer"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["groove-omnidialer"]
+
+[defaults]
+note = "Outbound sales calling/dialer client."

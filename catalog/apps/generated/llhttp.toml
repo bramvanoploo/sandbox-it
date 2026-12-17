@@ -1,0 +1,11 @@
+id = "llhttp"
+name = "llhttp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["llhttp"]
+
+[defaults]
+note = "HTTP parser library; no standalone GUI."

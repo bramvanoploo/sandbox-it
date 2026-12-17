@@ -1,0 +1,11 @@
+id = "alive2"
+name = "alive2"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["alive2"]
+
+[defaults]
+note = "Verifies LLVM transformations"

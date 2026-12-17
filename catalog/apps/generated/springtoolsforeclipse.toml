@@ -1,0 +1,11 @@
+id = "springtoolsforeclipse"
+name = "springtoolsforeclipse"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["springtoolsforeclipse"]
+
+[defaults]
+note = "Eclipse IDE plugin for Spring Boot tooling"

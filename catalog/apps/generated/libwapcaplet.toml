@@ -1,0 +1,11 @@
+id = "libwapcaplet"
+name = "libwapcaplet"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libwapcaplet"]
+
+[defaults]
+note = "String internment library only."

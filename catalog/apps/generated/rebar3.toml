@@ -1,0 +1,13 @@
+id = "rebar3"
+name = "rebar3"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rebar3"]
+
+[defaults]
+working_dir = "."
+extra_allow_write = ["/root/.cache/rebar3", "/root/.rebar3"]
+note = "Erlang build tool; fetches deps from hex.pm and github."

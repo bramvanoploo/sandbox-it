@@ -1,0 +1,11 @@
+id = "rofs-filtered"
+name = "rofs-filtered"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rofs-filtered"]
+
+[defaults]
+note = "FUSE daemon; requires /dev/fuse access"

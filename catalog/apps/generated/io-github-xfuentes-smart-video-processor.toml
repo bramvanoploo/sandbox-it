@@ -1,0 +1,8 @@
+id = "io-github-xfuentes-smart-video-processor"
+name = "Smart Video Processor"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.xfuentes.smart-video-processor"]

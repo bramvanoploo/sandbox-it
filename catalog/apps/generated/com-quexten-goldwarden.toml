@@ -1,0 +1,8 @@
+id = "com-quexten-goldwarden"
+name = "Goldwarden"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.quexten.Goldwarden"]

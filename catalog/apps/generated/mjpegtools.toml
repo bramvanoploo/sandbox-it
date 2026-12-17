@@ -1,0 +1,8 @@
+id = "mjpegtools"
+name = "mjpegtools"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mjpegtools"]

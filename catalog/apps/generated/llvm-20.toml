@@ -1,0 +1,11 @@
+id = "llvm-20"
+name = "llvm@20"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["llvm@20"]
+
+[defaults]
+note = "LLVM 20 toolchain (clang, lld, opt, llvm-*)"

@@ -1,0 +1,12 @@
+id = "baidupcs-go"
+name = "baidupcs-go"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["baidupcs-go"]
+
+[defaults]
+extra_allowed_domains = ["pan.baidu.com", "d.pcs.baidu.com"]
+note = "Requires Baidu account login/token"

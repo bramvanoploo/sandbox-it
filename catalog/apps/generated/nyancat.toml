@@ -1,0 +1,11 @@
+id = "nyancat"
+name = "nyancat"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nyancat"]
+
+[defaults]
+note = "ANSI animation"

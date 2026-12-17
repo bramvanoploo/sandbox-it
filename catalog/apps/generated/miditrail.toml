@@ -1,0 +1,8 @@
+id = "miditrail"
+name = "miditrail"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["miditrail"]

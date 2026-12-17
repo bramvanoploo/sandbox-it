@@ -1,0 +1,13 @@
+id = "org-mapeditor-tiled"
+name = "Tiled"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.mapeditor.Tiled"]
+
+[defaults]
+working_dir = "/data/projects"
+extra_allow_write = ["/data/projects"]
+note = "2D tile/map editor for game levels"

@@ -1,0 +1,11 @@
+id = "io-github-mideb-digitales-register"
+name = "Digitales Register"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.mideb.digitales_register"]
+
+[defaults]
+note = "Unofficial client for Swiss digital register"

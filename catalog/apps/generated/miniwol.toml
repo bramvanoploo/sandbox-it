@@ -1,0 +1,11 @@
+id = "miniwol"
+name = "miniwol"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["miniwol"]
+
+[defaults]
+note = "Menu bar Wake-on-LAN sender; needs local broadcast UDP."

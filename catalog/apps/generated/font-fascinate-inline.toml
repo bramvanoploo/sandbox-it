@@ -1,0 +1,11 @@
+id = "font-fascinate-inline"
+name = "font-fascinate-inline"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-fascinate-inline"]
+
+[defaults]
+note = "Inline display typeface installed to system font directory"

@@ -1,0 +1,11 @@
+id = "accordance-13"
+name = "accordance@13"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["accordance@13"]
+
+[defaults]
+note = "Pinned older version of Bible study app"

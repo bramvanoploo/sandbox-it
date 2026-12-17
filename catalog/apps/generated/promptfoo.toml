@@ -1,0 +1,11 @@
+id = "promptfoo"
+name = "promptfoo"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["promptfoo"]
+
+[defaults]
+note = "LLM app testing/eval runner"

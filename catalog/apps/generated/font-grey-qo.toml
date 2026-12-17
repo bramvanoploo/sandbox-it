@@ -1,0 +1,12 @@
+id = "font-grey-qo"
+name = "font-grey-qo"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-grey-qo"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs typeface files for GUI apps."

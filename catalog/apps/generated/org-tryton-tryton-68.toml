@@ -1,0 +1,11 @@
+id = "org-tryton-tryton-68"
+name = "Tryton-68"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.tryton.Tryton-68"]
+
+[defaults]
+note = "Tryton ERP desktop client"

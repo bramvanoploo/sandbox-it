@@ -1,0 +1,12 @@
+id = "esphome-device-builder"
+name = "esphome-device-builder"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["esphome-device-builder"]
+
+[defaults]
+extra_allowed_domains = ["esphome.io", "github.com", "objects.githubusercontent.com"]
+note = "Downloads ESPHome firmware/releases; needs serial device access for flashing."

@@ -1,0 +1,11 @@
+id = "font-ms-madi"
+name = "font-ms-madi"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-ms-madi"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable"

@@ -1,0 +1,8 @@
+id = "node-20"
+name = "node@20"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["node@20"]

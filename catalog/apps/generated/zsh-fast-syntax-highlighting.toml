@@ -1,0 +1,11 @@
+id = "zsh-fast-syntax-highlighting"
+name = "zsh-fast-syntax-highlighting"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zsh-fast-syntax-highlighting"]
+
+[defaults]
+note = "Zsh syntax highlighting plugin"

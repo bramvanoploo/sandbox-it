@@ -1,0 +1,12 @@
+id = "com-nordpass-nordpass"
+name = "NordPass Password Manager"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.nordpass.NordPass"]
+
+[defaults]
+extra_allowed_domains = ["nordpass.com"]
+note = "Password manager, needs network sync"

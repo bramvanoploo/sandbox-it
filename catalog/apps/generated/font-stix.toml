@@ -1,0 +1,12 @@
+id = "font-stix"
+name = "font-stix"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-stix"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; scientific/math typefaces, files only."

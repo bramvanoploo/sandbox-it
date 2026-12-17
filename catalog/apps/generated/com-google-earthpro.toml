@@ -1,0 +1,12 @@
+id = "com-google-earthpro"
+name = "Google Earth Pro"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.google.EarthPro"]
+
+[defaults]
+extra_allowed_domains = ["google.com", "gstatic.com", "googleapis.com"]
+note = "3D globe viewer; requires Google network access."

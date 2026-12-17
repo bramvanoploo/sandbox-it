@@ -1,0 +1,12 @@
+id = "org-musicbrainz-picard"
+name = "MusicBrainz Picard"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.musicbrainz.Picard"]
+
+[defaults]
+extra_allowed_domains = ["musicbrainz.org", "archive.org", "cdn.musicbrainz.org"]
+note = "Music tagger; queries MusicBrainz for metadata."

@@ -1,0 +1,8 @@
+id = "io-github-smcameron-space-nerds-in-space"
+name = "Space Nerds in Space"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.smcameron.space-nerds-in-space"]

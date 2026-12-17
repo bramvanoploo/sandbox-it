@@ -1,0 +1,11 @@
+id = "fetch"
+name = "fetch"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fetch"]
+
+[defaults]
+extra_allowed_domains = ["github.com", "api.github.com", "objects.githubusercontent.com", "raw.githubusercontent.com"]

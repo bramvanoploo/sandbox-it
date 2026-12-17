@@ -1,0 +1,8 @@
+id = "scryer-prolog"
+name = "scryer-prolog"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["scryer-prolog"]

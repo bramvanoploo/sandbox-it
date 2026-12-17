@@ -1,0 +1,11 @@
+id = "io-github-mki1967-mki3dgame"
+name = "MKI3D Game"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.mki1967.mki3dgame"]
+
+[defaults]
+note = "OpenGL game; needs GPU/3D acceleration"

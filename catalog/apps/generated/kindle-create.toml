@@ -1,0 +1,8 @@
+id = "kindle-create"
+name = "kindle-create"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["kindle-create"]

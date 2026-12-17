@@ -1,0 +1,11 @@
+id = "opencv"
+name = "opencv"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["opencv"]
+
+[defaults]
+note = "Computer vision library; no GUI"

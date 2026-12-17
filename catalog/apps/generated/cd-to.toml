@@ -1,0 +1,8 @@
+id = "cd-to"
+name = "cd-to"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cd-to"]

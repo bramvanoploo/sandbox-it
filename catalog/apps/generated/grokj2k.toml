@@ -1,0 +1,8 @@
+id = "grokj2k"
+name = "grokj2k"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["grokj2k"]

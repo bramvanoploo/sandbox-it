@@ -1,0 +1,11 @@
+id = "io-github-antimicrox-antimicrox"
+name = "AntiMicroX"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.antimicrox.antimicrox"]
+
+[defaults]
+note = "Gamepad mapping tool"

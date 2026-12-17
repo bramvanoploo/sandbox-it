@@ -1,0 +1,11 @@
+id = "carbon-copy-cloner"
+name = "carbon-copy-cloner"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["carbon-copy-cloner"]
+
+[defaults]
+note = "Requires raw disk access; use with care."

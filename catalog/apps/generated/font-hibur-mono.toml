@@ -1,0 +1,12 @@
+id = "font-hibur-mono"
+name = "font-hibur-mono"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-hibur-mono"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Monospaced font installed to user font directory"

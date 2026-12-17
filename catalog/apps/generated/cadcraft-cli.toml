@@ -1,0 +1,11 @@
+id = "cadcraft-cli"
+name = "cadcraft-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cadcraft-cli"]
+
+[defaults]
+note = "Headless CLI plus MCP server for drawing inspection/conversion."

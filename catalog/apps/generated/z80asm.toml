@@ -1,0 +1,8 @@
+id = "z80asm"
+name = "z80asm"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["z80asm"]

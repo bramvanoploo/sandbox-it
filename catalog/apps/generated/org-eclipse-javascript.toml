@@ -1,0 +1,11 @@
+id = "org-eclipse-javascript"
+name = "Javascript"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.eclipse.Javascript"]
+
+[defaults]
+note = "Flathub extension package; likely a GTK theme, not a standalone app"

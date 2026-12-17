@@ -1,0 +1,11 @@
+id = "font-kdam-thmor-pro"
+name = "font-kdam-thmor-pro"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-kdam-thmor-pro"]
+
+[defaults]
+note = "Font package (Khmer/Latin); no executable"

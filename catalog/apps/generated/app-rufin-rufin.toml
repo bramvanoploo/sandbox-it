@@ -1,0 +1,8 @@
+id = "app-rufin-rufin"
+name = "Rufin"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.rufin.rufin"]

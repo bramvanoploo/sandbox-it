@@ -1,0 +1,8 @@
+id = "gti"
+name = "gti"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gti"]

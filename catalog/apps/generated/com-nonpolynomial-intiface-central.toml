@@ -1,0 +1,11 @@
+id = "com-nonpolynomial-intiface-central"
+name = "Intiface Central"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.nonpolynomial.intiface_central"]
+
+[defaults]
+note = "Haptic device frontend; needs USB/hardware access"

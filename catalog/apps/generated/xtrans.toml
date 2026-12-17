@@ -1,0 +1,11 @@
+id = "xtrans"
+name = "xtrans"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xtrans"]
+
+[defaults]
+note = "X.Org transport shared library; no runnable binary"

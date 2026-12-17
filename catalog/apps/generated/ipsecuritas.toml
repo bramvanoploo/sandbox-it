@@ -1,0 +1,11 @@
+id = "ipsecuritas"
+name = "ipsecuritas"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ipsecuritas"]
+
+[defaults]
+note = "IPSec VPN client; requires tunnel/daemon privileges"

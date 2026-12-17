@@ -1,0 +1,8 @@
+id = "com-warlordsoftwares-pdf-30-in-1"
+name = "PDF 30-in-1"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.warlordsoftwares.pdf-30-in-1"]

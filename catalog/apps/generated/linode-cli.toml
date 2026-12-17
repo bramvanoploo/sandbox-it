@@ -1,0 +1,11 @@
+id = "linode-cli"
+name = "linode-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["linode-cli"]
+
+[defaults]
+extra_allowed_domains = ["api.linode.com"]

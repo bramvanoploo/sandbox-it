@@ -1,0 +1,11 @@
+id = "navidrome"
+name = "navidrome"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["navidrome"]
+
+[defaults]
+note = "Subsonic-compatible music server daemon."

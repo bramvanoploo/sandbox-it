@@ -1,0 +1,11 @@
+id = "font-bpmf-iansui"
+name = "font-bpmf-iansui"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-bpmf-iansui"]
+
+[defaults]
+note = "Font files only, no executable"

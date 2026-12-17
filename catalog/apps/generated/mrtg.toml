@@ -1,0 +1,11 @@
+id = "mrtg"
+name = "mrtg"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mrtg"]
+
+[defaults]
+note = "Runs as polling daemon, generates RRD graphs"

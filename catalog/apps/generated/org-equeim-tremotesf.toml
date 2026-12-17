@@ -1,0 +1,11 @@
+id = "org-equeim-tremotesf"
+name = "Tremotesf"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.equeim.Tremotesf"]
+
+[defaults]
+note = "Remote GUI; needs reachable Transmission daemon"

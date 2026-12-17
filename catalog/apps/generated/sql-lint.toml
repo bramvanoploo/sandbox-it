@@ -1,0 +1,11 @@
+id = "sql-lint"
+name = "sql-lint"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sql-lint"]
+
+[defaults]
+note = "Needs a live database connection to report errors"

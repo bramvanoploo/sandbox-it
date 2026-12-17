@@ -1,0 +1,11 @@
+id = "oclgrind"
+name = "oclgrind"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["oclgrind"]
+
+[defaults]
+note = "OpenCL simulator/debugger CLI"

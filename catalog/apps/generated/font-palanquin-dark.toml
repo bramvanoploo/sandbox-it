@@ -1,0 +1,11 @@
+id = "font-palanquin-dark"
+name = "font-palanquin-dark"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-palanquin-dark"]
+
+[defaults]
+note = "Font files installed to the system font directory"

@@ -1,0 +1,11 @@
+id = "pcsc-lite"
+name = "pcsc-lite"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pcsc-lite"]
+
+[defaults]
+note = "Runs pcscd smart card daemon; may need /run/pcscd and smart card reader access."

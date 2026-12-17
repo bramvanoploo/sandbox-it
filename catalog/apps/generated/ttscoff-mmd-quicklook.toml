@@ -1,0 +1,8 @@
+id = "ttscoff-mmd-quicklook"
+name = "ttscoff-mmd-quicklook"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ttscoff-mmd-quicklook"]

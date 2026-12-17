@@ -1,0 +1,11 @@
+id = "kube-ps1"
+name = "kube-ps1"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kube-ps1"]
+
+[defaults]
+note = "Shell prompt helper sourced into bash/zsh."

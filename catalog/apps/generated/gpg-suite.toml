@@ -1,0 +1,11 @@
+id = "gpg-suite"
+name = "gpg-suite"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gpg-suite"]
+
+[defaults]
+extra_allow_write = ["~/.gnupg"]

@@ -1,0 +1,13 @@
+id = "spago"
+name = "spago"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["spago"]
+
+[defaults]
+working_dir = "."
+extra_allow_write = ["./.spago", "./.output"]
+note = "PureScript build tool; writes build artifacts locally."

@@ -1,0 +1,11 @@
+id = "font-bungee-spice"
+name = "font-bungee-spice"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-bungee-spice"]
+
+[defaults]
+note = "Font files installed to system font directory"

@@ -1,0 +1,11 @@
+id = "tfprovidercheck"
+name = "tfprovidercheck"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tfprovidercheck"]
+
+[defaults]
+note = "Blocks execution of malicious Terraform providers."

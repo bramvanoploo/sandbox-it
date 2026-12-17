@@ -1,0 +1,11 @@
+id = "eu-skribisto-skribisto"
+name = "Skribisto"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["eu.skribisto.skribisto"]
+
+[defaults]
+note = "Novel writing/planning suite"

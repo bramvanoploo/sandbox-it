@@ -1,0 +1,11 @@
+id = "libreoffice-still-language-pack"
+name = "libreoffice-still-language-pack"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["libreoffice-still-language-pack"]
+
+[defaults]
+note = "Language pack for LibreOffice Still; no standalone GUI"

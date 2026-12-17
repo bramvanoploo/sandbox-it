@@ -1,0 +1,8 @@
+id = "valhalla-supermassive"
+name = "valhalla-supermassive"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["valhalla-supermassive"]

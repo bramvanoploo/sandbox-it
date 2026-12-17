@@ -1,0 +1,11 @@
+id = "fontstand"
+name = "fontstand"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["fontstand"]
+
+[defaults]
+note = "Web-based font discovery/rental platform"

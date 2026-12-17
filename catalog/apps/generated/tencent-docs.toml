@@ -1,0 +1,11 @@
+id = "tencent-docs"
+name = "tencent-docs"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tencent-docs"]
+
+[defaults]
+note = "Web-based office document editor client"

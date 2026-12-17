@@ -1,0 +1,12 @@
+id = "com-irccloud-desktop"
+name = "desktop"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.irccloud.desktop"]
+
+[defaults]
+extra_allowed_domains = ["irc.cloud"]
+note = "IRC client"

@@ -1,0 +1,8 @@
+id = "io-github-pastthepixels-infiniteshooter"
+name = "InfiniteShooter"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.pastthepixels.InfiniteShooter"]

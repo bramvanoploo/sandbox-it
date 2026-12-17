@@ -1,0 +1,11 @@
+id = "retro-virtual-machine"
+name = "retro-virtual-machine"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["retro-virtual-machine"]
+
+[defaults]
+note = "ZX Spectrum / Amstrad CPC emulator"

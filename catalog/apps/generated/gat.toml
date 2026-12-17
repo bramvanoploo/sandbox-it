@@ -1,0 +1,8 @@
+id = "gat"
+name = "gat"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gat"]

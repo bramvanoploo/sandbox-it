@@ -1,0 +1,11 @@
+id = "org-fcast-sender"
+name = "FCast Sender"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.fcast.Sender"]
+
+[defaults]
+note = "Casts multimedia to FCast receivers on local network"

@@ -1,0 +1,8 @@
+id = "glci"
+name = "glci"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["glci"]

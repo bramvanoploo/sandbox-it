@@ -1,0 +1,11 @@
+id = "icestudio"
+name = "icestudio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["icestudio"]
+
+[defaults]
+note = "Visual FPGA board editor"

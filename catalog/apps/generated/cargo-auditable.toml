@@ -1,0 +1,13 @@
+id = "cargo-auditable"
+name = "cargo-auditable"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cargo-auditable"]
+
+[defaults]
+extra_allow_write = ["~/.cargo/bin", "~/.cargo/registry", "~/.cargo/git"]
+extra_allowed_domains = ["crates.io", "index.crates.io", "static.crates.io", "github.com", "objects.githubusercontent.com"]
+note = "Cargo subcommand; builds Rust binaries with audit metadata."

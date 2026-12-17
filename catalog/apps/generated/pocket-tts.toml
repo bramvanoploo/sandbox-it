@@ -1,0 +1,11 @@
+id = "pocket-tts"
+name = "pocket-tts"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pocket-tts"]
+
+[defaults]
+note = "CPU text-to-speech synthesis; outputs audio files."

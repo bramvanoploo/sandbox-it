@@ -1,0 +1,11 @@
+id = "cuba"
+name = "cuba"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cuba"]
+
+[defaults]
+note = "Numerical integration library, no standalone binary"

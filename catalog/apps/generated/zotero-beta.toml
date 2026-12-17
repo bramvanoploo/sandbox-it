@@ -1,0 +1,11 @@
+id = "zotero-beta"
+name = "zotero@beta"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["zotero@beta"]
+
+[defaults]
+note = "Reference manager; needs network access to sync with Zotero API."

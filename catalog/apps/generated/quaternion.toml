@@ -1,0 +1,8 @@
+id = "quaternion"
+name = "quaternion"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["quaternion"]

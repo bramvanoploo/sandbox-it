@@ -1,0 +1,12 @@
+id = "com-visualstudio-code-oss"
+name = "Code - OSS"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.visualstudio.code-oss"]
+
+[defaults]
+working_dir = "~/projects"
+extra_allow_write = ["~/.config/Code - OSS"]

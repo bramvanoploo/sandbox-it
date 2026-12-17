@@ -1,0 +1,8 @@
+id = "intellij-idea-ce"
+name = "intellij-idea-ce"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["intellij-idea-ce"]

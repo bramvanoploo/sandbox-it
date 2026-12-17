@@ -1,0 +1,12 @@
+id = "zeitgeist"
+name = "zeitgeist"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["zeitgeist"]
+
+[defaults]
+extra_allowed_domains = ["vercel.com", "api.vercel.com"]
+note = "Menu bar monitor for Vercel deployments"

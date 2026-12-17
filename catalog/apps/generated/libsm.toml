@@ -1,0 +1,11 @@
+id = "libsm"
+name = "libsm"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libsm"]
+
+[defaults]
+note = "X.Org session management library"

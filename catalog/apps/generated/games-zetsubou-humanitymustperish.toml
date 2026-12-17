@@ -1,0 +1,11 @@
+id = "games-zetsubou-humanitymustperish"
+name = "Humanity Must Perish"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["games.zetsubou.HumanityMustPerish"]
+
+[defaults]
+note = "Visual novel; no dedicated game category."

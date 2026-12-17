@@ -1,0 +1,11 @@
+id = "libcoap"
+name = "libcoap"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libcoap"]
+
+[defaults]
+note = "CoAP protocol library for constrained devices"

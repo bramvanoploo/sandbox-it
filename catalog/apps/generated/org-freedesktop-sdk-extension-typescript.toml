@@ -1,0 +1,11 @@
+id = "org-freedesktop-sdk-extension-typescript"
+name = "TypeScript"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.typescript"]
+
+[defaults]
+note = "tsc compiler and tooling"

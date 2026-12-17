@@ -1,0 +1,11 @@
+id = "font-noto-sans-nabataean"
+name = "font-noto-sans-nabataean"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-nabataean"]
+
+[defaults]
+note = "Font files only; no executable."

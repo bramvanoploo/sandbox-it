@@ -1,0 +1,8 @@
+id = "font-playwrite-dk-uloopet-guides"
+name = "font-playwrite-dk-uloopet-guides"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-dk-uloopet-guides"]

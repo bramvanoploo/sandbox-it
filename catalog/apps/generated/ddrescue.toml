@@ -1,0 +1,11 @@
+id = "ddrescue"
+name = "ddrescue"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ddrescue"]
+
+[defaults]
+note = "Requires raw block device read/write access"

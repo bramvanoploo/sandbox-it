@@ -1,0 +1,11 @@
+id = "scrcpy"
+name = "scrcpy"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["scrcpy"]
+
+[defaults]
+note = "Mirrors/controls Android via adb; needs a connected device"

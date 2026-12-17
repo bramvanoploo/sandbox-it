@@ -1,0 +1,11 @@
+id = "porting-kit"
+name = "porting-kit"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["porting-kit"]
+
+[defaults]
+note = "Wine-based Windows app/game launcher"

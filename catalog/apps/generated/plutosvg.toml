@@ -1,0 +1,11 @@
+id = "plutosvg"
+name = "plutosvg"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["plutosvg"]
+
+[defaults]
+note = "C SVG rendering library; no GUI"

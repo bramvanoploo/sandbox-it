@@ -1,0 +1,8 @@
+id = "firebase-admin"
+name = "firebase-admin"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["firebase-admin"]

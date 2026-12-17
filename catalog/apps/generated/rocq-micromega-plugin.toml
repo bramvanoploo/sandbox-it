@@ -1,0 +1,11 @@
+id = "rocq-micromega-plugin"
+name = "rocq-micromega-plugin"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rocq-micromega-plugin"]
+
+[defaults]
+note = "Rocq plugin library, used from rocq toploop"

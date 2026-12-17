@@ -1,0 +1,11 @@
+id = "io-github-rinigus-puremaps"
+name = "Pure Maps"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.rinigus.PureMaps"]
+
+[defaults]
+note = "Maps/navigation GUI client; needs network access for tiles and routing."

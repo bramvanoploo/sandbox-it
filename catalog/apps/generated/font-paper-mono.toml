@@ -1,0 +1,11 @@
+id = "font-paper-mono"
+name = "font-paper-mono"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-paper-mono"]
+
+[defaults]
+note = "Variable monospaced font installed to the system font directory"

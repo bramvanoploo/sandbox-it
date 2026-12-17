@@ -1,0 +1,11 @@
+id = "font-noto-serif-balinese"
+name = "font-noto-serif-balinese"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-serif-balinese"]
+
+[defaults]
+note = "Font cask: Noto Serif typeface files, no executable"

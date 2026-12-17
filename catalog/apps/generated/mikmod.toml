@@ -1,0 +1,8 @@
+id = "mikmod"
+name = "mikmod"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mikmod"]

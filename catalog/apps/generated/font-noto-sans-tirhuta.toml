@@ -1,0 +1,11 @@
+id = "font-noto-sans-tirhuta"
+name = "font-noto-sans-tirhuta"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-tirhuta"]
+
+[defaults]
+note = "Font files only; no executable"

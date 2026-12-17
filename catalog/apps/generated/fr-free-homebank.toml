@@ -1,0 +1,11 @@
+id = "fr-free-homebank"
+name = "HomeBank"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["fr.free.Homebank"]
+
+[defaults]
+note = "Personal finance/accounting manager"

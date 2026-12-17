@@ -1,0 +1,11 @@
+id = "font-tirra"
+name = "font-tirra"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tirra"]
+
+[defaults]
+note = "Font package (Tifinagh/Latin typeface)"

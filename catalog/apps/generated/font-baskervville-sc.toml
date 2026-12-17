@@ -1,0 +1,12 @@
+id = "font-baskervville-sc"
+name = "font-baskervville-sc"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-baskervville-sc"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs typeface files into user font directory."

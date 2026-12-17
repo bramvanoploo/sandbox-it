@@ -1,0 +1,12 @@
+id = "chatterino"
+name = "chatterino"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["chatterino"]
+
+[defaults]
+extra_allowed_domains = ["twitch.tv"]
+note = "Twitch IRC chat client; needs network access to Twitch"

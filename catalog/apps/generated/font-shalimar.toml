@@ -1,0 +1,11 @@
+id = "font-shalimar"
+name = "font-shalimar"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-shalimar"]
+
+[defaults]
+note = "Font cask; installs typeface files system-wide"

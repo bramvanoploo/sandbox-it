@@ -1,0 +1,11 @@
+id = "audiogridder-server"
+name = "audiogridder-server"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["audiogridder-server"]
+
+[defaults]
+note = "DSP server process for AudioGridder plugins"

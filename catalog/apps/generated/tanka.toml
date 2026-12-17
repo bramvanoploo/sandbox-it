@@ -1,0 +1,11 @@
+id = "tanka"
+name = "tanka"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tanka"]
+
+[defaults]
+note = "Jsonnet-based Kubernetes config tooling"

@@ -1,0 +1,11 @@
+id = "font-iming"
+name = "font-iming"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-iming"]
+
+[defaults]
+note = "CJK Ming-style font files only; no executable."

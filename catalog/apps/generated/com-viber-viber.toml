@@ -1,0 +1,11 @@
+id = "com-viber-viber"
+name = "Viber"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.viber.Viber"]
+
+[defaults]
+extra_allowed_domains = ["viber.com", "discord.com", "rakuten.co.jp", "viberonline.com"]

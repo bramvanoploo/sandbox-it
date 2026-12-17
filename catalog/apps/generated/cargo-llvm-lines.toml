@@ -1,0 +1,8 @@
+id = "cargo-llvm-lines"
+name = "cargo-llvm-lines"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cargo-llvm-lines"]

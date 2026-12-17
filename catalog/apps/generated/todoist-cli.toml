@@ -1,0 +1,11 @@
+id = "todoist-cli"
+name = "todoist-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["todoist-cli"]
+
+[defaults]
+extra_allowed_domains = ["todoist.com", "api.todoist.com"]

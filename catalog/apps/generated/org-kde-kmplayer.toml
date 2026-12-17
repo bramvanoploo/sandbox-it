@@ -1,0 +1,11 @@
+id = "org-kde-kmplayer"
+name = "KMPlayer"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.kmplayer"]
+
+[defaults]
+note = "Frontend for mplayer binary"

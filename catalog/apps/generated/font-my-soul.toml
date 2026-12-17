@@ -1,0 +1,11 @@
+id = "font-my-soul"
+name = "font-my-soul"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-my-soul"]
+
+[defaults]
+note = "Font package; no executable, installed to user font directory"

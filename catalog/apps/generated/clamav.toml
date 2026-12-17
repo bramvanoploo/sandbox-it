@@ -1,0 +1,12 @@
+id = "clamav"
+name = "clamav"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["clamav"]
+
+[defaults]
+extra_allow_write = ["/usr/local/var/lib/clamav", "/usr/local/etc/clamav", "/tmp"]
+note = "Includes freshclam/clamd daemons; needs write access to virus definition DB."

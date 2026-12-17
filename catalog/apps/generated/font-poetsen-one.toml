@@ -1,0 +1,11 @@
+id = "font-poetsen-one"
+name = "font-poetsen-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-poetsen-one"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]

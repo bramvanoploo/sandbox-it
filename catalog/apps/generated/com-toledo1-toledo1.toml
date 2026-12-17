@@ -1,0 +1,8 @@
+id = "com-toledo1-toledo1"
+name = "Toledo1"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.toledo1.Toledo1"]

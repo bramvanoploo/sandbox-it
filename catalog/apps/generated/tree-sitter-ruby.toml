@@ -1,0 +1,8 @@
+id = "tree-sitter-ruby"
+name = "tree-sitter-ruby"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tree-sitter-ruby"]

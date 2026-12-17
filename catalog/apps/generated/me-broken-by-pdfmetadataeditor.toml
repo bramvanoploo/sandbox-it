@@ -1,0 +1,11 @@
+id = "me-broken-by-pdfmetadataeditor"
+name = "Pdf Metadata Editor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["me.broken_by.PdfMetadataEditor"]
+
+[defaults]
+note = "Edits PDF metadata fields"

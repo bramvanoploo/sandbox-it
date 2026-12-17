@@ -1,0 +1,11 @@
+id = "qlgradle"
+name = "qlgradle"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qlgradle"]
+
+[defaults]
+note = "Quick Look generator plugin for gradle files"

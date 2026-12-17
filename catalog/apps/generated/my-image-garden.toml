@@ -1,0 +1,8 @@
+id = "my-image-garden"
+name = "my-image-garden"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["my-image-garden"]

@@ -1,0 +1,11 @@
+id = "insta360-link-controller"
+name = "insta360-link-controller"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["insta360-link-controller"]
+
+[defaults]
+note = "Controls Insta360 webcam over USB"

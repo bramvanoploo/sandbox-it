@@ -1,0 +1,8 @@
+id = "org-gnome-robots"
+name = "Robots"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.Robots"]

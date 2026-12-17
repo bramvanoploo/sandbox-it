@@ -1,0 +1,12 @@
+id = "mariadb"
+name = "mariadb"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mariadb"]
+
+[defaults]
+extra_allow_write = ["/opt/homebrew/var/mysql"]
+note = "Database server daemon"

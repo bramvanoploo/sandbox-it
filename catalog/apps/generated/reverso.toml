@@ -1,0 +1,12 @@
+id = "reverso"
+name = "reverso"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["reverso"]
+
+[defaults]
+extra_allowed_domains = ["context.reverso.net", "dict.reverso.net"]
+note = "Translation lookups need network access"

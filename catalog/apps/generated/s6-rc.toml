@@ -1,0 +1,11 @@
+id = "s6-rc"
+name = "s6-rc"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["s6-rc"]
+
+[defaults]
+note = "Service manager for s6 supervision suite"

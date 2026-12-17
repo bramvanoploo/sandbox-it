@@ -1,0 +1,11 @@
+id = "datadog-agent"
+name = "datadog-agent"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["datadog-agent"]
+
+[defaults]
+note = "Runs as a system daemon; needs elevated privileges and network access to Datadog."

@@ -1,0 +1,8 @@
+id = "gurk"
+name = "gurk"
+category = "productivity-chat"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["gurk"]

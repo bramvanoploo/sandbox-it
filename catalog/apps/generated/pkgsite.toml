@@ -1,0 +1,11 @@
+id = "pkgsite"
+name = "pkgsite"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pkgsite"]
+
+[defaults]
+note = "Serves Go package documentation over HTTP on localhost"

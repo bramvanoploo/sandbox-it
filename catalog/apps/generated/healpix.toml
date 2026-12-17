@@ -1,0 +1,8 @@
+id = "healpix"
+name = "healpix"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["healpix"]

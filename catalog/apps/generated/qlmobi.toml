@@ -1,0 +1,11 @@
+id = "qlmobi"
+name = "qlmobi"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qlmobi"]
+
+[defaults]
+note = "Quick Look generator plugin for Kindle ebook formats"

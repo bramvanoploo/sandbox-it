@@ -1,0 +1,8 @@
+id = "qdl"
+name = "qdl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qdl"]

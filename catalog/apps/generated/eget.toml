@@ -1,0 +1,11 @@
+id = "eget"
+name = "eget"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["eget"]
+
+[defaults]
+extra_allowed_domains = ["github.com", "objects.githubusercontent.com"]

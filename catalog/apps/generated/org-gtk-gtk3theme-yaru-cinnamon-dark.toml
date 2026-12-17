@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-yaru-cinnamon-dark"
+name = "Yaru-Cinnamon-dark GTK theme"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Yaru-Cinnamon-dark"]
+
+[defaults]
+note = "GTK theme package; no runnable app"

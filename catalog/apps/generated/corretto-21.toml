@@ -1,0 +1,11 @@
+id = "corretto-21"
+name = "corretto@21"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["corretto@21"]
+
+[defaults]
+note = "Amazon OpenJDK 21 distribution"

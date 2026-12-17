@@ -1,0 +1,11 @@
+id = "sugarjar"
+name = "sugarjar"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sugarjar"]
+
+[defaults]
+note = "GUI helper for Git/GitHub workflows"

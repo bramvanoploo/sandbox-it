@@ -1,0 +1,8 @@
+id = "logseq-og"
+name = "logseq-og"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["logseq-og"]

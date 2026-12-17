@@ -1,0 +1,11 @@
+id = "lbry"
+name = "lbry"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["lbry"]
+
+[defaults]
+note = "Media client; requires outbound network access"

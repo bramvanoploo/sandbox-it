@@ -1,0 +1,11 @@
+id = "mindroom"
+name = "mindroom"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mindroom"]
+
+[defaults]
+note = "Self-hosted multi-agent stack; needs local server endpoint configured."

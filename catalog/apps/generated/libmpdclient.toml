@@ -1,0 +1,11 @@
+id = "libmpdclient"
+name = "libmpdclient"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmpdclient"]
+
+[defaults]
+note = "MPD client library for C/C++/Objective-C; no executable"

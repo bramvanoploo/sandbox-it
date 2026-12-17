@@ -1,0 +1,8 @@
+id = "cloudflare-cli4"
+name = "cloudflare-cli4"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cloudflare-cli4"]

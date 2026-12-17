@@ -1,0 +1,11 @@
+id = "json-spirit"
+name = "json_spirit"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["json_spirit"]
+
+[defaults]
+note = "C++ JSON parser/generator library"

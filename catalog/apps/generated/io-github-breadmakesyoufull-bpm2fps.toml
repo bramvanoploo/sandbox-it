@@ -1,0 +1,11 @@
+id = "io-github-breadmakesyoufull-bpm2fps"
+name = "bpm2fps"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.breadmakesyoufull.bpm2fps"]
+
+[defaults]
+note = "BPM-to-frames timing helper for animation"

@@ -1,0 +1,11 @@
+id = "net-veloren-veloren"
+name = "Veloren"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.veloren.veloren"]
+
+[defaults]
+note = "Multiplayer voxel RPG game"

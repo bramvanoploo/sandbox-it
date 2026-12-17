@@ -1,0 +1,8 @@
+id = "feedflow"
+name = "feedflow"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["feedflow"]

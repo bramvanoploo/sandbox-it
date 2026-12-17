@@ -1,0 +1,11 @@
+id = "font-iosevka-ss04"
+name = "font-iosevka-ss04"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-iosevka-ss04"]
+
+[defaults]
+note = "Monospaced coding font (Menlo letterforms); no runtime needs."

@@ -1,0 +1,11 @@
+id = "libabigail"
+name = "libabigail"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libabigail"]
+
+[defaults]
+note = "ABI analysis library plus abidw/abidiff CLI tools"

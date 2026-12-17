@@ -1,0 +1,11 @@
+id = "de-ifw-dresden-nagstamon"
+name = "nagstamon"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.ifw_dresden.nagstamon"]
+
+[defaults]
+note = "Tray notifier for Nagios/Icinga/Zabbix monitoring servers"

@@ -1,0 +1,8 @@
+id = "pokemon-tcg-live"
+name = "pokemon-tcg-live"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pokemon-tcg-live"]

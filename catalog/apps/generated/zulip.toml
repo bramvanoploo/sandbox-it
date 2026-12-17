@@ -1,0 +1,11 @@
+id = "zulip"
+name = "zulip"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["zulip"]
+
+[defaults]
+note = "Team chat client; needs network access to the Zulip server instance."

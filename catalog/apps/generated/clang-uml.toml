@@ -1,0 +1,8 @@
+id = "clang-uml"
+name = "clang-uml"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["clang-uml"]

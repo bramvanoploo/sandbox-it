@@ -1,0 +1,11 @@
+id = "picoscope"
+name = "picoscope"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["picoscope"]
+
+[defaults]
+note = "Requires PicoScope hardware and vendor drivers"

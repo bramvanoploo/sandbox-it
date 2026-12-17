@@ -1,0 +1,11 @@
+id = "font-roboto-flex"
+name = "font-roboto-flex"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-roboto-flex"]
+
+[defaults]
+note = "Font files only; installs to ~/Library/Fonts"

@@ -1,0 +1,11 @@
+id = "org-radare-iaito"
+name = "Iaito"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.radare.iaito"]
+
+[defaults]
+note = "Reverse-engineering/binary analysis GUI front-end for radare2"

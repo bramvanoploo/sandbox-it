@@ -1,0 +1,12 @@
+id = "font-maple-mono"
+name = "font-maple-mono"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-maple-mono"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Monospaced coding font cask; installs into ~/Library/Fonts"

@@ -1,0 +1,11 @@
+id = "vibeproxy"
+name = "vibeproxy"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vibeproxy"]
+
+[defaults]
+note = "Menu bar proxy for AI subscription auth; may need local port access."

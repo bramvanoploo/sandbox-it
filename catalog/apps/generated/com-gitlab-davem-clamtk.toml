@@ -1,0 +1,8 @@
+id = "com-gitlab-davem-clamtk"
+name = "ClamTk"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.gitlab.davem.ClamTk"]

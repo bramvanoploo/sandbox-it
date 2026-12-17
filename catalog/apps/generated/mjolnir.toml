@@ -1,0 +1,11 @@
+id = "mjolnir"
+name = "mjolnir"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mjolnir"]
+
+[defaults]
+note = "Keyboard-driven automation/window helper; needs accessibility permissions."

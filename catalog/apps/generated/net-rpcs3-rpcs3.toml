@@ -1,0 +1,12 @@
+id = "net-rpcs3-rpcs3"
+name = "RPCS3"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.rpcs3.RPCS3"]
+
+[defaults]
+extra_allow_write = ["~/.config/rpcs3", "~/RPCS3"]
+note = "PS3 emulator; needs GPU access"

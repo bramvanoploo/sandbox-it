@@ -1,0 +1,8 @@
+id = "auto-claude"
+name = "auto-claude"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["auto-claude"]

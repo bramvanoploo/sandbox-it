@@ -1,0 +1,11 @@
+id = "font-road-rage"
+name = "font-road-rage"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-road-rage"]
+
+[defaults]
+note = "Font files only; installs to ~/Library/Fonts"

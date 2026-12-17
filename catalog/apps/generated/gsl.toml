@@ -1,0 +1,11 @@
+id = "gsl"
+name = "gsl"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gsl"]
+
+[defaults]
+note = "Numerical C/C++ library; headers and shared objects only."

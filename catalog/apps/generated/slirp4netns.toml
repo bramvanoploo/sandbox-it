@@ -1,0 +1,8 @@
+id = "slirp4netns"
+name = "slirp4netns"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["slirp4netns"]

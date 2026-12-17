@@ -1,0 +1,12 @@
+id = "font-cossette-texte"
+name = "font-cossette-texte"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-cossette-texte"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs typeface files only."

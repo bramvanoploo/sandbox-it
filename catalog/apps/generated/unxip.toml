@@ -1,0 +1,8 @@
+id = "unxip"
+name = "unxip"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["unxip"]

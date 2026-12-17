@@ -1,0 +1,11 @@
+id = "io-github-tofudd-lanchat-terminal"
+name = "terminal"
+category = "productivity-chat"
+app_type = "tui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.tofudd.lanchat.terminal"]
+
+[defaults]
+note = "terminal-based LAN chat"

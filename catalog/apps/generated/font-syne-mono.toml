@@ -1,0 +1,8 @@
+id = "font-syne-mono"
+name = "font-syne-mono"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-syne-mono"]

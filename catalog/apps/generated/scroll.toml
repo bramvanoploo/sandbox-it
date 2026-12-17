@@ -1,0 +1,8 @@
+id = "scroll"
+name = "scroll"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["scroll"]

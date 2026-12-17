@@ -1,0 +1,12 @@
+id = "font-basic"
+name = "font-basic"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-basic"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs typeface files into user font directory."

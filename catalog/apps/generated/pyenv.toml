@@ -1,0 +1,12 @@
+id = "pyenv"
+name = "pyenv"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pyenv"]
+
+[defaults]
+extra_allow_write = ["~/.pyenv"]
+note = "Manages Python versions under ~/.pyenv"

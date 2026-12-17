@@ -1,0 +1,11 @@
+id = "font-tilt-neon"
+name = "font-tilt-neon"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tilt-neon"]
+
+[defaults]
+note = "Font-only cask; no executable, installs typeface files"

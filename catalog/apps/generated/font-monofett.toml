@@ -1,0 +1,11 @@
+id = "font-monofett"
+name = "font-monofett"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-monofett"]
+
+[defaults]
+note = "Font cask; installs typeface files into system font directories."

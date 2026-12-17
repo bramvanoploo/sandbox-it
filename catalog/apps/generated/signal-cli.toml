@@ -1,0 +1,11 @@
+id = "signal-cli"
+name = "signal-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["signal-cli"]
+
+[defaults]
+note = "Signal messaging CLI; needs network access to Signal servers."

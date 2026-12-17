@@ -1,0 +1,11 @@
+id = "roonbridge"
+name = "roonbridge"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["roonbridge"]
+
+[defaults]
+note = "Runs as a network audio extender service."

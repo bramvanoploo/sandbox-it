@@ -1,0 +1,11 @@
+id = "rbenv-default-gems"
+name = "rbenv-default-gems"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rbenv-default-gems"]
+
+[defaults]
+note = "rbenv plugin auto-installing default gems"

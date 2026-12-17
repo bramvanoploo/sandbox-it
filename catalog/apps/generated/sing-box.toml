@@ -1,0 +1,11 @@
+id = "sing-box"
+name = "sing-box"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sing-box"]
+
+[defaults]
+note = "Runs as a proxy daemon; needs a config file."

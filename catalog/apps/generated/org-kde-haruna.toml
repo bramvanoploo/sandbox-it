@@ -1,0 +1,11 @@
+id = "org-kde-haruna"
+name = "Haruna"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.haruna"]
+
+[defaults]
+note = "KDE media player (video playback)"

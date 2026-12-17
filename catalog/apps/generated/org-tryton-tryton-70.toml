@@ -1,0 +1,8 @@
+id = "org-tryton-tryton-70"
+name = "Tryton 7.0"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.tryton.Tryton-70"]

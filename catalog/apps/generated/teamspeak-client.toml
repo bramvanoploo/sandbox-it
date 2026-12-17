@@ -1,0 +1,8 @@
+id = "teamspeak-client"
+name = "teamspeak-client"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["teamspeak-client"]

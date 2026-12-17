@@ -1,0 +1,11 @@
+id = "cloudflare-warp-beta"
+name = "cloudflare-warp@beta"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cloudflare-warp@beta"]
+
+[defaults]
+note = "Beta VPN client with persistent tunnel service"

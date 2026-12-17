@@ -1,0 +1,11 @@
+id = "qthttpserver"
+name = "qthttpserver"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qthttpserver"]
+
+[defaults]
+note = "Qt library for embedding an HTTP server; not a daemon"

@@ -1,0 +1,8 @@
+id = "vet-rsc-openrsc-launcher"
+name = "OpenRSC"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["vet.rsc.OpenRSC.Launcher"]

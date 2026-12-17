@@ -1,0 +1,11 @@
+id = "e2b"
+name = "e2b"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["e2b"]
+
+[defaults]
+note = "Manages E2B sandboxes and templates"

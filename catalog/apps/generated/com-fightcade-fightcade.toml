@@ -1,0 +1,12 @@
+id = "com-fightcade-fightcade"
+name = "Fightcade"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.fightcade.Fightcade"]
+
+[defaults]
+extra_allowed_domains = ["fightcade.com", "fightcade.net"]
+note = "Online arcade netplay client; requires network access."

@@ -1,0 +1,12 @@
+id = "font-ligature-symbols"
+name = "font-ligature-symbols"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-ligature-symbols"]
+
+[defaults]
+note = "Icon font installed to ~/Library/Fonts"
+extra_allow_write = ["~/Library/Fonts"]

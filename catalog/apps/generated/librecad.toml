@@ -1,0 +1,11 @@
+id = "librecad"
+name = "librecad"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["librecad"]
+
+[defaults]
+note = "2D CAD application"

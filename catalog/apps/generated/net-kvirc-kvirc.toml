@@ -1,0 +1,8 @@
+id = "net-kvirc-kvirc"
+name = "KVIrc"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.kvirc.KVIrc"]

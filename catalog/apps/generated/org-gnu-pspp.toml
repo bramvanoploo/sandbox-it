@@ -1,0 +1,8 @@
+id = "org-gnu-pspp"
+name = "GNU PSPP"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnu.pspp"]

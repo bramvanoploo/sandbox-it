@@ -1,0 +1,8 @@
+id = "find-empty-folders"
+name = "find-empty-folders"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["find-empty-folders"]

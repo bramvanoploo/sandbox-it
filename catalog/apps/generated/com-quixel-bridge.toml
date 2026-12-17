@@ -1,0 +1,11 @@
+id = "com-quixel-bridge"
+name = "Quixel Bridge"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.quixel.Bridge"]
+
+[defaults]
+note = "Asset browser/downloader for Megascans; needs network access to Quixel services."

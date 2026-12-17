@@ -1,0 +1,12 @@
+id = "cli53"
+name = "cli53"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cli53"]
+
+[defaults]
+extra_allowed_domains = ["route53.amazonaws.com"]
+note = "Talks to the AWS Route 53 API; needs credentials."

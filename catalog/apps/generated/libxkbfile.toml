@@ -1,0 +1,11 @@
+id = "libxkbfile"
+name = "libxkbfile"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxkbfile"]
+
+[defaults]
+note = "X.Org library; build dependency, no standalone executable"

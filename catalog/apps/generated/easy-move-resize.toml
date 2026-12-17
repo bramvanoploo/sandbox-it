@@ -1,0 +1,8 @@
+id = "easy-move-resize"
+name = "easy-move+resize"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["easy-move+resize"]

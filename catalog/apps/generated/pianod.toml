@@ -1,0 +1,12 @@
+id = "pianod"
+name = "pianod"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pianod"]
+
+[defaults]
+extra_allowed_domains = ["pandora.com"]
+note = "Pandora daemon with remote control interfaces"

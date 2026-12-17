@@ -1,0 +1,11 @@
+id = "zboy"
+name = "zboy"
+category = "cli-tool"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["zboy"]
+
+[defaults]
+note = "SDL-based emulator launched from terminal"

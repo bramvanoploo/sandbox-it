@@ -1,0 +1,12 @@
+id = "identme"
+name = "identme"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["identme"]
+
+[defaults]
+extra_allowed_domains = ["ident.me"]
+note = "Queries external IP echo service over HTTPS."

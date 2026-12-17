@@ -1,0 +1,11 @@
+id = "superfile"
+name = "superfile"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["superfile"]
+
+[defaults]
+note = "Terminal file manager"

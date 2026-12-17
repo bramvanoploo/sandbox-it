@@ -1,0 +1,11 @@
+id = "net-bontal-catalyst"
+name = "Catalyst"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.bontal.Catalyst"]
+
+[defaults]
+note = "AI-driven task prioritization"

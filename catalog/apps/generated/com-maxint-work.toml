@@ -1,0 +1,11 @@
+id = "com-maxint-work"
+name = "Maxint Work"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.maxint.work"]
+
+[defaults]
+note = "Team chat, projects and calls"

@@ -1,0 +1,11 @@
+id = "vtcode"
+name = "vtcode"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vtcode"]
+
+[defaults]
+note = "Coding agent; needs model/API credentials"

@@ -1,0 +1,12 @@
+id = "font-kaisei-harunoumi"
+name = "font-kaisei-harunoumi"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-kaisei-harunoumi"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts", "/Library/Fonts"]
+note = "Font files installed to user/system font directories."

@@ -1,0 +1,11 @@
+id = "org-pegasus-frontend-pegasus"
+name = "Pegasus"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.pegasus_frontend.Pegasus"]
+
+[defaults]
+note = "Emulator frontend/launcher; needs access to ROM directories"

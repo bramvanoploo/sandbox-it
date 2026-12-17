@@ -1,0 +1,8 @@
+id = "io-github-alamahant-ermis"
+name = "Ermis"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.alamahant.Ermis"]

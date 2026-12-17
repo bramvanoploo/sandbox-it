@@ -1,0 +1,11 @@
+id = "fonttools"
+name = "fonttools"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fonttools"]
+
+[defaults]
+note = "Python font toolkit (ttx, pyftsubset, fonttools CLI)."

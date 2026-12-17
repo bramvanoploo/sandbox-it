@@ -1,0 +1,8 @@
+id = "nkt"
+name = "nkt"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["nkt"]

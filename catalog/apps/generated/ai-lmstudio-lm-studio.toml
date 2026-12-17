@@ -1,0 +1,11 @@
+id = "ai-lmstudio-lm-studio"
+name = "LM Studio"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ai.lmstudio.lm-studio"]
+
+[defaults]
+note = "Runs local LLMs; model downloads require network access"

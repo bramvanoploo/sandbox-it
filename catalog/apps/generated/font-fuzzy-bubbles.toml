@@ -1,0 +1,8 @@
+id = "font-fuzzy-bubbles"
+name = "font-fuzzy-bubbles"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-fuzzy-bubbles"]

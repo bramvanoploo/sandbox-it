@@ -1,0 +1,11 @@
+id = "libbluray"
+name = "libbluray"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libbluray"]
+
+[defaults]
+note = "Blu-ray playback library for media players."

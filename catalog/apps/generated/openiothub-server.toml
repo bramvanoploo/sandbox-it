@@ -1,0 +1,11 @@
+id = "openiothub-server"
+name = "openiothub-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openiothub-server"]
+
+[defaults]
+note = "OpenIoTHub server daemon, listens on network ports"

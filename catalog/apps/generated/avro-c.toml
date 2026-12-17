@@ -1,0 +1,11 @@
+id = "avro-c"
+name = "avro-c"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["avro-c"]
+
+[defaults]
+note = "C library package, no interactive UI"

@@ -1,0 +1,11 @@
+id = "versitygw"
+name = "versitygw"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["versitygw"]
+
+[defaults]
+note = "S3 gateway daemon; needs config and data dir"

@@ -1,0 +1,11 @@
+id = "parsedmarc"
+name = "parsedmarc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["parsedmarc"]
+
+[defaults]
+note = "CLI analyzer; optional bundled web visualizer"

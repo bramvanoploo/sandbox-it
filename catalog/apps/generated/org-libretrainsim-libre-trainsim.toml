@@ -1,0 +1,11 @@
+id = "org-libretrainsim-libre-trainsim"
+name = "Libre TrainSim"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.libretrainsim.Libre-TrainSim"]
+
+[defaults]
+note = "Train simulator game"

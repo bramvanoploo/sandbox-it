@@ -1,0 +1,11 @@
+id = "aalib"
+name = "aalib"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aalib"]
+
+[defaults]
+note = "ASCII art graphics library"

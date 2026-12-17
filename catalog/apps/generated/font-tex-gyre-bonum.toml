@@ -1,0 +1,11 @@
+id = "font-tex-gyre-bonum"
+name = "font-tex-gyre-bonum"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tex-gyre-bonum"]
+
+[defaults]
+note = "Font-only cask; installs typeface files, no runnable app"

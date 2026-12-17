@@ -1,0 +1,8 @@
+id = "jedit-omega"
+name = "jedit-omega"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["jedit-omega"]

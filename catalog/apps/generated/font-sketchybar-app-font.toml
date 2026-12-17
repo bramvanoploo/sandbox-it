@@ -1,0 +1,12 @@
+id = "font-sketchybar-app-font"
+name = "font-sketchybar-app-font"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-sketchybar-app-font"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Icon font for SketchyBar; font files only"

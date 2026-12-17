@@ -1,0 +1,11 @@
+id = "cyrus-sasl"
+name = "cyrus-sasl"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cyrus-sasl"]
+
+[defaults]
+note = "SASL library; no standalone GUI"

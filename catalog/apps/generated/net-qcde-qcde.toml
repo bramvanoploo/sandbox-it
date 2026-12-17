@@ -1,0 +1,8 @@
+id = "net-qcde-qcde"
+name = "QC: Doom Edition"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.qcde.QCDE"]

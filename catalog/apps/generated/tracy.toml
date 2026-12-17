@@ -1,0 +1,11 @@
+id = "tracy"
+name = "tracy"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tracy"]
+
+[defaults]
+note = "Profiler capture server; connect with a Tracy GUI client."

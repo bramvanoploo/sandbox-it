@@ -1,0 +1,11 @@
+id = "font-braah-one"
+name = "font-braah-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-braah-one"]
+
+[defaults]
+note = "Font files only, no executable"

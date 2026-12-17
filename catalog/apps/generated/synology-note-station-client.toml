@@ -1,0 +1,8 @@
+id = "synology-note-station-client"
+name = "synology-note-station-client"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["synology-note-station-client"]

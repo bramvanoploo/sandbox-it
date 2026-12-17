@@ -1,0 +1,11 @@
+id = "io-github-m64p-m64p"
+name = "m64p"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.m64p.m64p"]
+
+[defaults]
+note = "N64 emulator; requires ROMs and BIOS files"

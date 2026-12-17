@@ -1,0 +1,8 @@
+id = "wblock"
+name = "wblock"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["wblock"]

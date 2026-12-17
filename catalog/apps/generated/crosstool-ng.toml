@@ -1,0 +1,11 @@
+id = "crosstool-ng"
+name = "crosstool-ng"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["crosstool-ng"]
+
+[defaults]
+note = "Builds cross toolchains; long-running builds"

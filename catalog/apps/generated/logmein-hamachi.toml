@@ -1,0 +1,11 @@
+id = "logmein-hamachi"
+name = "logmein-hamachi"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["logmein-hamachi"]
+
+[defaults]
+note = "VPN tunnel runs as a background service with tray UI"

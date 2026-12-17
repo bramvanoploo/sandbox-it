@@ -1,0 +1,11 @@
+id = "net-displaycal-displaycal"
+name = "DisplayCAL"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.displaycal.DisplayCAL"]
+
+[defaults]
+note = "Display calibration/profiling GUI; needs display and colorimeter access"

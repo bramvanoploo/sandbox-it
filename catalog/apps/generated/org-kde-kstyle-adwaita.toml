@@ -1,0 +1,11 @@
+id = "org-kde-kstyle-adwaita"
+name = "Adwaita theme"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.KStyle.Adwaita"]
+
+[defaults]
+note = "KDE widget theme package, not a standalone app"

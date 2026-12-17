@@ -1,0 +1,8 @@
+id = "cacher"
+name = "cacher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cacher"]

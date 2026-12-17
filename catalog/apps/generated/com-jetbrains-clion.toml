@@ -1,0 +1,11 @@
+id = "com-jetbrains-clion"
+name = "CLion"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.jetbrains.CLion"]
+
+[defaults]
+note = "C/C++ IDE; needs write access to project dirs and cache"

@@ -1,0 +1,11 @@
+id = "telegram-downloader"
+name = "telegram-downloader"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["telegram-downloader"]
+
+[defaults]
+note = "Downloads Telegram media; needs API credentials and writable output dir"

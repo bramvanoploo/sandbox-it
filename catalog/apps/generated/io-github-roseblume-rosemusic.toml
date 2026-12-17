@@ -1,0 +1,8 @@
+id = "io-github-roseblume-rosemusic"
+name = "Rosary Music"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.roseblume.rosemusic"]

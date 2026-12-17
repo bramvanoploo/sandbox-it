@@ -1,0 +1,11 @@
+id = "luv"
+name = "luv"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["luv"]
+
+[defaults]
+note = "Lua libuv bindings library; no interactive UI"

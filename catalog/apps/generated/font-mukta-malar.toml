@@ -1,0 +1,11 @@
+id = "font-mukta-malar"
+name = "font-mukta-malar"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-mukta-malar"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable"

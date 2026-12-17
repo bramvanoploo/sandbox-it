@@ -1,0 +1,11 @@
+id = "karabiner-elements"
+name = "karabiner-elements"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["karabiner-elements"]
+
+[defaults]
+note = "Requires system extension approval and input monitoring permission"

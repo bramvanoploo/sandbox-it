@@ -1,0 +1,11 @@
+id = "glkterm"
+name = "glkterm"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["glkterm"]
+
+[defaults]
+note = "Terminal Glk library for interactive fiction."

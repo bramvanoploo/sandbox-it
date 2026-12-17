@@ -1,0 +1,11 @@
+id = "dfu-blaster-pro"
+name = "dfu-blaster-pro"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dfu-blaster-pro"]
+
+[defaults]
+note = "Requires DFU-mode device and restore firmware; low-level hardware operation."

@@ -1,0 +1,11 @@
+id = "anythingllm"
+name = "anythingllm"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["anythingllm"]
+
+[defaults]
+note = "Local LLM chat workspace; stores models and data locally."

@@ -1,0 +1,11 @@
+id = "font-big-shoulders-inline"
+name = "font-big-shoulders-inline"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-big-shoulders-inline"]
+
+[defaults]
+note = "Font files installed to user font directory"

@@ -1,0 +1,11 @@
+id = "font-bangers"
+name = "font-bangers"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-bangers"]
+
+[defaults]
+note = "Font cask (display typeface); no executable, files install to system font dir."

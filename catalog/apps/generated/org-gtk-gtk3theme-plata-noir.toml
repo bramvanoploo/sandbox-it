@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-plata-noir"
+name = "Plata theme noir"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Plata-Noir"]
+
+[defaults]
+note = "GTK theme extension, not a standalone application."

@@ -1,0 +1,12 @@
+id = "font-original-surfer"
+name = "font-original-surfer"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-original-surfer"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font package; no executable app"

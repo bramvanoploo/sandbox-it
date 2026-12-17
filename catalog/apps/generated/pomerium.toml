@@ -1,0 +1,11 @@
+id = "pomerium"
+name = "pomerium"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pomerium"]
+
+[defaults]
+note = "Runs as an access-proxy daemon; needs config file and network access."

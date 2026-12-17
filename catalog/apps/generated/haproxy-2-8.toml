@@ -1,0 +1,11 @@
+id = "haproxy-2-8"
+name = "haproxy@2.8"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["haproxy@2.8"]
+
+[defaults]
+note = "Load balancer daemon; needs haproxy.cfg and privileged ports"

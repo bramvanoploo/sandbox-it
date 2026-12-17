@@ -1,0 +1,8 @@
+id = "remote-wake-up"
+name = "remote-wake-up"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["remote-wake-up"]

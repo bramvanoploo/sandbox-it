@@ -1,0 +1,8 @@
+id = "cgvg"
+name = "cgvg"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cgvg"]

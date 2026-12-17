@@ -1,0 +1,11 @@
+id = "im-gitter-gitter"
+name = "Gitter"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["im.gitter.Gitter"]
+
+[defaults]
+extra_allowed_domains = ["github.com", "api.github.com", "gitter.im"]

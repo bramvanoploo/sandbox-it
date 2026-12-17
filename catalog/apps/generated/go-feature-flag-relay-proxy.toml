@@ -1,0 +1,8 @@
+id = "go-feature-flag-relay-proxy"
+name = "go-feature-flag-relay-proxy"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["go-feature-flag-relay-proxy"]

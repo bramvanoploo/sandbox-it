@@ -1,0 +1,11 @@
+id = "com-github-tchx84-flatseal"
+name = "Flatseal"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.tchx84.Flatseal"]
+
+[defaults]
+note = "Edits Flatpak app permissions via portal"

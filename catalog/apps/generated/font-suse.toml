@@ -1,0 +1,11 @@
+id = "font-suse"
+name = "font-suse"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-suse"]
+
+[defaults]
+note = "Font cask; installs variable-weight typeface files for GUI use."

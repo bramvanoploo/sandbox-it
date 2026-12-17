@@ -1,0 +1,12 @@
+id = "spek"
+name = "spek"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["spek"]
+
+[defaults]
+extra_allow_write = ["/tmp"]
+note = "Acoustic spectrum analyser; needs writable temp for captures."

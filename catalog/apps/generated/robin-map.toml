@@ -1,0 +1,11 @@
+id = "robin-map"
+name = "robin-map"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["robin-map"]
+
+[defaults]
+note = "Header-only C++ library; no runnable binary"

@@ -1,0 +1,8 @@
+id = "org-racket-lang-drracket"
+name = "DrRacket"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.racket_lang.DrRacket"]

@@ -1,0 +1,11 @@
+id = "net-krafting-playlifinvoyager"
+name = "Playlifin Voyager"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.krafting.PlaylifinVoyager"]
+
+[defaults]
+note = "Syncs playlists with a Jellyfin server"

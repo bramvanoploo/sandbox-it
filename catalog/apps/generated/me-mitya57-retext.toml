@@ -1,0 +1,8 @@
+id = "me-mitya57-retext"
+name = "ReText"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["me.mitya57.ReText"]

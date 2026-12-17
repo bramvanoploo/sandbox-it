@@ -1,0 +1,8 @@
+id = "page-codeberg-papojari-find-billy"
+name = "Find Billy!"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.papojari.Find_Billy"]

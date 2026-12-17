@@ -1,0 +1,11 @@
+id = "calceph"
+name = "calceph"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["calceph"]
+
+[defaults]
+note = "C library, no interactive interface"

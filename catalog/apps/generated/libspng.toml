@@ -1,0 +1,11 @@
+id = "libspng"
+name = "libspng"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libspng"]
+
+[defaults]
+note = "PNG read/write C library; no standalone GUI."

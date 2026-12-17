@@ -1,0 +1,8 @@
+id = "skillshare"
+name = "skillshare"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["skillshare"]

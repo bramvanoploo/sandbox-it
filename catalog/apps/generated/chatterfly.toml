@@ -1,0 +1,11 @@
+id = "chatterfly"
+name = "chatterfly"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["chatterfly"]
+
+[defaults]
+note = "Voice dictation assistant; may need microphone access"

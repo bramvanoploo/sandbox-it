@@ -1,0 +1,11 @@
+id = "texworks"
+name = "texworks"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["texworks"]
+
+[defaults]
+note = "GUI LaTeX editor"

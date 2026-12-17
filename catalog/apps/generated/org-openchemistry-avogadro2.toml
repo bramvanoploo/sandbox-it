@@ -1,0 +1,8 @@
+id = "org-openchemistry-avogadro2"
+name = "Avogadro"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.openchemistry.Avogadro2"]

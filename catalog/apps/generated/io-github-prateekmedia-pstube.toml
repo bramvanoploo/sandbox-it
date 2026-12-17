@@ -1,0 +1,11 @@
+id = "io-github-prateekmedia-pstube"
+name = "PsTube"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.prateekmedia.pstube"]
+
+[defaults]
+extra_allowed_domains = ["youtube.com", "googlevideo.com", "ytimg.com"]

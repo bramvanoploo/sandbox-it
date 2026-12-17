@@ -1,0 +1,11 @@
+id = "rinetd"
+name = "rinetd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rinetd"]
+
+[defaults]
+note = "TCP port forwarding daemon; needs network listen/forward access"

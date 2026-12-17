@@ -1,0 +1,12 @@
+id = "juliaup"
+name = "juliaup"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["juliaup"]
+
+[defaults]
+note = "Installs Julia versions"
+extra_allow_write = ["~/.juliaup"]

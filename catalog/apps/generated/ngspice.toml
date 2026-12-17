@@ -1,0 +1,11 @@
+id = "ngspice"
+name = "ngspice"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ngspice"]
+
+[defaults]
+note = "Circuit simulator; interactive terminal mode, optional GUI viewer"

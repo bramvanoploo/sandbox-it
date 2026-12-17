@@ -1,0 +1,11 @@
+id = "libxmu"
+name = "libxmu"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxmu"]
+
+[defaults]
+note = "X.Org miscellaneous utility routines library"

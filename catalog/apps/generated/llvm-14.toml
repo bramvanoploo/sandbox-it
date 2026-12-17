@@ -1,0 +1,8 @@
+id = "llvm-14"
+name = "llvm@14"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["llvm@14"]

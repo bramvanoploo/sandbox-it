@@ -1,0 +1,8 @@
+id = "org-darkdimension-rue"
+name = "Rue"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.darkdimension.rue"]

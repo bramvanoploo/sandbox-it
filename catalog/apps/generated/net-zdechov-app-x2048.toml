@@ -1,0 +1,11 @@
+id = "net-zdechov-app-x2048"
+name = "2048"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.zdechov.app.x2048"]
+
+[defaults]
+note = "2048 puzzle game"

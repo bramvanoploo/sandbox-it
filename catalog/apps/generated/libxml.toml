@@ -1,0 +1,11 @@
+id = "libxml"
+name = "libxml++"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxml++"]
+
+[defaults]
+note = "libxml++ C++ wrapper; build dependency only"

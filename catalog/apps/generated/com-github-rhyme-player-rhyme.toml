@@ -1,0 +1,8 @@
+id = "com-github-rhyme-player-rhyme"
+name = "rhyme"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.rhyme_player.rhyme"]

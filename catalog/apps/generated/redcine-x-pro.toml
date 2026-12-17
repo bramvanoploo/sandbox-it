@@ -1,0 +1,8 @@
+id = "redcine-x-pro"
+name = "redcine-x-pro"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["redcine-x-pro"]

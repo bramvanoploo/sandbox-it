@@ -1,0 +1,11 @@
+id = "ocicl"
+name = "ocicl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ocicl"]
+
+[defaults]
+note = "Manages Common Lisp systems; downloads from registries"

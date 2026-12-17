@@ -1,0 +1,12 @@
+id = "font-tiny5"
+name = "font-tiny5"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tiny5"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts", "/Library/Fonts"]
+note = "Font cask; pixel typeface files only"

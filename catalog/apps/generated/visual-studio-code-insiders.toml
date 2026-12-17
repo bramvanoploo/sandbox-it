@@ -1,0 +1,11 @@
+id = "visual-studio-code-insiders"
+name = "visual-studio-code@insiders"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["visual-studio-code@insiders"]
+
+[defaults]
+note = "Insiders pre-release build of VS Code"

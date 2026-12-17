@@ -1,0 +1,11 @@
+id = "phpstorm"
+name = "phpstorm"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["phpstorm"]
+
+[defaults]
+note = "JetBrains PHP IDE; GUI app with bundled launcher CLI"

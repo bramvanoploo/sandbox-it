@@ -1,0 +1,8 @@
+id = "ssl-360"
+name = "ssl-360"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ssl-360"]

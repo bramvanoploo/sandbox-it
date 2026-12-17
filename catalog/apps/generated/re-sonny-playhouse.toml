@@ -1,0 +1,11 @@
+id = "re-sonny-playhouse"
+name = "Playhouse"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["re.sonny.Playhouse"]
+
+[defaults]
+note = "HTML/CSS/JS playground for quick prototyping"

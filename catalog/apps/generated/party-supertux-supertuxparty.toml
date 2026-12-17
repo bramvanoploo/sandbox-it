@@ -1,0 +1,11 @@
+id = "party-supertux-supertuxparty"
+name = "Super Tux Party"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["party.supertux.supertuxparty"]
+
+[defaults]
+note = "Multiplayer party game"

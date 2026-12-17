@@ -1,0 +1,8 @@
+id = "org-wezfurlong-wezterm"
+name = "WezTerm"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.wezfurlong.wezterm"]

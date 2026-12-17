@@ -1,0 +1,8 @@
+id = "io-github-cosmic-utils-camera"
+name = "Camera"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.cosmic_utils.camera"]

@@ -1,0 +1,11 @@
+id = "io-github-yamanqd-antware"
+name = "AntWare"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.yamanqd.antware"]
+
+[defaults]
+note = "FPS game; no dedicated game category"

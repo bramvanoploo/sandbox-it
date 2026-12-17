@@ -1,0 +1,11 @@
+id = "io-github-xyproto-zsnes"
+name = "ZSNES"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.xyproto.zsnes"]
+
+[defaults]
+note = "SNES emulator"

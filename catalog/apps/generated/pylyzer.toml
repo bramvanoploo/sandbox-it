@@ -1,0 +1,11 @@
+id = "pylyzer"
+name = "pylyzer"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pylyzer"]
+
+[defaults]
+note = "Static analyzer CLI; also runs as LSP server"

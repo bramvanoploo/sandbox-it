@@ -1,0 +1,11 @@
+id = "xcode-build-server"
+name = "xcode-build-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xcode-build-server"]
+
+[defaults]
+note = "Runs as a sourcekit-lsp build server subprocess"

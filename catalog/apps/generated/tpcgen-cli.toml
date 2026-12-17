@@ -1,0 +1,8 @@
+id = "tpcgen-cli"
+name = "tpcgen-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tpcgen-cli"]

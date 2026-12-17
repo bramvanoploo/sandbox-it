@@ -1,0 +1,11 @@
+id = "gocryptfs"
+name = "gocryptfs"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gocryptfs"]
+
+[defaults]
+note = "Mounts encrypted overlay filesystem; needs FUSE access."

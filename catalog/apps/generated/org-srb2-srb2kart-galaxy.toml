@@ -1,0 +1,11 @@
+id = "org-srb2-srb2kart-galaxy"
+name = "Sonic Robo Blast 2 Kart Galaxy"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.srb2.SRB2Kart-galaxy"]
+
+[defaults]
+note = "Modded SRB2Kart game build; needs OpenGL and gamepad input."

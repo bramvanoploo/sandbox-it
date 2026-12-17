@@ -1,0 +1,8 @@
+id = "com-github-avojak-paint-spill"
+name = "Paint Spill"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.avojak.paint-spill"]

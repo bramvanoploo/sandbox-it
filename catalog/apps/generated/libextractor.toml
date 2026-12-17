@@ -1,0 +1,11 @@
+id = "libextractor"
+name = "libextractor"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libextractor"]
+
+[defaults]
+note = "Metadata extraction library (also ships extractor CLI)."

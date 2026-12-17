@@ -1,0 +1,11 @@
+id = "com-valvesoftware-steam-vulkanlayer-mangohud"
+name = "MangoHud"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.valvesoftware.Steam.VulkanLayer.MangoHud"]
+
+[defaults]
+note = "Vulkan overlay layer injected into games, not a standalone app"

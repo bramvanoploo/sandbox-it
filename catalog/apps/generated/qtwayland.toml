@@ -1,0 +1,11 @@
+id = "qtwayland"
+name = "qtwayland"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qtwayland"]
+
+[defaults]
+note = "Wayland platform plugin and compositor API library."

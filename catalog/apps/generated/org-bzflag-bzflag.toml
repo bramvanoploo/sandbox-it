@@ -1,0 +1,11 @@
+id = "org-bzflag-bzflag"
+name = "BZFlag"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.bzflag.BZFlag"]
+
+[defaults]
+note = "Multiplayer tank game; needs UDP/TCP access to game servers."

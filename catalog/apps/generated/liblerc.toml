@@ -1,0 +1,11 @@
+id = "liblerc"
+name = "liblerc"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["liblerc"]
+
+[defaults]
+note = "Raster compression library used by geospatial stacks."

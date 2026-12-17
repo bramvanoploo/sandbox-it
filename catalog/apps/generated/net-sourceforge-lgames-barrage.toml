@@ -1,0 +1,11 @@
+id = "net-sourceforge-lgames-barrage"
+name = "Barrage"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sourceforge.lgames.Barrage"]
+
+[defaults]
+note = "Game; no dedicated category available"

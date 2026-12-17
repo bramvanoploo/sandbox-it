@@ -1,0 +1,11 @@
+id = "segger-embedded-studio"
+name = "segger-embedded-studio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["segger-embedded-studio"]
+
+[defaults]
+note = "Embedded systems IDE"

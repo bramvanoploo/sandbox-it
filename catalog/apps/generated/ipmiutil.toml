@@ -1,0 +1,11 @@
+id = "ipmiutil"
+name = "ipmiutil"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ipmiutil"]
+
+[defaults]
+note = "IPMI BMC management; needs local device or LAN access."

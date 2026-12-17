@@ -1,0 +1,11 @@
+id = "mrboom"
+name = "mrboom"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mrboom"]
+
+[defaults]
+note = "SDL-based Bomberman clone game"

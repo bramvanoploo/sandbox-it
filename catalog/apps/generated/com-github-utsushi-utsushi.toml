@@ -1,0 +1,11 @@
+id = "com-github-utsushi-utsushi"
+name = "Image Scan"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.utsushi.Utsushi"]
+
+[defaults]
+note = "Epson scanner acquisition frontend; needs scanner access"

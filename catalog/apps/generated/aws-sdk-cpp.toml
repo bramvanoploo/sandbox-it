@@ -1,0 +1,11 @@
+id = "aws-sdk-cpp"
+name = "aws-sdk-cpp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aws-sdk-cpp"]
+
+[defaults]
+note = "C++ library package; no interactive executable"

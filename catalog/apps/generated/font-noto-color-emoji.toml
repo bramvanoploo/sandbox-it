@@ -1,0 +1,12 @@
+id = "font-noto-color-emoji"
+name = "font-noto-color-emoji"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-color-emoji"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts", "/Library/Fonts"]
+note = "Colour emoji font cask; no executable."

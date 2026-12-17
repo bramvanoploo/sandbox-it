@@ -1,0 +1,11 @@
+id = "extra-cmake-modules"
+name = "extra-cmake-modules"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["extra-cmake-modules"]
+
+[defaults]
+note = "CMake module collection, no runtime UI"

@@ -1,0 +1,11 @@
+id = "libghthash"
+name = "libghthash"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libghthash"]
+
+[defaults]
+note = "Header-only C++ hash table library"

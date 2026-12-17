@@ -1,0 +1,11 @@
+id = "gptline"
+name = "gptline"
+category = "productivity-chat"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gptline"]
+
+[defaults]
+extra_allowed_domains = ["api.openai.com"]

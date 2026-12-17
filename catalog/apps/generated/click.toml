@@ -1,0 +1,11 @@
+id = "click"
+name = "click"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["click"]
+
+[defaults]
+note = "Kubernetes controller CLI; requires kubeconfig and cluster access."

@@ -1,0 +1,11 @@
+id = "chicken"
+name = "chicken"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["chicken"]
+
+[defaults]
+note = "Scheme compiler (csi/csc)"

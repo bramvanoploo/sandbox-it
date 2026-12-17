@@ -1,0 +1,13 @@
+id = "font-schibsted-grotesk"
+name = "font-schibsted-grotesk"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-schibsted-grotesk"]
+
+[defaults]
+working_dir = "~/Library/Fonts"
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font files only, no executable"

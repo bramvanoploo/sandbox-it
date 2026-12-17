@@ -1,0 +1,12 @@
+id = "clamz"
+name = "clamz"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["clamz"]
+
+[defaults]
+extra_allowed_domains = ["amazon.com"]
+note = "Downloads purchased MP3s from Amazon music store."

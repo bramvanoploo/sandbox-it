@@ -1,0 +1,8 @@
+id = "ksh93"
+name = "ksh93"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ksh93"]

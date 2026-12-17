@@ -1,0 +1,11 @@
+id = "hotovo-aider-desk"
+name = "hotovo-aider-desk"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["hotovo-aider-desk"]
+
+[defaults]
+note = "GUI front-end for Aider; needs write access to project repos"

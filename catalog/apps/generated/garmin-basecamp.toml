@@ -1,0 +1,8 @@
+id = "garmin-basecamp"
+name = "garmin-basecamp"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["garmin-basecamp"]

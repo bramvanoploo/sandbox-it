@@ -1,0 +1,11 @@
+id = "xerces-c"
+name = "xerces-c"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xerces-c"]
+
+[defaults]
+note = "C++ XML parser library; no standalone binary"

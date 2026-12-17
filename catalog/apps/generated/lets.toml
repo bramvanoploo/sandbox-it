@@ -1,0 +1,8 @@
+id = "lets"
+name = "lets"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["lets"]

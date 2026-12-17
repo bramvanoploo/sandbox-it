@@ -1,0 +1,11 @@
+id = "libpgm"
+name = "libpgm"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libpgm"]
+
+[defaults]
+note = "PGM reliable multicast library; needs network access."

@@ -1,0 +1,11 @@
+id = "font-langar"
+name = "font-langar"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-langar"]
+
+[defaults]
+note = "Font cask; installs Gurmukhi/Latin typeface files, no runtime process."

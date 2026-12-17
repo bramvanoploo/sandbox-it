@@ -1,0 +1,11 @@
+id = "anydrag"
+name = "anydrag"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["anydrag"]
+
+[defaults]
+note = "Needs accessibility/input-monitoring permission to capture global drags."

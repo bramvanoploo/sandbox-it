@@ -1,0 +1,11 @@
+id = "net-sourceforge-qtpfsgui-luminancehdr"
+name = "Luminance HDR"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sourceforge.qtpfsgui.LuminanceHDR"]
+
+[defaults]
+note = "HDR image merging/tone mapping"

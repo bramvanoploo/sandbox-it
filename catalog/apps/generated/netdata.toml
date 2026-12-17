@@ -1,0 +1,11 @@
+id = "netdata"
+name = "netdata"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["netdata"]
+
+[defaults]
+note = "Real-time monitoring daemon with local web UI"

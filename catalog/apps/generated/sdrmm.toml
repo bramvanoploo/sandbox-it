@@ -1,0 +1,11 @@
+id = "sdrmm"
+name = "sdrmm"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sdrmm"]
+
+[defaults]
+note = "client-server SDR suite; server daemon plus GUI client"

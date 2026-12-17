@@ -1,0 +1,11 @@
+id = "font-gasoek-one"
+name = "font-gasoek-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-gasoek-one"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable."

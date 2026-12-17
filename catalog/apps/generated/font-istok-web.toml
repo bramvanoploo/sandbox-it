@@ -1,0 +1,11 @@
+id = "font-istok-web"
+name = "font-istok-web"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-istok-web"]
+
+[defaults]
+note = "Font cask: rounded sans serif for Latin and Cyrillic; no executable."

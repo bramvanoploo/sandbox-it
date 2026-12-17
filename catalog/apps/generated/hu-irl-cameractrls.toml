@@ -1,0 +1,8 @@
+id = "hu-irl-cameractrls"
+name = "Cameractrls"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["hu.irl.cameractrls"]

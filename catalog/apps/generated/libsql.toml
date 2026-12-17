@@ -1,0 +1,11 @@
+id = "libsql"
+name = "libsql"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libsql"]
+
+[defaults]
+note = "SQLite fork provided as a library; no standalone GUI."

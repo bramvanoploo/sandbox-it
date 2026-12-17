@@ -1,0 +1,12 @@
+id = "ccm"
+name = "ccm"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ccm"]
+
+[defaults]
+extra_allow_write = ["~/.ccm"]
+note = "Creates local Cassandra cluster data dirs"

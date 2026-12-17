@@ -1,0 +1,11 @@
+id = "openapi"
+name = "openapi"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openapi"]
+
+[defaults]
+note = "OpenAPI/Arazzo/Overlay spec tooling"

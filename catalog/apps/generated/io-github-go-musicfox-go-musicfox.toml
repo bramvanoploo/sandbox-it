@@ -1,0 +1,8 @@
+id = "io-github-go-musicfox-go-musicfox"
+name = "Musicfox"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.go_musicfox.go-musicfox"]

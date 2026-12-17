@@ -1,0 +1,11 @@
+id = "libsquish"
+name = "libsquish"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libsquish"]
+
+[defaults]
+note = "DXT texture compression library; no standalone GUI."

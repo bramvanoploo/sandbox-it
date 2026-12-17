@@ -1,0 +1,8 @@
+id = "org-sugarlabs-storyactivity"
+name = "Story"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.sugarlabs.StoryActivity"]

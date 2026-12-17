@@ -1,0 +1,11 @@
+id = "eg"
+name = "eg"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["eg"]
+
+[defaults]
+note = "Terminal Norton Guide reader"

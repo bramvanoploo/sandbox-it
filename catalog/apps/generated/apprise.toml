@@ -1,0 +1,11 @@
+id = "apprise"
+name = "apprise"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["apprise"]
+
+[defaults]
+note = "Sends notifications to many services from CLI"

@@ -1,0 +1,12 @@
+id = "com-synology-cloudstationbackup"
+name = "Synology Cloud Station Backup"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.synology.CloudStationBackup"]
+
+[defaults]
+note = "Runs continuously to sync/backup files"
+extra_allow_write = ["~/.cloudstation-backup", "~/.config"]

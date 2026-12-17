@@ -1,0 +1,12 @@
+id = "font-lekton"
+name = "font-lekton"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-lekton"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font files installed to user font directory"

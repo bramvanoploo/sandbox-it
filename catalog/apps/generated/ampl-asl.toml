@@ -1,0 +1,8 @@
+id = "ampl-asl"
+name = "ampl-asl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ampl-asl"]

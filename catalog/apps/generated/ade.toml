@@ -1,0 +1,11 @@
+id = "ade"
+name = "ade"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ade"]
+
+[defaults]
+note = "Graph construction and processing library with CLI utilities."

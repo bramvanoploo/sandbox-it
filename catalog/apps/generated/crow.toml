@@ -1,0 +1,11 @@
+id = "crow"
+name = "crow"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["crow"]
+
+[defaults]
+note = "Header-only C++ web microframework (library, no standalone app)"

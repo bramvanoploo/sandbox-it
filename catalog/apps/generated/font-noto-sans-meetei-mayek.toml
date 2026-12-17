@@ -1,0 +1,11 @@
+id = "font-noto-sans-meetei-mayek"
+name = "font-noto-sans-meetei-mayek"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-meetei-mayek"]
+
+[defaults]
+note = "Font cask; no executable, installed system-wide"

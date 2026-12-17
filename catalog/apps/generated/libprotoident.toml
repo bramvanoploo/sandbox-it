@@ -1,0 +1,11 @@
+id = "libprotoident"
+name = "libprotoident"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libprotoident"]
+
+[defaults]
+note = "Protocol identification library with CLI tools."

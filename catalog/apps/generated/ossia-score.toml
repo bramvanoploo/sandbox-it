@@ -1,0 +1,11 @@
+id = "ossia-score"
+name = "ossia-score"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ossia-score"]
+
+[defaults]
+note = "Visual patch/sequencer for intermedia art"

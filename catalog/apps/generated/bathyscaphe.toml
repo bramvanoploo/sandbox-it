@@ -1,0 +1,8 @@
+id = "bathyscaphe"
+name = "bathyscaphe"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bathyscaphe"]

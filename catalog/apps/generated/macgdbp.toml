@@ -1,0 +1,11 @@
+id = "macgdbp"
+name = "macgdbp"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["macgdbp"]
+
+[defaults]
+note = "GUI client for Xdebug PHP debugging"

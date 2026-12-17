@@ -1,0 +1,8 @@
+id = "marked-app"
+name = "marked-app"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["marked-app"]

@@ -1,0 +1,8 @@
+id = "quasi88"
+name = "quasi88"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["quasi88"]

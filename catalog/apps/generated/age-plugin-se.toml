@@ -1,0 +1,11 @@
+id = "age-plugin-se"
+name = "age-plugin-se"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["age-plugin-se"]
+
+[defaults]
+note = "age plugin; requires Apple Secure Enclave access"

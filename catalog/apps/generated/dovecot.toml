@@ -1,0 +1,11 @@
+id = "dovecot"
+name = "dovecot"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dovecot"]
+
+[defaults]
+note = "IMAP/POP3 mail server daemon; needs config and mail spool write access"

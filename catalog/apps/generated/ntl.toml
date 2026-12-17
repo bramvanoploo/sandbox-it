@@ -1,0 +1,11 @@
+id = "ntl"
+name = "ntl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ntl"]
+
+[defaults]
+note = "C++ number-theory library; no standalone GUI"

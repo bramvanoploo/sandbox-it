@@ -1,0 +1,11 @@
+id = "perl-dbd-mysql"
+name = "perl-dbd-mysql"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["perl-dbd-mysql"]
+
+[defaults]
+note = "Perl DBI driver library; no standalone binary."

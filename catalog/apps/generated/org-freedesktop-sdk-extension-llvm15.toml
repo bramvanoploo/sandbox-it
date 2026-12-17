@@ -1,0 +1,11 @@
+id = "org-freedesktop-sdk-extension-llvm15"
+name = "LLVM 15"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.llvm15"]
+
+[defaults]
+note = "SDK extension providing clang/LLVM 15 compiler tools"

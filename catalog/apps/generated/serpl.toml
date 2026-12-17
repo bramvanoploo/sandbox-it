@@ -1,0 +1,8 @@
+id = "serpl"
+name = "serpl"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["serpl"]

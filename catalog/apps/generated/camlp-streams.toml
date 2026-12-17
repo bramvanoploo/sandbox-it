@@ -1,0 +1,11 @@
+id = "camlp-streams"
+name = "camlp-streams"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["camlp-streams"]
+
+[defaults]
+note = "OCaml library, no interactive interface"

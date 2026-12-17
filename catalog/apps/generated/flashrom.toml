@@ -1,0 +1,11 @@
+id = "flashrom"
+name = "flashrom"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["flashrom"]
+
+[defaults]
+note = "Requires raw hardware access to flash chips"

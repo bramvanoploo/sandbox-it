@@ -1,0 +1,11 @@
+id = "wireplumber"
+name = "wireplumber"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wireplumber"]
+
+[defaults]
+note = "PipeWire session/policy daemon"

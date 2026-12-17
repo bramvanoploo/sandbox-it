@@ -1,0 +1,11 @@
+id = "ldeep"
+name = "ldeep"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ldeep"]
+
+[defaults]
+note = "LDAP enumeration; network access to target LDAP servers"

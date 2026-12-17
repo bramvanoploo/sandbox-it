@@ -1,0 +1,8 @@
+id = "suuntodm5"
+name = "suuntodm5"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["suuntodm5"]

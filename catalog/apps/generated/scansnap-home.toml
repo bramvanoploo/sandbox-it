@@ -1,0 +1,11 @@
+id = "scansnap-home"
+name = "scansnap-home"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["scansnap-home"]
+
+[defaults]
+extra_allow_write = ["~/Documents"]

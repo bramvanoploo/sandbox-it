@@ -1,0 +1,11 @@
+id = "rewritebar"
+name = "rewritebar"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["rewritebar"]
+
+[defaults]
+note = "AI writing assistant; needs network access to LLM API"

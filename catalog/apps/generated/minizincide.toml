@@ -1,0 +1,11 @@
+id = "minizincide"
+name = "minizincide"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["minizincide"]
+
+[defaults]
+note = "MiniZinc constraint modelling IDE; GUI editor plus solver CLI."

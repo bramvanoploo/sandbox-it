@@ -1,0 +1,8 @@
+id = "easyeda2kicad"
+name = "easyeda2kicad"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["easyeda2kicad"]

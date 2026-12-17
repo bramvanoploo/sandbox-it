@@ -1,0 +1,8 @@
+id = "resolume-arena"
+name = "resolume-arena"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["resolume-arena"]

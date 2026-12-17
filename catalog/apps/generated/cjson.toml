@@ -1,0 +1,11 @@
+id = "cjson"
+name = "cjson"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cjson"]
+
+[defaults]
+note = "JSON parser library, no standalone binary"

@@ -1,0 +1,8 @@
+id = "creality-slicer"
+name = "creality-slicer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["creality-slicer"]

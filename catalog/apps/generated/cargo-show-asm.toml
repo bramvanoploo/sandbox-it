@@ -1,0 +1,12 @@
+id = "cargo-show-asm"
+name = "cargo-show-asm"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cargo-show-asm"]
+
+[defaults]
+extra_allow_write = ["~/.cargo"]
+note = "Invokes rustc/llvm tools to emit codegen."

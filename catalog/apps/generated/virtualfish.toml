@@ -1,0 +1,11 @@
+id = "virtualfish"
+name = "virtualfish"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["virtualfish"]
+
+[defaults]
+note = "Fish shell plugin; requires fish."

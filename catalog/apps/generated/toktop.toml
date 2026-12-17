@@ -1,0 +1,8 @@
+id = "toktop"
+name = "toktop"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["toktop"]

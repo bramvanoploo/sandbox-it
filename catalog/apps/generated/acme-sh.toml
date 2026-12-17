@@ -1,0 +1,14 @@
+id = "acme-sh"
+name = "acme.sh"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["acme.sh"]
+
+[defaults]
+working_dir = "~/.acme.sh"
+extra_allow_write = ["~/.acme.sh", "/etc/letsencrypt"]
+extra_allowed_domains = ["acme-v02.api.letsencrypt.org", "acme-staging-v02.api.letsencrypt.org", "acme.zerossl.com"]
+note = "Shell ACME client; needs outbound HTTPS to CA endpoints and write access to cert dir."

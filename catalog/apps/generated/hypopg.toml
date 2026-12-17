@@ -1,0 +1,11 @@
+id = "hypopg"
+name = "hypopg"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hypopg"]
+
+[defaults]
+note = "PostgreSQL extension; loaded by the database server."

@@ -1,0 +1,11 @@
+id = "io-github-mlm-games-mages"
+name = "Mages"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.mlm_games.mages"]
+
+[defaults]
+extra_allowed_domains = ["matrix.org"]

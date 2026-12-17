@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-flat-remix-gtk-yellow-solid"
+name = "Flat-Remix-GTK-Yellow-Solid"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Flat-Remix-GTK-Yellow-Solid"]
+
+[defaults]
+note = "GTK theme data package; no executable app, appearance only"

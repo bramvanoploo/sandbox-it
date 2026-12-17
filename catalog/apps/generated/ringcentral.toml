@@ -1,0 +1,11 @@
+id = "ringcentral"
+name = "ringcentral"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ringcentral"]
+
+[defaults]
+note = "Messaging, meetings, VoIP; needs audio/video device access"

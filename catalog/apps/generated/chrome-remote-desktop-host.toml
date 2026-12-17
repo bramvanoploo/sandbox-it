@@ -1,0 +1,11 @@
+id = "chrome-remote-desktop-host"
+name = "chrome-remote-desktop-host"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["chrome-remote-desktop-host"]
+
+[defaults]
+note = "Runs a host daemon registered with Chrome for remote access"

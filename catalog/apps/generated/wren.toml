@@ -1,0 +1,11 @@
+id = "wren"
+name = "wren"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wren"]
+
+[defaults]
+note = "Wren language implementation/interpreter."

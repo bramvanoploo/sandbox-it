@@ -1,0 +1,11 @@
+id = "font-sen"
+name = "font-sen"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-sen"]
+
+[defaults]
+note = "Font cask; installs font files only, no executable."

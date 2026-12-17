@@ -1,0 +1,8 @@
+id = "appstream"
+name = "appstream"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["appstream"]

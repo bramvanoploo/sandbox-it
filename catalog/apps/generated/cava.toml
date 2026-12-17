@@ -1,0 +1,11 @@
+id = "cava"
+name = "cava"
+category = "audio-production"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["cava"]
+
+[defaults]
+note = "ALSA spectrum visualizer; needs audio device access"

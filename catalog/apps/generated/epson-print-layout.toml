@@ -1,0 +1,8 @@
+id = "epson-print-layout"
+name = "epson-print-layout"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["epson-print-layout"]

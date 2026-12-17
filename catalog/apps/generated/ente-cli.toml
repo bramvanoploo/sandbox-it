@@ -1,0 +1,8 @@
+id = "ente-cli"
+name = "ente-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ente-cli"]

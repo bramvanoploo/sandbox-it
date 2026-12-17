@@ -1,0 +1,8 @@
+id = "sidebarfavorites-manager"
+name = "sidebarfavorites-manager"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sidebarfavorites-manager"]

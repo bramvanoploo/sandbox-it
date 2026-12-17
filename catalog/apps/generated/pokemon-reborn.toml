@@ -1,0 +1,8 @@
+id = "pokemon-reborn"
+name = "pokemon-reborn"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pokemon-reborn"]

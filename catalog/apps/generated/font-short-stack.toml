@@ -1,0 +1,11 @@
+id = "font-short-stack"
+name = "font-short-stack"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-short-stack"]
+
+[defaults]
+note = "Font package; installs font files only, no executable UI"

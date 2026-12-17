@@ -1,0 +1,11 @@
+id = "oatpp"
+name = "oatpp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["oatpp"]
+
+[defaults]
+note = "C++ web framework; oatpp-app scaffolds/serves projects."

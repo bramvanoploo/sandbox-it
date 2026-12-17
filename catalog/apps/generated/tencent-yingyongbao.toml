@@ -1,0 +1,11 @@
+id = "tencent-yingyongbao"
+name = "tencent-yingyongbao"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tencent-yingyongbao"]
+
+[defaults]
+note = "App store client"

@@ -1,0 +1,11 @@
+id = "rapidjson"
+name = "rapidjson"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rapidjson"]
+
+[defaults]
+note = "C++ JSON parser/generator library; no runnable binary"

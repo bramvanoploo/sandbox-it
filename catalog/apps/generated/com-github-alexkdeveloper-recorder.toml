@@ -1,0 +1,11 @@
+id = "com-github-alexkdeveloper-recorder"
+name = "recorder"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.alexkdeveloper.recorder"]
+
+[defaults]
+note = "Screen recorder"

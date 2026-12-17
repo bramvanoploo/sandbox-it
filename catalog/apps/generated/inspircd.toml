@@ -1,0 +1,11 @@
+id = "inspircd"
+name = "inspircd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["inspircd"]
+
+[defaults]
+note = "IRC daemon; needs config file and outbound network"

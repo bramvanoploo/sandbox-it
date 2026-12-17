@@ -1,0 +1,11 @@
+id = "libxscrnsaver"
+name = "libxscrnsaver"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxscrnsaver"]
+
+[defaults]
+note = "X.Org Screen Saver extension client library; no standalone app"

@@ -1,0 +1,11 @@
+id = "xcb-util-cursor"
+name = "xcb-util-cursor"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xcb-util-cursor"]
+
+[defaults]
+note = "XCB cursor library (libXcursor replacement)"

@@ -1,0 +1,11 @@
+id = "sfm"
+name = "sfm"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sfm"]
+
+[defaults]
+note = "Proxy client for sing-box"

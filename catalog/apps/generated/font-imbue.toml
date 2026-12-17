@@ -1,0 +1,11 @@
+id = "font-imbue"
+name = "font-imbue"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-imbue"]
+
+[defaults]
+note = "Variable font files only; no executable."

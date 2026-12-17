@@ -1,0 +1,11 @@
+id = "mactex-no-gui"
+name = "mactex-no-gui"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mactex-no-gui"]
+
+[defaults]
+note = "TeX Live CLI only; no GUI TeX apps included"

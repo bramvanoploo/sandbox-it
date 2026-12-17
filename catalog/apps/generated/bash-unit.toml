@@ -1,0 +1,8 @@
+id = "bash-unit"
+name = "bash_unit"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bash_unit"]

@@ -1,0 +1,11 @@
+id = "io-github-qier222-yesplaymusic"
+name = "YesPlayMusic"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.qier222.YesPlayMusic"]
+
+[defaults]
+note = "Music streaming player client"

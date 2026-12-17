@@ -1,0 +1,11 @@
+id = "scalaenv"
+name = "scalaenv"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["scalaenv"]
+
+[defaults]
+note = "Manages multiple Scala/versions; writes to ~/.scalaenv"

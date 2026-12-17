@@ -1,0 +1,11 @@
+id = "font-blaka-ink"
+name = "font-blaka-ink"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-blaka-ink"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable."

@@ -1,0 +1,11 @@
+id = "aws-c-cal"
+name = "aws-c-cal"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aws-c-cal"]
+
+[defaults]
+note = "Crypto abstraction library package, no interactive UI"

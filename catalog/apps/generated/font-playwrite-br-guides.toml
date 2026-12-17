@@ -1,0 +1,11 @@
+id = "font-playwrite-br-guides"
+name = "font-playwrite-br-guides"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-br-guides"]
+
+[defaults]
+note = "Font package with writing guides; no executable"

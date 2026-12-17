@@ -1,0 +1,11 @@
+id = "argon2"
+name = "argon2"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["argon2"]
+
+[defaults]
+note = "Hashing library plus argon2 CLI"

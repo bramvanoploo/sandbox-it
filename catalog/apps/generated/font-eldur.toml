@@ -1,0 +1,12 @@
+id = "font-eldur"
+name = "font-eldur"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-eldur"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font-only cask; bitmap typeface, no executable app."

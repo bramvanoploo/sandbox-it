@@ -1,0 +1,11 @@
+id = "font-liberation-mono-for-powerline"
+name = "font-liberation-mono-for-powerline"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-liberation-mono-for-powerline"]
+
+[defaults]
+note = "Font cask: Literation Mono patched with Powerline symbols; terminal/shell font only."

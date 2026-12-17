@@ -1,0 +1,11 @@
+id = "org-jeffvli-feishin"
+name = "Feishin"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.jeffvli.feishin"]
+
+[defaults]
+note = "Music player client for Jellyfin/Navidrome/OpenSubsonic servers"

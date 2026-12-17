@@ -1,0 +1,11 @@
+id = "org-eclipse-java"
+name = "Eclipse IDE for Java Developers"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.eclipse.Java"]
+
+[defaults]
+note = "Full Java IDE; needs write access to a project workspace"

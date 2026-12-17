@@ -1,0 +1,8 @@
+id = "website-audit"
+name = "website-audit"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["website-audit"]

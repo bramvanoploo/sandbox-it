@@ -1,0 +1,8 @@
+id = "sql-translator"
+name = "sql-translator"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sql-translator"]

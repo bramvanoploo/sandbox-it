@@ -1,0 +1,8 @@
+id = "caldigit-thunderbolt-charging"
+name = "caldigit-thunderbolt-charging"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["caldigit-thunderbolt-charging"]

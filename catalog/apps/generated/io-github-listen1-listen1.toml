@@ -1,0 +1,11 @@
+id = "io-github-listen1-listen1"
+name = "Listen 1"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.listen1.Listen1"]
+
+[defaults]
+note = "Streams from third-party music sources; needs outbound network access."

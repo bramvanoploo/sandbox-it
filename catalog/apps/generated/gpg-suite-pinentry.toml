@@ -1,0 +1,11 @@
+id = "gpg-suite-pinentry"
+name = "gpg-suite-pinentry"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gpg-suite-pinentry"]
+
+[defaults]
+note = "Pinentry GUI helper for GPG Suite"

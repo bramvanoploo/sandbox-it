@@ -1,0 +1,11 @@
+id = "io-github-orangedrangon-android-messages-desktop"
+name = "Android Messages"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.OrangeDrangon.android-messages-desktop"]
+
+[defaults]
+note = "Requires a paired Android device for SMS/RCS relay."

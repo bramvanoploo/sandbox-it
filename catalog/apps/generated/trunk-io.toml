@@ -1,0 +1,8 @@
+id = "trunk-io"
+name = "trunk-io"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["trunk-io"]

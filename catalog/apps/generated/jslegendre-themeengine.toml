@@ -1,0 +1,8 @@
+id = "jslegendre-themeengine"
+name = "jslegendre-themeengine"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["jslegendre-themeengine"]

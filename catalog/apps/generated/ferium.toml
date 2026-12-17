@@ -1,0 +1,11 @@
+id = "ferium"
+name = "ferium"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ferium"]
+
+[defaults]
+note = "Manages Minecraft mods/modpacks; writes to modpack directories."

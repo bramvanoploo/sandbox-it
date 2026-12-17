@@ -1,0 +1,8 @@
+id = "triangle"
+name = "triangle"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["triangle"]

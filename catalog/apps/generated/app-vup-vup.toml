@@ -1,0 +1,11 @@
+id = "app-vup-vup"
+name = "Vup Cloud Storage"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.vup.Vup"]
+
+[defaults]
+note = "GUI client with integrated media server component"

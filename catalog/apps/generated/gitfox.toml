@@ -1,0 +1,8 @@
+id = "gitfox"
+name = "gitfox"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gitfox"]

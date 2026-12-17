@@ -1,0 +1,8 @@
+id = "swift-shift"
+name = "swift-shift"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["swift-shift"]

@@ -1,0 +1,11 @@
+id = "org-telegram-desktop-webview"
+name = "Telegram Desktop Webview Add-on"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.telegram.desktop.webview"]
+
+[defaults]
+note = "Webview add-on for Telegram Desktop; renders web content"

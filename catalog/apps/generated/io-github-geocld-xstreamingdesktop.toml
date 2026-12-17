@@ -1,0 +1,8 @@
+id = "io-github-geocld-xstreamingdesktop"
+name = "XStreamingDesktop"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.Geocld.XStreamingDesktop"]

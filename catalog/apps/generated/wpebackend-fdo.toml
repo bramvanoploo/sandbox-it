@@ -1,0 +1,11 @@
+id = "wpebackend-fdo"
+name = "wpebackend-fdo"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wpebackend-fdo"]
+
+[defaults]
+note = "Shared library backend for WPE WebKit; no executable."

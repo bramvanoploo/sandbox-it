@@ -1,0 +1,8 @@
+id = "loupedeck"
+name = "loupedeck"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["loupedeck"]

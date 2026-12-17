@@ -1,0 +1,12 @@
+id = "soulseek"
+name = "soulseek"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["soulseek"]
+
+[defaults]
+extra_allow_write = ["~/Downloads"]
+note = "P2P file sharing client"

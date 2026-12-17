@@ -1,0 +1,11 @@
+id = "keydb"
+name = "keydb"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["keydb"]
+
+[defaults]
+note = "Redis-compatible server; listens on TCP 6379."

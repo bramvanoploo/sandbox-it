@@ -1,0 +1,8 @@
+id = "cycling74-max"
+name = "cycling74-max"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cycling74-max"]

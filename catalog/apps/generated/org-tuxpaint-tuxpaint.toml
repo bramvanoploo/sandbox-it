@@ -1,0 +1,12 @@
+id = "org-tuxpaint-tuxpaint"
+name = "Tux Paint"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.tuxpaint.Tuxpaint"]
+
+[defaults]
+extra_allow_write = ["~/.tuxpaint", "~/Pictures"]
+note = "Children's drawing program; saves artwork to user folders."

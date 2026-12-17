@@ -1,0 +1,11 @@
+id = "liteide"
+name = "liteide"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["liteide"]
+
+[defaults]
+note = "Go IDE"

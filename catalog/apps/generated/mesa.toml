@@ -1,0 +1,11 @@
+id = "mesa"
+name = "mesa"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mesa"]
+
+[defaults]
+note = "Graphics library dependency"

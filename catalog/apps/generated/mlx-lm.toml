@@ -1,0 +1,11 @@
+id = "mlx-lm"
+name = "mlx-lm"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mlx-lm"]
+
+[defaults]
+note = "Python package exposing mlx_lm CLI subcommands for running LLMs."

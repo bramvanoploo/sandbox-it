@@ -1,0 +1,11 @@
+id = "locationsimulator"
+name = "locationsimulator"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["locationsimulator"]
+
+[defaults]
+note = "Spoofs device location for iOS/iPadOS Simulator"

@@ -1,0 +1,8 @@
+id = "prudent"
+name = "prudent"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["prudent"]

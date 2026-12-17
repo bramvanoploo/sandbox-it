@@ -1,0 +1,11 @@
+id = "com-github-raibtoffoletto-litteris"
+name = "Litteris"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.raibtoffoletto.litteris"]
+
+[defaults]
+note = "Penpal correspondence organizer"

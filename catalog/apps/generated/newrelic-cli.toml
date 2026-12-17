@@ -1,0 +1,8 @@
+id = "newrelic-cli"
+name = "newrelic-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["newrelic-cli"]

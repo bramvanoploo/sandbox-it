@@ -1,0 +1,11 @@
+id = "fluid-synth"
+name = "fluid-synth"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["fluid-synth"]
+
+[defaults]
+note = "SoundFont 2 software synthesizer"

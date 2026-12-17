@@ -1,0 +1,11 @@
+id = "stockfish"
+name = "stockfish"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["stockfish"]
+
+[defaults]
+note = "UCI chess engine; speaks UCI over stdin/stdout"

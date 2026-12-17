@@ -1,0 +1,11 @@
+id = "kubeone"
+name = "kubeone"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kubeone"]
+
+[defaults]
+note = "Automates cluster operations across environments"

@@ -1,0 +1,11 @@
+id = "get-api"
+name = "get-api"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["get-api"]
+
+[defaults]
+note = "GUI HTTP/API client for crafting and testing requests"

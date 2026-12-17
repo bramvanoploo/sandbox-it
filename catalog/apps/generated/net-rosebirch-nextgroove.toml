@@ -1,0 +1,11 @@
+id = "net-rosebirch-nextgroove"
+name = "NextGroove"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.rosebirch.nextgroove"]
+
+[defaults]
+note = "Streams music from a Nextcloud server"

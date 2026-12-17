@@ -1,0 +1,8 @@
+id = "yozefu"
+name = "yozefu"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["yozefu"]

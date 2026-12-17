@@ -1,0 +1,8 @@
+id = "aimersoft-video-converter-ultimate"
+name = "aimersoft-video-converter-ultimate"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["aimersoft-video-converter-ultimate"]

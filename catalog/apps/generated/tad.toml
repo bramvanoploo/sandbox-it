@@ -1,0 +1,8 @@
+id = "tad"
+name = "tad"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tad"]

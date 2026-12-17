@@ -1,0 +1,11 @@
+id = "io-gitlab-caveman250-gtkeddit"
+name = "gtkeddit"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gitlab.caveman250.gtkeddit"]
+
+[defaults]
+extra_allowed_domains = ["reddit.com"]

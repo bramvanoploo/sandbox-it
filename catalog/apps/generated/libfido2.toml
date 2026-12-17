@@ -1,0 +1,11 @@
+id = "libfido2"
+name = "libfido2"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libfido2"]
+
+[defaults]
+note = "FIDO 2.0/U2F library; ships fido2-* CLI helpers."

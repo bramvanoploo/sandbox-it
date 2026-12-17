@@ -1,0 +1,11 @@
+id = "zlib-ng"
+name = "zlib-ng"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zlib-ng"]
+
+[defaults]
+note = "zlib-compatible compression library"

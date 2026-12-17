@@ -1,0 +1,8 @@
+id = "font-fira-sans-condensed"
+name = "font-fira-sans-condensed"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-fira-sans-condensed"]

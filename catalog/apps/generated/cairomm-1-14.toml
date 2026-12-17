@@ -1,0 +1,11 @@
+id = "cairomm-1-14"
+name = "cairomm@1.14"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cairomm@1.14"]
+
+[defaults]
+note = "Versioned C++ bindings for cairo, library only"

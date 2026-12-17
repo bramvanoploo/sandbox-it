@@ -1,0 +1,11 @@
+id = "libvorbis"
+name = "libvorbis"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libvorbis"]
+
+[defaults]
+note = "Vorbis codec library plus ogg123/oggenc CLI tools."

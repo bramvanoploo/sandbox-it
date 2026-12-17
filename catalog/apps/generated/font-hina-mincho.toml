@@ -1,0 +1,11 @@
+id = "font-hina-mincho"
+name = "font-hina-mincho"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-hina-mincho"]
+
+[defaults]
+note = "Font package; no executable, installs typeface files."

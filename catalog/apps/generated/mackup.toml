@@ -1,0 +1,12 @@
+id = "mackup"
+name = "mackup"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mackup"]
+
+[defaults]
+extra_allow_write = ["~/.mackup", "~/Library/Application Support"]
+note = "Syncs app settings; needs access to app config dirs"

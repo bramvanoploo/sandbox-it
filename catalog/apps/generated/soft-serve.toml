@@ -1,0 +1,12 @@
+id = "soft-serve"
+name = "soft-serve"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["soft-serve"]
+
+[defaults]
+note = "Self-hosted Git server daemon"
+extra_allow_write = ["~/.soft-serve"]

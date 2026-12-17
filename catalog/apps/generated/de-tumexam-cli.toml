@@ -1,0 +1,11 @@
+id = "de-tumexam-cli"
+name = "TUMexam Client"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.tumexam.cli"]
+
+[defaults]
+note = "TUMexam client for managing students and exams"

@@ -1,0 +1,11 @@
+id = "cleanmymac-zh"
+name = "cleanmymac-zh"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cleanmymac-zh"]
+
+[defaults]
+note = "Chinese edition of CleanMyMac disk cleaner"

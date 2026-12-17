@@ -1,0 +1,11 @@
+id = "org-mobsya-thymiosuite"
+name = "Thymio Suite"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.mobsya.ThymioSuite"]
+
+[defaults]
+note = "Robot programming suite; may need USB/serial access for Thymio device"

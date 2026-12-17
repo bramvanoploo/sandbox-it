@@ -1,0 +1,11 @@
+id = "app-drey-dialect"
+name = "Dialect"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.drey.Dialect"]
+
+[defaults]
+note = "Translation client; needs outbound access to a LibreTranslate server."

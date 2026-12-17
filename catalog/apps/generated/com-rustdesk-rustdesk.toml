@@ -1,0 +1,11 @@
+id = "com-rustdesk-rustdesk"
+name = "RustDesk"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.rustdesk.RustDesk"]
+
+[defaults]
+note = "Remote desktop client; also installs a background service"

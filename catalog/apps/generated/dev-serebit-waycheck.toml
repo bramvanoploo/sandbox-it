@@ -1,0 +1,11 @@
+id = "dev-serebit-waycheck"
+name = "Waycheck"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.serebit.Waycheck"]
+
+[defaults]
+note = "Small GUI tool displaying Wayland compositor info."

@@ -1,0 +1,8 @@
+id = "microsoft-teams"
+name = "microsoft-teams"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["microsoft-teams"]

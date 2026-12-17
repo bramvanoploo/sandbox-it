@@ -1,0 +1,11 @@
+id = "r3"
+name = "r3"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["r3"]
+
+[defaults]
+note = "URL router library, no GUI"

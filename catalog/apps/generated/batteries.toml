@@ -1,0 +1,8 @@
+id = "batteries"
+name = "batteries"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["batteries"]

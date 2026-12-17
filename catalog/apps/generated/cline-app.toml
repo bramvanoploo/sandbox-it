@@ -1,0 +1,11 @@
+id = "cline-app"
+name = "cline-app"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cline-app"]
+
+[defaults]
+note = "AI coding assistant; needs model API access and workspace write"

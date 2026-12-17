@@ -1,0 +1,8 @@
+id = "ru-linux-gaming-portproton"
+name = "PortProton"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ru.linux_gaming.PortProton"]

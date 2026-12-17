@@ -1,0 +1,11 @@
+id = "font-playwrite-fr-trad-guides"
+name = "font-playwrite-fr-trad-guides"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-fr-trad-guides"]
+
+[defaults]
+note = "Font cask: French traditional handwriting font with guides."

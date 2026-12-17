@@ -1,0 +1,12 @@
+id = "azure-data-studio"
+name = "azure-data-studio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["azure-data-studio"]
+
+[defaults]
+extra_allowed_domains = ["*.database.windows.net", "*.database.azure.com"]
+note = "SQL Server management GUI; connects to database hosts."

@@ -1,0 +1,11 @@
+id = "gpgmepy"
+name = "gpgmepy"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gpgmepy"]
+
+[defaults]
+note = "Python bindings library; no runnable app"

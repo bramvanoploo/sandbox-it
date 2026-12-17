@@ -1,0 +1,11 @@
+id = "font-imprima"
+name = "font-imprima"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-imprima"]
+
+[defaults]
+note = "Font cask; installs typeface files"

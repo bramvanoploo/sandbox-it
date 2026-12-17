@@ -1,0 +1,11 @@
+id = "com-sourcepole-kadas"
+name = "Kadas Albireo"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.sourcepole.kadas"]
+
+[defaults]
+note = "Mapping/GIS viewer for non-specialist users"

@@ -1,0 +1,8 @@
+id = "terraform-docs"
+name = "terraform-docs"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["terraform-docs"]

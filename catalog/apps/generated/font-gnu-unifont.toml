@@ -1,0 +1,12 @@
+id = "font-gnu-unifont"
+name = "font-gnu-unifont"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-gnu-unifont"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; bitmap fallback font for GUI apps."

@@ -1,0 +1,8 @@
+id = "dosbox-staging"
+name = "dosbox-staging"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dosbox-staging"]

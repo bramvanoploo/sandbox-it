@@ -1,0 +1,11 @@
+id = "slacknimate"
+name = "slacknimate"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["slacknimate"]
+
+[defaults]
+extra_allowed_domains = ["slack.com"]

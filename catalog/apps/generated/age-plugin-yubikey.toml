@@ -1,0 +1,11 @@
+id = "age-plugin-yubikey"
+name = "age-plugin-yubikey"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["age-plugin-yubikey"]
+
+[defaults]
+note = "age plugin; needs PIV/YubiKey via USB or GPG"

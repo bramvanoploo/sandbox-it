@@ -1,0 +1,11 @@
+id = "libnghttp3"
+name = "libnghttp3"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libnghttp3"]
+
+[defaults]
+note = "C library (HTTP/3), no standalone UI"

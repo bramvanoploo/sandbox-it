@@ -1,0 +1,11 @@
+id = "hack-browser-data"
+name = "hack-browser-data"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hack-browser-data"]
+
+[defaults]
+note = "Reads/decrypts browser profile data; output is sensitive."

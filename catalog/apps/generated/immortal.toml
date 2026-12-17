@@ -1,0 +1,11 @@
+id = "immortal"
+name = "immortal"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["immortal"]
+
+[defaults]
+note = "Supervisor daemon that keeps child processes running"

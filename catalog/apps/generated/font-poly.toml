@@ -1,0 +1,11 @@
+id = "font-poly"
+name = "font-poly"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-poly"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]

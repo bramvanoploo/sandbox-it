@@ -1,0 +1,8 @@
+id = "thinlinc-client"
+name = "thinlinc-client"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["thinlinc-client"]

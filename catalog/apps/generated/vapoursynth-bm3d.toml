@@ -1,0 +1,11 @@
+id = "vapoursynth-bm3d"
+name = "vapoursynth-bm3d"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vapoursynth-bm3d"]
+
+[defaults]
+note = "VapourSynth denoising plugin"

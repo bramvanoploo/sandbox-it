@@ -1,0 +1,11 @@
+id = "flamebearer"
+name = "flamebearer"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["flamebearer"]
+
+[defaults]
+note = "Generates flame graphs from V8/Node profiles"

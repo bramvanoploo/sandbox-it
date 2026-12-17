@@ -1,0 +1,8 @@
+id = "ucloud"
+name = "ucloud"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ucloud"]

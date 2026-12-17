@@ -1,0 +1,12 @@
+id = "navigraph-charts"
+name = "navigraph-charts"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["navigraph-charts"]
+
+[defaults]
+extra_allowed_domains = ["navigraph.com"]
+note = "Requires Navigraph account login"

@@ -1,0 +1,11 @@
+id = "gimme"
+name = "gimme"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gimme"]
+
+[defaults]
+note = "Downloads Go toolchains into a local cache dir"

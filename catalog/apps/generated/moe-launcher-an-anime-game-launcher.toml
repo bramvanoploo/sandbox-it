@@ -1,0 +1,11 @@
+id = "moe-launcher-an-anime-game-launcher"
+name = "An Anime Game Launcher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["moe.launcher.an-anime-game-launcher"]
+
+[defaults]
+note = "Game launcher for anime game on Linux"

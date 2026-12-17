@@ -1,0 +1,11 @@
+id = "org-freedesktop-sdk-extension-php82"
+name = "PHP 8.2"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.php82"]
+
+[defaults]
+note = "SDK extension providing php CLI runtime"

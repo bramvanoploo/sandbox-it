@@ -1,0 +1,8 @@
+id = "ananas-analytics-desktop-edition"
+name = "ananas-analytics-desktop-edition"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ananas-analytics-desktop-edition"]

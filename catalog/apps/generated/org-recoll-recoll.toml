@@ -1,0 +1,12 @@
+id = "org-recoll-recoll"
+name = "Recoll"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.recoll.recoll"]
+
+[defaults]
+extra_allow_write = ["~/.cache/recoll", "~/.config/recoll"]
+note = "Indexes local documents for full-text search"

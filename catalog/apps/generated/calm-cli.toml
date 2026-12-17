@@ -1,0 +1,8 @@
+id = "calm-cli"
+name = "calm-cli"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["calm-cli"]

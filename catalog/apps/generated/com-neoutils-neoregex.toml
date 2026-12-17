@@ -1,0 +1,11 @@
+id = "com-neoutils-neoregex"
+name = "NeoRegex"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.neoutils.NeoRegex"]
+
+[defaults]
+note = "Regex editor and tester."

@@ -1,0 +1,11 @@
+id = "psysonic"
+name = "psysonic"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["psysonic"]
+
+[defaults]
+note = "Needs a reachable Subsonic/Navidrome server URL."

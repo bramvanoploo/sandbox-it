@@ -1,0 +1,8 @@
+id = "repeater"
+name = "repeater"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["repeater"]

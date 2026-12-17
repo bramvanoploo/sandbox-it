@@ -1,0 +1,11 @@
+id = "swaks"
+name = "swaks"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["swaks"]
+
+[defaults]
+note = "SMTP testing tool; needs outbound SMTP access."

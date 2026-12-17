@@ -1,0 +1,8 @@
+id = "com-github-ismaelmartinez-teams-for-linux"
+name = "Portal for Teams"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.IsmaelMartinez.teams_for_linux"]

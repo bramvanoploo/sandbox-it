@@ -1,0 +1,8 @@
+id = "ch-openboard-openboard"
+name = "OpenBoard"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ch.openboard.OpenBoard"]

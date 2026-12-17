@@ -1,0 +1,11 @@
+id = "immich-go"
+name = "immich-go"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["immich-go"]
+
+[defaults]
+note = "Uploads photos to a self-hosted Immich server"

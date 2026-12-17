@@ -1,0 +1,8 @@
+id = "net-mkiol-jupii"
+name = "Jupii"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.mkiol.Jupii"]

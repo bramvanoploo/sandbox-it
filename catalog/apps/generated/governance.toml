@@ -1,0 +1,11 @@
+id = "governance"
+name = "governance"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["governance"]
+
+[defaults]
+note = "No summary available; classification is a best guess."

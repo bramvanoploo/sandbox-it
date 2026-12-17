@@ -1,0 +1,11 @@
+id = "font-poppins-latin"
+name = "font-poppins-latin"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-poppins-latin"]
+
+[defaults]
+note = "Font package installed to system font directory"

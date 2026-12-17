@@ -1,0 +1,11 @@
+id = "vcflib"
+name = "vcflib"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vcflib"]
+
+[defaults]
+note = "C++ library plus bundled command-line tools"

@@ -1,0 +1,11 @@
+id = "davmail-app"
+name = "davmail-app"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["davmail-app"]
+
+[defaults]
+note = "Runs as tray/daemon proxy exposing local IMAP/SMTP/CalDAV to Exchange"

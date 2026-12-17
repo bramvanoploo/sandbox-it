@@ -1,0 +1,11 @@
+id = "cc-craftos-pc-craftos-pc-accelerated"
+name = "CraftOS-PC Accelerated"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["cc.craftos_pc.CraftOS-PC-Accelerated"]
+
+[defaults]
+note = "ComputerCraft emulator with GUI"

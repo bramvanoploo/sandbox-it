@@ -1,0 +1,11 @@
+id = "perceptualdiff"
+name = "perceptualdiff"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["perceptualdiff"]
+
+[defaults]
+note = "Compares two images, reports perceptual difference"

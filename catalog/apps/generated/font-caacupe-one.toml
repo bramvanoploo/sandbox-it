@@ -1,0 +1,11 @@
+id = "font-caacupe-one"
+name = "font-caacupe-one"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-caacupe-one"]
+
+[defaults]
+note = "Font files installed to system font directory"

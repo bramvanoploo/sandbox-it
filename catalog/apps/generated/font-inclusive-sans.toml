@@ -1,0 +1,11 @@
+id = "font-inclusive-sans"
+name = "font-inclusive-sans"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-inclusive-sans"]
+
+[defaults]
+note = "Font cask; installs typeface files"

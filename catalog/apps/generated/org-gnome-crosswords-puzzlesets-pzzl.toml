@@ -1,0 +1,8 @@
+id = "org-gnome-crosswords-puzzlesets-pzzl"
+name = "De Telegraaf-puzzelsets"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.Crosswords.PuzzleSets.pzzl"]

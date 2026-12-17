@@ -1,0 +1,8 @@
+id = "pgbouncer"
+name = "pgbouncer"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pgbouncer"]

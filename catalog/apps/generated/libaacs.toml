@@ -1,0 +1,11 @@
+id = "libaacs"
+name = "libaacs"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libaacs"]
+
+[defaults]
+note = "Shared library only; requires key database"

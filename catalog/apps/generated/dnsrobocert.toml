@@ -1,0 +1,11 @@
+id = "dnsrobocert"
+name = "dnsrobocert"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dnsrobocert"]
+
+[defaults]
+note = "Renews Let's Encrypt certs via DNS challenges"

@@ -1,0 +1,11 @@
+id = "com-jeffser-alpaca-plugins-amd"
+name = "Alpaca AMD Support"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.jeffser.Alpaca.Plugins.AMD"]
+
+[defaults]
+note = "GPU support plugin for Alpaca AI app"

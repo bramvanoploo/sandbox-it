@@ -1,0 +1,11 @@
+id = "font-maple-mono-normal-nf"
+name = "font-maple-mono-normal-nf"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-maple-mono-normal-nf"]
+
+[defaults]
+note = "Font cask; installs font files only, no executable"

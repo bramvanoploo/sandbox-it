@@ -1,0 +1,11 @@
+id = "glktermw"
+name = "glktermw"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["glktermw"]
+
+[defaults]
+note = "Unicode-capable terminal Glk library."

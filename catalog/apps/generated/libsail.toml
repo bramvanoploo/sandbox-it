@@ -1,0 +1,11 @@
+id = "libsail"
+name = "libsail"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libsail"]
+
+[defaults]
+note = "Image decoding library"

@@ -1,0 +1,11 @@
+id = "font-sura"
+name = "font-sura"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-sura"]
+
+[defaults]
+note = "Font cask; installs typeface files for GUI use."

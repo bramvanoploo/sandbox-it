@@ -1,0 +1,8 @@
+id = "podcast-archiver"
+name = "podcast-archiver"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["podcast-archiver"]

@@ -1,0 +1,8 @@
+id = "pieces-os"
+name = "pieces-os"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pieces-os"]

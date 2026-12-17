@@ -1,0 +1,12 @@
+id = "font-noto-sans-cjk-kr"
+name = "font-noto-sans-cjk-kr"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-cjk-kr"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font package (Korean)"

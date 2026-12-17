@@ -1,0 +1,11 @@
+id = "font-yeon-sung"
+name = "font-yeon-sung"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-yeon-sung"]
+
+[defaults]
+note = "Font package; no executable"

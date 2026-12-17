@@ -1,0 +1,11 @@
+id = "isa-l"
+name = "isa-l"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["isa-l"]
+
+[defaults]
+note = "Storage acceleration library"

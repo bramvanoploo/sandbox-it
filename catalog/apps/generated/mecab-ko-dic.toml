@@ -1,0 +1,11 @@
+id = "mecab-ko-dic"
+name = "mecab-ko-dic"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mecab-ko-dic"]
+
+[defaults]
+note = "Korean dictionary data for MeCab"

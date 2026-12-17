@@ -1,0 +1,11 @@
+id = "youku"
+name = "youku"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["youku"]
+
+[defaults]
+extra_allowed_domains = ["youku.com"]

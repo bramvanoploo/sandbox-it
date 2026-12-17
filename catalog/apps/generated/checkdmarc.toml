@@ -1,0 +1,11 @@
+id = "checkdmarc"
+name = "checkdmarc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["checkdmarc"]
+
+[defaults]
+note = "Resolves DNS SPF/DMARC records; needs DNS/network access."

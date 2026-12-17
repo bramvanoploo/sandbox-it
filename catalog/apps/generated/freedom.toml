@@ -1,0 +1,11 @@
+id = "freedom"
+name = "freedom"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["freedom"]
+
+[defaults]
+note = "Blocks apps and websites; runs in background"

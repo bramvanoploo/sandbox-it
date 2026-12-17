@@ -1,0 +1,11 @@
+id = "org-sugarlabs-solarsystem"
+name = "Solar System"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.sugarlabs.SolarSystem"]
+
+[defaults]
+note = "Educational activity"

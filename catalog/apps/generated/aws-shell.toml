@@ -1,0 +1,12 @@
+id = "aws-shell"
+name = "aws-shell"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["aws-shell"]
+
+[defaults]
+extra_allow_write = ["~/.aws"]
+note = "Interactive AWS CLI REPL"

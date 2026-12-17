@@ -1,0 +1,11 @@
+id = "org-gnome-snapshot"
+name = "Camera"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.Snapshot"]
+
+[defaults]
+note = "GNOME camera app for photos and videos"

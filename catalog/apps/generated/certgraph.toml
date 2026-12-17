@@ -1,0 +1,11 @@
+id = "certgraph"
+name = "certgraph"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["certgraph"]
+
+[defaults]
+note = "Crawls certificate SAN graph from CLI"

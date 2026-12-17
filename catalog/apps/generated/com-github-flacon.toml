@@ -1,0 +1,11 @@
+id = "com-github-flacon"
+name = "Flacon"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.Flacon"]
+
+[defaults]
+note = "Extracts per-track audio files from a single album image/file"

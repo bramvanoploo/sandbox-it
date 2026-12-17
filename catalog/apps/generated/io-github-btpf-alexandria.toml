@@ -1,0 +1,8 @@
+id = "io-github-btpf-alexandria"
+name = "Alexandria"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.btpf.alexandria"]

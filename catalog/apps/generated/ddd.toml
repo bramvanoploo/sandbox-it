@@ -1,0 +1,11 @@
+id = "ddd"
+name = "ddd"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ddd"]
+
+[defaults]
+note = "GUI front-end wrapping gdb/dbx"

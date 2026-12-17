@@ -1,0 +1,11 @@
+id = "net-drawpile-drawpile"
+name = "Drawpile"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.drawpile.drawpile"]
+
+[defaults]
+note = "collaborative drawing sessions over network"

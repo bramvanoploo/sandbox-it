@@ -1,0 +1,12 @@
+id = "font-gugi"
+name = "font-gugi"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-gugi"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs typeface files for GUI apps."

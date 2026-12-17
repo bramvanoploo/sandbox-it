@@ -1,0 +1,11 @@
+id = "font-terminus"
+name = "font-terminus"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-terminus"]
+
+[defaults]
+note = "Font-only cask; installs typeface files, no runnable app"

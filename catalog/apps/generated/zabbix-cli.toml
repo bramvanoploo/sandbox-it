@@ -1,0 +1,11 @@
+id = "zabbix-cli"
+name = "zabbix-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zabbix-cli"]
+
+[defaults]
+note = "Talks to a Zabbix server; needs server URL/credentials"

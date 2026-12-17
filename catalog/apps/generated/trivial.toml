@@ -1,0 +1,11 @@
+id = "trivial"
+name = "trivial"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["trivial"]
+
+[defaults]
+note = "File transfer server; needs inbound ports and writable share dir"

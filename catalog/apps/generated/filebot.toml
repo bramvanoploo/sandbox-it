@@ -1,0 +1,8 @@
+id = "filebot"
+name = "filebot"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["filebot"]

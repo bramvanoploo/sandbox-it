@@ -1,0 +1,13 @@
+id = "org-gpodder-gpodder"
+name = "gPodder"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gpodder.gpodder"]
+
+[defaults]
+note = "Podcast client; downloads episodes over network"
+working_dir = "/app/data"
+extra_allow_write = ["/app/data"]

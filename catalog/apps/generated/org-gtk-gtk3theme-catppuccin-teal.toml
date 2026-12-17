@@ -1,0 +1,8 @@
+id = "org-gtk-gtk3theme-catppuccin-teal"
+name = "Catppuccin-teal"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Catppuccin-teal"]

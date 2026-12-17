@@ -1,0 +1,11 @@
+id = "org-syntalos-syntalos"
+name = "Syntalos"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.syntalos.syntalos"]
+
+[defaults]
+note = "Qt app for synchronized experiment data acquisition; may need USB/device access."

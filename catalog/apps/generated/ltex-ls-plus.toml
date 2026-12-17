@@ -1,0 +1,11 @@
+id = "ltex-ls-plus"
+name = "ltex-ls-plus"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ltex-ls-plus"]
+
+[defaults]
+note = "LanguageTool LSP server (maintained fork)"

@@ -1,0 +1,8 @@
+id = "net-sourceforge-m64py-m64py"
+name = "M64Py"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sourceforge.m64py.M64Py"]

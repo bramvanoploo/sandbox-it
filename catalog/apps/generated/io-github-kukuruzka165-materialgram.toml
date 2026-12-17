@@ -1,0 +1,12 @@
+id = "io-github-kukuruzka165-materialgram"
+name = "materialgram"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.kukuruzka165.materialgram"]
+
+[defaults]
+extra_allowed_domains = ["telegram.org", "t.me"]
+note = "Telegram client"

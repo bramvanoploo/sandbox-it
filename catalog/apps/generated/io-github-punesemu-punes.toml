@@ -1,0 +1,11 @@
+id = "io-github-punesemu-punes"
+name = "puNES"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.punesemu.puNES"]
+
+[defaults]
+note = "NES emulator; needs local ROM files"

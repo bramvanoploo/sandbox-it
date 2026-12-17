@@ -1,0 +1,8 @@
+id = "kotlin-native"
+name = "kotlin-native"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kotlin-native"]

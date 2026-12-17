@@ -1,0 +1,8 @@
+id = "x265"
+name = "x265"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["x265"]

@@ -1,0 +1,8 @@
+id = "annotate"
+name = "annotate"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["annotate"]

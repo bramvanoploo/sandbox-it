@@ -1,0 +1,11 @@
+id = "shadowsocks-rust"
+name = "shadowsocks-rust"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["shadowsocks-rust"]
+
+[defaults]
+note = "Local SOCKS5/HTTP proxy daemon."

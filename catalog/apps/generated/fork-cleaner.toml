@@ -1,0 +1,12 @@
+id = "fork-cleaner"
+name = "fork-cleaner"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fork-cleaner"]
+
+[defaults]
+extra_allowed_domains = ["api.github.com", "github.com"]
+note = "Requires GitHub token"

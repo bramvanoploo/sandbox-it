@@ -1,0 +1,12 @@
+id = "font-elice-digital-baeum"
+name = "font-elice-digital-baeum"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-elice-digital-baeum"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font-only cask; Korean typeface, no executable app."

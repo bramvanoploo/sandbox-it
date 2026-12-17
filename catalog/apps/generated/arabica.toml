@@ -1,0 +1,11 @@
+id = "arabica"
+name = "arabica"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["arabica"]
+
+[defaults]
+note = "C++ XML toolkit with CLI utilities"

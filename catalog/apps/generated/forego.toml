@@ -1,0 +1,11 @@
+id = "forego"
+name = "forego"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["forego"]
+
+[defaults]
+note = "Procfile process runner (Foreman port)."

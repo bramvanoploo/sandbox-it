@@ -1,0 +1,11 @@
+id = "stress-ng"
+name = "stress-ng"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["stress-ng"]
+
+[defaults]
+note = "Stress tests CPU, memory, I/O, and other subsystems"

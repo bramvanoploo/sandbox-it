@@ -1,0 +1,8 @@
+id = "c4core"
+name = "c4core"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["c4core"]

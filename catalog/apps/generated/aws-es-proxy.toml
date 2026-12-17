@@ -1,0 +1,11 @@
+id = "aws-es-proxy"
+name = "aws-es-proxy"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aws-es-proxy"]
+
+[defaults]
+note = "Long-running HTTP proxy to AWS Elasticsearch endpoint"

@@ -1,0 +1,8 @@
+id = "php"
+name = "php"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["php"]

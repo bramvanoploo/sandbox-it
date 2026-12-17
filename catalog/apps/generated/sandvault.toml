@@ -1,0 +1,11 @@
+id = "sandvault"
+name = "sandvault"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sandvault"]
+
+[defaults]
+note = "Runs AI agents in a sandboxed macOS user account"

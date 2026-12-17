@@ -1,0 +1,11 @@
+id = "zsh-autosuggestions"
+name = "zsh-autosuggestions"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zsh-autosuggestions"]
+
+[defaults]
+note = "Zsh plugin for history-based autosuggestions"

@@ -1,0 +1,8 @@
+id = "playwright-mcp"
+name = "playwright-mcp"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["playwright-mcp"]

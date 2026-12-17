@@ -1,0 +1,8 @@
+id = "com-cherry-ai-cherrystudio"
+name = "Cherry Studio"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.cherry_ai.CherryStudio"]

@@ -1,0 +1,11 @@
+id = "paneru"
+name = "paneru"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["paneru"]
+
+[defaults]
+note = "macOS tiling window manager; requires macOS window APIs."

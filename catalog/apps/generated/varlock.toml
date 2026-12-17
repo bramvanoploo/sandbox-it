@@ -1,0 +1,11 @@
+id = "varlock"
+name = "varlock"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["varlock"]
+
+[defaults]
+note = "Validates and documents .env files via @env-spec comments"

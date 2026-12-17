@@ -1,0 +1,11 @@
+id = "openframeworks"
+name = "openframeworks"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openframeworks"]
+
+[defaults]
+note = "C++ creative-coding toolkit/SDK, not a standalone app"

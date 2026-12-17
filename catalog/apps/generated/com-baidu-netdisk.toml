@@ -1,0 +1,12 @@
+id = "com-baidu-netdisk"
+name = "Baidu Netdisk"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.baidu.NetDisk"]
+
+[defaults]
+extra_allowed_domains = ["pan.baidu.com"]
+note = "Cloud sync client; requires login and network"

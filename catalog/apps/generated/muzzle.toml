@@ -1,0 +1,11 @@
+id = "muzzle"
+name = "muzzle"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["muzzle"]
+
+[defaults]
+note = "Silences notifications during screensharing"

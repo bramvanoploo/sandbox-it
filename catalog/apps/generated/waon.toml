@@ -1,0 +1,11 @@
+id = "waon"
+name = "waon"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["waon"]
+
+[defaults]
+note = "Transcribes wave audio to note sequences via CLI"

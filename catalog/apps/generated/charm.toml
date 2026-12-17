@@ -1,0 +1,11 @@
+id = "charm"
+name = "charm"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["charm"]
+
+[defaults]
+note = "Manages Juju charms; needs Juju controller access"

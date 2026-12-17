@@ -1,0 +1,11 @@
+id = "ivolume"
+name = "ivolume"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ivolume"]
+
+[defaults]
+note = "Normalizes playback volume across songs"

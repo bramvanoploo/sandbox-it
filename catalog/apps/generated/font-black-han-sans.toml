@@ -1,0 +1,11 @@
+id = "font-black-han-sans"
+name = "font-black-han-sans"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-black-han-sans"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable."

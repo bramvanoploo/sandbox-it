@@ -1,0 +1,11 @@
+id = "font-bizter"
+name = "font-bizter"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-bizter"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable."

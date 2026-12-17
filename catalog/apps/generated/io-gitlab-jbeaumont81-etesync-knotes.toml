@@ -1,0 +1,11 @@
+id = "io-gitlab-jbeaumont81-etesync-knotes"
+name = "Etesync-Knotes"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gitlab.JBeaumont81.Etesync-Knotes"]
+
+[defaults]
+note = "Etesync-backed note taking"

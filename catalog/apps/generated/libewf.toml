@@ -1,0 +1,8 @@
+id = "libewf"
+name = "libewf"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libewf"]

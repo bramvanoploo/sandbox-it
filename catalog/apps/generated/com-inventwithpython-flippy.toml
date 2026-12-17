@@ -1,0 +1,8 @@
+id = "com-inventwithpython-flippy"
+name = "Flippy"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.inventwithpython.flippy"]

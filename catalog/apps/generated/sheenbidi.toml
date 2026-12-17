@@ -1,0 +1,11 @@
+id = "sheenbidi"
+name = "sheenbidi"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sheenbidi"]
+
+[defaults]
+note = "Unicode Bidirectional Algorithm library; no GUI"

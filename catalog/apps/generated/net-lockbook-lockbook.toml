@@ -1,0 +1,11 @@
+id = "net-lockbook-lockbook"
+name = "Lockbook"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.lockbook.Lockbook"]
+
+[defaults]
+note = "Encrypted notes/sketching"

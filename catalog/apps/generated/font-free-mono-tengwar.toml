@@ -1,0 +1,12 @@
+id = "font-free-mono-tengwar"
+name = "font-free-mono-tengwar"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-free-mono-tengwar"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font package installed into user font directory; no runnable app."

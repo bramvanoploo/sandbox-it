@@ -1,0 +1,8 @@
+id = "macx-dvd-ripper-pro"
+name = "macx-dvd-ripper-pro"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["macx-dvd-ripper-pro"]

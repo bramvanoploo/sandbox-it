@@ -1,0 +1,8 @@
+id = "org-freedesktop-sdk-extension-node20"
+name = "Node.js 20.x"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.node20"]

@@ -1,0 +1,8 @@
+id = "clangql"
+name = "clangql"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["clangql"]

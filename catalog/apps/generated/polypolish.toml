@@ -1,0 +1,11 @@
+id = "polypolish"
+name = "polypolish"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["polypolish"]
+
+[defaults]
+note = "Polishes long-read assemblies with short reads"

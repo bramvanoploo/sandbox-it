@@ -1,0 +1,11 @@
+id = "qtconnectivity"
+name = "qtconnectivity"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qtconnectivity"]
+
+[defaults]
+note = "Qt library module for Bluetooth access; not a standalone app"

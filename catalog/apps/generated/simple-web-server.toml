@@ -1,0 +1,11 @@
+id = "simple-web-server"
+name = "simple-web-server"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["simple-web-server"]
+
+[defaults]
+note = "Serves local directories over HTTP on localhost"

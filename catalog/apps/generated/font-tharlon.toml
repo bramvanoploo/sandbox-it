@@ -1,0 +1,12 @@
+id = "font-tharlon"
+name = "font-tharlon"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tharlon"]
+
+[defaults]
+working_dir = "~/Library/Fonts"
+note = "Font files installed to ~/Library/Fonts; no executable."

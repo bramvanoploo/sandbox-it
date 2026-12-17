@@ -1,0 +1,8 @@
+id = "gnome-recipes"
+name = "gnome-recipes"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gnome-recipes"]

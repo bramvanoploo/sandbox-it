@@ -1,0 +1,11 @@
+id = "hadoop"
+name = "hadoop"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hadoop"]
+
+[defaults]
+note = "Runs NameNode/DataNode/ResourceManager daemons; needs writable HADOOP_HOME/logs."

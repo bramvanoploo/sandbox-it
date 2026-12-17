@@ -1,0 +1,11 @@
+id = "io-github-huderlem-porymap"
+name = "Porymap"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.huderlem.porymap"]
+
+[defaults]
+note = "Map editor for Pokémon gen-3 decomp projects; works on a local project directory"

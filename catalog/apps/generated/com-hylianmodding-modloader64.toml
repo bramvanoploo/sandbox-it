@@ -1,0 +1,11 @@
+id = "com-hylianmodding-modloader64"
+name = "ModLoader64"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.hylianmodding.modloader64"]
+
+[defaults]
+note = "Needs N64 ROM files supplied by user"

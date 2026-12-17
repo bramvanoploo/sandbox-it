@@ -1,0 +1,11 @@
+id = "font-jsmath-cmbx10"
+name = "font-jsmath-cmbx10"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-jsmath-cmbx10"]
+
+[defaults]
+note = "Font cask: jsMath Computer Modern bold letters"

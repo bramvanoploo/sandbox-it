@@ -1,0 +1,8 @@
+id = "doppler-app"
+name = "doppler-app"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["doppler-app"]

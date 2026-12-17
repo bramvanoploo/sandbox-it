@@ -1,0 +1,11 @@
+id = "io-github-cleomenezesjr-serigy"
+name = "Serigy"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.cleomenezesjr.Serigy"]
+
+[defaults]
+note = "Minimal clipboard manager"

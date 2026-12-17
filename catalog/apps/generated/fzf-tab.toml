@@ -1,0 +1,11 @@
+id = "fzf-tab"
+name = "fzf-tab"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fzf-tab"]
+
+[defaults]
+note = "zsh completion widget plugin"

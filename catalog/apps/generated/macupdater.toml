@@ -1,0 +1,12 @@
+id = "macupdater"
+name = "macupdater"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["macupdater"]
+
+[defaults]
+extra_allowed_domains = ["formula.brew.sh", "ghcr.io", "github.com", "api.github.com"]
+note = "GUI app that checks upstream package sources for newer versions; needs outbound HTTPS."

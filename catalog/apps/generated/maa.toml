@@ -1,0 +1,11 @@
+id = "maa"
+name = "maa"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["maa"]
+
+[defaults]
+note = "Automates Arknights daily tasks; needs outbound network access."

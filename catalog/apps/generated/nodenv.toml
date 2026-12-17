@@ -1,0 +1,11 @@
+id = "nodenv"
+name = "nodenv"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nodenv"]
+
+[defaults]
+extra_allow_write = ["~/.nodenv"]

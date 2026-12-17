@@ -1,0 +1,11 @@
+id = "dry"
+name = "dry"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["dry"]
+
+[defaults]
+note = "Docker/Swarm TUI; talks to local docker socket"

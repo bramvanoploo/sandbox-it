@@ -1,0 +1,8 @@
+id = "projectable"
+name = "projectable"
+category = "desktop-utility"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["projectable"]

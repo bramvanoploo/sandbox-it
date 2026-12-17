@@ -1,0 +1,11 @@
+id = "libjwt"
+name = "libjwt"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libjwt"]
+
+[defaults]
+note = "Library only; no standalone executable."

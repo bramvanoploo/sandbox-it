@@ -1,0 +1,12 @@
+id = "dev-pantheum-janus"
+name = "Janus"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.pantheum.janus"]
+
+[defaults]
+working_dir = "/app/data"
+note = "Simple text editor."

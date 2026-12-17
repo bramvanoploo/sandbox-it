@@ -1,0 +1,11 @@
+id = "ejdb"
+name = "ejdb"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ejdb"]
+
+[defaults]
+note = "Embedded C11 JSON database library"

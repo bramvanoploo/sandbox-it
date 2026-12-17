@@ -1,0 +1,12 @@
+id = "polkadot-js"
+name = "polkadot-js"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["polkadot-js"]
+
+[defaults]
+extra_allowed_domains = ["polkadot.js.org"]
+note = "Web-based portal wrapper for Polkadot/Substrate"

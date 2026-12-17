@@ -1,0 +1,8 @@
+id = "nuage"
+name = "nuage"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["nuage"]

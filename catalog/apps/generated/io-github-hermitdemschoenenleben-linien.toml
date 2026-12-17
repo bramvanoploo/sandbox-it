@@ -1,0 +1,11 @@
+id = "io-github-hermitdemschoenenleben-linien"
+name = "Linien"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.hermitdemschoenenleben.linien"]
+
+[defaults]
+note = "Spectroscopy lock tool"

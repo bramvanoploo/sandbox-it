@@ -1,0 +1,11 @@
+id = "mecab"
+name = "mecab"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mecab"]
+
+[defaults]
+note = "Morphological analyzer CLI; requires a dictionary package"

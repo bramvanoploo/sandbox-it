@@ -1,0 +1,11 @@
+id = "kubetail"
+name = "kubetail"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kubetail"]
+
+[defaults]
+note = "Tails pod logs; optional local web dashboard"

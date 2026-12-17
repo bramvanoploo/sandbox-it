@@ -1,0 +1,11 @@
+id = "font-museo"
+name = "font-museo"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-museo"]
+
+[defaults]
+note = "Font package; no executable, installed to user font directory"

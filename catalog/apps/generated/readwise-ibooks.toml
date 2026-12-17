@@ -1,0 +1,12 @@
+id = "readwise-ibooks"
+name = "readwise-ibooks"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["readwise-ibooks"]
+
+[defaults]
+extra_allowed_domains = ["readwise.io"]
+note = "Pushes Apple Books highlights to Readwise"

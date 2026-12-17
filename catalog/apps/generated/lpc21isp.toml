@@ -1,0 +1,11 @@
+id = "lpc21isp"
+name = "lpc21isp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lpc21isp"]
+
+[defaults]
+note = "Needs serial/USB device access for flashing"

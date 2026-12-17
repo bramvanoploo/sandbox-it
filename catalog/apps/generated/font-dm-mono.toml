@@ -1,0 +1,11 @@
+id = "font-dm-mono"
+name = "font-dm-mono"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-dm-mono"]
+
+[defaults]
+note = "Font package; no executable, installs typeface files"

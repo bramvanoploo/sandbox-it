@@ -1,0 +1,8 @@
+id = "mockplus"
+name = "mockplus"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mockplus"]

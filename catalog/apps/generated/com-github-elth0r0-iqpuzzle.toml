@@ -1,0 +1,11 @@
+id = "com-github-elth0r0-iqpuzzle"
+name = "iQPuzzle"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.elth0r0.iqpuzzle"]
+
+[defaults]
+note = "Pentomino puzzle game"

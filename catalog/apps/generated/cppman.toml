@@ -1,0 +1,12 @@
+id = "cppman"
+name = "cppman"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cppman"]
+
+[defaults]
+extra_allowed_domains = ["cplusplus.com", "cppreference.com"]
+note = "Fetches and caches C++ man pages"

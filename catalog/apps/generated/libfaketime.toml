@@ -1,0 +1,11 @@
+id = "libfaketime"
+name = "libfaketime"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libfaketime"]
+
+[defaults]
+note = "LD_PRELOAD time-faking library; ships faketime wrapper."

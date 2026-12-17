@@ -1,0 +1,11 @@
+id = "pg-cron"
+name = "pg_cron"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pg_cron"]
+
+[defaults]
+note = "PostgreSQL extension; jobs run inside the server"

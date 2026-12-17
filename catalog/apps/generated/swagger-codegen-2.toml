@@ -1,0 +1,11 @@
+id = "swagger-codegen-2"
+name = "swagger-codegen@2"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["swagger-codegen@2"]
+
+[defaults]
+note = "Legacy 2.x OpenAPI code generator."

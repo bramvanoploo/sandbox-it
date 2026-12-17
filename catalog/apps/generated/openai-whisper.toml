@@ -1,0 +1,11 @@
+id = "openai-whisper"
+name = "openai-whisper"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openai-whisper"]
+
+[defaults]
+note = "Speech-to-text transcription model/CLI"

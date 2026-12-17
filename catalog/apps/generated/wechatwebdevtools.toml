@@ -1,0 +1,11 @@
+id = "wechatwebdevtools"
+name = "wechatwebdevtools"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["wechatwebdevtools"]
+
+[defaults]
+note = "Mini Program / Official Account devtools"

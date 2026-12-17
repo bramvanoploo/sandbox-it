@@ -1,0 +1,12 @@
+id = "me-ahola-aphototoollibre"
+name = "A Photo Tool (Libre)"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["me.ahola.aphototoollibre"]
+
+[defaults]
+extra_allow_write = ["~/Pictures"]
+note = "Photo editor."

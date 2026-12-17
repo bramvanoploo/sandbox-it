@@ -1,0 +1,11 @@
+id = "font-lxgw-marker-gothic"
+name = "font-lxgw-marker-gothic"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-lxgw-marker-gothic"]
+
+[defaults]
+note = "Font cask: geometric sans for Traditional Chinese and Latin"

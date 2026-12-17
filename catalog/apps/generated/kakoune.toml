@@ -1,0 +1,11 @@
+id = "kakoune"
+name = "kakoune"
+category = "desktop-utility"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["kakoune"]
+
+[defaults]
+note = "Modal TUI editor; config in ~/.config/kak."

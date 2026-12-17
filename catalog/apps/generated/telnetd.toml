@@ -1,0 +1,11 @@
+id = "telnetd"
+name = "telnetd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["telnetd"]
+
+[defaults]
+note = "Runs as a daemon; needs root/privileged ports."

@@ -1,0 +1,8 @@
+id = "utc-menu-clock"
+name = "utc-menu-clock"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["utc-menu-clock"]

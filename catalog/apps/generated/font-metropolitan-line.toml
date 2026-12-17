@@ -1,0 +1,11 @@
+id = "font-metropolitan-line"
+name = "font-metropolitan-line"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-metropolitan-line"]
+
+[defaults]
+note = "Font cask; installs typeface files into the user font directory."

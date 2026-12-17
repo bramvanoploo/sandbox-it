@@ -1,0 +1,11 @@
+id = "font-devonshire"
+name = "font-devonshire"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-devonshire"]
+
+[defaults]
+note = "Font files only; no executable."

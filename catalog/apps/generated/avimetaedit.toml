@@ -1,0 +1,8 @@
+id = "avimetaedit"
+name = "avimetaedit"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["avimetaedit"]

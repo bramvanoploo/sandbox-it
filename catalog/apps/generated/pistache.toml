@@ -1,0 +1,11 @@
+id = "pistache"
+name = "pistache"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pistache"]
+
+[defaults]
+note = "C++ HTTP/REST framework library, no GUI"

@@ -1,0 +1,12 @@
+id = "glab"
+name = "glab"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["glab"]
+
+[defaults]
+extra_allowed_domains = ["gitlab.com"]
+note = "Needs auth token for GitLab API"

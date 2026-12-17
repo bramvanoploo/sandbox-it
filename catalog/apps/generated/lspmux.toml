@@ -1,0 +1,11 @@
+id = "lspmux"
+name = "lspmux"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lspmux"]
+
+[defaults]
+note = "LSP proxy daemon; spawns language servers on demand"

@@ -1,0 +1,11 @@
+id = "netris"
+name = "netris"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["netris"]
+
+[defaults]
+note = "Networked Tetris game"

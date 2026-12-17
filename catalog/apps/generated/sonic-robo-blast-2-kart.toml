@@ -1,0 +1,8 @@
+id = "sonic-robo-blast-2-kart"
+name = "sonic-robo-blast-2-kart"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sonic-robo-blast-2-kart"]

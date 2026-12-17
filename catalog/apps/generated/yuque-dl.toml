@@ -1,0 +1,12 @@
+id = "yuque-dl"
+name = "yuque-dl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["yuque-dl"]
+
+[defaults]
+extra_allowed_domains = ["yuque.com"]
+note = "Downloads Yuque knowledge base content over HTTPS"

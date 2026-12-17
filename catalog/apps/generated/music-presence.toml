@@ -1,0 +1,11 @@
+id = "music-presence"
+name = "music-presence"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["music-presence"]
+
+[defaults]
+note = "Runs in background publishing Discord presence"

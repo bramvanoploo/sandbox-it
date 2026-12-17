@@ -1,0 +1,11 @@
+id = "org-dolphinemu-dolphin-emu"
+name = "Dolphin Emulator"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.DolphinEmu.dolphin-emu"]
+
+[defaults]
+note = "GameCube/Wii emulator; needs GPU access and game file reads"

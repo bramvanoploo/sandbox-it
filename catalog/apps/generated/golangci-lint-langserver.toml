@@ -1,0 +1,11 @@
+id = "golangci-lint-langserver"
+name = "golangci-lint-langserver"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["golangci-lint-langserver"]
+
+[defaults]
+note = "LSP server over stdio, launched by editors."

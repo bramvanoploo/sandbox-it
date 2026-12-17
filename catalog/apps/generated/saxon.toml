@@ -1,0 +1,8 @@
+id = "saxon"
+name = "saxon"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["saxon"]

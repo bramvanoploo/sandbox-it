@@ -1,0 +1,11 @@
+id = "font-playwrite-hr-guides"
+name = "font-playwrite-hr-guides"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-hr-guides"]
+
+[defaults]
+note = "Font-only cask; handwriting font with guide lines, no executable."

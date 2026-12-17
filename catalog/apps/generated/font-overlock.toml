@@ -1,0 +1,12 @@
+id = "font-overlock"
+name = "font-overlock"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-overlock"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font package; no executable app"

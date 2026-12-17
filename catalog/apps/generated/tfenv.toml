@@ -1,0 +1,11 @@
+id = "tfenv"
+name = "tfenv"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tfenv"]
+
+[defaults]
+note = "Downloads Terraform releases; needs write to its install dir."

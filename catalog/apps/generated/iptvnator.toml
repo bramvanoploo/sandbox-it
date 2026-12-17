@@ -1,0 +1,11 @@
+id = "iptvnator"
+name = "iptvnator"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["iptvnator"]
+
+[defaults]
+note = "Plays m3u/m3u8 streams; needs access to user-supplied stream hosts"

@@ -1,0 +1,11 @@
+id = "com-github-lxgr-linux-pokete"
+name = "Pokete"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.lxgr_linux.pokete"]
+
+[defaults]
+note = "Terminal Pokemon-like game"

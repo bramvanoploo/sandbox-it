@@ -1,0 +1,11 @@
+id = "libmps"
+name = "libmps"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmps"]
+
+[defaults]
+note = "Library only (memory pool); no user-facing UI."

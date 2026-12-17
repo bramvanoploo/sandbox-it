@@ -1,0 +1,11 @@
+id = "gg-tesseract-tesseract"
+name = "Tesseract"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["gg.tesseract.Tesseract"]
+
+[defaults]
+note = "FPS game; no game category available"

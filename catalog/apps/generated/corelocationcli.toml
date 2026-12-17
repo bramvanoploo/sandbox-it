@@ -1,0 +1,11 @@
+id = "corelocationcli"
+name = "corelocationcli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["corelocationcli"]
+
+[defaults]
+note = "Prints CoreLocation info from the command line"

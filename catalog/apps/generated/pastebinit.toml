@@ -1,0 +1,12 @@
+id = "pastebinit"
+name = "pastebinit"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pastebinit"]
+
+[defaults]
+extra_allowed_domains = ["pastebin.com"]
+note = "Needs network access to paste sites"

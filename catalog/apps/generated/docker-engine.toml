@@ -1,0 +1,11 @@
+id = "docker-engine"
+name = "docker-engine"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["docker-engine"]
+
+[defaults]
+note = "Runs the Docker daemon; requires privileged/root access."

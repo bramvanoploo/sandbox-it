@@ -1,0 +1,8 @@
+id = "twitch-cli"
+name = "twitch-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["twitch-cli"]

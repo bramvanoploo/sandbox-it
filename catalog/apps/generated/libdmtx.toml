@@ -1,0 +1,11 @@
+id = "libdmtx"
+name = "libdmtx"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libdmtx"]
+
+[defaults]
+note = "Data Matrix library with dmtxread/dmtxwrite"

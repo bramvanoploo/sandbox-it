@@ -1,0 +1,11 @@
+id = "libyang"
+name = "libyang"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libyang"]
+
+[defaults]
+note = "YANG data model library; no standalone app"

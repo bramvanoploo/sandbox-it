@@ -1,0 +1,11 @@
+id = "gupnp-tools"
+name = "gupnp-tools"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gupnp-tools"]
+
+[defaults]
+note = "Includes upnpview/upnpmonitor GUI plus CLI helpers"

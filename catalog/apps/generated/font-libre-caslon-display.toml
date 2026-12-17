@@ -1,0 +1,12 @@
+id = "font-libre-caslon-display"
+name = "font-libre-caslon-display"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-libre-caslon-display"]
+
+[defaults]
+note = "Serif typeface installed to ~/Library/Fonts"
+extra_allow_write = ["~/Library/Fonts"]

@@ -1,0 +1,11 @@
+id = "clearance"
+name = "clearance"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["clearance"]
+
+[defaults]
+note = "Markdown viewer/editor"

@@ -1,0 +1,11 @@
+id = "sharemouse"
+name = "sharemouse"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sharemouse"]
+
+[defaults]
+note = "Shares mouse/keyboard across machines"

@@ -1,0 +1,11 @@
+id = "lcov"
+name = "lcov"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lcov"]
+
+[defaults]
+note = "Generates HTML coverage reports from gcov data"

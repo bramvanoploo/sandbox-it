@@ -1,0 +1,11 @@
+id = "ophcrack"
+name = "ophcrack"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ophcrack"]
+
+[defaults]
+note = "Password cracker; CLI variant, needs rainbow table data"

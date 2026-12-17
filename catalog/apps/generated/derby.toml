@@ -1,0 +1,8 @@
+id = "derby"
+name = "derby"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["derby"]

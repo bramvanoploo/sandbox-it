@@ -1,0 +1,11 @@
+id = "feh"
+name = "feh"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["feh"]
+
+[defaults]
+note = "X11 image viewer; needs display server."

@@ -1,0 +1,11 @@
+id = "org-freefilesync-freefilesync"
+name = "FreeFileSync"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freefilesync.FreeFileSync"]
+
+[defaults]
+note = "Folder sync; needs write access to both source and target paths."

@@ -1,0 +1,11 @@
+id = "herd"
+name = "herd"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["herd"]
+
+[defaults]
+note = "Manages local PHP/Laravel servers; needs write access to project dirs"

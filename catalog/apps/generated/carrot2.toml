@@ -1,0 +1,8 @@
+id = "carrot2"
+name = "carrot2"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["carrot2"]

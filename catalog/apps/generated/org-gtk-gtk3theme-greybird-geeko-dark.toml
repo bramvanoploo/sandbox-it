@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-greybird-geeko-dark"
+name = "Greybird-Geeko GTK+ Theme"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Greybird-Geeko-Dark"]
+
+[defaults]
+note = "GTK3 theme extension, no runtime needed"

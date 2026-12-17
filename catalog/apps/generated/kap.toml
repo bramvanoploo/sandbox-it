@@ -1,0 +1,11 @@
+id = "kap"
+name = "kap"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["kap"]
+
+[defaults]
+note = "Screen recorder; exports video files"

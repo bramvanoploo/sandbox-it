@@ -1,0 +1,8 @@
+id = "codes-merritt-bargain"
+name = "Unit Bargain Hunter"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["codes.merritt.bargain"]

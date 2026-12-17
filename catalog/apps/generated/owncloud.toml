@@ -1,0 +1,8 @@
+id = "owncloud"
+name = "owncloud"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["owncloud"]

@@ -1,0 +1,11 @@
+id = "font-koho"
+name = "font-koho"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-koho"]
+
+[defaults]
+note = "Font cask; Thai/Latin sans typeface files"

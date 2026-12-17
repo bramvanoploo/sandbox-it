@@ -1,0 +1,11 @@
+id = "re-rizin-cutter-plugin-rz-ghidra"
+name = "rz-ghidra"
+category = "cli-tool"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["re.rizin.cutter.plugin.rz-ghidra"]
+
+[defaults]
+note = "Ghidra/Sleigh plugin for rizin"

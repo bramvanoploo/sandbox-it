@@ -1,0 +1,11 @@
+id = "libmypaint"
+name = "libmypaint"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmypaint"]
+
+[defaults]
+note = "Brush engine library used by painting apps."

@@ -1,0 +1,12 @@
+id = "espanso"
+name = "espanso"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["espanso"]
+
+[defaults]
+extra_allow_write = ["~/Library/Application Support/espanso"]
+note = "Runs as background text-expansion daemon; needs accessibility/input monitoring permission."

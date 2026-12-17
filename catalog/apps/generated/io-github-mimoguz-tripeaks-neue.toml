@@ -1,0 +1,11 @@
+id = "io-github-mimoguz-tripeaks-neue"
+name = "TriPeaks NEUE"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.mimoguz.tripeaks_neue"]
+
+[defaults]
+note = "Patience/solitaire game; no game category available"

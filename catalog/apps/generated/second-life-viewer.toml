@@ -1,0 +1,8 @@
+id = "second-life-viewer"
+name = "second-life-viewer"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["second-life-viewer"]

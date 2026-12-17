@@ -1,0 +1,11 @@
+id = "snakemake"
+name = "snakemake"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["snakemake"]
+
+[defaults]
+note = "Workflow engine; needs write access to workdir"

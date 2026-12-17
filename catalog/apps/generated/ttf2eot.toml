@@ -1,0 +1,8 @@
+id = "ttf2eot"
+name = "ttf2eot"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ttf2eot"]

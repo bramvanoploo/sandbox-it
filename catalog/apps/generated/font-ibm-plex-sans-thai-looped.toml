@@ -1,0 +1,12 @@
+id = "font-ibm-plex-sans-thai-looped"
+name = "font-ibm-plex-sans-thai-looped"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-ibm-plex-sans-thai-looped"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs font files only, no executable."

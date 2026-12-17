@@ -1,0 +1,8 @@
+id = "vagrant-vmware-utility"
+name = "vagrant-vmware-utility"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vagrant-vmware-utility"]

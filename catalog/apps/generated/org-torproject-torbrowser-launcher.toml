@@ -1,0 +1,12 @@
+id = "org-torproject-torbrowser-launcher"
+name = "Tor Browser Launcher"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.torproject.torbrowser-launcher"]
+
+[defaults]
+extra_allowed_domains = ["torproject.org"]
+note = "Downloads and launches Tor Browser"

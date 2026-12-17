@@ -1,0 +1,8 @@
+id = "mailspring"
+name = "mailspring"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mailspring"]

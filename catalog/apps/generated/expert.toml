@@ -1,0 +1,11 @@
+id = "expert"
+name = "expert"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["expert"]
+
+[defaults]
+note = "Elixir LSP server; runs as long-lived process"

@@ -1,0 +1,8 @@
+id = "kiwi-for-gmail"
+name = "kiwi-for-gmail"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["kiwi-for-gmail"]

@@ -1,0 +1,11 @@
+id = "libtickit"
+name = "libtickit"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libtickit"]
+
+[defaults]
+note = "TUI toolkit library"

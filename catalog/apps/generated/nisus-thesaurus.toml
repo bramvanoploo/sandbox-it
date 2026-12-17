@@ -1,0 +1,8 @@
+id = "nisus-thesaurus"
+name = "nisus-thesaurus"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["nisus-thesaurus"]

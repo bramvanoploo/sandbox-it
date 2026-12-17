@@ -1,0 +1,11 @@
+id = "podsync"
+name = "podsync"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["podsync"]
+
+[defaults]
+note = "Runs as a long-lived feed server; needs outbound access to YouTube/Vimeo."

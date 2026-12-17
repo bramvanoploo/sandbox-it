@@ -1,0 +1,11 @@
+id = "org-sugarlabs-mathhurdler"
+name = "Math Hurdler"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.sugarlabs.MathHurdler"]
+
+[defaults]
+note = "Educational math game for children"

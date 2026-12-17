@@ -1,0 +1,11 @@
+id = "positron"
+name = "positron"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["positron"]
+
+[defaults]
+note = "Data science IDE (R/Python)"

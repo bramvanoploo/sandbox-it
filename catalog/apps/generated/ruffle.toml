@@ -1,0 +1,8 @@
+id = "ruffle"
+name = "ruffle"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ruffle"]

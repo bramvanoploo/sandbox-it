@@ -1,0 +1,8 @@
+id = "fetch-app"
+name = "fetch-app"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["fetch-app"]

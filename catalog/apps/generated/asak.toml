@@ -1,0 +1,8 @@
+id = "asak"
+name = "asak"
+category = "audio-production"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["asak"]

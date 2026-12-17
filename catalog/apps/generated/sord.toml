@@ -1,0 +1,11 @@
+id = "sord"
+name = "sord"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sord"]
+
+[defaults]
+note = "C library for in-memory RDF storage, no executable"

@@ -1,0 +1,8 @@
+id = "io-gitlab-sdl-jstest-sdl-jstest"
+name = "sdl_jstest"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gitlab.sdl_jstest.sdl_jstest"]

@@ -1,0 +1,11 @@
+id = "libserdes"
+name = "libserdes"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libserdes"]
+
+[defaults]
+note = "Avro/Confluent Schema Registry serdes library; no interactive interface."

@@ -1,0 +1,11 @@
+id = "btcpayserver-vault"
+name = "btcpayserver-vault"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["btcpayserver-vault"]
+
+[defaults]
+note = "Hardware wallet bridge for web apps"

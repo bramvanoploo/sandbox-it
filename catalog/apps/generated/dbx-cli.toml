@@ -1,0 +1,8 @@
+id = "dbx-cli"
+name = "dbx-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dbx-cli"]

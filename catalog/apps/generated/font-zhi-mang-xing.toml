@@ -1,0 +1,11 @@
+id = "font-zhi-mang-xing"
+name = "font-zhi-mang-xing"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-zhi-mang-xing"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable."

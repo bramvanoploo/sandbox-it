@@ -1,0 +1,11 @@
+id = "btfs"
+name = "btfs"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["btfs"]
+
+[defaults]
+note = "FUSE BitTorrent filesystem; needs /dev/fuse and network access"

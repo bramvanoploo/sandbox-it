@@ -1,0 +1,11 @@
+id = "tty-solitaire"
+name = "tty-solitaire"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["tty-solitaire"]
+
+[defaults]
+note = "Terminal game; requires a TTY."

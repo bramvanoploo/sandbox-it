@@ -1,0 +1,8 @@
+id = "com-raggesilver-blackbox"
+name = "Black Box"
+category = "cli-tool"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.raggesilver.BlackBox"]

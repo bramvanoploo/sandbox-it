@@ -1,0 +1,11 @@
+id = "font-walter-turncoat"
+name = "font-walter-turncoat"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-walter-turncoat"]
+
+[defaults]
+note = "Font cask: installs typeface files"

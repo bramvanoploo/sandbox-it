@@ -1,0 +1,11 @@
+id = "com-simulide-simulide"
+name = "SimulIDE"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.simulide.simulide"]
+
+[defaults]
+note = "Electronics/circuit simulator"

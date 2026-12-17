@@ -1,0 +1,8 @@
+id = "wiso-steuer-2021"
+name = "wiso-steuer-2021"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["wiso-steuer-2021"]

@@ -1,0 +1,8 @@
+id = "net-kuribo64-melonds"
+name = "melonDS"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.kuribo64.melonDS"]

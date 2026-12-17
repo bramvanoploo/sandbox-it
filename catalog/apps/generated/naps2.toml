@@ -1,0 +1,11 @@
+id = "naps2"
+name = "naps2"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["naps2"]
+
+[defaults]
+note = "Document scanning and PDF creation"

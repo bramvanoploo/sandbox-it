@@ -1,0 +1,8 @@
+id = "save3ds-fuse"
+name = "save3ds_fuse"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["save3ds_fuse"]

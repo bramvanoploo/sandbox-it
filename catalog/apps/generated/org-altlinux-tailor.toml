@@ -1,0 +1,12 @@
+id = "org-altlinux-tailor"
+name = "Tailor"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.altlinux.Tailor"]
+
+[defaults]
+extra_allow_write = ["/run/media", "/media"]
+note = "Writes disk images to removable drives"

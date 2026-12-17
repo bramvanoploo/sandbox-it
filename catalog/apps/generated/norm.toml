@@ -1,0 +1,11 @@
+id = "norm"
+name = "norm"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["norm"]
+
+[defaults]
+note = "NORM multicast library plus sample tools"

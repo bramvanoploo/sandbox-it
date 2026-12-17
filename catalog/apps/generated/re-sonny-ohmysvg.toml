@@ -1,0 +1,8 @@
+id = "re-sonny-ohmysvg"
+name = "Oh My SVG"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["re.sonny.OhMySVG"]

@@ -1,0 +1,8 @@
+id = "com-jeffser-popcorn"
+name = "Popcorn"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.jeffser.Popcorn"]

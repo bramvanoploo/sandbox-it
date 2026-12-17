@@ -1,0 +1,8 @@
+id = "osdctl"
+name = "osdctl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["osdctl"]

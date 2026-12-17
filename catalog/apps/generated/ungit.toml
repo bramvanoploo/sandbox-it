@@ -1,0 +1,12 @@
+id = "ungit"
+name = "ungit"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ungit"]
+
+[defaults]
+note = "Local web-based Git GUI; serves UI on localhost port"
+extra_allowed_domains = ["localhost"]

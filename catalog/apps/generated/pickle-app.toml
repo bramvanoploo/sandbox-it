@@ -1,0 +1,8 @@
+id = "pickle-app"
+name = "pickle-app"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pickle-app"]

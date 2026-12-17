@@ -1,0 +1,11 @@
+id = "aws-c-sdkutils"
+name = "aws-c-sdkutils"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aws-c-sdkutils"]
+
+[defaults]
+note = "C99 library dependency, no executable"

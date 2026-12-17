@@ -1,0 +1,11 @@
+id = "openfortivpn"
+name = "openfortivpn"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openfortivpn"]
+
+[defaults]
+note = "Fortinet PPP+TLS VPN client; needs tunnel/network access"

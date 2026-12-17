@@ -1,0 +1,11 @@
+id = "org-ardour-ardour"
+name = "Ardour"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.ardour.Ardour"]
+
+[defaults]
+extra_allow_write = ["~/.ardour"]

@@ -1,0 +1,11 @@
+id = "font-tiro-tamil"
+name = "font-tiro-tamil"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tiro-tamil"]
+
+[defaults]
+note = "Font package (Tamil/Latin typeface)"

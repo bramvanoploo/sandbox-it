@@ -1,0 +1,11 @@
+id = "rsgain"
+name = "rsgain"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rsgain"]
+
+[defaults]
+note = "Reads/writes audio file tags in place; grant write access to music directories."

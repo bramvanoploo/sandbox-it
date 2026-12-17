@@ -1,0 +1,12 @@
+id = "org-kde-itinerary"
+name = "KDE Itinerary"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.itinerary"]
+
+[defaults]
+extra_allowed_domains = ["kde.org"]
+note = "Travel assistant; imports bookings and shows transit info"

@@ -1,0 +1,11 @@
+id = "org-kartkrew-ringracers"
+name = "Dr. Robotnik's Ring Racers"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kartkrew.RingRacers"]
+
+[defaults]
+note = "Game (Mario Kart-style racer)"

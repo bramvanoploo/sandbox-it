@@ -1,0 +1,11 @@
+id = "itunes-producer"
+name = "itunes-producer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["itunes-producer"]
+
+[defaults]
+note = "Apple Books submission tool"

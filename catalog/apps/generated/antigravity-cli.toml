@@ -1,0 +1,8 @@
+id = "antigravity-cli"
+name = "antigravity-cli"
+category = "ai-agent"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["antigravity-cli"]

@@ -1,0 +1,12 @@
+id = "us-materialio-materialious"
+name = "Materialious"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["us.materialio.Materialious"]
+
+[defaults]
+extra_allowed_domains = ["youtube.com", "googlevideo.com", "ytimg.com"]
+note = "Private YouTube frontend; needs YouTube media domains"

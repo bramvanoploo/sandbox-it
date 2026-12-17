@@ -1,0 +1,11 @@
+id = "mysql-client"
+name = "mysql-client"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mysql-client"]
+
+[defaults]
+note = "mysql command-line client"

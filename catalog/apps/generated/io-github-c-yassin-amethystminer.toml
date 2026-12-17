@@ -1,0 +1,8 @@
+id = "io-github-c-yassin-amethystminer"
+name = "Amethyst Miner"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.C_Yassin.AmethystMiner"]

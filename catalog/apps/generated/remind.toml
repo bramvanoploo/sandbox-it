@@ -1,0 +1,11 @@
+id = "remind"
+name = "remind"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["remind"]
+
+[defaults]
+note = "Can run in daemon mode for alarms"

@@ -1,0 +1,11 @@
+id = "magic-enum"
+name = "magic_enum"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["magic_enum"]
+
+[defaults]
+note = "Header-only C++ library; no executable, installs headers only"

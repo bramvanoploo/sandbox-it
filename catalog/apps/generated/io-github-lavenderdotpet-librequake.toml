@@ -1,0 +1,8 @@
+id = "io-github-lavenderdotpet-librequake"
+name = "LibreQuake"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.lavenderdotpet.LibreQuake"]

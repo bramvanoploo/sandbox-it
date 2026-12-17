@@ -1,0 +1,11 @@
+id = "icu4c-79"
+name = "icu4c@79"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["icu4c@79"]
+
+[defaults]
+note = "Unicode/globalization library; no user-facing app"

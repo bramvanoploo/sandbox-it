@@ -1,0 +1,11 @@
+id = "provideoplayer"
+name = "provideoplayer"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["provideoplayer"]
+
+[defaults]
+note = "Presentation playback software."

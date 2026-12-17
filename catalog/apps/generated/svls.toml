@@ -1,0 +1,11 @@
+id = "svls"
+name = "svls"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["svls"]
+
+[defaults]
+note = "Language server; launched by editors over stdio"

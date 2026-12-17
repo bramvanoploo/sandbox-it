@@ -1,0 +1,11 @@
+id = "libjson-rpc-cpp"
+name = "libjson-rpc-cpp"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libjson-rpc-cpp"]
+
+[defaults]
+note = "C++ json-rpc framework"

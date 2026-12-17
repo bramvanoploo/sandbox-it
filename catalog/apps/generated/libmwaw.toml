@@ -1,0 +1,11 @@
+id = "libmwaw"
+name = "libmwaw"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmwaw"]
+
+[defaults]
+note = "Legacy Mac document conversion library; no UI."

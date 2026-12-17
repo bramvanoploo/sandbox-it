@@ -1,0 +1,11 @@
+id = "org-unifiedpush-troubleshooter"
+name = "UnifiedPush Troubleshooter"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.unifiedpush.Troubleshooter"]
+
+[defaults]
+note = "Small GUI helper for UnifiedPush diagnostics"

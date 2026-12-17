@@ -1,0 +1,11 @@
+id = "mapserver"
+name = "mapserver"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mapserver"]
+
+[defaults]
+note = "CGI/WMS map server daemon"

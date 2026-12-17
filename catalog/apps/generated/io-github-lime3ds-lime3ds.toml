@@ -1,0 +1,8 @@
+id = "io-github-lime3ds-lime3ds"
+name = "Lime3DS"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.lime3ds.Lime3DS"]

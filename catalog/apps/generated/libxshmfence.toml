@@ -1,0 +1,11 @@
+id = "libxshmfence"
+name = "libxshmfence"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxshmfence"]
+
+[defaults]
+note = "X.Org shared-memory SyncFence primitive library"

@@ -1,0 +1,11 @@
+id = "epinio"
+name = "epinio"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["epinio"]
+
+[defaults]
+note = "Kubernetes app deployment CLI; needs kubeconfig access"

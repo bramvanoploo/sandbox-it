@@ -1,0 +1,11 @@
+id = "font-playwrite-au-vic"
+name = "font-playwrite-au-vic"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-au-vic"]
+
+[defaults]
+note = "Font package (Victoria handwriting model); no executable"

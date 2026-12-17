@@ -1,0 +1,11 @@
+id = "org-duckdns-bugfreeblog-mldonkeynext"
+name = "mldonkey-next"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.duckdns.bugfreeblog.mldonkeynext"]
+
+[defaults]
+note = "GUI client for the mldonkey p2p daemon; requires unrestricted outbound network."

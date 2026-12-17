@@ -1,0 +1,11 @@
+id = "querious"
+name = "querious"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["querious"]
+
+[defaults]
+note = "MySQL-compatible database client GUI"

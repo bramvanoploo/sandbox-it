@@ -1,0 +1,11 @@
+id = "vulsio-gost"
+name = "vulsio-gost"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vulsio-gost"]
+
+[defaults]
+note = "CVE tracking/notification daemon"

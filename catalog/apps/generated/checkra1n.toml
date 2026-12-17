@@ -1,0 +1,11 @@
+id = "checkra1n"
+name = "checkra1n"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["checkra1n"]
+
+[defaults]
+note = "Jailbreak tool; requires USB/DFU device access, not suitable for sandboxed use"

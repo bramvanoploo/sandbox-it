@@ -1,0 +1,11 @@
+id = "font-monsieur-la-doulaise"
+name = "font-monsieur-la-doulaise"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-monsieur-la-doulaise"]
+
+[defaults]
+note = "Font-only cask; script typeface, no executable."

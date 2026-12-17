@@ -1,0 +1,11 @@
+id = "me-amankhanna-opendeck"
+name = "OpenDeck"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["me.amankhanna.opendeck"]
+
+[defaults]
+note = "Stream Deck alternative for controllers/shortcuts"

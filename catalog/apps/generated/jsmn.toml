@@ -1,0 +1,11 @@
+id = "jsmn"
+name = "jsmn"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jsmn"]
+
+[defaults]
+note = "C header-only JSON parser library; no standalone UI"

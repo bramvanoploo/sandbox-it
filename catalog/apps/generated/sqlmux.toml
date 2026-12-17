@@ -1,0 +1,8 @@
+id = "sqlmux"
+name = "sqlmux"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["sqlmux"]

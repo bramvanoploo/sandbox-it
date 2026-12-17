@@ -1,0 +1,11 @@
+id = "org-tabos-maxcontrol"
+name = "Max Control"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.tabos.maxcontrol"]
+
+[defaults]
+note = "Controls Max! heating devices over local hub"

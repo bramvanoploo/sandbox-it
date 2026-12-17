@@ -1,0 +1,11 @@
+id = "postgrespreferencepane"
+name = "postgrespreferencepane"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["postgrespreferencepane"]
+
+[defaults]
+note = "macOS preference pane for managing PostgreSQL servers"

@@ -1,0 +1,11 @@
+id = "eigen"
+name = "eigen"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["eigen"]
+
+[defaults]
+note = "Header-only C++ library; no executable"

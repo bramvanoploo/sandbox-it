@@ -1,0 +1,11 @@
+id = "font-bruno-ace-sc"
+name = "font-bruno-ace-sc"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-bruno-ace-sc"]
+
+[defaults]
+note = "Font cask; typeface files only, no executable"

@@ -1,0 +1,11 @@
+id = "tsshd"
+name = "tsshd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tsshd"]
+
+[defaults]
+note = "Runs as SSH server daemon; needs config/state dir and network access."

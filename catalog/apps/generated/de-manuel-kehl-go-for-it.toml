@@ -1,0 +1,11 @@
+id = "de-manuel-kehl-go-for-it"
+name = "GoForIt!"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.manuel_kehl.go-for-it"]
+
+[defaults]
+note = "To-do list with Pomodoro-style timer"

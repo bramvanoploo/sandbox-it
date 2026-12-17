@@ -1,0 +1,11 @@
+id = "one-flipperzero-qflipper"
+name = "qFlipper"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["one.flipperzero.qFlipper"]
+
+[defaults]
+note = "Firmware updater; requires USB device access"

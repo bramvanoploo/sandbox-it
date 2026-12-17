@@ -1,0 +1,11 @@
+id = "distill-web-monitor"
+name = "distill-web-monitor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["distill-web-monitor"]
+
+[defaults]
+note = "Polls user-specified webpages for changes"

@@ -1,0 +1,8 @@
+id = "mdt"
+name = "mdt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mdt"]

@@ -1,0 +1,12 @@
+id = "font-ephesis"
+name = "font-ephesis"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-ephesis"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs typeface files into user font directory."

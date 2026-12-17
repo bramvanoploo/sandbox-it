@@ -1,0 +1,11 @@
+id = "wget2"
+name = "wget2"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wget2"]
+
+[defaults]
+note = "Recursive web downloader; network access to arbitrary hosts"

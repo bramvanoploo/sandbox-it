@@ -1,0 +1,12 @@
+id = "gollama"
+name = "gollama"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gollama"]
+
+[defaults]
+extra_allowed_domains = ["localhost", "ollama.com", "registry.ollama.ai"]
+note = "Manages local Ollama models via API."

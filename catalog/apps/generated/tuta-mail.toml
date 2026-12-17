@@ -1,0 +1,8 @@
+id = "tuta-mail"
+name = "tuta-mail"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tuta-mail"]

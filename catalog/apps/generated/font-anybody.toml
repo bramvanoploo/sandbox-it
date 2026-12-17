@@ -1,0 +1,11 @@
+id = "font-anybody"
+name = "font-anybody"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-anybody"]
+
+[defaults]
+note = "Font cask; installs font files only, no runtime."

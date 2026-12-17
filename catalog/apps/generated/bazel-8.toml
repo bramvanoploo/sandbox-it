@@ -1,0 +1,8 @@
+id = "bazel-8"
+name = "bazel@8"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bazel@8"]

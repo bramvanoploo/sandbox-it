@@ -1,0 +1,8 @@
+id = "font-gothic-a1"
+name = "font-gothic-a1"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-gothic-a1"]

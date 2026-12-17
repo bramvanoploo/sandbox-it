@@ -1,0 +1,11 @@
+id = "alot"
+name = "alot"
+category = "productivity-chat"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["alot"]
+
+[defaults]
+note = "notmuch-based mail client; needs maildir and IMAP access"

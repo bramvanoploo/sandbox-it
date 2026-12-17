@@ -1,0 +1,11 @@
+id = "flickcurl"
+name = "flickcurl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["flickcurl"]
+
+[defaults]
+note = "Flickr API library with bundled CLI utilities."

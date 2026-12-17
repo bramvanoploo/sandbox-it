@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-plugins-adlplug"
+name = "ADLplug OPL/OPN"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.ADLplug"]
+
+[defaults]
+note = "FM synth LV2/VST plugin for a DAW host"

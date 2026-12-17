@@ -1,0 +1,11 @@
+id = "font-noto-sans-hanunoo"
+name = "font-noto-sans-hanunoo"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-hanunoo"]
+
+[defaults]
+note = "Font files only; no executable, installed to system font dir."

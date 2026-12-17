@@ -1,0 +1,11 @@
+id = "portablegl"
+name = "portablegl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["portablegl"]
+
+[defaults]
+note = "OpenGL implementation library, not an app"

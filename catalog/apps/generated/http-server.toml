@@ -1,0 +1,11 @@
+id = "http-server"
+name = "http-server"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["http-server"]
+
+[defaults]
+note = "Serves files from the working directory"

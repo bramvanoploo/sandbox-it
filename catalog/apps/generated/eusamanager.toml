@@ -1,0 +1,11 @@
+id = "eusamanager"
+name = "eusamanager"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["eusamanager"]
+
+[defaults]
+note = "EDI signing companion for browsers"

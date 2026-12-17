@@ -1,0 +1,11 @@
+id = "io-github-catoblepa-p7mviewer"
+name = "p7mviewer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.catoblepa.p7mviewer"]
+
+[defaults]
+note = "Viewer for signed/encrypted P7M files"

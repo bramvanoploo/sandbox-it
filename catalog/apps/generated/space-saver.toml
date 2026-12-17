@@ -1,0 +1,11 @@
+id = "space-saver"
+name = "space-saver"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["space-saver"]
+
+[defaults]
+note = "Deletes local Time Machine snapshots; requires sudo."

@@ -1,0 +1,8 @@
+id = "emscripten"
+name = "emscripten"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["emscripten"]

@@ -1,0 +1,11 @@
+id = "ord"
+name = "ord"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ord"]
+
+[defaults]
+note = "Bitcoin indexer/wallet CLI; needs node/network access"

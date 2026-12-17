@@ -1,0 +1,12 @@
+id = "app-gmtp-gmtp"
+name = "gMTP"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.gmtp.gMTP"]
+
+[defaults]
+extra_allow_write = ["/run/user/1000/gvfs"]
+note = "Needs MTP device access via GVfs"

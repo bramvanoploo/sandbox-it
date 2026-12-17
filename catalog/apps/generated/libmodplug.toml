@@ -1,0 +1,11 @@
+id = "libmodplug"
+name = "libmodplug"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmodplug"]
+
+[defaults]
+note = "Module tracker playback library; no executable"

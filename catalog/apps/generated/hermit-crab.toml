@@ -1,0 +1,8 @@
+id = "hermit-crab"
+name = "hermit-crab"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["hermit-crab"]

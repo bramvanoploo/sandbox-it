@@ -1,0 +1,11 @@
+id = "font-shantell-sans"
+name = "font-shantell-sans"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-shantell-sans"]
+
+[defaults]
+note = "Font cask; installs typeface files system-wide"

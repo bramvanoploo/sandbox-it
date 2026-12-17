@@ -1,0 +1,11 @@
+id = "hbase"
+name = "hbase"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hbase"]
+
+[defaults]
+note = "Long-running distributed database service; needs Java runtime and data dirs."

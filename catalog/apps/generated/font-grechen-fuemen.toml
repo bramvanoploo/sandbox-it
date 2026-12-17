@@ -1,0 +1,12 @@
+id = "font-grechen-fuemen"
+name = "font-grechen-fuemen"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-grechen-fuemen"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs typeface files for GUI apps."

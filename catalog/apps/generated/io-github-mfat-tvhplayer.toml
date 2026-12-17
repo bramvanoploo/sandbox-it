@@ -1,0 +1,8 @@
+id = "io-github-mfat-tvhplayer"
+name = "TVHplayer"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.mfat.tvhplayer"]

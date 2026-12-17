@@ -1,0 +1,11 @@
+id = "snowhush"
+name = "snowhush"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["snowhush"]
+
+[defaults]
+note = "Animated desktop weather overlay"

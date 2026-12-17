@@ -1,0 +1,11 @@
+id = "k3sup"
+name = "k3sup"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["k3sup"]
+
+[defaults]
+note = "Bootstraps k3s on local or remote VMs over SSH."

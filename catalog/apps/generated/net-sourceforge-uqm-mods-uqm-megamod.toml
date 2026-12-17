@@ -1,0 +1,8 @@
+id = "net-sourceforge-uqm-mods-uqm-megamod"
+name = "The Ur-Quan Masters HD MegaMod"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sourceforge.uqm_mods.UQM-MegaMod"]

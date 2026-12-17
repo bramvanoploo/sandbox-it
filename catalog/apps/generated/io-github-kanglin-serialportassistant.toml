@@ -1,0 +1,11 @@
+id = "io-github-kanglin-serialportassistant"
+name = "Serial Port Assistant"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.KangLin.SerialPortAssistant"]
+
+[defaults]
+note = "Needs serial device access (/dev/tty*)"

@@ -1,0 +1,11 @@
+id = "py7zr"
+name = "py7zr"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["py7zr"]
+
+[defaults]
+note = "7-zip library with optional CLI"

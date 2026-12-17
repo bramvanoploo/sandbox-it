@@ -1,0 +1,8 @@
+id = "ticktick"
+name = "ticktick"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ticktick"]

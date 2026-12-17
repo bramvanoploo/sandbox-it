@@ -1,0 +1,8 @@
+id = "org-codeblocks-codeblocks"
+name = "Code::Blocks"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.codeblocks.codeblocks"]

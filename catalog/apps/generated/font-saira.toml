@@ -1,0 +1,11 @@
+id = "font-saira"
+name = "font-saira"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-saira"]
+
+[defaults]
+note = "Font cask; installs typeface files into system font directories."

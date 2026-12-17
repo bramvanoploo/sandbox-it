@@ -1,0 +1,8 @@
+id = "qidistudio"
+name = "qidistudio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qidistudio"]

@@ -1,0 +1,8 @@
+id = "font-reem-kufi-ink"
+name = "font-reem-kufi-ink"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-reem-kufi-ink"]

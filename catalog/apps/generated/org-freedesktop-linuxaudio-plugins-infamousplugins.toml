@@ -1,0 +1,8 @@
+id = "org-freedesktop-linuxaudio-plugins-infamousplugins"
+name = "InfamousPlugins"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.InfamousPlugins"]

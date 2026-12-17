@@ -1,0 +1,11 @@
+id = "font-are-you-serious"
+name = "font-are-you-serious"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-are-you-serious"]
+
+[defaults]
+note = "Font package; no executable, installed into system font directory"

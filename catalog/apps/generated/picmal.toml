@@ -1,0 +1,11 @@
+id = "picmal"
+name = "picmal"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["picmal"]
+
+[defaults]
+note = "Local batch conversion/compression of images, video, audio, PDFs"

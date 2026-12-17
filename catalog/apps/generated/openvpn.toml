@@ -1,0 +1,12 @@
+id = "openvpn"
+name = "openvpn"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openvpn"]
+
+[defaults]
+note = "VPN tunnel daemon; needs tun device access"
+extra_allow_write = ["/usr/local/etc/openvpn", "/var/log/openvpn"]

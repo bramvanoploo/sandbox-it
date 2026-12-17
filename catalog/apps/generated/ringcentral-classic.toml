@@ -1,0 +1,8 @@
+id = "ringcentral-classic"
+name = "ringcentral-classic"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ringcentral-classic"]

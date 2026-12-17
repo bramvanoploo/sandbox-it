@@ -1,0 +1,11 @@
+id = "docker-gen"
+name = "docker-gen"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["docker-gen"]
+
+[defaults]
+note = "Watches Docker events and regenerates template files."

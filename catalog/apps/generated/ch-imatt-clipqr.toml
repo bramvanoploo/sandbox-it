@@ -1,0 +1,8 @@
+id = "ch-imatt-clipqr"
+name = "ClipQR"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ch.imatt.ClipQR"]

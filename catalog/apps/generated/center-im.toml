@@ -1,0 +1,12 @@
+id = "center-im"
+name = "center-im"
+category = "productivity-chat"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["center-im"]
+
+[defaults]
+extra_allowed_domains = ["api.xmpp.com", "xmpp.com"]
+note = "Multi-protocol text-mode IM client."

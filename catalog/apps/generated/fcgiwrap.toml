@@ -1,0 +1,11 @@
+id = "fcgiwrap"
+name = "fcgiwrap"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fcgiwrap"]
+
+[defaults]
+note = "FastCGI wrapper daemon for nginx"

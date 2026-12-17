@@ -1,0 +1,11 @@
+id = "font-geostar-fill"
+name = "font-geostar-fill"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-geostar-fill"]
+
+[defaults]
+note = "Font cask: installs typeface files, no runnable app"

@@ -1,0 +1,8 @@
+id = "numdiff"
+name = "numdiff"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["numdiff"]

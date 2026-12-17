@@ -1,0 +1,11 @@
+id = "flang"
+name = "flang"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["flang"]
+
+[defaults]
+note = "LLVM-based Fortran compiler frontend"

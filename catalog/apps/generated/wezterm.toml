@@ -1,0 +1,11 @@
+id = "wezterm"
+name = "wezterm"
+category = "cli-tool"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["wezterm"]
+
+[defaults]
+note = "Terminal emulator hosting shell sessions"

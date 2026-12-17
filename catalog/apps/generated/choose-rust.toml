@@ -1,0 +1,8 @@
+id = "choose-rust"
+name = "choose-rust"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["choose-rust"]

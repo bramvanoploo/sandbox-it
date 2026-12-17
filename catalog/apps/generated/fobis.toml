@@ -1,0 +1,11 @@
+id = "fobis"
+name = "fobis"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fobis"]
+
+[defaults]
+note = "Fortran build tool; invokes compilers"

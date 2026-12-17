@@ -1,0 +1,11 @@
+id = "font-lxgw-simxihei"
+name = "font-lxgw-simxihei"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-lxgw-simxihei"]
+
+[defaults]
+note = "Font cask: Chinese sans with SimHei-compatible widths"

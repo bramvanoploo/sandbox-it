@@ -1,0 +1,8 @@
+id = "font-abhaya-libre"
+name = "font-abhaya-libre"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-abhaya-libre"]

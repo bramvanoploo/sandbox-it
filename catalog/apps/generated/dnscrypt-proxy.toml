@@ -1,0 +1,11 @@
+id = "dnscrypt-proxy"
+name = "dnscrypt-proxy"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dnscrypt-proxy"]
+
+[defaults]
+note = "DNS resolver proxy daemon; needs outbound DNS/DoH"

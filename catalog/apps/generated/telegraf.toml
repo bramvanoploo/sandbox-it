@@ -1,0 +1,11 @@
+id = "telegraf"
+name = "telegraf"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["telegraf"]
+
+[defaults]
+note = "Metrics agent daemon; reads config and sends to remote outputs"

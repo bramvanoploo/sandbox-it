@@ -1,0 +1,8 @@
+id = "me-sergiotarxz-exd"
+name = "Hiperthermia"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["me.sergiotarxz.Exd"]

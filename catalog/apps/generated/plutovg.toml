@@ -1,0 +1,11 @@
+id = "plutovg"
+name = "plutovg"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["plutovg"]
+
+[defaults]
+note = "C 2D vector graphics library; no GUI"

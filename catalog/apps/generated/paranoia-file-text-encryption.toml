@@ -1,0 +1,8 @@
+id = "paranoia-file-text-encryption"
+name = "paranoia-file-text-encryption"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["paranoia-file-text-encryption"]

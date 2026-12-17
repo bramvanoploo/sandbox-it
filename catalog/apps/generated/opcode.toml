@@ -1,0 +1,8 @@
+id = "opcode"
+name = "opcode"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["opcode"]

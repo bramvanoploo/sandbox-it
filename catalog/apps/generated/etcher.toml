@@ -1,0 +1,12 @@
+id = "etcher"
+name = "etcher"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["etcher"]
+
+[defaults]
+extra_allow_write = ["/Volumes"]
+note = "Flashes images to removable media; requires elevated privileges for raw disk writes."

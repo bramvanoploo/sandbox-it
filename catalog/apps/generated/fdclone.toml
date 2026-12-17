@@ -1,0 +1,8 @@
+id = "fdclone"
+name = "fdclone"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["fdclone"]

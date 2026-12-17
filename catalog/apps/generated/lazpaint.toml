@@ -1,0 +1,11 @@
+id = "lazpaint"
+name = "lazpaint"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["lazpaint"]
+
+[defaults]
+note = "Raster image editor"

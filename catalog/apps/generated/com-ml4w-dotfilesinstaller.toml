@@ -1,0 +1,11 @@
+id = "com-ml4w-dotfilesinstaller"
+name = "Dotfiles Installer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.ml4w.dotfilesinstaller"]
+
+[defaults]
+note = "GUI helper for cloning/symlinking dotfiles"

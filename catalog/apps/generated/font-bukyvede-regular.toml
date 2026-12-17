@@ -1,0 +1,12 @@
+id = "font-bukyvede-regular"
+name = "font-bukyvede-regular"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-bukyvede-regular"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts", "/Library/Fonts"]
+note = "Font cask; installs typeface files only."

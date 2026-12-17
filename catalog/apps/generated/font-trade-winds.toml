@@ -1,0 +1,11 @@
+id = "font-trade-winds"
+name = "font-trade-winds"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-trade-winds"]
+
+[defaults]
+note = "Font package (distressed display typeface)"

@@ -1,0 +1,11 @@
+id = "aqua-data-studio"
+name = "aqua-data-studio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["aqua-data-studio"]
+
+[defaults]
+note = "Database IDE with visual analytics"

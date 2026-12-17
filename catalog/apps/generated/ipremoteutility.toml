@@ -1,0 +1,11 @@
+id = "ipremoteutility"
+name = "ipremoteutility"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ipremoteutility"]
+
+[defaults]
+note = "Manages Flanders Scientific display hardware over network"

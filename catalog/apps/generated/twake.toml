@@ -1,0 +1,11 @@
+id = "twake"
+name = "twake"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["twake"]
+
+[defaults]
+note = "Sync client runs continuously in background"

@@ -1,0 +1,11 @@
+id = "font-handjet"
+name = "font-handjet"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-handjet"]
+
+[defaults]
+note = "Font package; no runtime interface."

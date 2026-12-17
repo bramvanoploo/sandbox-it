@@ -1,0 +1,11 @@
+id = "font-yarndings-12-charted"
+name = "font-yarndings-12-charted"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-yarndings-12-charted"]
+
+[defaults]
+note = "Symbol font cask; knitting pattern glyphs, no executable."

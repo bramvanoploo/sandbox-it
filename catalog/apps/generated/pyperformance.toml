@@ -1,0 +1,8 @@
+id = "pyperformance"
+name = "pyperformance"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pyperformance"]

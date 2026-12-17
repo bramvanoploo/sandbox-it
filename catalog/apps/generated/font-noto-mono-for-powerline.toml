@@ -1,0 +1,12 @@
+id = "font-noto-mono-for-powerline"
+name = "font-noto-mono-for-powerline"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-mono-for-powerline"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts", "/Library/Fonts"]
+note = "Powerline-patched monospace font for terminal use; no executable."

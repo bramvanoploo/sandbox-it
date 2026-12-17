@@ -1,0 +1,8 @@
+id = "mypaint-brushes"
+name = "mypaint-brushes"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mypaint-brushes"]

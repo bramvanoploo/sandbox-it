@@ -1,0 +1,12 @@
+id = "font-amiko"
+name = "font-amiko"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-amiko"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Typeface installed into user font directory."

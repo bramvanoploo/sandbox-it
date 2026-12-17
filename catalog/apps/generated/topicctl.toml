@@ -1,0 +1,11 @@
+id = "topicctl"
+name = "topicctl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["topicctl"]
+
+[defaults]
+note = "Talks to Kafka brokers; needs cluster connectivity."

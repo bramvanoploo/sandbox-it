@@ -1,0 +1,11 @@
+id = "font-petit-formal-script"
+name = "font-petit-formal-script"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-petit-formal-script"]
+
+[defaults]
+note = "Font files installed to system font directory"

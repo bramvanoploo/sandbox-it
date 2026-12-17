@@ -1,0 +1,8 @@
+id = "toinane-colorpicker"
+name = "toinane-colorpicker"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["toinane-colorpicker"]

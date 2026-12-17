@@ -1,0 +1,11 @@
+id = "fr-free-hxc2001-hxcfloppyemulator"
+name = "HxC Floppy Emulator"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["fr.free.hxc2001.HxCFloppyEmulator"]
+
+[defaults]
+note = "Floppy disk emulator configuration tool"

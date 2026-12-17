@@ -1,0 +1,11 @@
+id = "font-didact-gothic"
+name = "font-didact-gothic"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-didact-gothic"]
+
+[defaults]
+note = "Font files only; no executable."

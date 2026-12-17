@@ -1,0 +1,11 @@
+id = "chruby"
+name = "chruby"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["chruby"]
+
+[defaults]
+note = "Shell function; must be sourced from shell rc"

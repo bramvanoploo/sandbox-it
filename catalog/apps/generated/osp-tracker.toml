@@ -1,0 +1,11 @@
+id = "osp-tracker"
+name = "osp-tracker"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["osp-tracker"]
+
+[defaults]
+note = "Video-based physics analysis/modelling tool"

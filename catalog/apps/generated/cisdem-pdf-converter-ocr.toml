@@ -1,0 +1,8 @@
+id = "cisdem-pdf-converter-ocr"
+name = "cisdem-pdf-converter-ocr"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cisdem-pdf-converter-ocr"]

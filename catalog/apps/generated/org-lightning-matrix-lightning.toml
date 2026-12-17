@@ -1,0 +1,11 @@
+id = "org-lightning-matrix-lightning"
+name = "Lightning"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.lightning_matrix.Lightning"]
+
+[defaults]
+extra_allowed_domains = ["matrix.org"]

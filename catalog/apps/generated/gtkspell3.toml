@@ -1,0 +1,11 @@
+id = "gtkspell3"
+name = "gtkspell3"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gtkspell3"]
+
+[defaults]
+note = "Gtk spell-check widget library; no standalone executable"

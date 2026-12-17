@@ -1,0 +1,8 @@
+id = "after-dark-classic"
+name = "after-dark-classic"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["after-dark-classic"]

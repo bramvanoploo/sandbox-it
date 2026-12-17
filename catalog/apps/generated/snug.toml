@@ -1,0 +1,11 @@
+id = "snug"
+name = "snug"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["snug"]
+
+[defaults]
+note = "Virtual display manager for remote desktop"

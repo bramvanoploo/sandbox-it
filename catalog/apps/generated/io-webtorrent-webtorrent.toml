@@ -1,0 +1,11 @@
+id = "io-webtorrent-webtorrent"
+name = "WebTorrent"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.webtorrent.WebTorrent"]
+
+[defaults]
+note = "Peer-to-peer streaming; outbound connections to arbitrary peers, no fixed domain allowlist."

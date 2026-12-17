@@ -1,0 +1,11 @@
+id = "cri-tools"
+name = "cri-tools"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cri-tools"]
+
+[defaults]
+note = "Includes crictl and critest for CRI debugging/validation"

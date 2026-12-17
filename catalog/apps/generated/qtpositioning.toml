@@ -1,0 +1,11 @@
+id = "qtpositioning"
+name = "qtpositioning"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qtpositioning"]
+
+[defaults]
+note = "Qt library module for positioning and satellite info."

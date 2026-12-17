@@ -1,0 +1,8 @@
+id = "ti-smartview-ce-for-the-ti-84-plus-family"
+name = "ti-smartview-ce-for-the-ti-84-plus-family"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ti-smartview-ce-for-the-ti-84-plus-family"]

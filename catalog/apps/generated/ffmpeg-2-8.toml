@@ -1,0 +1,11 @@
+id = "ffmpeg-2-8"
+name = "ffmpeg@2.8"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ffmpeg@2.8"]
+
+[defaults]
+note = "Pinned legacy version"

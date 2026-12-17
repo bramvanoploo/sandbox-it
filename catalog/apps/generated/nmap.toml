@@ -1,0 +1,11 @@
+id = "nmap"
+name = "nmap"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nmap"]
+
+[defaults]
+note = "Network port scanner; requires outbound network access."

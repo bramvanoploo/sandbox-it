@@ -1,0 +1,8 @@
+id = "texi2mdoc"
+name = "texi2mdoc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["texi2mdoc"]

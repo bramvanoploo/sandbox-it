@@ -1,0 +1,12 @@
+id = "com-xnview-xnretro"
+name = "XnRetro"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.xnview.XnRetro"]
+
+[defaults]
+extra_allow_write = ["~/Pictures"]
+note = "Photo effect/filter editor"

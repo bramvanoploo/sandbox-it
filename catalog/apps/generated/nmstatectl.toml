@@ -1,0 +1,11 @@
+id = "nmstatectl"
+name = "nmstatectl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nmstatectl"]
+
+[defaults]
+note = "Modifying network state requires root privileges."

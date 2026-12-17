@@ -1,0 +1,11 @@
+id = "fr-handbrake-ghb-plugin-dvdcss"
+name = "Commercial DVD support for HandBrake"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["fr.handbrake.ghb.Plugin.dvdcss"]
+
+[defaults]
+note = "libdvdcss plugin for HandBrake, not standalone"

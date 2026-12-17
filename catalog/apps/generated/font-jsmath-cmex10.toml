@@ -1,0 +1,11 @@
+id = "font-jsmath-cmex10"
+name = "font-jsmath-cmex10"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-jsmath-cmex10"]
+
+[defaults]
+note = "Font cask: jsMath Computer Modern extensible symbols"

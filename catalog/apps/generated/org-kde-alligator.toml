@@ -1,0 +1,11 @@
+id = "org-kde-alligator"
+name = "Alligator"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.alligator"]
+
+[defaults]
+note = "RSS reader; needs outbound access to user's feed hosts"

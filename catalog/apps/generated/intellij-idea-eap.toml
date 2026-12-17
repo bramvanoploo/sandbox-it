@@ -1,0 +1,12 @@
+id = "intellij-idea-eap"
+name = "intellij-idea@eap"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["intellij-idea@eap"]
+
+[defaults]
+working_dir = "~/projects"
+note = "EAP build of IntelliJ IDEA; separate config/cache dir"

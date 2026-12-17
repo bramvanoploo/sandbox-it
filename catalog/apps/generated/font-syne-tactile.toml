@@ -1,0 +1,8 @@
+id = "font-syne-tactile"
+name = "font-syne-tactile"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-syne-tactile"]

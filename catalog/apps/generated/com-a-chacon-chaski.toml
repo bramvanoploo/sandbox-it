@@ -1,0 +1,11 @@
+id = "com-a-chacon-chaski"
+name = "Chaski"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.a_chacon.chaski"]
+
+[defaults]
+note = "Calm web reader/browser"

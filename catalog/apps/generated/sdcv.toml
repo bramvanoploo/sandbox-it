@@ -1,0 +1,11 @@
+id = "sdcv"
+name = "sdcv"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sdcv"]
+
+[defaults]
+note = "Requires StarDict dictionary data"

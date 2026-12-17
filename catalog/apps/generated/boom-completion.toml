@@ -1,0 +1,8 @@
+id = "boom-completion"
+name = "boom-completion"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["boom-completion"]

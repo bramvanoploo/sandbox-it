@@ -1,0 +1,11 @@
+id = "lego"
+name = "lego"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lego"]
+
+[defaults]
+note = "ACME client; needs outbound access to CA endpoints"

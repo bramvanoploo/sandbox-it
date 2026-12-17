@@ -1,0 +1,11 @@
+id = "veepn"
+name = "veepn"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["veepn"]
+
+[defaults]
+note = "VPN client GUI"

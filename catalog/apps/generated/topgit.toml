@@ -1,0 +1,11 @@
+id = "topgit"
+name = "topgit"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["topgit"]
+
+[defaults]
+note = "Operates on git repos; needs write access to working tree."

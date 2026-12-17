@@ -1,0 +1,11 @@
+id = "talhelper"
+name = "talhelper"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["talhelper"]
+
+[defaults]
+note = "Interactive TUI for generating Talos cluster configs"

@@ -1,0 +1,11 @@
+id = "openconnect"
+name = "openconnect"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openconnect"]
+
+[defaults]
+note = "VPN client; needs network access to the VPN gateway."

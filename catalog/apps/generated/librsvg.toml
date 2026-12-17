@@ -1,0 +1,11 @@
+id = "librsvg"
+name = "librsvg"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["librsvg"]
+
+[defaults]
+note = "SVG rendering library (Cairo backend)"

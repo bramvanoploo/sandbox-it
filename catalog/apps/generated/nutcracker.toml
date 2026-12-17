@@ -1,0 +1,11 @@
+id = "nutcracker"
+name = "nutcracker"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nutcracker"]
+
+[defaults]
+note = "Runs as a proxy daemon; needs YAML config."

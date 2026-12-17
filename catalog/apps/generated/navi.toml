@@ -1,0 +1,11 @@
+id = "navi"
+name = "navi"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["navi"]
+
+[defaults]
+note = "Interactive cheatsheet selector; needs a TTY."

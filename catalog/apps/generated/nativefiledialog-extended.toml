@@ -1,0 +1,11 @@
+id = "nativefiledialog-extended"
+name = "nativefiledialog-extended"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nativefiledialog-extended"]
+
+[defaults]
+note = "Native file dialog library; library only"

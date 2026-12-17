@@ -1,0 +1,11 @@
+id = "com-obsproject-studio-plugin-movetransition"
+name = "Move Transition"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.obsproject.Studio.Plugin.MoveTransition"]
+
+[defaults]
+note = "OBS Studio plugin; requires OBS installed"

@@ -1,0 +1,8 @@
+id = "layout-department"
+name = "layout-department"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["layout-department"]

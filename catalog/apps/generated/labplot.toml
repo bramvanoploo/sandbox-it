@@ -1,0 +1,11 @@
+id = "labplot"
+name = "labplot"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["labplot"]
+
+[defaults]
+note = "Scientific data plotting and analysis"

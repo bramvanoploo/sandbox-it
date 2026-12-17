@@ -1,0 +1,11 @@
+id = "font-noto-sans-nag-mundari"
+name = "font-noto-sans-nag-mundari"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-nag-mundari"]
+
+[defaults]
+note = "Font files only; no executable."

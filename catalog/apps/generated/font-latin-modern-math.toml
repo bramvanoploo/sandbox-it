@@ -1,0 +1,11 @@
+id = "font-latin-modern-math"
+name = "font-latin-modern-math"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-latin-modern-math"]
+
+[defaults]
+note = "Font cask; OpenType math font for Latin Modern."

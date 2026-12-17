@@ -1,0 +1,11 @@
+id = "chibi-scheme"
+name = "chibi-scheme"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["chibi-scheme"]
+
+[defaults]
+note = "Lightweight Scheme REPL"

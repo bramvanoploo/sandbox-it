@@ -1,0 +1,11 @@
+id = "gitg"
+name = "gitg"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gitg"]
+
+[defaults]
+note = "GTK git repository viewer"

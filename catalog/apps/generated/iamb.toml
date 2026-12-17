@@ -1,0 +1,11 @@
+id = "iamb"
+name = "iamb"
+category = "productivity-chat"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["iamb"]
+
+[defaults]
+note = "Terminal Matrix client; needs write access to config/state dir."

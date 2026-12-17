@@ -1,0 +1,8 @@
+id = "uhk-agent"
+name = "uhk-agent"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["uhk-agent"]

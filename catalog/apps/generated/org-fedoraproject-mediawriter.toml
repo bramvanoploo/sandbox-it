@@ -1,0 +1,12 @@
+id = "org-fedoraproject-mediawriter"
+name = "Fedora Media Writer"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.fedoraproject.MediaWriter"]
+
+[defaults]
+extra_allow_write = ["/run/media"]
+note = "Writes bootable images to USB media"

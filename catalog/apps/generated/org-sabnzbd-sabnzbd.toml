@@ -1,0 +1,11 @@
+id = "org-sabnzbd-sabnzbd"
+name = "SABnzbd"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.sabnzbd.sabnzbd"]
+
+[defaults]
+note = "Runs as daemon with web interface"

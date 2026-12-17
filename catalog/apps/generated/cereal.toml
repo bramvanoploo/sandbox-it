@@ -1,0 +1,11 @@
+id = "cereal"
+name = "cereal"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cereal"]
+
+[defaults]
+note = "Header-only C++ serialization library."

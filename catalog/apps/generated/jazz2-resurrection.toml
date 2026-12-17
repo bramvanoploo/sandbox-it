@@ -1,0 +1,8 @@
+id = "jazz2-resurrection"
+name = "jazz2-resurrection"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["jazz2-resurrection"]

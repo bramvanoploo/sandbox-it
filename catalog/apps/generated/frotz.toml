@@ -1,0 +1,8 @@
+id = "frotz"
+name = "frotz"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["frotz"]

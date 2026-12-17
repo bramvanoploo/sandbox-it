@@ -1,0 +1,8 @@
+id = "busycontacts"
+name = "busycontacts"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["busycontacts"]

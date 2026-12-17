@@ -1,0 +1,11 @@
+id = "snowflake-snowsql"
+name = "snowflake-snowsql"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["snowflake-snowsql"]
+
+[defaults]
+note = "Snowflake SQL command-line client"

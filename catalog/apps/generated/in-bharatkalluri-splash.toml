@@ -1,0 +1,12 @@
+id = "in-bharatkalluri-splash"
+name = "Splash"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["in.bharatkalluri.splash"]
+
+[defaults]
+extra_allowed_domains = ["unsplash.com", "images.unsplash.com"]
+note = "Downloads wallpapers from Unsplash API."

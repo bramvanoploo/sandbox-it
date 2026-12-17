@@ -1,0 +1,11 @@
+id = "io-github-hmlendea-geforcenow-electron"
+name = "GeForce NOW Electron"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.hmlendea.geforcenow-electron"]
+
+[defaults]
+note = "Electron client for cloud gaming service; requires network"

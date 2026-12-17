@@ -1,0 +1,8 @@
+id = "page-codeberg-maerchenfeeimgarten-doors-app"
+name = "DOORS app"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.maerchenfeeimgarten.doors_app"]

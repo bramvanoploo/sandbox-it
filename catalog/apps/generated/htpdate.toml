@@ -1,0 +1,11 @@
+id = "htpdate"
+name = "htpdate"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["htpdate"]
+
+[defaults]
+note = "Sets system time; needs elevated privileges"

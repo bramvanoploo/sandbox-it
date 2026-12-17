@@ -1,0 +1,11 @@
+id = "libdbusmenu"
+name = "libdbusmenu"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libdbusmenu"]
+
+[defaults]
+note = "DBusMenu protocol implementation library for menus."

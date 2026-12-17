@@ -1,0 +1,11 @@
+id = "google-colab-cli"
+name = "google-colab-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["google-colab-cli"]
+
+[defaults]
+extra_allowed_domains = ["colab.google.com", "colab.research.google.com", "drive.google.com"]

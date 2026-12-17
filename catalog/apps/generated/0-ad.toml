@@ -1,0 +1,11 @@
+id = "0-ad"
+name = "0-ad"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["0-ad"]
+
+[defaults]
+note = "Real-time strategy game"

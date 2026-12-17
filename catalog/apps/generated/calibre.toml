@@ -1,0 +1,13 @@
+id = "calibre"
+name = "calibre"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["calibre"]
+
+[defaults]
+working_dir = "~/Calibre Library"
+extra_allow_write = ["~/Calibre Library"]
+note = "Stores e-book library and conversions in ~/Calibre Library."

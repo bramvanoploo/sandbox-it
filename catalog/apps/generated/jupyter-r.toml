@@ -1,0 +1,11 @@
+id = "jupyter-r"
+name = "jupyter-r"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jupyter-r"]
+
+[defaults]
+note = "R kernel launched by Jupyter, not standalone UI"

@@ -1,0 +1,11 @@
+id = "ec"
+name = "ec"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["ec"]
+
+[defaults]
+note = "Git 3-way merge tool; invoke via git mergetool"

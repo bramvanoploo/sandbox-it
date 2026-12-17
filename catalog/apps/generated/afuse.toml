@@ -1,0 +1,11 @@
+id = "afuse"
+name = "afuse"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["afuse"]
+
+[defaults]
+note = "FUSE automounter daemon; needs /dev/fuse and mount points"

@@ -1,0 +1,11 @@
+id = "org-kde-qmlkonsole"
+name = "QMLKonsole"
+category = "cli-tool"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.qmlkonsole"]
+
+[defaults]
+note = "GUI terminal emulator for mobile form factors"

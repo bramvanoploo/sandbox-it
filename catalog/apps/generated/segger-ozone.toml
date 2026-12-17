@@ -1,0 +1,11 @@
+id = "segger-ozone"
+name = "segger-ozone"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["segger-ozone"]
+
+[defaults]
+note = "J-Link debugger GUI"

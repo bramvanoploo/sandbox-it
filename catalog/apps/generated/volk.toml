@@ -1,0 +1,11 @@
+id = "volk"
+name = "volk"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["volk"]
+
+[defaults]
+note = "Kernel library only; no standalone executable"

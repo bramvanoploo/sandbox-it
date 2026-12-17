@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-vstplugins-dexed"
+name = "Dexed"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.VstPlugins.Dexed"]
+
+[defaults]
+note = "VST plugin bundle (FM synth); loaded by a DAW host, not launched directly"

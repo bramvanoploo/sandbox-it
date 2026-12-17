@@ -1,0 +1,11 @@
+id = "scnlib"
+name = "scnlib"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["scnlib"]
+
+[defaults]
+note = "Header-only C++ library, no executable"

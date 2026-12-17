@@ -1,0 +1,11 @@
+id = "font-junction"
+name = "font-junction"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-junction"]
+
+[defaults]
+note = "Font cask; installs font files to ~/Library/Fonts"

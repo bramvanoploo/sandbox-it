@@ -1,0 +1,8 @@
+id = "termscp"
+name = "termscp"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["termscp"]

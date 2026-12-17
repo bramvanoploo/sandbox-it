@@ -1,0 +1,11 @@
+id = "arturia-software-center"
+name = "arturia-software-center"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["arturia-software-center"]
+
+[defaults]
+note = "License activation for Arturia audio products"

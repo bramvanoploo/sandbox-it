@@ -1,0 +1,11 @@
+id = "sqlc"
+name = "sqlc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sqlc"]
+
+[defaults]
+note = "Generates Go code from SQL; reads sqlc.yaml config."

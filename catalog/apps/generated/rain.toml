@@ -1,0 +1,8 @@
+id = "rain"
+name = "rain"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rain"]

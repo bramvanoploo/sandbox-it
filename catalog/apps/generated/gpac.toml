@@ -1,0 +1,11 @@
+id = "gpac"
+name = "gpac"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gpac"]
+
+[defaults]
+note = "Multimedia framework; CLI tools like MP4Box/gpac"

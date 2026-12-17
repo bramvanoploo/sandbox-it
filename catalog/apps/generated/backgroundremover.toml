@@ -1,0 +1,11 @@
+id = "backgroundremover"
+name = "backgroundremover"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["backgroundremover"]
+
+[defaults]
+note = "Downloads ML models on first run; needs write access to cache dir"

@@ -1,0 +1,11 @@
+id = "thonny"
+name = "thonny"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["thonny"]
+
+[defaults]
+extra_allow_write = ["~/ThonnyProjects"]

@@ -1,0 +1,8 @@
+id = "io-github-ellie-commons-cherrypick"
+name = "Cherrypick"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.ellie_commons.cherrypick"]

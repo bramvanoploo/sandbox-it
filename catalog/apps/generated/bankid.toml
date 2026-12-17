@@ -1,0 +1,8 @@
+id = "bankid"
+name = "bankid"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bankid"]

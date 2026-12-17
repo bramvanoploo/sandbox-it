@@ -1,0 +1,11 @@
+id = "gstreamer"
+name = "gstreamer"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gstreamer"]
+
+[defaults]
+note = "Multimedia framework library; no GUI"

@@ -1,0 +1,11 @@
+id = "io-github-jacalz-rymdport"
+name = "Rymdport"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.jacalz.rymdport"]
+
+[defaults]
+note = "Peer-to-peer file transfer; may need inbound/outbound ports."

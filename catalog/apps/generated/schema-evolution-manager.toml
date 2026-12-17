@@ -1,0 +1,11 @@
+id = "schema-evolution-manager"
+name = "schema-evolution-manager"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["schema-evolution-manager"]
+
+[defaults]
+note = "Runs PostgreSQL schema migrations"

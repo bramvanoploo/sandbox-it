@@ -1,0 +1,8 @@
+id = "timoni"
+name = "timoni"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["timoni"]

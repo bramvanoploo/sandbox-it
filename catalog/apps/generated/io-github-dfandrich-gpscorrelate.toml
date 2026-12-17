@@ -1,0 +1,11 @@
+id = "io-github-dfandrich-gpscorrelate"
+name = "GPS Correlate"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.dfandrich.gpscorrelate"]
+
+[defaults]
+note = "Adds GPS metadata to photos"

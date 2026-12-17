@@ -1,0 +1,11 @@
+id = "font-noto-sans-nko"
+name = "font-noto-sans-nko"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-nko"]
+
+[defaults]
+note = "Font files only; no executable."

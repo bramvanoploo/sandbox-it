@@ -1,0 +1,11 @@
+id = "shmux"
+name = "shmux"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["shmux"]
+
+[defaults]
+note = "Fans out commands to many hosts over ssh."

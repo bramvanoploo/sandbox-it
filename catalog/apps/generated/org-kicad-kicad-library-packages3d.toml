@@ -1,0 +1,11 @@
+id = "org-kicad-kicad-library-packages3d"
+name = "KiCad 3D Model Libraries"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kicad.KiCad.Library.Packages3D"]
+
+[defaults]
+note = "data-only 3D model library extension, no executable"

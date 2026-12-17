@@ -1,0 +1,11 @@
+id = "radare2"
+name = "radare2"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["radare2"]
+
+[defaults]
+note = "Reverse engineering framework; CLI (r2) with optional radare2 GUI"

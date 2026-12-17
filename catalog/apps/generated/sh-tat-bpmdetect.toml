@@ -1,0 +1,12 @@
+id = "sh-tat-bpmdetect"
+name = "BPM Detect"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["sh.tat.bpmdetect"]
+
+[defaults]
+working_dir = "/app/data"
+note = "Analyzes audio files for BPM."

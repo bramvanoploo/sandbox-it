@@ -1,0 +1,11 @@
+id = "font-playwrite-ar-guides"
+name = "font-playwrite-ar-guides"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-ar-guides"]
+
+[defaults]
+note = "Font-only cask; no executable"

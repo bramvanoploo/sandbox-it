@@ -1,0 +1,8 @@
+id = "dante-virtual-soundcard"
+name = "dante-virtual-soundcard"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dante-virtual-soundcard"]

@@ -1,0 +1,11 @@
+id = "media-emby-embytheater"
+name = "Emby Theater"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["media.emby.EmbyTheater"]
+
+[defaults]
+note = "Media center client; needs network to Emby server"

@@ -1,0 +1,11 @@
+id = "font-noto-sans-lydian"
+name = "font-noto-sans-lydian"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-lydian"]
+
+[defaults]
+note = "Font package; no executable, installs typeface files"

@@ -1,0 +1,11 @@
+id = "qtimageformats"
+name = "qtimageformats"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qtimageformats"]
+
+[defaults]
+note = "Qt image format plugins (TIFF, MNG, TGA, WBMP)"

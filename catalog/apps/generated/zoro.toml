@@ -1,0 +1,11 @@
+id = "zoro"
+name = "zoro"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zoro"]
+
+[defaults]
+note = "Tunnels a local server to the public internet; outbound network access required."

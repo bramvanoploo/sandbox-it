@@ -1,0 +1,12 @@
+id = "font-lilex"
+name = "font-lilex"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-lilex"]
+
+[defaults]
+note = "Monospaced typeface installed to ~/Library/Fonts"
+extra_allow_write = ["~/Library/Fonts"]

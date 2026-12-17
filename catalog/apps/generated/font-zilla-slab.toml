@@ -1,0 +1,11 @@
+id = "font-zilla-slab"
+name = "font-zilla-slab"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-zilla-slab"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable."

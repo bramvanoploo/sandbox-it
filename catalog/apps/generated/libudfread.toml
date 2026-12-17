@@ -1,0 +1,11 @@
+id = "libudfread"
+name = "libudfread"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libudfread"]
+
+[defaults]
+note = "UDF filesystem read library"

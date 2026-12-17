@@ -1,0 +1,11 @@
+id = "perbase"
+name = "perbase"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["perbase"]
+
+[defaults]
+note = "BAM/CRAM alignment analysis CLI"

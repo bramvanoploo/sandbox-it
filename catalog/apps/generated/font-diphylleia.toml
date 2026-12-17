@@ -1,0 +1,11 @@
+id = "font-diphylleia"
+name = "font-diphylleia"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-diphylleia"]
+
+[defaults]
+note = "Font files only; no executable."

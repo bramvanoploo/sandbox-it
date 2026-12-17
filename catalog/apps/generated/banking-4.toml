@@ -1,0 +1,8 @@
+id = "banking-4"
+name = "banking-4"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["banking-4"]

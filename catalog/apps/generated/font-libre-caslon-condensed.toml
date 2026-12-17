@@ -1,0 +1,11 @@
+id = "font-libre-caslon-condensed"
+name = "font-libre-caslon-condensed"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-libre-caslon-condensed"]
+
+[defaults]
+note = "Font cask: Libre Caslon Condensed variable serif typeface"

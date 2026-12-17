@@ -1,0 +1,11 @@
+id = "spyder"
+name = "spyder"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["spyder"]
+
+[defaults]
+note = "Scientific Python IDE; needs write access to project dirs"

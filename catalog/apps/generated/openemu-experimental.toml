@@ -1,0 +1,8 @@
+id = "openemu-experimental"
+name = "openemu@experimental"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["openemu@experimental"]

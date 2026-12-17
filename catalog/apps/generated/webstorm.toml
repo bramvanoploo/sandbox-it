@@ -1,0 +1,11 @@
+id = "webstorm"
+name = "webstorm"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["webstorm"]
+
+[defaults]
+note = "JetBrains JavaScript IDE"

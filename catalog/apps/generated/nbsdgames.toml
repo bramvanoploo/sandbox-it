@@ -1,0 +1,8 @@
+id = "nbsdgames"
+name = "nbsdgames"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["nbsdgames"]

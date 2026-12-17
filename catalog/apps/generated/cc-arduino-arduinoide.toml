@@ -1,0 +1,11 @@
+id = "cc-arduino-arduinoide"
+name = "Arduino IDE"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["cc.arduino.arduinoide"]
+
+[defaults]
+note = "Needs serial/USB access for board flashing"

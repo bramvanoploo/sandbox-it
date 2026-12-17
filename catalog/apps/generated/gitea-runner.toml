@@ -1,0 +1,12 @@
+id = "gitea-runner"
+name = "gitea-runner"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gitea-runner"]
+
+[defaults]
+extra_allow_write = ["./work"]
+note = "Long-running Actions runner daemon"

@@ -1,0 +1,12 @@
+id = "font-miranda-sans"
+name = "font-miranda-sans"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-miranda-sans"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Typeface cask; installs font files only."

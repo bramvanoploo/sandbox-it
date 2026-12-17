@@ -1,0 +1,11 @@
+id = "me-dusansimic-dynamicwallpaper"
+name = "Dynamic Wallpaper"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["me.dusansimic.DynamicWallpaper"]
+
+[defaults]
+note = "GNOME wallpaper generator for light/dark variants"

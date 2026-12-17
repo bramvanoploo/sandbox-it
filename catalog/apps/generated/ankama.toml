@@ -1,0 +1,11 @@
+id = "ankama"
+name = "ankama"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ankama"]
+
+[defaults]
+note = "Game launcher"

@@ -1,0 +1,11 @@
+id = "org-freedesktop-sdk-extension-node12"
+name = "Node.js 12.x"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.node12"]
+
+[defaults]
+note = "Node.js runtime extension, not a standalone app"

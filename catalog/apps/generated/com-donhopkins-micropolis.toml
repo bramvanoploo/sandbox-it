@@ -1,0 +1,11 @@
+id = "com-donhopkins-micropolis"
+name = "Micropolis"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.donhopkins.Micropolis"]
+
+[defaults]
+note = "City-building simulation game"

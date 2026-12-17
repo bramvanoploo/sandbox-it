@@ -1,0 +1,8 @@
+id = "write-good"
+name = "write-good"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["write-good"]

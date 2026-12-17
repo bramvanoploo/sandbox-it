@@ -1,0 +1,12 @@
+id = "fnt"
+name = "fnt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fnt"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts", "~/.local/share/fonts"]
+note = "Installs fonts into user font directories"

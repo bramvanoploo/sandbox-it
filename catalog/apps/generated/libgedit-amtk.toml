@@ -1,0 +1,11 @@
+id = "libgedit-amtk"
+name = "libgedit-amtk"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libgedit-amtk"]
+
+[defaults]
+note = "GTK actions/menus/toolbars library, not a standalone app"

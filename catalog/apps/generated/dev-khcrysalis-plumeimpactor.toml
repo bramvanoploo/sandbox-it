@@ -1,0 +1,8 @@
+id = "dev-khcrysalis-plumeimpactor"
+name = "Impactor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.khcrysalis.PlumeImpactor"]

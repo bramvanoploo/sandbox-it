@@ -1,0 +1,11 @@
+id = "radarr"
+name = "radarr"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["radarr"]
+
+[defaults]
+note = "Headless daemon with web UI on port 7878"

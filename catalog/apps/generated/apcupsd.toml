@@ -1,0 +1,11 @@
+id = "apcupsd"
+name = "apcupsd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["apcupsd"]
+
+[defaults]
+note = "UPS monitoring daemon; apcaccess/apccontrol clients."

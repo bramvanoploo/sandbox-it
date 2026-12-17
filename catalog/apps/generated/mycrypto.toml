@@ -1,0 +1,11 @@
+id = "mycrypto"
+name = "mycrypto"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mycrypto"]
+
+[defaults]
+note = "Ethereum wallet; handle keys securely"

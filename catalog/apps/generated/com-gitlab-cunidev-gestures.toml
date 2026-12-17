@@ -1,0 +1,11 @@
+id = "com-gitlab-cunidev-gestures"
+name = "Gestures"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.gitlab.cunidev.Gestures"]
+
+[defaults]
+note = "Touchpad gesture config tool; needs input device access"

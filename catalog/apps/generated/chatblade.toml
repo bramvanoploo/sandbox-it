@@ -1,0 +1,12 @@
+id = "chatblade"
+name = "chatblade"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["chatblade"]
+
+[defaults]
+extra_allowed_domains = ["api.openai.com"]
+note = "CLI ChatGPT client; needs API access"

@@ -1,0 +1,12 @@
+id = "fm-reaper-reaper"
+name = "Reaper"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["fm.reaper.Reaper"]
+
+[defaults]
+extra_allow_write = ["~/.reaper"]
+note = "Store project files and recordings in a writable work dir."

@@ -1,0 +1,11 @@
+id = "dlib"
+name = "dlib"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dlib"]
+
+[defaults]
+note = "C++ ML library; no standalone executable"

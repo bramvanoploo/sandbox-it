@@ -1,0 +1,11 @@
+id = "cheapglk"
+name = "cheapglk"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cheapglk"]
+
+[defaults]
+note = "Glk library, not a standalone app"

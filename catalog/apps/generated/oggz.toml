@@ -1,0 +1,8 @@
+id = "oggz"
+name = "oggz"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["oggz"]

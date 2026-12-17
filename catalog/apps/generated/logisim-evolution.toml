@@ -1,0 +1,8 @@
+id = "logisim-evolution"
+name = "logisim-evolution"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["logisim-evolution"]

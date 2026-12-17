@@ -1,0 +1,8 @@
+id = "cc65"
+name = "cc65"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cc65"]

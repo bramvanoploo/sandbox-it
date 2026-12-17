@@ -1,0 +1,11 @@
+id = "aws-vpn-client"
+name = "aws-vpn-client"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["aws-vpn-client"]
+
+[defaults]
+note = "Creates VPN tunnel; requires privileged network access."

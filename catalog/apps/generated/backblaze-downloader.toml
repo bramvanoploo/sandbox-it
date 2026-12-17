@@ -1,0 +1,11 @@
+id = "backblaze-downloader"
+name = "backblaze-downloader"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["backblaze-downloader"]
+
+[defaults]
+note = "Command-line downloader for restored files"

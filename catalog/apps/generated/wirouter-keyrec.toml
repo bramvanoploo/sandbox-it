@@ -1,0 +1,8 @@
+id = "wirouter-keyrec"
+name = "wirouter_keyrec"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wirouter_keyrec"]

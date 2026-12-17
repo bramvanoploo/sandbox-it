@@ -1,0 +1,11 @@
+id = "font-viga"
+name = "font-viga"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-viga"]
+
+[defaults]
+note = "Font cask; typeface files only"

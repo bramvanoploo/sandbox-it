@@ -1,0 +1,11 @@
+id = "libreoffice-language-pack"
+name = "libreoffice-language-pack"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["libreoffice-language-pack"]
+
+[defaults]
+note = "Language pack for LibreOffice; no standalone GUI"

@@ -1,0 +1,11 @@
+id = "odin"
+name = "odin"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["odin"]
+
+[defaults]
+note = "Odin language compiler/toolchain."

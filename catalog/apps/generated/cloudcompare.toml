@@ -1,0 +1,12 @@
+id = "cloudcompare"
+name = "cloudcompare"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cloudcompare"]
+
+[defaults]
+extra_allow_write = ["~/Downloads"]
+note = "Reads/writes 3D point cloud and mesh files"

@@ -1,0 +1,11 @@
+id = "font-share-tech"
+name = "font-share-tech"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-share-tech"]
+
+[defaults]
+note = "Font cask; installs typeface files system-wide"

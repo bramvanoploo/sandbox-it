@@ -1,0 +1,11 @@
+id = "font-sigmar-one"
+name = "font-sigmar-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-sigmar-one"]
+
+[defaults]
+note = "Font package; installs font files only, no executable UI"

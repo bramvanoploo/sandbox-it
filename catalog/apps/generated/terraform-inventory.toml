@@ -1,0 +1,8 @@
+id = "terraform-inventory"
+name = "terraform-inventory"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["terraform-inventory"]

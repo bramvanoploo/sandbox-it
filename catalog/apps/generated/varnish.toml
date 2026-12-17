@@ -1,0 +1,11 @@
+id = "varnish"
+name = "varnish"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["varnish"]
+
+[defaults]
+note = "HTTP accelerator daemon; runs as a service"

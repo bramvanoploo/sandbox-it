@@ -1,0 +1,8 @@
+id = "netlogo"
+name = "netlogo"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["netlogo"]

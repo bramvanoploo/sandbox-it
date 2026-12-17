@@ -1,0 +1,8 @@
+id = "net-epson-epsonscan2"
+name = "Epson Scan 2"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.epson.epsonscan2"]

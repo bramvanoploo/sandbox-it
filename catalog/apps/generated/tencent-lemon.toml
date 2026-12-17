@@ -1,0 +1,11 @@
+id = "tencent-lemon"
+name = "tencent-lemon"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tencent-lemon"]
+
+[defaults]
+note = "Cleanup and system status helper"

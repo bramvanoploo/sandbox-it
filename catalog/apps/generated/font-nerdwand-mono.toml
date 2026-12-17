@@ -1,0 +1,11 @@
+id = "font-nerdwand-mono"
+name = "font-nerdwand-mono"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-nerdwand-mono"]
+
+[defaults]
+note = "Nerd Fonts patched mono font; installs to font directory"

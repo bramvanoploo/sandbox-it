@@ -1,0 +1,8 @@
+id = "nl-g4d-girens"
+name = "Girens"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["nl.g4d.Girens"]

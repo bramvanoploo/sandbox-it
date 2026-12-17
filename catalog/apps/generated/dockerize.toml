@@ -1,0 +1,11 @@
+id = "dockerize"
+name = "dockerize"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dockerize"]
+
+[defaults]
+note = "Typically used as a container entrypoint wrapper."

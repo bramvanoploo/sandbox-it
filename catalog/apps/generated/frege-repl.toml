@@ -1,0 +1,8 @@
+id = "frege-repl"
+name = "frege-repl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["frege-repl"]

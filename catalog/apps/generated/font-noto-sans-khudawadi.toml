@@ -1,0 +1,11 @@
+id = "font-noto-sans-khudawadi"
+name = "font-noto-sans-khudawadi"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-khudawadi"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable"

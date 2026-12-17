@@ -1,0 +1,8 @@
+id = "moc"
+name = "moc"
+category = "audio-production"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["moc"]

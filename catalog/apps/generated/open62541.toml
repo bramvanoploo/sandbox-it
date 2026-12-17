@@ -1,0 +1,11 @@
+id = "open62541"
+name = "open62541"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["open62541"]
+
+[defaults]
+note = "OPC UA stack, typically run as a server daemon"

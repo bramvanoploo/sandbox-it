@@ -1,0 +1,11 @@
+id = "libnl"
+name = "libnl"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libnl"]
+
+[defaults]
+note = "Netlink library suite, no standalone UI"

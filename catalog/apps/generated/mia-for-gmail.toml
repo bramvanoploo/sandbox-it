@@ -1,0 +1,8 @@
+id = "mia-for-gmail"
+name = "mia-for-gmail"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mia-for-gmail"]

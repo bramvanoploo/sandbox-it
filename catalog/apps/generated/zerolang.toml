@@ -1,0 +1,11 @@
+id = "zerolang"
+name = "zerolang"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zerolang"]
+
+[defaults]
+note = "Language toolchain/compiler"

@@ -1,0 +1,11 @@
+id = "ada-url"
+name = "ada-url"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ada-url"]
+
+[defaults]
+note = "C++ URL parsing library"

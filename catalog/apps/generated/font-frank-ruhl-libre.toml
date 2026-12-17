@@ -1,0 +1,12 @@
+id = "font-frank-ruhl-libre"
+name = "font-frank-ruhl-libre"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-frank-ruhl-libre"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Typeface installed to user font directory"

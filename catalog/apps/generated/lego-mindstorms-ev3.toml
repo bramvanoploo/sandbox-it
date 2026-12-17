@@ -1,0 +1,8 @@
+id = "lego-mindstorms-ev3"
+name = "lego-mindstorms-ev3"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["lego-mindstorms-ev3"]

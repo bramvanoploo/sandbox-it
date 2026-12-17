@@ -1,0 +1,8 @@
+id = "io-github-input-leap-input-leap"
+name = "InputLeap"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.input_leap.input-leap"]

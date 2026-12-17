@@ -1,0 +1,11 @@
+id = "vulkan-utility-libraries"
+name = "vulkan-utility-libraries"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vulkan-utility-libraries"]
+
+[defaults]
+note = "Support libraries for Vulkan developers"

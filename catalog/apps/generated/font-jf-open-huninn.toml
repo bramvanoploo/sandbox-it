@@ -1,0 +1,12 @@
+id = "font-jf-open-huninn"
+name = "font-jf-open-huninn"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-jf-open-huninn"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs TTFs into user font directory."

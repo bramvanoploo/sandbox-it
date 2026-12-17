@@ -1,0 +1,11 @@
+id = "libxaw"
+name = "libxaw"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["libxaw"]
+
+[defaults]
+note = "X Athena widget library; no standalone app."

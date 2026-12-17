@@ -1,0 +1,11 @@
+id = "db-pro"
+name = "db-pro"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["db-pro"]
+
+[defaults]
+note = "Database GUI with built-in AI assist"

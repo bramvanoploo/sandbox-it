@@ -1,0 +1,11 @@
+id = "font-content"
+name = "font-content"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-content"]
+
+[defaults]
+note = "Font-only cask; Khmer blackletter typeface files."

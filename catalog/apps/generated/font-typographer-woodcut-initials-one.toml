@@ -1,0 +1,11 @@
+id = "font-typographer-woodcut-initials-one"
+name = "font-typographer-woodcut-initials-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-typographer-woodcut-initials-one"]
+
+[defaults]
+note = "Font files only; no executable"

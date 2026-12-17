@@ -1,0 +1,11 @@
+id = "xampp"
+name = "xampp"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["xampp"]
+
+[defaults]
+note = "GUI control panel starts/stops Apache, MySQL, PHP services"

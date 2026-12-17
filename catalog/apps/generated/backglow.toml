@@ -1,0 +1,11 @@
+id = "backglow"
+name = "backglow"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["backglow"]
+
+[defaults]
+note = "Menu bar utility for MacBook Pro logo glow"

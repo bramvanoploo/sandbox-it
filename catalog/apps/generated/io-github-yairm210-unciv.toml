@@ -1,0 +1,11 @@
+id = "io-github-yairm210-unciv"
+name = "Unciv"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.yairm210.unciv"]
+
+[defaults]
+note = "turn-based strategy game"

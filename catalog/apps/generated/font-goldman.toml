@@ -1,0 +1,12 @@
+id = "font-goldman"
+name = "font-goldman"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-goldman"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Display typeface cask."

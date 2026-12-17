@@ -1,0 +1,8 @@
+id = "kdoctools"
+name = "kdoctools"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kdoctools"]

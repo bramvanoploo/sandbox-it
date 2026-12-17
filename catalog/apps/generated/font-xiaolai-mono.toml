@@ -1,0 +1,11 @@
+id = "font-xiaolai-mono"
+name = "font-xiaolai-mono"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-xiaolai-mono"]
+
+[defaults]
+note = "Font cask; monospaced Chinese handwriting typeface files only."

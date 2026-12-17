@@ -1,0 +1,11 @@
+id = "etcd-cpp-apiv3"
+name = "etcd-cpp-apiv3"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["etcd-cpp-apiv3"]
+
+[defaults]
+note = "C++ client library, no standalone binary"

@@ -1,0 +1,8 @@
+id = "mfcuk"
+name = "mfcuk"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mfcuk"]

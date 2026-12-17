@@ -1,0 +1,11 @@
+id = "gambit"
+name = "gambit"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gambit"]
+
+[defaults]
+note = "Game theory analysis tools"

@@ -1,0 +1,11 @@
+id = "helmsman"
+name = "helmsman"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["helmsman"]
+
+[defaults]
+extra_allow_write = ["~/.kube", "~/.helm"]

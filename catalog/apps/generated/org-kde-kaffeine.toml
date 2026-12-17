@@ -1,0 +1,11 @@
+id = "org-kde-kaffeine"
+name = "Kaffeine"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.kaffeine"]
+
+[defaults]
+note = "Video player; may fetch online metadata/subtitles."

@@ -1,0 +1,8 @@
+id = "com-github-fushinari-wordbook"
+name = "Wordbook"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.fushinari.Wordbook"]

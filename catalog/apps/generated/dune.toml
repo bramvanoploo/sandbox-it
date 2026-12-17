@@ -1,0 +1,12 @@
+id = "dune"
+name = "dune"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dune"]
+
+[defaults]
+working_dir = "/workspace"
+extra_allow_write = ["/root/.opam", "/root/.dune"]

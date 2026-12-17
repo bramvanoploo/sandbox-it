@@ -1,0 +1,11 @@
+id = "telegram-desktop-beta"
+name = "telegram-desktop@beta"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["telegram-desktop@beta"]
+
+[defaults]
+extra_allowed_domains = ["telegram.org", "t.me"]

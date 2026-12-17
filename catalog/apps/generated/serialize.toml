@@ -1,0 +1,11 @@
+id = "serialize"
+name = "serialize"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["serialize"]
+
+[defaults]
+note = "Header-only C++ library; no runnable binary"

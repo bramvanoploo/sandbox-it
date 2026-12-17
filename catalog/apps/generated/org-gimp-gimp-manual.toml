@@ -1,0 +1,11 @@
+id = "org-gimp-gimp-manual"
+name = "GIMP User Manual"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gimp.GIMP.Manual"]
+
+[defaults]
+note = "Documentation/help viewer only; no editing capability."

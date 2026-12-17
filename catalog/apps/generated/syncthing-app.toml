@@ -1,0 +1,12 @@
+id = "syncthing-app"
+name = "syncthing-app"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["syncthing-app"]
+
+[defaults]
+note = "Syncthing daemon with web/GUI control"
+extra_allow_write = ["~/Syncthing"]

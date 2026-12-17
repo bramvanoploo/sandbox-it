@@ -1,0 +1,11 @@
+id = "de-k-bo-televido"
+name = "Televido"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.k_bo.Televido"]
+
+[defaults]
+note = "Streams German public TV; video-focused, not a creation tool"

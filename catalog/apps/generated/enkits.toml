@@ -1,0 +1,11 @@
+id = "enkits"
+name = "enkits"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["enkits"]
+
+[defaults]
+note = "Task scheduler library for parallel C/C++ programs"

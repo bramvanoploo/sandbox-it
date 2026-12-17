@@ -1,0 +1,11 @@
+id = "com-aloxbook-aloxbook"
+name = "AloxBook"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.aloxbook.AloxBook"]
+
+[defaults]
+note = "Personal finance tracker"

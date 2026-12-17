@@ -1,0 +1,8 @@
+id = "org-mattdm-icebreaker"
+name = "IceBreaker"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.mattdm.icebreaker"]

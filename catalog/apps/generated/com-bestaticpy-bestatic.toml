@@ -1,0 +1,11 @@
+id = "com-bestaticpy-bestatic"
+name = "Bestatic"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.bestaticpy.bestatic"]
+
+[defaults]
+note = "Static site generator driven from the command line"

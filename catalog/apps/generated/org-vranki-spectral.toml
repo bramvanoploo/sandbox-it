@@ -1,0 +1,11 @@
+id = "org-vranki-spectral"
+name = "spectral"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.vranki.spectral"]
+
+[defaults]
+note = "GTK music player"

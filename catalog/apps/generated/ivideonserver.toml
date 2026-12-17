@@ -1,0 +1,11 @@
+id = "ivideonserver"
+name = "ivideonserver"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ivideonserver"]
+
+[defaults]
+note = "Runs as local surveillance streaming server"

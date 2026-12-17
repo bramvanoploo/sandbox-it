@@ -1,0 +1,12 @@
+id = "font-noto-music"
+name = "font-noto-music"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-music"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts", "/Library/Fonts"]
+note = "Musical notation font cask; no executable."

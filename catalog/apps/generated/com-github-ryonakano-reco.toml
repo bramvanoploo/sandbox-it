@@ -1,0 +1,11 @@
+id = "com-github-ryonakano-reco"
+name = "Reco"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.ryonakano.reco"]
+
+[defaults]
+note = "Note-taking app"

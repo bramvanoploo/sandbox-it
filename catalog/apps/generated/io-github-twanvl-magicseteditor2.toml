@@ -1,0 +1,8 @@
+id = "io-github-twanvl-magicseteditor2"
+name = "MagicSetEditor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.twanvl.MagicSetEditor2"]

@@ -1,0 +1,11 @@
+id = "flake8"
+name = "flake8"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["flake8"]
+
+[defaults]
+note = "Python style/logic linter"

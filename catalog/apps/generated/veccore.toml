@@ -1,0 +1,11 @@
+id = "veccore"
+name = "veccore"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["veccore"]
+
+[defaults]
+note = "Header-only SIMD library; no standalone executable."

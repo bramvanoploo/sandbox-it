@@ -1,0 +1,11 @@
+id = "org-freedesktop-sdk-extension-openjdk17"
+name = "OpenJDK 17 SDK Extension"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.openjdk17"]
+
+[defaults]
+note = "JDK/JRE runtime extension, no GUI"

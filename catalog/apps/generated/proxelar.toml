@@ -1,0 +1,11 @@
+id = "proxelar"
+name = "proxelar"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["proxelar"]
+
+[defaults]
+note = "long-running MITM proxy; needs cert trust setup"

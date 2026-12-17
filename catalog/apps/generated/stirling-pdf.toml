@@ -1,0 +1,8 @@
+id = "stirling-pdf"
+name = "stirling-pdf"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["stirling-pdf"]

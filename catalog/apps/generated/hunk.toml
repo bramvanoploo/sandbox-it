@@ -1,0 +1,11 @@
+id = "hunk"
+name = "hunk"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["hunk"]
+
+[defaults]
+note = "Terminal diff viewer for reviewing agent changesets"

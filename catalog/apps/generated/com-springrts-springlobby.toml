@@ -1,0 +1,8 @@
+id = "com-springrts-springlobby"
+name = "Springlobby"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.springrts.SpringLobby"]

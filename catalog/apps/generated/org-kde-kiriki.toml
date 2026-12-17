@@ -1,0 +1,8 @@
+id = "org-kde-kiriki"
+name = "Kiriki"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.kiriki"]

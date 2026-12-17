@@ -1,0 +1,11 @@
+id = "neonctl"
+name = "neonctl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["neonctl"]
+
+[defaults]
+note = "Requires Neon API key env var"

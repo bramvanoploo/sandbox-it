@@ -1,0 +1,11 @@
+id = "eul"
+name = "eul"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["eul"]
+
+[defaults]
+note = "Status monitoring tool"

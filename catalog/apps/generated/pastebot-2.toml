@@ -1,0 +1,8 @@
+id = "pastebot-2"
+name = "pastebot@2"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pastebot@2"]

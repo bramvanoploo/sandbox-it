@@ -1,0 +1,11 @@
+id = "libcsv"
+name = "libcsv"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libcsv"]
+
+[defaults]
+note = "Shared C library only; no executable."

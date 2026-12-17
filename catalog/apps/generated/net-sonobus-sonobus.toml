@@ -1,0 +1,11 @@
+id = "net-sonobus-sonobus"
+name = "SonoBus"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sonobus.SonoBus"]
+
+[defaults]
+note = "Network audio streaming; may need LAN/multicast access"

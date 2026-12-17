@@ -1,0 +1,8 @@
+id = "dk-tangramgames-mrrescue"
+name = "Mr Rescue"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dk.tangramgames.mrrescue"]

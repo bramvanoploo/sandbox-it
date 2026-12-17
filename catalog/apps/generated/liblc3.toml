@@ -1,0 +1,11 @@
+id = "liblc3"
+name = "liblc3"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["liblc3"]
+
+[defaults]
+note = "LC3 codec library plus encode/decode CLI tools."

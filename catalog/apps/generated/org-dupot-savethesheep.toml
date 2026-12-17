@@ -1,0 +1,11 @@
+id = "org-dupot-savethesheep"
+name = "Save the Sheep"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.dupot.savethesheep"]
+
+[defaults]
+note = "Co-op arcade game; no game category available"

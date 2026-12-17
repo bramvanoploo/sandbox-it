@@ -1,0 +1,8 @@
+id = "gorilla-cli"
+name = "gorilla-cli"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gorilla-cli"]

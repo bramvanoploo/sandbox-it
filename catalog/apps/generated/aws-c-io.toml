@@ -1,0 +1,11 @@
+id = "aws-c-io"
+name = "aws-c-io"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aws-c-io"]
+
+[defaults]
+note = "C99 library dependency, no executable"

@@ -1,0 +1,11 @@
+id = "ocaml-num"
+name = "ocaml-num"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ocaml-num"]
+
+[defaults]
+note = "OCaml library package; no GUI"

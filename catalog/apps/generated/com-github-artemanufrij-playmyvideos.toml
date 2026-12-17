@@ -1,0 +1,11 @@
+id = "com-github-artemanufrij-playmyvideos"
+name = "Cinema"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.artemanufrij.playmyvideos"]
+
+[defaults]
+note = "Local video playback"

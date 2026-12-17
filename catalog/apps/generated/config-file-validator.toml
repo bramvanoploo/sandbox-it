@@ -1,0 +1,8 @@
+id = "config-file-validator"
+name = "config-file-validator"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["config-file-validator"]

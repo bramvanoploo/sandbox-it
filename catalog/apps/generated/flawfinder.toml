@@ -1,0 +1,8 @@
+id = "flawfinder"
+name = "flawfinder"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["flawfinder"]

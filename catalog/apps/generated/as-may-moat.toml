@@ -1,0 +1,8 @@
+id = "as-may-moat"
+name = "Museum of All Things"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["as.may.moat"]

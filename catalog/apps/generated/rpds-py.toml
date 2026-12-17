@@ -1,0 +1,11 @@
+id = "rpds-py"
+name = "rpds-py"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rpds-py"]
+
+[defaults]
+note = "Python library bindings; no executable entrypoint"

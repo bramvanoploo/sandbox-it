@@ -1,0 +1,11 @@
+id = "xlslib"
+name = "xlslib"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xlslib"]
+
+[defaults]
+note = "C++ library for writing .xls files; no standalone GUI"

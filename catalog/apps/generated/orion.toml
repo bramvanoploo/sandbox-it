@@ -1,0 +1,8 @@
+id = "orion"
+name = "orion"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["orion"]

@@ -1,0 +1,11 @@
+id = "sapmachine-jdk"
+name = "sapmachine-jdk"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sapmachine-jdk"]
+
+[defaults]
+note = "JDK: java/javac run from terminal"

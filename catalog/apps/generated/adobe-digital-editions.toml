@@ -1,0 +1,8 @@
+id = "adobe-digital-editions"
+name = "adobe-digital-editions"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["adobe-digital-editions"]

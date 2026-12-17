@@ -1,0 +1,11 @@
+id = "mbed-studio"
+name = "mbed-studio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mbed-studio"]
+
+[defaults]
+note = "Mbed OS IDE; needs toolchain downloads and network access"

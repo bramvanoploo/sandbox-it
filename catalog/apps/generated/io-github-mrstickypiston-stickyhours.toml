@@ -1,0 +1,8 @@
+id = "io-github-mrstickypiston-stickyhours"
+name = "Sticky Hours"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.mrstickypiston.stickyhours"]

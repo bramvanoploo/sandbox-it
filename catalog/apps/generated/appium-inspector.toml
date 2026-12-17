@@ -1,0 +1,8 @@
+id = "appium-inspector"
+name = "appium-inspector"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["appium-inspector"]

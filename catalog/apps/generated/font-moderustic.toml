@@ -1,0 +1,11 @@
+id = "font-moderustic"
+name = "font-moderustic"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-moderustic"]
+
+[defaults]
+note = "Font-only cask; no executable binary."

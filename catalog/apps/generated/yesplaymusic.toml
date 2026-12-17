@@ -1,0 +1,8 @@
+id = "yesplaymusic"
+name = "yesplaymusic"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["yesplaymusic"]

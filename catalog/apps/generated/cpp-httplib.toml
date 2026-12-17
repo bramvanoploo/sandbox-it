@@ -1,0 +1,11 @@
+id = "cpp-httplib"
+name = "cpp-httplib"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cpp-httplib"]
+
+[defaults]
+note = "Header-only library; no executable"

@@ -1,0 +1,11 @@
+id = "cpp-lazy"
+name = "cpp-lazy"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cpp-lazy"]
+
+[defaults]
+note = "Header-only library; no executable"

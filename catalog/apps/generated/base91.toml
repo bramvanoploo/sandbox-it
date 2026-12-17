@@ -1,0 +1,8 @@
+id = "base91"
+name = "base91"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["base91"]

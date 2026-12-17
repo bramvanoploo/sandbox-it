@@ -1,0 +1,11 @@
+id = "libtatsu"
+name = "libtatsu"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libtatsu"]
+
+[defaults]
+note = "Signing-server client library"

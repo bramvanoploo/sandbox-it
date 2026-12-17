@@ -1,0 +1,11 @@
+id = "workbench"
+name = "workbench"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["workbench"]
+
+[defaults]
+note = "Syncs dotfiles via iCloud; needs network access."

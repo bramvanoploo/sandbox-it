@@ -1,0 +1,11 @@
+id = "tzdb"
+name = "tzdb"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tzdb"]
+
+[defaults]
+note = "Time zone data package; no executable"

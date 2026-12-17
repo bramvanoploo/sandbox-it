@@ -1,0 +1,11 @@
+id = "mudlet"
+name = "mudlet"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mudlet"]
+
+[defaults]
+note = "MUD client; connects to user-configured game servers"

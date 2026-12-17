@@ -1,0 +1,11 @@
+id = "com-obsproject-studio-plugin-distroav"
+name = "DistroAV"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.obsproject.Studio.Plugin.DistroAV"]
+
+[defaults]
+note = "NDI plugin loaded by OBS Studio, not standalone"

@@ -1,0 +1,11 @@
+id = "com-elsevier-mendeleydesktop"
+name = "Mendeley"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.elsevier.MendeleyDesktop"]
+
+[defaults]
+note = "Reference manager; syncs with online account"

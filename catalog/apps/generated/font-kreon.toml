@@ -1,0 +1,11 @@
+id = "font-kreon"
+name = "font-kreon"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-kreon"]
+
+[defaults]
+note = "Variable font files installed to system font directory"

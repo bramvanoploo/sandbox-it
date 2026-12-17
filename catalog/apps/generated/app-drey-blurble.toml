@@ -1,0 +1,11 @@
+id = "app-drey-blurble"
+name = "Blurble"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.drey.Blurble"]
+
+[defaults]
+note = "Word guessing game."

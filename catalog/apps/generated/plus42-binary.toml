@@ -1,0 +1,8 @@
+id = "plus42-binary"
+name = "plus42-binary"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["plus42-binary"]

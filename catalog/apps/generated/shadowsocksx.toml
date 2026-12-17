@@ -1,0 +1,11 @@
+id = "shadowsocksx"
+name = "shadowsocksx"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["shadowsocksx"]
+
+[defaults]
+note = "Removed from cask per regulations"

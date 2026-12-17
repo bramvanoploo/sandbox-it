@@ -1,0 +1,11 @@
+id = "udis86"
+name = "udis86"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["udis86"]
+
+[defaults]
+note = "Disassembler library with sample CLI tools"

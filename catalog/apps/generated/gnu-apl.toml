@@ -1,0 +1,8 @@
+id = "gnu-apl"
+name = "gnu-apl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gnu-apl"]

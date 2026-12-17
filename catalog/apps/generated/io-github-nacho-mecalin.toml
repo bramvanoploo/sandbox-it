@@ -1,0 +1,11 @@
+id = "io-github-nacho-mecalin"
+name = "Mecalin"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.nacho.mecalin"]
+
+[defaults]
+note = "Touch typing practice"

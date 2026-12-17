@@ -1,0 +1,11 @@
+id = "babeld"
+name = "babeld"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["babeld"]
+
+[defaults]
+note = "Routing daemon; needs network access and raw socket privileges"

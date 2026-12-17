@@ -1,0 +1,12 @@
+id = "sengi"
+name = "sengi"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sengi"]
+
+[defaults]
+note = "Mastodon/Pleroma client"
+extra_allowed_domains = ["mastodon.social", "pleroma.social"]

@@ -1,0 +1,11 @@
+id = "org-gajim-gajim-plugin-appindicator"
+name = "appindicator"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gajim.Gajim.Plugin.appindicator"]
+
+[defaults]
+note = "Gajim plugin (tray indicator), not standalone"

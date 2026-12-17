@@ -1,0 +1,11 @@
+id = "xvid"
+name = "xvid"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xvid"]
+
+[defaults]
+note = "MPEG-4 codec library; no runnable binary"

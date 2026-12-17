@@ -1,0 +1,11 @@
+id = "ip-relay"
+name = "ip_relay"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ip_relay"]
+
+[defaults]
+note = "Runs as a long-lived TCP relay/traffic shaper process."

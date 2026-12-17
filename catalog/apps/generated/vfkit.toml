@@ -1,0 +1,11 @@
+id = "vfkit"
+name = "vfkit"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vfkit"]
+
+[defaults]
+note = "Launches VMs via Apple Virtualization Framework"

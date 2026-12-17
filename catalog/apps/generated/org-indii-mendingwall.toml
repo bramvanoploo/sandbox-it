@@ -1,0 +1,11 @@
+id = "org-indii-mendingwall"
+name = "Mending Wall"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.indii.mendingwall"]
+
+[defaults]
+note = "Alternative desktop environment"

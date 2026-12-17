@@ -1,0 +1,11 @@
+id = "bittwist"
+name = "bittwist"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bittwist"]
+
+[defaults]
+note = "Packet generator; requires raw socket/root privileges."

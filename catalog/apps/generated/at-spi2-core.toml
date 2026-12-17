@@ -1,0 +1,11 @@
+id = "at-spi2-core"
+name = "at-spi2-core"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["at-spi2-core"]
+
+[defaults]
+note = "D-Bus accessibility daemon (at-spi2-registryd)"

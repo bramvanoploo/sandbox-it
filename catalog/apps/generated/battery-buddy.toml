@@ -1,0 +1,11 @@
+id = "battery-buddy"
+name = "battery-buddy"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["battery-buddy"]
+
+[defaults]
+note = "Menu bar battery indicator replacement."

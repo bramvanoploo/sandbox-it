@@ -1,0 +1,11 @@
+id = "seaweedfs"
+name = "seaweedfs"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["seaweedfs"]
+
+[defaults]
+note = "Runs as master/volume/filer daemons; needs writable data dir"

@@ -1,0 +1,11 @@
+id = "net-sourceforge-klavaro"
+name = "Klavaro"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sourceforge.Klavaro"]
+
+[defaults]
+note = "Touch typing tutor"

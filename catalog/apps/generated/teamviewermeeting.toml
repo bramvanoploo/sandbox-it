@@ -1,0 +1,11 @@
+id = "teamviewermeeting"
+name = "teamviewermeeting"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["teamviewermeeting"]
+
+[defaults]
+note = "Videoconferencing client"

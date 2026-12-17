@@ -1,0 +1,11 @@
+id = "net-line72-campcounselor"
+name = "Camp Counselor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.line72.campcounselor"]
+
+[defaults]
+note = "Bandcamp wishlist manager"

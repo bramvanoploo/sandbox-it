@@ -1,0 +1,11 @@
+id = "undercutf1"
+name = "undercutf1"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["undercutf1"]
+
+[defaults]
+note = "Live F1 timing TUI; needs network access to timing feeds"

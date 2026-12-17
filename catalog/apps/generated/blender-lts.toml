@@ -1,0 +1,8 @@
+id = "blender-lts"
+name = "blender@lts"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["blender@lts"]

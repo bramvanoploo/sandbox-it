@@ -1,0 +1,11 @@
+id = "com-github-muriloventuroso-easyssh"
+name = "EasySSH"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.muriloventuroso.easyssh"]
+
+[defaults]
+note = "SSH connection manager"

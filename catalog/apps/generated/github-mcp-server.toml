@@ -1,0 +1,11 @@
+id = "github-mcp-server"
+name = "github-mcp-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["github-mcp-server"]
+
+[defaults]
+note = "MCP server for AI tools; runs as stdio service"

@@ -1,0 +1,11 @@
+id = "font-playwrite-mx-guides"
+name = "font-playwrite-mx-guides"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-mx-guides"]
+
+[defaults]
+note = "Font files installed system-wide; no executable to run."

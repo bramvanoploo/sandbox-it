@@ -1,0 +1,11 @@
+id = "se-sjoerd-giscan"
+name = "GIScan"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["se.sjoerd.GIScan"]
+
+[defaults]
+note = "Scientific GISAXS data viewer/analyser for cbf files"

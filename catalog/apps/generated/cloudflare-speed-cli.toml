@@ -1,0 +1,8 @@
+id = "cloudflare-speed-cli"
+name = "cloudflare-speed-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cloudflare-speed-cli"]

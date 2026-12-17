@@ -1,0 +1,11 @@
+id = "av1an"
+name = "av1an"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["av1an"]
+
+[defaults]
+note = "parallel video encoder; needs ffmpeg/AOM encoders available"

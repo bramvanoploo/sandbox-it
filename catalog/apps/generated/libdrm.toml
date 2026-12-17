@@ -1,0 +1,11 @@
+id = "libdrm"
+name = "libdrm"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libdrm"]
+
+[defaults]
+note = "Low-level DRM access library used by graphics stacks."

@@ -1,0 +1,8 @@
+id = "org-gnome-gitlab-wwarner-solitaire"
+name = "Solitaire"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.gitlab.wwarner.Solitaire"]

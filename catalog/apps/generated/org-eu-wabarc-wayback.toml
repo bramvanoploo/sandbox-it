@@ -1,0 +1,12 @@
+id = "org-eu-wabarc-wayback"
+name = "wayback"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.eu.wabarc.wayback"]
+
+[defaults]
+extra_allowed_domains = ["archive.org", "web.archive.org", "archive.today"]
+note = "Webpage archiving toolkit"

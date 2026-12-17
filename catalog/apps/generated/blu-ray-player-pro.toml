@@ -1,0 +1,11 @@
+id = "blu-ray-player-pro"
+name = "blu-ray-player-pro"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["blu-ray-player-pro"]
+
+[defaults]
+note = "Media player; requires optical drive and decryption keys for discs."

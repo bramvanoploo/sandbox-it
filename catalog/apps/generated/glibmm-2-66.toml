@@ -1,0 +1,11 @@
+id = "glibmm-2-66"
+name = "glibmm@2.66"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["glibmm@2.66"]
+
+[defaults]
+note = "Versioned C++ bindings library."

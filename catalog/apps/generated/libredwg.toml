@@ -1,0 +1,11 @@
+id = "libredwg"
+name = "libredwg"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libredwg"]
+
+[defaults]
+note = "DWG read/convert utilities (dwgread, dwg2dxf, dwggrep)"

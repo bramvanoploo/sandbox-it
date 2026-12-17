@@ -1,0 +1,11 @@
+id = "blackhole-2ch"
+name = "blackhole-2ch"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["blackhole-2ch"]
+
+[defaults]
+note = "Virtual audio driver; needs system-level install"

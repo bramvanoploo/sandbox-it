@@ -1,0 +1,11 @@
+id = "toml-test"
+name = "toml-test"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["toml-test"]
+
+[defaults]
+note = "TOML parser conformance test suite; invoked from shell."

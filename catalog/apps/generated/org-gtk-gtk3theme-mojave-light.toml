@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-mojave-light"
+name = "Mojave-GTK"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Mojave-light"]
+
+[defaults]
+note = "GTK theme extension only; no runtime state needed"

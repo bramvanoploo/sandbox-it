@@ -1,0 +1,11 @@
+id = "ddns-go"
+name = "ddns-go"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ddns-go"]
+
+[defaults]
+note = "Runs as daemon with web management UI"

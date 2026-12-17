@@ -1,0 +1,11 @@
+id = "wacom-tablet"
+name = "wacom-tablet"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["wacom-tablet"]
+
+[defaults]
+note = "Tablet driver/resource package"

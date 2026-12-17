@@ -1,0 +1,8 @@
+id = "muse-code"
+name = "muse-code"
+category = "ai-agent"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["muse-code"]

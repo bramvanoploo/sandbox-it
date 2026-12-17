@@ -1,0 +1,8 @@
+id = "com-poppingmoon-aria"
+name = "Aria for Misskey"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.poppingmoon.aria"]

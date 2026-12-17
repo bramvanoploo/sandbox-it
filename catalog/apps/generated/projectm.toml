@@ -1,0 +1,8 @@
+id = "projectm"
+name = "projectm"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["projectm"]

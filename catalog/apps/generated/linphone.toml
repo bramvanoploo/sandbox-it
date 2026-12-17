@@ -1,0 +1,8 @@
+id = "linphone"
+name = "linphone"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["linphone"]

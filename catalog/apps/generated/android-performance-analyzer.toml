@@ -1,0 +1,8 @@
+id = "android-performance-analyzer"
+name = "android-performance-analyzer"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["android-performance-analyzer"]

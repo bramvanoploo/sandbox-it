@@ -1,0 +1,11 @@
+id = "matplotplusplus"
+name = "matplotplusplus"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["matplotplusplus"]
+
+[defaults]
+note = "Header/C++ plotting library, no standalone binary."

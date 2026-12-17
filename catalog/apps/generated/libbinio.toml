@@ -1,0 +1,11 @@
+id = "libbinio"
+name = "libbinio"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libbinio"]
+
+[defaults]
+note = "Binary I/O stream library; no executable."

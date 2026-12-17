@@ -1,0 +1,11 @@
+id = "alloy"
+name = "alloy"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["alloy"]
+
+[defaults]
+note = "Formal specification language toolchain"

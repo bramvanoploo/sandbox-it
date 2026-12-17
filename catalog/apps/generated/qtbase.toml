@@ -1,0 +1,11 @@
+id = "qtbase"
+name = "qtbase"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qtbase"]
+
+[defaults]
+note = "Qt base framework libraries, not a standalone app"

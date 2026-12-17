@@ -1,0 +1,11 @@
+id = "udunits"
+name = "udunits"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["udunits"]
+
+[defaults]
+note = "Unit conversion library"

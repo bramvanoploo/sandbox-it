@@ -1,0 +1,12 @@
+id = "elan-init"
+name = "elan-init"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["elan-init"]
+
+[defaults]
+note = "Lean toolchain installer and version manager"
+extra_allow_write = ["~/.elan"]

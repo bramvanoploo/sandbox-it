@@ -1,0 +1,8 @@
+id = "rush-parallel"
+name = "rush-parallel"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rush-parallel"]

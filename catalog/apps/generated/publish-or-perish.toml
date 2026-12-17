@@ -1,0 +1,11 @@
+id = "publish-or-perish"
+name = "publish-or-perish"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["publish-or-perish"]
+
+[defaults]
+extra_allowed_domains = ["crossref.org", "arxiv.org", "semanticscholar.org"]

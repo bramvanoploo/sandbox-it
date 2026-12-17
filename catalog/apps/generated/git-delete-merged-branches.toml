@@ -1,0 +1,8 @@
+id = "git-delete-merged-branches"
+name = "git-delete-merged-branches"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-delete-merged-branches"]

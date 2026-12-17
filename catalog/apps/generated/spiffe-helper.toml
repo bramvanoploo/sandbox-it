@@ -1,0 +1,11 @@
+id = "spiffe-helper"
+name = "spiffe-helper"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["spiffe-helper"]
+
+[defaults]
+note = "Daemon that issues and refreshes SVIDs"

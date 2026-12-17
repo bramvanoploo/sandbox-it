@@ -1,0 +1,11 @@
+id = "libhdhomerun"
+name = "libhdhomerun"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libhdhomerun"]
+
+[defaults]
+note = "HDHomeRun tuner control library; ships hdhomerun_config CLI"

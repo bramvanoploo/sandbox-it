@@ -1,0 +1,11 @@
+id = "enet"
+name = "enet"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["enet"]
+
+[defaults]
+note = "Networking library, no standalone executable"

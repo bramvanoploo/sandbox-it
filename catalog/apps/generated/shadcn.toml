@@ -1,0 +1,12 @@
+id = "shadcn"
+name = "shadcn"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["shadcn"]
+
+[defaults]
+extra_allowed_domains = ["ui.shadcn.com", "registry.npmjs.org"]
+note = "Fetches component definitions from the shadcn registry."

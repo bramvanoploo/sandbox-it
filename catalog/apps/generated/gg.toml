@@ -1,0 +1,11 @@
+id = "gg"
+name = "gg"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gg"]
+
+[defaults]
+note = "GUI front-end for the Jujutsu VCS"

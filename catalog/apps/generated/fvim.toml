@@ -1,0 +1,8 @@
+id = "fvim"
+name = "fvim"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["fvim"]

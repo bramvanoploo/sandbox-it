@@ -1,0 +1,12 @@
+id = "app-comaps-comaps"
+name = "CoMaps"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.comaps.comaps"]
+
+[defaults]
+extra_allow_write = ["~/.local/share/comaps", "~/.config/CoMaps"]
+note = "Offline map data cached locally"

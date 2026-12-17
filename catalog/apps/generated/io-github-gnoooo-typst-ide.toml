@@ -1,0 +1,11 @@
+id = "io-github-gnoooo-typst-ide"
+name = "Typst IDE"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.gnoooo.typst-ide"]
+
+[defaults]
+note = "Typst document editor with live PDF preview."

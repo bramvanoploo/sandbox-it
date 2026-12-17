@@ -1,0 +1,11 @@
+id = "org-freedesktop-platform-gstreamer-openmpt"
+name = "OpenMPT GStreamer Plugin"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Platform.GStreamer.openmpt"]
+
+[defaults]
+note = "GStreamer plugin for tracker music; no standalone UI, loaded by GStreamer pipelines."

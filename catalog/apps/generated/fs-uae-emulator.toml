@@ -1,0 +1,8 @@
+id = "fs-uae-emulator"
+name = "fs-uae-emulator"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["fs-uae-emulator"]

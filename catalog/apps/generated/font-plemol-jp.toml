@@ -1,0 +1,11 @@
+id = "font-plemol-jp"
+name = "font-plemol-jp"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-plemol-jp"]
+
+[defaults]
+note = "Font files installed system-wide; no executable"

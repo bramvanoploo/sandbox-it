@@ -1,0 +1,8 @@
+id = "lmod"
+name = "lmod"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lmod"]

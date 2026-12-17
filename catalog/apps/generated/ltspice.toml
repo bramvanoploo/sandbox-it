@@ -1,0 +1,11 @@
+id = "ltspice"
+name = "ltspice"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ltspice"]
+
+[defaults]
+note = "Circuit simulation with schematic capture and waveform viewer"

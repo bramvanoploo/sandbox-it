@@ -1,0 +1,11 @@
+id = "font-eagle-lake"
+name = "font-eagle-lake"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-eagle-lake"]
+
+[defaults]
+note = "Font package; no executable app."

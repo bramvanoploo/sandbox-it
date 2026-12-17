@@ -1,0 +1,11 @@
+id = "stellar-core"
+name = "stellar-core"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["stellar-core"]
+
+[defaults]
+note = "Runs as a long-lived node daemon; needs writable data directory."

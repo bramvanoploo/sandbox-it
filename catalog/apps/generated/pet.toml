@@ -1,0 +1,12 @@
+id = "pet"
+name = "pet"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pet"]
+
+[defaults]
+extra_allow_write = ["~/.config/pet"]
+note = "Stores snippets in ~/.config/pet"

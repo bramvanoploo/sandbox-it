@@ -1,0 +1,8 @@
+id = "mdf2iso"
+name = "mdf2iso"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mdf2iso"]

@@ -1,0 +1,8 @@
+id = "prefs-editor"
+name = "prefs-editor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["prefs-editor"]

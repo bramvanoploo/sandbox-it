@@ -1,0 +1,12 @@
+id = "font-freeman"
+name = "font-freeman"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-freeman"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font package installed into user font directory; no runnable app."

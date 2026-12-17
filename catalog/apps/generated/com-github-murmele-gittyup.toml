@@ -1,0 +1,12 @@
+id = "com-github-murmele-gittyup"
+name = "Gittyup"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.Murmele.Gittyup"]
+
+[defaults]
+note = "Graphical Git history client"
+extra_allow_write = ["~/.config/gittyup"]

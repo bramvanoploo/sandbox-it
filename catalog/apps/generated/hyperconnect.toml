@@ -1,0 +1,8 @@
+id = "hyperconnect"
+name = "hyperconnect"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["hyperconnect"]

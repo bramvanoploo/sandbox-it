@@ -1,0 +1,11 @@
+id = "erlang-ls"
+name = "erlang_ls"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["erlang_ls"]
+
+[defaults]
+note = "Erlang language server for editor integration"

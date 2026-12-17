@@ -1,0 +1,11 @@
+id = "vtclock"
+name = "vtclock"
+category = "desktop-utility"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["vtclock"]
+
+[defaults]
+note = "Fullscreen text-mode clock"

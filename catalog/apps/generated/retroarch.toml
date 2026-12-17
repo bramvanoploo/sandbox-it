@@ -1,0 +1,11 @@
+id = "retroarch"
+name = "retroarch"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["retroarch"]
+
+[defaults]
+note = "Emulator frontend (OpenGL)"

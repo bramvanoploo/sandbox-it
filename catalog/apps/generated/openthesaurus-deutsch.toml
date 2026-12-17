@@ -1,0 +1,8 @@
+id = "openthesaurus-deutsch"
+name = "openthesaurus-deutsch"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["openthesaurus-deutsch"]

@@ -1,0 +1,11 @@
+id = "org-gnome-games-libretroplugin-picodrive"
+name = "PicoDrive"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.Games.LibretroPlugin.PicoDrive"]
+
+[defaults]
+note = "Libretro core plugin; not a standalone app"

@@ -1,0 +1,8 @@
+id = "insta360-wave-controller"
+name = "insta360-wave-controller"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["insta360-wave-controller"]

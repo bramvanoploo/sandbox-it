@@ -1,0 +1,11 @@
+id = "io-github-libvibrant-vibrantlinux"
+name = "vibrantLinux"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.libvibrant.vibrantLinux"]
+
+[defaults]
+note = "Adjusts X11 screen color saturation; requires X11 session"

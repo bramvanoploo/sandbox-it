@@ -1,0 +1,11 @@
+id = "cppunit"
+name = "cppunit"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cppunit"]
+
+[defaults]
+note = "C++ unit test framework; ships test runner CLI"

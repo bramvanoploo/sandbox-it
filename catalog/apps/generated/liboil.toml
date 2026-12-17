@@ -1,0 +1,11 @@
+id = "liboil"
+name = "liboil"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["liboil"]
+
+[defaults]
+note = "C support library, no executable entrypoint"

@@ -1,0 +1,11 @@
+id = "font-yomogi"
+name = "font-yomogi"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-yomogi"]
+
+[defaults]
+note = "Font package; no executable"

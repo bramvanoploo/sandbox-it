@@ -1,0 +1,11 @@
+id = "com-grangerhub-tremulous"
+name = "Tremulous"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.grangerhub.Tremulous"]
+
+[defaults]
+note = "FPS/RTS game"

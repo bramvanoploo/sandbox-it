@@ -1,0 +1,11 @@
+id = "io-osdn-simplesok"
+name = "Simple Sokoban"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.osdn.simplesok"]
+
+[defaults]
+note = "Sokoban game"

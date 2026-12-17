@@ -1,0 +1,8 @@
+id = "com-indomitusgroup-indidatabase"
+name = "indiDatabase"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.indomitusgroup.indidatabase"]

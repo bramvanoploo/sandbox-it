@@ -1,0 +1,11 @@
+id = "libcblite"
+name = "libcblite"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libcblite"]
+
+[defaults]
+note = "C/C++ library package, no standalone UI"

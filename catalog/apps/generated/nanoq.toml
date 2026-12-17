@@ -1,0 +1,8 @@
+id = "nanoq"
+name = "nanoq"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nanoq"]

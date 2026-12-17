@@ -1,0 +1,11 @@
+id = "eu-opencloud-desktop-opencloud"
+name = "OpenCloud Desktop"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["eu.opencloud.desktop.opencloud"]
+
+[defaults]
+note = "File sync client; runs continuously in background"

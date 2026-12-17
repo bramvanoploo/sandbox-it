@@ -1,0 +1,11 @@
+id = "lief"
+name = "lief"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lief"]
+
+[defaults]
+note = "Executable-format instrumentation library"

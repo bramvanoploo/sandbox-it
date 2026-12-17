@@ -1,0 +1,12 @@
+id = "io-github-tobagin-karere"
+name = "Karere"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.tobagin.karere"]
+
+[defaults]
+extra_allowed_domains = ["web.whatsapp.com", "whatsapp.com", "whatsapp.net"]
+note = "GTK WhatsApp client"

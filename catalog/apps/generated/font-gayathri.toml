@@ -1,0 +1,11 @@
+id = "font-gayathri"
+name = "font-gayathri"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-gayathri"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable."

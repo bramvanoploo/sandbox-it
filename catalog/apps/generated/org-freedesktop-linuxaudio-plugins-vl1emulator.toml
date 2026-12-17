@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-plugins-vl1emulator"
+name = "VL1Emulator"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.VL1Emulator"]
+
+[defaults]
+note = "LV2 VL-Tone emulator plugin; loaded by an LV2 host"

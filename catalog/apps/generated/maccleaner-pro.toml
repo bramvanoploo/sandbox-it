@@ -1,0 +1,11 @@
+id = "maccleaner-pro"
+name = "maccleaner-pro"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["maccleaner-pro"]
+
+[defaults]
+note = "File deletion tool; restrict writes to user trash/cache dirs."

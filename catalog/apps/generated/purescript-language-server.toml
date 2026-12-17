@@ -1,0 +1,11 @@
+id = "purescript-language-server"
+name = "purescript-language-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["purescript-language-server"]
+
+[defaults]
+note = "LSP server over stdio"

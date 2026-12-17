@@ -1,0 +1,11 @@
+id = "font-playpen-sans-thai"
+name = "font-playpen-sans-thai"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playpen-sans-thai"]
+
+[defaults]
+note = "Font-only cask; no executable"

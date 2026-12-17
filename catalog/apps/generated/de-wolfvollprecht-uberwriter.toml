@@ -1,0 +1,8 @@
+id = "de-wolfvollprecht-uberwriter"
+name = "UberWriter"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.wolfvollprecht.UberWriter"]

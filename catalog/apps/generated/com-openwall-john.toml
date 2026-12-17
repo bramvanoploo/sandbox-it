@@ -1,0 +1,8 @@
+id = "com-openwall-john"
+name = "John the Ripper CE"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.openwall.John"]

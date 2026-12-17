@@ -1,0 +1,11 @@
+id = "harlequin"
+name = "harlequin"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["harlequin"]
+
+[defaults]
+note = "Terminal SQL client; needs DB connection credentials"

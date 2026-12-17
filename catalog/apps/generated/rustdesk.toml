@@ -1,0 +1,11 @@
+id = "rustdesk"
+name = "rustdesk"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["rustdesk"]
+
+[defaults]
+note = "Remote desktop; needs inbound/outbound network access"

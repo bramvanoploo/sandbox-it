@@ -1,0 +1,11 @@
+id = "bluebubbles"
+name = "bluebubbles"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bluebubbles"]
+
+[defaults]
+note = "Runs a local iMessage bridge server; needs network access and a paired Mac."

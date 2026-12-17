@@ -1,0 +1,11 @@
+id = "claude-devtools"
+name = "claude-devtools"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["claude-devtools"]
+
+[defaults]
+note = "Session visualisation/analysis tool for Claude Code"

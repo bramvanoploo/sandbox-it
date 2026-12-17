@@ -1,0 +1,12 @@
+id = "font-gruppo"
+name = "font-gruppo"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-gruppo"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs typeface files for GUI apps."

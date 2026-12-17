@@ -1,0 +1,11 @@
+id = "font-last-resort-high-efficiency"
+name = "font-last-resort-high-efficiency"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-last-resort-high-efficiency"]
+
+[defaults]
+note = "Compact fallback font cask; marks missing glyphs by Unicode block."

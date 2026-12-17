@@ -1,0 +1,12 @@
+id = "gog-galaxy"
+name = "gog-galaxy"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gog-galaxy"]
+
+[defaults]
+extra_allowed_domains = ["gog.com"]
+note = "Game launcher; needs network access to GOG services"

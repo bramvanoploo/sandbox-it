@@ -1,0 +1,11 @@
+id = "zsh-you-should-use"
+name = "zsh-you-should-use"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zsh-you-should-use"]
+
+[defaults]
+note = "Zsh plugin sourced from .zshrc."

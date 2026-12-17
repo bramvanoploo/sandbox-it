@@ -1,0 +1,11 @@
+id = "go64"
+name = "go64"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["go64"]
+
+[defaults]
+note = "Scans disk for 32-bit apps; read-only scan"

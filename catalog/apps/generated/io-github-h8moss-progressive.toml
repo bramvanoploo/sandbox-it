@@ -1,0 +1,11 @@
+id = "io-github-h8moss-progressive"
+name = "Progressive"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.h8moss.progressive"]
+
+[defaults]
+note = "Task tracking app"

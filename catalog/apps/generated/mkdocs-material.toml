@@ -1,0 +1,11 @@
+id = "mkdocs-material"
+name = "mkdocs-material"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mkdocs-material"]
+
+[defaults]
+note = "MkDocs theme package; used via mkdocs build, no standalone binary."

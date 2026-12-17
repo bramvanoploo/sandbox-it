@@ -1,0 +1,11 @@
+id = "macshot-offline"
+name = "macshot-offline"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["macshot-offline"]
+
+[defaults]
+note = "Offline build; no upload integrations needed"

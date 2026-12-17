@@ -1,0 +1,11 @@
+id = "font-contrail-one"
+name = "font-contrail-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-contrail-one"]
+
+[defaults]
+note = "Font-only cask; installs typeface files, no executable."

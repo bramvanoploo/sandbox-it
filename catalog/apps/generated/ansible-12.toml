@@ -1,0 +1,8 @@
+id = "ansible-12"
+name = "ansible@12"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ansible@12"]

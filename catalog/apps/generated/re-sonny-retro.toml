@@ -1,0 +1,8 @@
+id = "re-sonny-retro"
+name = "Retro"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["re.sonny.Retro"]

@@ -1,0 +1,11 @@
+id = "kube-bench"
+name = "kube-bench"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kube-bench"]
+
+[defaults]
+note = "Runs CIS Benchmark checks against a Kubernetes deployment."

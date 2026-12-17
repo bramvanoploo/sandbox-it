@@ -1,0 +1,12 @@
+id = "legitify"
+name = "legitify"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["legitify"]
+
+[defaults]
+extra_allowed_domains = ["api.github.com", "gitlab.com"]
+note = "Scans GitHub/GitLab repos for misconfigurations"

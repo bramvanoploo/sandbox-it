@@ -1,0 +1,11 @@
+id = "de-philippun1-turtle"
+name = "Turtle"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.philippun1.turtle"]
+
+[defaults]
+note = "GUI front-end for git repositories"

@@ -1,0 +1,11 @@
+id = "font-crimson-text"
+name = "font-crimson-text"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-crimson-text"]
+
+[defaults]
+note = "Font cask; no executable, installs typeface files"

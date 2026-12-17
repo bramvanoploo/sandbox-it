@@ -1,0 +1,11 @@
+id = "objfw"
+name = "objfw"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["objfw"]
+
+[defaults]
+note = "Objective-C framework/library; no standalone GUI."

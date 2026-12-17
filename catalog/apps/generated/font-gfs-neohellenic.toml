@@ -1,0 +1,11 @@
+id = "font-gfs-neohellenic"
+name = "font-gfs-neohellenic"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-gfs-neohellenic"]
+
+[defaults]
+note = "Font cask: installs typeface files, no runnable app"

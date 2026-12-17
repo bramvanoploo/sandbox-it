@@ -1,0 +1,11 @@
+id = "font-keania-one"
+name = "font-keania-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-keania-one"]
+
+[defaults]
+note = "Font package (stencil display); no executable"

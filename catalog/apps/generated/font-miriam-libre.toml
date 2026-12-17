@@ -1,0 +1,12 @@
+id = "font-miriam-libre"
+name = "font-miriam-libre"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-miriam-libre"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Typeface cask; installs font files only."

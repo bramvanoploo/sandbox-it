@@ -1,0 +1,11 @@
+id = "frei0r"
+name = "frei0r"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["frei0r"]
+
+[defaults]
+note = "Video effects plugin library used by hosts like mlk/kdenlive"

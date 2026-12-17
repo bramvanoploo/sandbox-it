@@ -1,0 +1,11 @@
+id = "io-github-liberodark-opendrive"
+name = "OpenDrive"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.liberodark.OpenDrive"]
+
+[defaults]
+note = "purpose unverified from summary"

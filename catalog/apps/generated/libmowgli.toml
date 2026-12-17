@@ -1,0 +1,11 @@
+id = "libmowgli"
+name = "libmowgli"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmowgli"]
+
+[defaults]
+note = "Core framework library for Atheme; no executable"

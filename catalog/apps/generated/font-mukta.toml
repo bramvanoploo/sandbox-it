@@ -1,0 +1,11 @@
+id = "font-mukta"
+name = "font-mukta"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-mukta"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable"

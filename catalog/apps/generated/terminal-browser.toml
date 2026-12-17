@@ -1,0 +1,8 @@
+id = "terminal-browser"
+name = "terminal-browser"
+category = "web-browser"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["terminal-browser"]

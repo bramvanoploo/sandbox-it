@@ -1,0 +1,11 @@
+id = "wasi-runtimes"
+name = "wasi-runtimes"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wasi-runtimes"]
+
+[defaults]
+note = "Compiler-RT/libc++ WASI runtime libraries"

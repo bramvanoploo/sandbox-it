@@ -1,0 +1,8 @@
+id = "netsurf-buildsystem"
+name = "netsurf-buildsystem"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["netsurf-buildsystem"]

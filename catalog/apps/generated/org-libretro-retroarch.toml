@@ -1,0 +1,8 @@
+id = "org-libretro-retroarch"
+name = "RetroArch"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.libretro.RetroArch"]

@@ -1,0 +1,11 @@
+id = "gmp"
+name = "gmp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gmp"]
+
+[defaults]
+note = "Multiple precision arithmetic library"

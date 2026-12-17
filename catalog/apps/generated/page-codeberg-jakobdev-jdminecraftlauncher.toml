@@ -1,0 +1,12 @@
+id = "page-codeberg-jakobdev-jdminecraftlauncher"
+name = "jdMinecraftLauncher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.JakobDev.jdMinecraftLauncher"]
+
+[defaults]
+extra_allowed_domains = ["mojang.com", "minecraft.net", "piston-meta.mojang.com", "launcher.mojang.com"]
+note = "Unofficial Minecraft launcher; downloads game files."

@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-yaru-purple"
+name = "Yaru-Purple GTK theme"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Yaru-Purple"]
+
+[defaults]
+note = "GTK theme package; no runtime permissions needed"

@@ -1,0 +1,11 @@
+id = "nopoll"
+name = "nopoll"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nopoll"]
+
+[defaults]
+note = "C WebSocket library; little standalone executable"

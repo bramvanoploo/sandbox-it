@@ -1,0 +1,8 @@
+id = "x86-64-linux-gnu-binutils"
+name = "x86_64-linux-gnu-binutils"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["x86_64-linux-gnu-binutils"]

@@ -1,0 +1,8 @@
+id = "org-pencil2d-pencil2d"
+name = "Pencil2D"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.pencil2d.Pencil2D"]

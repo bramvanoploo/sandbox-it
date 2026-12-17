@@ -1,0 +1,8 @@
+id = "livekit-cli"
+name = "livekit-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["livekit-cli"]

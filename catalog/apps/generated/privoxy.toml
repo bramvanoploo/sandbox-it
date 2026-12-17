@@ -1,0 +1,11 @@
+id = "privoxy"
+name = "privoxy"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["privoxy"]
+
+[defaults]
+note = "Local filtering HTTP proxy daemon"

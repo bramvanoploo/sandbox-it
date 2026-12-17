@@ -1,0 +1,11 @@
+id = "minecraft-server"
+name = "minecraft-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["minecraft-server"]
+
+[defaults]
+note = "Runs a long-lived multiplayer server process; needs inbound port access."

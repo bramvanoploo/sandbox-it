@@ -1,0 +1,11 @@
+id = "dfu-util"
+name = "dfu-util"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dfu-util"]
+
+[defaults]
+note = "USB DFU programmer; needs USB device access"

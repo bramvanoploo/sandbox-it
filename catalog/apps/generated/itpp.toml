@@ -1,0 +1,8 @@
+id = "itpp"
+name = "itpp"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["itpp"]

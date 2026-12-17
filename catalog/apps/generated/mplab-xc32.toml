@@ -1,0 +1,8 @@
+id = "mplab-xc32"
+name = "mplab-xc32"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mplab-xc32"]

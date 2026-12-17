@@ -1,0 +1,11 @@
+id = "gaul"
+name = "gaul"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gaul"]
+
+[defaults]
+note = "GAUL library; no GUI, used from build/scripts"

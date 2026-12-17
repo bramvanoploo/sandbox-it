@@ -1,0 +1,11 @@
+id = "bao"
+name = "bao"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bao"]
+
+[defaults]
+note = "BLAKE3 verified streaming library"

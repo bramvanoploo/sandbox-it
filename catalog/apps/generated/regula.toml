@@ -1,0 +1,8 @@
+id = "regula"
+name = "regula"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["regula"]

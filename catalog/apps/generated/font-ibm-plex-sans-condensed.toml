@@ -1,0 +1,11 @@
+id = "font-ibm-plex-sans-condensed"
+name = "font-ibm-plex-sans-condensed"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-ibm-plex-sans-condensed"]
+
+[defaults]
+note = "IBM Plex Sans Condensed typeface installed to ~/Library/Fonts"

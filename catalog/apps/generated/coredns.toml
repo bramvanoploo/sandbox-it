@@ -1,0 +1,11 @@
+id = "coredns"
+name = "coredns"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["coredns"]
+
+[defaults]
+note = "DNS daemon listening on 53/udp+tcp."

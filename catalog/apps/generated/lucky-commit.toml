@@ -1,0 +1,11 @@
+id = "lucky-commit"
+name = "lucky-commit"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lucky-commit"]
+
+[defaults]
+note = "Generates git commits with chosen hash prefixes."

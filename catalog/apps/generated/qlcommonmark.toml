@@ -1,0 +1,11 @@
+id = "qlcommonmark"
+name = "qlcommonmark"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qlcommonmark"]
+
+[defaults]
+note = "Quick Look plugin; requires Quick Look host"

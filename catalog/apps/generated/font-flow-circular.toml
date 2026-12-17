@@ -1,0 +1,11 @@
+id = "font-flow-circular"
+name = "font-flow-circular"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-flow-circular"]
+
+[defaults]
+note = "Font cask; installs font files into the system font directory."

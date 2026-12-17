@@ -1,0 +1,11 @@
+id = "ranger"
+name = "ranger"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["ranger"]
+
+[defaults]
+note = "TUI file manager; needs write access to managed dirs only"

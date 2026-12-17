@@ -1,0 +1,11 @@
+id = "adamstark-audiofile"
+name = "adamstark-audiofile"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["adamstark-audiofile"]
+
+[defaults]
+note = "C++ audio file I/O library"

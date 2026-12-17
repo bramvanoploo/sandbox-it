@@ -1,0 +1,11 @@
+id = "io-github-pleromix-icebox"
+name = "IceBox"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.pleromix.IceBox"]
+
+[defaults]
+note = "PDF generation tool"

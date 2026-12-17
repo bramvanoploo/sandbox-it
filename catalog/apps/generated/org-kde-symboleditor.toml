@@ -1,0 +1,11 @@
+id = "org-kde-symboleditor"
+name = "SymbolEditor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.SymbolEditor"]
+
+[defaults]
+note = "Cross stitch symbol editor"

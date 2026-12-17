@@ -1,0 +1,11 @@
+id = "org-simondalvai-ball2box"
+name = "Ball2Box"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.simondalvai.ball2box"]
+
+[defaults]
+note = "Simple game"

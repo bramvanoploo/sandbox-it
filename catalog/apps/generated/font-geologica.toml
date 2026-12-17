@@ -1,0 +1,11 @@
+id = "font-geologica"
+name = "font-geologica"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-geologica"]
+
+[defaults]
+note = "Font package (humanist sans); no executable, installed into system font directory"

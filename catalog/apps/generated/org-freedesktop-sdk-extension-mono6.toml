@@ -1,0 +1,11 @@
+id = "org-freedesktop-sdk-extension-mono6"
+name = "Mono 6.x Sdk extension"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.mono6"]
+
+[defaults]
+note = "Mono runtime/compiler/toolchain extension"

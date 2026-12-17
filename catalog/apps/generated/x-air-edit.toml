@@ -1,0 +1,11 @@
+id = "x-air-edit"
+name = "x-air-edit"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["x-air-edit"]
+
+[defaults]
+note = "Remote editor for Behringer X AIR mixers over LAN"

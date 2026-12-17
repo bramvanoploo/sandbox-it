@@ -1,0 +1,11 @@
+id = "org-fcitx-fcitx5-addon-skk"
+name = "SKK"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.fcitx.Fcitx5.Addon.Skk"]
+
+[defaults]
+note = "fcitx5 input method addon; runs inside the fcitx5 daemon"

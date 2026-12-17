@@ -1,0 +1,11 @@
+id = "blisp"
+name = "blisp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["blisp"]
+
+[defaults]
+note = "Flashes MCUs over serial/USB"

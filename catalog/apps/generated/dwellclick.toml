@@ -1,0 +1,8 @@
+id = "dwellclick"
+name = "dwellclick"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dwellclick"]

@@ -1,0 +1,11 @@
+id = "fsevents-tools"
+name = "fsevents-tools"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fsevents-tools"]
+
+[defaults]
+note = "macOS-only FSEvents utilities"

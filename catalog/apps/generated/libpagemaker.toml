@@ -1,0 +1,11 @@
+id = "libpagemaker"
+name = "libpagemaker"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libpagemaker"]
+
+[defaults]
+note = "PageMaker import library used by other tools"

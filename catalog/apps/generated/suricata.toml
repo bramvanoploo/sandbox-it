@@ -1,0 +1,11 @@
+id = "suricata"
+name = "suricata"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["suricata"]
+
+[defaults]
+note = "Needs root/capabilities for packet capture"

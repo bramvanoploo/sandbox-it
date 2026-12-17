@@ -1,0 +1,11 @@
+id = "cro-mag-rally"
+name = "cro-mag-rally"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cro-mag-rally"]
+
+[defaults]
+note = "3D game; no game category available"

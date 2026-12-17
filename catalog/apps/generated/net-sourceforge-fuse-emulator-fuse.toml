@@ -1,0 +1,11 @@
+id = "net-sourceforge-fuse-emulator-fuse"
+name = "Fuse"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sourceforge.fuse_emulator.Fuse"]
+
+[defaults]
+note = "ZX Spectrum emulator"

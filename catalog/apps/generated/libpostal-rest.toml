@@ -1,0 +1,11 @@
+id = "libpostal-rest"
+name = "libpostal-rest"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libpostal-rest"]
+
+[defaults]
+note = "Runs a local REST API server for address parsing."

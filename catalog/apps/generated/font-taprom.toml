@@ -1,0 +1,11 @@
+id = "font-taprom"
+name = "font-taprom"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-taprom"]
+
+[defaults]
+note = "Font package only; no executable, installed into font directories."

@@ -1,0 +1,8 @@
+id = "cmu-pocketsphinx"
+name = "cmu-pocketsphinx"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cmu-pocketsphinx"]

@@ -1,0 +1,8 @@
+id = "org-freedesktop-sdk-extension-dotnet9"
+name = ".NET 9 SDK extension"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.dotnet9"]

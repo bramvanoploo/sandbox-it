@@ -1,0 +1,8 @@
+id = "logitech-g-hub"
+name = "logitech-g-hub"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["logitech-g-hub"]

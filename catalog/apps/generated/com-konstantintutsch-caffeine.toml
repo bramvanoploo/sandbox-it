@@ -1,0 +1,8 @@
+id = "com-konstantintutsch-caffeine"
+name = "Caffeine"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.konstantintutsch.Caffeine"]

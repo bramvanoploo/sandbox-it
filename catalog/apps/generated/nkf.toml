@@ -1,0 +1,8 @@
+id = "nkf"
+name = "nkf"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nkf"]

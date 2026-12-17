@@ -1,0 +1,12 @@
+id = "org-musesequencer-muse3"
+name = "Muse3"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.musesequencer.Muse3"]
+
+[defaults]
+extra_allow_write = ["~/.muse"]
+note = "MIDI sequencer"

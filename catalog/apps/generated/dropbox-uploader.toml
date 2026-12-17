@@ -1,0 +1,12 @@
+id = "dropbox-uploader"
+name = "dropbox-uploader"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dropbox-uploader"]
+
+[defaults]
+extra_allowed_domains = ["api.dropboxapi.com", "www.dropbox.com", "content.dropboxapi.com"]
+note = "Bash script; needs Dropbox API token"

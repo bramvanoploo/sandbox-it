@@ -1,0 +1,12 @@
+id = "font-pt-astra-serif"
+name = "font-pt-astra-serif"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-pt-astra-serif"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs typeface files only, no executable."

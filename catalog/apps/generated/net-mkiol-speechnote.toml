@@ -1,0 +1,11 @@
+id = "net-mkiol-speechnote"
+name = "Speech Note"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.mkiol.SpeechNote"]
+
+[defaults]
+note = "Note-taking with offline speech-to-text and translation."

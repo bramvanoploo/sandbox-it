@@ -1,0 +1,11 @@
+id = "hidapitester"
+name = "hidapitester"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hidapitester"]
+
+[defaults]
+note = "Exercises USB HID devices; needs device access"

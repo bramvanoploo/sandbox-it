@@ -1,0 +1,11 @@
+id = "arpack"
+name = "arpack"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["arpack"]
+
+[defaults]
+note = "Numerical library; no interactive entry point"

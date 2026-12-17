@@ -1,0 +1,11 @@
+id = "net-zdechov-app-lazfuck"
+name = "LazFuck"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.zdechov.app.LazFuck"]
+
+[defaults]
+note = "Simple Brainfuck IDE."

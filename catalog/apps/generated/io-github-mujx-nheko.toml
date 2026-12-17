@@ -1,0 +1,11 @@
+id = "io-github-mujx-nheko"
+name = "Nheko"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.mujx.Nheko"]
+
+[defaults]
+note = "Matrix chat client"

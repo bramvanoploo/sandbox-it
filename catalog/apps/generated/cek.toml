@@ -1,0 +1,11 @@
+id = "cek"
+name = "cek"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cek"]
+
+[defaults]
+note = "Explores OCI image layers; needs container runtime access."

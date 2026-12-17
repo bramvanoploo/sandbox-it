@@ -1,0 +1,11 @@
+id = "com-vysp3r-retroplus"
+name = "RetroPlus"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.vysp3r.RetroPlus"]
+
+[defaults]
+note = "No summary provided; assumed retro game collection"

@@ -1,0 +1,11 @@
+id = "plex-media-server"
+name = "plex-media-server"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["plex-media-server"]
+
+[defaults]
+note = "Runs as a background media server with web UI"

@@ -1,0 +1,11 @@
+id = "headscale-cli"
+name = "headscale-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["headscale-cli"]
+
+[defaults]
+note = "Client for a headscale control server."

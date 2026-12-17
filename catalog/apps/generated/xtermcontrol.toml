@@ -1,0 +1,11 @@
+id = "xtermcontrol"
+name = "xtermcontrol"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xtermcontrol"]
+
+[defaults]
+note = "Controls a running xterm via escape sequences"

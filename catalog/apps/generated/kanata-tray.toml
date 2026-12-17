@@ -1,0 +1,8 @@
+id = "kanata-tray"
+name = "kanata-tray"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["kanata-tray"]

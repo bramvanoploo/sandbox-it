@@ -1,0 +1,11 @@
+id = "youtube-downloader"
+name = "youtube-downloader"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["youtube-downloader"]
+
+[defaults]
+extra_allowed_domains = ["youtube.com", "ytimg.com"]

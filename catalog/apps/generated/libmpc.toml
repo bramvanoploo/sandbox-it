@@ -1,0 +1,11 @@
+id = "libmpc"
+name = "libmpc"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmpc"]
+
+[defaults]
+note = "Complex arithmetic library; no executable"

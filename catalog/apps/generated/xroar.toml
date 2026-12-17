@@ -1,0 +1,8 @@
+id = "xroar"
+name = "xroar"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["xroar"]

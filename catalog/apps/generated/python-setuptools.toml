@@ -1,0 +1,11 @@
+id = "python-setuptools"
+name = "python-setuptools"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["python-setuptools"]
+
+[defaults]
+note = "Build/install tooling invoked via pip."

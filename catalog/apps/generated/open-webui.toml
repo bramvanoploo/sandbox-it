@@ -1,0 +1,11 @@
+id = "open-webui"
+name = "open-webui"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["open-webui"]
+
+[defaults]
+note = "Local LLM chat interface"

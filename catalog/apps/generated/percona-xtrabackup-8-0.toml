@@ -1,0 +1,11 @@
+id = "percona-xtrabackup-8-0"
+name = "percona-xtrabackup@8.0"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["percona-xtrabackup@8.0"]
+
+[defaults]
+note = "Versioned 8.0 backup CLI; write access to backup target dir."

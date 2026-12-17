@@ -1,0 +1,11 @@
+id = "abook"
+name = "abook"
+category = "desktop-utility"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["abook"]
+
+[defaults]
+note = "ncurses address book; shares contacts with mutt"

@@ -1,0 +1,11 @@
+id = "com-dec05eba-gpu-screen-recorder"
+name = "GPU Screen Recorder"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.dec05eba.gpu_screen_recorder"]
+
+[defaults]
+note = "Screen/video recorder; writes recordings to user media dir"

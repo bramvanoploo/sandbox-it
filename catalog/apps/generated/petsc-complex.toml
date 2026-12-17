@@ -1,0 +1,8 @@
+id = "petsc-complex"
+name = "petsc-complex"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["petsc-complex"]

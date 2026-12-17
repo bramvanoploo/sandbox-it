@@ -1,0 +1,8 @@
+id = "org-supertux-supertux-milestone1"
+name = "SuperTux-Milestone1"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.supertux.SuperTux-Milestone1"]

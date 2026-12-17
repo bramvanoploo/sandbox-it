@@ -1,0 +1,12 @@
+id = "cargo-careful"
+name = "cargo-careful"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cargo-careful"]
+
+[defaults]
+extra_allow_write = ["~/.cargo/bin", "~/.cargo/registry"]
+note = "Runs Rust code with extra runtime checks."

@@ -1,0 +1,11 @@
+id = "pm-mirko-atoms"
+name = "Atoms"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["pm.mirko.Atoms"]
+
+[defaults]
+note = "Launches persistent container environments from terminal"

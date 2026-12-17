@@ -1,0 +1,11 @@
+id = "font-londrina-outline"
+name = "font-londrina-outline"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-londrina-outline"]
+
+[defaults]
+note = "Font cask; installs typeface files into the system font directory."

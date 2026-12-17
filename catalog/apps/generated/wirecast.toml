@@ -1,0 +1,8 @@
+id = "wirecast"
+name = "wirecast"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["wirecast"]

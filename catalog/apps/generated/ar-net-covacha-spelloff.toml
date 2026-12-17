@@ -1,0 +1,8 @@
+id = "ar-net-covacha-spelloff"
+name = "Spelloff"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ar.net.covacha.spelloff"]

@@ -1,0 +1,12 @@
+id = "org-koderoots-chatqt"
+name = "ChatQT"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.koderoots.chatqt"]
+
+[defaults]
+extra_allowed_domains = ["api.openai.com"]
+note = "AI chat client for OpenAI-compatible endpoints."

@@ -1,0 +1,11 @@
+id = "goshs"
+name = "goshs"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["goshs"]
+
+[defaults]
+note = "HTTP file server; binds a local port"

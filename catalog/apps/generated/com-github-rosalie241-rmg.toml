@@ -1,0 +1,11 @@
+id = "com-github-rosalie241-rmg"
+name = "Rosalie's Mupen GUI"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.Rosalie241.RMG"]
+
+[defaults]
+note = "Nintendo 64 emulator frontend"

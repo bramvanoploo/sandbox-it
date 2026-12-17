@@ -1,0 +1,11 @@
+id = "org-baedert-corebird"
+name = "corebird"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.baedert.corebird"]
+
+[defaults]
+extra_allowed_domains = ["twitter.com", "api.twitter.com", "*.twimg.com"]

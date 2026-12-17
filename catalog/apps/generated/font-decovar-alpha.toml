@@ -1,0 +1,12 @@
+id = "font-decovar-alpha"
+name = "font-decovar-alpha"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-decovar-alpha"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Variable font cask; installs typeface files only."

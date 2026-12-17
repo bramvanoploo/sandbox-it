@@ -1,0 +1,11 @@
+id = "at-vintagestory-vintagestory"
+name = "Vintage Story"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["at.vintagestory.VintageStory"]
+
+[defaults]
+note = "Survival sandbox game; no matching category"

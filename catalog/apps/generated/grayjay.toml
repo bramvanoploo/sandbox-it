@@ -1,0 +1,8 @@
+id = "grayjay"
+name = "grayjay"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["grayjay"]

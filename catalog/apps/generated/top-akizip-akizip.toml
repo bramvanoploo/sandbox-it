@@ -1,0 +1,11 @@
+id = "top-akizip-akizip"
+name = "Akizip"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["top.akizip.akizip"]
+
+[defaults]
+note = "Graphical front-end for 7-Zip archives"

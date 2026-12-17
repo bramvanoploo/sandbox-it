@@ -1,0 +1,11 @@
+id = "libxinerama"
+name = "libxinerama"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxinerama"]
+
+[defaults]
+note = "Xinerama library; no standalone executable"

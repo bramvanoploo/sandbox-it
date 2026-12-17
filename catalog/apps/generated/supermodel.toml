@@ -1,0 +1,11 @@
+id = "supermodel"
+name = "supermodel"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["supermodel"]
+
+[defaults]
+note = "Requires proprietary BIOS/ROM files"

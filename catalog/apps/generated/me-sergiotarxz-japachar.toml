@@ -1,0 +1,11 @@
+id = "me-sergiotarxz-japachar"
+name = "Japachar"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["me.sergiotarxz.JapaChar"]
+
+[defaults]
+note = "Japanese character learning app."

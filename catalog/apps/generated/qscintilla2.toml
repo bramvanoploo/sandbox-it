@@ -1,0 +1,8 @@
+id = "qscintilla2"
+name = "qscintilla2"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qscintilla2"]

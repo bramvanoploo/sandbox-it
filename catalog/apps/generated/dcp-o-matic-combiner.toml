@@ -1,0 +1,8 @@
+id = "dcp-o-matic-combiner"
+name = "dcp-o-matic-combiner"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dcp-o-matic-combiner"]

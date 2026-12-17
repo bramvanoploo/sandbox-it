@@ -1,0 +1,11 @@
+id = "libxmlb"
+name = "libxmlb"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxmlb"]
+
+[defaults]
+note = "Library for querying compressed XML metadata; build dependency only"

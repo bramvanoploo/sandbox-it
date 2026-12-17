@@ -1,0 +1,11 @@
+id = "libdivsufsort"
+name = "libdivsufsort"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libdivsufsort"]
+
+[defaults]
+note = "Suffix-sort library with CLI tools"

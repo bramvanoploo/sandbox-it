@@ -1,0 +1,8 @@
+id = "font-princess-sofia"
+name = "font-princess-sofia"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-princess-sofia"]

@@ -1,0 +1,11 @@
+id = "icbirc"
+name = "icbirc"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["icbirc"]
+
+[defaults]
+note = "Runs as IRC proxy/ICB server daemon"

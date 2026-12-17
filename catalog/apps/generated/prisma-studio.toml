@@ -1,0 +1,8 @@
+id = "prisma-studio"
+name = "prisma-studio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["prisma-studio"]

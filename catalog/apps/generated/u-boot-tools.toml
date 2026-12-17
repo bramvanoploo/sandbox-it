@@ -1,0 +1,8 @@
+id = "u-boot-tools"
+name = "u-boot-tools"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["u-boot-tools"]

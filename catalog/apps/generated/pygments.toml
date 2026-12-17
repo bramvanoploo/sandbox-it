@@ -1,0 +1,11 @@
+id = "pygments"
+name = "pygments"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pygments"]
+
+[defaults]
+note = "Syntax highlighter library with CLI usage"

@@ -1,0 +1,11 @@
+id = "protonplus"
+name = "protonplus"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["protonplus"]
+
+[defaults]
+note = "Manages compatibility tool installs; needs write access to tool directories."

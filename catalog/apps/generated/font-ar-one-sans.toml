@@ -1,0 +1,11 @@
+id = "font-ar-one-sans"
+name = "font-ar-one-sans"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-ar-one-sans"]
+
+[defaults]
+note = "Font cask; installs font files only, no runtime."

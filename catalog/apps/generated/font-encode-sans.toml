@@ -1,0 +1,11 @@
+id = "font-encode-sans"
+name = "font-encode-sans"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-encode-sans"]
+
+[defaults]
+note = "Font cask; installs variable humanist sans typeface."

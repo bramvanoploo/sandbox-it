@@ -1,0 +1,8 @@
+id = "net-sourceforge-fretsonfire"
+name = "Frets on Fire"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sourceforge.fretsonfire"]

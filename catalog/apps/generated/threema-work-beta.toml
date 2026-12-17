@@ -1,0 +1,8 @@
+id = "threema-work-beta"
+name = "threema-work@beta"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["threema-work@beta"]

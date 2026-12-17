@@ -1,0 +1,11 @@
+id = "org-gnome-gitlab-bazylevnik0-convolution"
+name = "Convolution"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.gitlab.bazylevnik0.Convolution"]
+
+[defaults]
+note = "Maze game; no dedicated game category"

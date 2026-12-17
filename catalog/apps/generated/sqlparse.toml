@@ -1,0 +1,11 @@
+id = "sqlparse"
+name = "sqlparse"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sqlparse"]
+
+[defaults]
+note = "Python parsing library, no executable entrypoint"

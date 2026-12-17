@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-materia-nord-compact"
+name = "Materia-nord-compact GTK theme"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Materia-nord-compact"]
+
+[defaults]
+note = "GTK theme package, no runtime needed"

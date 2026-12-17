@@ -1,0 +1,11 @@
+id = "com-bluejeans-bluejeans"
+name = "BlueJeans"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.bluejeans.BlueJeans"]
+
+[defaults]
+extra_allowed_domains = ["bluejeans.com", "*.bluejeans.com"]

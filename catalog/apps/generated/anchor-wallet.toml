@@ -1,0 +1,8 @@
+id = "anchor-wallet"
+name = "anchor-wallet"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["anchor-wallet"]

@@ -1,0 +1,11 @@
+id = "trilium-notes"
+name = "trilium-notes"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["trilium-notes"]
+
+[defaults]
+note = "Local note store; keep data dir writable"

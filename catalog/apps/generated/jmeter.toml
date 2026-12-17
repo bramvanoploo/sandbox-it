@@ -1,0 +1,11 @@
+id = "jmeter"
+name = "jmeter"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["jmeter"]
+
+[defaults]
+note = "Swing GUI by default; supports non-GUI CLI mode with -n"

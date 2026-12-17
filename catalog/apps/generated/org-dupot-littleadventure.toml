@@ -1,0 +1,11 @@
+id = "org-dupot-littleadventure"
+name = "Little Adventure"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.dupot.littleadventure"]
+
+[defaults]
+note = "Pixel-art RPG game; no game category available"

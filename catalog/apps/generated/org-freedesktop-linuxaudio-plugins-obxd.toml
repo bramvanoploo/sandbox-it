@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-plugins-obxd"
+name = "OBXd"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.OBXd"]
+
+[defaults]
+note = "LV2/VST3 plugin for a DAW host"

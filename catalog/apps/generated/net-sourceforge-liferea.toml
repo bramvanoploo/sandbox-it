@@ -1,0 +1,11 @@
+id = "net-sourceforge-liferea"
+name = "Liferea"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sourceforge.liferea"]
+
+[defaults]
+note = "RSS reader; needs broad outbound network access"

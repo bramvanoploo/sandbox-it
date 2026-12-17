@@ -1,0 +1,11 @@
+id = "odbc2parquet"
+name = "odbc2parquet"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["odbc2parquet"]
+
+[defaults]
+note = "Queries ODBC sources and writes Parquet output."

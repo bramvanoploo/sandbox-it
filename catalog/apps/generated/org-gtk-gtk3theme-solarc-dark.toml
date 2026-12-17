@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-solarc-dark"
+name = "SolArc-Dark Gtk theme"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.SolArc-Dark"]
+
+[defaults]
+note = "GTK3 theme extension; no standalone executable"

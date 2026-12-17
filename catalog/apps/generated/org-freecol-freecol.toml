@@ -1,0 +1,11 @@
+id = "org-freecol-freecol"
+name = "FreeCol"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freecol.FreeCol"]
+
+[defaults]
+note = "Turn-based strategy game; no game category available"

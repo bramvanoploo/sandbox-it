@@ -1,0 +1,11 @@
+id = "soapui"
+name = "soapui"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["soapui"]
+
+[defaults]
+note = "API testing GUI"

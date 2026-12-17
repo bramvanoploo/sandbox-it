@@ -1,0 +1,11 @@
+id = "oracle-jdk-21"
+name = "oracle-jdk@21"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["oracle-jdk@21"]
+
+[defaults]
+note = "Java 21 compiler/runtime toolchain"

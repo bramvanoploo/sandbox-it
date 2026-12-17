@@ -1,0 +1,11 @@
+id = "org-horizon-eda-horizoneda"
+name = "Horizon EDA"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.horizon_eda.HorizonEDA"]
+
+[defaults]
+note = "PCB/EDA design suite"

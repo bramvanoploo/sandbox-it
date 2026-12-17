@@ -1,0 +1,11 @@
+id = "notchi"
+name = "notchi"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["notchi"]
+
+[defaults]
+note = "Companion UI for Claude Code sessions"

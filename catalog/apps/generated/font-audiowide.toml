@@ -1,0 +1,11 @@
+id = "font-audiowide"
+name = "font-audiowide"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-audiowide"]
+
+[defaults]
+note = "Font cask; display typeface."

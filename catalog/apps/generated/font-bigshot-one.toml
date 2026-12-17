@@ -1,0 +1,11 @@
+id = "font-bigshot-one"
+name = "font-bigshot-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-bigshot-one"]
+
+[defaults]
+note = "Font family installed to system font directory"

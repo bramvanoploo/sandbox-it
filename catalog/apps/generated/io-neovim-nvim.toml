@@ -1,0 +1,12 @@
+id = "io-neovim-nvim"
+name = "Neovim"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.neovim.nvim"]
+
+[defaults]
+extra_allow_write = ["~/.config/nvim", "~/.local/share/nvim", "~/.local/state/nvim"]
+note = "TUI editor; needs config/state dirs for plugins"

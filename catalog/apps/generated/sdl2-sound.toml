@@ -1,0 +1,11 @@
+id = "sdl2-sound"
+name = "sdl2_sound"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sdl2_sound"]
+
+[defaults]
+note = "SDL2 soundfile decoder library"

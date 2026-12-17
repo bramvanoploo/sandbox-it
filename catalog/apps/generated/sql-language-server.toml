@@ -1,0 +1,11 @@
+id = "sql-language-server"
+name = "sql-language-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sql-language-server"]
+
+[defaults]
+note = "LSP server, communicates over stdio"

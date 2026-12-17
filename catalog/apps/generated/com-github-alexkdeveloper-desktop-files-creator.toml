@@ -1,0 +1,8 @@
+id = "com-github-alexkdeveloper-desktop-files-creator"
+name = "desktop-files-creator"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.alexkdeveloper.desktop-files-creator"]

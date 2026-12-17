@@ -1,0 +1,12 @@
+id = "font-inconsolata-lgc-nerd-font"
+name = "font-inconsolata-lgc-nerd-font"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-inconsolata-lgc-nerd-font"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs font files into ~/Library/Fonts."

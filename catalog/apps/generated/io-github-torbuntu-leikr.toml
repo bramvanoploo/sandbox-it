@@ -1,0 +1,11 @@
+id = "io-github-torbuntu-leikr"
+name = "Leikr"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.torbuntu.Leikr"]
+
+[defaults]
+note = "No summary provided; classification uncertain"

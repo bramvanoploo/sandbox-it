@@ -1,0 +1,8 @@
+id = "eu-quelltext-open-chakra-toning"
+name = "Open Chakra Toning"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["eu.quelltext.open_chakra_toning"]

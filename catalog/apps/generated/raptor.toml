@@ -1,0 +1,11 @@
+id = "raptor"
+name = "raptor"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["raptor"]
+
+[defaults]
+note = "RDF parser toolkit library"

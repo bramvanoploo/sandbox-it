@@ -1,0 +1,8 @@
+id = "rails-completion"
+name = "rails-completion"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rails-completion"]

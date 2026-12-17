@@ -1,0 +1,8 @@
+id = "valkey-admin"
+name = "valkey-admin"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["valkey-admin"]

@@ -1,0 +1,11 @@
+id = "avanor"
+name = "avanor"
+category = "desktop-utility"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["avanor"]
+
+[defaults]
+note = "terminal roguelike game"

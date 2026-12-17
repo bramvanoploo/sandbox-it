@@ -1,0 +1,8 @@
+id = "pacifist"
+name = "pacifist"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pacifist"]

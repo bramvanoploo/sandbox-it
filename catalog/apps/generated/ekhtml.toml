@@ -1,0 +1,11 @@
+id = "ekhtml"
+name = "ekhtml"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ekhtml"]
+
+[defaults]
+note = "SAX-style HTML parsing library"

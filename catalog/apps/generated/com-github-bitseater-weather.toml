@@ -1,0 +1,12 @@
+id = "com-github-bitseater-weather"
+name = "weather"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.bitseater.weather"]
+
+[defaults]
+extra_allowed_domains = ["api.openweathermap.org"]
+note = "Weather widget; needs outbound HTTPS"

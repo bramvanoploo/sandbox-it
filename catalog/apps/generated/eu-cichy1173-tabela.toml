@@ -1,0 +1,8 @@
+id = "eu-cichy1173-tabela"
+name = "tabela"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["eu.cichy1173.tabela"]

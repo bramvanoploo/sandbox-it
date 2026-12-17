@@ -1,0 +1,8 @@
+id = "adobe-connect"
+name = "adobe-connect"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["adobe-connect"]

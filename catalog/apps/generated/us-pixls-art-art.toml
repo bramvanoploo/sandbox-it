@@ -1,0 +1,11 @@
+id = "us-pixls-art-art"
+name = "ART"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["us.pixls.art.ART"]
+
+[defaults]
+note = "Raw photo development/editing"

@@ -1,0 +1,11 @@
+id = "font-vt323"
+name = "font-vt323"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-vt323"]
+
+[defaults]
+note = "Font cask; monospaced pixel typeface"

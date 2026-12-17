@@ -1,0 +1,11 @@
+id = "hackrf"
+name = "hackrf"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hackrf"]
+
+[defaults]
+note = "Needs USB access to SDR hardware."

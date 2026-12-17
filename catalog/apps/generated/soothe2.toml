@@ -1,0 +1,11 @@
+id = "soothe2"
+name = "soothe2"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["soothe2"]
+
+[defaults]
+note = "Dynamic resonance suppressor plugin"

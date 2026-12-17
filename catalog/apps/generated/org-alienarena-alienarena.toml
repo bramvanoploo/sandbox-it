@@ -1,0 +1,8 @@
+id = "org-alienarena-alienarena"
+name = "Alien Arena"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.alienarena.alienarena"]

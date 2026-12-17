@@ -1,0 +1,11 @@
+id = "battle-net"
+name = "battle-net"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["battle-net"]
+
+[defaults]
+note = "Online gaming platform client."

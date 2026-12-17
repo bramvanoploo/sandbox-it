@@ -1,0 +1,8 @@
+id = "linearmouse-beta"
+name = "linearmouse@beta"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["linearmouse@beta"]

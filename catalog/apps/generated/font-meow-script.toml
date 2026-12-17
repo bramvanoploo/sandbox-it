@@ -1,0 +1,12 @@
+id = "font-meow-script"
+name = "font-meow-script"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-meow-script"]
+
+[defaults]
+extra_allow_write = ["/Library/Fonts", "~/Library/Fonts"]
+note = "Font cask; brush script typeface"

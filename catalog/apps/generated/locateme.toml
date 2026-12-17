@@ -1,0 +1,11 @@
+id = "locateme"
+name = "locateme"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["locateme"]
+
+[defaults]
+note = "Queries Apple geolocation service; needs outbound network."

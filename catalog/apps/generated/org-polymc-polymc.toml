@@ -1,0 +1,12 @@
+id = "org-polymc-polymc"
+name = "PolyMC"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.polymc.PolyMC"]
+
+[defaults]
+note = "Minecraft instance manager/launcher"
+extra_allow_write = ["~/.var/app/org.polymc.PolyMC"]

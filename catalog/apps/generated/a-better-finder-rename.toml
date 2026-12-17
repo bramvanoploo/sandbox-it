@@ -1,0 +1,8 @@
+id = "a-better-finder-rename"
+name = "a-better-finder-rename"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["a-better-finder-rename"]

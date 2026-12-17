@@ -1,0 +1,11 @@
+id = "font-arapey"
+name = "font-arapey"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-arapey"]
+
+[defaults]
+note = "Font package; no executable, installed into system font directory"

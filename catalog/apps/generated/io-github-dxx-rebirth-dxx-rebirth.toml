@@ -1,0 +1,8 @@
+id = "io-github-dxx-rebirth-dxx-rebirth"
+name = "DXX-Rebirth"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.dxx_rebirth.dxx-rebirth"]

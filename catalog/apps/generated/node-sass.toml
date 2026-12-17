@@ -1,0 +1,8 @@
+id = "node-sass"
+name = "node-sass"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["node-sass"]

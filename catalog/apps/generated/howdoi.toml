@@ -1,0 +1,11 @@
+id = "howdoi"
+name = "howdoi"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["howdoi"]
+
+[defaults]
+extra_allowed_domains = ["google.com", "stackoverflow.com"]

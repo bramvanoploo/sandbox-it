@@ -1,0 +1,11 @@
+id = "lc0"
+name = "lc0"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lc0"]
+
+[defaults]
+note = "Neural-network chess engine driven from the command line."

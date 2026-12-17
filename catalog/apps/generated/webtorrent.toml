@@ -1,0 +1,11 @@
+id = "webtorrent"
+name = "webtorrent"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["webtorrent"]
+
+[defaults]
+note = "P2P torrent streaming client"

@@ -1,0 +1,8 @@
+id = "ru-toxblh-keeneticmanager"
+name = "Keenetic Manager"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ru.toxblh.KeeneticManager"]

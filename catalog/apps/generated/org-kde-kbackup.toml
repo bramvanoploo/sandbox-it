@@ -1,0 +1,11 @@
+id = "org-kde-kbackup"
+name = "KBackup"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.kbackup"]
+
+[defaults]
+note = "Backup tool; needs write access to chosen backup destination"

@@ -1,0 +1,8 @@
+id = "me-ogarcia-lptk"
+name = "LPTK"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["me.ogarcia.lptk"]

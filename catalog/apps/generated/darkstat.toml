@@ -1,0 +1,11 @@
+id = "darkstat"
+name = "darkstat"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["darkstat"]
+
+[defaults]
+note = "Network traffic analyzer daemon; needs raw socket access."

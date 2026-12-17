@@ -1,0 +1,8 @@
+id = "typeit4me"
+name = "typeit4me"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["typeit4me"]

@@ -1,0 +1,11 @@
+id = "vulkan-volk"
+name = "vulkan-volk"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vulkan-volk"]
+
+[defaults]
+note = "Vulkan API loader library/runtime component"

@@ -1,0 +1,8 @@
+id = "io-github-swordpuffin-wardrobe"
+name = "Wardrobe"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.swordpuffin.wardrobe"]

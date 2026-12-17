@@ -1,0 +1,11 @@
+id = "libpathrs"
+name = "libpathrs"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libpathrs"]
+
+[defaults]
+note = "Path-resolution helper library; no standalone app."

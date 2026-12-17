@@ -1,0 +1,11 @@
+id = "swftools"
+name = "swftools"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["swftools"]
+
+[defaults]
+note = "SWF manipulation and generation utilities."

@@ -1,0 +1,8 @@
+id = "vimtutor-sequel"
+name = "vimtutor-sequel"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["vimtutor-sequel"]

@@ -1,0 +1,8 @@
+id = "io-otsaloma-nfoview"
+name = "NFO Viewer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.otsaloma.nfoview"]

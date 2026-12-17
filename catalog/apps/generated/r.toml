@@ -1,0 +1,12 @@
+id = "r"
+name = "r"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["r"]
+
+[defaults]
+note = "Statistical computing language; interactive REPL in terminal"
+extra_allow_write = ["~/.R", "~/Library/Caches/org.R-project.R"]

@@ -1,0 +1,11 @@
+id = "httpx2"
+name = "httpx2"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["httpx2"]
+
+[defaults]
+note = "Python library; no standalone executable entry point"

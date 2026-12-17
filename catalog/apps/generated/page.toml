@@ -1,0 +1,11 @@
+id = "page"
+name = "page"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["page"]
+
+[defaults]
+note = "Pager wrapper around Neovim"

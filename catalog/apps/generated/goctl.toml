@@ -1,0 +1,8 @@
+id = "goctl"
+name = "goctl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["goctl"]

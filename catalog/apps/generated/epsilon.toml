@@ -1,0 +1,11 @@
+id = "epsilon"
+name = "epsilon"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["epsilon"]
+
+[defaults]
+note = "Wavelet image compression CLI"

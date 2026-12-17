@@ -1,0 +1,11 @@
+id = "libgcrypt"
+name = "libgcrypt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libgcrypt"]
+
+[defaults]
+note = "Cryptography library, no UI"

@@ -1,0 +1,11 @@
+id = "org-kde-kbibtex"
+name = "KBibTeX"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.kbibtex"]
+
+[defaults]
+note = "BibTeX bibliography editor for LaTeX"

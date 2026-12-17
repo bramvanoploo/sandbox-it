@@ -1,0 +1,12 @@
+id = "io-github-archisman-panigrahi-typhoon"
+name = "Typhoon"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.archisman_panigrahi.typhoon"]
+
+[defaults]
+extra_allowed_domains = ["api.open-meteo.com", "wttr.in", "api.weatherapi.com"]
+note = "Weather client; needs outbound HTTPS"

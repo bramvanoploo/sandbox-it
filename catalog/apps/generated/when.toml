@@ -1,0 +1,11 @@
+id = "when"
+name = "when"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["when"]
+
+[defaults]
+note = "Tiny personal calendar; stores data in ~/.when or repo dir"

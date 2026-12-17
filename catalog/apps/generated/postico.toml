@@ -1,0 +1,11 @@
+id = "postico"
+name = "postico"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["postico"]
+
+[defaults]
+note = "GUI client for PostgreSQL databases"

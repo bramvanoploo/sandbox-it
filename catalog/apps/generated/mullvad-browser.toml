@@ -1,0 +1,11 @@
+id = "mullvad-browser"
+name = "mullvad-browser"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mullvad-browser"]
+
+[defaults]
+note = "Privacy-focused Firefox-based browser"

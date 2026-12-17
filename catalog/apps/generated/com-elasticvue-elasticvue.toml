@@ -1,0 +1,8 @@
+id = "com-elasticvue-elasticvue"
+name = "Elasticvue"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.elasticvue.Elasticvue"]

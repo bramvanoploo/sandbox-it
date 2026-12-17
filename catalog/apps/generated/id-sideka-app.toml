@@ -1,0 +1,8 @@
+id = "id-sideka-app"
+name = "Sideka"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["id.sideka.App"]

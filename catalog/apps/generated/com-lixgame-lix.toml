@@ -1,0 +1,11 @@
+id = "com-lixgame-lix"
+name = "Lix"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.lixgame.Lix"]
+
+[defaults]
+note = "Lemmings-like puzzle game with editor and multiplayer."

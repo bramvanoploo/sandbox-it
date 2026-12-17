@@ -1,0 +1,11 @@
+id = "ip2location"
+name = "ip2location"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ip2location"]
+
+[defaults]
+note = "Requires IP2Location license key/database file; downloads databases from ip2location.com."

@@ -1,0 +1,8 @@
+id = "airtable"
+name = "airtable"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["airtable"]

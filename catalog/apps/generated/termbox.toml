@@ -1,0 +1,11 @@
+id = "termbox"
+name = "termbox"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["termbox"]
+
+[defaults]
+note = "Library, no standalone executable"

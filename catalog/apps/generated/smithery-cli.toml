@@ -1,0 +1,11 @@
+id = "smithery-cli"
+name = "smithery-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["smithery-cli"]
+
+[defaults]
+extra_allowed_domains = ["smithery.ai"]

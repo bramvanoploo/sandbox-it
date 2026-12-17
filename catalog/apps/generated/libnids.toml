@@ -1,0 +1,11 @@
+id = "libnids"
+name = "libnids"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libnids"]
+
+[defaults]
+note = "NIDS support library, no standalone UI"

@@ -1,0 +1,12 @@
+id = "font-tiro-devanagari-hindi"
+name = "font-tiro-devanagari-hindi"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tiro-devanagari-hindi"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts", "/Library/Fonts"]
+note = "Font cask; Devanagari/Latin typeface files only"

@@ -1,0 +1,8 @@
+id = "tunnelite"
+name = "tunnelite"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tunnelite"]

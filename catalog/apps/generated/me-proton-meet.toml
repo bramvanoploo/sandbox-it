@@ -1,0 +1,11 @@
+id = "me-proton-meet"
+name = "Proton Meet"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["me.proton.Meet"]
+
+[defaults]
+extra_allowed_domains = ["proton.me", "protonmail.com"]

@@ -1,0 +1,11 @@
+id = "quictls"
+name = "quictls"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["quictls"]
+
+[defaults]
+note = "TLS/crypto library, no standalone UI"

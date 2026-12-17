@@ -1,0 +1,11 @@
+id = "open-sp"
+name = "open-sp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["open-sp"]
+
+[defaults]
+note = "SGML parser command-line utility"

@@ -1,0 +1,11 @@
+id = "bltool"
+name = "bltool"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bltool"]
+
+[defaults]
+extra_allowed_domains = ["backloggery.com"]

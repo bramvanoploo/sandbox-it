@@ -1,0 +1,8 @@
+id = "adlock"
+name = "adlock"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["adlock"]

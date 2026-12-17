@@ -1,0 +1,11 @@
+id = "nvimpager"
+name = "nvimpager"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nvimpager"]
+
+[defaults]
+note = "Pager wrapper around Neovim"

@@ -1,0 +1,11 @@
+id = "liblbfgs"
+name = "liblbfgs"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["liblbfgs"]
+
+[defaults]
+note = "Optimization library; no executable UI."

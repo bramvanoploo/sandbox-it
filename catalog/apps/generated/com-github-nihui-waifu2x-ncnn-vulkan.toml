@@ -1,0 +1,11 @@
+id = "com-github-nihui-waifu2x-ncnn-vulkan"
+name = "waifu2x-ncnn-vulkan"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.nihui.waifu2x-ncnn-vulkan"]
+
+[defaults]
+note = "Image upscaler; run with -i/-o flags"

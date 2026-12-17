@@ -1,0 +1,8 @@
+id = "re2c"
+name = "re2c"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["re2c"]

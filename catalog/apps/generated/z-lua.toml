@@ -1,0 +1,11 @@
+id = "z-lua"
+name = "z.lua"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["z.lua"]
+
+[defaults]
+note = "Shell cd helper; needs shell hook"

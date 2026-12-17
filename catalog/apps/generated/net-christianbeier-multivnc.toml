@@ -1,0 +1,11 @@
+id = "net-christianbeier-multivnc"
+name = "MultiVNC"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.christianbeier.MultiVNC"]
+
+[defaults]
+note = "VNC viewer over SSH tunnels"

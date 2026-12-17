@@ -1,0 +1,8 @@
+id = "speech"
+name = "speech"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["speech"]

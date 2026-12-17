@@ -1,0 +1,11 @@
+id = "cellpose"
+name = "cellpose"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cellpose"]
+
+[defaults]
+note = "ML-based cell/nucleus segmentation with CLI entry point."

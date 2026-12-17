@@ -1,0 +1,8 @@
+id = "any2fasta"
+name = "any2fasta"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["any2fasta"]

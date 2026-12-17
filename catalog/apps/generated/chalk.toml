@@ -1,0 +1,8 @@
+id = "chalk"
+name = "chalk"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["chalk"]

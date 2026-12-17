@@ -1,0 +1,11 @@
+id = "org-gnome-gitlab-msduman-meshmc"
+name = "MeshMC"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.gitlab.msduman.MeshMC"]
+
+[defaults]
+note = "Minecraft instance manager/launcher"

@@ -1,0 +1,11 @@
+id = "paulxstretch"
+name = "paulxstretch"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["paulxstretch"]
+
+[defaults]
+note = "VST/audio plugin for extreme time stretching"

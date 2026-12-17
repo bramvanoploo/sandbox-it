@@ -1,0 +1,11 @@
+id = "source-to-image"
+name = "source-to-image"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["source-to-image"]
+
+[defaults]
+note = "Requires Docker daemon access"

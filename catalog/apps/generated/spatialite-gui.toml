@@ -1,0 +1,8 @@
+id = "spatialite-gui"
+name = "spatialite-gui"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["spatialite-gui"]

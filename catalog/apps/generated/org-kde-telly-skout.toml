@@ -1,0 +1,8 @@
+id = "org-kde-telly-skout"
+name = "Telly Skout"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.telly-skout"]

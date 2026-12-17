@@ -1,0 +1,11 @@
+id = "tr-com-ikooskar-ikooskar"
+name = "ikoOSKAR"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["tr.com.ikooskar.ikoOSKAR"]
+
+[defaults]
+note = "Exam seating chart generator"

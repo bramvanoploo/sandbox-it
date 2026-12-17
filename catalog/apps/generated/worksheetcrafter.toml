@@ -1,0 +1,8 @@
+id = "worksheetcrafter"
+name = "worksheetcrafter"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["worksheetcrafter"]

@@ -1,0 +1,8 @@
+id = "com-polyphone-soundfonts-polyphone"
+name = "Polyphone"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.polyphone_soundfonts.polyphone"]

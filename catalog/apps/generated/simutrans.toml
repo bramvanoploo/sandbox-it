@@ -1,0 +1,11 @@
+id = "simutrans"
+name = "simutrans"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["simutrans"]
+
+[defaults]
+note = "Transport simulation game; GUI frontend."

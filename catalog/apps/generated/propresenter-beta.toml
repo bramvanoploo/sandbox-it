@@ -1,0 +1,11 @@
+id = "propresenter-beta"
+name = "propresenter@beta"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["propresenter@beta"]
+
+[defaults]
+note = "Beta channel build"

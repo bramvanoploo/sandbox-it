@@ -1,0 +1,11 @@
+id = "font-noto-sans-kharoshthi"
+name = "font-noto-sans-kharoshthi"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-kharoshthi"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable"

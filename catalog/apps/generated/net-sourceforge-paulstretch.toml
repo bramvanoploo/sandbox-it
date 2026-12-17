@@ -1,0 +1,12 @@
+id = "net-sourceforge-paulstretch"
+name = "paulstretch"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sourceforge.paulstretch"]
+
+[defaults]
+extra_allow_write = ["~/output"]
+note = "Extreme time-domain sound stretching tool"

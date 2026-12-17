@@ -1,0 +1,11 @@
+id = "libpointing"
+name = "libpointing"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libpointing"]
+
+[defaults]
+note = "Shared library exposing HID pointing devices"

@@ -1,0 +1,8 @@
+id = "movist-pro"
+name = "movist-pro"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["movist-pro"]

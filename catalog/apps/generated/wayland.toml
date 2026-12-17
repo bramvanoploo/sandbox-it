@@ -1,0 +1,11 @@
+id = "wayland"
+name = "wayland"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wayland"]
+
+[defaults]
+note = "Protocol/library package; no standalone executable"

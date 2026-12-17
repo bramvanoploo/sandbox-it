@@ -1,0 +1,8 @@
+id = "org-midori-browser-midori"
+name = "Midori"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.midori_browser.Midori"]

@@ -1,0 +1,11 @@
+id = "zsh-git-prompt"
+name = "zsh-git-prompt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zsh-git-prompt"]
+
+[defaults]
+note = "Zsh git status prompt plugin"

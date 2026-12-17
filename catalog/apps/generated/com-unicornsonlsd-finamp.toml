@@ -1,0 +1,11 @@
+id = "com-unicornsonlsd-finamp"
+name = "Finamp"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.unicornsonlsd.finamp"]
+
+[defaults]
+note = "Jellyfin music player; needs network access to user's server"

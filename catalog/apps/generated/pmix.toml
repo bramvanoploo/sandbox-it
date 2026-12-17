@@ -1,0 +1,11 @@
+id = "pmix"
+name = "pmix"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pmix"]
+
+[defaults]
+note = "HPC process management runtime/daemon"

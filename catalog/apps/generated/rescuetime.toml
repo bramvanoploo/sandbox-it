@@ -1,0 +1,8 @@
+id = "rescuetime"
+name = "rescuetime"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["rescuetime"]

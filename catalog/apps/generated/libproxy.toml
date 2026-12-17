@@ -1,0 +1,11 @@
+id = "libproxy"
+name = "libproxy"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libproxy"]
+
+[defaults]
+note = "Proxy configuration library; no GUI."

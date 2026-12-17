@@ -1,0 +1,11 @@
+id = "org-gnome-glabels-3"
+name = "gLabels"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.glabels-3"]
+
+[defaults]
+note = "Label and business card designer"

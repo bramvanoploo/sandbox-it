@@ -1,0 +1,12 @@
+id = "cntb"
+name = "cntb"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cntb"]
+
+[defaults]
+extra_allowed_domains = ["api.contabo.com"]
+note = "Talks to Contabo API"

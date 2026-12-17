@@ -1,0 +1,11 @@
+id = "font-noto-serif-tc"
+name = "font-noto-serif-tc"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-serif-tc"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable"

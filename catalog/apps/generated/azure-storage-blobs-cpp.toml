@@ -1,0 +1,11 @@
+id = "azure-storage-blobs-cpp"
+name = "azure-storage-blobs-cpp"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["azure-storage-blobs-cpp"]
+
+[defaults]
+note = "C++ SDK library, no executable"

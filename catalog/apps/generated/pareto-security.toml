@@ -1,0 +1,8 @@
+id = "pareto-security"
+name = "pareto-security"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pareto-security"]

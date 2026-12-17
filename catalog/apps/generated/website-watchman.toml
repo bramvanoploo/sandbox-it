@@ -1,0 +1,11 @@
+id = "website-watchman"
+name = "website-watchman"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["website-watchman"]
+
+[defaults]
+note = "GUI website change monitor"

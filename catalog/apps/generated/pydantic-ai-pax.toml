@@ -1,0 +1,11 @@
+id = "pydantic-ai-pax"
+name = "pydantic-ai-pax"
+category = "ai-agent"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["pydantic-ai-pax"]
+
+[defaults]
+note = "Terminal client for Pydantic AI agents"

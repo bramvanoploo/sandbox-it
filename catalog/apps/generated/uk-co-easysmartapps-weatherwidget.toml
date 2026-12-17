@@ -1,0 +1,11 @@
+id = "uk-co-easysmartapps-weatherwidget"
+name = "WeatherWidget"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["uk.co.easysmartapps.WeatherWidget"]
+
+[defaults]
+extra_allowed_domains = ["api.open-meteo.com", "wttr.in"]

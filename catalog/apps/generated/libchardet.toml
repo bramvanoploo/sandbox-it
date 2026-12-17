@@ -1,0 +1,11 @@
+id = "libchardet"
+name = "libchardet"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libchardet"]
+
+[defaults]
+note = "Charset detection C/C++ library"

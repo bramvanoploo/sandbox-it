@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-qogir-win-light"
+name = "Qogir-win-light GTK theme"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Qogir-win-light"]
+
+[defaults]
+note = "GTK theme package; no executable"

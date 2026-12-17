@@ -1,0 +1,8 @@
+id = "com-openamity-openamity"
+name = "Open Amity"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.openamity.OpenAmity"]

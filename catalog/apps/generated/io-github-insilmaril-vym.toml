@@ -1,0 +1,11 @@
+id = "io-github-insilmaril-vym"
+name = "VYM"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.insilmaril.vym"]
+
+[defaults]
+note = "Mind map creation/editing"

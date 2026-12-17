@@ -1,0 +1,8 @@
+id = "page-codeberg-drrac27-karoto"
+name = "Karoto Shopping List"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.DrRac27.Karoto"]

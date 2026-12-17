@@ -1,0 +1,11 @@
+id = "io-github-ltiber-pwall"
+name = "pwall"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.ltiber.Pwall"]
+
+[defaults]
+note = "Photo/video browser; needs read access to media directories."

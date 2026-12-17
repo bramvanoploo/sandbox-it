@@ -1,0 +1,8 @@
+id = "choice-financial-terminal"
+name = "choice-financial-terminal"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["choice-financial-terminal"]

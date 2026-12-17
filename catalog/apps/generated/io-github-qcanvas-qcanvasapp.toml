@@ -1,0 +1,11 @@
+id = "io-github-qcanvas-qcanvasapp"
+name = "QCanvas"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.qcanvas.QCanvasApp"]
+
+[defaults]
+note = "Canvas LMS client; requires network access to user's Canvas instance"

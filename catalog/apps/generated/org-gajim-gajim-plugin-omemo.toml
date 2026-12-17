@@ -1,0 +1,11 @@
+id = "org-gajim-gajim-plugin-omemo"
+name = "omemo"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gajim.Gajim.Plugin.omemo"]
+
+[defaults]
+note = "OMEMO encryption plugin for Gajim; requires Gajim installed."

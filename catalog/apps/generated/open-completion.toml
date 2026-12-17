@@ -1,0 +1,11 @@
+id = "open-completion"
+name = "open-completion"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["open-completion"]
+
+[defaults]
+note = "Bash completion snippet for the open command"

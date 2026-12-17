@@ -1,0 +1,11 @@
+id = "ppsspp-emulator"
+name = "ppsspp-emulator"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ppsspp-emulator"]
+
+[defaults]
+note = "PSP emulator; needs GPU access and writable save-data dir"

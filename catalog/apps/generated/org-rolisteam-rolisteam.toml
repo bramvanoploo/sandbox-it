@@ -1,0 +1,11 @@
+id = "org-rolisteam-rolisteam"
+name = "Rolisteam RPG Client"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.rolisteam.rolisteam"]
+
+[defaults]
+note = "Collaborative tabletop RPG session client"

@@ -1,0 +1,11 @@
+id = "font-iosevka-ss10"
+name = "font-iosevka-ss10"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-iosevka-ss10"]
+
+[defaults]
+note = "Monospaced coding font (Envy Code R letterforms); no runtime needs."

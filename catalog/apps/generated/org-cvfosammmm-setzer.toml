@@ -1,0 +1,11 @@
+id = "org-cvfosammmm-setzer"
+name = "Setzer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.cvfosammmm.Setzer"]
+
+[defaults]
+note = "LaTeX editor; requires TeX toolchain for builds"

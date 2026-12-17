@@ -1,0 +1,11 @@
+id = "libxft"
+name = "libxft"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxft"]
+
+[defaults]
+note = "FreeType-based X11 font library; no standalone executable"

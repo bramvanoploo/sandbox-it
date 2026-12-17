@@ -1,0 +1,11 @@
+id = "io-elementary-code"
+name = "code"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.elementary.code"]
+
+[defaults]
+note = "Elementary text editor"

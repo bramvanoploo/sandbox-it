@@ -1,0 +1,11 @@
+id = "io-github-66hex-frame"
+name = "Frame"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github._66HEX.Frame"]
+
+[defaults]
+note = "FFmpeg-based media conversion wrapper."

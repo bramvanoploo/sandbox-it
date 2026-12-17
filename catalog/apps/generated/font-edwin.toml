@@ -1,0 +1,12 @@
+id = "font-edwin"
+name = "font-edwin"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-edwin"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font-only cask; music notation text typeface, no executable app."

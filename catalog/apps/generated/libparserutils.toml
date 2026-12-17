@@ -1,0 +1,11 @@
+id = "libparserutils"
+name = "libparserutils"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libparserutils"]
+
+[defaults]
+note = "Parser library only; no standalone app."

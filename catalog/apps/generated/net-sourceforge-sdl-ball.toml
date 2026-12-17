@@ -1,0 +1,8 @@
+id = "net-sourceforge-sdl-ball"
+name = "SDL-Ball"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sourceforge.SDL-Ball"]

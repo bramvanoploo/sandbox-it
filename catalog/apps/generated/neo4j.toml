@@ -1,0 +1,11 @@
+id = "neo4j"
+name = "neo4j"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["neo4j"]
+
+[defaults]
+note = "Graph DB server daemon; data dir under Homebrew prefix"

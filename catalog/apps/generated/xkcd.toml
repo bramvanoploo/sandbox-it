@@ -1,0 +1,12 @@
+id = "xkcd"
+name = "xkcd"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xkcd"]
+
+[defaults]
+extra_allowed_domains = ["xkcd.com"]
+note = "Fetches comic data/images from xkcd.com"

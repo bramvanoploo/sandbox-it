@@ -1,0 +1,8 @@
+id = "memtier-benchmark"
+name = "memtier_benchmark"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["memtier_benchmark"]

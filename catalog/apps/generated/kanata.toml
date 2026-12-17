@@ -1,0 +1,11 @@
+id = "kanata"
+name = "kanata"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kanata"]
+
+[defaults]
+note = "Runs as a keyboard remapping daemon; needs access to input devices."

@@ -1,0 +1,11 @@
+id = "io-elementary-baseapp"
+name = "BaseApp"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.elementary.BaseApp"]
+
+[defaults]
+note = "Elementary OS base app collection."

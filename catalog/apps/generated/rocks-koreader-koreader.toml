@@ -1,0 +1,11 @@
+id = "rocks-koreader-koreader"
+name = "KOReader"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["rocks.koreader.KOReader"]
+
+[defaults]
+note = "Ebook reader; reads local library files"

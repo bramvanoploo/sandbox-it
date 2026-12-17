@@ -1,0 +1,11 @@
+id = "font-takaoex"
+name = "font-takaoex"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-takaoex"]
+
+[defaults]
+note = "Font package only; no executable, installed into font directories."

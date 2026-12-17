@@ -1,0 +1,11 @@
+id = "libunibreak"
+name = "libunibreak"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libunibreak"]
+
+[defaults]
+note = "Line/word breaking library"

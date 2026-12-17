@@ -1,0 +1,11 @@
+id = "font-bhavuka"
+name = "font-bhavuka"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-bhavuka"]
+
+[defaults]
+note = "Font files installed to user font directory"

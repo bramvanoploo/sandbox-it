@@ -1,0 +1,11 @@
+id = "libthai"
+name = "libthai"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libthai"]
+
+[defaults]
+note = "Thai text support library"

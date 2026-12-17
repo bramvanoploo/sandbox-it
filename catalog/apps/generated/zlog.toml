@@ -1,0 +1,11 @@
+id = "zlog"
+name = "zlog"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zlog"]
+
+[defaults]
+note = "C logging library, no user-facing binary"

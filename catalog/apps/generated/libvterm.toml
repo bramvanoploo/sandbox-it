@@ -1,0 +1,11 @@
+id = "libvterm"
+name = "libvterm"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libvterm"]
+
+[defaults]
+note = "Terminal emulator library, no user-facing app."

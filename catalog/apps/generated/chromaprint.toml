@@ -1,0 +1,8 @@
+id = "chromaprint"
+name = "chromaprint"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["chromaprint"]

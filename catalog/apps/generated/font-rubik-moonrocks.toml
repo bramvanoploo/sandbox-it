@@ -1,0 +1,11 @@
+id = "font-rubik-moonrocks"
+name = "font-rubik-moonrocks"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-rubik-moonrocks"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable"

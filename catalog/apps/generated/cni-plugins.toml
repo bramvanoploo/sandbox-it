@@ -1,0 +1,11 @@
+id = "cni-plugins"
+name = "cni-plugins"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cni-plugins"]
+
+[defaults]
+note = "CNI network plugins used by container runtimes"

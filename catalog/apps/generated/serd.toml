@@ -1,0 +1,11 @@
+id = "serd"
+name = "serd"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["serd"]
+
+[defaults]
+note = "C library for RDF syntax; ships serdi/serdump CLI utilities"

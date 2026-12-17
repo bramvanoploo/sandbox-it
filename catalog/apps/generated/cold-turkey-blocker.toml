@@ -1,0 +1,11 @@
+id = "cold-turkey-blocker"
+name = "cold-turkey-blocker"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cold-turkey-blocker"]
+
+[defaults]
+note = "Blocks websites, games and apps"

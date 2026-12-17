@@ -1,0 +1,11 @@
+id = "monitoring-plugins"
+name = "monitoring-plugins"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["monitoring-plugins"]
+
+[defaults]
+note = "Nagios-compatible check plugins"

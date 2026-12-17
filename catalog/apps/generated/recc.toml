@@ -1,0 +1,11 @@
+id = "recc"
+name = "recc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["recc"]
+
+[defaults]
+note = "Compiler wrapper; cache dir configurable via RECC_CACHE_DIR."

@@ -1,0 +1,11 @@
+id = "tmt"
+name = "tmt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tmt"]
+
+[defaults]
+note = "Test Management Tool; orchestrates test plans and executes them."

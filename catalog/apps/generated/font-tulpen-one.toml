@@ -1,0 +1,11 @@
+id = "font-tulpen-one"
+name = "font-tulpen-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tulpen-one"]
+
+[defaults]
+note = "Font files only; no executable"

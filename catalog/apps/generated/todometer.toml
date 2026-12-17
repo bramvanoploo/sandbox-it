@@ -1,0 +1,8 @@
+id = "todometer"
+name = "todometer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["todometer"]

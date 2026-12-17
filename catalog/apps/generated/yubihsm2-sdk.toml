@@ -1,0 +1,11 @@
+id = "yubihsm2-sdk"
+name = "yubihsm2-sdk"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["yubihsm2-sdk"]
+
+[defaults]
+note = "SDK libraries plus CLI utilities for YubiHSM 2"

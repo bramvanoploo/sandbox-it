@@ -1,0 +1,8 @@
+id = "io-github-alexkdeveloper-radio"
+name = "radio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.alexkdeveloper.radio"]

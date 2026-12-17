@@ -1,0 +1,11 @@
+id = "twonkyserver"
+name = "twonkyserver"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["twonkyserver"]
+
+[defaults]
+note = "Runs as a background DLNA/UPnP media server with web config UI."

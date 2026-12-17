@@ -1,0 +1,8 @@
+id = "opencode-desktop"
+name = "opencode-desktop"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["opencode-desktop"]

@@ -1,0 +1,11 @@
+id = "font-bahianita"
+name = "font-bahianita"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-bahianita"]
+
+[defaults]
+note = "Font files only; no executable"

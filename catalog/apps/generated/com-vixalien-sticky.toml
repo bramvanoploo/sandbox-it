@@ -1,0 +1,11 @@
+id = "com-vixalien-sticky"
+name = "Sticky Notes"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.vixalien.sticky"]
+
+[defaults]
+note = "Desktop sticky notes."

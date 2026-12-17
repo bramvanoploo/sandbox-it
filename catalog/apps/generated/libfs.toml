@@ -1,0 +1,11 @@
+id = "libfs"
+name = "libfs"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libfs"]
+
+[defaults]
+note = "X.Org font service client library; no executable."

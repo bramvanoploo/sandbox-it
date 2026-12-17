@@ -1,0 +1,11 @@
+id = "tiger-vnc"
+name = "tiger-vnc"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tiger-vnc"]
+
+[defaults]
+note = "vncserver daemon; vncviewer is GUI"

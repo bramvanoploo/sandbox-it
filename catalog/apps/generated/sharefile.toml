@@ -1,0 +1,11 @@
+id = "sharefile"
+name = "sharefile"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sharefile"]
+
+[defaults]
+note = "Cloud storage sync client"

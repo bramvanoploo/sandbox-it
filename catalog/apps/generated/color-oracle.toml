@@ -1,0 +1,8 @@
+id = "color-oracle"
+name = "color-oracle"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["color-oracle"]

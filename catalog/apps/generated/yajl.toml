@@ -1,0 +1,11 @@
+id = "yajl"
+name = "yajl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["yajl"]
+
+[defaults]
+note = "JSON library, no interactive executable"

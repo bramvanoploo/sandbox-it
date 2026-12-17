@@ -1,0 +1,11 @@
+id = "libseccomp"
+name = "libseccomp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libseccomp"]
+
+[defaults]
+note = "seccomp syscall-filter library; used by other tools, not a standalone app."

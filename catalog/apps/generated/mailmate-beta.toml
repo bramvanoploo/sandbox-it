@@ -1,0 +1,8 @@
+id = "mailmate-beta"
+name = "mailmate@beta"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mailmate@beta"]

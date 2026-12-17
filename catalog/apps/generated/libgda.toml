@@ -1,0 +1,11 @@
+id = "libgda"
+name = "libgda"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libgda"]
+
+[defaults]
+note = "Unified data access library for GNOME"

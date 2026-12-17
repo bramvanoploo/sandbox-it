@@ -1,0 +1,8 @@
+id = "org-surge-synth-team-surge-xt"
+name = "Surge XT Synthesizer"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.surge_synth_team.surge-xt"]

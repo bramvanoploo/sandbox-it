@@ -1,0 +1,11 @@
+id = "lldb"
+name = "lldb"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lldb"]
+
+[defaults]
+note = "Debugger; needs read access to target binaries and ptrace-style debugging."

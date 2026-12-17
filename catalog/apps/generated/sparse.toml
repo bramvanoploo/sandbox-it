@@ -1,0 +1,11 @@
+id = "sparse"
+name = "sparse"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sparse"]
+
+[defaults]
+note = "Static analysis tool for C source trees."

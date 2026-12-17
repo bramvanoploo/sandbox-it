@@ -1,0 +1,11 @@
+id = "passt"
+name = "passt"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["passt"]
+
+[defaults]
+note = "User-mode networking daemon"

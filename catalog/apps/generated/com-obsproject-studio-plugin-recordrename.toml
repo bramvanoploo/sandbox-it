@@ -1,0 +1,11 @@
+id = "com-obsproject-studio-plugin-recordrename"
+name = "Record Rename"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.obsproject.Studio.Plugin.RecordRename"]
+
+[defaults]
+note = "OBS Studio plugin; requires OBS Studio installed"

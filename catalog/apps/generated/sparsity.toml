@@ -1,0 +1,12 @@
+id = "sparsity"
+name = "sparsity"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sparsity"]
+
+[defaults]
+extra_allow_write = ["/tmp"]
+note = "Operates on APFS sparse bundles"

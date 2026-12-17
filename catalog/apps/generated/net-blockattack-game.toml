@@ -1,0 +1,11 @@
+id = "net-blockattack-game"
+name = "Block Attack - Rise of the Blocks"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.blockattack.game"]
+
+[defaults]
+note = "Match-3/blockfall game; no game category available"

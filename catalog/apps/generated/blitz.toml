@@ -1,0 +1,11 @@
+id = "blitz"
+name = "blitz"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["blitz"]
+
+[defaults]
+note = "Header-only library; no executable"

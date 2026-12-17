@@ -1,0 +1,8 @@
+id = "sonobus"
+name = "sonobus"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sonobus"]

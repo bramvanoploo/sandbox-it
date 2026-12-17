@@ -1,0 +1,12 @@
+id = "org-featherwallet-feather"
+name = "Feather"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.featherwallet.Feather"]
+
+[defaults]
+extra_allowed_domains = ["*.moneroworld.com", "*.monero.fail", "*.xmrpool.net"]
+note = "Monero wallet GUI; syncs with remote nodes."

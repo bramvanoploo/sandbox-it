@@ -1,0 +1,11 @@
+id = "font-sekuya"
+name = "font-sekuya"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-sekuya"]
+
+[defaults]
+note = "Font cask; installs font files only, no executable."

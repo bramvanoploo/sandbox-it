@@ -1,0 +1,11 @@
+id = "librime"
+name = "librime"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["librime"]
+
+[defaults]
+note = "Input method engine library, used by IME frontends"

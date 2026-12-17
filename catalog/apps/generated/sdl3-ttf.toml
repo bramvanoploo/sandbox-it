@@ -1,0 +1,11 @@
+id = "sdl3-ttf"
+name = "sdl3_ttf"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sdl3_ttf"]
+
+[defaults]
+note = "SDL TrueType font library; no standalone binary"

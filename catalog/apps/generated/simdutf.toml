@@ -1,0 +1,11 @@
+id = "simdutf"
+name = "simdutf"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["simdutf"]
+
+[defaults]
+note = "Unicode conversion library; no interactive binary."

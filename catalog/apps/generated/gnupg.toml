@@ -1,0 +1,12 @@
+id = "gnupg"
+name = "gnupg"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gnupg"]
+
+[defaults]
+extra_allow_write = ["~/.gnupg"]
+note = "Needs write access to ~/.gnupg for keyring and agent sockets."

@@ -1,0 +1,12 @@
+id = "font-noto-naskh-arabic"
+name = "font-noto-naskh-arabic"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-naskh-arabic"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts", "/Library/Fonts"]
+note = "Arabic Naskh typeface cask; no executable."

@@ -1,0 +1,12 @@
+id = "gnunet"
+name = "gnunet"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gnunet"]
+
+[defaults]
+extra_allow_write = ["~/.gnunet"]
+note = "Runs gnunet-arm to start/stop the GNUnet daemon services."

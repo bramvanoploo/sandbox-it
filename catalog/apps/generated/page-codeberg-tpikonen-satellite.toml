@@ -1,0 +1,11 @@
+id = "page-codeberg-tpikonen-satellite"
+name = "Satellite"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.tpikonen.satellite"]
+
+[defaults]
+note = "GPS track logging and reception check"

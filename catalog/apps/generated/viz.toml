@@ -1,0 +1,8 @@
+id = "viz"
+name = "viz"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["viz"]

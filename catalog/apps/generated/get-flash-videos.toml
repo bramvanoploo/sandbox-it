@@ -1,0 +1,8 @@
+id = "get-flash-videos"
+name = "get-flash-videos"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["get-flash-videos"]

@@ -1,0 +1,11 @@
+id = "pygobject3"
+name = "pygobject3"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pygobject3"]
+
+[defaults]
+note = "GNOME Python bindings library; no standalone binary"

@@ -1,0 +1,11 @@
+id = "endless-sky-high-dpi"
+name = "endless-sky-high-dpi"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["endless-sky-high-dpi"]
+
+[defaults]
+note = "High-DPI plugin for Endless Sky"

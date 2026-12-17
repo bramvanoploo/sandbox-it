@@ -1,0 +1,11 @@
+id = "font-noto-serif-hebrew"
+name = "font-noto-serif-hebrew"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-serif-hebrew"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable UI"

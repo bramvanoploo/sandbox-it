@@ -1,0 +1,11 @@
+id = "cmus"
+name = "cmus"
+category = "audio-production"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["cmus"]
+
+[defaults]
+note = "ncurses music player; needs terminal audio output"

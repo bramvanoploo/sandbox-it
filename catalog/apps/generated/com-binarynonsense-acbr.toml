@@ -1,0 +1,11 @@
+id = "com-binarynonsense-acbr"
+name = "ACBR"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.binarynonsense.acbr"]
+
+[defaults]
+note = "Comic book reader and CBZ/CBR converter"

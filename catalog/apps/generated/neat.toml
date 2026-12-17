@@ -1,0 +1,11 @@
+id = "neat"
+name = "neat"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["neat"]
+
+[defaults]
+note = "Menu bar notification app"

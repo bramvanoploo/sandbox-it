@@ -1,0 +1,11 @@
+id = "net-natesales-aviator"
+name = "Aviator"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.natesales.Aviator"]
+
+[defaults]
+note = "AV1/OPUS encoding frontend; needs ffmpeg/av1 codecs"

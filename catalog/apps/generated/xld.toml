@@ -1,0 +1,11 @@
+id = "xld"
+name = "xld"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["xld"]
+
+[defaults]
+note = "Lossless audio decoding/conversion"

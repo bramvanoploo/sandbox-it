@@ -1,0 +1,8 @@
+id = "sipgate-softphone"
+name = "sipgate-softphone"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sipgate-softphone"]

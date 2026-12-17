@@ -1,0 +1,8 @@
+id = "hdr10plus-tool"
+name = "hdr10plus_tool"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hdr10plus_tool"]

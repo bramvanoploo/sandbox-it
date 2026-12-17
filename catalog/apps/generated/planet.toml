@@ -1,0 +1,8 @@
+id = "planet"
+name = "planet"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["planet"]

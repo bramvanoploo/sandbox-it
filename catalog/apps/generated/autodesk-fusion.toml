@@ -1,0 +1,11 @@
+id = "autodesk-fusion"
+name = "autodesk-fusion"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["autodesk-fusion"]
+
+[defaults]
+note = "Large CAD/CAM/CAE suite; needs GPU and license sign-in."

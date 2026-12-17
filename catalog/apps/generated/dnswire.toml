@@ -1,0 +1,11 @@
+id = "dnswire"
+name = "dnswire"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dnswire"]
+
+[defaults]
+note = "Library package; no interactive entrypoint"

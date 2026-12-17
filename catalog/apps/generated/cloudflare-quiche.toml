@@ -1,0 +1,11 @@
+id = "cloudflare-quiche"
+name = "cloudflare-quiche"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cloudflare-quiche"]
+
+[defaults]
+note = "QUIC/HTTP3 protocol library; no standalone interactive app"

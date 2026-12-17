@@ -1,0 +1,11 @@
+id = "font-noto-sans-palmyrene"
+name = "font-noto-sans-palmyrene"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-palmyrene"]
+
+[defaults]
+note = "Font-only cask; installs typeface files, no app binary."

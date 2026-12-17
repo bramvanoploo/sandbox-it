@@ -1,0 +1,8 @@
+id = "org-manasource-mana"
+name = "The Mana Client"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.manasource.Mana"]

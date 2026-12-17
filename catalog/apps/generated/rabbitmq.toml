@@ -1,0 +1,12 @@
+id = "rabbitmq"
+name = "rabbitmq"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rabbitmq"]
+
+[defaults]
+note = "AMQP broker daemon"
+extra_allow_write = ["/var/lib/rabbitmq", "/etc/rabbitmq", "/var/log/rabbitmq"]

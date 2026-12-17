@@ -1,0 +1,8 @@
+id = "com-epicgames-ut2004"
+name = "Unreal Tournament 2004 Launcher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.epicgames.ut2004"]

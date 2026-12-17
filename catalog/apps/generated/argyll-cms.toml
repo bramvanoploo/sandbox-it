@@ -1,0 +1,11 @@
+id = "argyll-cms"
+name = "argyll-cms"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["argyll-cms"]
+
+[defaults]
+note = "Color management library with CLI profiling tools"

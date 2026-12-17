@@ -1,0 +1,11 @@
+id = "cliclick"
+name = "cliclick"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cliclick"]
+
+[defaults]
+note = "Synthesizes mouse/keyboard events; needs accessibility/input permissions."

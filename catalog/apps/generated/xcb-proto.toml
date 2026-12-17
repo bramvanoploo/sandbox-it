@@ -1,0 +1,11 @@
+id = "xcb-proto"
+name = "xcb-proto"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xcb-proto"]
+
+[defaults]
+note = "XML protocol descriptions for libxcb codegen"

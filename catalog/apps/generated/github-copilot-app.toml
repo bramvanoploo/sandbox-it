@@ -1,0 +1,11 @@
+id = "github-copilot-app"
+name = "github-copilot-app"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["github-copilot-app"]
+
+[defaults]
+extra_allowed_domains = ["github.com", "api.github.com", "api.githubcopilot.com", "copilot.github.com"]

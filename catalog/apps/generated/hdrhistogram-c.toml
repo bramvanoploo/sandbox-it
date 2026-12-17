@@ -1,0 +1,11 @@
+id = "hdrhistogram-c"
+name = "hdrhistogram_c"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hdrhistogram_c"]
+
+[defaults]
+note = "C library; no standalone binary of note."

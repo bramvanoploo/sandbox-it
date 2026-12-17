@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-lv2plugins-distrho-ports"
+name = "DISTRHO-Ports"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Lv2Plugins.DISTRHO-Ports"]
+
+[defaults]
+note = "LV2 plugin bundle"

@@ -1,0 +1,11 @@
+id = "i2p"
+name = "i2p"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["i2p"]
+
+[defaults]
+note = "Runs as a long-lived Java router daemon; needs write access to its own data dir."

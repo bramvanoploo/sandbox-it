@@ -1,0 +1,11 @@
+id = "mycard"
+name = "mycard"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mycard"]
+
+[defaults]
+note = "Yu-Gi-Oh! card simulator (game)"

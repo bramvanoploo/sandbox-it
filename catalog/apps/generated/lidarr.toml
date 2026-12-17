@@ -1,0 +1,11 @@
+id = "lidarr"
+name = "lidarr"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["lidarr"]
+
+[defaults]
+note = "Self-hosted music library server with web UI"

@@ -1,0 +1,8 @@
+id = "font-noto-serif-hk"
+name = "font-noto-serif-hk"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-serif-hk"]

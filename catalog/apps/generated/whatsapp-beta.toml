@@ -1,0 +1,8 @@
+id = "whatsapp-beta"
+name = "whatsapp@beta"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["whatsapp@beta"]

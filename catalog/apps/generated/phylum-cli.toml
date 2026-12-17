@@ -1,0 +1,11 @@
+id = "phylum-cli"
+name = "phylum-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["phylum-cli"]
+
+[defaults]
+extra_allowed_domains = ["api.phylum.io"]

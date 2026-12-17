@@ -1,0 +1,11 @@
+id = "alisma"
+name = "alisma"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["alisma"]
+
+[defaults]
+note = "Creates and resolves Finder aliases from the command line"

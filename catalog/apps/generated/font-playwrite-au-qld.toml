@@ -1,0 +1,11 @@
+id = "font-playwrite-au-qld"
+name = "font-playwrite-au-qld"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-au-qld"]
+
+[defaults]
+note = "Font package (Queensland school handwriting model), no executable"

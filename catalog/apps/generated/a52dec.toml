@@ -1,0 +1,11 @@
+id = "a52dec"
+name = "a52dec"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["a52dec"]
+
+[defaults]
+note = "AC-3 decoder library plus CLI helpers"

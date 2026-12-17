@@ -1,0 +1,11 @@
+id = "org-freedesktop-sdk-extension-openjdk8"
+name = "OpenJdk 8 Sdk extension"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.openjdk8"]
+
+[defaults]
+note = "OpenJDK 8 runtime extension; provides java/javac CLI only"

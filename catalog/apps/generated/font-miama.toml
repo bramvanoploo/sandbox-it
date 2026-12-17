@@ -1,0 +1,11 @@
+id = "font-miama"
+name = "font-miama"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-miama"]
+
+[defaults]
+note = "Font cask; installs typeface files into the user font directory."

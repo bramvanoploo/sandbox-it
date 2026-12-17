@@ -1,0 +1,11 @@
+id = "alifix"
+name = "alifix"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["alifix"]
+
+[defaults]
+note = "Repairs and reports broken Finder aliases"

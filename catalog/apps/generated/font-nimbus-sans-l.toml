@@ -1,0 +1,11 @@
+id = "font-nimbus-sans-l"
+name = "font-nimbus-sans-l"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-nimbus-sans-l"]
+
+[defaults]
+note = "Font package; no executable app"

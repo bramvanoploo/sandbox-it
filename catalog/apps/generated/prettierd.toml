@@ -1,0 +1,11 @@
+id = "prettierd"
+name = "prettierd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["prettierd"]
+
+[defaults]
+note = "Long-running Prettier formatting daemon."

@@ -1,0 +1,11 @@
+id = "libfontenc"
+name = "libfontenc"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libfontenc"]
+
+[defaults]
+note = "X.Org font encoding library; no standalone app."

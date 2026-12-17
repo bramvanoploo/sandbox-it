@@ -1,0 +1,8 @@
+id = "name-mangler"
+name = "name-mangler"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["name-mangler"]

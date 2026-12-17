@@ -1,0 +1,11 @@
+id = "font-noto-sans-miao"
+name = "font-noto-sans-miao"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-miao"]
+
+[defaults]
+note = "Font-only cask; installs typeface files, no runnable app."

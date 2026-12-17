@@ -1,0 +1,11 @@
+id = "espflash"
+name = "espflash"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["espflash"]
+
+[defaults]
+note = "Needs serial device access for flashing"

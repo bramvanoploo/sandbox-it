@@ -1,0 +1,11 @@
+id = "eu-grimripper-grimripper"
+name = "Grim Ripper"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["eu.grimripper.grimripper"]
+
+[defaults]
+note = "CD ripper; needs /dev/sr0 and disc access"

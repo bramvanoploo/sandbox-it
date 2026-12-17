@@ -1,0 +1,11 @@
+id = "io-github-igorlogius-scr2ppm"
+name = "Scr2PPM"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.igorlogius.scr2ppm"]
+
+[defaults]
+note = "Screenshot to PPM via shell script"

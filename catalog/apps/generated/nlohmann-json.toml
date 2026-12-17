@@ -1,0 +1,11 @@
+id = "nlohmann-json"
+name = "nlohmann-json"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nlohmann-json"]
+
+[defaults]
+note = "Header-only C++ JSON library; no runnable binary."

@@ -1,0 +1,11 @@
+id = "warsaw"
+name = "warsaw"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["warsaw"]
+
+[defaults]
+note = "Local banking-integration service used by browsers"

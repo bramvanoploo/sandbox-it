@@ -1,0 +1,11 @@
+id = "font-kay-pho-du"
+name = "font-kay-pho-du"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-kay-pho-du"]
+
+[defaults]
+note = "Font package (Kayah Li/Latin); no executable"

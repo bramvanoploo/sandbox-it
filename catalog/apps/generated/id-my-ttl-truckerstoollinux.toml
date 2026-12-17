@@ -1,0 +1,8 @@
+id = "id-my-ttl-truckerstoollinux"
+name = "Truckers Tool Linux"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["id.my.ttl.TruckersToolLinux"]

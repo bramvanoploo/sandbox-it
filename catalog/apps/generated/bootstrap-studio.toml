@@ -1,0 +1,8 @@
+id = "bootstrap-studio"
+name = "bootstrap-studio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bootstrap-studio"]

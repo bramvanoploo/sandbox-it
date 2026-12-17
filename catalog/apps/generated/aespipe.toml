@@ -1,0 +1,8 @@
+id = "aespipe"
+name = "aespipe"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aespipe"]

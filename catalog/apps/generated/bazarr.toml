@@ -1,0 +1,11 @@
+id = "bazarr"
+name = "bazarr"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bazarr"]
+
+[defaults]
+note = "Runs as daemon with web UI on port 6767"

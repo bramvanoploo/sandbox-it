@@ -1,0 +1,11 @@
+id = "io-mpv-mpv"
+name = "mpv"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.mpv.Mpv"]
+
+[defaults]
+note = "Media player, also scriptable via CLI IPC"

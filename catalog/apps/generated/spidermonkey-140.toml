@@ -1,0 +1,11 @@
+id = "spidermonkey-140"
+name = "spidermonkey@140"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["spidermonkey@140"]
+
+[defaults]
+note = "Versioned JS engine library plus js shell"

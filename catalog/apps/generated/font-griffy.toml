@@ -1,0 +1,12 @@
+id = "font-griffy"
+name = "font-griffy"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-griffy"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs typeface files for GUI apps."

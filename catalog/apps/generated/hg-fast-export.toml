@@ -1,0 +1,8 @@
+id = "hg-fast-export"
+name = "hg-fast-export"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hg-fast-export"]

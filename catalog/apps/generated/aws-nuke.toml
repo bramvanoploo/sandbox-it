@@ -1,0 +1,12 @@
+id = "aws-nuke"
+name = "aws-nuke"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aws-nuke"]
+
+[defaults]
+extra_allowed_domains = ["sts.amazonaws.com"]
+note = "Destructive: deletes all AWS account resources"

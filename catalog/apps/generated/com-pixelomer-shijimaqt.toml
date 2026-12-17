@@ -1,0 +1,8 @@
+id = "com-pixelomer-shijimaqt"
+name = "Shijima-Qt"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.pixelomer.ShijimaQt"]

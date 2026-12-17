@@ -1,0 +1,8 @@
+id = "bc-gh"
+name = "bc-gh"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bc-gh"]

@@ -1,0 +1,12 @@
+id = "font-moralerspace-hw-jpdoc"
+name = "font-moralerspace-hw-jpdoc"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-moralerspace-hw-jpdoc"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs typeface files only."

@@ -1,0 +1,11 @@
+id = "ktexttemplate"
+name = "ktexttemplate"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ktexttemplate"]
+
+[defaults]
+note = "Qt templating library; no standalone executable"

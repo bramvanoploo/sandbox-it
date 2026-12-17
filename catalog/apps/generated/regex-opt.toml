@@ -1,0 +1,8 @@
+id = "regex-opt"
+name = "regex-opt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["regex-opt"]

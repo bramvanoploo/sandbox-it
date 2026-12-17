@@ -1,0 +1,12 @@
+id = "gmailctl"
+name = "gmailctl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gmailctl"]
+
+[defaults]
+extra_allowed_domains = ["gmail.com", "mail.google.com"]
+note = "Manages Gmail filters via API"

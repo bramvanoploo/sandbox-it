@@ -1,0 +1,11 @@
+id = "teacode"
+name = "teacode"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["teacode"]
+
+[defaults]
+note = "Text expansion snippets for developers"

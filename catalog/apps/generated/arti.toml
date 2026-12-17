@@ -1,0 +1,11 @@
+id = "arti"
+name = "arti"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["arti"]
+
+[defaults]
+note = "Runs as a long-lived Tor client daemon"

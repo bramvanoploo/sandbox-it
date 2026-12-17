@@ -1,0 +1,11 @@
+id = "mongo-orchestration"
+name = "mongo-orchestration"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mongo-orchestration"]
+
+[defaults]
+note = "REST API server for MongoDB test configurations"

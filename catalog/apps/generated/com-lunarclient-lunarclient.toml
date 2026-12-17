@@ -1,0 +1,8 @@
+id = "com-lunarclient-lunarclient"
+name = "Lunar Client"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.lunarclient.LunarClient"]

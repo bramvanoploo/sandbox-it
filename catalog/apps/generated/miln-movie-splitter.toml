@@ -1,0 +1,8 @@
+id = "miln-movie-splitter"
+name = "miln-movie-splitter"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["miln-movie-splitter"]

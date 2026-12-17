@@ -1,0 +1,11 @@
+id = "goocanvas"
+name = "goocanvas"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["goocanvas"]
+
+[defaults]
+note = "GTK+ canvas widget library, not a standalone app"

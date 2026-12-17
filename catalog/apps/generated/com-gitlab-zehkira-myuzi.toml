@@ -1,0 +1,11 @@
+id = "com-gitlab-zehkira-myuzi"
+name = "Myuzi"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.gitlab.zehkira.Myuzi"]
+
+[defaults]
+note = "No summary provided; classified as a general GUI app."

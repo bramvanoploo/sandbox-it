@@ -1,0 +1,11 @@
+id = "portable-libyaml"
+name = "portable-libyaml"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["portable-libyaml"]
+
+[defaults]
+note = "YAML parser library, no GUI"

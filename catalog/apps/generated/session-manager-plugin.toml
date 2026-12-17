@@ -1,0 +1,11 @@
+id = "session-manager-plugin"
+name = "session-manager-plugin"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["session-manager-plugin"]
+
+[defaults]
+note = "AWS CLI plugin for Session Manager sessions"

@@ -1,0 +1,11 @@
+id = "net-andyofniall-missingno"
+name = "Missingno"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.andyofniall.missingno"]
+
+[defaults]
+note = "Multi-system emulator/debugger GUI"

@@ -1,0 +1,8 @@
+id = "com-github-fries1234-ncsa-mosaic"
+name = "NCSA Mosaic"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.fries1234.ncsa-mosaic"]

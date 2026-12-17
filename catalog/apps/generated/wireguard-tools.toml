@@ -1,0 +1,12 @@
+id = "wireguard-tools"
+name = "wireguard-tools"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wireguard-tools"]
+
+[defaults]
+extra_allow_write = ["/etc/wireguard"]
+note = "wg/wg-quick manage tunnel configs"

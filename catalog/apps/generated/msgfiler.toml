@@ -1,0 +1,8 @@
+id = "msgfiler"
+name = "msgfiler"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["msgfiler"]

@@ -1,0 +1,11 @@
+id = "qtwebview"
+name = "qtwebview"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qtwebview"]
+
+[defaults]
+note = "QML web view component library."

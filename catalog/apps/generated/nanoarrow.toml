@@ -1,0 +1,11 @@
+id = "nanoarrow"
+name = "nanoarrow"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nanoarrow"]
+
+[defaults]
+note = "C library, no user-facing binary"

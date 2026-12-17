@@ -1,0 +1,8 @@
+id = "io-github-ungoogled-software-ungoogled-chromium"
+name = "Ungoogled Chromium"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.ungoogled_software.ungoogled_chromium"]

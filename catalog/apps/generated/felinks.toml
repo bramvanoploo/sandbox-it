@@ -1,0 +1,11 @@
+id = "felinks"
+name = "felinks"
+category = "web-browser"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["felinks"]
+
+[defaults]
+note = "Text-mode browser supporting HTTP, Gemini, NNTP, FTP, Gopher."

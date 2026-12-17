@@ -1,0 +1,11 @@
+id = "libpkl"
+name = "libpkl"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libpkl"]
+
+[defaults]
+note = "Shared C library binding to Pkl message passing API"

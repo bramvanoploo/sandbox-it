@@ -1,0 +1,11 @@
+id = "folo"
+name = "folo"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["folo"]
+
+[defaults]
+note = "News/information reader app"

@@ -1,0 +1,11 @@
+id = "gstreamer-development"
+name = "gstreamer-development"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gstreamer-development"]
+
+[defaults]
+note = "GStreamer SDK headers/libs for development, no GUI."

@@ -1,0 +1,8 @@
+id = "io-moonfin-moonfin"
+name = "Moonfin"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.moonfin.moonfin"]

@@ -1,0 +1,11 @@
+id = "onlykey-agent"
+name = "onlykey-agent"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["onlykey-agent"]
+
+[defaults]
+note = "Hardware SSH/GPG agent daemon"

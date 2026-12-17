@@ -1,0 +1,11 @@
+id = "wolfssl"
+name = "wolfssl"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wolfssl"]
+
+[defaults]
+note = "C crypto library, no user-facing binary"

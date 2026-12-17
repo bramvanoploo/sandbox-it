@@ -1,0 +1,11 @@
+id = "libflowmanager"
+name = "libflowmanager"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libflowmanager"]
+
+[defaults]
+note = "Library for flow-based measurement tasks; no GUI/CLI app."

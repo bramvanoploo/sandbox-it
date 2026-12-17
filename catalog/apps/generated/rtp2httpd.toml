@@ -1,0 +1,11 @@
+id = "rtp2httpd"
+name = "rtp2httpd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rtp2httpd"]
+
+[defaults]
+note = "daemon converting multicast RTP/RTSP to HTTP with web dashboard"

@@ -1,0 +1,8 @@
+id = "floorp"
+name = "floorp"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["floorp"]

@@ -1,0 +1,11 @@
+id = "qtquicktimeline"
+name = "qtquicktimeline"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qtquicktimeline"]
+
+[defaults]
+note = "Qt library module for keyframe-based animation."

@@ -1,0 +1,8 @@
+id = "kirocrew"
+name = "kirocrew"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["kirocrew"]

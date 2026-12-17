@@ -1,0 +1,11 @@
+id = "re-rizin-cutter"
+name = "Cutter"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["re.rizin.cutter"]
+
+[defaults]
+note = "Rizin-based reverse engineering GUI"

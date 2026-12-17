@@ -1,0 +1,11 @@
+id = "game-music-emu"
+name = "game-music-emu"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["game-music-emu"]
+
+[defaults]
+note = "Emulates chiptune/console music formats"

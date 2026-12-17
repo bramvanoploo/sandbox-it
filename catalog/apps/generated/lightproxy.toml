@@ -1,0 +1,11 @@
+id = "lightproxy"
+name = "lightproxy"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["lightproxy"]
+
+[defaults]
+note = "Runs local proxy with web debug UI"

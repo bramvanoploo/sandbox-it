@@ -1,0 +1,11 @@
+id = "font-emilys-candy"
+name = "font-emilys-candy"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-emilys-candy"]
+
+[defaults]
+note = "Font cask; installs serif display typeface files."

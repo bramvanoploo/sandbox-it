@@ -1,0 +1,8 @@
+id = "ua-org-brezblock-q4wine"
+name = "q4wine"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ua.org.brezblock.q4wine"]

@@ -1,0 +1,12 @@
+id = "cargo-nextest"
+name = "cargo-nextest"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cargo-nextest"]
+
+[defaults]
+extra_allow_write = ["~/.cargo"]
+note = "Test runner; spawns test binaries."

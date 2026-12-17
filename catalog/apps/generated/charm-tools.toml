@@ -1,0 +1,8 @@
+id = "charm-tools"
+name = "charm-tools"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["charm-tools"]

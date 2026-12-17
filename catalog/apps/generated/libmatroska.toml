@@ -1,0 +1,11 @@
+id = "libmatroska"
+name = "libmatroska"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmatroska"]
+
+[defaults]
+note = "Matroska container library; no executable"

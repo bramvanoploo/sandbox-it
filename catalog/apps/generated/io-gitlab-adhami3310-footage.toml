@@ -1,0 +1,11 @@
+id = "io-gitlab-adhami3310-footage"
+name = "Footage"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gitlab.adhami3310.Footage"]
+
+[defaults]
+working_dir = "/app/data"

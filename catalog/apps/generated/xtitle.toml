@@ -1,0 +1,11 @@
+id = "xtitle"
+name = "xtitle"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xtitle"]
+
+[defaults]
+note = "Sets X window title/icon of current terminal"

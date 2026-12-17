@@ -1,0 +1,11 @@
+id = "font-jersey-10"
+name = "font-jersey-10"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-jersey-10"]
+
+[defaults]
+note = "Font files installed to system font directory; no executable."

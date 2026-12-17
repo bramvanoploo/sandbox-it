@@ -1,0 +1,12 @@
+id = "fastly"
+name = "fastly"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fastly"]
+
+[defaults]
+extra_allowed_domains = ["api.fastly.com"]
+note = "Talks to Fastly API; needs credentials."

@@ -1,0 +1,8 @@
+id = "simply-fortran"
+name = "simply-fortran"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["simply-fortran"]

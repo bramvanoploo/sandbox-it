@@ -1,0 +1,11 @@
+id = "pybind11"
+name = "pybind11"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pybind11"]
+
+[defaults]
+note = "Build-time C++/Python binding headers"

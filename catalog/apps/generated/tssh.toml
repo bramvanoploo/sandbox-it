@@ -1,0 +1,8 @@
+id = "tssh"
+name = "tssh"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tssh"]

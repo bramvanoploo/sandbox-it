@@ -1,0 +1,11 @@
+id = "metaimage"
+name = "metaimage"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["metaimage"]
+
+[defaults]
+note = "Image metadata and geo tag viewer/editor"

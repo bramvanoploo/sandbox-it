@@ -1,0 +1,8 @@
+id = "io-speedofsound-speedofsound"
+name = "Speed of Sound"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.speedofsound.SpeedOfSound"]

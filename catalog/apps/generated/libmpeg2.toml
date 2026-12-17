@@ -1,0 +1,11 @@
+id = "libmpeg2"
+name = "libmpeg2"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmpeg2"]
+
+[defaults]
+note = "MPEG-1/2 decoding library; no executable"

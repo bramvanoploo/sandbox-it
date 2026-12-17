@@ -1,0 +1,11 @@
+id = "com-chmouel-gnomenextmeetingapplet"
+name = "gnomeNextMeetingApplet"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.chmouel.gnomeNextMeetingApplet"]
+
+[defaults]
+note = "GNOME Shell applet showing next calendar meeting"

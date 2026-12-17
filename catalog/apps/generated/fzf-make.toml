@@ -1,0 +1,8 @@
+id = "fzf-make"
+name = "fzf-make"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["fzf-make"]

@@ -1,0 +1,11 @@
+id = "qtscxml"
+name = "qtscxml"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qtscxml"]
+
+[defaults]
+note = "Qt SCXML state machine library"

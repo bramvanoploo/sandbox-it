@@ -1,0 +1,8 @@
+id = "openforis-collect"
+name = "openforis-collect"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["openforis-collect"]

@@ -1,0 +1,8 @@
+id = "io-github-hafmed-thakir-prayer-times"
+name = "Thakir Prayer Times"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.hafmed.Thakir-Prayer-Times"]

@@ -1,0 +1,11 @@
+id = "com-voxdsp-aigeneratedgame"
+name = "AI Generated Game"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.voxdsp.aigeneratedgame"]
+
+[defaults]
+note = "Arcade game"

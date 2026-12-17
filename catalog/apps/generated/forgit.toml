@@ -1,0 +1,11 @@
+id = "forgit"
+name = "forgit"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["forgit"]
+
+[defaults]
+note = "Interactive git wrappers in terminal"

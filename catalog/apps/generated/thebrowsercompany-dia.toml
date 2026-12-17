@@ -1,0 +1,8 @@
+id = "thebrowsercompany-dia"
+name = "thebrowsercompany-dia"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["thebrowsercompany-dia"]

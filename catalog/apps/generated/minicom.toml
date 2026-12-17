@@ -1,0 +1,8 @@
+id = "minicom"
+name = "minicom"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["minicom"]

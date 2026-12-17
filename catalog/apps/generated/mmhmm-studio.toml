@@ -1,0 +1,11 @@
+id = "mmhmm-studio"
+name = "mmhmm-studio"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mmhmm-studio"]
+
+[defaults]
+note = "Screen/camera presentation tool; needs camera and mic access."

@@ -1,0 +1,11 @@
+id = "font-adinatha-tamil-brahmi"
+name = "font-adinatha-tamil-brahmi"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-adinatha-tamil-brahmi"]
+
+[defaults]
+note = "Font cask; Tamil-Brahmi typeface, no executable"

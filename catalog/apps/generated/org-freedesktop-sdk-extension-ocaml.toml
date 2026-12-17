@@ -1,0 +1,11 @@
+id = "org-freedesktop-sdk-extension-ocaml"
+name = "Ocaml platform Sdk extension"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.ocaml"]
+
+[defaults]
+note = "Runtime SDK extension; no user-facing app"

@@ -1,0 +1,8 @@
+id = "cassandra-cpp-driver"
+name = "cassandra-cpp-driver"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cassandra-cpp-driver"]

@@ -1,0 +1,11 @@
+id = "libsigc"
+name = "libsigc++"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libsigc++"]
+
+[defaults]
+note = "C++ callback/signal library; headers only."

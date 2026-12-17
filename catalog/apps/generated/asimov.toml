@@ -1,0 +1,11 @@
+id = "asimov"
+name = "asimov"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["asimov"]
+
+[defaults]
+note = "Modifies Time Machine backup exclusions"

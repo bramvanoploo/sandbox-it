@@ -1,0 +1,11 @@
+id = "zsh-lovers"
+name = "zsh-lovers"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zsh-lovers"]
+
+[defaults]
+note = "Man page/tips collection for zsh; no runtime needed."

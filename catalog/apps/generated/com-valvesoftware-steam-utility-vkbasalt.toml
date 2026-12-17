@@ -1,0 +1,11 @@
+id = "com-valvesoftware-steam-utility-vkbasalt"
+name = "vkBasalt"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.valvesoftware.Steam.Utility.vkBasalt"]
+
+[defaults]
+note = "Vulkan post-processing overlay config"

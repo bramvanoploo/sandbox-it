@@ -1,0 +1,11 @@
+id = "aria2"
+name = "aria2"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aria2"]
+
+[defaults]
+note = "Download utility; aria2c CLI, optional RPC daemon"

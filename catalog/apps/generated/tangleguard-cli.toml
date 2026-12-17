@@ -1,0 +1,8 @@
+id = "tangleguard-cli"
+name = "tangleguard-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tangleguard-cli"]

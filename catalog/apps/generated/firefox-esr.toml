@@ -1,0 +1,8 @@
+id = "firefox-esr"
+name = "firefox@esr"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["firefox@esr"]

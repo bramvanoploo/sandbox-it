@@ -1,0 +1,8 @@
+id = "org-mersenne-mprime"
+name = "mprime"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.mersenne.mprime"]

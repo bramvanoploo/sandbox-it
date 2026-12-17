@@ -1,0 +1,8 @@
+id = "se-cendio-tlclient"
+name = "ThinLinc Client"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["se.cendio.tlclient"]

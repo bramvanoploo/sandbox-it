@@ -1,0 +1,12 @@
+id = "io-github-screwys-rufin"
+name = "Rufin"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.screwys.Rufin"]
+
+[defaults]
+extra_allow_write = ["~/Music"]
+note = "Music player; needs read access to local library."

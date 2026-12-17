@@ -1,0 +1,8 @@
+id = "profanity"
+name = "profanity"
+category = "productivity-chat"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["profanity"]

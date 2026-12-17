@@ -1,0 +1,8 @@
+id = "dev-vieb-vieb"
+name = "Vieb"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.vieb.Vieb"]

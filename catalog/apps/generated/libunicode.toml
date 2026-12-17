@@ -1,0 +1,11 @@
+id = "libunicode"
+name = "libunicode"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libunicode"]
+
+[defaults]
+note = "C++20 Unicode library"

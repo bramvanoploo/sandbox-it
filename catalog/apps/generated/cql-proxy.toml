@@ -1,0 +1,12 @@
+id = "cql-proxy"
+name = "cql-proxy"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cql-proxy"]
+
+[defaults]
+note = "Long-running proxy daemon in front of Astra DB."
+extra_allowed_domains = ["api.astradb.io", "cql.astra.astradb.io"]

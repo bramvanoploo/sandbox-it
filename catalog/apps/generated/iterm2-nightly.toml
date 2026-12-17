@@ -1,0 +1,8 @@
+id = "iterm2-nightly"
+name = "iterm2@nightly"
+category = "cli-tool"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["iterm2@nightly"]

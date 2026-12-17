@@ -1,0 +1,11 @@
+id = "org-kde-drawy"
+name = "Drawy"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.drawy"]
+
+[defaults]
+note = "Infinite canvas brainstorming"

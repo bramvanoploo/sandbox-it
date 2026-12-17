@@ -1,0 +1,8 @@
+id = "skills"
+name = "skills"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["skills"]

@@ -1,0 +1,11 @@
+id = "notcurses"
+name = "notcurses"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["notcurses"]
+
+[defaults]
+note = "TUI library; demos only"

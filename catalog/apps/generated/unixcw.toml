@@ -1,0 +1,11 @@
+id = "unixcw"
+name = "unixcw"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["unixcw"]
+
+[defaults]
+note = "curses-based cw/cwtutor plus command-line helpers."

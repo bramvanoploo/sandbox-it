@@ -1,0 +1,11 @@
+id = "font-noto-sans-old-turkic"
+name = "font-noto-sans-old-turkic"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-old-turkic"]
+
+[defaults]
+note = "Font-only cask; installs typeface files, no app binary."

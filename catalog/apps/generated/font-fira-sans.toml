@@ -1,0 +1,11 @@
+id = "font-fira-sans"
+name = "font-fira-sans"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-fira-sans"]
+
+[defaults]
+note = "Font cask; installs typeface files only"

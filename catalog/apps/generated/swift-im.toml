@@ -1,0 +1,8 @@
+id = "swift-im"
+name = "swift-im"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["swift-im"]

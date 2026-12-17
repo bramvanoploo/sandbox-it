@@ -1,0 +1,8 @@
+id = "berkeley-db"
+name = "berkeley-db"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["berkeley-db"]

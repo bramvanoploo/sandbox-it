@@ -1,0 +1,11 @@
+id = "io-howl-editor"
+name = "Howl"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.howl.Editor"]
+
+[defaults]
+note = "Keyboard-centric text editor"

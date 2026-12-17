@@ -1,0 +1,11 @@
+id = "liblo"
+name = "liblo"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["liblo"]
+
+[defaults]
+note = "OSC library plus send/parse CLI helpers for music apps."

@@ -1,0 +1,8 @@
+id = "font-gentium-book-basic"
+name = "font-gentium-book-basic"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-gentium-book-basic"]

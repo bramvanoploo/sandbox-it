@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-jade-1-gray"
+name = "Jade-1-Gray Gtk Theme"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Jade-1-Gray"]
+
+[defaults]
+note = "GTK3 theme package; no standalone executable"

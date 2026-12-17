@@ -1,0 +1,11 @@
+id = "io-itch-itch"
+name = "itch"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.itch.itch"]
+
+[defaults]
+note = "itch.io desktop client for installing, updating and launching indie games."

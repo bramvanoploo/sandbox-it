@@ -1,0 +1,8 @@
+id = "com-mousepawmedia-omission"
+name = "Omission"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.mousepawmedia.omission"]

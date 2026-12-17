@@ -1,0 +1,11 @@
+id = "hfsutils"
+name = "hfsutils"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hfsutils"]
+
+[defaults]
+note = "Read/write Macintosh HFS volumes; needs raw disk access"

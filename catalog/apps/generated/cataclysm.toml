@@ -1,0 +1,8 @@
+id = "cataclysm"
+name = "cataclysm"
+category = "desktop-utility"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["cataclysm"]

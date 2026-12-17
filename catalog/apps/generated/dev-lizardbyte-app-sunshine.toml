@@ -1,0 +1,11 @@
+id = "dev-lizardbyte-app-sunshine"
+name = "Sunshine"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.lizardbyte.app.Sunshine"]
+
+[defaults]
+note = "GameStream host daemon with web/tray config UI"

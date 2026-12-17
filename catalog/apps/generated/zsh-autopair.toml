@@ -1,0 +1,11 @@
+id = "zsh-autopair"
+name = "zsh-autopair"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zsh-autopair"]
+
+[defaults]
+note = "Zsh plugin for auto-closing delimiters"

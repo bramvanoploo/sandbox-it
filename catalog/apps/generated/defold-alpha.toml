@@ -1,0 +1,11 @@
+id = "defold-alpha"
+name = "defold@alpha"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["defold@alpha"]
+
+[defaults]
+note = "Game engine editor, alpha channel"

@@ -1,0 +1,12 @@
+id = "ekphos"
+name = "ekphos"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["ekphos"]
+
+[defaults]
+note = "Terminal markdown notes/research tool"
+working_dir = "~/notes"

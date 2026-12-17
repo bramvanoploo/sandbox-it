@@ -1,0 +1,11 @@
+id = "asyncplusplus"
+name = "asyncplusplus"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["asyncplusplus"]
+
+[defaults]
+note = "C++11 concurrency library, no executable"

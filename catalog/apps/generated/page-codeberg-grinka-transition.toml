@@ -1,0 +1,8 @@
+id = "page-codeberg-grinka-transition"
+name = "Transition"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.grinka.Transition"]

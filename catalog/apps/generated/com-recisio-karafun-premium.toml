@@ -1,0 +1,11 @@
+id = "com-recisio-karafun-premium"
+name = "Karafun"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.recisio.karafun-premium"]
+
+[defaults]
+note = "Karaoke singing app"

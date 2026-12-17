@@ -1,0 +1,11 @@
+id = "otty"
+name = "otty"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["otty"]
+
+[defaults]
+note = "Terminal emulator for code agents"

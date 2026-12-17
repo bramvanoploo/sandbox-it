@@ -1,0 +1,11 @@
+id = "sane-backends"
+name = "sane-backends"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sane-backends"]
+
+[defaults]
+note = "Scanner backend library plus saned daemon"

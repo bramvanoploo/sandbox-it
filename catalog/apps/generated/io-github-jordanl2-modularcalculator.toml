@@ -1,0 +1,11 @@
+id = "io-github-jordanl2-modularcalculator"
+name = "Modular Calculator"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.jordanl2.ModularCalculator"]
+
+[defaults]
+note = "Scriptable calculator helper"

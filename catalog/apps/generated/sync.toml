@@ -1,0 +1,12 @@
+id = "sync"
+name = "sync"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sync"]
+
+[defaults]
+note = "Sync.com cloud file client"
+extra_allow_write = ["~/Sync"]

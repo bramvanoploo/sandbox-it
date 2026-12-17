@@ -1,0 +1,11 @@
+id = "sonic3air"
+name = "sonic3air"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sonic3air"]
+
+[defaults]
+note = "Requires original Sonic 3 & Knuckles game files"

@@ -1,0 +1,11 @@
+id = "ketch"
+name = "ketch"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ketch"]
+
+[defaults]
+note = "Search/scraping helper for agent workflows"

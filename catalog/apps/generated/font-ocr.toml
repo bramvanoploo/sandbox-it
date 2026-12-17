@@ -1,0 +1,11 @@
+id = "font-ocr"
+name = "font-ocr"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-ocr"]
+
+[defaults]
+note = "Font cask; OCR-A/OCR-B typefaces"

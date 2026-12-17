@@ -1,0 +1,11 @@
+id = "org-dash-dash-core"
+name = "Dash Core"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.dash.dash-core"]
+
+[defaults]
+note = "Runs P2P node daemon plus wallet GUI"

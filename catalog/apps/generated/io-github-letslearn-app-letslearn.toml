@@ -1,0 +1,8 @@
+id = "io-github-letslearn-app-letslearn"
+name = "Letslearn"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.letslearn_app.letslearn"]

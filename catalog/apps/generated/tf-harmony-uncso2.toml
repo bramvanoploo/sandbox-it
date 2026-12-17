@@ -1,0 +1,11 @@
+id = "tf-harmony-uncso2"
+name = "UnCSO2"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["tf.harmony.UnCSO2"]
+
+[defaults]
+note = "Game archive/file extractor"

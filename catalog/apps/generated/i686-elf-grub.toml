@@ -1,0 +1,8 @@
+id = "i686-elf-grub"
+name = "i686-elf-grub"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["i686-elf-grub"]

@@ -1,0 +1,8 @@
+id = "micro"
+name = "micro"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["micro"]

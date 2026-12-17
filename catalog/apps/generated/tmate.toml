@@ -1,0 +1,11 @@
+id = "tmate"
+name = "tmate"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tmate"]
+
+[defaults]
+note = "Shares terminal session over network"

@@ -1,0 +1,8 @@
+id = "imageworsener"
+name = "imageworsener"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["imageworsener"]

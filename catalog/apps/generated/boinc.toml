@@ -1,0 +1,11 @@
+id = "boinc"
+name = "boinc"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["boinc"]
+
+[defaults]
+note = "Runs compute jobs invisibly in the background"

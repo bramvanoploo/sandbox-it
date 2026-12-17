@@ -1,0 +1,11 @@
+id = "font-noto-sans-hebrew"
+name = "font-noto-sans-hebrew"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-hebrew"]
+
+[defaults]
+note = "Font files only; no executable, installed to system font dir."

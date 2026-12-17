@@ -1,0 +1,8 @@
+id = "abcm2ps"
+name = "abcm2ps"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["abcm2ps"]

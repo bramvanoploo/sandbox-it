@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-plugins-neuralampmodeler"
+name = "Neural Amp Modeler"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.NeuralAmpModeler"]
+
+[defaults]
+note = "LV2 amp model plugin loaded by a DAW/host."

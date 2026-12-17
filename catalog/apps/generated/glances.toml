@@ -1,0 +1,11 @@
+id = "glances"
+name = "glances"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["glances"]
+
+[defaults]
+note = "Optional web UI on port 61208"

@@ -1,0 +1,11 @@
+id = "flann"
+name = "flann"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["flann"]
+
+[defaults]
+note = "C++ library for approximate nearest neighbors; no interactive UI"

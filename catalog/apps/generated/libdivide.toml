@@ -1,0 +1,11 @@
+id = "libdivide"
+name = "libdivide"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libdivide"]
+
+[defaults]
+note = "Header-only math library"

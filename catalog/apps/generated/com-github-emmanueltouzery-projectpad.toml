@@ -1,0 +1,11 @@
+id = "com-github-emmanueltouzery-projectpad"
+name = "Projectpad"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.emmanueltouzery.projectpad"]
+
+[defaults]
+note = "Credential/server info manager"

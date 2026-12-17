@@ -1,0 +1,11 @@
+id = "libhandy"
+name = "libhandy"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libhandy"]
+
+[defaults]
+note = "Adaptive GNOME UI widget library"

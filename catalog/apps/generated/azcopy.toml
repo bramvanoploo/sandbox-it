@@ -1,0 +1,12 @@
+id = "azcopy"
+name = "azcopy"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["azcopy"]
+
+[defaults]
+extra_allowed_domains = ["*.core.windows.net", "*.blob.core.windows.net"]
+note = "Bulk transfer to/from Azure Storage."

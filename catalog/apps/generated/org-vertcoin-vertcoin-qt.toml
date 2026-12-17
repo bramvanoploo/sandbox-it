@@ -1,0 +1,12 @@
+id = "org-vertcoin-vertcoin-qt"
+name = "Vertcoin Core"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.vertcoin.vertcoin-qt"]
+
+[defaults]
+note = "Validating node, wallet and GUI; runs P2P network in background"
+extra_allow_write = ["~/.vertcoin"]

@@ -1,0 +1,8 @@
+id = "pyzo"
+name = "pyzo"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pyzo"]

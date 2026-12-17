@@ -1,0 +1,11 @@
+id = "zerotier-one"
+name = "zerotier-one"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["zerotier-one"]
+
+[defaults]
+note = "Runs a persistent VPN service; needs network access."

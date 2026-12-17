@@ -1,0 +1,11 @@
+id = "conda-zsh-completion"
+name = "conda-zsh-completion"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["conda-zsh-completion"]
+
+[defaults]
+note = "Zsh completion snippets only; no standalone binary."

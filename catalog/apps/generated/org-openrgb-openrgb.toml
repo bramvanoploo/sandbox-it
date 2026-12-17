@@ -1,0 +1,11 @@
+id = "org-openrgb-openrgb"
+name = "OpenRGB"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.openrgb.OpenRGB"]
+
+[defaults]
+note = "Controls RGB hardware; needs USB/udev access"

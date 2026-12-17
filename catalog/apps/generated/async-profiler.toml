@@ -1,0 +1,11 @@
+id = "async-profiler"
+name = "async-profiler"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["async-profiler"]
+
+[defaults]
+note = "Java sampling profiler; needs perf_event access"

@@ -1,0 +1,11 @@
+id = "font-port-lligat-sans"
+name = "font-port-lligat-sans"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-port-lligat-sans"]
+
+[defaults]
+note = "Font package installed to system font directory"

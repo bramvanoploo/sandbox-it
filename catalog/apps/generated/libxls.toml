@@ -1,0 +1,11 @@
+id = "libxls"
+name = "libxls"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxls"]
+
+[defaults]
+note = "C library for reading binary Excel; build dependency only"

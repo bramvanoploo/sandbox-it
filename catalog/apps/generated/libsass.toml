@@ -1,0 +1,11 @@
+id = "libsass"
+name = "libsass"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libsass"]
+
+[defaults]
+note = "Sass compiler library; ships a sass CLI for compiling stylesheets."

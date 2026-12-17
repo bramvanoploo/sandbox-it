@@ -1,0 +1,12 @@
+id = "font-azonix"
+name = "font-azonix"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-azonix"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Display font files installed to user font directory."

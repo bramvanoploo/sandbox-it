@@ -1,0 +1,11 @@
+id = "org-frozen-bubble-frozen-bubble"
+name = "Frozen Bubble"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.frozen_bubble.frozen-bubble"]
+
+[defaults]
+note = "Arcade game; no dedicated game category"

@@ -1,0 +1,11 @@
+id = "direvent"
+name = "direvent"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["direvent"]
+
+[defaults]
+note = "Runs as a daemon driven by a config file."

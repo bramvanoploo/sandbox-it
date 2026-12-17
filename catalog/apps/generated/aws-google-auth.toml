@@ -1,0 +1,11 @@
+id = "aws-google-auth"
+name = "aws-google-auth"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aws-google-auth"]
+
+[defaults]
+extra_allowed_domains = ["accounts.google.com", "sts.amazonaws.com"]

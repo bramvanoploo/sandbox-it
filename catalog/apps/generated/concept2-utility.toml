@@ -1,0 +1,8 @@
+id = "concept2-utility"
+name = "concept2-utility"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["concept2-utility"]

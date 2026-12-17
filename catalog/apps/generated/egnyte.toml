@@ -1,0 +1,11 @@
+id = "egnyte"
+name = "egnyte"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["egnyte"]
+
+[defaults]
+note = "Cloud storage sync client; may need network access to Egnyte service."

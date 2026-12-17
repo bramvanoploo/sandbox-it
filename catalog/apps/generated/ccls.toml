@@ -1,0 +1,11 @@
+id = "ccls"
+name = "ccls"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ccls"]
+
+[defaults]
+note = "Language server; runs as a long-lived process for editors"

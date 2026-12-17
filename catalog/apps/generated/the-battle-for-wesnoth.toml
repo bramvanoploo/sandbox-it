@@ -1,0 +1,11 @@
+id = "the-battle-for-wesnoth"
+name = "the-battle-for-wesnoth"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["the-battle-for-wesnoth"]
+
+[defaults]
+note = "Strategy game; no dedicated game category"

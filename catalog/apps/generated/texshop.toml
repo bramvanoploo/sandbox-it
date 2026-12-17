@@ -1,0 +1,8 @@
+id = "texshop"
+name = "texshop"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["texshop"]

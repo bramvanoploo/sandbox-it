@@ -1,0 +1,13 @@
+id = "gcsfuse"
+name = "gcsfuse"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gcsfuse"]
+
+[defaults]
+extra_allow_write = ["/mnt", "/tmp"]
+extra_allowed_domains = ["storage.googleapis.com"]
+note = "FUSE mount daemon; needs /dev/fuse and a mount point"

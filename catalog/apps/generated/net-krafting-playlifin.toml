@@ -1,0 +1,11 @@
+id = "net-krafting-playlifin"
+name = "Playlifin"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.krafting.Playlifin"]
+
+[defaults]
+note = "Scheduled sync job; run on demand or via timer."

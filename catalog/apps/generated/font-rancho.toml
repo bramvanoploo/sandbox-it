@@ -1,0 +1,11 @@
+id = "font-rancho"
+name = "font-rancho"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-rancho"]
+
+[defaults]
+note = "Font cask; installs typeface files"

@@ -1,0 +1,8 @@
+id = "intiface-central"
+name = "intiface-central"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["intiface-central"]

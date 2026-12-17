@@ -1,0 +1,11 @@
+id = "teku"
+name = "teku"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["teku"]
+
+[defaults]
+note = "Long-running beacon chain node; needs persistent data dir and outbound peer connectivity"

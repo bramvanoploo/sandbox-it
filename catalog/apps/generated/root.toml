@@ -1,0 +1,11 @@
+id = "root"
+name = "root"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["root"]
+
+[defaults]
+note = "Scientific data analysis framework; interactive root prompt or batch scripts."

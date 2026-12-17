@@ -1,0 +1,8 @@
+id = "coreutils"
+name = "coreutils"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["coreutils"]

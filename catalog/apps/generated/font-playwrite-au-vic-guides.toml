@@ -1,0 +1,11 @@
+id = "font-playwrite-au-vic-guides"
+name = "font-playwrite-au-vic-guides"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-au-vic-guides"]
+
+[defaults]
+note = "Font package with writing guides; no executable"

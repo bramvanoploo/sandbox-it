@@ -1,0 +1,11 @@
+id = "tmpmail"
+name = "tmpmail"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tmpmail"]
+
+[defaults]
+note = "Requires outbound network access to temp-mail API"

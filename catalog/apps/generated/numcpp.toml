@@ -1,0 +1,11 @@
+id = "numcpp"
+name = "numcpp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["numcpp"]
+
+[defaults]
+note = "C++ library, no user-facing executable"

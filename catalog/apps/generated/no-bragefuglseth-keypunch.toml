@@ -1,0 +1,8 @@
+id = "no-bragefuglseth-keypunch"
+name = "Keypunch"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["no.bragefuglseth.Keypunch"]

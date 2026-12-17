@@ -1,0 +1,11 @@
+id = "io-github-equicord-equibop"
+name = "Equibop"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.equicord.equibop"]
+
+[defaults]
+note = "Discord client fork"

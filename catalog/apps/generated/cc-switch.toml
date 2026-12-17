@@ -1,0 +1,8 @@
+id = "cc-switch"
+name = "cc-switch"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cc-switch"]

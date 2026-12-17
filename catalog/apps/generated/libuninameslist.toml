@@ -1,0 +1,11 @@
+id = "libuninameslist"
+name = "libuninameslist"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libuninameslist"]
+
+[defaults]
+note = "Unicode name data library"

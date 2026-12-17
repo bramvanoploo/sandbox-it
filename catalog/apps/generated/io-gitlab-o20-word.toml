@@ -1,0 +1,11 @@
+id = "io-gitlab-o20-word"
+name = "O20.Word"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gitlab.o20.word"]
+
+[defaults]
+note = "Word processor (Office suite)"

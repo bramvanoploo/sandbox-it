@@ -1,0 +1,11 @@
+id = "m4ri"
+name = "m4ri"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["m4ri"]
+
+[defaults]
+note = "Library package; no user-facing binary"

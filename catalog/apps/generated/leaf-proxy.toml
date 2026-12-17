@@ -1,0 +1,8 @@
+id = "leaf-proxy"
+name = "leaf-proxy"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["leaf-proxy"]

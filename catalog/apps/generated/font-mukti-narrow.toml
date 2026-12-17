@@ -1,0 +1,11 @@
+id = "font-mukti-narrow"
+name = "font-mukti-narrow"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-mukti-narrow"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable"

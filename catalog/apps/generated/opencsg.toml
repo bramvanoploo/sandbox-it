@@ -1,0 +1,11 @@
+id = "opencsg"
+name = "opencsg"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["opencsg"]
+
+[defaults]
+note = "CSG rendering library; no standalone binary."

@@ -1,0 +1,8 @@
+id = "kde-connect"
+name = "kde-connect"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["kde-connect"]

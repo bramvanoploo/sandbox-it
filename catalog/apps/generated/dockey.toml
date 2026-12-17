@@ -1,0 +1,8 @@
+id = "dockey"
+name = "dockey"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dockey"]

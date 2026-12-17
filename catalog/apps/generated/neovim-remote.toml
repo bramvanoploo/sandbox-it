@@ -1,0 +1,8 @@
+id = "neovim-remote"
+name = "neovim-remote"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["neovim-remote"]

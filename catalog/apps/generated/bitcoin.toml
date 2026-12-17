@@ -1,0 +1,11 @@
+id = "bitcoin"
+name = "bitcoin"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bitcoin"]
+
+[defaults]
+note = "Bundles bitcoind daemon, bitcoin-cli and bitcoin-qt wallet GUI"

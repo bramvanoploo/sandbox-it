@@ -1,0 +1,8 @@
+id = "in-co-nandakumar-amsam"
+name = "Amsam"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["in.co.nandakumar.amsam"]

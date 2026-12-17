@@ -1,0 +1,8 @@
+id = "infocert-sign"
+name = "infocert-sign"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["infocert-sign"]

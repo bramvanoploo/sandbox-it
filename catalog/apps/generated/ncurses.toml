@@ -1,0 +1,11 @@
+id = "ncurses"
+name = "ncurses"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ncurses"]
+
+[defaults]
+note = "TUI library; ships terminfo/curses utilities"

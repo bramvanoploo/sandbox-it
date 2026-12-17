@@ -1,0 +1,11 @@
+id = "font-arbutus"
+name = "font-arbutus"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-arbutus"]
+
+[defaults]
+note = "Font package; no executable, installed into system font directory"

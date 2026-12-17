@@ -1,0 +1,8 @@
+id = "happy-coder"
+name = "happy-coder"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["happy-coder"]

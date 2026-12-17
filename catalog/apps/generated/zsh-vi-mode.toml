@@ -1,0 +1,11 @@
+id = "zsh-vi-mode"
+name = "zsh-vi-mode"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zsh-vi-mode"]
+
+[defaults]
+note = "Zsh plugin sourced from .zshrc."

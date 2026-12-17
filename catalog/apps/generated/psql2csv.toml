@@ -1,0 +1,8 @@
+id = "psql2csv"
+name = "psql2csv"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["psql2csv"]

@@ -1,0 +1,8 @@
+id = "qt-creator-dev"
+name = "qt-creator@dev"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qt-creator@dev"]

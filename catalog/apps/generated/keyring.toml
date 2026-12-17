@@ -1,0 +1,11 @@
+id = "keyring"
+name = "keyring"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["keyring"]
+
+[defaults]
+note = "Python library, not a standalone app; talks to the system keyring daemon."

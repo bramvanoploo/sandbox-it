@@ -1,0 +1,11 @@
+id = "libtrng"
+name = "libtrng"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libtrng"]
+
+[defaults]
+note = "Random number generator library; no GUI"

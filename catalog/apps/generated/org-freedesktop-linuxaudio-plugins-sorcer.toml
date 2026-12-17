@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-plugins-sorcer"
+name = "Sorcer"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.Sorcer"]
+
+[defaults]
+note = "LV2 wavetable synth plugin; loaded by an LV2 host"

@@ -1,0 +1,8 @@
+id = "snyk-cli"
+name = "snyk-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["snyk-cli"]

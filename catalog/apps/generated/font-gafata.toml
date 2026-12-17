@@ -1,0 +1,8 @@
+id = "font-gafata"
+name = "font-gafata"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-gafata"]

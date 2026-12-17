@@ -1,0 +1,11 @@
+id = "gtmess"
+name = "gtmess"
+category = "productivity-chat"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gtmess"]
+
+[defaults]
+note = "Console MSN client; MSN network support is largely deprecated"

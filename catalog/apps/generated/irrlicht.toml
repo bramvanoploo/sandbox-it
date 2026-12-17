@@ -1,0 +1,11 @@
+id = "irrlicht"
+name = "irrlicht"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["irrlicht"]
+
+[defaults]
+note = "C++ realtime 3D engine library"

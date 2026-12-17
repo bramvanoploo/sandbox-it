@@ -1,0 +1,11 @@
+id = "font-asap-sharp"
+name = "font-asap-sharp"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-asap-sharp"]
+
+[defaults]
+note = "Font files only; no executable"

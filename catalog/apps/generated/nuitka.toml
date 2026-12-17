@@ -1,0 +1,11 @@
+id = "nuitka"
+name = "nuitka"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nuitka"]
+
+[defaults]
+note = "Compiles Python to C/binaries; needs write access to build dirs"

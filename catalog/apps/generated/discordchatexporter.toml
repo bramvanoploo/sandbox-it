@@ -1,0 +1,11 @@
+id = "discordchatexporter"
+name = "discordchatexporter"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["discordchatexporter"]
+
+[defaults]
+note = "Exports Discord chat logs to a file."

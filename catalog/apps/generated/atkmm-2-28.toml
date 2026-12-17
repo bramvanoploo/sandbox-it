@@ -1,0 +1,11 @@
+id = "atkmm-2-28"
+name = "atkmm@2.28"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["atkmm@2.28"]
+
+[defaults]
+note = "Versioned C++ binding library, no standalone executable"

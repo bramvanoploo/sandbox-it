@@ -1,0 +1,11 @@
+id = "prosys-opc-ua-browser"
+name = "prosys-opc-ua-browser"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["prosys-opc-ua-browser"]
+
+[defaults]
+note = "OPC UA industrial data browser, not a web browser"

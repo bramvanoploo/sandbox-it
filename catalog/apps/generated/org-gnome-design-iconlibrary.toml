@@ -1,0 +1,11 @@
+id = "org-gnome-design-iconlibrary"
+name = "Icon Library"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.design.IconLibrary"]
+
+[defaults]
+note = "Symbolic icon asset library"

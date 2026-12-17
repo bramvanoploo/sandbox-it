@@ -1,0 +1,11 @@
+id = "icon-naming-utils"
+name = "icon-naming-utils"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["icon-naming-utils"]
+
+[defaults]
+note = "Shell/Perl scripts for desktop icon theme name mapping"

@@ -1,0 +1,8 @@
+id = "nitro-pdf-pro"
+name = "nitro-pdf-pro"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["nitro-pdf-pro"]

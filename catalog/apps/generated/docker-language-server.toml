@@ -1,0 +1,11 @@
+id = "docker-language-server"
+name = "docker-language-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["docker-language-server"]
+
+[defaults]
+note = "LSP server started by editors over stdio."

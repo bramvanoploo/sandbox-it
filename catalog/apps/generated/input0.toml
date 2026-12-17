@@ -1,0 +1,11 @@
+id = "input0"
+name = "input0"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["input0"]
+
+[defaults]
+note = "Voice dictation with AI transcription; needs microphone access"

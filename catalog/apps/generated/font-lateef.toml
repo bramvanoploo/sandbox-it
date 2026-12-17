@@ -1,0 +1,11 @@
+id = "font-lateef"
+name = "font-lateef"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-lateef"]
+
+[defaults]
+note = "Font cask; Arabic/Latin transitional serif typeface files."

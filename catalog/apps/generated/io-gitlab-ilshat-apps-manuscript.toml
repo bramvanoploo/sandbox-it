@@ -1,0 +1,8 @@
+id = "io-gitlab-ilshat-apps-manuscript"
+name = "Manuscript"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gitlab.ilshat_apps.manuscript"]

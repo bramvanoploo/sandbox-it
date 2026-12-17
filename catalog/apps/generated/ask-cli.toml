@@ -1,0 +1,11 @@
+id = "ask-cli"
+name = "ask-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ask-cli"]
+
+[defaults]
+note = "Alexa Skills Kit CLI; needs Amazon developer credentials"

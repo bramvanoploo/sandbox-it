@@ -1,0 +1,12 @@
+id = "font-the-girl-next-door"
+name = "font-the-girl-next-door"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-the-girl-next-door"]
+
+[defaults]
+working_dir = "~/Library/Fonts"
+note = "Font files installed to ~/Library/Fonts; no executable."

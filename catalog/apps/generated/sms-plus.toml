@@ -1,0 +1,8 @@
+id = "sms-plus"
+name = "sms-plus"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sms-plus"]

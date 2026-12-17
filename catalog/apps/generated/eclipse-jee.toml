@@ -1,0 +1,12 @@
+id = "eclipse-jee"
+name = "eclipse-jee"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["eclipse-jee"]
+
+[defaults]
+extra_allow_write = ["~/eclipse-workspace"]
+note = "Java EE IDE; needs writable workspace dir"

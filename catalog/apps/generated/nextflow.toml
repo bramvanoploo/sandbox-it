@@ -1,0 +1,12 @@
+id = "nextflow"
+name = "nextflow"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nextflow"]
+
+[defaults]
+extra_allow_write = ["~/.nextflow"]
+note = "Caches pipelines and work dirs under ~/.nextflow"

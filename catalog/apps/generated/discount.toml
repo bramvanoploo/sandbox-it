@@ -1,0 +1,11 @@
+id = "discount"
+name = "discount"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["discount"]
+
+[defaults]
+note = "Markdown parser with markdown CLI."

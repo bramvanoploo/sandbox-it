@@ -1,0 +1,11 @@
+id = "rip2"
+name = "rip2"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rip2"]
+
+[defaults]
+note = "Safer rm replacement; moves files to trash"

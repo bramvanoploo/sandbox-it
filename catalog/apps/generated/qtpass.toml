@@ -1,0 +1,12 @@
+id = "qtpass"
+name = "qtpass"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qtpass"]
+
+[defaults]
+extra_allow_write = ["~/.password-store"]
+note = "Stores passwords in ~/.password-store"

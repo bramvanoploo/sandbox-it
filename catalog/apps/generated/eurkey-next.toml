@@ -1,0 +1,11 @@
+id = "eurkey-next"
+name = "eurkey-next"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["eurkey-next"]
+
+[defaults]
+note = "Keyboard layout installer"

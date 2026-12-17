@@ -1,0 +1,11 @@
+id = "libaribcaption"
+name = "libaribcaption"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libaribcaption"]
+
+[defaults]
+note = "Shared caption decoding library; ships aribcaption CLI helper."

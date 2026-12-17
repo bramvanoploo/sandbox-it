@@ -1,0 +1,8 @@
+id = "git-flow"
+name = "git-flow"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-flow"]

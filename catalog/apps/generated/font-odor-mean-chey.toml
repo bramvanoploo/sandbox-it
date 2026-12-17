@@ -1,0 +1,11 @@
+id = "font-odor-mean-chey"
+name = "font-odor-mean-chey"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-odor-mean-chey"]
+
+[defaults]
+note = "Font cask; installs typeface files only"

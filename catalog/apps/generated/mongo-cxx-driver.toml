@@ -1,0 +1,11 @@
+id = "mongo-cxx-driver"
+name = "mongo-cxx-driver"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mongo-cxx-driver"]
+
+[defaults]
+note = "C++ client library; no standalone binary"

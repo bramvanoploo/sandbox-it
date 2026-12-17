@@ -1,0 +1,11 @@
+id = "luau"
+name = "luau"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["luau"]
+
+[defaults]
+note = "Embeddable Lua-derived scripting language; provides REPL and compiler CLI."

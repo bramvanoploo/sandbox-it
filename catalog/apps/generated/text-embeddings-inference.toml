@@ -1,0 +1,11 @@
+id = "text-embeddings-inference"
+name = "text-embeddings-inference"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["text-embeddings-inference"]
+
+[defaults]
+note = "Runs an HTTP embedding inference server; needs model cache write access."

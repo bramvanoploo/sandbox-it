@@ -1,0 +1,11 @@
+id = "font-yellowtail"
+name = "font-yellowtail"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-yellowtail"]
+
+[defaults]
+note = "Font package; no executable"

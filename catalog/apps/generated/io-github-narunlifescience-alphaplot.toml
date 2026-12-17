@@ -1,0 +1,11 @@
+id = "io-github-narunlifescience-alphaplot"
+name = "AlphaPlot"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.narunlifescience.AlphaPlot"]
+
+[defaults]
+note = "Scientific plotting/analysis GUI"

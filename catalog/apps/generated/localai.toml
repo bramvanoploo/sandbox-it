@@ -1,0 +1,12 @@
+id = "localai"
+name = "localai"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["localai"]
+
+[defaults]
+note = "OpenAI-compatible local LLM server daemon"
+extra_allow_write = ["~/.local/share/localai"]

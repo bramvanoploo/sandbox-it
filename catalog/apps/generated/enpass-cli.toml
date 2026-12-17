@@ -1,0 +1,11 @@
+id = "enpass-cli"
+name = "enpass-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["enpass-cli"]
+
+[defaults]
+note = "Command-line password manager client"

@@ -1,0 +1,8 @@
+id = "zoxide"
+name = "zoxide"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zoxide"]

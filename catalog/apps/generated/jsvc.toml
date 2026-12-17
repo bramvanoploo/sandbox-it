@@ -1,0 +1,11 @@
+id = "jsvc"
+name = "jsvc"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jsvc"]
+
+[defaults]
+note = "Launches Java apps as Unix daemons"

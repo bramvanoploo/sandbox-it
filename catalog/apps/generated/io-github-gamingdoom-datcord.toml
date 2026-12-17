@@ -1,0 +1,12 @@
+id = "io-github-gamingdoom-datcord"
+name = "Datcord"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.gamingdoom.Datcord"]
+
+[defaults]
+extra_allowed_domains = ["discord.com", "cdn.discordapp.com", "gateway.discord.gg"]
+note = "Discord client embedding Firefox"

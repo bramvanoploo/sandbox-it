@@ -1,0 +1,8 @@
+id = "qmmp"
+name = "qmmp"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qmmp"]

@@ -1,0 +1,11 @@
+id = "fftw"
+name = "fftw"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fftw"]
+
+[defaults]
+note = "Numerical library only; no standalone executable"

@@ -1,0 +1,11 @@
+id = "libreoffice-still"
+name = "libreoffice-still"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["libreoffice-still"]
+
+[defaults]
+extra_allow_write = ["/Applications/LibreOffice.app"]

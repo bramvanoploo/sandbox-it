@@ -1,0 +1,12 @@
+id = "com-borgbase-vorta"
+name = "Vorta"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.borgbase.Vorta"]
+
+[defaults]
+note = "GUI front-end for BorgBackup; scheduled backup jobs"
+extra_allow_write = ["~/.var/app/com.borgbase.Vorta"]

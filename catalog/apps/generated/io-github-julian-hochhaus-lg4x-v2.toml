@@ -1,0 +1,11 @@
+id = "io-github-julian-hochhaus-lg4x-v2"
+name = "LG4X-V2"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.julian_hochhaus.LG4X_V2"]
+
+[defaults]
+note = "XPS curve fitting analysis tool"

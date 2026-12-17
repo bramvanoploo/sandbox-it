@@ -1,0 +1,11 @@
+id = "rsyslog"
+name = "rsyslog"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rsyslog"]
+
+[defaults]
+note = "System log daemon; runs as service."

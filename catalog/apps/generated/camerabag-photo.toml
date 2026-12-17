@@ -1,0 +1,11 @@
+id = "camerabag-photo"
+name = "camerabag-photo"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["camerabag-photo"]
+
+[defaults]
+extra_allow_write = ["~/Pictures"]

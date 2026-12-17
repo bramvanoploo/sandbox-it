@@ -1,0 +1,11 @@
+id = "org-gnome-gnote"
+name = "Gnote"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.Gnote"]
+
+[defaults]
+note = "Stores notes in local Gnote data directory."

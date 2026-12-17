@@ -1,0 +1,11 @@
+id = "font-libre-barcode-39-text"
+name = "font-libre-barcode-39-text"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-libre-barcode-39-text"]
+
+[defaults]
+note = "Font cask: Code 39 barcode font with human-readable text"

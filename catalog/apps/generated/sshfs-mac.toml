@@ -1,0 +1,8 @@
+id = "sshfs-mac"
+name = "sshfs-mac"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sshfs-mac"]

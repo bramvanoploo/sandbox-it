@@ -1,0 +1,11 @@
+id = "tcpdump"
+name = "tcpdump"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tcpdump"]
+
+[defaults]
+note = "Needs raw socket capture privileges"

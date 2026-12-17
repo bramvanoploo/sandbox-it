@@ -1,0 +1,11 @@
+id = "metashape"
+name = "metashape"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["metashape"]
+
+[defaults]
+note = "Photogrammetry: images to 3D spatial data"

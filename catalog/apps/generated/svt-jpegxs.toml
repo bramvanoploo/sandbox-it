@@ -1,0 +1,8 @@
+id = "svt-jpegxs"
+name = "svt-jpegxs"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["svt-jpegxs"]

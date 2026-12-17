@@ -1,0 +1,8 @@
+id = "cc-cubocore-coregarage"
+name = "CoreGarage"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["cc.cubocore.CoreGarage"]

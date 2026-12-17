@@ -1,0 +1,8 @@
+id = "elgato-wave-link"
+name = "elgato-wave-link"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["elgato-wave-link"]

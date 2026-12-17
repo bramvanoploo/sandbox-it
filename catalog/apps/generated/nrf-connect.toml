@@ -1,0 +1,8 @@
+id = "nrf-connect"
+name = "nrf-connect"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["nrf-connect"]

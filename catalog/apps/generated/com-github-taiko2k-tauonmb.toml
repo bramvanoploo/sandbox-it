@@ -1,0 +1,12 @@
+id = "com-github-taiko2k-tauonmb"
+name = "Tauon"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.taiko2k.tauonmb"]
+
+[defaults]
+extra_allow_write = ["~/.config/Tauon"]
+note = "Music player"

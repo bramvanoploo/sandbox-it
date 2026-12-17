@@ -1,0 +1,12 @@
+id = "font-alan-sans"
+name = "font-alan-sans"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-alan-sans"]
+
+[defaults]
+extra_allow_write = ["/Library/Fonts", "~/Library/Fonts"]
+note = "Font cask: installs typeface files only"

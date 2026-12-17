@@ -1,0 +1,8 @@
+id = "gmic"
+name = "gmic"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gmic"]

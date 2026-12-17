@@ -1,0 +1,8 @@
+id = "sqlpro-studio"
+name = "sqlpro-studio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sqlpro-studio"]

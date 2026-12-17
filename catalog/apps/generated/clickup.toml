@@ -1,0 +1,11 @@
+id = "clickup"
+name = "clickup"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["clickup"]
+
+[defaults]
+extra_allowed_domains = ["clickup.com"]

@@ -1,0 +1,12 @@
+id = "font-lexend-giga"
+name = "font-lexend-giga"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-lexend-giga"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Variable font files installed to ~/Library/Fonts; no executable."

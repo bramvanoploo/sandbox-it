@@ -1,0 +1,11 @@
+id = "xapian"
+name = "xapian"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xapian"]
+
+[defaults]
+note = "C++ search library; no user-facing binary"

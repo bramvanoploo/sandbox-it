@@ -1,0 +1,11 @@
+id = "logstash"
+name = "logstash"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["logstash"]
+
+[defaults]
+note = "Long-running JVM event/log processing pipeline daemon"

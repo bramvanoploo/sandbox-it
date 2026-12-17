@@ -1,0 +1,11 @@
+id = "google-authenticator-libpam"
+name = "google-authenticator-libpam"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["google-authenticator-libpam"]
+
+[defaults]
+note = "PAM module for 2FA; no standalone GUI"

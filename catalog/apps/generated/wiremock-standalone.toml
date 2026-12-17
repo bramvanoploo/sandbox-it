@@ -1,0 +1,11 @@
+id = "wiremock-standalone"
+name = "wiremock-standalone"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wiremock-standalone"]
+
+[defaults]
+note = "Java JAR serving as an HTTP mock server"

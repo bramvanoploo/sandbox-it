@@ -1,0 +1,11 @@
+id = "libxmp"
+name = "libxmp"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxmp"]
+
+[defaults]
+note = "Module music playback library, no GUI/CLI front-end"

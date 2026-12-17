@@ -1,0 +1,8 @@
+id = "oh-my-posh"
+name = "oh-my-posh"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["oh-my-posh"]

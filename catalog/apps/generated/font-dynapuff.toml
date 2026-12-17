@@ -1,0 +1,11 @@
+id = "font-dynapuff"
+name = "font-dynapuff"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-dynapuff"]
+
+[defaults]
+note = "Variable font package; no executable app."

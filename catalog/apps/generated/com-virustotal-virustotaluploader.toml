@@ -1,0 +1,12 @@
+id = "com-virustotal-virustotaluploader"
+name = "VirusTotal Uploader"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.virustotal.VirusTotalUploader"]
+
+[defaults]
+extra_allowed_domains = ["virustotal.com", "www.virustotal.com"]
+note = "Uploads files to VirusTotal API"

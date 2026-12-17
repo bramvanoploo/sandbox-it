@@ -1,0 +1,11 @@
+id = "chaoskube"
+name = "chaoskube"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["chaoskube"]
+
+[defaults]
+note = "Runs continuously against a Kubernetes cluster"

@@ -1,0 +1,11 @@
+id = "lima-additional-guestagents"
+name = "lima-additional-guestagents"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lima-additional-guestagents"]
+
+[defaults]
+note = "Guest agent support files for Lima"

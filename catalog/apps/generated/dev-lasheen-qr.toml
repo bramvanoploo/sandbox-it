@@ -1,0 +1,8 @@
+id = "dev-lasheen-qr"
+name = "QR Scanner"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.lasheen.qr"]

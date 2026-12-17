@@ -1,0 +1,11 @@
+id = "redstore"
+name = "redstore"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["redstore"]
+
+[defaults]
+note = "RDF triplestore built on Redland"

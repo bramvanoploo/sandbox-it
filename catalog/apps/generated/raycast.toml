@@ -1,0 +1,8 @@
+id = "raycast"
+name = "raycast"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["raycast"]

@@ -1,0 +1,8 @@
+id = "org-freeciv-gtk4"
+name = "Freeciv gtk4 client"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freeciv.gtk4"]

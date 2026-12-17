@@ -1,0 +1,12 @@
+id = "ikea-availability-checker"
+name = "ikea-availability-checker"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ikea-availability-checker"]
+
+[defaults]
+extra_allowed_domains = ["www.ikea.com"]
+note = "Queries IKEA store/product availability over HTTPS."

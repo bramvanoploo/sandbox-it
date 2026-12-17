@@ -1,0 +1,11 @@
+id = "com-wakunguma-mukwa"
+name = "Mukwa"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.wakunguma.Mukwa"]
+
+[defaults]
+note = "Personal finance tracker; stores local database."

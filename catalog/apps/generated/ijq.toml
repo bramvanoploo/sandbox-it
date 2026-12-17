@@ -1,0 +1,8 @@
+id = "ijq"
+name = "ijq"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["ijq"]

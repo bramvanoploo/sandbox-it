@@ -1,0 +1,11 @@
+id = "wiiuse"
+name = "wiiuse"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wiiuse"]
+
+[defaults]
+note = "Library for Wii remote access; minimal user-facing binary"

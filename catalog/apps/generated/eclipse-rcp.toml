@@ -1,0 +1,12 @@
+id = "eclipse-rcp"
+name = "eclipse-rcp"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["eclipse-rcp"]
+
+[defaults]
+extra_allow_write = ["~/eclipse-workspace"]
+note = "RCP/RAP IDE; needs writable workspace dir"

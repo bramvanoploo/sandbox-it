@@ -1,0 +1,11 @@
+id = "libde265"
+name = "libde265"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libde265"]
+
+[defaults]
+note = "Open H.265/HEVC video codec library."

@@ -1,0 +1,11 @@
+id = "sparkle"
+name = "sparkle"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sparkle"]
+
+[defaults]
+note = "Update framework library, not a standalone end-user app"

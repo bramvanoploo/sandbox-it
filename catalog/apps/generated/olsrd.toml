@@ -1,0 +1,11 @@
+id = "olsrd"
+name = "olsrd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["olsrd"]
+
+[defaults]
+note = "Routing daemon; needs network access"

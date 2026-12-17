@@ -1,0 +1,11 @@
+id = "sdl3-net"
+name = "sdl3_net"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sdl3_net"]
+
+[defaults]
+note = "SDL networking library; no standalone binary"

@@ -1,0 +1,8 @@
+id = "postman-cli"
+name = "postman-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["postman-cli"]

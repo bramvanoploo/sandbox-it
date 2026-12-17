@@ -1,0 +1,8 @@
+id = "mistral-vibe"
+name = "mistral-vibe"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mistral-vibe"]

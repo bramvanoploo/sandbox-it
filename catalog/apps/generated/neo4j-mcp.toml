@@ -1,0 +1,11 @@
+id = "neo4j-mcp"
+name = "neo4j-mcp"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["neo4j-mcp"]
+
+[defaults]
+note = "MCP stdio server; needs Neo4j URI/credentials env"

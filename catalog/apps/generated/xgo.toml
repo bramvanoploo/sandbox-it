@@ -1,0 +1,11 @@
+id = "xgo"
+name = "xgo"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xgo"]
+
+[defaults]
+note = "AI-native programming language toolchain"

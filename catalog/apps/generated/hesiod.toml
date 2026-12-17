@@ -1,0 +1,11 @@
+id = "hesiod"
+name = "hesiod"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hesiod"]
+
+[defaults]
+note = "Name-lookup library over DNS; no standalone UI"

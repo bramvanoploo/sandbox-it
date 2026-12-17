@@ -1,0 +1,11 @@
+id = "vttest"
+name = "vttest"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["vttest"]
+
+[defaults]
+note = "Interactive terminal compatibility test"

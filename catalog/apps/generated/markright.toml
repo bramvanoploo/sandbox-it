@@ -1,0 +1,8 @@
+id = "markright"
+name = "markright"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["markright"]

@@ -1,0 +1,11 @@
+id = "font-plus-jakarta-sans"
+name = "font-plus-jakarta-sans"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-plus-jakarta-sans"]
+
+[defaults]
+note = "Font files installed system-wide; no executable"

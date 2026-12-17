@@ -1,0 +1,11 @@
+id = "flint"
+name = "flint"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["flint"]
+
+[defaults]
+note = "Number theory C library, no standalone UI."

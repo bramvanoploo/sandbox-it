@@ -1,0 +1,8 @@
+id = "dev-deimoshall-metamorphosis"
+name = "Metamorphosis"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.deimoshall.Metamorphosis"]

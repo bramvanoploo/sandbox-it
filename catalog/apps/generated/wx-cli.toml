@@ -1,0 +1,11 @@
+id = "wx-cli"
+name = "wx-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wx-cli"]
+
+[defaults]
+note = "Daemon-backed CLI; may require a long-running local service."

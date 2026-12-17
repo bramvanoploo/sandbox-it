@@ -1,0 +1,11 @@
+id = "io-gitlab-librewolf-community"
+name = "LibreWolf"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gitlab.librewolf-community"]
+
+[defaults]
+note = "Privacy-hardened Firefox fork"

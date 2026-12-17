@@ -1,0 +1,11 @@
+id = "font-montecarlo"
+name = "font-montecarlo"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-montecarlo"]
+
+[defaults]
+note = "Font-only cask; script typeface, no executable."

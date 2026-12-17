@@ -1,0 +1,11 @@
+id = "simple-obfs"
+name = "simple-obfs"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["simple-obfs"]
+
+[defaults]
+note = "Obfuscation plugin daemon for shadowsocks-libev."

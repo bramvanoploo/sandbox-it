@@ -1,0 +1,11 @@
+id = "io-github-am2r-community-developers-am2rlauncher"
+name = "AM2RLauncher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.am2r_community_developers.AM2RLauncher"]
+
+[defaults]
+note = "Launcher/front-end for AM2R updates and mods"

@@ -1,0 +1,8 @@
+id = "vespa-cli"
+name = "vespa-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vespa-cli"]

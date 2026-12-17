@@ -1,0 +1,8 @@
+id = "jbake"
+name = "jbake"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jbake"]

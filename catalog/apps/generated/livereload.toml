@@ -1,0 +1,11 @@
+id = "livereload"
+name = "livereload"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["livereload"]
+
+[defaults]
+note = "Local dev web server; binds localhost only"

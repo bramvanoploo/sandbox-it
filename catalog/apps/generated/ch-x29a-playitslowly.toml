@@ -1,0 +1,11 @@
+id = "ch-x29a-playitslowly"
+name = "Play it Slowly"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ch.x29a.playitslowly"]
+
+[defaults]
+note = "Time-stretching playback"

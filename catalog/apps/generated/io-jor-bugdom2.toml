@@ -1,0 +1,8 @@
+id = "io-jor-bugdom2"
+name = "Bugdom 2"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.jor.bugdom2"]

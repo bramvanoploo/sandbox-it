@@ -1,0 +1,11 @@
+id = "snakeviz"
+name = "snakeviz"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["snakeviz"]
+
+[defaults]
+note = "Launches local web viewer for profiler stats"

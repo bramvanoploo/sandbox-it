@@ -1,0 +1,11 @@
+id = "org-gnome-solanum"
+name = "Solanum"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.Solanum"]
+
+[defaults]
+note = "Work/break timer for GNOME"

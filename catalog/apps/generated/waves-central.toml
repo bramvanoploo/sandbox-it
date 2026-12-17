@@ -1,0 +1,11 @@
+id = "waves-central"
+name = "waves-central"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["waves-central"]
+
+[defaults]
+note = "Installer/licensing client for Waves audio plugins"

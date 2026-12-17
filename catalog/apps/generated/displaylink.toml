@@ -1,0 +1,11 @@
+id = "displaylink"
+name = "displaylink"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["displaylink"]
+
+[defaults]
+note = "Driver/system extension install; needs admin approval"

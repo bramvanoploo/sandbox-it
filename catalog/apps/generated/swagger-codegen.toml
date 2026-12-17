@@ -1,0 +1,11 @@
+id = "swagger-codegen"
+name = "swagger-codegen"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["swagger-codegen"]
+
+[defaults]
+note = "Generates clients/stubs from OpenAPI specs."

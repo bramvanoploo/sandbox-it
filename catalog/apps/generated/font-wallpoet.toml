@@ -1,0 +1,11 @@
+id = "font-wallpoet"
+name = "font-wallpoet"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-wallpoet"]
+
+[defaults]
+note = "Font cask: installs typeface files"

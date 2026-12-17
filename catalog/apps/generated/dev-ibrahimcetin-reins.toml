@@ -1,0 +1,8 @@
+id = "dev-ibrahimcetin-reins"
+name = "Reins: Chat for Ollama"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.ibrahimcetin.reins"]

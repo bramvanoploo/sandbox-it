@@ -1,0 +1,12 @@
+id = "ntopng"
+name = "ntopng"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ntopng"]
+
+[defaults]
+note = "Runs as daemon serving a web traffic UI"
+extra_allow_write = ["/var/lib/ntopng"]

@@ -1,0 +1,11 @@
+id = "aws-iam-authenticator"
+name = "aws-iam-authenticator"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aws-iam-authenticator"]
+
+[defaults]
+note = "Kubernetes exec credential plugin"

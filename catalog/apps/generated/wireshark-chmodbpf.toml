@@ -1,0 +1,11 @@
+id = "wireshark-chmodbpf"
+name = "wireshark-chmodbpf"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wireshark-chmodbpf"]
+
+[defaults]
+note = "Sets bpf device permissions for packet capture"

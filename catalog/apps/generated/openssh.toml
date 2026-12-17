@@ -1,0 +1,12 @@
+id = "openssh"
+name = "openssh"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openssh"]
+
+[defaults]
+extra_allow_write = ["~/.ssh"]
+note = "ssh/scp/sftp clients and sshd"

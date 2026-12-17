@@ -1,0 +1,8 @@
+id = "org-gyunaev-birdtray"
+name = "Birdtray"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gyunaev.Birdtray"]

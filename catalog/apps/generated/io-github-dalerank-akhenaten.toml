@@ -1,0 +1,11 @@
+id = "io-github-dalerank-akhenaten"
+name = "Akhenaten"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.dalerank.Akhenaten"]
+
+[defaults]
+note = "Open-source engine for Pharaoh; requires original game data files"

@@ -1,0 +1,12 @@
+id = "otterdog"
+name = "otterdog"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["otterdog"]
+
+[defaults]
+extra_allowed_domains = ["api.github.com", "github.com"]
+note = "Manages GitHub org settings via API; needs auth token."

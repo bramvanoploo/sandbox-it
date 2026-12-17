@@ -1,0 +1,12 @@
+id = "internxt-drive"
+name = "internxt-drive"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["internxt-drive"]
+
+[defaults]
+extra_allow_write = ["~/Internxt"]
+note = "Sync client runs continuously in background"

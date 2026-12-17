@@ -1,0 +1,8 @@
+id = "buildpulse-test-reporter"
+name = "buildpulse-test-reporter"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["buildpulse-test-reporter"]

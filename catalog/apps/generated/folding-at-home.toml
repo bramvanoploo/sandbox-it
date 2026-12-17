@@ -1,0 +1,11 @@
+id = "folding-at-home"
+name = "folding-at-home"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["folding-at-home"]
+
+[defaults]
+note = "FAHControl GUI for the Folding@home distributed compute client"

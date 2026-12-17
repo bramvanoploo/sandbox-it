@@ -1,0 +1,8 @@
+id = "dua-cli"
+name = "dua-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dua-cli"]

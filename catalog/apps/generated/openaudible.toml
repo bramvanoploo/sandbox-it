@@ -1,0 +1,11 @@
+id = "openaudible"
+name = "openaudible"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["openaudible"]
+
+[defaults]
+note = "Audiobook library manager"

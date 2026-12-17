@@ -1,0 +1,11 @@
+id = "microsoft-openjdk-25"
+name = "microsoft-openjdk@25"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["microsoft-openjdk@25"]
+
+[defaults]
+note = "JDK 25 runtime; java/javac CLI tools"

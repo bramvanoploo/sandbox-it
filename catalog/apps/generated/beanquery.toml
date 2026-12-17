@@ -1,0 +1,8 @@
+id = "beanquery"
+name = "beanquery"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["beanquery"]

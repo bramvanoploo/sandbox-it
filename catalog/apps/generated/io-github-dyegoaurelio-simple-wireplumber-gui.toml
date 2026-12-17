@@ -1,0 +1,11 @@
+id = "io-github-dyegoaurelio-simple-wireplumber-gui"
+name = "Simple Wireplumber GUI"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.dyegoaurelio.simple-wireplumber-gui"]
+
+[defaults]
+note = "GTK4 config GUI for PipeWire/WirePlumber"

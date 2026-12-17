@@ -1,0 +1,11 @@
+id = "com-clustta-clustta"
+name = "Clustta"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.clustta.clustta"]
+
+[defaults]
+note = "Version control for creative/VFX assets; needs access to project working dirs."

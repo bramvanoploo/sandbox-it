@@ -1,0 +1,8 @@
+id = "io-github-meypod-al-quran"
+name = "Al-Quran - Simple"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.meypod.al-quran"]

@@ -1,0 +1,11 @@
+id = "page-codeberg-jakobdev-jdappstreamedit"
+name = "jdAppStreamEdit"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.JakobDev.jdAppStreamEdit"]
+
+[defaults]
+note = "GUI editor for AppStream metadata files."

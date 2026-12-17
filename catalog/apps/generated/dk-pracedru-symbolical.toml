@@ -1,0 +1,8 @@
+id = "dk-pracedru-symbolical"
+name = "Symbolical"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dk.pracedru.Symbolical"]

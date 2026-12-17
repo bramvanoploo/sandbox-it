@@ -1,0 +1,11 @@
+id = "com-dhsdevelopments-climaxima"
+name = "Climaxima"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.dhsdevelopments.Climaxima"]
+
+[defaults]
+note = "GUI frontend for Maxima CAS"

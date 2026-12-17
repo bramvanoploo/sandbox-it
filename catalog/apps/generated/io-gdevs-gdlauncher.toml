@@ -1,0 +1,12 @@
+id = "io-gdevs-gdlauncher"
+name = "GDLauncher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gdevs.GDLauncher"]
+
+[defaults]
+extra_allow_write = ["~/.local/share/GDLauncher"]
+extra_allowed_domains = ["launcherengineered.com", "piston-meta.mojang.com", "libraries.minecraft.net"]

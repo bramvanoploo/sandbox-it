@@ -1,0 +1,8 @@
+id = "io-github-word-sys-word-sys-pdf-editor"
+name = "word-sys PDF Editor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.word_sys.word-sys-pdf-editor"]

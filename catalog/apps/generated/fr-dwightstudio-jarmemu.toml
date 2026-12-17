@@ -1,0 +1,11 @@
+id = "fr-dwightstudio-jarmemu"
+name = "JArmEmu"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["fr.dwightstudio.JArmEmu"]
+
+[defaults]
+note = "Educational ARMv7 simulator"

@@ -1,0 +1,11 @@
+id = "wally"
+name = "wally"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wally"]
+
+[defaults]
+note = "Roblox package manager; needs write access to project dir"

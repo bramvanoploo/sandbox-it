@@ -1,0 +1,11 @@
+id = "miniz"
+name = "miniz"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["miniz"]
+
+[defaults]
+note = "Library only; no standalone binary to run."

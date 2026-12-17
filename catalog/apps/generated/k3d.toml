@@ -1,0 +1,11 @@
+id = "k3d"
+name = "k3d"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["k3d"]
+
+[defaults]
+note = "Wraps Docker to run k3s clusters; needs Docker access."

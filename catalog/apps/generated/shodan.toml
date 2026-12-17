@@ -1,0 +1,12 @@
+id = "shodan"
+name = "shodan"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["shodan"]
+
+[defaults]
+extra_allowed_domains = ["api.shodan.io"]
+note = "Requires SHODAN_API_KEY."

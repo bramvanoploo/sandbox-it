@@ -1,0 +1,11 @@
+id = "net-sourceforge-mars-game"
+name = "M.A.R.S. - A ridiculous shooter"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sourceforge.mars-game"]
+
+[defaults]
+note = "2D space shooter game."

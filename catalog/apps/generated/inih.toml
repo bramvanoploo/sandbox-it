@@ -1,0 +1,11 @@
+id = "inih"
+name = "inih"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["inih"]
+
+[defaults]
+note = "C library, no standalone binary"

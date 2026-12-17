@@ -1,0 +1,8 @@
+id = "io-github-sxyazi-yazi"
+name = "Yazi"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.sxyazi.yazi"]

@@ -1,0 +1,11 @@
+id = "org-goldcoinproject-goldcoin-qt"
+name = "Goldcoin"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.goldcoinproject.goldcoin-qt"]
+
+[defaults]
+note = "Cryptocurrency wallet; requires outbound network access"

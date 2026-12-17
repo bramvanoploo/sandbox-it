@@ -1,0 +1,8 @@
+id = "couchbase-server-enterprise"
+name = "couchbase-server-enterprise"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["couchbase-server-enterprise"]

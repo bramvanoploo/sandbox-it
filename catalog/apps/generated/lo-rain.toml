@@ -1,0 +1,11 @@
+id = "lo-rain"
+name = "lo-rain"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["lo-rain"]
+
+[defaults]
+note = "Overlay visual effect app"

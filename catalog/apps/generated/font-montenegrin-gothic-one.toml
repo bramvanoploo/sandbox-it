@@ -1,0 +1,11 @@
+id = "font-montenegrin-gothic-one"
+name = "font-montenegrin-gothic-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-montenegrin-gothic-one"]
+
+[defaults]
+note = "Font-only cask; serif typeface, no executable."

@@ -1,0 +1,11 @@
+id = "criterion"
+name = "criterion"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["criterion"]
+
+[defaults]
+note = "C/C++ test library; no standalone binary"

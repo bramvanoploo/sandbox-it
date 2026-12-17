@@ -1,0 +1,8 @@
+id = "threat-dragon"
+name = "threat-dragon"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["threat-dragon"]

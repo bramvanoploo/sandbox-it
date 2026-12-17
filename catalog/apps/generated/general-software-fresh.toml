@@ -1,0 +1,8 @@
+id = "general-software-fresh"
+name = "general-software-fresh"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["general-software-fresh"]

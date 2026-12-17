@@ -1,0 +1,11 @@
+id = "font-roboto-mono-nerd-font"
+name = "font-roboto-mono-nerd-font"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-roboto-mono-nerd-font"]
+
+[defaults]
+note = "Nerd Font patched glyphs for terminals; installs to ~/Library/Fonts"

@@ -1,0 +1,11 @@
+id = "font-praise"
+name = "font-praise"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-praise"]
+
+[defaults]
+note = "Font package installed to system font directory"

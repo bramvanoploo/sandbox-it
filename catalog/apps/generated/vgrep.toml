@@ -1,0 +1,8 @@
+id = "vgrep"
+name = "vgrep"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["vgrep"]

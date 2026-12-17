@@ -1,0 +1,11 @@
+id = "org-kde-yakuake"
+name = "Yakuake"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.yakuake"]
+
+[defaults]
+note = "Drop-down terminal emulator (GUI front-end for shells)"

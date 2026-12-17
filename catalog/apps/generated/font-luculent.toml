@@ -1,0 +1,11 @@
+id = "font-luculent"
+name = "font-luculent"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-luculent"]
+
+[defaults]
+note = "Font cask: installs typeface files only, no executable"

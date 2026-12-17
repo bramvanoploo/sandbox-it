@@ -1,0 +1,11 @@
+id = "font-sriracha"
+name = "font-sriracha"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-sriracha"]
+
+[defaults]
+note = "Font cask; Thai/Latin typeface files only."

@@ -1,0 +1,11 @@
+id = "com-github-birros-webarchives"
+name = "WebArchives"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.birros.WebArchives"]
+
+[defaults]
+note = "Viewer for archived web pages."

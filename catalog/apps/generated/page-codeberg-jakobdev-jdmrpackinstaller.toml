@@ -1,0 +1,12 @@
+id = "page-codeberg-jakobdev-jdmrpackinstaller"
+name = "jdMrpackInstaller"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.JakobDev.jdMrpackInstaller"]
+
+[defaults]
+extra_allowed_domains = ["modrinth.com", "api.modrinth.com", "cdn.modrinth.com"]
+note = "Downloads and installs Modrinth modpacks."

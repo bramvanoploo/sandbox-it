@@ -1,0 +1,11 @@
+id = "rbenv-ctags"
+name = "rbenv-ctags"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rbenv-ctags"]
+
+[defaults]
+note = "rbenv plugin generating ctags for Ruby stdlibs"

@@ -1,0 +1,11 @@
+id = "lzo"
+name = "lzo"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lzo"]
+
+[defaults]
+note = "Compression library; no standalone CLI binary"

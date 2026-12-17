@@ -1,0 +1,11 @@
+id = "com-github-longsoft-uefitool"
+name = "UEFITool"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.LongSoft.UEFITool"]
+
+[defaults]
+note = "Qt GUI for inspecting/editing UEFI firmware images"

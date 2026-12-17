@@ -1,0 +1,8 @@
+id = "ebook2cw"
+name = "ebook2cw"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ebook2cw"]

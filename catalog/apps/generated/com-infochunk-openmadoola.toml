@@ -1,0 +1,8 @@
+id = "com-infochunk-openmadoola"
+name = "OpenMadoola"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.infochunk.OpenMadoola"]

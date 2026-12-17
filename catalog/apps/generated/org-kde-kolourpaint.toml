@@ -1,0 +1,11 @@
+id = "org-kde-kolourpaint"
+name = "KolourPaint"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.kolourpaint"]
+
+[defaults]
+note = "Simple raster paint/image editor; no creative categories for images, closest fit used."

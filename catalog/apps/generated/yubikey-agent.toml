@@ -1,0 +1,11 @@
+id = "yubikey-agent"
+name = "yubikey-agent"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["yubikey-agent"]
+
+[defaults]
+note = "Runs as a long-lived ssh-agent daemon"

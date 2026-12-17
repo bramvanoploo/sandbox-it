@@ -1,0 +1,8 @@
+id = "tabby"
+name = "tabby"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tabby"]

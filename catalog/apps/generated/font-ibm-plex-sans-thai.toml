@@ -1,0 +1,11 @@
+id = "font-ibm-plex-sans-thai"
+name = "font-ibm-plex-sans-thai"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-ibm-plex-sans-thai"]
+
+[defaults]
+note = "IBM Plex Sans Thai typeface installed to ~/Library/Fonts"

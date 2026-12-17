@@ -1,0 +1,8 @@
+id = "mscgen"
+name = "mscgen"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mscgen"]

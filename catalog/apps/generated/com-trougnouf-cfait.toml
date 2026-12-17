@@ -1,0 +1,8 @@
+id = "com-trougnouf-cfait"
+name = "Cfait"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.trougnouf.Cfait"]

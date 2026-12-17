@@ -1,0 +1,8 @@
+id = "org-gpxsee-gpxsee"
+name = "GPXSee"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gpxsee.GPXSee"]

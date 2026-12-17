@@ -1,0 +1,12 @@
+id = "jp-nonbili-noutube"
+name = "NouTube"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["jp.nonbili.noutube"]
+
+[defaults]
+extra_allowed_domains = ["youtube.com", "youtu.be", "googlevideo.com", "ytimg.com"]
+note = "YouTube/YouTube Music wrapper"

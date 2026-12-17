@@ -1,0 +1,11 @@
+id = "iptables"
+name = "iptables"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["iptables"]
+
+[defaults]
+note = "Modifies kernel netfilter rules; requires root."

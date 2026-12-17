@@ -1,0 +1,11 @@
+id = "lulu"
+name = "lulu"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["lulu"]
+
+[defaults]
+note = "Outgoing-connection firewall; needs network access to permit connections"

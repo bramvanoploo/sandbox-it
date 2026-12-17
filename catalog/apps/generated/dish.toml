@@ -1,0 +1,11 @@
+id = "dish"
+name = "dish"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dish"]
+
+[defaults]
+note = "Monitoring service checking socket connections."

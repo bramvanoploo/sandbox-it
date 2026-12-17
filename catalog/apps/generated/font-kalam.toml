@@ -1,0 +1,11 @@
+id = "font-kalam"
+name = "font-kalam"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-kalam"]
+
+[defaults]
+note = "Font package; no runtime needed"

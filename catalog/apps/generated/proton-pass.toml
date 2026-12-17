@@ -1,0 +1,11 @@
+id = "proton-pass"
+name = "proton-pass"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["proton-pass"]
+
+[defaults]
+note = "Password manager; stores credentials locally."

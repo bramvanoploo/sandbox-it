@@ -1,0 +1,11 @@
+id = "gdk-pixbuf"
+name = "gdk-pixbuf"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gdk-pixbuf"]
+
+[defaults]
+note = "Image loading library; ships helper utilities"

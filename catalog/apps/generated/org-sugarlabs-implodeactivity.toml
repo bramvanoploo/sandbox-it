@@ -1,0 +1,8 @@
+id = "org-sugarlabs-implodeactivity"
+name = "Implode"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.sugarlabs.ImplodeActivity"]

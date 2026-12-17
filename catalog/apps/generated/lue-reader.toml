@@ -1,0 +1,11 @@
+id = "lue-reader"
+name = "lue-reader"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["lue-reader"]
+
+[defaults]
+note = "Terminal eBook reader with TTS output."

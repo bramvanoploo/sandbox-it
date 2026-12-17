@@ -1,0 +1,11 @@
+id = "ldns"
+name = "ldns"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ldns"]
+
+[defaults]
+note = "DNS library plus CLI utilities (ldns-query, ldns-signzone)"

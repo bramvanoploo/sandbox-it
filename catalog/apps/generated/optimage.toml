@@ -1,0 +1,11 @@
+id = "optimage"
+name = "optimage"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["optimage"]
+
+[defaults]
+note = "GUI image optimisation helper"

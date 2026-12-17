@@ -1,0 +1,8 @@
+id = "onit-sidekick"
+name = "onit-sidekick"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["onit-sidekick"]

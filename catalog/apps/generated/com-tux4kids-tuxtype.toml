@@ -1,0 +1,8 @@
+id = "com-tux4kids-tuxtype"
+name = "Tux Typing"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.tux4kids.tuxtype"]

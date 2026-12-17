@@ -1,0 +1,11 @@
+id = "glm"
+name = "glm"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["glm"]
+
+[defaults]
+note = "Header-only math library for graphics."

@@ -1,0 +1,11 @@
+id = "cliphist"
+name = "cliphist"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cliphist"]
+
+[defaults]
+note = "Can run as a wl-paste watcher daemon."

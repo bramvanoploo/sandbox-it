@@ -1,0 +1,11 @@
+id = "libraqm"
+name = "libraqm"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libraqm"]
+
+[defaults]
+note = "Complex text layout library; no standalone UI"

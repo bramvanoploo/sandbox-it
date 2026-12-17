@@ -1,0 +1,8 @@
+id = "jprq"
+name = "jprq"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jprq"]

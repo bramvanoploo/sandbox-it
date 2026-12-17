@@ -1,0 +1,8 @@
+id = "app-tuneline-tuneline"
+name = "Tuneline"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.tuneline.Tuneline"]

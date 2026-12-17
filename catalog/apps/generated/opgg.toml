@@ -1,0 +1,12 @@
+id = "opgg"
+name = "opgg"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["opgg"]
+
+[defaults]
+extra_allowed_domains = ["op.gg"]
+note = "Wrapper for League of Legends stats site"

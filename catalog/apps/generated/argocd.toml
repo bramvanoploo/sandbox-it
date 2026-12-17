@@ -1,0 +1,8 @@
+id = "argocd"
+name = "argocd"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["argocd"]

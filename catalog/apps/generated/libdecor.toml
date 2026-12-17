@@ -1,0 +1,11 @@
+id = "libdecor"
+name = "libdecor"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libdecor"]
+
+[defaults]
+note = "Client-side decoration library for Wayland clients."

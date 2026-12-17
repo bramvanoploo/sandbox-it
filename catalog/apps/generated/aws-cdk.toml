@@ -1,0 +1,12 @@
+id = "aws-cdk"
+name = "aws-cdk"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aws-cdk"]
+
+[defaults]
+note = "Infrastructure-as-code CLI; needs AWS API access"
+extra_allowed_domains = ["*.amazonaws.com"]

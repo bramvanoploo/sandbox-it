@@ -1,0 +1,11 @@
+id = "libpinyin"
+name = "libpinyin"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libpinyin"]
+
+[defaults]
+note = "Shared library (pinyin), no standalone app"

@@ -1,0 +1,11 @@
+id = "sdl12-compat"
+name = "sdl12-compat"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sdl12-compat"]
+
+[defaults]
+note = "SDL 1.2 compat library, not a standalone app"

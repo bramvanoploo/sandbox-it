@@ -1,0 +1,11 @@
+id = "duo-unix"
+name = "duo_unix"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["duo_unix"]
+
+[defaults]
+note = "duact auth daemon for SSH 2FA"

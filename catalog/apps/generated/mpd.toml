@@ -1,0 +1,11 @@
+id = "mpd"
+name = "mpd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mpd"]
+
+[defaults]
+note = "Daemon; clients like mpc/mpdas connect over local socket"

@@ -1,0 +1,12 @@
+id = "ch-protonmail-protonmail-bridge"
+name = "Proton Mail Bridge"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ch.protonmail.protonmail-bridge"]
+
+[defaults]
+extra_allow_write = ["~/.config/ProtonMail"]
+note = "Runs as a background daemon bridging Proton Mail to local IMAP/SMTP"

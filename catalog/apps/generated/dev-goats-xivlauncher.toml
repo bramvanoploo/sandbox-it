@@ -1,0 +1,11 @@
+id = "dev-goats-xivlauncher"
+name = "XIVLauncher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.goats.xivlauncher"]
+
+[defaults]
+note = "Third-party game launcher"

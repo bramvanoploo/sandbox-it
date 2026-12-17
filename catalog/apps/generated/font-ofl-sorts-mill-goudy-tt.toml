@@ -1,0 +1,11 @@
+id = "font-ofl-sorts-mill-goudy-tt"
+name = "font-ofl-sorts-mill-goudy-tt"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-ofl-sorts-mill-goudy-tt"]
+
+[defaults]
+note = "Font cask; installs typeface files only"

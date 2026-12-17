@@ -1,0 +1,11 @@
+id = "antlr4-cpp-runtime"
+name = "antlr4-cpp-runtime"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["antlr4-cpp-runtime"]
+
+[defaults]
+note = "C++ runtime library; no standalone binary"

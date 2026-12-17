@@ -1,0 +1,8 @@
+id = "dev-bragefuglseth-fretboard"
+name = "Fretboard"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.bragefuglseth.Fretboard"]

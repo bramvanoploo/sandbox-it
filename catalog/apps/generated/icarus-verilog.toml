@@ -1,0 +1,8 @@
+id = "icarus-verilog"
+name = "icarus-verilog"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["icarus-verilog"]

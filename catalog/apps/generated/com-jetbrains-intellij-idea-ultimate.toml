@@ -1,0 +1,12 @@
+id = "com-jetbrains-intellij-idea-ultimate"
+name = "IntelliJ IDEA"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.jetbrains.IntelliJ-IDEA-Ultimate"]
+
+[defaults]
+extra_allow_write = ["~/.cache/JetBrains", "~/.local/share/JetBrains", "~/.config/JetBrains"]
+note = "IDE with bundled AI coding agents; needs cache/config writes"

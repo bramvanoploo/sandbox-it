@@ -1,0 +1,11 @@
+id = "soundcraft-cli"
+name = "soundcraft-cli"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["soundcraft-cli"]
+
+[defaults]
+note = "Headless CLI/MCP server for audio edit, convert, bounce"

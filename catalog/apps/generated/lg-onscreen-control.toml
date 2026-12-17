@@ -1,0 +1,8 @@
+id = "lg-onscreen-control"
+name = "lg-onscreen-control"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["lg-onscreen-control"]

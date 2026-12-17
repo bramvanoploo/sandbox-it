@@ -1,0 +1,8 @@
+id = "gource"
+name = "gource"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gource"]

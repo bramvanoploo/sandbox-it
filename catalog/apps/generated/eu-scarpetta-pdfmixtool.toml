@@ -1,0 +1,11 @@
+id = "eu-scarpetta-pdfmixtool"
+name = "PDF Mix Tool"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["eu.scarpetta.PDFMixTool"]
+
+[defaults]
+note = "GUI PDF merge/split/rotate tool"

@@ -1,0 +1,11 @@
+id = "metarename"
+name = "metarename"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["metarename"]
+
+[defaults]
+note = "Bulk file renamer with metadata tags"

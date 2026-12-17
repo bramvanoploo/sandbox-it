@@ -1,0 +1,11 @@
+id = "org-easycoding-tunedswitcher"
+name = "Tuned Switcher"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.easycoding.TunedSwitcher"]
+
+[defaults]
+note = "Frontend for tuned; needs system dbus/polkit"

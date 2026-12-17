@@ -1,0 +1,8 @@
+id = "network-doctor"
+name = "network-doctor"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["network-doctor"]

@@ -1,0 +1,8 @@
+id = "socialstream"
+name = "socialstream"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["socialstream"]

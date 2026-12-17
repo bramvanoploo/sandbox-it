@@ -1,0 +1,11 @@
+id = "grafana"
+name = "grafana"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["grafana"]
+
+[defaults]
+note = "Long-running server exposing a web dashboard."

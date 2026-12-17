@@ -1,0 +1,11 @@
+id = "xcb-util-keysyms"
+name = "xcb-util-keysyms"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xcb-util-keysyms"]
+
+[defaults]
+note = "X key constants and keycode conversion library"

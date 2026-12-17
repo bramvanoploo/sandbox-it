@@ -1,0 +1,11 @@
+id = "dblab"
+name = "dblab"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["dblab"]
+
+[defaults]
+note = "Terminal UI database client; needs access to DB files/DSNs."

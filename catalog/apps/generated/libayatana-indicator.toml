@@ -1,0 +1,11 @@
+id = "libayatana-indicator"
+name = "libayatana-indicator"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libayatana-indicator"]
+
+[defaults]
+note = "Shared library for indicator objects."

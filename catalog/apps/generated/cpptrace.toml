@@ -1,0 +1,11 @@
+id = "cpptrace"
+name = "cpptrace"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cpptrace"]
+
+[defaults]
+note = "C++ stacktrace library; no runnable binary"

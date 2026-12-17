@@ -1,0 +1,8 @@
+id = "pixcake"
+name = "pixcake"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pixcake"]

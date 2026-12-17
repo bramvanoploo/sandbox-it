@@ -1,0 +1,12 @@
+id = "kubo"
+name = "kubo"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kubo"]
+
+[defaults]
+note = "IPFS daemon; runs long-lived node with local API ports"
+extra_allow_write = ["~/.kubo"]

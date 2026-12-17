@@ -1,0 +1,11 @@
+id = "babeledit"
+name = "babeledit"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["babeledit"]
+
+[defaults]
+note = "GUI translation/localization file editor"

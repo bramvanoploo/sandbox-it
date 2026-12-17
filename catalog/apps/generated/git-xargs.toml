@@ -1,0 +1,12 @@
+id = "git-xargs"
+name = "git-xargs"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-xargs"]
+
+[defaults]
+extra_allowed_domains = ["api.github.com", "github.com"]
+note = "Batch operations via GitHub API"

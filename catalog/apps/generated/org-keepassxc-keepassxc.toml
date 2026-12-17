@@ -1,0 +1,11 @@
+id = "org-keepassxc-keepassxc"
+name = "KeePassXC"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.keepassxc.KeePassXC"]
+
+[defaults]
+note = "Password database stored in user config dir."

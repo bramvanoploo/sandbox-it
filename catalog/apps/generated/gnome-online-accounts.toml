@@ -1,0 +1,11 @@
+id = "gnome-online-accounts"
+name = "gnome-online-accounts"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gnome-online-accounts"]
+
+[defaults]
+note = "Runs goa-daemon for account SSO; network access to provider endpoints."

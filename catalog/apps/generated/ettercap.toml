@@ -1,0 +1,8 @@
+id = "ettercap"
+name = "ettercap"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["ettercap"]

@@ -1,0 +1,12 @@
+id = "s3-backer"
+name = "s3-backer"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["s3-backer"]
+
+[defaults]
+extra_allowed_domains = ["s3.amazonaws.com"]
+note = "FUSE mount daemon for a single S3-backed file"

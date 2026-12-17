@@ -1,0 +1,11 @@
+id = "sprocket"
+name = "sprocket"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sprocket"]
+
+[defaults]
+note = "WDL workflow engine; runs jobs locally or on a backend."

@@ -1,0 +1,11 @@
+id = "font-shippori-antique-b1"
+name = "font-shippori-antique-b1"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-shippori-antique-b1"]
+
+[defaults]
+note = "Font cask; installs typeface files system-wide"

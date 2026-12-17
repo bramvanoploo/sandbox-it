@@ -1,0 +1,12 @@
+id = "mint"
+name = "mint"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mint"]
+
+[defaults]
+extra_allow_write = ["~/.mint"]
+note = "Downloads and builds Swift packages; needs network."

@@ -1,0 +1,11 @@
+id = "libslirp"
+name = "libslirp"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libslirp"]
+
+[defaults]
+note = "User-mode TCP/IP emulation library"

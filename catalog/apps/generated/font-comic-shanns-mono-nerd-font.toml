@@ -1,0 +1,11 @@
+id = "font-comic-shanns-mono-nerd-font"
+name = "font-comic-shanns-mono-nerd-font"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-comic-shanns-mono-nerd-font"]
+
+[defaults]
+note = "Patched monospace font with Nerd Fonts icons; installs into system font directory."

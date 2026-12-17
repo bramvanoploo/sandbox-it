@@ -1,0 +1,8 @@
+id = "grap"
+name = "grap"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["grap"]

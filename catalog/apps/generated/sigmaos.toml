@@ -1,0 +1,8 @@
+id = "sigmaos"
+name = "sigmaos"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sigmaos"]

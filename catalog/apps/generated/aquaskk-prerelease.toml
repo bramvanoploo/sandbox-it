@@ -1,0 +1,11 @@
+id = "aquaskk-prerelease"
+name = "aquaskk@prerelease"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["aquaskk@prerelease"]
+
+[defaults]
+note = "Japanese input method (IME), prerelease build"

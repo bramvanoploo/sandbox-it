@@ -1,0 +1,11 @@
+id = "page-codeberg-petsoi-coronet"
+name = "Coronet"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.petsoi.coronet"]
+
+[defaults]
+note = "Crown logic puzzle game"

@@ -1,0 +1,11 @@
+id = "org-kde-koko"
+name = "Koko"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.koko"]
+
+[defaults]
+note = "Image gallery viewer"

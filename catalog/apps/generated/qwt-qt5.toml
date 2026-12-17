@@ -1,0 +1,11 @@
+id = "qwt-qt5"
+name = "qwt-qt5"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qwt-qt5"]
+
+[defaults]
+note = "Qt5 widgets library for technical apps; no standalone app"

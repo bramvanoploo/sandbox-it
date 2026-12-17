@@ -1,0 +1,8 @@
+id = "pencil2d"
+name = "pencil2d"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pencil2d"]

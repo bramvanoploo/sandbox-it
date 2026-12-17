@@ -1,0 +1,8 @@
+id = "com-github-gmg137-netease-cloud-music-gtk"
+name = "NetEase Cloud Music Gtk4"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.gmg137.netease-cloud-music-gtk"]

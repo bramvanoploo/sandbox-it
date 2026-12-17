@@ -1,0 +1,11 @@
+id = "org-videolan-vlc-plugin-pause-click"
+name = "Pause Click plugin for VLC"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.videolan.VLC.Plugin.pause_click"]
+
+[defaults]
+note = "VLC plugin module, not a standalone application"

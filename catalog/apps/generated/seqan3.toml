@@ -1,0 +1,11 @@
+id = "seqan3"
+name = "seqan3"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["seqan3"]
+
+[defaults]
+note = "C++ header-only library for sequence analysis; no standalone binary"

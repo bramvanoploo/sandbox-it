@@ -1,0 +1,11 @@
+id = "lume"
+name = "lume"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lume"]
+
+[defaults]
+note = "Manages Apple Silicon VMs; requires macOS virtualization support."

@@ -1,0 +1,11 @@
+id = "fluent-bit"
+name = "fluent-bit"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fluent-bit"]
+
+[defaults]
+note = "Runs as a log/metrics processing daemon"

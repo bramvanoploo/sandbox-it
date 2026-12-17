@@ -1,0 +1,11 @@
+id = "media-control"
+name = "media-control"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["media-control"]
+
+[defaults]
+note = "Command-line media playback control"

@@ -1,0 +1,8 @@
+id = "com-github-rogercrocker-badabib"
+name = "Bada Bib!"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.rogercrocker.badabib"]

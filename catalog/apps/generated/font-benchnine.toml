@@ -1,0 +1,11 @@
+id = "font-benchnine"
+name = "font-benchnine"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-benchnine"]
+
+[defaults]
+note = "Font package; no executable UI"

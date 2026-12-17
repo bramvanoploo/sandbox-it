@@ -1,0 +1,8 @@
+id = "com-github-johnfactotum-foliate"
+name = "Foliate"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.johnfactotum.Foliate"]

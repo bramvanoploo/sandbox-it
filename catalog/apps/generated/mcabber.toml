@@ -1,0 +1,11 @@
+id = "mcabber"
+name = "mcabber"
+category = "productivity-chat"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["mcabber"]
+
+[defaults]
+note = "Console XMPP/Jabber client; needs outbound XMPP access"

@@ -1,0 +1,8 @@
+id = "systems-tranquil-map"
+name = "Map"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["systems.tranquil.Map"]

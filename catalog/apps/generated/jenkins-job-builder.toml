@@ -1,0 +1,8 @@
+id = "jenkins-job-builder"
+name = "jenkins-job-builder"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jenkins-job-builder"]

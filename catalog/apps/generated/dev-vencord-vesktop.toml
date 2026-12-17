@@ -1,0 +1,12 @@
+id = "dev-vencord-vesktop"
+name = "Vesktop"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.vencord.Vesktop"]
+
+[defaults]
+extra_allowed_domains = ["discord.com", "discord.gg", "discordapp.net", "media.discordapp.net"]
+note = "Discord client with Vencord plugins."

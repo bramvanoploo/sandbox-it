@@ -1,0 +1,11 @@
+id = "pumba"
+name = "pumba"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pumba"]
+
+[defaults]
+note = "Requires Docker daemon access"

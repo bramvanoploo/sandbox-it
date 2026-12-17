@@ -1,0 +1,8 @@
+id = "dev-tchx84-gameeky-thematicpack-freedomvalley"
+name = "Freedom Valley"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.tchx84.Gameeky.ThematicPack.FreedomValley"]

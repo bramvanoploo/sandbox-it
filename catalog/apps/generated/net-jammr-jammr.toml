@@ -1,0 +1,11 @@
+id = "net-jammr-jammr"
+name = "jammr client"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.jammr.jammr"]
+
+[defaults]
+note = "Real-time network jam session client; needs outbound audio/network access"

@@ -1,0 +1,11 @@
+id = "orcania"
+name = "orcania"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["orcania"]
+
+[defaults]
+note = "C utility library, no GUI"

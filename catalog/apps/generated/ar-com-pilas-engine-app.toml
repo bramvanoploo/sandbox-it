@@ -1,0 +1,11 @@
+id = "ar-com-pilas-engine-app"
+name = "Pilas Engine"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ar.com.pilas_engine.App"]
+
+[defaults]
+note = "Visual game-building tool"

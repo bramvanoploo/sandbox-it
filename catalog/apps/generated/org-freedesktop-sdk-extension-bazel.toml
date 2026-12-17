@@ -1,0 +1,11 @@
+id = "org-freedesktop-sdk-extension-bazel"
+name = "Bazel"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.bazel"]
+
+[defaults]
+note = "Build system invoked from terminal"

@@ -1,0 +1,8 @@
+id = "rocks-n-diamonds"
+name = "rocks-n-diamonds"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["rocks-n-diamonds"]

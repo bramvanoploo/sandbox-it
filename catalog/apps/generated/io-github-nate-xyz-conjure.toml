@@ -1,0 +1,12 @@
+id = "io-github-nate-xyz-conjure"
+name = "Conjure"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.nate_xyz.Conjure"]
+
+[defaults]
+extra_allow_write = ["~/Pictures"]
+note = "Image transformation tool."

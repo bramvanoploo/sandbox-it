@@ -1,0 +1,8 @@
+id = "otel-cli"
+name = "otel-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["otel-cli"]

@@ -1,0 +1,11 @@
+id = "font-kotta-one"
+name = "font-kotta-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-kotta-one"]
+
+[defaults]
+note = "Font cask; serif typeface files"

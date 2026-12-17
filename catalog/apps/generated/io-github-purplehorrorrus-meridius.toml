@@ -1,0 +1,11 @@
+id = "io-github-purplehorrorrus-meridius"
+name = "Meridius"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.purplehorrorrus.Meridius"]
+
+[defaults]
+note = "vk.ru music streaming player"

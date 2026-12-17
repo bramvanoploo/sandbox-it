@@ -1,0 +1,11 @@
+id = "ceres-solver"
+name = "ceres-solver"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ceres-solver"]
+
+[defaults]
+note = "C++ nonlinear optimization library."

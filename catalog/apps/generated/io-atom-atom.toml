@@ -1,0 +1,8 @@
+id = "io-atom-atom"
+name = "Atom"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.atom.Atom"]

@@ -1,0 +1,8 @@
+id = "io-github-robertbeckebans-rbdoom-3-bfg"
+name = "RBDOOM-3-BFG"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.RobertBeckebans.RBDOOM-3-BFG"]

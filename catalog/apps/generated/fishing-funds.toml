@@ -1,0 +1,8 @@
+id = "fishing-funds"
+name = "fishing-funds"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["fishing-funds"]

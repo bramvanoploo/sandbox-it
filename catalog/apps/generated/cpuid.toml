@@ -1,0 +1,11 @@
+id = "cpuid"
+name = "cpuid"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cpuid"]
+
+[defaults]
+note = "Go CPUID library; no runnable binary"

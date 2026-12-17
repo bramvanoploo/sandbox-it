@@ -1,0 +1,12 @@
+id = "font-k2d"
+name = "font-k2d"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-k2d"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts", "/Library/Fonts"]
+note = "Font files installed to user/system font directories."

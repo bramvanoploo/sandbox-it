@@ -1,0 +1,11 @@
+id = "elmedia-player"
+name = "elmedia-player"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["elmedia-player"]
+
+[defaults]
+note = "Media playback, not editing"

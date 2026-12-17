@@ -1,0 +1,11 @@
+id = "font-alfa-slab-one"
+name = "font-alfa-slab-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-alfa-slab-one"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable app."

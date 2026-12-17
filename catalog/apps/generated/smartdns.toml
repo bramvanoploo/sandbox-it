@@ -1,0 +1,11 @@
+id = "smartdns"
+name = "smartdns"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["smartdns"]
+
+[defaults]
+note = "Runs as local DNS daemon on port 53"

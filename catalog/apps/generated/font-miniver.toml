@@ -1,0 +1,12 @@
+id = "font-miniver"
+name = "font-miniver"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-miniver"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Typeface cask; installs font files only."

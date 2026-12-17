@@ -1,0 +1,11 @@
+id = "v8"
+name = "v8"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["v8"]
+
+[defaults]
+note = "JavaScript engine library/d8 shell"

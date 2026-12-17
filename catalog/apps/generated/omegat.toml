@@ -1,0 +1,11 @@
+id = "omegat"
+name = "omegat"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["omegat"]
+
+[defaults]
+note = "Java-based translation memory (CAT) tool"

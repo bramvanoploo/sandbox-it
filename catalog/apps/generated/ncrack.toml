@@ -1,0 +1,11 @@
+id = "ncrack"
+name = "ncrack"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ncrack"]
+
+[defaults]
+note = "Network auth cracking tool; requires network access"

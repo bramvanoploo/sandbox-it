@@ -1,0 +1,12 @@
+id = "org-tribler-tribler"
+name = "Tribler"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.tribler.Tribler"]
+
+[defaults]
+note = "P2P/Bittorrent client"
+extra_allowed_domains = ["tribler.org"]

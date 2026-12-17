@@ -1,0 +1,11 @@
+id = "io-github-alamahant-selene"
+name = "Selene"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.alamahant.Selene"]
+
+[defaults]
+note = "Tor hidden-service p2p chat and file sharing"

@@ -1,0 +1,11 @@
+id = "async-simple"
+name = "async_simple"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["async_simple"]
+
+[defaults]
+note = "Header-only C++ async library; no executable, headers installed for build use."

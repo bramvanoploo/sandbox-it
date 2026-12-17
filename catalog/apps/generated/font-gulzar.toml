@@ -1,0 +1,11 @@
+id = "font-gulzar"
+name = "font-gulzar"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-gulzar"]
+
+[defaults]
+note = "Font cask: installs typeface files only, no executable."

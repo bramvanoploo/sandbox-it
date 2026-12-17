@@ -1,0 +1,12 @@
+id = "font-amethysta"
+name = "font-amethysta"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-amethysta"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Typeface installed into user font directory."

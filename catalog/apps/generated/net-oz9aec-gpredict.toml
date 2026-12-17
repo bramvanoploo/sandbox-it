@@ -1,0 +1,11 @@
+id = "net-oz9aec-gpredict"
+name = "Gpredict"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.oz9aec.Gpredict"]
+
+[defaults]
+note = "Satellite tracking and orbit prediction"

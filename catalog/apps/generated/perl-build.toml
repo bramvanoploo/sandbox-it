@@ -1,0 +1,11 @@
+id = "perl-build"
+name = "perl-build"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["perl-build"]
+
+[defaults]
+note = "Build helper CLI for Perl distributions."

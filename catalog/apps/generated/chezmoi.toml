@@ -1,0 +1,12 @@
+id = "chezmoi"
+name = "chezmoi"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["chezmoi"]
+
+[defaults]
+extra_allow_write = ["~/.local/share/chezmoi", "~/.config/chezmoi"]
+note = "Dotfiles manager"

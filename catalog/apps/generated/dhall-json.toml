@@ -1,0 +1,11 @@
+id = "dhall-json"
+name = "dhall-json"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dhall-json"]
+
+[defaults]
+note = "Compiles Dhall to JSON and YAML"

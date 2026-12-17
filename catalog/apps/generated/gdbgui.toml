@@ -1,0 +1,11 @@
+id = "gdbgui"
+name = "gdbgui"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gdbgui"]
+
+[defaults]
+note = "Browser-based gdb frontend; serves a local web UI"

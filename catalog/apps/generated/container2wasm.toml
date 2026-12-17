@@ -1,0 +1,8 @@
+id = "container2wasm"
+name = "container2wasm"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["container2wasm"]

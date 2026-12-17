@@ -1,0 +1,11 @@
+id = "riemann-client"
+name = "riemann-client"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["riemann-client"]
+
+[defaults]
+note = "C client library; little to no standalone executable"

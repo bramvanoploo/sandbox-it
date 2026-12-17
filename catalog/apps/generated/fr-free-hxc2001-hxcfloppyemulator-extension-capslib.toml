@@ -1,0 +1,11 @@
+id = "fr-free-hxc2001-hxcfloppyemulator-extension-capslib"
+name = "capslib plugin"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["fr.free.hxc2001.HxCFloppyEmulator.Extension.capslib"]
+
+[defaults]
+note = "Plugin adding IPF image support to hxc2001 floppy emulator."

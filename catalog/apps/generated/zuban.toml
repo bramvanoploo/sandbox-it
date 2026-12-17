@@ -1,0 +1,11 @@
+id = "zuban"
+name = "zuban"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zuban"]
+
+[defaults]
+note = "Language server / type checker, runs over stdio"

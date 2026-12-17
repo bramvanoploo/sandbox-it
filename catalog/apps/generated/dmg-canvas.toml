@@ -1,0 +1,8 @@
+id = "dmg-canvas"
+name = "dmg-canvas"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dmg-canvas"]

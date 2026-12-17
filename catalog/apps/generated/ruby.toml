@@ -1,0 +1,12 @@
+id = "ruby"
+name = "ruby"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ruby"]
+
+[defaults]
+extra_allow_write = ["~/.gem"]
+note = "Ruby interpreter"

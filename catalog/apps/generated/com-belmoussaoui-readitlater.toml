@@ -1,0 +1,12 @@
+id = "com-belmoussaoui-readitlater"
+name = "Read It Later"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.belmoussaoui.ReadItLater"]
+
+[defaults]
+extra_allowed_domains = ["getpocket.com", "readitlater.com", "pocket.co"]
+note = "Pocket/read-later client"

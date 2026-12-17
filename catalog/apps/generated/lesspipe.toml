@@ -1,0 +1,8 @@
+id = "lesspipe"
+name = "lesspipe"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lesspipe"]

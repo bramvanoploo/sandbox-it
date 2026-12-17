@@ -1,0 +1,11 @@
+id = "policy-sentry"
+name = "policy_sentry"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["policy_sentry"]
+
+[defaults]
+note = "Generates least-privilege AWS IAM policies"

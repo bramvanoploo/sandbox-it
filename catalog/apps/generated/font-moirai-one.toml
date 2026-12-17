@@ -1,0 +1,11 @@
+id = "font-moirai-one"
+name = "font-moirai-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-moirai-one"]
+
+[defaults]
+note = "Font-only cask; no executable binary."

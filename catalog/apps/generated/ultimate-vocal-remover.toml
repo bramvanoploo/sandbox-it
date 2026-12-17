@@ -1,0 +1,8 @@
+id = "ultimate-vocal-remover"
+name = "ultimate-vocal-remover"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ultimate-vocal-remover"]

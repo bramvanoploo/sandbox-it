@@ -1,0 +1,11 @@
+id = "scm-manager"
+name = "scm-manager"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["scm-manager"]
+
+[defaults]
+note = "Runs as a web server exposing SCM repos over HTTP"

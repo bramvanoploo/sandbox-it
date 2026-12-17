@@ -1,0 +1,8 @@
+id = "cfr-decompiler"
+name = "cfr-decompiler"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cfr-decompiler"]

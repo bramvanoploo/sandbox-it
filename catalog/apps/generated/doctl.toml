@@ -1,0 +1,11 @@
+id = "doctl"
+name = "doctl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["doctl"]
+
+[defaults]
+extra_allowed_domains = ["api.digitalocean.com"]

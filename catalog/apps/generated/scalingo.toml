@@ -1,0 +1,11 @@
+id = "scalingo"
+name = "scalingo"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["scalingo"]
+
+[defaults]
+extra_allowed_domains = ["scalingo.com", "api.scalingo.com"]

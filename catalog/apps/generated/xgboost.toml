@@ -1,0 +1,11 @@
+id = "xgboost"
+name = "xgboost"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xgboost"]
+
+[defaults]
+note = "Gradient boosting library"

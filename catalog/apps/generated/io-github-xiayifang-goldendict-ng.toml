@@ -1,0 +1,11 @@
+id = "io-github-xiayifang-goldendict-ng"
+name = "goldendict_ng"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.xiayifang.goldendict_ng"]
+
+[defaults]
+note = "Dictionary lookup helper"

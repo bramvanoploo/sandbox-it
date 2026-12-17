@@ -1,0 +1,11 @@
+id = "rmrfrs"
+name = "rmrfrs"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rmrfrs"]
+
+[defaults]
+note = "Filesystem cleaning tool"

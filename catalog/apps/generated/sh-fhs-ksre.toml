@@ -1,0 +1,8 @@
+id = "sh-fhs-ksre"
+name = "Katawa Shoujo: Re-Engineered"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["sh.fhs.ksre"]

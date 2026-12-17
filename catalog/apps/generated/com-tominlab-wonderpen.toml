@@ -1,0 +1,8 @@
+id = "com-tominlab-wonderpen"
+name = "WonderPen"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.tominlab.wonderpen"]

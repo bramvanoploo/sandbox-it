@@ -1,0 +1,8 @@
+id = "sqlpro-for-mssql"
+name = "sqlpro-for-mssql"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sqlpro-for-mssql"]

@@ -1,0 +1,11 @@
+id = "qcli"
+name = "qcli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qcli"]
+
+[defaults]
+note = "AV quality metrics reporting CLI"

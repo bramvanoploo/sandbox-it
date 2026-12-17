@@ -1,0 +1,11 @@
+id = "org-gimp-gimp-plugin-fourier"
+name = "Fourier"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gimp.GIMP.Plugin.Fourier"]
+
+[defaults]
+note = "GIMP plugin; requires GIMP host"

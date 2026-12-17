@@ -1,0 +1,12 @@
+id = "font-new-york"
+name = "font-new-york"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-new-york"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask: system serif typeface"

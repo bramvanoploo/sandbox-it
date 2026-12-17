@@ -1,0 +1,11 @@
+id = "onnxruntime"
+name = "onnxruntime"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["onnxruntime"]
+
+[defaults]
+note = "ML inference runtime library"

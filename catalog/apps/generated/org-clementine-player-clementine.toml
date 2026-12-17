@@ -1,0 +1,8 @@
+id = "org-clementine-player-clementine"
+name = "Clementine"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.clementine_player.Clementine"]

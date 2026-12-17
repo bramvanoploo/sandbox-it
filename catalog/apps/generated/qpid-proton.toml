@@ -1,0 +1,11 @@
+id = "qpid-proton"
+name = "qpid-proton"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qpid-proton"]
+
+[defaults]
+note = "AMQP 1.0 messaging library; no standalone GUI"

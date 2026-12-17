@@ -1,0 +1,12 @@
+id = "font-be-vietnam-pro"
+name = "font-be-vietnam-pro"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-be-vietnam-pro"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs typeface files only, no executable."

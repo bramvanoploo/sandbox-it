@@ -1,0 +1,8 @@
+id = "bartender"
+name = "bartender"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bartender"]

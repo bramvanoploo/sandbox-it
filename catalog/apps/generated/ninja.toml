@@ -1,0 +1,8 @@
+id = "ninja"
+name = "ninja"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ninja"]

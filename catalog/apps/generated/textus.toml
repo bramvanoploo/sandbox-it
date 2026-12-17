@@ -1,0 +1,8 @@
+id = "textus"
+name = "textus"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["textus"]

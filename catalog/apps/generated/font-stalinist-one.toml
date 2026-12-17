@@ -1,0 +1,11 @@
+id = "font-stalinist-one"
+name = "font-stalinist-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-stalinist-one"]
+
+[defaults]
+note = "Font cask; Latin/Cyrillic typeface files only."

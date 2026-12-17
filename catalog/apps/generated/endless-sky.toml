@@ -1,0 +1,8 @@
+id = "endless-sky"
+name = "endless-sky"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["endless-sky"]

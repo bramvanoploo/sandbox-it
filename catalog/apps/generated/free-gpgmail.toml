@@ -1,0 +1,11 @@
+id = "free-gpgmail"
+name = "free-gpgmail"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["free-gpgmail"]
+
+[defaults]
+note = "Apple Mail plugin; requires Mail and GnuPG installed"

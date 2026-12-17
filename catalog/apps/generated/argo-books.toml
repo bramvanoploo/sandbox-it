@@ -1,0 +1,8 @@
+id = "argo-books"
+name = "argo-books"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["argo-books"]

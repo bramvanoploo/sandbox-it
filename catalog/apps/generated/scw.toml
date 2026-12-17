@@ -1,0 +1,12 @@
+id = "scw"
+name = "scw"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["scw"]
+
+[defaults]
+extra_allowed_domains = ["api.scaleway.com", "scaleway.com"]
+note = "Needs Scaleway API credentials"

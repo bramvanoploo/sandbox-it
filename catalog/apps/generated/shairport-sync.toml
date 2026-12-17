@@ -1,0 +1,11 @@
+id = "shairport-sync"
+name = "shairport-sync"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["shairport-sync"]
+
+[defaults]
+note = "AirPlay audio receiver daemon; needs mDNS/UDP access."

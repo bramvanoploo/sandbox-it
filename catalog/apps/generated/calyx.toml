@@ -1,0 +1,11 @@
+id = "calyx"
+name = "calyx"
+category = "ai-agent"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["calyx"]
+
+[defaults]
+note = "Terminal UI that supervises coding agents; needs workspace write access."

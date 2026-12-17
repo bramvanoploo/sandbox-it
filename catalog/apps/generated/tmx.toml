@@ -1,0 +1,11 @@
+id = "tmx"
+name = "tmx"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tmx"]
+
+[defaults]
+note = "C library for tiled maps; no interactive UI"

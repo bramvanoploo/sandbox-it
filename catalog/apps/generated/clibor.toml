@@ -1,0 +1,11 @@
+id = "clibor"
+name = "clibor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["clibor"]
+
+[defaults]
+note = "Clipboard manager"

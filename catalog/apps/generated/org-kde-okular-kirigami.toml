@@ -1,0 +1,11 @@
+id = "org-kde-okular-kirigami"
+name = "Okular Mobile"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.okular.kirigami"]
+
+[defaults]
+note = "Document viewer (Okular) for mobile/Kirigami"

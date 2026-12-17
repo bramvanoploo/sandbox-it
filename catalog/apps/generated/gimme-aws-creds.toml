@@ -1,0 +1,11 @@
+id = "gimme-aws-creds"
+name = "gimme-aws-creds"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gimme-aws-creds"]
+
+[defaults]
+note = "Needs Okta login; caches AWS creds locally"

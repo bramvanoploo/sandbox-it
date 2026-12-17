@@ -1,0 +1,11 @@
+id = "xh"
+name = "xh"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xh"]
+
+[defaults]
+note = "HTTP client CLI"

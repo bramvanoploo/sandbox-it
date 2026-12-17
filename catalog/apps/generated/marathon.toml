@@ -1,0 +1,11 @@
+id = "marathon"
+name = "marathon"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["marathon"]
+
+[defaults]
+note = "Game"

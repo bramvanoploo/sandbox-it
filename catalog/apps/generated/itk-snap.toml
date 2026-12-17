@@ -1,0 +1,11 @@
+id = "itk-snap"
+name = "itk-snap"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["itk-snap"]
+
+[defaults]
+note = "3D medical image segmentation tool"

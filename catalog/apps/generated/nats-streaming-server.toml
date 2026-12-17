@@ -1,0 +1,11 @@
+id = "nats-streaming-server"
+name = "nats-streaming-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nats-streaming-server"]
+
+[defaults]
+note = "Messaging server daemon; run with explicit config/store dir."

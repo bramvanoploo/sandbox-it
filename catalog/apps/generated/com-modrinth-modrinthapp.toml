@@ -1,0 +1,11 @@
+id = "com-modrinth-modrinthapp"
+name = "Modrinth App"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.modrinth.ModrinthApp"]
+
+[defaults]
+note = "Manages Minecraft instances and downloads mods."

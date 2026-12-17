@@ -1,0 +1,8 @@
+id = "font-rozha-one"
+name = "font-rozha-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-rozha-one"]

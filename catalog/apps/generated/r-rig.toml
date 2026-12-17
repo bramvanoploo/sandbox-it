@@ -1,0 +1,12 @@
+id = "r-rig"
+name = "r-rig"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["r-rig"]
+
+[defaults]
+note = "R Installation Manager CLI"
+extra_allow_write = ["~/.rig"]

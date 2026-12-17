@@ -1,0 +1,11 @@
+id = "io-github-wojciech-graj-orbvis"
+name = "OrbVis"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.wojciech_graj.OrbVis"]
+
+[defaults]
+note = "Realtime satellite orbit visualizer; needs TLE/orbital data downloads."

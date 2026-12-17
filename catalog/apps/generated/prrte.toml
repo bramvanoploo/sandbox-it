@@ -1,0 +1,8 @@
+id = "prrte"
+name = "prrte"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["prrte"]

@@ -1,0 +1,8 @@
+id = "michaelvillar-timer"
+name = "michaelvillar-timer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["michaelvillar-timer"]

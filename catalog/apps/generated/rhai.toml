@@ -1,0 +1,11 @@
+id = "rhai"
+name = "rhai"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rhai"]
+
+[defaults]
+note = "Embedded scripting language library for Rust"

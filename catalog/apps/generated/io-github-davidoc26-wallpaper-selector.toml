@@ -1,0 +1,8 @@
+id = "io-github-davidoc26-wallpaper-selector"
+name = "Wallpaper Selector"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.davidoc26.wallpaper_selector"]

@@ -1,0 +1,12 @@
+id = "helm"
+name = "helm"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["helm"]
+
+[defaults]
+extra_allow_write = ["~/.kube", "~/.helm"]
+note = "Kubernetes CLI; needs kube/helm config dirs writable"

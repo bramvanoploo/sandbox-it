@@ -1,0 +1,11 @@
+id = "logdy"
+name = "logdy"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["logdy"]
+
+[defaults]
+note = "Runs a local server; UI viewed in browser, reads log files"

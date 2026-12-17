@@ -1,0 +1,11 @@
+id = "font-port-lligat-slab"
+name = "font-port-lligat-slab"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-port-lligat-slab"]
+
+[defaults]
+note = "Font package installed to system font directory"

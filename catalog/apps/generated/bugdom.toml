@@ -1,0 +1,11 @@
+id = "bugdom"
+name = "bugdom"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bugdom"]
+
+[defaults]
+note = "3D action game; no game category available"

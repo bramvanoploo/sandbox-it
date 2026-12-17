@@ -1,0 +1,11 @@
+id = "com-ktechpit-typingtutor"
+name = "TypingTutor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.ktechpit.typingtutor"]
+
+[defaults]
+note = "Typing practice and speed test"

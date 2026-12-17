@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-adw-gtk3"
+name = "adw-gtk3 GTK Theme"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.adw-gtk3"]
+
+[defaults]
+note = "GTK3 theme package; no standalone executable"

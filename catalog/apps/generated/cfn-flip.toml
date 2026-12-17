@@ -1,0 +1,8 @@
+id = "cfn-flip"
+name = "cfn-flip"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cfn-flip"]

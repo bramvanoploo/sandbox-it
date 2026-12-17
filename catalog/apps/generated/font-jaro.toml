@@ -1,0 +1,11 @@
+id = "font-jaro"
+name = "font-jaro"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-jaro"]
+
+[defaults]
+note = "Font files installed to system font directory; no executable."

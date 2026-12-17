@@ -1,0 +1,8 @@
+id = "museeks"
+name = "museeks"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["museeks"]

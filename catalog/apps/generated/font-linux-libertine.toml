@@ -1,0 +1,11 @@
+id = "font-linux-libertine"
+name = "font-linux-libertine"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-linux-libertine"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable"

@@ -1,0 +1,11 @@
+id = "dfc"
+name = "dfc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dfc"]
+
+[defaults]
+note = "Displays filesystem usage graphs and colors"

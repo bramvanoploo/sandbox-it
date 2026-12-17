@@ -1,0 +1,11 @@
+id = "isl"
+name = "isl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["isl"]
+
+[defaults]
+note = "Integer Set Library for polyhedral compilation"

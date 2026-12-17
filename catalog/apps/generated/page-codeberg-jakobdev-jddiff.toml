@@ -1,0 +1,11 @@
+id = "page-codeberg-jakobdev-jddiff"
+name = "jdDiff"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.JakobDev.jdDiff"]
+
+[defaults]
+note = "Graphical diff viewer"

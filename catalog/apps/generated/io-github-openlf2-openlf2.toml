@@ -1,0 +1,11 @@
+id = "io-github-openlf2-openlf2"
+name = "OpenLF2"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.openlf2.OpenLF2"]
+
+[defaults]
+note = "Little Fighter 2 game client"

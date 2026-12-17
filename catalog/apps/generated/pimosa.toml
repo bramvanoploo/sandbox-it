@@ -1,0 +1,8 @@
+id = "pimosa"
+name = "pimosa"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pimosa"]

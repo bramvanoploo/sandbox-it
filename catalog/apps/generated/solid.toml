@@ -1,0 +1,11 @@
+id = "solid"
+name = "solid"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["solid"]
+
+[defaults]
+note = "Header-only C++ collision detection library; no executable"

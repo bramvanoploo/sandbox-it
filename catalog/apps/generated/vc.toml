@@ -1,0 +1,11 @@
+id = "vc"
+name = "vc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vc"]
+
+[defaults]
+note = "Header-only C++ library; no executable to run"

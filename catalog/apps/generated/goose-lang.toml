@@ -1,0 +1,8 @@
+id = "goose-lang"
+name = "goose-lang"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["goose-lang"]

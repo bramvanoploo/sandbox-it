@@ -1,0 +1,11 @@
+id = "font-noto-sans-myanmar-ui"
+name = "font-noto-sans-myanmar-ui"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-myanmar-ui"]
+
+[defaults]
+note = "Font files only; no executable."

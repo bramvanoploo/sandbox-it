@@ -1,0 +1,8 @@
+id = "pdf2json"
+name = "pdf2json"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pdf2json"]

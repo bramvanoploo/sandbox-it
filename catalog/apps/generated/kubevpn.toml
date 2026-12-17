@@ -1,0 +1,11 @@
+id = "kubevpn"
+name = "kubevpn"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kubevpn"]
+
+[defaults]
+note = "Requires elevated privileges for network/tunnel setup"

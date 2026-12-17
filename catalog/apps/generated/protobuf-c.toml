@@ -1,0 +1,8 @@
+id = "protobuf-c"
+name = "protobuf-c"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["protobuf-c"]

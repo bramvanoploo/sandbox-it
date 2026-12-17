@@ -1,0 +1,11 @@
+id = "font-playpen-sans-arabic"
+name = "font-playpen-sans-arabic"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playpen-sans-arabic"]
+
+[defaults]
+note = "Font-only cask; no executable"

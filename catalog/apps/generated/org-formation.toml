@@ -1,0 +1,11 @@
+id = "org-formation"
+name = "org-formation"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["org-formation"]
+
+[defaults]
+note = "AWS Organizations IaC; requires AWS credentials"

@@ -1,0 +1,11 @@
+id = "netlify-cli"
+name = "netlify-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["netlify-cli"]
+
+[defaults]
+extra_allowed_domains = ["api.netlify.com"]

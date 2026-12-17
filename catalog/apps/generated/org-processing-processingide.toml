@@ -1,0 +1,8 @@
+id = "org-processing-processingide"
+name = "Processing IDE"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.processing.processingide"]

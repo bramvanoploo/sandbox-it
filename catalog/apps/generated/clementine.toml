@@ -1,0 +1,12 @@
+id = "clementine"
+name = "clementine"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["clementine"]
+
+[defaults]
+extra_allow_write = ["~/Music"]
+note = "Music player and library organiser"

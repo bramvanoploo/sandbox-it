@@ -1,0 +1,11 @@
+id = "io-brackets-brackets"
+name = "Brackets"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.brackets.Brackets"]
+
+[defaults]
+note = "Code editor GUI"

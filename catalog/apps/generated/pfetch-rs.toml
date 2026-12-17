@@ -1,0 +1,8 @@
+id = "pfetch-rs"
+name = "pfetch-rs"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pfetch-rs"]

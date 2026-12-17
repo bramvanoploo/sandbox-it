@@ -1,0 +1,8 @@
+id = "io-github-msx80-doorsofdoomomicron"
+name = "Doors of Doom"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.msx80.DoorsOfDoomOmicron"]

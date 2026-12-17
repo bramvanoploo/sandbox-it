@@ -1,0 +1,11 @@
+id = "mediahuman-youtube-downloader"
+name = "mediahuman-youtube-downloader"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mediahuman-youtube-downloader"]
+
+[defaults]
+extra_allowed_domains = ["youtube.com", "youtu.be", "googlevideo.com", "ytimg.com"]

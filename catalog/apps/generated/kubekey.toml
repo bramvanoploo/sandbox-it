@@ -1,0 +1,11 @@
+id = "kubekey"
+name = "kubekey"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kubekey"]
+
+[defaults]
+note = "Installs Kubernetes/KubeSphere clusters"

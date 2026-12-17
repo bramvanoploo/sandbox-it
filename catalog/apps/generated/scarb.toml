@@ -1,0 +1,11 @@
+id = "scarb"
+name = "scarb"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["scarb"]
+
+[defaults]
+extra_allowed_domains = ["scarbpkg.com"]

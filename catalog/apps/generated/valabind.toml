@@ -1,0 +1,11 @@
+id = "valabind"
+name = "valabind"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["valabind"]
+
+[defaults]
+note = "Generates Vala bindings from C headers"

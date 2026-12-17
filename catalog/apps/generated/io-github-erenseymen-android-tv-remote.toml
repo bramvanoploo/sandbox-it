@@ -1,0 +1,11 @@
+id = "io-github-erenseymen-android-tv-remote"
+name = "TV Remote"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.erenseymen.android-tv-remote"]
+
+[defaults]
+note = "Controls Android TV over LAN via ADB; needs local network access"

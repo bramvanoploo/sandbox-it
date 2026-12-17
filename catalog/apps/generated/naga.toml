@@ -1,0 +1,8 @@
+id = "naga"
+name = "naga"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["naga"]

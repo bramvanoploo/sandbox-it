@@ -1,0 +1,11 @@
+id = "maigret"
+name = "maigret"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["maigret"]
+
+[defaults]
+note = "OSINT tool that probes many third-party sites by username"

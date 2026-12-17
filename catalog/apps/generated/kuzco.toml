@@ -1,0 +1,8 @@
+id = "kuzco"
+name = "kuzco"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kuzco"]

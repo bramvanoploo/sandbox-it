@@ -1,0 +1,8 @@
+id = "reorder-python-imports"
+name = "reorder-python-imports"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["reorder-python-imports"]

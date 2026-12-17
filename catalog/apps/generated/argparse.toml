@@ -1,0 +1,11 @@
+id = "argparse"
+name = "argparse"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["argparse"]
+
+[defaults]
+note = "Header-only C++ library; no executable"

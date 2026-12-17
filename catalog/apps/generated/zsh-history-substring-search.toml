@@ -1,0 +1,11 @@
+id = "zsh-history-substring-search"
+name = "zsh-history-substring-search"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zsh-history-substring-search"]
+
+[defaults]
+note = "Zsh substring history search plugin"

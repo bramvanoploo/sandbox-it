@@ -1,0 +1,12 @@
+id = "font-cherish"
+name = "font-cherish"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-cherish"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts", "/Library/Fonts"]
+note = "Font files only; no executable or GUI."

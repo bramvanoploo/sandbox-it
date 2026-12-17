@@ -1,0 +1,11 @@
+id = "font-special-gothic-expanded-one"
+name = "font-special-gothic-expanded-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-special-gothic-expanded-one"]
+
+[defaults]
+note = "Font package installed to system font directory; no executable."

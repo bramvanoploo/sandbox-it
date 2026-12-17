@@ -1,0 +1,12 @@
+id = "luarocks"
+name = "luarocks"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["luarocks"]
+
+[defaults]
+extra_allow_write = ["~/.luarocks"]
+note = "User-local package installs go to ~/.luarocks."

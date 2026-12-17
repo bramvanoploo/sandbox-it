@@ -1,0 +1,8 @@
+id = "pipebench"
+name = "pipebench"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pipebench"]

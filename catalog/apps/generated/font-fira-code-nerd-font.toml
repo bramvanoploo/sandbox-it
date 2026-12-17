@@ -1,0 +1,11 @@
+id = "font-fira-code-nerd-font"
+name = "font-fira-code-nerd-font"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-fira-code-nerd-font"]
+
+[defaults]
+note = "Patched font with icon glyphs; no network needs"

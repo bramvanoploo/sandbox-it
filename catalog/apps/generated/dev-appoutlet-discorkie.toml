@@ -1,0 +1,8 @@
+id = "dev-appoutlet-discorkie"
+name = "DisCorkie"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.appoutlet.DisCorkie"]

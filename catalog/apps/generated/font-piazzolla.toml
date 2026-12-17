@@ -1,0 +1,11 @@
+id = "font-piazzolla"
+name = "font-piazzolla"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-piazzolla"]
+
+[defaults]
+note = "Font files installed to system font directory"

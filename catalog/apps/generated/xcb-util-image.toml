@@ -1,0 +1,11 @@
+id = "xcb-util-image"
+name = "xcb-util-image"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xcb-util-image"]
+
+[defaults]
+note = "XCB XImage/XShmImage library"

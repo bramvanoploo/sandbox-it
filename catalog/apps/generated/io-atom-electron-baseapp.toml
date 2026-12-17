@@ -1,0 +1,11 @@
+id = "io-atom-electron-baseapp"
+name = "BaseApp"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.atom.electron.BaseApp"]
+
+[defaults]
+note = "Electron boilerplate app"

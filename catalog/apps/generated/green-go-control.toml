@@ -1,0 +1,8 @@
+id = "green-go-control"
+name = "green-go-control"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["green-go-control"]

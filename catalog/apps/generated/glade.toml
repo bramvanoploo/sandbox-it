@@ -1,0 +1,11 @@
+id = "glade"
+name = "glade"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["glade"]
+
+[defaults]
+note = "GTK/GNOME UI designer"

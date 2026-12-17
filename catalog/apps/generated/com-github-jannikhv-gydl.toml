@@ -1,0 +1,11 @@
+id = "com-github-jannikhv-gydl"
+name = "Gydl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.JannikHv.Gydl"]
+
+[defaults]
+note = "yt-dlp fork; downloads to user-specified output dir"

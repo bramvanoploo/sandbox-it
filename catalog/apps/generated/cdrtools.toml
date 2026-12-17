@@ -1,0 +1,8 @@
+id = "cdrtools"
+name = "cdrtools"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cdrtools"]

@@ -1,0 +1,8 @@
+id = "msedit"
+name = "msedit"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["msedit"]

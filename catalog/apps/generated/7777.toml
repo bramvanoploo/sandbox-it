@@ -1,0 +1,11 @@
+id = "7777"
+name = "7777"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["7777"]
+
+[defaults]
+note = "Opens a local tunnel to a remote AWS database on port 7777."

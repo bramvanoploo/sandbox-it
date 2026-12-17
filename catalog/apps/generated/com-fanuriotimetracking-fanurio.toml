@@ -1,0 +1,12 @@
+id = "com-fanuriotimetracking-fanurio"
+name = "Fanurio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.fanuriotimetracking.fanurio"]
+
+[defaults]
+extra_allow_write = ["~/.fanurio"]
+note = "Stores time tracking and invoice data locally"

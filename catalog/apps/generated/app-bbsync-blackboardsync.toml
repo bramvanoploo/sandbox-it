@@ -1,0 +1,8 @@
+id = "app-bbsync-blackboardsync"
+name = "Blackboard Sync"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.bbsync.BlackboardSync"]

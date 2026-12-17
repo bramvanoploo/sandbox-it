@@ -1,0 +1,11 @@
+id = "org-gnome-gitg"
+name = "gitg"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.gitg"]
+
+[defaults]
+note = "Git GUI; needs access to repositories and git binary."

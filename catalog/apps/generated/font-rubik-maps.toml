@@ -1,0 +1,11 @@
+id = "font-rubik-maps"
+name = "font-rubik-maps"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-rubik-maps"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable"

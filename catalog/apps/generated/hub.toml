@@ -1,0 +1,11 @@
+id = "hub"
+name = "hub"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hub"]
+
+[defaults]
+extra_allowed_domains = ["github.com", "api.github.com"]

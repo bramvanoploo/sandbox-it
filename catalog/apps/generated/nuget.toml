@@ -1,0 +1,11 @@
+id = "nuget"
+name = "nuget"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nuget"]
+
+[defaults]
+extra_allowed_domains = ["nuget.org"]

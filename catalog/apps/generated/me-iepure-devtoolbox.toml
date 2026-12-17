@@ -1,0 +1,8 @@
+id = "me-iepure-devtoolbox"
+name = "Dev Toolbox"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["me.iepure.devtoolbox"]

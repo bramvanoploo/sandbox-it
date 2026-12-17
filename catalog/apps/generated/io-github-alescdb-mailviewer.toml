@@ -1,0 +1,11 @@
+id = "io-github-alescdb-mailviewer"
+name = "MailViewer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.alescdb.mailviewer"]
+
+[defaults]
+extra_allow_write = ["~/MailViewer"]

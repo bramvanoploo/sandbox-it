@@ -1,0 +1,11 @@
+id = "libblastrampoline"
+name = "libblastrampoline"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libblastrampoline"]
+
+[defaults]
+note = "BLAS/LAPACK demuxing shim library."

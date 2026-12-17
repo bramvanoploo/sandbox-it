@@ -1,0 +1,8 @@
+id = "eureka"
+name = "eureka"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["eureka"]

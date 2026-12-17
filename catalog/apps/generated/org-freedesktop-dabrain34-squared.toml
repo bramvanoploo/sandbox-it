@@ -1,0 +1,11 @@
+id = "org-freedesktop-dabrain34-squared"
+name = "squared"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.dabrain34.squared"]
+
+[defaults]
+note = "Number puzzle game; no dedicated game category"

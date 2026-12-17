@@ -1,0 +1,8 @@
+id = "org-filezillaproject-filezilla"
+name = "FileZilla"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.filezillaproject.Filezilla"]

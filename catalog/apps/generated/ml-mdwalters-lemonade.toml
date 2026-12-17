@@ -1,0 +1,11 @@
+id = "ml-mdwalters-lemonade"
+name = "Lemonade"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ml.mdwalters.Lemonade"]
+
+[defaults]
+note = "GTK Lemmy client; add your Lemmy instance domain to allowedDomains (e.g. lemmy.world)."

@@ -1,0 +1,8 @@
+id = "amazon-photos"
+name = "amazon-photos"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["amazon-photos"]

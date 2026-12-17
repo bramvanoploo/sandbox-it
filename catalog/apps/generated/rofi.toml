@@ -1,0 +1,8 @@
+id = "rofi"
+name = "rofi"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["rofi"]

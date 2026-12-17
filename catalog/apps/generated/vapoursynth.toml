@@ -1,0 +1,11 @@
+id = "vapoursynth"
+name = "vapoursynth"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vapoursynth"]
+
+[defaults]
+note = "Video processing framework; library plus vspipe CLI"

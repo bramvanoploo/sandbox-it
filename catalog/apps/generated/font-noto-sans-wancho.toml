@@ -1,0 +1,11 @@
+id = "font-noto-sans-wancho"
+name = "font-noto-sans-wancho"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-wancho"]
+
+[defaults]
+note = "Font files only; no executable"

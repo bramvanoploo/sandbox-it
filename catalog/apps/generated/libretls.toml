@@ -1,0 +1,11 @@
+id = "libretls"
+name = "libretls"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libretls"]
+
+[defaults]
+note = "TLS library (OpenSSL fork); no standalone GUI"

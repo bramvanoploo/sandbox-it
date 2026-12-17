@@ -1,0 +1,12 @@
+id = "org-jitsi-jitsi-meet"
+name = "Jitsi Meet"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.jitsi.jitsi-meet"]
+
+[defaults]
+extra_allowed_domains = ["meet.jit.si", "8x8.vc", "jitsi.net"]
+note = "Video conferencing client"

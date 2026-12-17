@@ -1,0 +1,11 @@
+id = "font-bitter-ht"
+name = "font-bitter-ht"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-bitter-ht"]
+
+[defaults]
+note = "Font-only cask; no executable"

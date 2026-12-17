@@ -1,0 +1,11 @@
+id = "avahi"
+name = "avahi"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["avahi"]
+
+[defaults]
+note = "mDNS daemon; needs system dbus and network access"

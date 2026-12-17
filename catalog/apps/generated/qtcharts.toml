@@ -1,0 +1,11 @@
+id = "qtcharts"
+name = "qtcharts"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qtcharts"]
+
+[defaults]
+note = "Qt library module for charts; not a standalone app"

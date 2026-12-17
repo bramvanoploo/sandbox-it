@@ -1,0 +1,8 @@
+id = "sqlite-analyzer"
+name = "sqlite-analyzer"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sqlite-analyzer"]

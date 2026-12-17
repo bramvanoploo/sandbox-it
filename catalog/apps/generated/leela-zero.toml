@@ -1,0 +1,8 @@
+id = "leela-zero"
+name = "leela-zero"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["leela-zero"]

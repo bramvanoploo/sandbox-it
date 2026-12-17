@@ -1,0 +1,11 @@
+id = "prowlarr"
+name = "prowlarr"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["prowlarr"]
+
+[defaults]
+note = "Runs as a local service with web UI; needs outbound access to indexers."

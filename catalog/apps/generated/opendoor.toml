@@ -1,0 +1,8 @@
+id = "opendoor"
+name = "opendoor"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["opendoor"]

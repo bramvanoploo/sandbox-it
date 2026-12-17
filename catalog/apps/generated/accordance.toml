@@ -1,0 +1,11 @@
+id = "accordance"
+name = "accordance"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["accordance"]
+
+[defaults]
+note = "Bible study/reference app"

@@ -1,0 +1,11 @@
+id = "me-acristoffers-lachesis"
+name = "Lachesis"
+category = "background-service"
+app_type = "tui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["me.acristoffers.Lachesis"]
+
+[defaults]
+note = "Supervisor process for Moirai."

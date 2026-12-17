@@ -1,0 +1,11 @@
+id = "chruby-fish"
+name = "chruby-fish"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["chruby-fish"]
+
+[defaults]
+note = "Fish wrapper around chruby"

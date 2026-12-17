@@ -1,0 +1,11 @@
+id = "lightgbm"
+name = "lightgbm"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lightgbm"]
+
+[defaults]
+note = "ML library; no interactive binary"

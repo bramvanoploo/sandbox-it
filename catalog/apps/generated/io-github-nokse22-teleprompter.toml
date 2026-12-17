@@ -1,0 +1,11 @@
+id = "io-github-nokse22-teleprompter"
+name = "Teleprompter"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.nokse22.teleprompter"]
+
+[defaults]
+note = "Teleprompter for speeches"

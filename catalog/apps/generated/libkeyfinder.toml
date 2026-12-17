@@ -1,0 +1,11 @@
+id = "libkeyfinder"
+name = "libkeyfinder"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libkeyfinder"]
+
+[defaults]
+note = "Key-detection library for audio analysis; no executable."

@@ -1,0 +1,8 @@
+id = "pl-youkai-nscan"
+name = "nscan"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["pl.youkai.nscan"]

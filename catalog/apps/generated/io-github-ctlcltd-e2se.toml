@@ -1,0 +1,8 @@
+id = "io-github-ctlcltd-e2se"
+name = "e2 SAT Editor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.ctlcltd.e2se"]

@@ -1,0 +1,11 @@
+id = "libpq-17"
+name = "libpq@17"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libpq@17"]
+
+[defaults]
+note = "Versioned PostgreSQL 17 client library."

@@ -1,0 +1,8 @@
+id = "wmctrl"
+name = "wmctrl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wmctrl"]

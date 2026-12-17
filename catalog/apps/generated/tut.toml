@@ -1,0 +1,8 @@
+id = "tut"
+name = "tut"
+category = "productivity-chat"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["tut"]

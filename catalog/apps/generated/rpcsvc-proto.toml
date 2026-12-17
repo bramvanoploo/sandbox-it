@@ -1,0 +1,11 @@
+id = "rpcsvc-proto"
+name = "rpcsvc-proto"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rpcsvc-proto"]
+
+[defaults]
+note = "Header/definition package only; no executable entrypoint"

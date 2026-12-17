@@ -1,0 +1,11 @@
+id = "gprof2dot"
+name = "gprof2dot"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gprof2dot"]
+
+[defaults]
+note = "Profiler output to Graphviz dot"

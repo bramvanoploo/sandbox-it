@@ -1,0 +1,11 @@
+id = "mailsteward"
+name = "mailsteward"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mailsteward"]
+
+[defaults]
+note = "Plugin for Apple Mail/Postbox"

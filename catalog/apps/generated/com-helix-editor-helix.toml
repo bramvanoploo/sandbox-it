@@ -1,0 +1,11 @@
+id = "com-helix-editor-helix"
+name = "Helix"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.helix_editor.Helix"]
+
+[defaults]
+note = "Terminal text editor; works on project directories"

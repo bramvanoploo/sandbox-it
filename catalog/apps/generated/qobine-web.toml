@@ -1,0 +1,11 @@
+id = "qobine-web"
+name = "qobine-web"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qobine-web"]
+
+[defaults]
+note = "Runs as a local server exposing a web player UI"

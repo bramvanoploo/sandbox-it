@@ -1,0 +1,11 @@
+id = "netdownloadhelpercoapp"
+name = "netdownloadhelpercoapp"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["netdownloadhelpercoapp"]
+
+[defaults]
+note = "Browser native-messaging helper for video downloads"

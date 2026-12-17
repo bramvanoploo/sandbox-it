@@ -1,0 +1,8 @@
+id = "org-sugarlabs-maze"
+name = "Maze"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.sugarlabs.Maze"]

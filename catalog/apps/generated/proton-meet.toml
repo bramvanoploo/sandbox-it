@@ -1,0 +1,11 @@
+id = "proton-meet"
+name = "proton-meet"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["proton-meet"]
+
+[defaults]
+note = "Video conferencing client; needs media/UDP and signaling access."

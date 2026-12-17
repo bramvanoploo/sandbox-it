@@ -1,0 +1,11 @@
+id = "io-github-noxworld-dev-opennox"
+name = "OpenNox"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.noxworld_dev.OpenNox"]
+
+[defaults]
+note = "Open-source Nox game engine reimplementation"

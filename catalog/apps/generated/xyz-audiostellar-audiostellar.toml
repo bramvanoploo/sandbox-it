@@ -1,0 +1,11 @@
+id = "xyz-audiostellar-audiostellar"
+name = "AudioStellar"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["xyz.audiostellar.AudioStellar"]
+
+[defaults]
+note = "AI-based sampler/instrument"

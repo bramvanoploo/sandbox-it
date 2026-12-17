@@ -1,0 +1,11 @@
+id = "font-angkor"
+name = "font-angkor"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-angkor"]
+
+[defaults]
+note = "Font cask; Khmer display typeface, no executable UI"

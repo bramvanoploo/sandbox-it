@@ -1,0 +1,12 @@
+id = "font-akaya-kanadaka"
+name = "font-akaya-kanadaka"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-akaya-kanadaka"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask: installs typeface files"

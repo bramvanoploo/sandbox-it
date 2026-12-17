@@ -1,0 +1,8 @@
+id = "fredm-fuse"
+name = "fredm-fuse"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["fredm-fuse"]

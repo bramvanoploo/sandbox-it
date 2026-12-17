@@ -1,0 +1,8 @@
+id = "com-identicalsoftware-anagramarama"
+name = "Anagramarama"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.identicalsoftware.anagramarama"]

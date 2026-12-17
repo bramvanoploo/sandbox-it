@@ -1,0 +1,11 @@
+id = "com-github-unrud-djpdf"
+name = "Scans to PDF"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.unrud.djpdf"]
+
+[defaults]
+note = "Scanned document to searchable PDF"

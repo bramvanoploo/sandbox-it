@@ -1,0 +1,11 @@
+id = "font-edu-nsw-act-foundation"
+name = "font-edu-nsw-act-foundation"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-edu-nsw-act-foundation"]
+
+[defaults]
+note = "Font cask; installs typeface files, no GUI"

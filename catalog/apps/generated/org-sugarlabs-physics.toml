@@ -1,0 +1,8 @@
+id = "org-sugarlabs-physics"
+name = "Physics"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.sugarlabs.Physics"]

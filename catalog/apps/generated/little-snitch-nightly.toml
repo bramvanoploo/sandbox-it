@@ -1,0 +1,11 @@
+id = "little-snitch-nightly"
+name = "little-snitch@nightly"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["little-snitch@nightly"]
+
+[defaults]
+note = "Host-based application firewall (nightly build)"

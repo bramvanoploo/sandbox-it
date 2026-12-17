@@ -1,0 +1,11 @@
+id = "com-github-micahflee-torbrowser-launcher"
+name = "torbrowser-launcher"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.micahflee.torbrowser-launcher"]
+
+[defaults]
+note = "Downloads and launches Tor Browser"

@@ -1,0 +1,8 @@
+id = "gingko"
+name = "gingko"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gingko"]

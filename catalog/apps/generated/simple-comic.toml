@@ -1,0 +1,8 @@
+id = "simple-comic"
+name = "simple-comic"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["simple-comic"]

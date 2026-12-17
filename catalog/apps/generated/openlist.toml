@@ -1,0 +1,11 @@
+id = "openlist"
+name = "openlist"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openlist"]
+
+[defaults]
+note = "AList fork: file-list server with web UI and CLI control"

@@ -1,0 +1,8 @@
+id = "draw-things"
+name = "draw-things"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["draw-things"]

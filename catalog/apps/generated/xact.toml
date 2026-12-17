@@ -1,0 +1,11 @@
+id = "xact"
+name = "xact"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["xact"]
+
+[defaults]
+note = "X Audio Compression Toolkit"

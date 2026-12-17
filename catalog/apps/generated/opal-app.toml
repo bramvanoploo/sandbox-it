@@ -1,0 +1,8 @@
+id = "opal-app"
+name = "opal-app"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["opal-app"]

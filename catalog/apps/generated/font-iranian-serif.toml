@@ -1,0 +1,11 @@
+id = "font-iranian-serif"
+name = "font-iranian-serif"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-iranian-serif"]
+
+[defaults]
+note = "Font cask: Persian serif typeface; no executable."

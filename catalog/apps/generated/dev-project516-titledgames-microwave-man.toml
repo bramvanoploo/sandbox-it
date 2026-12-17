@@ -1,0 +1,8 @@
+id = "dev-project516-titledgames-microwave-man"
+name = "Microwave Man"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.project516.titledgames.microwave-man"]

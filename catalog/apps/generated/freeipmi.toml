@@ -1,0 +1,11 @@
+id = "freeipmi"
+name = "freeipmi"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["freeipmi"]
+
+[defaults]
+note = "ipmi-* command line tools for BMC management."

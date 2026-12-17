@@ -1,0 +1,8 @@
+id = "kindle-previewer"
+name = "kindle-previewer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["kindle-previewer"]

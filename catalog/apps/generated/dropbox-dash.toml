@@ -1,0 +1,8 @@
+id = "dropbox-dash"
+name = "dropbox-dash"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dropbox-dash"]

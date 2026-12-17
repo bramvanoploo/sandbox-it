@@ -1,0 +1,11 @@
+id = "com-lowfuelmotorsport-lfmapp"
+name = "LFM App"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.lowfuelmotorsport.LFMApp"]
+
+[defaults]
+note = "Sim-racing event browser and add-on manager"

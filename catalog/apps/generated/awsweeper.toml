@@ -1,0 +1,12 @@
+id = "awsweeper"
+name = "awsweeper"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["awsweeper"]
+
+[defaults]
+extra_allowed_domains = ["*.amazonaws.com"]
+note = "Destructive: deletes unused AWS resources."

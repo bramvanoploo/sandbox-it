@@ -1,0 +1,12 @@
+id = "ocmtoc"
+name = "ocmtoc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ocmtoc"]
+
+[defaults]
+working_dir = "/tmp"
+note = "Binary format converter CLI"

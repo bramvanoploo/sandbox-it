@@ -1,0 +1,11 @@
+id = "rem"
+name = "rem"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rem"]
+
+[defaults]
+note = "Requires macOS Reminders.app database; not usable in Linux sandbox"

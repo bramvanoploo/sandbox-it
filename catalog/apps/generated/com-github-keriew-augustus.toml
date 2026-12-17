@@ -1,0 +1,8 @@
+id = "com-github-keriew-augustus"
+name = "Augustus"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.keriew.augustus"]

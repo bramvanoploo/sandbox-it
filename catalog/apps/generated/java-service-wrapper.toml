@@ -1,0 +1,11 @@
+id = "java-service-wrapper"
+name = "java-service-wrapper"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["java-service-wrapper"]
+
+[defaults]
+note = "Wraps Java apps as system services/daemons"

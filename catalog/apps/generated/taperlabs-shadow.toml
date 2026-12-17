@@ -1,0 +1,8 @@
+id = "taperlabs-shadow"
+name = "taperlabs-shadow"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["taperlabs-shadow"]

@@ -1,0 +1,8 @@
+id = "com-bolwarratechnologies-this-note"
+name = "This Note"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.bolwarratechnologies.this_note"]

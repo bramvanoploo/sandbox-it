@@ -1,0 +1,11 @@
+id = "ncspot"
+name = "ncspot"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["ncspot"]
+
+[defaults]
+note = "ncurses Spotify client; needs Spotify API access"

@@ -1,0 +1,11 @@
+id = "wgo"
+name = "wgo"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wgo"]
+
+[defaults]
+note = "Runs arbitrary commands on file changes; needs write access to watched dirs"

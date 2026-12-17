@@ -1,0 +1,11 @@
+id = "font-fenix"
+name = "font-fenix"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-fenix"]
+
+[defaults]
+note = "Font cask; installs typeface files into system font directory"

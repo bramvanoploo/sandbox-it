@@ -1,0 +1,11 @@
+id = "png"
+name = "png++"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["png++"]
+
+[defaults]
+note = "C++ header wrapper for libpng"

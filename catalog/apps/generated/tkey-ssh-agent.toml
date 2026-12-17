@@ -1,0 +1,11 @@
+id = "tkey-ssh-agent"
+name = "tkey-ssh-agent"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tkey-ssh-agent"]
+
+[defaults]
+note = "Runs as SSH agent daemon; needs TKey device access"

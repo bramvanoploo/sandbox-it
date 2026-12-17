@@ -1,0 +1,11 @@
+id = "com-obsproject-studio-plugin-backgroundremoval"
+name = "Background Removal"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.obsproject.Studio.Plugin.BackgroundRemoval"]
+
+[defaults]
+note = "OBS plugin, runs inside OBS Studio"

@@ -1,0 +1,12 @@
+id = "cc-retroshare-retroshare-gui"
+name = "RetroShare-gui"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["cc.retroshare.retroshare-gui"]
+
+[defaults]
+extra_allow_write = ["~/.config/retroshare"]
+note = "Peer-to-peer network traffic; no fixed domain allowlist"

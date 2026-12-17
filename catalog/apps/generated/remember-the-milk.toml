@@ -1,0 +1,8 @@
+id = "remember-the-milk"
+name = "remember-the-milk"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["remember-the-milk"]

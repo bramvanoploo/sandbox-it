@@ -1,0 +1,8 @@
+id = "dev-oswald-vkcommander"
+name = "vkCommander"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.oswald.vkCommander"]

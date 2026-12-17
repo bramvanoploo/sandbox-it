@@ -1,0 +1,11 @@
+id = "effectcraft-cli"
+name = "effectcraft-cli"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["effectcraft-cli"]
+
+[defaults]
+note = "Headless motion-graphics renderer; exposes MCP server"

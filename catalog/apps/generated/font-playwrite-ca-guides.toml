@@ -1,0 +1,11 @@
+id = "font-playwrite-ca-guides"
+name = "font-playwrite-ca-guides"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-ca-guides"]
+
+[defaults]
+note = "Font package with writing guides; no executable"

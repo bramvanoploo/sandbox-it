@@ -1,0 +1,8 @@
+id = "bsdiff"
+name = "bsdiff"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bsdiff"]

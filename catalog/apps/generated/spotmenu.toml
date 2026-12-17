@@ -1,0 +1,11 @@
+id = "spotmenu"
+name = "spotmenu"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["spotmenu"]
+
+[defaults]
+note = "Menu bar controller for Spotify/iTunes"

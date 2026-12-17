@@ -1,0 +1,11 @@
+id = "vitals"
+name = "vitals"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vitals"]
+
+[defaults]
+note = "Menu bar process/system monitor"

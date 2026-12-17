@@ -1,0 +1,11 @@
+id = "font-duru-sans"
+name = "font-duru-sans"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-duru-sans"]
+
+[defaults]
+note = "Font package; no executable app."

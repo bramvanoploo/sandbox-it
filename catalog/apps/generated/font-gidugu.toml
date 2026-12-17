@@ -1,0 +1,11 @@
+id = "font-gidugu"
+name = "font-gidugu"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-gidugu"]
+
+[defaults]
+note = "Font cask: installs typeface files, no runnable app"

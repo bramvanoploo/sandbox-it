@@ -1,0 +1,11 @@
+id = "pocsuite3"
+name = "pocsuite3"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pocsuite3"]
+
+[defaults]
+note = "Security scanning framework; outbound network to test targets."

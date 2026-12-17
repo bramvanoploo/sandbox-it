@@ -1,0 +1,11 @@
+id = "rmpc"
+name = "rmpc"
+category = "audio-production"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["rmpc"]
+
+[defaults]
+note = "TUI client for MPD; needs MPD server"

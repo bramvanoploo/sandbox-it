@@ -1,0 +1,11 @@
+id = "com-gitlab-coringao-jag"
+name = "JAG"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.gitlab.coringao.JAG"]
+
+[defaults]
+note = "2D arcade/puzzle game"

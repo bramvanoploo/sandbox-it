@@ -1,0 +1,12 @@
+id = "com-tutanota-tutanota"
+name = "Tuta (Experimental)"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.tutanota.Tutanota"]
+
+[defaults]
+extra_allowed_domains = ["tuta.com", "tutao.de"]
+note = "Experimental build; needs network access"

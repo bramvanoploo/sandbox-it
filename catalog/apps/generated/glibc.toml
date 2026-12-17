@@ -1,0 +1,11 @@
+id = "glibc"
+name = "glibc"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["glibc"]
+
+[defaults]
+note = "GNU C Library runtime"

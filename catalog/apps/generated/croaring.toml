@@ -1,0 +1,11 @@
+id = "croaring"
+name = "croaring"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["croaring"]
+
+[defaults]
+note = "Bitmap library only; no executable"

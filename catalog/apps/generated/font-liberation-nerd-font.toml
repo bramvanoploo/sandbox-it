@@ -1,0 +1,11 @@
+id = "font-liberation-nerd-font"
+name = "font-liberation-nerd-font"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-liberation-nerd-font"]
+
+[defaults]
+note = "Font cask: Liberation Mono with Nerd Fonts icons; terminal font only."

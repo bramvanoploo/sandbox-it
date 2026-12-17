@@ -1,0 +1,8 @@
+id = "com-eduke32-eduke32"
+name = "EDuke32"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.eduke32.EDuke32"]

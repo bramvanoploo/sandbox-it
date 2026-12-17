@@ -1,0 +1,11 @@
+id = "mweb-pro"
+name = "mweb-pro"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mweb-pro"]
+
+[defaults]
+note = "Markdown notes and static blog generator"

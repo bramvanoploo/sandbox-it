@@ -1,0 +1,8 @@
+id = "4k-image-compressor"
+name = "4k-image-compressor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["4k-image-compressor"]

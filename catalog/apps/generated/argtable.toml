@@ -1,0 +1,11 @@
+id = "argtable"
+name = "argtable"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["argtable"]
+
+[defaults]
+note = "C library; no standalone executable"

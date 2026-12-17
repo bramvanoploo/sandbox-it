@@ -1,0 +1,11 @@
+id = "openlibm"
+name = "openlibm"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openlibm"]
+
+[defaults]
+note = "Portable libm math library; no executable entrypoint"

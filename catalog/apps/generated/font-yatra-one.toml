@@ -1,0 +1,11 @@
+id = "font-yatra-one"
+name = "font-yatra-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-yatra-one"]
+
+[defaults]
+note = "Font package; no executable"

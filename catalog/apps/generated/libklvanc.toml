@@ -1,0 +1,11 @@
+id = "libklvanc"
+name = "libklvanc"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libklvanc"]
+
+[defaults]
+note = "VANC processing library; no executable."

@@ -1,0 +1,11 @@
+id = "deltawalker"
+name = "deltawalker"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["deltawalker"]
+
+[defaults]
+note = "File/folder compare and sync"

@@ -1,0 +1,11 @@
+id = "shimmy"
+name = "shimmy"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["shimmy"]
+
+[defaults]
+note = "Local GGUF inference server exposing OpenAI-compatible endpoints."

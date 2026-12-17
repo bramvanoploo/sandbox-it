@@ -1,0 +1,8 @@
+id = "cf2tf"
+name = "cf2tf"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cf2tf"]

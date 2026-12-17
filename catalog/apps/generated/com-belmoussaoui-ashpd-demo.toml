@@ -1,0 +1,11 @@
+id = "com-belmoussaoui-ashpd-demo"
+name = "ASHPD Demo"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.belmoussaoui.ashpd.demo"]
+
+[defaults]
+note = "Portal demo/test app"

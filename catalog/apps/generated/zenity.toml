@@ -1,0 +1,11 @@
+id = "zenity"
+name = "zenity"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zenity"]
+
+[defaults]
+note = "CLI wrapper that renders GTK dialogs"

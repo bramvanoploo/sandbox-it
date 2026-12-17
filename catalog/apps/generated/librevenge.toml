@@ -1,0 +1,11 @@
+id = "librevenge"
+name = "librevenge"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["librevenge"]
+
+[defaults]
+note = "Base library for document import filters"

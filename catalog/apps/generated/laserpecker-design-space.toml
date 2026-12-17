@@ -1,0 +1,8 @@
+id = "laserpecker-design-space"
+name = "laserpecker-design-space"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["laserpecker-design-space"]

@@ -1,0 +1,8 @@
+id = "gotags"
+name = "gotags"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gotags"]

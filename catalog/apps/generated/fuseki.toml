@@ -1,0 +1,11 @@
+id = "fuseki"
+name = "fuseki"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fuseki"]
+
+[defaults]
+note = "SPARQL endpoint server; listens on a TCP port"

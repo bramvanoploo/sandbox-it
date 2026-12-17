@@ -1,0 +1,11 @@
+id = "yap"
+name = "yap"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["yap"]
+
+[defaults]
+note = "On-device speech transcription via Speech.framework"

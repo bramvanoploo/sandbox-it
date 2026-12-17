@@ -1,0 +1,11 @@
+id = "nativ"
+name = "nativ"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["nativ"]
+
+[defaults]
+note = "Runs AI models locally"

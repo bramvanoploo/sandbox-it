@@ -1,0 +1,11 @@
+id = "pangomm"
+name = "pangomm"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pangomm"]
+
+[defaults]
+note = "C++ bindings library for Pango, not an app."

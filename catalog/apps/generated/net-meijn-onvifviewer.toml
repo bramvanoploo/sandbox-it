@@ -1,0 +1,8 @@
+id = "net-meijn-onvifviewer"
+name = "onvifviewer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.meijn.onvifviewer"]

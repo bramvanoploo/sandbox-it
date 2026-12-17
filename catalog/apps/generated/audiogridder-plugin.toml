@@ -1,0 +1,8 @@
+id = "audiogridder-plugin"
+name = "audiogridder-plugin"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["audiogridder-plugin"]

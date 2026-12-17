@@ -1,0 +1,8 @@
+id = "readdle-spark"
+name = "readdle-spark"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["readdle-spark"]

@@ -1,0 +1,11 @@
+id = "quickgeojson"
+name = "quickgeojson"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["quickgeojson"]
+
+[defaults]
+note = "Quick Look preview plugin"

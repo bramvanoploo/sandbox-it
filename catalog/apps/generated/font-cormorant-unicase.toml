@@ -1,0 +1,12 @@
+id = "font-cormorant-unicase"
+name = "font-cormorant-unicase"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-cormorant-unicase"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font files only; no executable"

@@ -1,0 +1,11 @@
+id = "libmarpa"
+name = "libmarpa"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmarpa"]
+
+[defaults]
+note = "Parser engine library; no executable"

@@ -1,0 +1,8 @@
+id = "raw-photo-processor"
+name = "raw-photo-processor"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["raw-photo-processor"]

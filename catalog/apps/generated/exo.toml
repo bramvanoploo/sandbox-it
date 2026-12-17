@@ -1,0 +1,8 @@
+id = "exo"
+name = "exo"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["exo"]

@@ -1,0 +1,8 @@
+id = "minidjvu"
+name = "minidjvu"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["minidjvu"]

@@ -1,0 +1,11 @@
+id = "awa"
+name = "awa"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["awa"]
+
+[defaults]
+note = "Music streaming client; network access to streaming endpoints required."

@@ -1,0 +1,11 @@
+id = "unixodbc"
+name = "unixodbc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["unixodbc"]
+
+[defaults]
+note = "ODBC driver manager; provides isql/sqlinfo utilities."

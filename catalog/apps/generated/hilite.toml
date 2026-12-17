@@ -1,0 +1,8 @@
+id = "hilite"
+name = "hilite"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hilite"]

@@ -1,0 +1,11 @@
+id = "flac123"
+name = "flac123"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["flac123"]
+
+[defaults]
+note = "Command-line FLAC player"

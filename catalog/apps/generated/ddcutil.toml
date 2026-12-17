@@ -1,0 +1,11 @@
+id = "ddcutil"
+name = "ddcutil"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ddcutil"]
+
+[defaults]
+note = "CLI for monitor DDC/CI control; needs i2c access"

@@ -1,0 +1,8 @@
+id = "adze"
+name = "adze"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["adze"]

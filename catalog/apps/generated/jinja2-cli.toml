@@ -1,0 +1,8 @@
+id = "jinja2-cli"
+name = "jinja2-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jinja2-cli"]

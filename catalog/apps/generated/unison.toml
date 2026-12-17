@@ -1,0 +1,12 @@
+id = "unison"
+name = "unison"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["unison"]
+
+[defaults]
+note = "Two-way file sync; needs access to both sync roots"
+working_dir = "~"

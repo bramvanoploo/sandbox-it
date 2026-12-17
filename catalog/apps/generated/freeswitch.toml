@@ -1,0 +1,11 @@
+id = "freeswitch"
+name = "freeswitch"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["freeswitch"]
+
+[defaults]
+note = "Telephony platform daemon; needs SIP/RTP ports."

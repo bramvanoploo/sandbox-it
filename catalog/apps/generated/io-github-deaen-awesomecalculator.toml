@@ -1,0 +1,8 @@
+id = "io-github-deaen-awesomecalculator"
+name = "awesome calculator"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.deaen.awesomecalculator"]

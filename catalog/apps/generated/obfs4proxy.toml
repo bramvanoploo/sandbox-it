@@ -1,0 +1,11 @@
+id = "obfs4proxy"
+name = "obfs4proxy"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["obfs4proxy"]
+
+[defaults]
+note = "Runs as a local proxy daemon; needs network access to reach Tor."

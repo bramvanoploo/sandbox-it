@@ -1,0 +1,11 @@
+id = "influxdb-cli"
+name = "influxdb-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["influxdb-cli"]
+
+[defaults]
+note = "Client for an InfluxDB v2 server"

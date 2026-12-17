@@ -1,0 +1,11 @@
+id = "font-righteous"
+name = "font-righteous"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-righteous"]
+
+[defaults]
+note = "Font files only; installs to ~/Library/Fonts"

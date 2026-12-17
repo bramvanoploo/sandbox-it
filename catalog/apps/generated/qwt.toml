@@ -1,0 +1,11 @@
+id = "qwt"
+name = "qwt"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qwt"]
+
+[defaults]
+note = "Qt widgets library for technical apps; no standalone app"

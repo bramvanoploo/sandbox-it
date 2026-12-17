@@ -1,0 +1,11 @@
+id = "font-asta-sans"
+name = "font-asta-sans"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-asta-sans"]
+
+[defaults]
+note = "Font files only; no executable"

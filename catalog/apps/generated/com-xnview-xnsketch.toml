@@ -1,0 +1,11 @@
+id = "com-xnview-xnsketch"
+name = "XnSketch"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.xnview.XnSketch"]
+
+[defaults]
+note = "photo-to-sketch image filter"

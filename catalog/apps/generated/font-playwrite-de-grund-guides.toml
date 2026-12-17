@@ -1,0 +1,11 @@
+id = "font-playwrite-de-grund-guides"
+name = "font-playwrite-de-grund-guides"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-de-grund-guides"]
+
+[defaults]
+note = "Font cask: Grundschrift font with guide lines, no executable"

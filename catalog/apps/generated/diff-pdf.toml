@@ -1,0 +1,11 @@
+id = "diff-pdf"
+name = "diff-pdf"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["diff-pdf"]
+
+[defaults]
+note = "Qt GUI for side-by-side PDF comparison"

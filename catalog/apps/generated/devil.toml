@@ -1,0 +1,11 @@
+id = "devil"
+name = "devil"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["devil"]
+
+[defaults]
+note = "Image library; no standalone user-facing binary"

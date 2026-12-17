@@ -1,0 +1,11 @@
+id = "libconfini"
+name = "libconfini"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libconfini"]
+
+[defaults]
+note = "INI parsing library"

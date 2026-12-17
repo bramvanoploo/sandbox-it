@@ -1,0 +1,11 @@
+id = "de-akaflieg-freiburg-enroute"
+name = "Enroute Flight Navigation"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.akaflieg_freiburg.enroute"]
+
+[defaults]
+note = "VFR flight navigation; needs read access to downloaded aeronautical charts"

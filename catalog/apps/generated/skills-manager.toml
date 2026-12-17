@@ -1,0 +1,8 @@
+id = "skills-manager"
+name = "skills-manager"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["skills-manager"]

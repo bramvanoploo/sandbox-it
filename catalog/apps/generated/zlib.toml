@@ -1,0 +1,11 @@
+id = "zlib"
+name = "zlib"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zlib"]
+
+[defaults]
+note = "Compression library, no user-facing binary"

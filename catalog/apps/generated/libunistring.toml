@@ -1,0 +1,11 @@
+id = "libunistring"
+name = "libunistring"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libunistring"]
+
+[defaults]
+note = "Unicode string library"

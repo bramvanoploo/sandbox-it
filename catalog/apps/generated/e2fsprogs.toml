@@ -1,0 +1,8 @@
+id = "e2fsprogs"
+name = "e2fsprogs"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["e2fsprogs"]

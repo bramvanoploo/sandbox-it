@@ -1,0 +1,11 @@
+id = "font-siemreap"
+name = "font-siemreap"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-siemreap"]
+
+[defaults]
+note = "Font package; installs font files only, no executable UI"

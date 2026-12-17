@@ -1,0 +1,11 @@
+id = "mmhmm"
+name = "mmhmm"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mmhmm"]
+
+[defaults]
+note = "Screen/camera presentation tool; needs camera and mic access."

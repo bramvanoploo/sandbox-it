@@ -1,0 +1,11 @@
+id = "libdazzle"
+name = "libdazzle"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libdazzle"]
+
+[defaults]
+note = "GNOME companion library to GObject/Gtk+; dependency only."

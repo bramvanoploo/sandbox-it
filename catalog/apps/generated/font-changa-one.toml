@@ -1,0 +1,12 @@
+id = "font-changa-one"
+name = "font-changa-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-changa-one"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs typeface files only"

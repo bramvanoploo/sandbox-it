@@ -1,0 +1,11 @@
+id = "font-bpmf-zihi-kai-std"
+name = "font-bpmf-zihi-kai-std"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-bpmf-zihi-kai-std"]
+
+[defaults]
+note = "Font files only, no executable"

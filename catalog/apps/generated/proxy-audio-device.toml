@@ -1,0 +1,8 @@
+id = "proxy-audio-device"
+name = "proxy-audio-device"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["proxy-audio-device"]

@@ -1,0 +1,8 @@
+id = "free42-decimal"
+name = "free42-decimal"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["free42-decimal"]

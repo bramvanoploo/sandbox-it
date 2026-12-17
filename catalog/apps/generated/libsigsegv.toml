@@ -1,0 +1,11 @@
+id = "libsigsegv"
+name = "libsigsegv"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libsigsegv"]
+
+[defaults]
+note = "User-mode page fault handling library."

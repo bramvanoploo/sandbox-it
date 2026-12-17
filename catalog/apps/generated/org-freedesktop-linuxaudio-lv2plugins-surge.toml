@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-lv2plugins-surge"
+name = "Surge"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Lv2Plugins.Surge"]
+
+[defaults]
+note = "LV2 synth plugin bundle"

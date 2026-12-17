@@ -1,0 +1,11 @@
+id = "org-imitationpickles-barbie"
+name = "Seahorse Adventures"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.imitationpickles.barbie"]
+
+[defaults]
+note = "Small GUI game; no game category available, closest fit is desktop-utility."

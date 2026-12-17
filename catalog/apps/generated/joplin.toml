@@ -1,0 +1,8 @@
+id = "joplin"
+name = "joplin"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["joplin"]

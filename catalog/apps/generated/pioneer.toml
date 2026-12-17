@@ -1,0 +1,11 @@
+id = "pioneer"
+name = "pioneer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pioneer"]
+
+[defaults]
+note = "SDL game; GUI app, no game category available."

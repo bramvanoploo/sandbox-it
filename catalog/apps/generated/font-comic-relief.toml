@@ -1,0 +1,11 @@
+id = "font-comic-relief"
+name = "font-comic-relief"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-comic-relief"]
+
+[defaults]
+note = "Font cask; installs typeface into system font directory."

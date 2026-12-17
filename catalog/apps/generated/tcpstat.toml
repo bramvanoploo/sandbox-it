@@ -1,0 +1,8 @@
+id = "tcpstat"
+name = "tcpstat"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tcpstat"]

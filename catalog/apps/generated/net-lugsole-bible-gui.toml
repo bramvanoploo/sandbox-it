@@ -1,0 +1,11 @@
+id = "net-lugsole-bible-gui"
+name = "Bible"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.lugsole.bible_gui"]
+
+[defaults]
+note = "Bible reader with multiple translations"

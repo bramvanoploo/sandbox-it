@@ -1,0 +1,11 @@
+id = "prince"
+name = "prince"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["prince"]
+
+[defaults]
+note = "HTML-to-PDF converter; run on source HTML directories"

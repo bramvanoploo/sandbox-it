@@ -1,0 +1,8 @@
+id = "fs-uae-launcher"
+name = "fs-uae-launcher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["fs-uae-launcher"]

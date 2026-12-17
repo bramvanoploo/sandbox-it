@@ -1,0 +1,11 @@
+id = "clib"
+name = "clib"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["clib"]
+
+[defaults]
+note = "C package/build manager; needs write access to project dirs."

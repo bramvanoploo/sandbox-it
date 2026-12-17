@@ -1,0 +1,11 @@
+id = "byos"
+name = "byos"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["byos"]
+
+[defaults]
+note = "Companion/agent for Byos Secure Edge network devices"

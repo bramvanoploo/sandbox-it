@@ -1,0 +1,8 @@
+id = "cloc"
+name = "cloc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cloc"]

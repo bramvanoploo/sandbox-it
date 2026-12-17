@@ -1,0 +1,11 @@
+id = "gotun"
+name = "gotun"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gotun"]
+
+[defaults]
+note = "HTTP proxy tunneled over SSH; requires reachable SSH host"

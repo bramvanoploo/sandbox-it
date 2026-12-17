@@ -1,0 +1,12 @@
+id = "font-gochi-hand"
+name = "font-gochi-hand"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-gochi-hand"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Script typeface cask."

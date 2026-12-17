@@ -1,0 +1,11 @@
+id = "mini-program-studio"
+name = "mini-program-studio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mini-program-studio"]
+
+[defaults]
+note = "IDE for Alipay mini-programs; may need network for emulator/debug."

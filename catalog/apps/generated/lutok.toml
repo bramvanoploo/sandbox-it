@@ -1,0 +1,11 @@
+id = "lutok"
+name = "lutok"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lutok"]
+
+[defaults]
+note = "C++ library binding Lua; no interactive UI"

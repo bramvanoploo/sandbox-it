@@ -1,0 +1,12 @@
+id = "mycloud"
+name = "mycloud"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mycloud"]
+
+[defaults]
+note = "Cloud storage sync client"
+extra_allow_write = ["~/MyCloud"]

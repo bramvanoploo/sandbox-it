@@ -1,0 +1,8 @@
+id = "cpio"
+name = "cpio"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cpio"]

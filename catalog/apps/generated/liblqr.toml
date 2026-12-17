@@ -1,0 +1,11 @@
+id = "liblqr"
+name = "liblqr"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["liblqr"]
+
+[defaults]
+note = "C/C++ library only; no executable to launch"

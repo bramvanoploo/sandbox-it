@@ -1,0 +1,11 @@
+id = "livebook-nightly"
+name = "livebook@nightly"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["livebook@nightly"]
+
+[defaults]
+note = "Nightly build of Livebook notebook server"

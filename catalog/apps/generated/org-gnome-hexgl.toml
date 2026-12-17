@@ -1,0 +1,11 @@
+id = "org-gnome-hexgl"
+name = "HexGL"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.HexGL"]
+
+[defaults]
+note = "WebGL space racing game; no game category available"

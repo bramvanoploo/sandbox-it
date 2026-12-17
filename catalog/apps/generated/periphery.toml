@@ -1,0 +1,11 @@
+id = "periphery"
+name = "periphery"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["periphery"]
+
+[defaults]
+note = "Static analysis CLI; reads Swift project, writes reports."

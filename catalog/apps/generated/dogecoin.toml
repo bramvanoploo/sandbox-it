@@ -1,0 +1,11 @@
+id = "dogecoin"
+name = "dogecoin"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dogecoin"]
+
+[defaults]
+note = "Runs wallet GUI plus dogecoin-qt node daemon"

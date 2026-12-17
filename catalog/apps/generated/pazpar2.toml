@@ -1,0 +1,11 @@
+id = "pazpar2"
+name = "pazpar2"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pazpar2"]
+
+[defaults]
+note = "Metasearch webservice daemon; listens on a local port"

@@ -1,0 +1,8 @@
+id = "org-rncbc-qsynth"
+name = "Qsynth"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.rncbc.qsynth"]

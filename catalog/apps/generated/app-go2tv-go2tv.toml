@@ -1,0 +1,8 @@
+id = "app-go2tv-go2tv"
+name = "Go2TV"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.go2tv.go2tv"]

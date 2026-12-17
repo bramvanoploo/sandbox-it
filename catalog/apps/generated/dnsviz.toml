@@ -1,0 +1,11 @@
+id = "dnsviz"
+name = "dnsviz"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dnsviz"]
+
+[defaults]
+note = "Generates DNS/DNSSEC graphs; visualization output is HTML"

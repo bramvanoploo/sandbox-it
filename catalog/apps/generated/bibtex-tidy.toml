@@ -1,0 +1,8 @@
+id = "bibtex-tidy"
+name = "bibtex-tidy"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bibtex-tidy"]

@@ -1,0 +1,8 @@
+id = "org-sugarlabs-readetexts"
+name = "Read ETexts"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.sugarlabs.ReadETexts"]

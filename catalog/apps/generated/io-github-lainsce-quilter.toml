@@ -1,0 +1,11 @@
+id = "io-github-lainsce-quilter"
+name = "Quilter"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.lainsce.Quilter"]
+
+[defaults]
+note = "GNOME note-taking app"

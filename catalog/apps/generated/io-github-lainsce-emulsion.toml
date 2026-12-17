@@ -1,0 +1,11 @@
+id = "io-github-lainsce-emulsion"
+name = "Emulsion"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.lainsce.Emulsion"]
+
+[defaults]
+note = "Color palette manager"

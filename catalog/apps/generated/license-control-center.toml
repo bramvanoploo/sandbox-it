@@ -1,0 +1,11 @@
+id = "license-control-center"
+name = "license-control-center"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["license-control-center"]
+
+[defaults]
+note = "iLok music software license manager"

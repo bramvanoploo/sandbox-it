@@ -1,0 +1,8 @@
+id = "time-out"
+name = "time-out"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["time-out"]

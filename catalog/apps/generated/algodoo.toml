@@ -1,0 +1,11 @@
+id = "algodoo"
+name = "algodoo"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["algodoo"]
+
+[defaults]
+note = "2D physics sandbox drawing app"

@@ -1,0 +1,11 @@
+id = "net-krafting-semantik-lang-english"
+name = "SemantiK English Language Pack"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.krafting.SemantiK.Lang.English"]
+
+[defaults]
+note = "Language pack for SemantiK"

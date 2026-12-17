@@ -1,0 +1,8 @@
+id = "org-jaspstats-jasp"
+name = "JASP"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.jaspstats.JASP"]

@@ -1,0 +1,11 @@
+id = "wxpython"
+name = "wxpython"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["wxpython"]
+
+[defaults]
+note = "Python bindings library for wxWidgets."

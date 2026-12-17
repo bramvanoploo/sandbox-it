@@ -1,0 +1,8 @@
+id = "toml2json"
+name = "toml2json"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["toml2json"]

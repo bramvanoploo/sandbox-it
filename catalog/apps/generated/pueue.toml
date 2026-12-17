@@ -1,0 +1,12 @@
+id = "pueue"
+name = "pueue"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pueue"]
+
+[defaults]
+note = "Client talks to a background daemon; state in ~/.config/pueue"
+extra_allow_write = ["~/.config/pueue", "~/.local/share/pueue"]

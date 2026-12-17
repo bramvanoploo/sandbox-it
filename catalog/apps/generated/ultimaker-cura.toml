@@ -1,0 +1,8 @@
+id = "ultimaker-cura"
+name = "ultimaker-cura"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ultimaker-cura"]

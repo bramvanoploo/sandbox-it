@@ -1,0 +1,11 @@
+id = "geckodriver"
+name = "geckodriver"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["geckodriver"]
+
+[defaults]
+note = "WebDriver proxy daemon for Firefox automation"

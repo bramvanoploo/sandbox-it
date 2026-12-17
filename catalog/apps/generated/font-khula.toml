@@ -1,0 +1,11 @@
+id = "font-khula"
+name = "font-khula"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-khula"]
+
+[defaults]
+note = "Font package (Devanagari/Latin); no executable"

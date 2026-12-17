@@ -1,0 +1,8 @@
+id = "magic-wormhole"
+name = "magic-wormhole"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["magic-wormhole"]

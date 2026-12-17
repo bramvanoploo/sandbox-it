@@ -1,0 +1,11 @@
+id = "libgr"
+name = "libgr"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libgr"]
+
+[defaults]
+note = "Graphics framework library for visualization apps"

@@ -1,0 +1,11 @@
+id = "polaris"
+name = "polaris"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["polaris"]
+
+[defaults]
+note = "Scans Kubernetes manifests for best practices"

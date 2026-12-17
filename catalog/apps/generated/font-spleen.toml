@@ -1,0 +1,12 @@
+id = "font-spleen"
+name = "font-spleen"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-spleen"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Monospaced bitmap terminal fonts; files only, no executable"

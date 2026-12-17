@@ -1,0 +1,11 @@
+id = "font-noto-serif-yezidi"
+name = "font-noto-serif-yezidi"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-serif-yezidi"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable"

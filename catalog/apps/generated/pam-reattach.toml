@@ -1,0 +1,11 @@
+id = "pam-reattach"
+name = "pam-reattach"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pam-reattach"]
+
+[defaults]
+note = "PAM shared module loaded by the login stack, not run directly"

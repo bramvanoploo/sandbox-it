@@ -1,0 +1,12 @@
+id = "censys"
+name = "censys"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["censys"]
+
+[defaults]
+extra_allowed_domains = ["api.censys.io"]
+note = "Requires Censys API credentials."

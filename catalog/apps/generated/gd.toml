@@ -1,0 +1,11 @@
+id = "gd"
+name = "gd"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gd"]
+
+[defaults]
+note = "Image manipulation library; no standalone executable"

@@ -1,0 +1,11 @@
+id = "nullclaw"
+name = "nullclaw"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nullclaw"]
+
+[defaults]
+note = "Autonomous agent runtime"

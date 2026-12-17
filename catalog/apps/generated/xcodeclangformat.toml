@@ -1,0 +1,11 @@
+id = "xcodeclangformat"
+name = "xcodeclangformat"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xcodeclangformat"]
+
+[defaults]
+note = "Xcode source editor extension wrapping clang-format"

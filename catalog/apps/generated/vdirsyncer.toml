@@ -1,0 +1,14 @@
+id = "vdirsyncer"
+name = "vdirsyncer"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vdirsyncer"]
+
+[defaults]
+working_dir = "~/.config/vdirsyncer"
+extra_allow_write = ["~/.config/vdirsyncer", "~/.local/share/vdirsyncer"]
+extra_allowed_domains = ["github.com", "calendar.googleapis.com", "dav.example.com"]
+note = "Syncs CalDAV/CardDAV; typically run on a cron schedule."

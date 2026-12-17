@@ -1,0 +1,11 @@
+id = "so-onekey-wallet"
+name = "OneKey"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["so.onekey.Wallet"]
+
+[defaults]
+note = "Crypto wallet GUI; needs network access for blockchain RPC."

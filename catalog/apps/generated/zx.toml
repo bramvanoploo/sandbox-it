@@ -1,0 +1,8 @@
+id = "zx"
+name = "zx"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zx"]

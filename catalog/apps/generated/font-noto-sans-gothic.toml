@@ -1,0 +1,11 @@
+id = "font-noto-sans-gothic"
+name = "font-noto-sans-gothic"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-gothic"]
+
+[defaults]
+note = "Font files installed to system font directory; no executable."

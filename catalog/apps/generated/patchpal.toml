@@ -1,0 +1,8 @@
+id = "patchpal"
+name = "patchpal"
+category = "ai-agent"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["patchpal"]

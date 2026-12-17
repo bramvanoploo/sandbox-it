@@ -1,0 +1,8 @@
+id = "yazi"
+name = "yazi"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["yazi"]

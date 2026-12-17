@@ -1,0 +1,11 @@
+id = "sqlboiler"
+name = "sqlboiler"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sqlboiler"]
+
+[defaults]
+note = "Code generator; needs a reachable database schema."

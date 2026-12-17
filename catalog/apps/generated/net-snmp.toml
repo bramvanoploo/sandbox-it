@@ -1,0 +1,8 @@
+id = "net-snmp"
+name = "net-snmp"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["net-snmp"]

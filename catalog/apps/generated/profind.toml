@@ -1,0 +1,8 @@
+id = "profind"
+name = "profind"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["profind"]

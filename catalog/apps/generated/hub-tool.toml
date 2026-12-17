@@ -1,0 +1,11 @@
+id = "hub-tool"
+name = "hub-tool"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hub-tool"]
+
+[defaults]
+extra_allowed_domains = ["hub.docker.com"]

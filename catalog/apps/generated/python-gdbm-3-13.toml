@@ -1,0 +1,8 @@
+id = "python-gdbm-3-13"
+name = "python-gdbm@3.13"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["python-gdbm@3.13"]

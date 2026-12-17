@@ -1,0 +1,11 @@
+id = "com-axosoft-gitkraken"
+name = "GitKraken"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.axosoft.GitKraken"]
+
+[defaults]
+note = "Git client GUI"

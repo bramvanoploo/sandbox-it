@@ -1,0 +1,8 @@
+id = "notion-calendar"
+name = "notion-calendar"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["notion-calendar"]

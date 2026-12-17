@@ -1,0 +1,11 @@
+id = "font-marcellus"
+name = "font-marcellus"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-marcellus"]
+
+[defaults]
+note = "Font cask; installs font files only, no executable"

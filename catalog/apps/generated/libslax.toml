@@ -1,0 +1,11 @@
+id = "libslax"
+name = "libslax"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libslax"]
+
+[defaults]
+note = "SLAX/XSLT alternative; provides slax CLI"

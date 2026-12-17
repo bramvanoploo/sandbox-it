@@ -1,0 +1,11 @@
+id = "shared-mime-info"
+name = "shared-mime-info"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["shared-mime-info"]
+
+[defaults]
+note = "MIME database; update-mime-database CLI"

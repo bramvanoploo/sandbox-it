@@ -1,0 +1,8 @@
+id = "dana-dex"
+name = "dana-dex"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dana-dex"]

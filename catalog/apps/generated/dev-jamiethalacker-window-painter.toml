@@ -1,0 +1,11 @@
+id = "dev-jamiethalacker-window-painter"
+name = "Window Painter"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.jamiethalacker.window_painter"]
+
+[defaults]
+note = "Colour-matching puzzle game"

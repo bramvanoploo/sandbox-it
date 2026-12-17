@@ -1,0 +1,11 @@
+id = "org-jdownloader-jdownloader"
+name = "JDownloader"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.jdownloader.JDownloader"]
+
+[defaults]
+note = "GUI download manager; needs write access to download folder"

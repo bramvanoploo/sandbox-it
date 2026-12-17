@@ -1,0 +1,8 @@
+id = "minuit2"
+name = "minuit2"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["minuit2"]

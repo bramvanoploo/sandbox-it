@@ -1,0 +1,11 @@
+id = "sunlogincontrol"
+name = "sunlogincontrol"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sunlogincontrol"]
+
+[defaults]
+note = "Remote-desktop target agent; runs persistently in background."

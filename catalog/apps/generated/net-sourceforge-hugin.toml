@@ -1,0 +1,8 @@
+id = "net-sourceforge-hugin"
+name = "hugin"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sourceforge.Hugin"]

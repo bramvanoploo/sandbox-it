@@ -1,0 +1,11 @@
+id = "cryfs"
+name = "cryfs"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cryfs"]
+
+[defaults]
+note = "FUSE-based encrypted filesystem; needs /dev/fuse and mount privileges"

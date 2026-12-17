@@ -1,0 +1,11 @@
+id = "sabnzbd"
+name = "sabnzbd"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sabnzbd"]
+
+[defaults]
+note = "Usenet downloader daemon with web UI"

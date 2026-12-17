@@ -1,0 +1,11 @@
+id = "net-sourceforge-mcomix"
+name = "MComix"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sourceforge.mcomix"]
+
+[defaults]
+note = "Comic/image viewer"

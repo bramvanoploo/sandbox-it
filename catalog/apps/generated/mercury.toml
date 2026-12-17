@@ -1,0 +1,8 @@
+id = "mercury"
+name = "mercury"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mercury"]

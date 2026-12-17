@@ -1,0 +1,8 @@
+id = "claude-cmd"
+name = "claude-cmd"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["claude-cmd"]

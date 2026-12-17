@@ -1,0 +1,11 @@
+id = "org-kicad-kicad-library-footprints"
+name = "Footprints"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kicad.KiCad.Library.Footprints"]
+
+[defaults]
+note = "KiCad footprint library browser; companion to KiCad."

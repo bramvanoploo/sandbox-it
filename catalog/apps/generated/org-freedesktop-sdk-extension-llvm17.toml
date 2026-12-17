@@ -1,0 +1,11 @@
+id = "org-freedesktop-sdk-extension-llvm17"
+name = "LLVM 17"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.llvm17"]
+
+[defaults]
+note = "Freedesktop SDK extension providing LLVM 17 compiler tools; not a standalone app"

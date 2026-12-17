@@ -1,0 +1,8 @@
+id = "net-tedomum-capbattleship"
+name = "Cap: Pirate Battleship"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.tedomum.CapBattleship"]

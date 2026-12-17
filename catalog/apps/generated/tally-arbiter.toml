@@ -1,0 +1,8 @@
+id = "tally-arbiter"
+name = "tally-arbiter"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tally-arbiter"]

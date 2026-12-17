@@ -1,0 +1,12 @@
+id = "alloydb-auth-proxy"
+name = "alloydb-auth-proxy"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["alloydb-auth-proxy"]
+
+[defaults]
+extra_allowed_domains = ["googleapis.com"]
+note = "Runs as long-lived proxy; needs Cloud SQL Auth Proxy socket access"

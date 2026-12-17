@@ -1,0 +1,11 @@
+id = "mpdscribble"
+name = "mpdscribble"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mpdscribble"]
+
+[defaults]
+note = "Daemon that scrobbles mpd playback to Last.fm."

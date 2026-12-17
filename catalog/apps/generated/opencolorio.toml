@@ -1,0 +1,11 @@
+id = "opencolorio"
+name = "opencolorio"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["opencolorio"]
+
+[defaults]
+note = "Color management library; ships CLI utilities."

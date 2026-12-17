@@ -1,0 +1,11 @@
+id = "jpeg-turbo"
+name = "jpeg-turbo"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jpeg-turbo"]
+
+[defaults]
+note = "Codec library plus CLI tools"

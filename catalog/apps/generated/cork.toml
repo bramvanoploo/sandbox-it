@@ -1,0 +1,11 @@
+id = "cork"
+name = "cork"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cork"]
+
+[defaults]
+note = "GUI companion for Homebrew"

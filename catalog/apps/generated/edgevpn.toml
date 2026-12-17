@@ -1,0 +1,11 @@
+id = "edgevpn"
+name = "edgevpn"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["edgevpn"]
+
+[defaults]
+note = "Runs as a long-lived p2p VPN daemon; needs network"

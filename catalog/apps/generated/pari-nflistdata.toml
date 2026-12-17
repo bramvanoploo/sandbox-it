@@ -1,0 +1,11 @@
+id = "pari-nflistdata"
+name = "pari-nflistdata"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pari-nflistdata"]
+
+[defaults]
+note = "Data package for PARI/GP; no executable entrypoint"

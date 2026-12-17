@@ -1,0 +1,8 @@
+id = "software-haven-havendesktop"
+name = "Haven"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["software.haven.HavenDesktop"]

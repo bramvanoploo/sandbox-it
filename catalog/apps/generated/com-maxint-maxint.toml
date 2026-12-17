@@ -1,0 +1,11 @@
+id = "com-maxint-maxint"
+name = "Maxint"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.maxint.maxint"]
+
+[defaults]
+note = "Personal finance tracking GUI."

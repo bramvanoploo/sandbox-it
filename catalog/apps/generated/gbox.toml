@@ -1,0 +1,8 @@
+id = "gbox"
+name = "gbox"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gbox"]

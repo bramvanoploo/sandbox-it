@@ -1,0 +1,11 @@
+id = "libsidplayfp"
+name = "libsidplayfp"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libsidplayfp"]
+
+[defaults]
+note = "C64 SID music playback library."

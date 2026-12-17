@@ -1,0 +1,11 @@
+id = "uvicorn"
+name = "uvicorn"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["uvicorn"]
+
+[defaults]
+note = "ASGI HTTP server; runs as a long-lived process"

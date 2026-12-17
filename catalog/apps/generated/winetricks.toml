@@ -1,0 +1,11 @@
+id = "winetricks"
+name = "winetricks"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["winetricks"]
+
+[defaults]
+note = "Requires Wine; some actions need GUI dialogs"

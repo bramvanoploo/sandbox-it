@@ -1,0 +1,11 @@
+id = "fizmo"
+name = "fizmo"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fizmo"]
+
+[defaults]
+note = "Interactive fiction Z-Machine interpreter"

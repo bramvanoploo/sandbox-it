@@ -1,0 +1,8 @@
+id = "io-github-heathcliff26-turbo-clicker"
+name = "Turbo Clicker"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.heathcliff26.turbo-clicker"]

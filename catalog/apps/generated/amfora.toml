@@ -1,0 +1,8 @@
+id = "amfora"
+name = "amfora"
+category = "web-browser"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["amfora"]

@@ -1,0 +1,12 @@
+id = "org-grisbi-grisbi"
+name = "Grisbi"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.grisbi.Grisbi"]
+
+[defaults]
+extra_allow_write = ["~/.grisbi"]
+note = "Stores its finance database under ~/.grisbi."

@@ -1,0 +1,11 @@
+id = "aws-rotate-key"
+name = "aws-rotate-key"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aws-rotate-key"]
+
+[defaults]
+extra_allowed_domains = ["iam.amazonaws.com", "sts.amazonaws.com"]

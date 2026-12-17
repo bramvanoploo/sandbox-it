@@ -1,0 +1,11 @@
+id = "libsigrokdecode"
+name = "libsigrokdecode"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libsigrokdecode"]
+
+[defaults]
+note = "Protocol decoder library for sigrok."

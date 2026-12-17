@@ -1,0 +1,8 @@
+id = "framework-tool-tui"
+name = "framework-tool-tui"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["framework-tool-tui"]

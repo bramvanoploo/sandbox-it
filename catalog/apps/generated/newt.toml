@@ -1,0 +1,11 @@
+id = "newt"
+name = "newt"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["newt"]
+
+[defaults]
+note = "Library for text-mode UIs, not a standalone app"

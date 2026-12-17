@@ -1,0 +1,11 @@
+id = "com-glitchedpolygons-l8w8jwtgui"
+name = "L8W8JWT GUI"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.glitchedpolygons.l8w8jwtgui"]
+
+[defaults]
+note = "GUI helper for encoding/decoding/signing JWTs"

@@ -1,0 +1,11 @@
+id = "ntfstool-pro"
+name = "ntfstool-pro"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ntfstool-pro"]
+
+[defaults]
+note = "Requires kernel extension/system extension approval for NTFS write access"

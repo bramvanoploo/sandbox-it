@@ -1,0 +1,11 @@
+id = "libilbc"
+name = "libilbc"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libilbc"]
+
+[defaults]
+note = "iLBC audio codec library; dependency only"

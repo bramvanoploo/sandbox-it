@@ -1,0 +1,8 @@
+id = "shfmt"
+name = "shfmt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["shfmt"]

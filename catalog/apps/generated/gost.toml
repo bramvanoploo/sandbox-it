@@ -1,0 +1,11 @@
+id = "gost"
+name = "gost"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gost"]
+
+[defaults]
+note = "Proxy tunnel; requires outbound network access."

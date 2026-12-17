@@ -1,0 +1,11 @@
+id = "simplenote"
+name = "simplenote"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["simplenote"]
+
+[defaults]
+extra_allowed_domains = ["simplenote.com"]

@@ -1,0 +1,8 @@
+id = "org-gnome-nautilus"
+name = "Nautilus"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.Nautilus"]

@@ -1,0 +1,11 @@
+id = "pms"
+name = "pms"
+category = "audio-production"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["pms"]
+
+[defaults]
+note = "ncurses MPD client"

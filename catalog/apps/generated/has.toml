@@ -1,0 +1,8 @@
+id = "has"
+name = "has"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["has"]

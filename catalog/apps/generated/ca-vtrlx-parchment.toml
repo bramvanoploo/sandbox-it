@@ -1,0 +1,11 @@
+id = "ca-vtrlx-parchment"
+name = "Parchment"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ca.vtrlx.Parchment"]
+
+[defaults]
+note = "Minimal plain-text editor"

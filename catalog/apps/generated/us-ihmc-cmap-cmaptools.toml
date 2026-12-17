@@ -1,0 +1,8 @@
+id = "us-ihmc-cmap-cmaptools"
+name = "CmapTools"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["us.ihmc.cmap.CmapTools"]

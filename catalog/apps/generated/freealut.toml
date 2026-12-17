@@ -1,0 +1,11 @@
+id = "freealut"
+name = "freealut"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["freealut"]
+
+[defaults]
+note = "Library (OpenAL ALUT), no standalone binary"

@@ -1,0 +1,11 @@
+id = "jena"
+name = "jena"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jena"]
+
+[defaults]
+note = "semantic web framework/library with CLI utilities"

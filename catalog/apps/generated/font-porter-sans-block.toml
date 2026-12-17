@@ -1,0 +1,11 @@
+id = "font-porter-sans-block"
+name = "font-porter-sans-block"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-porter-sans-block"]
+
+[defaults]
+note = "Font package installed to system font directory"

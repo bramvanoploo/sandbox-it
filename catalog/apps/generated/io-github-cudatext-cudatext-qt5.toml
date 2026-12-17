@@ -1,0 +1,11 @@
+id = "io-github-cudatext-cudatext-qt5"
+name = "CudaText-Qt5"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.cudatext.CudaText-Qt5"]
+
+[defaults]
+note = "Lightweight cross-platform text editor"

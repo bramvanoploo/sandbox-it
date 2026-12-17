@@ -1,0 +1,12 @@
+id = "ld-find-code-refs"
+name = "ld-find-code-refs"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ld-find-code-refs"]
+
+[defaults]
+extra_allowed_domains = ["api.launchdarkly.com"]
+note = "Uploads feature flag references to LaunchDarkly"

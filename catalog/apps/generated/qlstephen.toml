@@ -1,0 +1,11 @@
+id = "qlstephen"
+name = "qlstephen"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qlstephen"]
+
+[defaults]
+note = "Quick Look generator plugin for extensionless plaintext"

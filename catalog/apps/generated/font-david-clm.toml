@@ -1,0 +1,11 @@
+id = "font-david-clm"
+name = "font-david-clm"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-david-clm"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable."

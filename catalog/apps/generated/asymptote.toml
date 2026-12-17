@@ -1,0 +1,11 @@
+id = "asymptote"
+name = "asymptote"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["asymptote"]
+
+[defaults]
+note = "Vector graphics/typesetting; renders to PDF/SVG"

@@ -1,0 +1,12 @@
+id = "font-tinos"
+name = "font-tinos"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tinos"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts", "/Library/Fonts"]
+note = "Font cask; installs Tinos typeface files only"

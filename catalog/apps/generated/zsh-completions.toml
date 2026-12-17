@@ -1,0 +1,11 @@
+id = "zsh-completions"
+name = "zsh-completions"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zsh-completions"]
+
+[defaults]
+note = "Extra Zsh completion definitions"

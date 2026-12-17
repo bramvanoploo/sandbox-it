@@ -1,0 +1,11 @@
+id = "sfcgal"
+name = "sfcgal"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sfcgal"]
+
+[defaults]
+note = "C++ library; no standalone executable"

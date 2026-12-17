@@ -1,0 +1,11 @@
+id = "font-bigblue-terminal-nerd-font"
+name = "font-bigblue-terminal-nerd-font"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-bigblue-terminal-nerd-font"]
+
+[defaults]
+note = "Patched terminal font with Nerd Font icons"

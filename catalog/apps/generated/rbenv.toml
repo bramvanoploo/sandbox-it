@@ -1,0 +1,8 @@
+id = "rbenv"
+name = "rbenv"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rbenv"]

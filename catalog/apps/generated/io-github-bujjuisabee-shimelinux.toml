@@ -1,0 +1,11 @@
+id = "io-github-bujjuisabee-shimelinux"
+name = "ShimeLinux"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.bujjuisabee.shimelinux"]
+
+[defaults]
+note = "Shimeji desktop pet overlay"

@@ -1,0 +1,11 @@
+id = "libpanel"
+name = "libpanel"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libpanel"]
+
+[defaults]
+note = "GTK 4 dock/panel widget library"

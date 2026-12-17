@@ -1,0 +1,11 @@
+id = "jsonnet-bundler"
+name = "jsonnet-bundler"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jsonnet-bundler"]
+
+[defaults]
+extra_allow_write = ["~/.cache/jsonnet-bundler"]

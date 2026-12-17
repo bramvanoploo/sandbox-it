@@ -1,0 +1,11 @@
+id = "libkiwix"
+name = "libkiwix"
+category = "web-browser"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libkiwix"]
+
+[defaults]
+note = "Shared ZIM access library used by Kiwix ports."

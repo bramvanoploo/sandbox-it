@@ -1,0 +1,11 @@
+id = "com-sevenkfans-sevenkaa"
+name = "Seven Kingdoms: Ancient Adversaries"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.sevenkfans.sevenkaa"]
+
+[defaults]
+note = "RTS game; GUI app, optional network for multiplayer."

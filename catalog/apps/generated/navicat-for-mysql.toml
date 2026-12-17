@@ -1,0 +1,8 @@
+id = "navicat-for-mysql"
+name = "navicat-for-mysql"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["navicat-for-mysql"]

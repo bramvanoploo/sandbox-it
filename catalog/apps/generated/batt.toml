@@ -1,0 +1,11 @@
+id = "batt"
+name = "batt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["batt"]
+
+[defaults]
+note = "Charge limit control may require elevated privileges"

@@ -1,0 +1,8 @@
+id = "brogue"
+name = "brogue"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["brogue"]

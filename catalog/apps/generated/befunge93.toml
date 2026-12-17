@@ -1,0 +1,8 @@
+id = "befunge93"
+name = "befunge93"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["befunge93"]

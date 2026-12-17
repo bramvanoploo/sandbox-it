@@ -1,0 +1,8 @@
+id = "io-github-dubstar-04-design"
+name = "Design"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.dubstar_04.design"]

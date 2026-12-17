@@ -1,0 +1,11 @@
+id = "io-github-mhhemati0-webarchive"
+name = "Web Archive"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.mhhemati0.WebArchive"]
+
+[defaults]
+note = "Browses locally archived sites; offline content only."

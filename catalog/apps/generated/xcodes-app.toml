@@ -1,0 +1,11 @@
+id = "xcodes-app"
+name = "xcodes-app"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["xcodes-app"]
+
+[defaults]
+note = "Manages Xcode versions; needs write access to /Applications"

@@ -1,0 +1,11 @@
+id = "smartmontools"
+name = "smartmontools"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["smartmontools"]
+
+[defaults]
+note = "smartctl CLI; smartd daemon optional"

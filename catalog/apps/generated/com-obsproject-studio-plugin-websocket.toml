@@ -1,0 +1,11 @@
+id = "com-obsproject-studio-plugin-websocket"
+name = "WebSocket Server (Legacy)"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.obsproject.Studio.Plugin.WebSocket"]
+
+[defaults]
+note = "OBS plugin exposing a local WebSocket control server (legacy 4.x protocol)"

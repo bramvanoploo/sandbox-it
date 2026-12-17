@@ -1,0 +1,8 @@
+id = "org-gnome-gitlab-johannesjh-favagtk"
+name = "Fava"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.gitlab.johannesjh.favagtk"]

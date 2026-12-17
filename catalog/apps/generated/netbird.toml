@@ -1,0 +1,11 @@
+id = "netbird"
+name = "netbird"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["netbird"]
+
+[defaults]
+note = "VPN peer daemon plus management CLI"

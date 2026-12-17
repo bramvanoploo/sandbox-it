@@ -1,0 +1,11 @@
+id = "rtmpdump"
+name = "rtmpdump"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rtmpdump"]
+
+[defaults]
+note = "Downloads RTMP streams over network."

@@ -1,0 +1,11 @@
+id = "sqliteodbc"
+name = "sqliteodbc"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sqliteodbc"]
+
+[defaults]
+note = "ODBC driver shared library, not a standalone app"

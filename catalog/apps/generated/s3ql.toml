@@ -1,0 +1,11 @@
+id = "s3ql"
+name = "s3ql"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["s3ql"]
+
+[defaults]
+note = "FUSE mounter; needs /dev/fuse access"

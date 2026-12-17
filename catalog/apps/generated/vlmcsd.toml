@@ -1,0 +1,11 @@
+id = "vlmcsd"
+name = "vlmcsd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vlmcsd"]
+
+[defaults]
+note = "Listens on TCP 1688 as KMS emulator"

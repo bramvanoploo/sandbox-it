@@ -1,0 +1,11 @@
+id = "qlfits"
+name = "qlfits"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qlfits"]
+
+[defaults]
+note = "Quick Look plugin; requires Quick Look host"

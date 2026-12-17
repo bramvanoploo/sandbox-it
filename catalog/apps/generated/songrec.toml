@@ -1,0 +1,11 @@
+id = "songrec"
+name = "songrec"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["songrec"]
+
+[defaults]
+note = "GUI Shazam-style music recognition client"

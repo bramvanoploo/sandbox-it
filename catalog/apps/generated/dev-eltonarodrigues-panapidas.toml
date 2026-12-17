@@ -1,0 +1,8 @@
+id = "dev-eltonarodrigues-panapidas"
+name = "Panapidas"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.eltonarodrigues.panapidas"]

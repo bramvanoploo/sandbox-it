@@ -1,0 +1,11 @@
+id = "ffmpeg-5"
+name = "ffmpeg@5"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ffmpeg@5"]
+
+[defaults]
+note = "Pinned version"

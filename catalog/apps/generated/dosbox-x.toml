@@ -1,0 +1,8 @@
+id = "dosbox-x"
+name = "dosbox-x"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dosbox-x"]

@@ -1,0 +1,11 @@
+id = "jsontoolkit"
+name = "jsontoolkit"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jsontoolkit"]
+
+[defaults]
+note = "C++ header library, no executable entrypoint"

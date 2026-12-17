@@ -1,0 +1,12 @@
+id = "font-chakra-petch"
+name = "font-chakra-petch"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-chakra-petch"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs typeface files only"

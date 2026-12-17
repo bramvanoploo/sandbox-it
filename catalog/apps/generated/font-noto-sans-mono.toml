@@ -1,0 +1,11 @@
+id = "font-noto-sans-mono"
+name = "font-noto-sans-mono"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-mono"]
+
+[defaults]
+note = "Font-only cask; installs typeface files, no runnable app."

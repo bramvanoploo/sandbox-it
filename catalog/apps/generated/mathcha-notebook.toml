@@ -1,0 +1,11 @@
+id = "mathcha-notebook"
+name = "mathcha-notebook"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mathcha-notebook"]
+
+[defaults]
+note = "Mathematics document editor"

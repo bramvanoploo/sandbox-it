@@ -1,0 +1,11 @@
+id = "org-jabref-jabref"
+name = "JabRef"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.jabref.jabref"]
+
+[defaults]
+note = "Manages BibTeX/biblatex reference databases"

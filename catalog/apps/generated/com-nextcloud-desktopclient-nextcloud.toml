@@ -1,0 +1,12 @@
+id = "com-nextcloud-desktopclient-nextcloud"
+name = "Nextcloud Desktop Client"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.nextcloud.desktopclient.nextcloud"]
+
+[defaults]
+extra_allow_write = ["~/Nextcloud"]
+note = "Syncs a local folder with a Nextcloud server"

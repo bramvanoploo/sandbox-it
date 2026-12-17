@@ -1,0 +1,11 @@
+id = "org-ppsspp-ppsspp"
+name = "PPSSPP"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.ppsspp.PPSSPP"]
+
+[defaults]
+note = "PSP emulator; needs GPU access and game file reads"

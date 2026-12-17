@@ -1,0 +1,8 @@
+id = "octosql"
+name = "octosql"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["octosql"]

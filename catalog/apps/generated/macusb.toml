@@ -1,0 +1,11 @@
+id = "macusb"
+name = "macusb"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["macusb"]
+
+[defaults]
+note = "Requires removable USB drive access"

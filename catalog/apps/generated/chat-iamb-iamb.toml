@@ -1,0 +1,12 @@
+id = "chat-iamb-iamb"
+name = "iamb"
+category = "productivity-chat"
+app_type = "tui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["chat.iamb.iamb"]
+
+[defaults]
+note = "Matrix client; needs access to a homeserver."
+extra_allowed_domains = ["matrix.org"]

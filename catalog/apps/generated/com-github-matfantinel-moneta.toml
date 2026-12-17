@@ -1,0 +1,8 @@
+id = "com-github-matfantinel-moneta"
+name = "moneta"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.matfantinel.moneta"]

@@ -1,0 +1,11 @@
+id = "font-noto-serif-bengali"
+name = "font-noto-serif-bengali"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-serif-bengali"]
+
+[defaults]
+note = "Font cask: Noto Serif typeface files, no executable"

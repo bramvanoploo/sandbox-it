@@ -1,0 +1,12 @@
+id = "gemini-cli"
+name = "gemini-cli"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gemini-cli"]
+
+[defaults]
+extra_allowed_domains = ["generativelanguage.googleapis.com"]
+note = "Requires Gemini API key; network access needed."

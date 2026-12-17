@@ -1,0 +1,11 @@
+id = "mcp-proxy"
+name = "mcp-proxy"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mcp-proxy"]
+
+[defaults]
+note = "Transport bridge between Streamable HTTP and stdio"

@@ -1,0 +1,11 @@
+id = "font-noto-sans-buhid"
+name = "font-noto-sans-buhid"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-buhid"]
+
+[defaults]
+note = "Font package; installs typeface files only, no executable"

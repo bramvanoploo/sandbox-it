@@ -1,0 +1,11 @@
+id = "mentat"
+name = "mentat"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mentat"]
+
+[defaults]
+note = "Requires OpenAI API key; network access to api.openai.com"

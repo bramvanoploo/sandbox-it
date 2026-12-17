@@ -1,0 +1,11 @@
+id = "dev-geopjr-collision"
+name = "Collision"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.geopjr.Collision"]
+
+[defaults]
+note = "File hash checker"

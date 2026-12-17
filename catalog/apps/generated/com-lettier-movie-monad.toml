@@ -1,0 +1,11 @@
+id = "com-lettier-movie-monad"
+name = "Movie Monad"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.lettier.movie-monad"]
+
+[defaults]
+note = "Video player, not an editor"

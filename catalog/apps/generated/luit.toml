@@ -1,0 +1,11 @@
+id = "luit"
+name = "luit"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["luit"]
+
+[defaults]
+note = "Encoding filter between apps and terminal emulator."

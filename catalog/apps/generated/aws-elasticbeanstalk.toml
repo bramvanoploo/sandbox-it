@@ -1,0 +1,11 @@
+id = "aws-elasticbeanstalk"
+name = "aws-elasticbeanstalk"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aws-elasticbeanstalk"]
+
+[defaults]
+extra_allowed_domains = ["elasticbeanstalk.amazonaws.com", "sts.amazonaws.com"]

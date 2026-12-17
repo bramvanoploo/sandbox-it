@@ -1,0 +1,11 @@
+id = "net-mkiol-speechnote-addon-amd"
+name = "Speech Note AMD"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.mkiol.SpeechNote.Addon.amd"]
+
+[defaults]
+note = "GPU acceleration addon for Speech Note, not standalone"

@@ -1,0 +1,11 @@
+id = "sdl-gfx"
+name = "sdl_gfx"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sdl_gfx"]
+
+[defaults]
+note = "SDL2 drawing library; no standalone binary"

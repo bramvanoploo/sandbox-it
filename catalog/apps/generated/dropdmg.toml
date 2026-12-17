@@ -1,0 +1,8 @@
+id = "dropdmg"
+name = "dropdmg"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dropdmg"]

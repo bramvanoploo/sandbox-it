@@ -1,0 +1,11 @@
+id = "grok-bot"
+name = "grok-bot"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["grok-bot"]
+
+[defaults]
+note = "AI teammate integrating with external apps and tools."

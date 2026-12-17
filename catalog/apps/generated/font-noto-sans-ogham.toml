@@ -1,0 +1,11 @@
+id = "font-noto-sans-ogham"
+name = "font-noto-sans-ogham"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-ogham"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable."

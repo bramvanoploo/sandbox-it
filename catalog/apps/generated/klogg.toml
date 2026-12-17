@@ -1,0 +1,11 @@
+id = "klogg"
+name = "klogg"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["klogg"]
+
+[defaults]
+note = "Reads log files; may need read access to log directories"

@@ -1,0 +1,11 @@
+id = "font-playwrite-nz-basic-guides"
+name = "font-playwrite-nz-basic-guides"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-nz-basic-guides"]
+
+[defaults]
+note = "Font-only cask; installs handwriting font files, no executable."

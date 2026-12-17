@@ -1,0 +1,8 @@
+id = "graphviz2drawio"
+name = "graphviz2drawio"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["graphviz2drawio"]

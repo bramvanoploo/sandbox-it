@@ -1,0 +1,11 @@
+id = "epic5"
+name = "epic5"
+category = "productivity-chat"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["epic5"]
+
+[defaults]
+note = "IRC client; needs outbound access to IRC servers."

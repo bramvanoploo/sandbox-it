@@ -1,0 +1,11 @@
+id = "sfsexp"
+name = "sfsexp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sfsexp"]
+
+[defaults]
+note = "S-expression parsing library; no executable"

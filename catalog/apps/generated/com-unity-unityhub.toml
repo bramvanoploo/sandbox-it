@@ -1,0 +1,11 @@
+id = "com-unity-unityhub"
+name = "Unity Hub"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.unity.UnityHub"]
+
+[defaults]
+note = "Manages Unity engine installs and projects"

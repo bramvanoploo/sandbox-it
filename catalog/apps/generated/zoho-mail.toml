@@ -1,0 +1,8 @@
+id = "zoho-mail"
+name = "zoho-mail"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["zoho-mail"]

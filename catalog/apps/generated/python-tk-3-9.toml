@@ -1,0 +1,11 @@
+id = "python-tk-3-9"
+name = "python-tk@3.9"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["python-tk@3.9"]
+
+[defaults]
+note = "Tcl/Tk bindings for Python 3.9; library, no standalone app"

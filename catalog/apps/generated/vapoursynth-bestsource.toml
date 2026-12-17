@@ -1,0 +1,11 @@
+id = "vapoursynth-bestsource"
+name = "vapoursynth-bestsource"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vapoursynth-bestsource"]
+
+[defaults]
+note = "VapourSynth source plugin / FFmpeg wrapper"

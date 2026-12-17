@@ -1,0 +1,8 @@
+id = "stella-app"
+name = "stella-app"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["stella-app"]

@@ -1,0 +1,8 @@
+id = "key-codes"
+name = "key-codes"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["key-codes"]

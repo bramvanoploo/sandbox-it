@@ -1,0 +1,11 @@
+id = "macgesture"
+name = "macgesture"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["macgesture"]
+
+[defaults]
+note = "Needs accessibility/input monitoring permission"

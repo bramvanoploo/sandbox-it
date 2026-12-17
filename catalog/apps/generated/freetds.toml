@@ -1,0 +1,11 @@
+id = "freetds"
+name = "freetds"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["freetds"]
+
+[defaults]
+note = "ODBC/DB-Library plus tsql/bcp CLI tools for MSSQL/Sybase."

@@ -1,0 +1,12 @@
+id = "gpodder"
+name = "gpodder"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gpodder"]
+
+[defaults]
+extra_allow_write = ["~/Library/Application Support/gPodder", "~/Documents"]
+extra_allowed_domains = ["*.gpodder.net", "*.libre.fm"]

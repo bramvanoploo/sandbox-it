@@ -1,0 +1,11 @@
+id = "fcl"
+name = "fcl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fcl"]
+
+[defaults]
+note = "Collision detection library"

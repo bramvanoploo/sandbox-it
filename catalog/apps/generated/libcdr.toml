@@ -1,0 +1,11 @@
+id = "libcdr"
+name = "libcdr"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libcdr"]
+
+[defaults]
+note = "CorelDRAW parsing library; no executable"

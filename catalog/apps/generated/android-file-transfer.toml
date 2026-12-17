@@ -1,0 +1,8 @@
+id = "android-file-transfer"
+name = "android-file-transfer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["android-file-transfer"]

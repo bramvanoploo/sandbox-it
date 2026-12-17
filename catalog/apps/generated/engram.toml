@@ -1,0 +1,11 @@
+id = "engram"
+name = "engram"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["engram"]
+
+[defaults]
+note = "Persistent memory store for AI coding agents"

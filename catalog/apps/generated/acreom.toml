@@ -1,0 +1,11 @@
+id = "acreom"
+name = "acreom"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["acreom"]
+
+[defaults]
+note = "Markdown knowledge base for developers"

@@ -1,0 +1,11 @@
+id = "waffle"
+name = "waffle"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["waffle"]
+
+[defaults]
+note = "Runtime OpenGL loader library, no standalone binary"

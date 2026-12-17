@@ -1,0 +1,8 @@
+id = "net-waterfox-waterfox"
+name = "Waterfox"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.waterfox.waterfox"]

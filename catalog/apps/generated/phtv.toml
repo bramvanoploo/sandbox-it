@@ -1,0 +1,11 @@
+id = "phtv"
+name = "phtv"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["phtv"]
+
+[defaults]
+note = "Vietnamese IME; runs as input-method helper"

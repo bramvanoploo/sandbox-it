@@ -1,0 +1,8 @@
+id = "com-artemchep-keyguard"
+name = "Keyguard"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.artemchep.keyguard"]

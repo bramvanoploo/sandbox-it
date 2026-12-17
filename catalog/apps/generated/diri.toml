@@ -1,0 +1,8 @@
+id = "diri"
+name = "diri"
+category = "ai-agent"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["diri"]

@@ -1,0 +1,8 @@
+id = "com-ulduzsoft-birdtray"
+name = "Birdtray"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.ulduzsoft.Birdtray"]

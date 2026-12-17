@@ -1,0 +1,11 @@
+id = "font-marko-one"
+name = "font-marko-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-marko-one"]
+
+[defaults]
+note = "Serif font files installed to system font directory"

@@ -1,0 +1,11 @@
+id = "org-fcitx-fcitx5-addon-mozc"
+name = "Mozc for Fcitx 5"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.fcitx.Fcitx5.Addon.Mozc"]
+
+[defaults]
+note = "Fcitx5 input method addon; requires Fcitx5 runtime"

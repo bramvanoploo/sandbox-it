@@ -1,0 +1,11 @@
+id = "org-gnome-world-pikabackup"
+name = "Pika Backup"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.World.PikaBackup"]
+
+[defaults]
+note = "Graphical backup tool; needs access to user data dirs"

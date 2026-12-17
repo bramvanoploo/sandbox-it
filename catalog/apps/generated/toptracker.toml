@@ -1,0 +1,8 @@
+id = "toptracker"
+name = "toptracker"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["toptracker"]

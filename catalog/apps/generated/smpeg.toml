@@ -1,0 +1,11 @@
+id = "smpeg"
+name = "smpeg"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["smpeg"]
+
+[defaults]
+note = "SDL MPEG playback library, not a standalone app"

@@ -1,0 +1,11 @@
+id = "kkbox"
+name = "kkbox"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["kkbox"]
+
+[defaults]
+note = "Music streaming client; requires network access"

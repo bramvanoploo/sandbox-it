@@ -1,0 +1,11 @@
+id = "com-gitlab-bitseater-meteo"
+name = "Meteo"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.gitlab.bitseater.meteo"]
+
+[defaults]
+note = "Weather app; needs network for forecast APIs."

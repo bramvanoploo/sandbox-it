@@ -1,0 +1,11 @@
+id = "com-github-coslyk-moonplayer"
+name = "MoonPlayer"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.coslyk.MoonPlayer"]
+
+[defaults]
+extra_allowed_domains = ["youtube.com", "*.youtube.com", "googlevideo.com", "youku.com"]

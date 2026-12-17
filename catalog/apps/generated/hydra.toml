@@ -1,0 +1,11 @@
+id = "hydra"
+name = "hydra"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hydra"]
+
+[defaults]
+note = "Brute-force logon cracker; restrict network targets"

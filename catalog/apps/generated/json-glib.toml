@@ -1,0 +1,11 @@
+id = "json-glib"
+name = "json-glib"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["json-glib"]
+
+[defaults]
+note = "GLib-based JSON library; no GUI"

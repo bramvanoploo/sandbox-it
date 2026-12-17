@@ -1,0 +1,8 @@
+id = "trezor-suite"
+name = "trezor-suite"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["trezor-suite"]

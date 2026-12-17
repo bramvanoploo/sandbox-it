@@ -1,0 +1,11 @@
+id = "ne"
+name = "ne"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["ne"]
+
+[defaults]
+note = "POSIX-based terminal text editor"

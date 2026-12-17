@@ -1,0 +1,11 @@
+id = "libb64"
+name = "libb64"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libb64"]
+
+[defaults]
+note = "Library only; no executable entrypoint."

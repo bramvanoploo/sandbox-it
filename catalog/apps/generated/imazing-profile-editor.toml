@@ -1,0 +1,8 @@
+id = "imazing-profile-editor"
+name = "imazing-profile-editor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["imazing-profile-editor"]

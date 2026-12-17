@@ -1,0 +1,11 @@
+id = "fastqc"
+name = "fastqc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fastqc"]
+
+[defaults]
+note = "CLI that generates HTML reports; GUI variant optional"

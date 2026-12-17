@@ -1,0 +1,11 @@
+id = "sound-control"
+name = "sound-control"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sound-control"]
+
+[defaults]
+note = "Per-app audio volume control"

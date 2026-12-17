@@ -1,0 +1,8 @@
+id = "mate-translate"
+name = "mate-translate"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mate-translate"]

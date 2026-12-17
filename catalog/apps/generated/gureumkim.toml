@@ -1,0 +1,11 @@
+id = "gureumkim"
+name = "gureumkim"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gureumkim"]
+
+[defaults]
+note = "Hangul input method; runs as a background IME process"

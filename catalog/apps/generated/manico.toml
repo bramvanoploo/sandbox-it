@@ -1,0 +1,11 @@
+id = "manico"
+name = "manico"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["manico"]
+
+[defaults]
+note = "App launcher/switcher"

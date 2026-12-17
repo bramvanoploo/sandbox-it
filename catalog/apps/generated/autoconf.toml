@@ -1,0 +1,8 @@
+id = "autoconf"
+name = "autoconf"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["autoconf"]

@@ -1,0 +1,11 @@
+id = "io-github-martinrotter-textosaurus"
+name = "Textosaurus"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.martinrotter.textosaurus"]
+
+[defaults]
+note = "Qt/QScintilla text editor"

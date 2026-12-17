@@ -1,0 +1,11 @@
+id = "fmdiff"
+name = "fmdiff"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fmdiff"]
+
+[defaults]
+note = "Diff wrapper that shells out to FileMerge"

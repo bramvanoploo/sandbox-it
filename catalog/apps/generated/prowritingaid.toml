@@ -1,0 +1,11 @@
+id = "prowritingaid"
+name = "prowritingaid"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["prowritingaid"]
+
+[defaults]
+note = "Cloud-backed grammar and style checking."

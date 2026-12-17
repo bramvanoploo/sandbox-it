@@ -1,0 +1,8 @@
+id = "showmeyourhotkeys"
+name = "showmeyourhotkeys"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["showmeyourhotkeys"]

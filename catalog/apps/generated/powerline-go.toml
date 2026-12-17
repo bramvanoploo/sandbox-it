@@ -1,0 +1,11 @@
+id = "powerline-go"
+name = "powerline-go"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["powerline-go"]
+
+[defaults]
+note = "shell prompt binary invoked by zsh/bash"

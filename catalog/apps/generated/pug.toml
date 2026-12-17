@@ -1,0 +1,8 @@
+id = "pug"
+name = "pug"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pug"]

@@ -1,0 +1,11 @@
+id = "font-noto-sans-pahawh-hmong"
+name = "font-noto-sans-pahawh-hmong"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-pahawh-hmong"]
+
+[defaults]
+note = "Font-only cask; installs typeface files, no app binary."

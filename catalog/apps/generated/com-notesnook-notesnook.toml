@@ -1,0 +1,11 @@
+id = "com-notesnook-notesnook"
+name = "Notesnook"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.notesnook.Notesnook"]
+
+[defaults]
+note = "E2EE note-taking app; needs network for sync"

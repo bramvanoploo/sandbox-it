@@ -1,0 +1,11 @@
+id = "com-bandpassrecords-dpm"
+name = "DAW Project Manager"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.bandpassrecords.dpm"]
+
+[defaults]
+note = "Organizes DAW projects across music production tools"

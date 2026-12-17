@@ -1,0 +1,11 @@
+id = "font-kokoro"
+name = "font-kokoro"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-kokoro"]
+
+[defaults]
+note = "Font cask; Japanese Mincho typeface files"

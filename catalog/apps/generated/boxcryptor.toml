@@ -1,0 +1,11 @@
+id = "boxcryptor"
+name = "boxcryptor"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["boxcryptor"]
+
+[defaults]
+note = "Mounts encrypted cloud storage volumes"

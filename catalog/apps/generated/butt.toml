@@ -1,0 +1,11 @@
+id = "butt"
+name = "butt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["butt"]
+
+[defaults]
+note = "Command-line audio streaming client for Shoutcast/Icecast"

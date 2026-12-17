@@ -1,0 +1,8 @@
+id = "mtr"
+name = "mtr"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["mtr"]

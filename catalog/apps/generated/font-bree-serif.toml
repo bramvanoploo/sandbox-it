@@ -1,0 +1,11 @@
+id = "font-bree-serif"
+name = "font-bree-serif"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-bree-serif"]
+
+[defaults]
+note = "Font cask; typeface files only, no executable"

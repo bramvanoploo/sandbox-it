@@ -1,0 +1,11 @@
+id = "font-yanone-kaffeesatz"
+name = "font-yanone-kaffeesatz"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-yanone-kaffeesatz"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable."

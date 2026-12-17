@@ -1,0 +1,11 @@
+id = "yank"
+name = "yank"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["yank"]
+
+[defaults]
+note = "Copies terminal output to clipboard via pbcopy"

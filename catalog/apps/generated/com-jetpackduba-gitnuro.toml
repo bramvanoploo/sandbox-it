@@ -1,0 +1,12 @@
+id = "com-jetpackduba-gitnuro"
+name = "Gitnuro"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.jetpackduba.Gitnuro"]
+
+[defaults]
+extra_allowed_domains = ["github.com", "gitlab.com", "bitbucket.org"]
+note = "Git client; needs access to remote git hosts."

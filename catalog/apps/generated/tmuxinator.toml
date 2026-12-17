@@ -1,0 +1,11 @@
+id = "tmuxinator"
+name = "tmuxinator"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tmuxinator"]
+
+[defaults]
+note = "Manages tmux sessions from YAML project files."

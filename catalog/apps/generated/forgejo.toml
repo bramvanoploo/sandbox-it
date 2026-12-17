@@ -1,0 +1,11 @@
+id = "forgejo"
+name = "forgejo"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["forgejo"]
+
+[defaults]
+note = "Self-hosted git forge server; serves web UI"

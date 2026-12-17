@@ -1,0 +1,8 @@
+id = "ir-imansalmani-iplan"
+name = "IPlan"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ir.imansalmani.IPlan"]

@@ -1,0 +1,11 @@
+id = "talisman"
+name = "talisman"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["talisman"]
+
+[defaults]
+note = "Scans repos/commits for leaked secrets"

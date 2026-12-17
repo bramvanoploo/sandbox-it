@@ -1,0 +1,11 @@
+id = "periscope"
+name = "periscope"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["periscope"]
+
+[defaults]
+note = "File organizing/dedup CLI; needs write access to managed file trees."

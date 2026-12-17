@@ -1,0 +1,11 @@
+id = "font-arimo-nerd-font"
+name = "font-arimo-nerd-font"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-arimo-nerd-font"]
+
+[defaults]
+note = "Patched font with icon glyphs; intended for terminals/GUI apps."

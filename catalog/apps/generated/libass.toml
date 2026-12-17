@@ -1,0 +1,11 @@
+id = "libass"
+name = "libass"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libass"]
+
+[defaults]
+note = "Subtitle rendering library used by video players."

@@ -1,0 +1,8 @@
+id = "pdftk-java"
+name = "pdftk-java"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pdftk-java"]

@@ -1,0 +1,11 @@
+id = "font-marhey"
+name = "font-marhey"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-marhey"]
+
+[defaults]
+note = "Font files installed to system font directory"

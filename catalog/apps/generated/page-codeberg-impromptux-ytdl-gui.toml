@@ -1,0 +1,12 @@
+id = "page-codeberg-impromptux-ytdl-gui"
+name = "Yt Downloader"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.impromptux.ytdl-gui"]
+
+[defaults]
+extra_allowed_domains = ["youtube.com", "youtu.be", "vimeo.com", "soundcloud.com"]
+note = "yt-dlp frontend; downloads video and audio"

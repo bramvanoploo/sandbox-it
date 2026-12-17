@@ -1,0 +1,11 @@
+id = "org-kde-elisa"
+name = "Elisa"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.elisa"]
+
+[defaults]
+note = "Music player and internet radio, not a production tool"

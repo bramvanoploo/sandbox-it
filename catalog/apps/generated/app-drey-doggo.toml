@@ -1,0 +1,8 @@
+id = "app-drey-doggo"
+name = "Doggo"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.drey.Doggo"]

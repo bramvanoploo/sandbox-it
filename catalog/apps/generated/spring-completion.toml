@@ -1,0 +1,11 @@
+id = "spring-completion"
+name = "spring-completion"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["spring-completion"]
+
+[defaults]
+note = "Shell completion script only; no runtime."

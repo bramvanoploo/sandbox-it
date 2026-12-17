@@ -1,0 +1,11 @@
+id = "font-playwrite-pt-guides"
+name = "font-playwrite-pt-guides"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-pt-guides"]
+
+[defaults]
+note = "Font-only cask; installs handwriting font files, no executable."

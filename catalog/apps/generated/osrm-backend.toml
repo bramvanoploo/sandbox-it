@@ -1,0 +1,11 @@
+id = "osrm-backend"
+name = "osrm-backend"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["osrm-backend"]
+
+[defaults]
+note = "Runs as HTTP routing server; needs write access to .osrm data files"

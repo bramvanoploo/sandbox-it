@@ -1,0 +1,11 @@
+id = "com-gitlab-tipp10-tipp10"
+name = "Tipp10"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.gitlab.tipp10.tipp10"]
+
+[defaults]
+note = "Touch typing practice tutor"

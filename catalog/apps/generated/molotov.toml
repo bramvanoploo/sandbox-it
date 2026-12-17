@@ -1,0 +1,12 @@
+id = "molotov"
+name = "molotov"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["molotov"]
+
+[defaults]
+extra_allowed_domains = ["molotov.tv"]
+note = "Streaming client needs network access to molotov.tv"

@@ -1,0 +1,8 @@
+id = "colorpicker-materialdesign"
+name = "colorpicker-materialdesign"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["colorpicker-materialdesign"]

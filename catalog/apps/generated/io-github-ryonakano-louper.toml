@@ -1,0 +1,11 @@
+id = "io-github-ryonakano-louper"
+name = "Louper"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.ryonakano.louper"]
+
+[defaults]
+note = "Small magnifier helper for selected text"

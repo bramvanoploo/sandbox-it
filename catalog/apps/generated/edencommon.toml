@@ -1,0 +1,11 @@
+id = "edencommon"
+name = "edencommon"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["edencommon"]
+
+[defaults]
+note = "Shared library only; no standalone entrypoint"

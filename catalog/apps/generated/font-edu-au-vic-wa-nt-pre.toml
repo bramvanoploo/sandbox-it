@@ -1,0 +1,11 @@
+id = "font-edu-au-vic-wa-nt-pre"
+name = "font-edu-au-vic-wa-nt-pre"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-edu-au-vic-wa-nt-pre"]
+
+[defaults]
+note = "Font cask; installs typeface files, no GUI"

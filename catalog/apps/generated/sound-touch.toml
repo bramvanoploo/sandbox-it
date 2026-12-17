@@ -1,0 +1,11 @@
+id = "sound-touch"
+name = "sound-touch"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sound-touch"]
+
+[defaults]
+note = "Audio processing library, no executable"

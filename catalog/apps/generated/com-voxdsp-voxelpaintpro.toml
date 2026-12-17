@@ -1,0 +1,8 @@
+id = "com-voxdsp-voxelpaintpro"
+name = "Voxel Paint Pro"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.voxdsp.VoxelPaintPro"]

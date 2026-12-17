@@ -1,0 +1,8 @@
+id = "com-gitfiend-gitfiend"
+name = "GitFiend"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.gitfiend.GitFiend"]

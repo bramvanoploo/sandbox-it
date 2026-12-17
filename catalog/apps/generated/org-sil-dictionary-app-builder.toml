@@ -1,0 +1,8 @@
+id = "org-sil-dictionary-app-builder"
+name = "Dictionary App Builder"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.sil.dictionary-app-builder"]

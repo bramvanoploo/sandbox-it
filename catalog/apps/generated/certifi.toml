@@ -1,0 +1,11 @@
+id = "certifi"
+name = "certifi"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["certifi"]
+
+[defaults]
+note = "Mozilla CA bundle Python library, no interactive UI"

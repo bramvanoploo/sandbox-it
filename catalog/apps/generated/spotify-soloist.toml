@@ -1,0 +1,11 @@
+id = "spotify-soloist"
+name = "spotify-soloist"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["spotify-soloist"]
+
+[defaults]
+note = "Headless Spotify client, no GUI"

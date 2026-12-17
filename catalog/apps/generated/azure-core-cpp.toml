@@ -1,0 +1,11 @@
+id = "azure-core-cpp"
+name = "azure-core-cpp"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["azure-core-cpp"]
+
+[defaults]
+note = "C++ SDK library, no executable"

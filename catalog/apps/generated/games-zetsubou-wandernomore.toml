@@ -1,0 +1,8 @@
+id = "games-zetsubou-wandernomore"
+name = "Wander No More"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["games.zetsubou.WanderNoMore"]

@@ -1,0 +1,11 @@
+id = "gts"
+name = "gts"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gts"]
+
+[defaults]
+note = "Triangulated surface library; no standalone executable"

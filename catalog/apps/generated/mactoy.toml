@@ -1,0 +1,11 @@
+id = "mactoy"
+name = "mactoy"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mactoy"]
+
+[defaults]
+note = "Writes to removable disks; needs disk access"

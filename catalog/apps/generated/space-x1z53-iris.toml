@@ -1,0 +1,11 @@
+id = "space-x1z53-iris"
+name = "Iris"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["space.x1z53.iris"]
+
+[defaults]
+note = "Unofficial anime streaming client; needs network access to content hosts"

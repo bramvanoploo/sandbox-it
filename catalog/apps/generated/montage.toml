@@ -1,0 +1,11 @@
+id = "montage"
+name = "montage"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["montage"]
+
+[defaults]
+note = "Astronomy FITS mosaic toolkit"

@@ -1,0 +1,11 @@
+id = "org-kde-massif-visualizer"
+name = "Massif-Visualizer"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.massif-visualizer"]
+
+[defaults]
+note = "Visualizes Valgrind Massif heap profiles"

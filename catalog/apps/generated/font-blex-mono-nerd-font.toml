@@ -1,0 +1,8 @@
+id = "font-blex-mono-nerd-font"
+name = "font-blex-mono-nerd-font"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-blex-mono-nerd-font"]

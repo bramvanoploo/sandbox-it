@@ -1,0 +1,11 @@
+id = "font-stalemate"
+name = "font-stalemate"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-stalemate"]
+
+[defaults]
+note = "Font cask; script typeface files only."

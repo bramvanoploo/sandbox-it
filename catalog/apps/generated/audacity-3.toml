@@ -1,0 +1,8 @@
+id = "audacity-3"
+name = "audacity@3"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["audacity@3"]

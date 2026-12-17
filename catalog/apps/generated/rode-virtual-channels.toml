@@ -1,0 +1,11 @@
+id = "rode-virtual-channels"
+name = "rode-virtual-channels"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["rode-virtual-channels"]
+
+[defaults]
+note = "Installs virtual audio device driver; may require kernel extension approval."

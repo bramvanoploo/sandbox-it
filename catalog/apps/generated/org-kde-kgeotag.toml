@@ -1,0 +1,11 @@
+id = "org-kde-kgeotag"
+name = "KGeoTag"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.kgeotag"]
+
+[defaults]
+extra_allow_write = ["~/Pictures"]

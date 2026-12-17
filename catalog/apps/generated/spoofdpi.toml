@@ -1,0 +1,11 @@
+id = "spoofdpi"
+name = "spoofdpi"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["spoofdpi"]
+
+[defaults]
+note = "TTL/DPI spoofing; needs elevated privileges."

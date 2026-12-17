@@ -1,0 +1,8 @@
+id = "font-fjord-one"
+name = "font-fjord-one"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-fjord-one"]

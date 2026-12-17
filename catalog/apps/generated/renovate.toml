@@ -1,0 +1,12 @@
+id = "renovate"
+name = "renovate"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["renovate"]
+
+[defaults]
+extra_allowed_domains = ["github.com", "api.github.com", "registry.npmjs.org", "pypi.org"]
+note = "Runs as a scheduled dependency-update bot; needs repo and package registry access."

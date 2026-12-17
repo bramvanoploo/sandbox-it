@@ -1,0 +1,8 @@
+id = "asmfmt"
+name = "asmfmt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["asmfmt"]

@@ -1,0 +1,11 @@
+id = "clip-studio-paint"
+name = "clip-studio-paint"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["clip-studio-paint"]
+
+[defaults]
+note = "Raster drawing and painting suite"

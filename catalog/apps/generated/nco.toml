@@ -1,0 +1,11 @@
+id = "nco"
+name = "nco"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nco"]
+
+[defaults]
+note = "Command-line netCDF/HDF operators"

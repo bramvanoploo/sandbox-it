@@ -1,0 +1,8 @@
+id = "papercut-mobility-print-client"
+name = "papercut-mobility-print-client"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["papercut-mobility-print-client"]

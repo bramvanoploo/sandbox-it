@@ -1,0 +1,11 @@
+id = "font-noto-sans-nandinagari"
+name = "font-noto-sans-nandinagari"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-nandinagari"]
+
+[defaults]
+note = "Font files only; no executable."

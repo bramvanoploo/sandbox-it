@@ -1,0 +1,11 @@
+id = "org-localsend-localsend-app"
+name = "LocalSend"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.localsend.localsend_app"]
+
+[defaults]
+note = "File sharing over local network; needs LAN/mDNS discovery"

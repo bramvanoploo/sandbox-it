@@ -1,0 +1,8 @@
+id = "qt-design-studio"
+name = "qt-design-studio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qt-design-studio"]

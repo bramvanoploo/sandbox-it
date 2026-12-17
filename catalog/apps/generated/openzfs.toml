@@ -1,0 +1,11 @@
+id = "openzfs"
+name = "openzfs"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openzfs"]
+
+[defaults]
+note = "ZFS kernel extension plus zpool/zfs CLI utilities"

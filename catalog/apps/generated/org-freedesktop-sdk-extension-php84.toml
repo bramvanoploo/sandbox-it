@@ -1,0 +1,11 @@
+id = "org-freedesktop-sdk-extension-php84"
+name = "php84"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.php84"]
+
+[defaults]
+note = "SDK extension providing the PHP 8.4 runtime"

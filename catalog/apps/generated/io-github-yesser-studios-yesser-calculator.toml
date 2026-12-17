@@ -1,0 +1,8 @@
+id = "io-github-yesser-studios-yesser-calculator"
+name = "Yesser Calculator"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.yesser_studios.Yesser-Calculator"]

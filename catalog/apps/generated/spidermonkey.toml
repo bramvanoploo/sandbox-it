@@ -1,0 +1,11 @@
+id = "spidermonkey"
+name = "spidermonkey"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["spidermonkey"]
+
+[defaults]
+note = "JS engine library plus js shell"

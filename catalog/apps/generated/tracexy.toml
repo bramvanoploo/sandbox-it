@@ -1,0 +1,11 @@
+id = "tracexy"
+name = "tracexy"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tracexy"]
+
+[defaults]
+note = "Network session/packet inspector"

@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-catppuccin-mocha-lavender"
+name = "Catppuccin-Mocha-Lavender"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Catppuccin-Mocha-Lavender"]
+
+[defaults]
+note = "GTK3 theme extension only, no executable."

@@ -1,0 +1,11 @@
+id = "font-jua"
+name = "font-jua"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-jua"]
+
+[defaults]
+note = "Font cask; installs font files to ~/Library/Fonts"

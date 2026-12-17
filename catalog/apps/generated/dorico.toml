@@ -1,0 +1,8 @@
+id = "dorico"
+name = "dorico"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dorico"]

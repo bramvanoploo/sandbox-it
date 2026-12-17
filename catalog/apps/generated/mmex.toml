@@ -1,0 +1,12 @@
+id = "mmex"
+name = "mmex"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mmex"]
+
+[defaults]
+extra_allow_write = ["~/Library/Application Support/mmex"]
+note = "Stores local finance database."

@@ -1,0 +1,11 @@
+id = "dcp-o-matic-encode-server"
+name = "dcp-o-matic-encode-server"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dcp-o-matic-encode-server"]
+
+[defaults]
+note = "Runs as a render/encode server for the DCP-o-matic suite"

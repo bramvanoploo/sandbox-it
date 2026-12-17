@@ -1,0 +1,11 @@
+id = "mysql-connector-c"
+name = "mysql-connector-c++"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mysql-connector-c++"]
+
+[defaults]
+note = "C++ client library, no interactive executable"

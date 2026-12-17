@@ -1,0 +1,8 @@
+id = "elecom-mouse-util"
+name = "elecom-mouse-util"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["elecom-mouse-util"]

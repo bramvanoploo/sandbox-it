@@ -1,0 +1,11 @@
+id = "org-lamport-tla-toolbox"
+name = "TLA+ Toolbox"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.lamport.tla.toolbox"]
+
+[defaults]
+note = "IDE for TLA+ specification tools"

@@ -1,0 +1,12 @@
+id = "trivy"
+name = "trivy"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["trivy"]
+
+[defaults]
+extra_allowed_domains = ["ghcr.io", "mirror.gcr.io"]
+note = "Downloads vulnerability DB and scans remote registries"

@@ -1,0 +1,12 @@
+id = "font-orienta"
+name = "font-orienta"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-orienta"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font package; no executable app"

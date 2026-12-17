@@ -1,0 +1,11 @@
+id = "com-github-jpakkane-glyphtracer"
+name = "Glyphtracer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.jpakkane.glyphtracer"]
+
+[defaults]
+note = "Image-to-font conversion helper"

@@ -1,0 +1,11 @@
+id = "font-shippori-mincho"
+name = "font-shippori-mincho"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-shippori-mincho"]
+
+[defaults]
+note = "Font cask; installs typeface files system-wide"

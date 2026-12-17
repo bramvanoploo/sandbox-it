@@ -1,0 +1,11 @@
+id = "dev-lapce-lapce"
+name = "Lapce"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.lapce.lapce"]
+
+[defaults]
+note = "code editor; needs write access to project dirs"

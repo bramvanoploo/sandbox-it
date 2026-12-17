@@ -1,0 +1,11 @@
+id = "xorg-server"
+name = "xorg-server"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["xorg-server"]
+
+[defaults]
+note = "X display server daemon; needs socket/display access"

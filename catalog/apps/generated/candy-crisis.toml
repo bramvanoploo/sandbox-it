@@ -1,0 +1,11 @@
+id = "candy-crisis"
+name = "candy-crisis"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["candy-crisis"]
+
+[defaults]
+note = "Game; no dedicated category available"

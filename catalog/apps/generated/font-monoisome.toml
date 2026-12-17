@@ -1,0 +1,11 @@
+id = "font-monoisome"
+name = "font-monoisome"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-monoisome"]
+
+[defaults]
+note = "Patched font cask with Font Awesome icons; installs typeface files into system font directories."

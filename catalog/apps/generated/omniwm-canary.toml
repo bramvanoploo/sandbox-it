@@ -1,0 +1,11 @@
+id = "omniwm-canary"
+name = "omniwm@canary"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["omniwm@canary"]
+
+[defaults]
+note = "Canary build of omniwm"

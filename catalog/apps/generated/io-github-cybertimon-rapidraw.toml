@@ -1,0 +1,12 @@
+id = "io-github-cybertimon-rapidraw"
+name = "RapidRAW"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.CyberTimon.RapidRAW"]
+
+[defaults]
+working_dir = "/app/data"
+note = "GPU-accelerated RAW editor; needs GPU device access."

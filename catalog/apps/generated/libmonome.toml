@@ -1,0 +1,11 @@
+id = "libmonome"
+name = "libmonome"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmonome"]
+
+[defaults]
+note = "Client library for monome hardware; no executable"

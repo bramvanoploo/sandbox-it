@@ -1,0 +1,8 @@
+id = "lisette"
+name = "lisette"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lisette"]

@@ -1,0 +1,11 @@
+id = "unnethack"
+name = "unnethack"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["unnethack"]
+
+[defaults]
+note = "Terminal roguelike; needs writable save/lev files."

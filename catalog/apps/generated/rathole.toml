@@ -1,0 +1,11 @@
+id = "rathole"
+name = "rathole"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rathole"]
+
+[defaults]
+note = "Long-running reverse proxy daemon; needs outbound network"

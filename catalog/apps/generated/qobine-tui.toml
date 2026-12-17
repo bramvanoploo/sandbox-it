@@ -1,0 +1,8 @@
+id = "qobine-tui"
+name = "qobine-tui"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["qobine-tui"]

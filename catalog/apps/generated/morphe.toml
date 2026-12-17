@@ -1,0 +1,11 @@
+id = "morphe"
+name = "morphe"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["morphe"]
+
+[defaults]
+note = "GUI APK patcher; also usable from CLI"

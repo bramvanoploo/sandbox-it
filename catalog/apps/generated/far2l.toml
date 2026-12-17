@@ -1,0 +1,8 @@
+id = "far2l"
+name = "far2l"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["far2l"]

@@ -1,0 +1,11 @@
+id = "algernon"
+name = "algernon"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["algernon"]
+
+[defaults]
+note = "Runs as an HTTP server daemon"

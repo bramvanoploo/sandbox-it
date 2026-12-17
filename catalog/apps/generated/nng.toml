@@ -1,0 +1,11 @@
+id = "nng"
+name = "nng"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nng"]
+
+[defaults]
+note = "Messaging library; ships small device/test CLI utilities."

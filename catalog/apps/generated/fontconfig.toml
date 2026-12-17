@@ -1,0 +1,11 @@
+id = "fontconfig"
+name = "fontconfig"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fontconfig"]
+
+[defaults]
+note = "Font configuration library; fc-cache/fc-list utilities."

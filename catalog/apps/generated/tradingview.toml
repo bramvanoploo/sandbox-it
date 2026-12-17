@@ -1,0 +1,11 @@
+id = "tradingview"
+name = "tradingview"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tradingview"]
+
+[defaults]
+note = "Charting desktop app for traders"

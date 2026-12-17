@@ -1,0 +1,11 @@
+id = "schroedinger"
+name = "schroedinger"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["schroedinger"]
+
+[defaults]
+note = "Dirac codec library/GStreamer plugins"

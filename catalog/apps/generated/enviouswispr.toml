@@ -1,0 +1,11 @@
+id = "enviouswispr"
+name = "enviouswispr"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["enviouswispr"]
+
+[defaults]
+note = "On-device dictation and meeting notes"

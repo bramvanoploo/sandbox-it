@@ -1,0 +1,8 @@
+id = "org-freedesktop-linuxaudio-plugins-jc303"
+name = "jc303"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.jc303"]

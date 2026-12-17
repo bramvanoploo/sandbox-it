@@ -1,0 +1,8 @@
+id = "unittest-cpp"
+name = "unittest-cpp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["unittest-cpp"]

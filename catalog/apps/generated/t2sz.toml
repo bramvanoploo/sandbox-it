@@ -1,0 +1,11 @@
+id = "t2sz"
+name = "t2sz"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["t2sz"]
+
+[defaults]
+note = "Seekable zstd compression CLI"

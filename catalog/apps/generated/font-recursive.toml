@@ -1,0 +1,11 @@
+id = "font-recursive"
+name = "font-recursive"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-recursive"]
+
+[defaults]
+note = "Font cask; installs typeface files"

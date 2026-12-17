@@ -1,0 +1,11 @@
+id = "zmij"
+name = "zmij"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zmij"]
+
+[defaults]
+note = "C/C++ library, no runnable binary"

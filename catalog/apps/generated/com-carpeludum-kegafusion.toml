@@ -1,0 +1,8 @@
+id = "com-carpeludum-kegafusion"
+name = "Kega Fusion"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.carpeludum.KegaFusion"]

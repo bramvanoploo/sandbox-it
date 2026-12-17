@@ -1,0 +1,11 @@
+id = "openliberty-jakartaee8"
+name = "openliberty-jakartaee8"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openliberty-jakartaee8"]
+
+[defaults]
+note = "Java EE 8 application server runtime (server start/stop CLI)"

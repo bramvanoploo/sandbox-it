@@ -1,0 +1,11 @@
+id = "all-smi"
+name = "all-smi"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["all-smi"]
+
+[defaults]
+note = "Read-only GPU metrics; may need vendor tools (nvidia-smi) on PATH"

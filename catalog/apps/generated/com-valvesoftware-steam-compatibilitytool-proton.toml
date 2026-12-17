@@ -1,0 +1,11 @@
+id = "com-valvesoftware-steam-compatibilitytool-proton"
+name = "Proton"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.valvesoftware.Steam.CompatibilityTool.Proton"]
+
+[defaults]
+note = "Steam Proton compatibility layer; invoked by Steam to run Windows games."

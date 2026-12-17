@@ -1,0 +1,8 @@
+id = "org-olivevideoeditor-olive"
+name = "Olive"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.olivevideoeditor.Olive"]

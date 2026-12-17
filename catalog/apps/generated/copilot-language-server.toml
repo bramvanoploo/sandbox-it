@@ -1,0 +1,8 @@
+id = "copilot-language-server"
+name = "copilot-language-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["copilot-language-server"]

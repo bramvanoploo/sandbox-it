@@ -1,0 +1,11 @@
+id = "org-openomsi-openomsi"
+name = "openOMSI"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.openomsi.openOMSI"]
+
+[defaults]
+note = "OMSI 2 compatible bus simulator game; needs large asset/map data."

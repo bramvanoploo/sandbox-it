@@ -1,0 +1,12 @@
+id = "wrangler"
+name = "wrangler"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wrangler"]
+
+[defaults]
+extra_allowed_domains = ["api.cloudflare.com"]
+note = "Cloudflare Workers CLI; authenticates via API."

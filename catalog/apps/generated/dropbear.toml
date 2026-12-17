@@ -1,0 +1,11 @@
+id = "dropbear"
+name = "dropbear"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dropbear"]
+
+[defaults]
+note = "SSH daemon (dropbear) plus ssh/scp client"

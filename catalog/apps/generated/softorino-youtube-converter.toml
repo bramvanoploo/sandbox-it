@@ -1,0 +1,8 @@
+id = "softorino-youtube-converter"
+name = "softorino-youtube-converter"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["softorino-youtube-converter"]

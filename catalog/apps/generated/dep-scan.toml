@@ -1,0 +1,8 @@
+id = "dep-scan"
+name = "dep-scan"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dep-scan"]

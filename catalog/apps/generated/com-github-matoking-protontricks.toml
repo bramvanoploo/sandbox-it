@@ -1,0 +1,8 @@
+id = "com-github-matoking-protontricks"
+name = "Protontricks"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.Matoking.protontricks"]

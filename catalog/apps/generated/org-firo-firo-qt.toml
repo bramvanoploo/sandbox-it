@@ -1,0 +1,12 @@
+id = "org-firo-firo-qt"
+name = "Firo"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.firo.firo-qt"]
+
+[defaults]
+note = "Full validating node plus wallet GUI"
+extra_allow_write = ["~/.firo"]

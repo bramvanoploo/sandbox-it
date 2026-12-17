@@ -1,0 +1,12 @@
+id = "font-sf-mono-nerd-font-ligaturized"
+name = "font-sf-mono-nerd-font-ligaturized"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-sf-mono-nerd-font-ligaturized"]
+
+[defaults]
+extra_allow_write = ["/Library/Fonts", "~/Library/Fonts"]
+note = "Font cask; patched monospace typeface with ligatures"

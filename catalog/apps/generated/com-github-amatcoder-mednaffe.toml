@@ -1,0 +1,8 @@
+id = "com-github-amatcoder-mednaffe"
+name = "Mednaffe"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.AmatCoder.mednaffe"]

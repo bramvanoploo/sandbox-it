@@ -1,0 +1,11 @@
+id = "font-jsmath-cmti10"
+name = "font-jsmath-cmti10"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-jsmath-cmti10"]
+
+[defaults]
+note = "Font cask: jsMath Computer Modern italic serif letters"

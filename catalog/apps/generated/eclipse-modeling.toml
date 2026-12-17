@@ -1,0 +1,12 @@
+id = "eclipse-modeling"
+name = "eclipse-modeling"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["eclipse-modeling"]
+
+[defaults]
+extra_allow_write = ["~/eclipse-workspace"]
+note = "Modeling tools; needs writable workspace dir"

@@ -1,0 +1,8 @@
+id = "com-wireframesketcher-wireframesketcher"
+name = "WireframeSketcher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.wireframesketcher.WireframeSketcher"]

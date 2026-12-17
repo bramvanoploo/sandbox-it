@@ -1,0 +1,11 @@
+id = "io-github-cxong-cdogs-sdl"
+name = "C-Dogs SDL"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.cxong.cdogs-sdl"]
+
+[defaults]
+note = "SDL arcade game"

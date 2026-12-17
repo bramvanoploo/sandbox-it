@@ -1,0 +1,8 @@
+id = "silhouette-studio"
+name = "silhouette-studio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["silhouette-studio"]

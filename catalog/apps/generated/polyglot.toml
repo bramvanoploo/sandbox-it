@@ -1,0 +1,11 @@
+id = "polyglot"
+name = "polyglot"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["polyglot"]
+
+[defaults]
+note = "XBoard protocol adapter for UCI chess engines"

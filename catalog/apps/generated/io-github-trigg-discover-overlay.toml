@@ -1,0 +1,8 @@
+id = "io-github-trigg-discover-overlay"
+name = "Discover Overlay"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.trigg.discover_overlay"]

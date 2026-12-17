@@ -1,0 +1,11 @@
+id = "tencent-ugit"
+name = "tencent-ugit"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tencent-ugit"]
+
+[defaults]
+note = "Git GUI client"

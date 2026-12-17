@@ -1,0 +1,11 @@
+id = "libmd"
+name = "libmd"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmd"]
+
+[defaults]
+note = "BSD message digest library; no standalone executable."

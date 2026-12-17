@@ -1,0 +1,8 @@
+id = "org-dune3d-dune3d"
+name = "Dune 3D"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.dune3d.dune3d"]

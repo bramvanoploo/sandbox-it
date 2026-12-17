@@ -1,0 +1,11 @@
+id = "shapes"
+name = "shapes"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["shapes"]
+
+[defaults]
+note = "Diagramming/whiteboard app"

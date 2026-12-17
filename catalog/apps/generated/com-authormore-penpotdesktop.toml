@@ -1,0 +1,8 @@
+id = "com-authormore-penpotdesktop"
+name = "Penpot Desktop"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.authormore.penpotdesktop"]

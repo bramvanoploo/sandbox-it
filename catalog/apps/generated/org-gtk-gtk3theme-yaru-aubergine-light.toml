@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-yaru-aubergine-light"
+name = "Yaru-Aubergine-light GTK theme"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Yaru-Aubergine-light"]
+
+[defaults]
+note = "GTK theme extension only; no runtime state needed"

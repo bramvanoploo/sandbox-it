@@ -1,0 +1,11 @@
+id = "aztfexport"
+name = "aztfexport"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aztfexport"]
+
+[defaults]
+extra_allowed_domains = ["management.azure.com", "login.microsoftonline.com"]

@@ -1,0 +1,8 @@
+id = "poe"
+name = "poe"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["poe"]

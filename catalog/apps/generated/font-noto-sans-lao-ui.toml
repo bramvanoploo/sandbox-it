@@ -1,0 +1,11 @@
+id = "font-noto-sans-lao-ui"
+name = "font-noto-sans-lao-ui"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-lao-ui"]
+
+[defaults]
+note = "Font cask; UI-optimized Lao typeface, no executable"

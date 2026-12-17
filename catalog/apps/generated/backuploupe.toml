@@ -1,0 +1,11 @@
+id = "backuploupe"
+name = "backuploupe"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["backuploupe"]
+
+[defaults]
+note = "GUI front-end for Time Machine backups"

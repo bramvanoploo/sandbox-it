@@ -1,0 +1,8 @@
+id = "cz-nic-mobile-datovka"
+name = "Mobile Datovka"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["cz.nic.mobile-datovka"]

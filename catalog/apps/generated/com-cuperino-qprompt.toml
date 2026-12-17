@@ -1,0 +1,11 @@
+id = "com-cuperino-qprompt"
+name = "QPrompt"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.cuperino.qprompt"]
+
+[defaults]
+note = "Teleprompter for video recording"

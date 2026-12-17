@@ -1,0 +1,11 @@
+id = "gdb"
+name = "gdb"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gdb"]
+
+[defaults]
+note = "Interactive debugger; needs ptrace on target processes"

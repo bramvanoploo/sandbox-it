@@ -1,0 +1,11 @@
+id = "ace"
+name = "ace"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ace"]
+
+[defaults]
+note = "C++ framework library; no standalone binary"

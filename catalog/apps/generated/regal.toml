@@ -1,0 +1,11 @@
+id = "regal"
+name = "regal"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["regal"]
+
+[defaults]
+note = "Rego linter with optional LSP mode"

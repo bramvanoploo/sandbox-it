@@ -1,0 +1,11 @@
+id = "ttfautohint"
+name = "ttfautohint"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ttfautohint"]
+
+[defaults]
+note = "Font hinting CLI; operates on local font files."

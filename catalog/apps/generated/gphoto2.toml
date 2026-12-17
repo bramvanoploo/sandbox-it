@@ -1,0 +1,11 @@
+id = "gphoto2"
+name = "gphoto2"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gphoto2"]
+
+[defaults]
+note = "Camera control via libgphoto2"

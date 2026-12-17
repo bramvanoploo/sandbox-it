@@ -1,0 +1,11 @@
+id = "font-libre-bodoni"
+name = "font-libre-bodoni"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-libre-bodoni"]
+
+[defaults]
+note = "Font cask: Libre Bodoni variable Didone serif typeface"

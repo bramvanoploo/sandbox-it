@@ -1,0 +1,8 @@
+id = "cloog"
+name = "cloog"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cloog"]

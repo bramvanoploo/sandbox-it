@@ -1,0 +1,11 @@
+id = "libplctag"
+name = "libplctag"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libplctag"]
+
+[defaults]
+note = "Shared library for AB PLC Ethernet access"

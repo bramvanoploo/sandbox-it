@@ -1,0 +1,8 @@
+id = "aescrypt-packetizer"
+name = "aescrypt-packetizer"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aescrypt-packetizer"]

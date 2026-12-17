@@ -1,0 +1,8 @@
+id = "musiver"
+name = "musiver"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["musiver"]

@@ -1,0 +1,11 @@
+id = "veilid"
+name = "veilid"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["veilid"]
+
+[defaults]
+note = "P2P network daemon; requires outbound peer connectivity"

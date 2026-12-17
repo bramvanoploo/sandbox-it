@@ -1,0 +1,11 @@
+id = "gitleaks"
+name = "gitleaks"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gitleaks"]
+
+[defaults]
+note = "Scans repos for leaked secrets; read-only on repo, may write report files."

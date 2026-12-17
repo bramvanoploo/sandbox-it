@@ -1,0 +1,11 @@
+id = "libsepol"
+name = "libsepol"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libsepol"]
+
+[defaults]
+note = "SELinux policy manipulation library; no interactive interface."

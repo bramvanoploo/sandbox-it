@@ -1,0 +1,11 @@
+id = "fairymax"
+name = "fairymax"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["fairymax"]
+
+[defaults]
+note = "Interactive chess variant engine"

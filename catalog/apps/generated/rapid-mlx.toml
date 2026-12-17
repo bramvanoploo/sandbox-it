@@ -1,0 +1,11 @@
+id = "rapid-mlx"
+name = "rapid-mlx"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rapid-mlx"]
+
+[defaults]
+note = "Local LLM server exposing OpenAI-compatible API on localhost"

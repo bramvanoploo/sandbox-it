@@ -1,0 +1,11 @@
+id = "org-geany-geany"
+name = "Geany"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.geany.Geany"]
+
+[defaults]
+note = "Lightweight IDE/text editor."

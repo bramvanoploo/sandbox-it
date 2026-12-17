@@ -1,0 +1,11 @@
+id = "openldap"
+name = "openldap"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openldap"]
+
+[defaults]
+note = "Directory suite: slapd daemon plus ldapsearch/ldapadd CLI tools"

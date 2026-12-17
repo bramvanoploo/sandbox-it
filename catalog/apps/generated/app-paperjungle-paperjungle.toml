@@ -1,0 +1,11 @@
+id = "app-paperjungle-paperjungle"
+name = "Paperjungle"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.paperjungle.paperjungle"]
+
+[defaults]
+note = "Document manager"

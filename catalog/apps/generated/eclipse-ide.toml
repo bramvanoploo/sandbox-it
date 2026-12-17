@@ -1,0 +1,12 @@
+id = "eclipse-ide"
+name = "eclipse-ide"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["eclipse-ide"]
+
+[defaults]
+extra_allow_write = ["~/eclipse-workspace"]
+note = "General Eclipse IDE; needs writable workspace dir"

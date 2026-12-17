@@ -1,0 +1,11 @@
+id = "com-pinegrow-pinegrow"
+name = "Pinegrow"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.pinegrow.Pinegrow"]
+
+[defaults]
+note = "Visual HTML/CSS web editor; GUI design tool"

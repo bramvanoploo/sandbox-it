@@ -1,0 +1,11 @@
+id = "org-kde-gcompris-teachers"
+name = "GCompris-teachers"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.gcompris-teachers"]
+
+[defaults]
+note = "Companion tool for GCompris educators"

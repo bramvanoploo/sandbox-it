@@ -1,0 +1,11 @@
+id = "node-build"
+name = "node-build"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["node-build"]
+
+[defaults]
+note = "Installs Node versions into ~/.node_versions."

@@ -1,0 +1,11 @@
+id = "scummvm"
+name = "scummvm"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["scummvm"]
+
+[defaults]
+note = "Requires user-supplied game data files"

@@ -1,0 +1,11 @@
+id = "yggdrasil"
+name = "yggdrasil"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["yggdrasil"]
+
+[defaults]
+note = "Mesh VPN daemon; needs network access and persistent config."

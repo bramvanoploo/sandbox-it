@@ -1,0 +1,12 @@
+id = "cashnotify"
+name = "cashnotify"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cashnotify"]
+
+[defaults]
+extra_allowed_domains = ["api.stripe.com", "api.paypal.com"]
+note = "Menubar payment monitor"

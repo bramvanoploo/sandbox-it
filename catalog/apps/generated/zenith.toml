@@ -1,0 +1,11 @@
+id = "zenith"
+name = "zenith"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["zenith"]
+
+[defaults]
+note = "Terminal system monitor"

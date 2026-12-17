@@ -1,0 +1,11 @@
+id = "awsdac"
+name = "awsdac"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["awsdac"]
+
+[defaults]
+note = "Generates AWS architecture diagrams from text."

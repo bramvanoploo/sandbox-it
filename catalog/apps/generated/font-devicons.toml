@@ -1,0 +1,11 @@
+id = "font-devicons"
+name = "font-devicons"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-devicons"]
+
+[defaults]
+note = "Icon font files only; no executable."

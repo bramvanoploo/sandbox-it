@@ -1,0 +1,8 @@
+id = "io-github-ronniedroid-concessio"
+name = "Concessio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.ronniedroid.concessio"]

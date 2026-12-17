@@ -1,0 +1,8 @@
+id = "io-github-accessory-minus-games-gui"
+name = "Minus Games"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.accessory.minus_games_gui"]

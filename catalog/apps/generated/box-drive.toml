@@ -1,0 +1,12 @@
+id = "box-drive"
+name = "box-drive"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["box-drive"]
+
+[defaults]
+extra_allow_write = ["~/Box"]
+note = "Syncs Box cloud storage to a local folder"

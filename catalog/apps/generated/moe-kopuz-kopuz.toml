@@ -1,0 +1,11 @@
+id = "moe-kopuz-kopuz"
+name = "Kopuz"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["moe.kopuz.kopuz"]
+
+[defaults]
+note = "Hi-Res multi-backend music player"

@@ -1,0 +1,8 @@
+id = "calendar-366"
+name = "calendar-366"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["calendar-366"]

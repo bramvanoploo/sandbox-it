@@ -1,0 +1,11 @@
+id = "page-codeberg-yeldham-librerama"
+name = "Librerama"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.yeldham.Librerama"]
+
+[defaults]
+note = "Mini-game collection"

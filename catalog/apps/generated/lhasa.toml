@@ -1,0 +1,11 @@
+id = "lhasa"
+name = "lhasa"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lhasa"]
+
+[defaults]
+note = "LHA/LZH archive extractor"

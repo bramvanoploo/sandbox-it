@@ -1,0 +1,11 @@
+id = "ols"
+name = "ols"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ols"]
+
+[defaults]
+note = "LSP server, stdio transport"

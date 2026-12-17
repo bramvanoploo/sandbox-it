@@ -1,0 +1,11 @@
+id = "org-mamedev-mame"
+name = "MAME"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.mamedev.MAME"]
+
+[defaults]
+note = "Multi-purpose arcade emulation front-end"

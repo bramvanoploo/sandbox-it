@@ -1,0 +1,11 @@
+id = "org-kde-konsole"
+name = "Konsole"
+category = "cli-tool"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.konsole"]
+
+[defaults]
+note = "GUI terminal emulator; shell runs inside window"

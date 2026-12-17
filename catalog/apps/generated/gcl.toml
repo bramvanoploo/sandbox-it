@@ -1,0 +1,11 @@
+id = "gcl"
+name = "gcl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gcl"]
+
+[defaults]
+note = "GNU Common Lisp interpreter; REPL and script execution"

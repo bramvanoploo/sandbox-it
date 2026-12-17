@@ -1,0 +1,11 @@
+id = "io-github-ripose-jp-memento"
+name = "memento"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.ripose_jp.Memento"]
+
+[defaults]
+note = "mpv-based video player for Japanese study"

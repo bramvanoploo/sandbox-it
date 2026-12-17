@@ -1,0 +1,11 @@
+id = "esniper"
+name = "esniper"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["esniper"]
+
+[defaults]
+extra_allowed_domains = ["ebay.com"]

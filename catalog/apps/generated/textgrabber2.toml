@@ -1,0 +1,8 @@
+id = "textgrabber2"
+name = "textgrabber2"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["textgrabber2"]

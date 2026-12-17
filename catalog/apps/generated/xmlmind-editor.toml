@@ -1,0 +1,8 @@
+id = "xmlmind-editor"
+name = "xmlmind-editor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["xmlmind-editor"]

@@ -1,0 +1,8 @@
+id = "io-github-xverizex-nem-desktop"
+name = "Nem Desktop"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.xverizex.nem_desktop"]

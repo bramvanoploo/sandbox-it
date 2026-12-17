@@ -1,0 +1,8 @@
+id = "io-github-brunoanc-eternalmodmanager"
+name = "EternalModManager"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.brunoanc.eternalmodmanager"]

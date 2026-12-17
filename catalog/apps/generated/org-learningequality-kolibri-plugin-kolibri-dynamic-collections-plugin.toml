@@ -1,0 +1,11 @@
+id = "org-learningequality-kolibri-plugin-kolibri-dynamic-collections-plugin"
+name = "Dynamic Collections Plugin"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.learningequality.Kolibri.Plugin.kolibri-dynamic-collections-plugin"]
+
+[defaults]
+note = "Kolibri plugin; operates within Kolibri data directory"

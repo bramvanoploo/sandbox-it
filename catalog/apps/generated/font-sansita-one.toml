@@ -1,0 +1,11 @@
+id = "font-sansita-one"
+name = "font-sansita-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-sansita-one"]
+
+[defaults]
+note = "Font cask: typeface files installed system-wide"

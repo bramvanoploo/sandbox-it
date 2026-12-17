@@ -1,0 +1,11 @@
+id = "bindfs"
+name = "bindfs"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bindfs"]
+
+[defaults]
+note = "FUSE mount helper; needs /dev/fuse and a mount point"

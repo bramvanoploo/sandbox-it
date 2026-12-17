@@ -1,0 +1,11 @@
+id = "uk-co-parallelrealities-games-edgar"
+name = "The Legend of Edgar"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["uk.co.parallelrealities.games.edgar"]
+
+[defaults]
+note = "2D platform adventure game; no game category available"

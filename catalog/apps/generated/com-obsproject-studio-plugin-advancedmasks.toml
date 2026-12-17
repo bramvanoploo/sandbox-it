@@ -1,0 +1,11 @@
+id = "com-obsproject-studio-plugin-advancedmasks"
+name = "Advanced Masks"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.obsproject.Studio.Plugin.AdvancedMasks"]
+
+[defaults]
+note = "OBS Studio plugin, not a standalone app"

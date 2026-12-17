@@ -1,0 +1,11 @@
+id = "font-playwrite-us-modern"
+name = "font-playwrite-us-modern"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-us-modern"]
+
+[defaults]
+note = "Font files only; no runnable executable."

@@ -1,0 +1,11 @@
+id = "libsolv"
+name = "libsolv"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libsolv"]
+
+[defaults]
+note = "Package solving/repository library"

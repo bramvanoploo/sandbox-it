@@ -1,0 +1,11 @@
+id = "grafx"
+name = "grafx"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["grafx"]
+
+[defaults]
+note = "Small 256-colour painting program"

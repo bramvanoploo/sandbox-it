@@ -1,0 +1,12 @@
+id = "gopass"
+name = "gopass"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gopass"]
+
+[defaults]
+extra_allow_write = ["~/.password-store"]
+note = "Password store directory"

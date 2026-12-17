@@ -1,0 +1,11 @@
+id = "font-code2002"
+name = "font-code2002"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-code2002"]
+
+[defaults]
+note = "Font cask: installs font files only, no executable."

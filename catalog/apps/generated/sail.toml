@@ -1,0 +1,12 @@
+id = "sail"
+name = "sail"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sail"]
+
+[defaults]
+extra_allowed_domains = ["api.digitalocean.com"]
+note = "Requires DigitalOcean API token."

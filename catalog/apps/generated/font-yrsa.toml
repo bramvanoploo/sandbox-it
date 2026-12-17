@@ -1,0 +1,11 @@
+id = "font-yrsa"
+name = "font-yrsa"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-yrsa"]
+
+[defaults]
+note = "Variable font package; no executable"

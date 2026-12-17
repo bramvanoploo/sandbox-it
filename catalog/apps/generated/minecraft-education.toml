@@ -1,0 +1,11 @@
+id = "minecraft-education"
+name = "minecraft-education"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["minecraft-education"]
+
+[defaults]
+note = "Educational Minecraft build; GUI game app."

@@ -1,0 +1,8 @@
+id = "algol68g"
+name = "algol68g"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["algol68g"]

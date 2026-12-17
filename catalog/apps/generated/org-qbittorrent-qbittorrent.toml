@@ -1,0 +1,11 @@
+id = "org-qbittorrent-qbittorrent"
+name = "qBittorrent"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.qbittorrent.qBittorrent"]
+
+[defaults]
+note = "Torrent client; also has headless mode"

@@ -1,0 +1,11 @@
+id = "libplacebo"
+name = "libplacebo"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libplacebo"]
+
+[defaults]
+note = "Shared GPU video/image processing library, dependency only"

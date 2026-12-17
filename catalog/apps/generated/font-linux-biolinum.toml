@@ -1,0 +1,11 @@
+id = "font-linux-biolinum"
+name = "font-linux-biolinum"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-linux-biolinum"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable"

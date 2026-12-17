@@ -1,0 +1,11 @@
+id = "yyjson"
+name = "yyjson"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["yyjson"]
+
+[defaults]
+note = "C JSON library; no interactive executable"

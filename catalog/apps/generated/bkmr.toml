@@ -1,0 +1,11 @@
+id = "bkmr"
+name = "bkmr"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bkmr"]
+
+[defaults]
+extra_allow_write = ["~/.bkmr"]

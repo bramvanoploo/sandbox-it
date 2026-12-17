@@ -1,0 +1,11 @@
+id = "xlsxio"
+name = "xlsxio"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xlsxio"]
+
+[defaults]
+note = "C library for reading/writing .xlsx; no standalone GUI"

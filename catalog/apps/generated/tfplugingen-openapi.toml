@@ -1,0 +1,11 @@
+id = "tfplugingen-openapi"
+name = "tfplugingen-openapi"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tfplugingen-openapi"]
+
+[defaults]
+note = "Generates Terraform provider code specs from OpenAPI."

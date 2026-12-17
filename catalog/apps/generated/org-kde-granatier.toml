@@ -1,0 +1,11 @@
+id = "org-kde-granatier"
+name = "Granatier"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.granatier"]
+
+[defaults]
+note = "Bomberman-style arcade game"

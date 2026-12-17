@@ -1,0 +1,12 @@
+id = "sbt"
+name = "sbt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sbt"]
+
+[defaults]
+note = "Scala build tool; needs network for dependency resolution"
+extra_allowed_domains = ["repo1.maven.org", "repo.scala-sbt.org", "typesafe.jfrog.io"]

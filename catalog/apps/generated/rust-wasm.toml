@@ -1,0 +1,11 @@
+id = "rust-wasm"
+name = "rust-wasm"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rust-wasm"]
+
+[defaults]
+note = "Std/sysroot component for wasm targets; used via rustup toolchain"

@@ -1,0 +1,12 @@
+id = "font-maple-mono-nl"
+name = "font-maple-mono-nl"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-maple-mono-nl"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Ligature-free coding font cask; installs into ~/Library/Fonts"

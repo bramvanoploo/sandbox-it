@@ -1,0 +1,11 @@
+id = "kubernetes-mcp-server"
+name = "kubernetes-mcp-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kubernetes-mcp-server"]
+
+[defaults]
+note = "MCP server process; needs kubeconfig access"

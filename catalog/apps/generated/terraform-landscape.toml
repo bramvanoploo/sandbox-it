@@ -1,0 +1,11 @@
+id = "terraform-landscape"
+name = "terraform_landscape"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["terraform_landscape"]
+
+[defaults]
+note = "Pretty-prints terraform plan output; needs terraform installed."

@@ -1,0 +1,8 @@
+id = "osslsigncode"
+name = "osslsigncode"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["osslsigncode"]

@@ -1,0 +1,11 @@
+id = "telegram-send"
+name = "telegram-send"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["telegram-send"]
+
+[defaults]
+note = "Sends messages via Telegram bot token"

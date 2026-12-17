@@ -1,0 +1,11 @@
+id = "font-asap-condensed"
+name = "font-asap-condensed"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-asap-condensed"]
+
+[defaults]
+note = "Font files only; no executable"

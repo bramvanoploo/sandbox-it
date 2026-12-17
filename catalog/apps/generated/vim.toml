@@ -1,0 +1,8 @@
+id = "vim"
+name = "vim"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["vim"]

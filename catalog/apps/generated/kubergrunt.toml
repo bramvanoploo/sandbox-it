@@ -1,0 +1,11 @@
+id = "kubergrunt"
+name = "kubergrunt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kubergrunt"]
+
+[defaults]
+note = "Glues Terraform, Helm, and kubectl workflows"

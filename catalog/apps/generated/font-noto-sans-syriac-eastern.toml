@@ -1,0 +1,11 @@
+id = "font-noto-sans-syriac-eastern"
+name = "font-noto-sans-syriac-eastern"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-syriac-eastern"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable"

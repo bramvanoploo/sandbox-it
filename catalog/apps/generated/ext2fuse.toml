@@ -1,0 +1,11 @@
+id = "ext2fuse"
+name = "ext2fuse"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ext2fuse"]
+
+[defaults]
+note = "FUSE mount; requires /dev/fuse and mountpoint"

@@ -1,0 +1,11 @@
+id = "sigrok-cli"
+name = "sigrok-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sigrok-cli"]
+
+[defaults]
+note = "Talks to USB logic analyzer hardware."

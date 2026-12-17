@@ -1,0 +1,11 @@
+id = "sauce-connect"
+name = "sauce-connect"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sauce-connect"]
+
+[defaults]
+note = "Tunnel daemon to Sauce Labs; needs network egress"

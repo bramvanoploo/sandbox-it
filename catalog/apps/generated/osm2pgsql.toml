@@ -1,0 +1,8 @@
+id = "osm2pgsql"
+name = "osm2pgsql"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["osm2pgsql"]

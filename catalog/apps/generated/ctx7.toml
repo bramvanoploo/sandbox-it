@@ -1,0 +1,11 @@
+id = "ctx7"
+name = "ctx7"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ctx7"]
+
+[defaults]
+note = "AI coding skills/context manager"

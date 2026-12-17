@@ -1,0 +1,8 @@
+id = "io-welle-welle-gui"
+name = "welle.io"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.welle.welle-gui"]

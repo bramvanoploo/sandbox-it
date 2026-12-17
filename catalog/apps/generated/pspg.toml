@@ -1,0 +1,11 @@
+id = "pspg"
+name = "pspg"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["pspg"]
+
+[defaults]
+note = "Terminal pager for psql output"

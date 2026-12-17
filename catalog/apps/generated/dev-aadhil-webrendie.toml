@@ -1,0 +1,11 @@
+id = "dev-aadhil-webrendie"
+name = "WebRendie"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.aadhil.webrendie"]
+
+[defaults]
+note = "Live HTML/CSS/JS playground"

@@ -1,0 +1,8 @@
+id = "font-reem-kufi"
+name = "font-reem-kufi"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-reem-kufi"]

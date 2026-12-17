@@ -1,0 +1,8 @@
+id = "notion-mail"
+name = "notion-mail"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["notion-mail"]

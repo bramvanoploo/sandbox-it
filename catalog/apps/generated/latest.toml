@@ -1,0 +1,8 @@
+id = "latest"
+name = "latest"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["latest"]

@@ -1,0 +1,11 @@
+id = "font-concert-one"
+name = "font-concert-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-concert-one"]
+
+[defaults]
+note = "Font-only cask; installs typeface files, no executable."

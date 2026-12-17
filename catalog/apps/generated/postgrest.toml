@@ -1,0 +1,8 @@
+id = "postgrest"
+name = "postgrest"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["postgrest"]

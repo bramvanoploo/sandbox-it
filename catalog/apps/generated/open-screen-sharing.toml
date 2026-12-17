@@ -1,0 +1,8 @@
+id = "open-screen-sharing"
+name = "open-screen-sharing"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["open-screen-sharing"]

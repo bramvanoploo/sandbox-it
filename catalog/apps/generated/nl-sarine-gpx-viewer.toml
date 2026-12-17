@@ -1,0 +1,8 @@
+id = "nl-sarine-gpx-viewer"
+name = "gpx-viewer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["nl.sarine.gpx-viewer"]

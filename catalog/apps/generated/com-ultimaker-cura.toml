@@ -1,0 +1,11 @@
+id = "com-ultimaker-cura"
+name = "UltiMaker Cura"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.ultimaker.cura"]
+
+[defaults]
+note = "3D printing slicer"

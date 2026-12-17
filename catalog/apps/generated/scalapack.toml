@@ -1,0 +1,11 @@
+id = "scalapack"
+name = "scalapack"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["scalapack"]
+
+[defaults]
+note = "MPI-based linear algebra library, not a standalone app"

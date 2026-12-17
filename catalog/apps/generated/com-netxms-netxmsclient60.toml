@@ -1,0 +1,11 @@
+id = "com-netxms-netxmsclient60"
+name = "NetXMS 6.0"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.netxms.NetXMSClient60"]
+
+[defaults]
+note = "GUI client for NetXMS monitoring server; needs LAN access to server."

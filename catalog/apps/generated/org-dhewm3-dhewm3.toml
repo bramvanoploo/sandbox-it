@@ -1,0 +1,11 @@
+id = "org-dhewm3-dhewm3"
+name = "Dhewm 3"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.dhewm3.Dhewm3"]
+
+[defaults]
+note = "Doom 3 source port; requires original game assets"

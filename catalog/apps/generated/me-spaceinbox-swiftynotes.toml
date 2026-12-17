@@ -1,0 +1,8 @@
+id = "me-spaceinbox-swiftynotes"
+name = "Swifty Notes"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["me.spaceinbox.swiftynotes"]

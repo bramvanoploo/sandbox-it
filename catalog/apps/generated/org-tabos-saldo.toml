@@ -1,0 +1,11 @@
+id = "org-tabos-saldo"
+name = "Saldo"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.tabos.saldo"]
+
+[defaults]
+note = "Bank account balance checker"

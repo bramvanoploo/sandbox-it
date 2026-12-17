@@ -1,0 +1,11 @@
+id = "spades"
+name = "spades"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["spades"]
+
+[defaults]
+note = "Long-running genome assembly; benefits from large temp/scratch space."

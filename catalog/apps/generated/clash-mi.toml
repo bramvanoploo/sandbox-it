@@ -1,0 +1,8 @@
+id = "clash-mi"
+name = "clash-mi"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["clash-mi"]

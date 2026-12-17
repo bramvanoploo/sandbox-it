@@ -1,0 +1,11 @@
+id = "org-jellyfin-jellyfindesktop"
+name = "Jellyfin Desktop"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.jellyfin.JellyfinDesktop"]
+
+[defaults]
+note = "Media playback client for Jellyfin server"

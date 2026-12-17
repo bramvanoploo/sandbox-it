@@ -1,0 +1,8 @@
+id = "web-ext"
+name = "web-ext"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["web-ext"]

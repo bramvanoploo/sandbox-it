@@ -1,0 +1,11 @@
+id = "sslh"
+name = "sslh"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sslh"]
+
+[defaults]
+note = "Protocol multiplexer daemon, needs privileged ports"

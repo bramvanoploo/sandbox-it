@@ -1,0 +1,11 @@
+id = "confluence-markdown-exporter"
+name = "confluence-markdown-exporter"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["confluence-markdown-exporter"]
+
+[defaults]
+note = "Needs Confluence credentials/API access"

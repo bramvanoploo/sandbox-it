@@ -1,0 +1,12 @@
+id = "font-tex-gyre-schola-math"
+name = "font-tex-gyre-schola-math"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tex-gyre-schola-math"]
+
+[defaults]
+working_dir = "~/Library/Fonts"
+note = "Font files installed to ~/Library/Fonts; no executable."

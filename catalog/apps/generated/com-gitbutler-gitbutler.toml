@@ -1,0 +1,12 @@
+id = "com-gitbutler-gitbutler"
+name = "GitButler"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.gitbutler.gitbutler"]
+
+[defaults]
+working_dir = "/home/user/projects"
+note = "Git GUI; needs repo access and git config"

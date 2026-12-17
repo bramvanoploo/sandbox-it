@@ -1,0 +1,8 @@
+id = "p4"
+name = "p4"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["p4"]

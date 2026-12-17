@@ -1,0 +1,11 @@
+id = "hicolor-icon-theme"
+name = "hicolor-icon-theme"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["hicolor-icon-theme"]
+
+[defaults]
+note = "Icon theme data package; no executables"

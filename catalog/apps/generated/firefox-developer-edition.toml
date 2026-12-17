@@ -1,0 +1,8 @@
+id = "firefox-developer-edition"
+name = "firefox@developer-edition"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["firefox@developer-edition"]

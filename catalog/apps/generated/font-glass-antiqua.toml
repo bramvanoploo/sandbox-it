@@ -1,0 +1,12 @@
+id = "font-glass-antiqua"
+name = "font-glass-antiqua"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-glass-antiqua"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs typeface files for GUI apps."

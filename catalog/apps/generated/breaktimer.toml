@@ -1,0 +1,8 @@
+id = "breaktimer"
+name = "breaktimer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["breaktimer"]

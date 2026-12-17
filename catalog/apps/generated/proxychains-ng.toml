@@ -1,0 +1,11 @@
+id = "proxychains-ng"
+name = "proxychains-ng"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["proxychains-ng"]
+
+[defaults]
+note = "LD_PRELOAD wrapper; config at /etc/proxychains4.conf"

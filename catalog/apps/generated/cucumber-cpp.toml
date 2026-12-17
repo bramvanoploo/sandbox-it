@@ -1,0 +1,11 @@
+id = "cucumber-cpp"
+name = "cucumber-cpp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cucumber-cpp"]
+
+[defaults]
+note = "C++ BDD library, no standalone binary"

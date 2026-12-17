@@ -1,0 +1,11 @@
+id = "font-bowlby-one-sc"
+name = "font-bowlby-one-sc"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-bowlby-one-sc"]
+
+[defaults]
+note = "Font files only, no executable"

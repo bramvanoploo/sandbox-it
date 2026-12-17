@@ -1,0 +1,11 @@
+id = "font-almendra-display"
+name = "font-almendra-display"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-almendra-display"]
+
+[defaults]
+note = "Font cask: installs typeface files only, no executable"

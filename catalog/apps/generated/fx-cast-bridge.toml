@@ -1,0 +1,11 @@
+id = "fx-cast-bridge"
+name = "fx-cast-bridge"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["fx-cast-bridge"]
+
+[defaults]
+note = "Local bridge between Firefox extension and Chromecast"

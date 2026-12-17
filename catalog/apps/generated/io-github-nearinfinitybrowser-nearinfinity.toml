@@ -1,0 +1,11 @@
+id = "io-github-nearinfinitybrowser-nearinfinity"
+name = "Near Infinity"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.nearinfinitybrowser.nearinfinity"]
+
+[defaults]
+note = "Infinity Engine game resource editor; works on local game files."

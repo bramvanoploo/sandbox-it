@@ -1,0 +1,11 @@
+id = "cleanupbuddy"
+name = "cleanupbuddy"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cleanupbuddy"]
+
+[defaults]
+note = "Keyboard/trackpad cleaning lock utility"

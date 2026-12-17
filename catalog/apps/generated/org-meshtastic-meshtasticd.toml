@@ -1,0 +1,11 @@
+id = "org-meshtastic-meshtasticd"
+name = "Meshtastic"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.meshtastic.meshtasticd"]
+
+[defaults]
+note = "Headless daemon; needs serial/USB or network access to mesh radio."

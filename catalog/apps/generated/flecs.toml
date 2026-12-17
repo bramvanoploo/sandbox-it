@@ -1,0 +1,11 @@
+id = "flecs"
+name = "flecs"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["flecs"]
+
+[defaults]
+note = "ECS library for C/C++; no interactive UI"

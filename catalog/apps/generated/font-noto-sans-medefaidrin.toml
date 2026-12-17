@@ -1,0 +1,11 @@
+id = "font-noto-sans-medefaidrin"
+name = "font-noto-sans-medefaidrin"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-medefaidrin"]
+
+[defaults]
+note = "Font cask; no executable, installed system-wide"

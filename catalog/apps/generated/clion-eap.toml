@@ -1,0 +1,12 @@
+id = "clion-eap"
+name = "clion@eap"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["clion@eap"]
+
+[defaults]
+extra_allow_write = ["~/Library/Application Support/JetBrains", "~/Library/Caches/JetBrains", "~/Library/Logs/JetBrains"]
+note = "CLion Early Access build"

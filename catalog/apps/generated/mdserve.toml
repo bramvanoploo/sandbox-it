@@ -1,0 +1,11 @@
+id = "mdserve"
+name = "mdserve"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mdserve"]
+
+[defaults]
+note = "Runs a local preview server with live reload on a local port."

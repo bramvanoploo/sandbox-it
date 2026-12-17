@@ -1,0 +1,11 @@
+id = "chromedriver-beta"
+name = "chromedriver@beta"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["chromedriver@beta"]
+
+[defaults]
+note = "Beta WebDriver binary for Chrome automation/testing"

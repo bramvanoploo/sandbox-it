@@ -1,0 +1,8 @@
+id = "fastmcp"
+name = "fastmcp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fastmcp"]

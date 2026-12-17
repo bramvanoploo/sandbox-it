@@ -1,0 +1,11 @@
+id = "io-github-loot-loot"
+name = "LOOT"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.loot.loot"]
+
+[defaults]
+note = "Sorts/cleans game plugin load orders"

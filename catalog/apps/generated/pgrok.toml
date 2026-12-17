@@ -1,0 +1,11 @@
+id = "pgrok"
+name = "pgrok"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pgrok"]
+
+[defaults]
+note = "Starts a local reverse-tunnel server; needs outbound network access"

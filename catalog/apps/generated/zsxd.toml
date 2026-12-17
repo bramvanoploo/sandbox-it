@@ -1,0 +1,11 @@
+id = "zsxd"
+name = "zsxd"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["zsxd"]
+
+[defaults]
+note = "Solarus game engine title; GUI app, not a system utility"

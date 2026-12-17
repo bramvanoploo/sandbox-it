@@ -1,0 +1,11 @@
+id = "shadowsocks-libev"
+name = "shadowsocks-libev"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["shadowsocks-libev"]
+
+[defaults]
+note = "Local SOCKS5/HTTP proxy daemon."

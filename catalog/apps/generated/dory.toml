@@ -1,0 +1,11 @@
+id = "dory"
+name = "dory"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dory"]
+
+[defaults]
+note = "Runs a local docker reverse proxy daemon"

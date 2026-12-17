@@ -1,0 +1,8 @@
+id = "marisa"
+name = "marisa"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["marisa"]

@@ -1,0 +1,11 @@
+id = "virtualhostx"
+name = "virtualhostx"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["virtualhostx"]
+
+[defaults]
+note = "Bundles Apache/MySQL/PHP services controlled from a GUI panel"

@@ -1,0 +1,8 @@
+id = "io-github-achetagames-epic-asset-manager"
+name = "Epic Asset Manager"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.achetagames.epic_asset_manager"]

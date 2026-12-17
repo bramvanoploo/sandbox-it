@@ -1,0 +1,8 @@
+id = "net-gwyddion-gwyddion"
+name = "Gwyddion"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.gwyddion.Gwyddion"]

@@ -1,0 +1,11 @@
+id = "nsd"
+name = "nsd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nsd"]
+
+[defaults]
+note = "DNS daemon; requires zone files and port 53"

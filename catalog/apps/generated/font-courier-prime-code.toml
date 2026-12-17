@@ -1,0 +1,12 @@
+id = "font-courier-prime-code"
+name = "font-courier-prime-code"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-courier-prime-code"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; monospaced code typeface."

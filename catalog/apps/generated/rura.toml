@@ -1,0 +1,11 @@
+id = "rura"
+name = "rura"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["rura"]
+
+[defaults]
+note = "Interactive TUI pipeline scratchpad"

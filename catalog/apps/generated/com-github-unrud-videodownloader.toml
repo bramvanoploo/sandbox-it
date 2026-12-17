@@ -1,0 +1,11 @@
+id = "com-github-unrud-videodownloader"
+name = "Video Downloader"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.unrud.VideoDownloader"]
+
+[defaults]
+note = "GUI front-end for downloading web videos"

@@ -1,0 +1,11 @@
+id = "cheops"
+name = "cheops"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cheops"]
+
+[defaults]
+note = "Java chess opponent simulator"

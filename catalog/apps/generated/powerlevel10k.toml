@@ -1,0 +1,11 @@
+id = "powerlevel10k"
+name = "powerlevel10k"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["powerlevel10k"]
+
+[defaults]
+note = "zsh prompt theme; loaded from shell config"

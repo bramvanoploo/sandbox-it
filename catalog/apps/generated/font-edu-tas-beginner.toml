@@ -1,0 +1,12 @@
+id = "font-edu-tas-beginner"
+name = "font-edu-tas-beginner"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-edu-tas-beginner"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font-only cask; installs typeface files, no executable app."

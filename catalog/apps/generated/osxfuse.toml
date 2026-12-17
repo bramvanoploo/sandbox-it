@@ -1,0 +1,11 @@
+id = "osxfuse"
+name = "osxfuse"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["osxfuse"]
+
+[defaults]
+note = "FUSE filesystem extension; needs admin approval"

@@ -1,0 +1,11 @@
+id = "com-anydesk-anydesk"
+name = "AnyDesk"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.anydesk.Anydesk"]
+
+[defaults]
+note = "Remote desktop client; requires outbound network access"

@@ -1,0 +1,11 @@
+id = "org-freedesktop-platform-vulkanlayer-hdrwsi"
+name = "Vulkan HDR WSI Layer"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Platform.VulkanLayer.HdrWsi"]
+
+[defaults]
+note = "Vulkan layer library, no GUI of its own"

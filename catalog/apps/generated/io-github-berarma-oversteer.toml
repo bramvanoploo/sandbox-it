@@ -1,0 +1,11 @@
+id = "io-github-berarma-oversteer"
+name = "Oversteer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.berarma.Oversteer"]
+
+[defaults]
+note = "Force feedback steering wheel config GUI."

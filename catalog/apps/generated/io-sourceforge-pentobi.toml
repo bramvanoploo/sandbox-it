@@ -1,0 +1,11 @@
+id = "io-sourceforge-pentobi"
+name = "Pentobi"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.sourceforge.pentobi"]
+
+[defaults]
+note = "Blokus board game with AI opponent"

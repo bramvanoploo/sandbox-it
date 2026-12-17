@@ -1,0 +1,11 @@
+id = "com-codemouse92-timecard"
+name = "Timecard"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.codemouse92.timecard"]
+
+[defaults]
+note = "Time tracking GUI"

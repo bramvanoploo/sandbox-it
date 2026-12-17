@@ -1,0 +1,11 @@
+id = "io-github-wartybix-constrict"
+name = "Constrict"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.wartybix.Constrict"]
+
+[defaults]
+note = "Compress video to target file size"

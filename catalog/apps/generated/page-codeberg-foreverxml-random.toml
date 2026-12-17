@@ -1,0 +1,11 @@
+id = "page-codeberg-foreverxml-random"
+name = "Random"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.foreverxml.Random"]
+
+[defaults]
+note = "Small random-value helper"

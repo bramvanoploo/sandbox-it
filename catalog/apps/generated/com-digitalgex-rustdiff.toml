@@ -1,0 +1,11 @@
+id = "com-digitalgex-rustdiff"
+name = "RustDiff"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.digitalgex.RustDiff"]
+
+[defaults]
+note = "Compares JSON, XML and SQL structures"

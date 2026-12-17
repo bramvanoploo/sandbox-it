@@ -1,0 +1,11 @@
+id = "ocl-icd"
+name = "ocl-icd"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ocl-icd"]
+
+[defaults]
+note = "OpenCL ICD loader library, not a standalone app"

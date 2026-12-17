@@ -1,0 +1,11 @@
+id = "com-krioltech-fnmap"
+name = "fnmap"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.krioltech.fnmap"]
+
+[defaults]
+note = "GUI frontend for nmap; requires nmap binary available"

@@ -1,0 +1,8 @@
+id = "repetier-host"
+name = "repetier-host"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["repetier-host"]

@@ -1,0 +1,11 @@
+id = "org-kryogenix-utm-no"
+name = "utm_no"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kryogenix.utm_no"]
+
+[defaults]
+note = "Strips tracking params from copied URLs"

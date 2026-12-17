@@ -1,0 +1,11 @@
+id = "com-github-skylot-jadx"
+name = "JADX"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.skylot.jadx"]
+
+[defaults]
+note = "APK/Dex decompiler; GUI and CLI modes"

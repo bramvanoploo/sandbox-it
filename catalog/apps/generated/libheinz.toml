@@ -1,0 +1,11 @@
+id = "libheinz"
+name = "libheinz"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libheinz"]
+
+[defaults]
+note = "C++ support library, no user interface"

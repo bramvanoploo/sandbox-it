@@ -1,0 +1,11 @@
+id = "pgpool-ii"
+name = "pgpool-ii"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pgpool-ii"]
+
+[defaults]
+note = "Runs as a daemon in front of PostgreSQL servers"

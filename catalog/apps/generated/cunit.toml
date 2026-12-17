@@ -1,0 +1,11 @@
+id = "cunit"
+name = "cunit"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cunit"]
+
+[defaults]
+note = "C unit testing library + test runner"

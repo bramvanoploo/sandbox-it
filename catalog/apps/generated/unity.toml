@@ -1,0 +1,11 @@
+id = "unity"
+name = "unity"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["unity"]
+
+[defaults]
+note = "Unity 3D editor/engine; large install, needs write access to project and library caches"

@@ -1,0 +1,11 @@
+id = "org-gnome-rhythmbox3"
+name = "Rhythmbox"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.Rhythmbox3"]
+
+[defaults]
+note = "Music library player; needs audio and media library write access."

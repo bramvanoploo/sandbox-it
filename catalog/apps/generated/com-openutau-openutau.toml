@@ -1,0 +1,11 @@
+id = "com-openutau-openutau"
+name = "OpenUtau"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.openutau.OpenUtau"]
+
+[defaults]
+note = "Singing voice synthesis (UTAU engine)"

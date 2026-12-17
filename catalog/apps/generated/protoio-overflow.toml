@@ -1,0 +1,8 @@
+id = "protoio-overflow"
+name = "protoio-overflow"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["protoio-overflow"]

@@ -1,0 +1,12 @@
+id = "ocm"
+name = "ocm"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ocm"]
+
+[defaults]
+extra_allowed_domains = ["openshift.com", "redhat.com", "console.redhat.com"]
+note = "Requires login token for OpenShift Cluster Manager"

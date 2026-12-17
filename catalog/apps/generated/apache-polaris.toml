@@ -1,0 +1,11 @@
+id = "apache-polaris"
+name = "apache-polaris"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["apache-polaris"]
+
+[defaults]
+note = "Iceberg REST catalog server daemon."

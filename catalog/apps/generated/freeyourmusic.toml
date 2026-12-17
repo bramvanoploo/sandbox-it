@@ -1,0 +1,11 @@
+id = "freeyourmusic"
+name = "freeyourmusic"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["freeyourmusic"]
+
+[defaults]
+note = "Playlist/track migration between music platforms"

@@ -1,0 +1,11 @@
+id = "font-noto-sans-manichaean"
+name = "font-noto-sans-manichaean"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-manichaean"]
+
+[defaults]
+note = "Font cask; no executable, installed system-wide"

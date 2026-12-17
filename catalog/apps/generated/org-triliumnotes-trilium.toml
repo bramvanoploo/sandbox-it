@@ -1,0 +1,11 @@
+id = "org-triliumnotes-trilium"
+name = "Trilium Notes"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.triliumnotes.Trilium"]
+
+[defaults]
+note = "Hierarchical note-taking with optional sync server."

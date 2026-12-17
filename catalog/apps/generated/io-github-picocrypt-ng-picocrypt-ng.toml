@@ -1,0 +1,8 @@
+id = "io-github-picocrypt-ng-picocrypt-ng"
+name = "Picocrypt NG"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.picocrypt_ng.Picocrypt-NG"]

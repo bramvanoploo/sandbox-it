@@ -1,0 +1,8 @@
+id = "es-estoes-wallpaperdownloader"
+name = "Wallpaper Downloader"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["es.estoes.wallpaperDownloader"]

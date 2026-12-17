@@ -1,0 +1,11 @@
+id = "website-i2pd-i2pd"
+name = "i2pd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["website.i2pd.i2pd"]
+
+[defaults]
+note = "Runs as daemon with local web console"

@@ -1,0 +1,11 @@
+id = "rancher-cli"
+name = "rancher-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rancher-cli"]
+
+[defaults]
+extra_allowed_domains = ["rancher.local"]

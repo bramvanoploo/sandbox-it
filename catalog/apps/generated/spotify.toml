@@ -1,0 +1,11 @@
+id = "spotify"
+name = "spotify"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["spotify"]
+
+[defaults]
+extra_allowed_domains = ["spotify.com", "scdn.co", "spotifycdn.com", "musixmatch.com"]

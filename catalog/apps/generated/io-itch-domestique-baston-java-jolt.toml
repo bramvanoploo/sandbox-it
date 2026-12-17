@@ -1,0 +1,11 @@
+id = "io-itch-domestique-baston-java-jolt"
+name = "Java Jolt!"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.itch.domestique_baston.java_jolt"]
+
+[defaults]
+note = "Point & click adventure game"

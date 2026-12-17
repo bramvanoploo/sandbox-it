@@ -1,0 +1,11 @@
+id = "font-khyay"
+name = "font-khyay"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-khyay"]
+
+[defaults]
+note = "Font package (Myanmar display); no executable"

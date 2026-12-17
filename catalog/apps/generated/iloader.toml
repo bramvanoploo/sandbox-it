@@ -1,0 +1,11 @@
+id = "iloader"
+name = "iloader"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["iloader"]
+
+[defaults]
+note = "Needs USB access to a connected iOS device."

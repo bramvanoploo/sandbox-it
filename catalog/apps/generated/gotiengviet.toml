@@ -1,0 +1,11 @@
+id = "gotiengviet"
+name = "gotiengviet"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gotiengviet"]
+
+[defaults]
+note = "Vietnamese input method; runs alongside other apps"

@@ -1,0 +1,11 @@
+id = "font-myanmar-sans-pro"
+name = "font-myanmar-sans-pro"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-myanmar-sans-pro"]
+
+[defaults]
+note = "Font package; no executable, installed to user font directory"

@@ -1,0 +1,8 @@
+id = "m32-edit"
+name = "m32-edit"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["m32-edit"]

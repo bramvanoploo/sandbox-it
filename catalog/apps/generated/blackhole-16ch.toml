@@ -1,0 +1,11 @@
+id = "blackhole-16ch"
+name = "blackhole-16ch"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["blackhole-16ch"]
+
+[defaults]
+note = "Virtual audio driver; needs system-level install"

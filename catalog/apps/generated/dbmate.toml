@@ -1,0 +1,11 @@
+id = "dbmate"
+name = "dbmate"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dbmate"]
+
+[defaults]
+note = "Runs migrations against a database URL."

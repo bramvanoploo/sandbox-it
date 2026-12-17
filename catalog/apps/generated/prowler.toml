@@ -1,0 +1,11 @@
+id = "prowler"
+name = "prowler"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["prowler"]
+
+[defaults]
+note = "requires cloud provider credentials for scans"

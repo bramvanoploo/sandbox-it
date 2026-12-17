@@ -1,0 +1,8 @@
+id = "com-vicr123-thebeat"
+name = "theBeat"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.vicr123.thebeat"]

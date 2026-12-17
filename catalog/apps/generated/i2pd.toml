@@ -1,0 +1,11 @@
+id = "i2pd"
+name = "i2pd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["i2pd"]
+
+[defaults]
+note = "Long-running I2P daemon; keep keys/tunnels in its data dir."

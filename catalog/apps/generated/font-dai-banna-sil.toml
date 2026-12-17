@@ -1,0 +1,12 @@
+id = "font-dai-banna-sil"
+name = "font-dai-banna-sil"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-dai-banna-sil"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs typeface files only, no executable."

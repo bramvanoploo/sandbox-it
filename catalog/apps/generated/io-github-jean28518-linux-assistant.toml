@@ -1,0 +1,8 @@
+id = "io-github-jean28518-linux-assistant"
+name = "Linux-Assistant"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.jean28518.Linux-Assistant"]

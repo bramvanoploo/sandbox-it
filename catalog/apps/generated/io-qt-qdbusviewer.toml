@@ -1,0 +1,11 @@
+id = "io-qt-qdbusviewer"
+name = "Qt QDBusViewer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.qt.qdbusviewer"]
+
+[defaults]
+note = "D-Bus debugging tool"

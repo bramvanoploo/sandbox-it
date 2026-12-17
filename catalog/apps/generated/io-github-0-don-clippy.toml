@@ -1,0 +1,11 @@
+id = "io-github-0-don-clippy"
+name = "Clippy"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github._0_don.clippy"]
+
+[defaults]
+note = "Clipboard manager with sync and encryption"

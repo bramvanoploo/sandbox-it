@@ -1,0 +1,11 @@
+id = "dda"
+name = "dda"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dda"]
+
+[defaults]
+note = "Datadog Agent developer assistant CLI"

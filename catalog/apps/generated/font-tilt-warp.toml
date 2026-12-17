@@ -1,0 +1,11 @@
+id = "font-tilt-warp"
+name = "font-tilt-warp"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tilt-warp"]
+
+[defaults]
+note = "Font-only cask; no executable, installs typeface files"

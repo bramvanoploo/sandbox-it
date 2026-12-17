@@ -1,0 +1,11 @@
+id = "font-annapurna-sil"
+name = "font-annapurna-sil"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-annapurna-sil"]
+
+[defaults]
+note = "Font cask; Devanagari serif typeface, no executable UI"

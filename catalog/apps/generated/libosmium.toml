@@ -1,0 +1,11 @@
+id = "libosmium"
+name = "libosmium"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libosmium"]
+
+[defaults]
+note = "C++ library for OpenStreetMap data processing"

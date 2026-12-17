@@ -1,0 +1,8 @@
+id = "firefox-nightly"
+name = "firefox@nightly"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["firefox@nightly"]

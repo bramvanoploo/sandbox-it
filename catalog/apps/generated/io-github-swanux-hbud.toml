@@ -1,0 +1,11 @@
+id = "io-github-swanux-hbud"
+name = "HBud"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.swanux.hbud"]
+
+[defaults]
+note = "Audio/video player with karaoke lyrics"

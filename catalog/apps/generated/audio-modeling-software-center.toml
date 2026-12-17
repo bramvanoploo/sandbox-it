@@ -1,0 +1,8 @@
+id = "audio-modeling-software-center"
+name = "audio-modeling-software-center"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["audio-modeling-software-center"]

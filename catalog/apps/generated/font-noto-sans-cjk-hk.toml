@@ -1,0 +1,11 @@
+id = "font-noto-sans-cjk-hk"
+name = "font-noto-sans-cjk-hk"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-cjk-hk"]
+
+[defaults]
+note = "Font-only cask; HK Chinese typeface, no executable."

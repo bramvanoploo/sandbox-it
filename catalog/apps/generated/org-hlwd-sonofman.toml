@@ -1,0 +1,11 @@
+id = "org-hlwd-sonofman"
+name = "Sonofman"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.hlwd.sonofman"]
+
+[defaults]
+note = "Offline Bible reader for the terminal"

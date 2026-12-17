@@ -1,0 +1,11 @@
+id = "bb"
+name = "bb"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bb"]
+
+[defaults]
+note = "IDE for running and orchestrating coding agents."

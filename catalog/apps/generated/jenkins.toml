@@ -1,0 +1,13 @@
+id = "jenkins"
+name = "jenkins"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["jenkins"]
+
+[defaults]
+note = "CI server exposing a web UI"
+extra_allow_write = ["/var/lib/jenkins", "/var/log/jenkins"]
+extra_allowed_domains = ["github.com", "raw.githubusercontent.com"]

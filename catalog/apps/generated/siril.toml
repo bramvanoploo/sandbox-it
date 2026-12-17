@@ -1,0 +1,11 @@
+id = "siril"
+name = "siril"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["siril"]
+
+[defaults]
+note = "Astrophotography image processing; works on FITS files."

@@ -1,0 +1,8 @@
+id = "nrlquaker-winbox"
+name = "nrlquaker-winbox"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["nrlquaker-winbox"]

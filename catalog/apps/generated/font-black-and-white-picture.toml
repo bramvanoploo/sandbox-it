@@ -1,0 +1,11 @@
+id = "font-black-and-white-picture"
+name = "font-black-and-white-picture"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-black-and-white-picture"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable."

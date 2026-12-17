@@ -1,0 +1,11 @@
+id = "io-github-alamahant-kerveros"
+name = "Kerveros"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.alamahant.Kerveros"]
+
+[defaults]
+note = "TOTP/2FA code generator"

@@ -1,0 +1,11 @@
+id = "gnustep-base"
+name = "gnustep-base"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gnustep-base"]
+
+[defaults]
+note = "Foundation library; no user-facing interface."

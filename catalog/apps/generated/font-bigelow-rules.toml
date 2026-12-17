@@ -1,0 +1,11 @@
+id = "font-bigelow-rules"
+name = "font-bigelow-rules"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-bigelow-rules"]
+
+[defaults]
+note = "Font family installed to system font directory"

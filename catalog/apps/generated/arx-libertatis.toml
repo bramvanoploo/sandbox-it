@@ -1,0 +1,11 @@
+id = "arx-libertatis"
+name = "arx-libertatis"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["arx-libertatis"]
+
+[defaults]
+note = "Open-source Arx Fatalis game engine port; GUI app, no game category available."

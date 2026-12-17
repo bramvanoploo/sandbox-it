@@ -1,0 +1,11 @@
+id = "apngasm"
+name = "apngasm"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["apngasm"]
+
+[defaults]
+note = "Assembles APNG animations from frames"

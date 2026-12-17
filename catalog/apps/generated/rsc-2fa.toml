@@ -1,0 +1,8 @@
+id = "rsc-2fa"
+name = "rsc_2fa"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rsc_2fa"]

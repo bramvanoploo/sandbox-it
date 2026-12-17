@@ -1,0 +1,11 @@
+id = "fleet"
+name = "fleet"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["fleet"]
+
+[defaults]
+note = "JetBrains Fleet IDE/editor."

@@ -1,0 +1,11 @@
+id = "libifd-cyberjack"
+name = "libifd-cyberjack"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libifd-cyberjack"]
+
+[defaults]
+note = "Smart card reader driver"

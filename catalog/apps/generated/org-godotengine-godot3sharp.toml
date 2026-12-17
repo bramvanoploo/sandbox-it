@@ -1,0 +1,8 @@
+id = "org-godotengine-godot3sharp"
+name = "Godot 3 (C#/.NET)"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.godotengine.Godot3Sharp"]

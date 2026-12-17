@@ -1,0 +1,11 @@
+id = "inchi"
+name = "inchi"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["inchi"]
+
+[defaults]
+note = "InChI identifier toolkit; CLI plus library"

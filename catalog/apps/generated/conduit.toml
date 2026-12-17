@@ -1,0 +1,11 @@
+id = "conduit"
+name = "conduit"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["conduit"]
+
+[defaults]
+note = "Runs as a long-lived streaming service."

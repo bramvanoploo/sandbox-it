@@ -1,0 +1,11 @@
+id = "contentful-cli"
+name = "contentful-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["contentful-cli"]
+
+[defaults]
+extra_allowed_domains = ["contentful.com", "api.contentful.com", "cdn.contentful.com"]

@@ -1,0 +1,11 @@
+id = "font-source-code-pro-for-powerline"
+name = "font-source-code-pro-for-powerline"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-source-code-pro-for-powerline"]
+
+[defaults]
+note = "Patched coding font with Powerline glyphs"

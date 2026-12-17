@@ -1,0 +1,12 @@
+id = "khard"
+name = "khard"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["khard"]
+
+[defaults]
+extra_allow_write = ["~/.config/khard", "~/.local/share/khard"]
+note = "CardDAV contacts CLI; syncs with remote address books."

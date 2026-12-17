@@ -1,0 +1,11 @@
+id = "gmime"
+name = "gmime"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gmime"]
+
+[defaults]
+note = "MIME parsing library plus small utilities"

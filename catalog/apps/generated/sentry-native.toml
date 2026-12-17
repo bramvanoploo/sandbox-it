@@ -1,0 +1,11 @@
+id = "sentry-native"
+name = "sentry-native"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sentry-native"]
+
+[defaults]
+note = "C/C++ SDK library; no standalone executable."

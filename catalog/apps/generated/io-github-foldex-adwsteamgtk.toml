@@ -1,0 +1,8 @@
+id = "io-github-foldex-adwsteamgtk"
+name = "AdwSteamGtk"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.Foldex.AdwSteamGtk"]

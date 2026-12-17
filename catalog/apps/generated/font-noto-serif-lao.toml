@@ -1,0 +1,8 @@
+id = "font-noto-serif-lao"
+name = "font-noto-serif-lao"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-serif-lao"]

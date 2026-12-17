@@ -1,0 +1,11 @@
+id = "io-itch-azagaya-laigter"
+name = "Laigter"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.itch.azagaya.Laigter"]
+
+[defaults]
+note = "Generates normal/specular/occlusion/parallax maps for 2D textures"

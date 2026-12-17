@@ -1,0 +1,11 @@
+id = "unitycatalog"
+name = "unitycatalog"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["unitycatalog"]
+
+[defaults]
+note = "Catalog server; runs as a long-lived service process."

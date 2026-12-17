@@ -1,0 +1,11 @@
+id = "fabio"
+name = "fabio"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fabio"]
+
+[defaults]
+note = "Runs as a long-lived HTTP(S) reverse proxy daemon"

@@ -1,0 +1,12 @@
+id = "speedtest-cli"
+name = "speedtest-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["speedtest-cli"]
+
+[defaults]
+extra_allowed_domains = ["speedtest.net"]
+note = "Contacts speedtest.net servers for bandwidth measurement."

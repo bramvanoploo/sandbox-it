@@ -1,0 +1,11 @@
+id = "dev-qwery-addwater"
+name = "Add Water"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.qwery.AddWater"]
+
+[defaults]
+note = "Firefox customization/tweak helper"

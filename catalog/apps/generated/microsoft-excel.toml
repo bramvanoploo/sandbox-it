@@ -1,0 +1,8 @@
+id = "microsoft-excel"
+name = "microsoft-excel"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["microsoft-excel"]

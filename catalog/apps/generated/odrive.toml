@@ -1,0 +1,11 @@
+id = "odrive"
+name = "odrive"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["odrive"]
+
+[defaults]
+note = "Continuous cloud sync daemon with menu-bar UI"

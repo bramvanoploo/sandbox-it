@@ -1,0 +1,11 @@
+id = "evernote"
+name = "evernote"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["evernote"]
+
+[defaults]
+note = "Notes and task lists"

@@ -1,0 +1,11 @@
+id = "font-noto-sans-khmer-ui"
+name = "font-noto-sans-khmer-ui"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-khmer-ui"]
+
+[defaults]
+note = "Font cask; UI-optimized Khmer typeface, no executable"

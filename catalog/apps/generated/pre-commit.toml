@@ -1,0 +1,8 @@
+id = "pre-commit"
+name = "pre-commit"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pre-commit"]

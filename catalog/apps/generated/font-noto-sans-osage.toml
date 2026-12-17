@@ -1,0 +1,11 @@
+id = "font-noto-sans-osage"
+name = "font-noto-sans-osage"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-osage"]
+
+[defaults]
+note = "Font-only cask; installs typeface files, no app binary."

@@ -1,0 +1,11 @@
+id = "flexiblas"
+name = "flexiblas"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["flexiblas"]
+
+[defaults]
+note = "Shared BLAS/LAPACK wrapper library, no standalone UI."

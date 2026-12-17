@@ -1,0 +1,11 @@
+id = "bcut"
+name = "bcut"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bcut"]
+
+[defaults]
+note = "Professional video editing software."

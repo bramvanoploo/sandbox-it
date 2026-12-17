@@ -1,0 +1,8 @@
+id = "filepane"
+name = "filepane"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["filepane"]

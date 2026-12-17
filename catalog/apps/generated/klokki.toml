@@ -1,0 +1,11 @@
+id = "klokki"
+name = "klokki"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["klokki"]
+
+[defaults]
+note = "Time tracking; stores local database"

@@ -1,0 +1,11 @@
+id = "org-swi-prolog-swipl"
+name = "SWI-Prolog"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.swi_prolog.swipl"]
+
+[defaults]
+note = "Prolog interpreter, invoked as swipl from the terminal."

@@ -1,0 +1,12 @@
+id = "com-tonikelope-megabasterd"
+name = "MegaBasterd"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.tonikelope.MegaBasterd"]
+
+[defaults]
+extra_allowed_domains = ["mega.co.nz", "mega.nz", "mega.io", "mega.io", "n1.mega.io", "t1.mega.io"]
+note = "Java GUI MEGA transfer manager."

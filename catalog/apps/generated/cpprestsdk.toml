@@ -1,0 +1,11 @@
+id = "cpprestsdk"
+name = "cpprestsdk"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cpprestsdk"]
+
+[defaults]
+note = "C++ client-server library; no standalone binary"

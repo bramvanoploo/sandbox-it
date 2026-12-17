@@ -1,0 +1,8 @@
+id = "font-noto-serif-kr"
+name = "font-noto-serif-kr"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-serif-kr"]

@@ -1,0 +1,11 @@
+id = "remctl"
+name = "remctl"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["remctl"]
+
+[defaults]
+note = "Includes a server daemon plus client; needs Kerberos auth"

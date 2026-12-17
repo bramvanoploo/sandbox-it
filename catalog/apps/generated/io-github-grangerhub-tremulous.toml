@@ -1,0 +1,11 @@
+id = "io-github-grangerhub-tremulous"
+name = "Tremulous"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.grangerhub.Tremulous"]
+
+[defaults]
+note = "FPS/RTS game."

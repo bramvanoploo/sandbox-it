@@ -1,0 +1,8 @@
+id = "saoimageds9"
+name = "saoimageds9"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["saoimageds9"]

@@ -1,0 +1,8 @@
+id = "font-swanky-and-moo-moo"
+name = "font-swanky-and-moo-moo"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-swanky-and-moo-moo"]

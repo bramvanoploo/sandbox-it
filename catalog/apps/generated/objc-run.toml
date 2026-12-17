@@ -1,0 +1,8 @@
+id = "objc-run"
+name = "objc-run"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["objc-run"]

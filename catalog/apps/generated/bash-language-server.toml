@@ -1,0 +1,11 @@
+id = "bash-language-server"
+name = "bash-language-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bash-language-server"]
+
+[defaults]
+note = "LSP daemon for Bash, launched by editors"

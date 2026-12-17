@@ -1,0 +1,11 @@
+id = "unity-hub"
+name = "unity-hub"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["unity-hub"]
+
+[defaults]
+note = "Manages Unity editor installs and projects"

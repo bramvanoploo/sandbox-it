@@ -1,0 +1,11 @@
+id = "vectorcraft-cli"
+name = "vectorcraft-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vectorcraft-cli"]
+
+[defaults]
+note = "Headless CLI/MCP server for vector artwork conversion"

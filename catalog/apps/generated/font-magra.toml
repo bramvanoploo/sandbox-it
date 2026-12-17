@@ -1,0 +1,11 @@
+id = "font-magra"
+name = "font-magra"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-magra"]
+
+[defaults]
+note = "Font files only; no executable."

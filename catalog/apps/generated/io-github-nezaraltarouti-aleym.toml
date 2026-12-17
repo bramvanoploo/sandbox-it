@@ -1,0 +1,8 @@
+id = "io-github-nezaraltarouti-aleym"
+name = "Aleym Electron UI"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.NezarAltarouti.Aleym"]

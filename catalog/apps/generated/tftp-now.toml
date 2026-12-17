@@ -1,0 +1,11 @@
+id = "tftp-now"
+name = "tftp-now"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tftp-now"]
+
+[defaults]
+note = "Runs a TFTP server/client; needs UDP 69 (or high port) bound"

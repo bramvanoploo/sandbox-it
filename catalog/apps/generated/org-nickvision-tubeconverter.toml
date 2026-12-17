@@ -1,0 +1,8 @@
+id = "org-nickvision-tubeconverter"
+name = "Parabolic"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.nickvision.tubeconverter"]

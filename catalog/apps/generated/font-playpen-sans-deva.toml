@@ -1,0 +1,11 @@
+id = "font-playpen-sans-deva"
+name = "font-playpen-sans-deva"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playpen-sans-deva"]
+
+[defaults]
+note = "Font-only cask; no executable"

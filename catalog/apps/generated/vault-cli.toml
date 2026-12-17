@@ -1,0 +1,8 @@
+id = "vault-cli"
+name = "vault-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vault-cli"]

@@ -1,0 +1,12 @@
+id = "org-famistudio-famistudio"
+name = "FamiStudio"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.famistudio.FamiStudio"]
+
+[defaults]
+extra_allow_write = ["/app/projects"]
+note = "NES music editor"

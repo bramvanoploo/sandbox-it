@@ -1,0 +1,11 @@
+id = "com-uploadedlobster-peek"
+name = "Peek"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.uploadedlobster.peek"]
+
+[defaults]
+note = "Screen/GIF recorder; needs write access to output folder"

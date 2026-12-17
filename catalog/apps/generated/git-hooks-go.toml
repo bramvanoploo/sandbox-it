@@ -1,0 +1,8 @@
+id = "git-hooks-go"
+name = "git-hooks-go"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-hooks-go"]

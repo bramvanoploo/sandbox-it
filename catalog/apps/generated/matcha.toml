@@ -1,0 +1,11 @@
+id = "matcha"
+name = "matcha"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["matcha"]
+
+[defaults]
+note = "Long-running RSS digest daemon with local web UI; needs outbound feed access."

@@ -1,0 +1,8 @@
+id = "saega"
+name = "saega"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["saega"]

@@ -1,0 +1,11 @@
+id = "org-kicad-pcb-kicad"
+name = "KiCad"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kicad_pcb.KiCad"]
+
+[defaults]
+note = "PCB/EDA suite; needs writable project directory."

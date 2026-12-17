@@ -1,0 +1,11 @@
+id = "io-github-simoonas-marca"
+name = "Marca"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.simoonas.marca"]
+
+[defaults]
+note = "Bookmark/deeplink search helper; needs read access to browser history and app .desktop files."

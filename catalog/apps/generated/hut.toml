@@ -1,0 +1,11 @@
+id = "hut"
+name = "hut"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hut"]
+
+[defaults]
+extra_allowed_domains = ["sr.ht"]

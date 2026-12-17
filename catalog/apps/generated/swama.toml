@@ -1,0 +1,8 @@
+id = "swama"
+name = "swama"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["swama"]

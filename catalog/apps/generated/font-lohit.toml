@@ -1,0 +1,11 @@
+id = "font-lohit"
+name = "font-lohit"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-lohit"]
+
+[defaults]
+note = "Font cask; installs typeface files into the system font directory."

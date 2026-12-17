@@ -1,0 +1,8 @@
+id = "fitbit-os-simulator"
+name = "fitbit-os-simulator"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["fitbit-os-simulator"]

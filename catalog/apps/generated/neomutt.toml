@@ -1,0 +1,11 @@
+id = "neomutt"
+name = "neomutt"
+category = "productivity-chat"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["neomutt"]
+
+[defaults]
+note = "Needs mail config and network access"

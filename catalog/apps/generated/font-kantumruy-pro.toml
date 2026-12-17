@@ -1,0 +1,11 @@
+id = "font-kantumruy-pro"
+name = "font-kantumruy-pro"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-kantumruy-pro"]
+
+[defaults]
+note = "Font package; no runtime needed"

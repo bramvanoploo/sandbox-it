@@ -1,0 +1,8 @@
+id = "microsoft-office-businesspro"
+name = "microsoft-office-businesspro"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["microsoft-office-businesspro"]

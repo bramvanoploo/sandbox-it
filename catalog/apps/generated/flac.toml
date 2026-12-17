@@ -1,0 +1,11 @@
+id = "flac"
+name = "flac"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["flac"]
+
+[defaults]
+note = "Lossless audio encoder/decoder CLI"

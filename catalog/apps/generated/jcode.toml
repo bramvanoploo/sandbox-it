@@ -1,0 +1,12 @@
+id = "jcode"
+name = "jcode"
+category = "ai-agent"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["jcode"]
+
+[defaults]
+extra_allowed_domains = ["api.anthropic.com", "api.openai.com", "github.com"]
+note = "Terminal AI coding agent; needs network access to model APIs."

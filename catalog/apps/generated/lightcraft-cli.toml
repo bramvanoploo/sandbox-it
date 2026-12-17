@@ -1,0 +1,8 @@
+id = "lightcraft-cli"
+name = "lightcraft-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lightcraft-cli"]

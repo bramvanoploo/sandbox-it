@@ -1,0 +1,11 @@
+id = "directx-headers"
+name = "directx-headers"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["directx-headers"]
+
+[defaults]
+note = "Header-only development package; no runnable binary."

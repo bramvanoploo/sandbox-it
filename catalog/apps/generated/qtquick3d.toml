@@ -1,0 +1,11 @@
+id = "qtquick3d"
+name = "qtquick3d"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qtquick3d"]
+
+[defaults]
+note = "Qt library module for Qt Quick 3D content creation."

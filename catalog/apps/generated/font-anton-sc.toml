@@ -1,0 +1,11 @@
+id = "font-anton-sc"
+name = "font-anton-sc"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-anton-sc"]
+
+[defaults]
+note = "Font cask; installs font files only, no runtime."

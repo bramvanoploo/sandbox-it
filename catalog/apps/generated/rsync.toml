@@ -1,0 +1,11 @@
+id = "rsync"
+name = "rsync"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rsync"]
+
+[defaults]
+note = "Network file sync; allow write to source/destination paths."

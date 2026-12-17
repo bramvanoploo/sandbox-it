@@ -1,0 +1,8 @@
+id = "yam-display"
+name = "yam-display"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["yam-display"]

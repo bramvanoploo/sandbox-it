@@ -1,0 +1,11 @@
+id = "dxpy"
+name = "dxpy"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dxpy"]
+
+[defaults]
+extra_allowed_domains = ["api.dnanexus.com", "www.dnanexus.com"]

@@ -1,0 +1,11 @@
+id = "font-crafty-girls"
+name = "font-crafty-girls"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-crafty-girls"]
+
+[defaults]
+note = "Font cask; no executable, installs typeface files"

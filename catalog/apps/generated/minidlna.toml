@@ -1,0 +1,8 @@
+id = "minidlna"
+name = "minidlna"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["minidlna"]

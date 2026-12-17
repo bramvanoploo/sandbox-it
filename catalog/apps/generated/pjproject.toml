@@ -1,0 +1,11 @@
+id = "pjproject"
+name = "pjproject"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pjproject"]
+
+[defaults]
+note = "Multimedia protocol C library (SIP/SDP/RTP)"

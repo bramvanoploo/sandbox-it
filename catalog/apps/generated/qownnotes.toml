@@ -1,0 +1,8 @@
+id = "qownnotes"
+name = "qownnotes"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qownnotes"]

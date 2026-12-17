@@ -1,0 +1,12 @@
+id = "aws-vault-binary"
+name = "aws-vault-binary"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aws-vault-binary"]
+
+[defaults]
+extra_allow_write = ["~/.aws"]
+note = "Stores credentials via OS keychain; writes AWS config/cache."

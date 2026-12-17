@@ -1,0 +1,11 @@
+id = "io-github-randovania-randovania"
+name = "Randovania"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.randovania.Randovania"]
+
+[defaults]
+note = "Game randomizer GUI; writes to game save/config dirs"

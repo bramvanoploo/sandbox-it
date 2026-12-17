@@ -1,0 +1,8 @@
+id = "io-github-sepehr-rs-sudoku"
+name = "Sudoku"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.sepehr_rs.Sudoku"]

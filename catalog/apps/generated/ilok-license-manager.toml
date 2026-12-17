@@ -1,0 +1,11 @@
+id = "ilok-license-manager"
+name = "ilok-license-manager"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ilok-license-manager"]
+
+[defaults]
+note = "License management for iLok hardware dongles."

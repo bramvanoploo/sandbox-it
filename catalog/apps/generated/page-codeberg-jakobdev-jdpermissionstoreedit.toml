@@ -1,0 +1,11 @@
+id = "page-codeberg-jakobdev-jdpermissionstoreedit"
+name = "jdPermissionStoreEdit"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.JakobDev.jdPermissionStoreEdit"]
+
+[defaults]
+note = "Edits Flatpak permission store; needs access to user flatpak config."

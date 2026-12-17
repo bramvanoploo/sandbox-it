@@ -1,0 +1,11 @@
+id = "libcuefile"
+name = "libcuefile"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libcuefile"]
+
+[defaults]
+note = "CUE file library; no standalone app."

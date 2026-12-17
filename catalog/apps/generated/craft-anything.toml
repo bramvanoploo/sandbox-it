@@ -1,0 +1,8 @@
+id = "craft-anything"
+name = "craft-anything"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["craft-anything"]

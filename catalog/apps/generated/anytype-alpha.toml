@@ -1,0 +1,11 @@
+id = "anytype-alpha"
+name = "anytype@alpha"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["anytype@alpha"]
+
+[defaults]
+note = "Alpha prerelease build; may be incompatible with stable workspace data."

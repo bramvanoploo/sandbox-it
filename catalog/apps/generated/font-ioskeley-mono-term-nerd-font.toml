@@ -1,0 +1,11 @@
+id = "font-ioskeley-mono-term-nerd-font"
+name = "font-ioskeley-mono-term-nerd-font"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-ioskeley-mono-term-nerd-font"]
+
+[defaults]
+note = "Font cask: Iosevka-based terminal typeface with Nerd Fonts icons; no executable."

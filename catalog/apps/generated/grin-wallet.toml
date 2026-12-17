@@ -1,0 +1,11 @@
+id = "grin-wallet"
+name = "grin-wallet"
+category = "desktop-utility"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["grin-wallet"]
+
+[defaults]
+note = "Terminal wallet UI; connects to Grin node over network."

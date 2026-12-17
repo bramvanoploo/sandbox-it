@@ -1,0 +1,11 @@
+id = "app-tintero-tintero"
+name = "Tintero"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.tintero.Tintero"]
+
+[defaults]
+note = "Long-form writing and planning tool."

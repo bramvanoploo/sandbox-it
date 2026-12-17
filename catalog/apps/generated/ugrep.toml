@@ -1,0 +1,8 @@
+id = "ugrep"
+name = "ugrep"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ugrep"]

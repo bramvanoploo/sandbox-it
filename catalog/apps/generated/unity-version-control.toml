@@ -1,0 +1,11 @@
+id = "unity-version-control"
+name = "unity-version-control"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["unity-version-control"]
+
+[defaults]
+note = "Version control client; needs access to a workspace directory"

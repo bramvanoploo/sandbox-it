@@ -1,0 +1,11 @@
+id = "jdtls"
+name = "jdtls"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jdtls"]
+
+[defaults]
+note = "LSP server, normally spawned by an editor over stdio."

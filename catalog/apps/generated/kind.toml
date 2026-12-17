@@ -1,0 +1,11 @@
+id = "kind"
+name = "kind"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kind"]
+
+[defaults]
+note = "Requires Docker daemon access"

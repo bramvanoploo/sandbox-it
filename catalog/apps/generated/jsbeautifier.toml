@@ -1,0 +1,11 @@
+id = "jsbeautifier"
+name = "jsbeautifier"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jsbeautifier"]
+
+[defaults]
+note = "JS unobfuscator/beautifier CLI"

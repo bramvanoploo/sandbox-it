@@ -1,0 +1,8 @@
+id = "vpn-tracker-365"
+name = "vpn-tracker-365"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vpn-tracker-365"]

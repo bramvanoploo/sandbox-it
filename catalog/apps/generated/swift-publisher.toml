@@ -1,0 +1,8 @@
+id = "swift-publisher"
+name = "swift-publisher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["swift-publisher"]

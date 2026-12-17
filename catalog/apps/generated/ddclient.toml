@@ -1,0 +1,12 @@
+id = "ddclient"
+name = "ddclient"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ddclient"]
+
+[defaults]
+extra_allowed_domains = ["dyndns.com", "dyn.com", "no-ip.com", "dyndns.org"]
+note = "Runs as daemon updating dynamic DNS"

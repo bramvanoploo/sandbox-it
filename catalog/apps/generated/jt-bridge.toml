@@ -1,0 +1,11 @@
+id = "jt-bridge"
+name = "jt-bridge"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["jt-bridge"]
+
+[defaults]
+note = "Relay between WSJT-X and logging apps; keep running."

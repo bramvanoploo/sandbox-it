@@ -1,0 +1,12 @@
+id = "font-nova-script"
+name = "font-nova-script"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-nova-script"]
+
+[defaults]
+extra_allow_write = ["/Library/Fonts", "~/Library/Fonts"]
+note = "Font package; no executable, installs font files only."

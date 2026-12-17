@@ -1,0 +1,11 @@
+id = "gitlab-runner"
+name = "gitlab-runner"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gitlab-runner"]
+
+[defaults]
+note = "CI runner daemon; needs docker or shell executor"

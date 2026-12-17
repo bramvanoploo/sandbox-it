@@ -1,0 +1,11 @@
+id = "font-commissioner"
+name = "font-commissioner"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-commissioner"]
+
+[defaults]
+note = "Font cask; installs typeface into system font directory."

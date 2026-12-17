@@ -1,0 +1,8 @@
+id = "glaze-app"
+name = "glaze-app"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["glaze-app"]

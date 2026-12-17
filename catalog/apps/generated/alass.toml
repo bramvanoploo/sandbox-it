@@ -1,0 +1,11 @@
+id = "alass"
+name = "alass"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["alass"]
+
+[defaults]
+note = "CLI subtitle sync; GUI binary optional"

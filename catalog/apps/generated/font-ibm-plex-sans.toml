@@ -1,0 +1,11 @@
+id = "font-ibm-plex-sans"
+name = "font-ibm-plex-sans"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-ibm-plex-sans"]
+
+[defaults]
+note = "IBM Plex Sans typeface installed to ~/Library/Fonts"

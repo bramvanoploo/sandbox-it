@@ -1,0 +1,11 @@
+id = "sollya"
+name = "sollya"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sollya"]
+
+[defaults]
+note = "Interactive REPL plus library"

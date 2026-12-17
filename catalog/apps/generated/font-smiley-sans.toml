@@ -1,0 +1,11 @@
+id = "font-smiley-sans"
+name = "font-smiley-sans"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-smiley-sans"]
+
+[defaults]
+note = "Font cask; installs font files only, no executable"

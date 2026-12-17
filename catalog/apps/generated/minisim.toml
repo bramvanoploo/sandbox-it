@@ -1,0 +1,11 @@
+id = "minisim"
+name = "minisim"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["minisim"]
+
+[defaults]
+note = "Launcher for iOS/Android simulators; depends on external SDKs."

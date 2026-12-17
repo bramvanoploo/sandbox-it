@@ -1,0 +1,11 @@
+id = "open-mpi"
+name = "open-mpi"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["open-mpi"]
+
+[defaults]
+note = "Parallel message-passing library with mpicc/mpirun wrappers"

@@ -1,0 +1,11 @@
+id = "glider"
+name = "glider"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["glider"]
+
+[defaults]
+note = "Multi-protocol forward proxy; runs as a long-lived service."

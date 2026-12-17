@@ -1,0 +1,11 @@
+id = "ocaml-findlib"
+name = "ocaml-findlib"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ocaml-findlib"]
+
+[defaults]
+extra_allow_write = ["~/.opam"]

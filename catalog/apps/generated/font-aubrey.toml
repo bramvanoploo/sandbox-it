@@ -1,0 +1,11 @@
+id = "font-aubrey"
+name = "font-aubrey"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-aubrey"]
+
+[defaults]
+note = "Font cask; Art Nouveau display typeface."

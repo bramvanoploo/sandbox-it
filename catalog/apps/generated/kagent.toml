@@ -1,0 +1,11 @@
+id = "kagent"
+name = "kagent"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kagent"]
+
+[defaults]
+note = "Kubernetes-based AI agent framework; needs cluster access and LLM API keys."

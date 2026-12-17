@@ -1,0 +1,11 @@
+id = "ipe"
+name = "ipe"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ipe"]
+
+[defaults]
+note = "Vector drawing editor producing PDF figures"

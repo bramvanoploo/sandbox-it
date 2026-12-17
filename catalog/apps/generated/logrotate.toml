@@ -1,0 +1,12 @@
+id = "logrotate"
+name = "logrotate"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["logrotate"]
+
+[defaults]
+note = "Invoked by cron; needs write to /var/log and /var/lib/logrotate"
+extra_allow_write = ["/var/log", "/var/lib/logrotate"]

@@ -1,0 +1,11 @@
+id = "taoup"
+name = "taoup"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["taoup"]
+
+[defaults]
+note = "Displays colored fortunes from The Tao of Unix Programming"

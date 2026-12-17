@@ -1,0 +1,11 @@
+id = "gtk-vnc"
+name = "gtk-vnc"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gtk-vnc"]
+
+[defaults]
+note = "VNC viewer widget library; needs outbound network"

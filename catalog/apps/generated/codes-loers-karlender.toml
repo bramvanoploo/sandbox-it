@@ -1,0 +1,11 @@
+id = "codes-loers-karlender"
+name = "Events"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["codes.loers.Karlender"]
+
+[defaults]
+note = "Schedule/calendar manager"

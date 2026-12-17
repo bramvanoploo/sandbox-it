@@ -1,0 +1,11 @@
+id = "websocketpp"
+name = "websocketpp"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["websocketpp"]
+
+[defaults]
+note = "Header-only C++ library; no executable"

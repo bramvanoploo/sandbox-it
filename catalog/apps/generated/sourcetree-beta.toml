@@ -1,0 +1,11 @@
+id = "sourcetree-beta"
+name = "sourcetree@beta"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sourcetree@beta"]
+
+[defaults]
+note = "Beta channel build of SourceTree"

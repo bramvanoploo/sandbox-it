@@ -1,0 +1,12 @@
+id = "font-gluten"
+name = "font-gluten"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-gluten"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; variable-weight/slant typeface files for GUI apps."

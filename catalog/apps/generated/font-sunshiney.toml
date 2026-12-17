@@ -1,0 +1,11 @@
+id = "font-sunshiney"
+name = "font-sunshiney"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-sunshiney"]
+
+[defaults]
+note = "Font cask; installs typeface files for GUI use."

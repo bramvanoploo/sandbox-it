@@ -1,0 +1,11 @@
+id = "io-github-seinedkoda-kisel"
+name = "Kisel"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.seinedkoda.kisel"]
+
+[defaults]
+note = "Launcher for Windows programs via Wine/compat layer."

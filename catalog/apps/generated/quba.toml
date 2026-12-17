@@ -1,0 +1,8 @@
+id = "quba"
+name = "quba"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["quba"]

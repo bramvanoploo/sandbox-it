@@ -1,0 +1,8 @@
+id = "beyond-compare-4"
+name = "beyond-compare@4"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["beyond-compare@4"]

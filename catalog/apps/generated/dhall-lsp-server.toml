@@ -1,0 +1,11 @@
+id = "dhall-lsp-server"
+name = "dhall-lsp-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dhall-lsp-server"]
+
+[defaults]
+note = "Language Server Protocol server for Dhall, launched by editors over stdio"

@@ -1,0 +1,11 @@
+id = "font-chenla"
+name = "font-chenla"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-chenla"]
+
+[defaults]
+note = "Font cask; installs typeface files into the system font directory"

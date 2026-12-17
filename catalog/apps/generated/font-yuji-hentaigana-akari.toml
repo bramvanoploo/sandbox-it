@@ -1,0 +1,11 @@
+id = "font-yuji-hentaigana-akari"
+name = "font-yuji-hentaigana-akari"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-yuji-hentaigana-akari"]
+
+[defaults]
+note = "Font cask; kana typeface installed into the system font directory."

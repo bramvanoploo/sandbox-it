@@ -1,0 +1,8 @@
+id = "org-gnome-gitlab-cowsay"
+name = "Cowsay"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.gitlab.Cowsay"]

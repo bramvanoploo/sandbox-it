@@ -1,0 +1,11 @@
+id = "wp-cli"
+name = "wp-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wp-cli"]
+
+[defaults]
+note = "WordPress management CLI; needs site/network access."

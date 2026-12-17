@@ -1,0 +1,8 @@
+id = "macs-fan-control"
+name = "macs-fan-control"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["macs-fan-control"]

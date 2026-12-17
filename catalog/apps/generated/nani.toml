@@ -1,0 +1,8 @@
+id = "nani"
+name = "nani"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["nani"]

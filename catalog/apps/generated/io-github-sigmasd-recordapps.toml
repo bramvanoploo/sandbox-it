@@ -1,0 +1,8 @@
+id = "io-github-sigmasd-recordapps"
+name = "Record Apps"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.sigmasd.recordapps"]

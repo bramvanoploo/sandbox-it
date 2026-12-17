@@ -1,0 +1,11 @@
+id = "io-github-athanor-dev-athanor-launcher"
+name = "Athanor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.athanor_dev.athanor-launcher"]
+
+[defaults]
+note = "Launcher for RPG Maker games"

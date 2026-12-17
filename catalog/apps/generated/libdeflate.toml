@@ -1,0 +1,11 @@
+id = "libdeflate"
+name = "libdeflate"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libdeflate"]
+
+[defaults]
+note = "Optimized DEFLATE/zlib/gzip compression library."

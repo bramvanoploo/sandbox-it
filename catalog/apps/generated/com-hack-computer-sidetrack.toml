@@ -1,0 +1,11 @@
+id = "com-hack-computer-sidetrack"
+name = "Sidetrack"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.hack_computer.Sidetrack"]
+
+[defaults]
+note = "Arcade maze game."

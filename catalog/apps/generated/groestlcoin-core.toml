@@ -1,0 +1,12 @@
+id = "groestlcoin-core"
+name = "groestlcoin-core"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["groestlcoin-core"]
+
+[defaults]
+note = "Groestlcoin wallet/node; stores chain data in user app-support dir."
+extra_allow_write = ["~/Library/Application Support/Groestlcoin"]

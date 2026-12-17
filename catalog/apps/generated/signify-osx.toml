@@ -1,0 +1,8 @@
+id = "signify-osx"
+name = "signify-osx"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["signify-osx"]

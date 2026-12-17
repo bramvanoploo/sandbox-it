@@ -1,0 +1,11 @@
+id = "nagios-plugins"
+name = "nagios-plugins"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nagios-plugins"]
+
+[defaults]
+note = "Monitoring plugin binaries for nagios"

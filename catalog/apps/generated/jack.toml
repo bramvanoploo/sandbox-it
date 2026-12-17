@@ -1,0 +1,11 @@
+id = "jack"
+name = "jack"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jack"]
+
+[defaults]
+note = "jackd audio server daemon"

@@ -1,0 +1,8 @@
+id = "energia"
+name = "energia"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["energia"]

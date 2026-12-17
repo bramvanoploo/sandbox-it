@@ -1,0 +1,8 @@
+id = "font-antic-slab"
+name = "font-antic-slab"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-antic-slab"]

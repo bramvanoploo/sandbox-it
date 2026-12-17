@@ -1,0 +1,8 @@
+id = "acryl"
+name = "acryl"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["acryl"]

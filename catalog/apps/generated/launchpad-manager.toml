@@ -1,0 +1,8 @@
+id = "launchpad-manager"
+name = "launchpad-manager"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["launchpad-manager"]

@@ -1,0 +1,11 @@
+id = "spires"
+name = "spires"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["spires"]
+
+[defaults]
+note = "GUI client for inspire-hep/arxiv preprints"

@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-materia-light-compact"
+name = "Materia-light-compact GTK theme"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Materia-light-compact"]
+
+[defaults]
+note = "GTK theme package; appearance only, no standalone executable."

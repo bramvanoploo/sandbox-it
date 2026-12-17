@@ -1,0 +1,11 @@
+id = "tidelift"
+name = "tidelift"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tidelift"]
+
+[defaults]
+extra_allowed_domains = ["tidelift.com"]

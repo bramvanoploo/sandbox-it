@@ -1,0 +1,8 @@
+id = "page-codeberg-zynequ-kapitano"
+name = "Kapitano"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.zynequ.Kapitano"]

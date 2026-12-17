@@ -1,0 +1,11 @@
+id = "page-codeberg-lazyt-ubpm"
+name = "Universal Blood Pressure Manager"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.lazyt.ubpm"]
+
+[defaults]
+note = "GUI health tracker for blood pressure readings"

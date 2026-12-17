@@ -1,0 +1,11 @@
+id = "zsh-navigation-tools"
+name = "zsh-navigation-tools"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["zsh-navigation-tools"]
+
+[defaults]
+note = "Curses-based zsh widgets; requires an interactive terminal."

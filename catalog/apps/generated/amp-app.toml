@@ -1,0 +1,8 @@
+id = "amp-app"
+name = "amp-app"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["amp-app"]

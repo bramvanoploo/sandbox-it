@@ -1,0 +1,11 @@
+id = "libraw"
+name = "libraw"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libraw"]
+
+[defaults]
+note = "Camera RAW decoding library; no standalone UI"

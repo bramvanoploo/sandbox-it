@@ -1,0 +1,11 @@
+id = "libunwind"
+name = "libunwind"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libunwind"]
+
+[defaults]
+note = "Call-chain unwinding library"

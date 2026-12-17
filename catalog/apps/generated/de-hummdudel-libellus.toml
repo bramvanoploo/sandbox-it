@@ -1,0 +1,11 @@
+id = "de-hummdudel-libellus"
+name = "Libellus"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.hummdudel.Libellus"]
+
+[defaults]
+note = "DnD reference viewer"

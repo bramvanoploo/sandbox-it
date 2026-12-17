@@ -1,0 +1,12 @@
+id = "ata"
+name = "ata"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ata"]
+
+[defaults]
+extra_allowed_domains = ["api.openai.com"]
+note = "ChatGPT client in terminal"

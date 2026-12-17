@@ -1,0 +1,11 @@
+id = "libnet"
+name = "libnet"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libnet"]
+
+[defaults]
+note = "C library for raw packet creation; no GUI"

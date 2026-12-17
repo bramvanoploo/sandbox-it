@@ -1,0 +1,12 @@
+id = "font-mengshen-handwritten"
+name = "font-mengshen-handwritten"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-mengshen-handwritten"]
+
+[defaults]
+extra_allow_write = ["/Library/Fonts", "~/Library/Fonts"]
+note = "Font cask; Chinese handwriting typeface"

@@ -1,0 +1,11 @@
+id = "font-koh-santepheap"
+name = "font-koh-santepheap"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-koh-santepheap"]
+
+[defaults]
+note = "Font cask; Khmer/Latin serif typeface files"

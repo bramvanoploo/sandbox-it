@@ -1,0 +1,8 @@
+id = "io-github-ddanilov-soundscape"
+name = "Soundscape"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.ddanilov.soundscape"]

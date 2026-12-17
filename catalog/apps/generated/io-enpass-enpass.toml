@@ -1,0 +1,8 @@
+id = "io-enpass-enpass"
+name = "Enpass"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.enpass.Enpass"]

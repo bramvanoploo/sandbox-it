@@ -1,0 +1,11 @@
+id = "com-github-marinm-songrec"
+name = "SongRec"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.marinm.songrec"]
+
+[defaults]
+note = "Shazam-style song recognition GUI"

@@ -1,0 +1,8 @@
+id = "uk-org-zint-zint-qt"
+name = "Zint Barcode Studio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["uk.org.zint.zint-qt"]

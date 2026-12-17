@@ -1,0 +1,8 @@
+id = "app-kreya-kreya"
+name = "Kreya"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.kreya.Kreya"]

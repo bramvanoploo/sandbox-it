@@ -1,0 +1,8 @@
+id = "image2icon"
+name = "image2icon"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["image2icon"]

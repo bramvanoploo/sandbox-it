@@ -1,0 +1,11 @@
+id = "blaze"
+name = "blaze"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["blaze"]
+
+[defaults]
+note = "Header-only C++ math library; no standalone executable"

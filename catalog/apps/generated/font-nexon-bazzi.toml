@@ -1,0 +1,11 @@
+id = "font-nexon-bazzi"
+name = "font-nexon-bazzi"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-nexon-bazzi"]
+
+[defaults]
+note = "Font package; no executable app"

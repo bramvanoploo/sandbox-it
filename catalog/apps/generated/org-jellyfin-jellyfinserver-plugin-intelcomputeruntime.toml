@@ -1,0 +1,11 @@
+id = "org-jellyfin-jellyfinserver-plugin-intelcomputeruntime"
+name = "Intel Compute Runtime plugin for Jellyfin Server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.jellyfin.JellyfinServer.Plugin.IntelComputeRuntime"]
+
+[defaults]
+note = "OpenCL runtime plugin loaded by Jellyfin Server"

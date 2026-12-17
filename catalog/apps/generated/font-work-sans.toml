@@ -1,0 +1,11 @@
+id = "font-work-sans"
+name = "font-work-sans"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-work-sans"]
+
+[defaults]
+note = "Font cask; variable-weight sans typeface files only."

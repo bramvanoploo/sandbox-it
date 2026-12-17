@@ -1,0 +1,11 @@
+id = "spatialindex"
+name = "spatialindex"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["spatialindex"]
+
+[defaults]
+note = "Library for spatial indices; no standalone executable."

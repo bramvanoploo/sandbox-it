@@ -1,0 +1,11 @@
+id = "crashplan"
+name = "crashplan"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["crashplan"]
+
+[defaults]
+note = "Runs backup daemon in background; GUI is a control panel"

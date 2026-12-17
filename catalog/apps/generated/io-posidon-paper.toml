@@ -1,0 +1,8 @@
+id = "io-posidon-paper"
+name = "Paper"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.posidon.Paper"]

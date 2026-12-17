@@ -1,0 +1,11 @@
+id = "io-bit3-whatsappqt"
+name = "WhatsAppQT"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.bit3.WhatsAppQT"]
+
+[defaults]
+extra_allowed_domains = ["web.whatsapp.com"]

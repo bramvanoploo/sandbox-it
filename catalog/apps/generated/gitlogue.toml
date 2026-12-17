@@ -1,0 +1,8 @@
+id = "gitlogue"
+name = "gitlogue"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gitlogue"]

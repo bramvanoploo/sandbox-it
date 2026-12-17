@@ -1,0 +1,12 @@
+id = "tubeup"
+name = "tubeup"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tubeup"]
+
+[defaults]
+extra_allowed_domains = ["youtube.com", "archive.org"]
+note = "Uses yt-dlp for download and uploads to Internet Archive"

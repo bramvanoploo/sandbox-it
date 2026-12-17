@@ -1,0 +1,8 @@
+id = "synology-surveillance-station-client"
+name = "synology-surveillance-station-client"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["synology-surveillance-station-client"]

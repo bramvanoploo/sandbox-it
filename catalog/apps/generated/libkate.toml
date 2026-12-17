@@ -1,0 +1,11 @@
+id = "libkate"
+name = "libkate"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libkate"]
+
+[defaults]
+note = "Ogg overlay codec library; no executable."

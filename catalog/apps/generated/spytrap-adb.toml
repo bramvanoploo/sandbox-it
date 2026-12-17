@@ -1,0 +1,11 @@
+id = "spytrap-adb"
+name = "spytrap-adb"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["spytrap-adb"]
+
+[defaults]
+note = "Requires adb and a USB-connected device"

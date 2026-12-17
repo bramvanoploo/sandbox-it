@@ -1,0 +1,11 @@
+id = "libofx"
+name = "libofx"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libofx"]
+
+[defaults]
+note = "OFX financial data parsing library; dependency, no user interface"

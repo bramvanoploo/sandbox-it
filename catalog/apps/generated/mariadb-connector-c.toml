@@ -1,0 +1,11 @@
+id = "mariadb-connector-c"
+name = "mariadb-connector-c"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mariadb-connector-c"]
+
+[defaults]
+note = "C client library"

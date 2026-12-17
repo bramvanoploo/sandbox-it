@@ -1,0 +1,8 @@
+id = "com-danklinux-dankcalendar"
+name = "Dux Calendar"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.danklinux.dankcalendar"]

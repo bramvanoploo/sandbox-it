@@ -1,0 +1,12 @@
+id = "pup"
+name = "pup"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pup"]
+
+[defaults]
+extra_allowed_domains = ["api.datadoghq.com"]
+note = "CLI client for Datadog APIs"

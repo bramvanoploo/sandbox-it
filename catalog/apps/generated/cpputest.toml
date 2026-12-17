@@ -1,0 +1,11 @@
+id = "cpputest"
+name = "cpputest"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cpputest"]
+
+[defaults]
+note = "C/C++ xUnit test framework; ships test runner CLI"

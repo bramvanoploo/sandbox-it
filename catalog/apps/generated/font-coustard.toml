@@ -1,0 +1,11 @@
+id = "font-coustard"
+name = "font-coustard"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-coustard"]
+
+[defaults]
+note = "Font cask; no executable, installs typeface files"

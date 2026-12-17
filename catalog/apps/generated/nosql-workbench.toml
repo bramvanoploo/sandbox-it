@@ -1,0 +1,8 @@
+id = "nosql-workbench"
+name = "nosql-workbench"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["nosql-workbench"]

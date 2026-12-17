@@ -1,0 +1,11 @@
+id = "p11-kit"
+name = "p11-kit"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["p11-kit"]
+
+[defaults]
+note = "PKCS#11 module loader; CLI used for trust/store management."

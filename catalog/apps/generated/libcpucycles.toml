@@ -1,0 +1,11 @@
+id = "libcpucycles"
+name = "libcpucycles"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libcpucycles"]
+
+[defaults]
+note = "Microlibrary only; no executable."

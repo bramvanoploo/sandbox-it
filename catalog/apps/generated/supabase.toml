@@ -1,0 +1,12 @@
+id = "supabase"
+name = "supabase"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["supabase"]
+
+[defaults]
+extra_allowed_domains = ["supabase.com", "api.supabase.com"]
+note = "Manages local Postgres and linked projects"

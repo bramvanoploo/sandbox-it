@@ -1,0 +1,11 @@
+id = "nlopt"
+name = "nlopt"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nlopt"]
+
+[defaults]
+note = "Nonlinear optimization library; no runnable binary."

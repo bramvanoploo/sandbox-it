@@ -1,0 +1,11 @@
+id = "oracle-jdk-javadoc"
+name = "oracle-jdk-javadoc"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["oracle-jdk-javadoc"]
+
+[defaults]
+note = "Offline JDK API documentation"

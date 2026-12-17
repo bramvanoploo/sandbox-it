@@ -1,0 +1,11 @@
+id = "font-noto-sans-thai"
+name = "font-noto-sans-thai"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-thai"]
+
+[defaults]
+note = "Font package; no executable to sandbox"

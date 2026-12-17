@@ -1,0 +1,8 @@
+id = "mpc"
+name = "mpc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mpc"]

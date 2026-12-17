@@ -1,0 +1,11 @@
+id = "clearlooks-phenix"
+name = "clearlooks-phenix"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["clearlooks-phenix"]
+
+[defaults]
+note = "GTK+3 theme, installed into system theme dirs"

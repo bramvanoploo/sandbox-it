@@ -1,0 +1,11 @@
+id = "network-bisq-bisq"
+name = "Bisq"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["network.bisq.Bisq"]
+
+[defaults]
+note = "P2P bitcoin exchange GUI; needs outbound network access"

@@ -1,0 +1,8 @@
+id = "p0f"
+name = "p0f"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["p0f"]

@@ -1,0 +1,11 @@
+id = "font-commit-mono"
+name = "font-commit-mono"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-commit-mono"]
+
+[defaults]
+note = "Monospace programming font cask; installs into system font directory."

@@ -1,0 +1,11 @@
+id = "xsimd"
+name = "xsimd"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xsimd"]
+
+[defaults]
+note = "Header-only C++ SIMD library; no runnable binary"

@@ -1,0 +1,11 @@
+id = "servo"
+name = "servo"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["servo"]
+
+[defaults]
+note = "Experimental browser engine, not a full browser"

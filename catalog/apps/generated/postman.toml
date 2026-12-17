@@ -1,0 +1,11 @@
+id = "postman"
+name = "postman"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["postman"]
+
+[defaults]
+note = "API development client; needs network access for Postman cloud sync"

@@ -1,0 +1,11 @@
+id = "vdt"
+name = "vdt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vdt"]
+
+[defaults]
+note = "Header-only math library; no standalone executable."

@@ -1,0 +1,11 @@
+id = "kubecfg"
+name = "kubecfg"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kubecfg"]
+
+[defaults]
+note = "Manages Kubernetes environments as code."

@@ -1,0 +1,8 @@
+id = "voicenotes"
+name = "voicenotes"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["voicenotes"]

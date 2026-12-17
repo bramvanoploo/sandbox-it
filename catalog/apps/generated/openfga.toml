@@ -1,0 +1,11 @@
+id = "openfga"
+name = "openfga"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openfga"]
+
+[defaults]
+note = "Authorization/permission engine server daemon"

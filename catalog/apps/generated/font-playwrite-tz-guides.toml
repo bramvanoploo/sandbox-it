@@ -1,0 +1,11 @@
+id = "font-playwrite-tz-guides"
+name = "font-playwrite-tz-guides"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-tz-guides"]
+
+[defaults]
+note = "Font files only; no runnable executable."

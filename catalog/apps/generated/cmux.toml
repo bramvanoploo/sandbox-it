@@ -1,0 +1,11 @@
+id = "cmux"
+name = "cmux"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cmux"]
+
+[defaults]
+note = "Terminal emulator wrapping Ghostty for AI coding agent sessions"

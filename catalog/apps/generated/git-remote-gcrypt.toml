@@ -1,0 +1,12 @@
+id = "git-remote-gcrypt"
+name = "git-remote-gcrypt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-remote-gcrypt"]
+
+[defaults]
+extra_allow_write = ["~/.gnupg"]
+note = "Requires gpg keyring for encrypted remotes"

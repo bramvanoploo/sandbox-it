@@ -1,0 +1,8 @@
+id = "net-blockbench-blockbench"
+name = "Blockbench"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.blockbench.Blockbench"]

@@ -1,0 +1,8 @@
+id = "flow-control"
+name = "flow-control"
+category = "desktop-utility"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["flow-control"]

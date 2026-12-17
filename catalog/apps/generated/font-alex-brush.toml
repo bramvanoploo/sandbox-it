@@ -1,0 +1,11 @@
+id = "font-alex-brush"
+name = "font-alex-brush"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-alex-brush"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable app."

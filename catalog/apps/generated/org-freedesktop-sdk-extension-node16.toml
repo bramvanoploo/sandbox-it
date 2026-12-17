@@ -1,0 +1,11 @@
+id = "org-freedesktop-sdk-extension-node16"
+name = "Node.js 16.x"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.node16"]
+
+[defaults]
+note = "Node.js runtime extension, no GUI"

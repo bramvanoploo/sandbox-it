@@ -1,0 +1,11 @@
+id = "angry-ip-scanner"
+name = "angry-ip-scanner"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["angry-ip-scanner"]
+
+[defaults]
+note = "Network host/port scanner"

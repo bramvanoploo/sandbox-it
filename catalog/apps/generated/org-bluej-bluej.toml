@@ -1,0 +1,11 @@
+id = "org-bluej-bluej"
+name = "BlueJ"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.bluej.BlueJ"]
+
+[defaults]
+note = "Java IDE for beginners"

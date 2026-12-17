@@ -1,0 +1,11 @@
+id = "spot"
+name = "spot"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["spot"]
+
+[defaults]
+note = "Automata library with CLI tools (ltl2tgba etc.)."

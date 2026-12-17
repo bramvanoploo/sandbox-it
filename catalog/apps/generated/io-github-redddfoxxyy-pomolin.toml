@@ -1,0 +1,8 @@
+id = "io-github-redddfoxxyy-pomolin"
+name = "Pomolin"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.redddfoxxyy.pomolin"]

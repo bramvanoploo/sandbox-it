@@ -1,0 +1,11 @@
+id = "sparkey"
+name = "sparkey"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sparkey"]
+
+[defaults]
+note = "Key-value store library plus CLI utilities."

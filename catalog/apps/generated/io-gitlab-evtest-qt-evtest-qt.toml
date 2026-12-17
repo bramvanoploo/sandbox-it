@@ -1,0 +1,8 @@
+id = "io-gitlab-evtest-qt-evtest-qt"
+name = "evtest_qt"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gitlab.evtest_qt.evtest_qt"]

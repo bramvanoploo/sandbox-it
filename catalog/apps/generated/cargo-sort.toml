@@ -1,0 +1,8 @@
+id = "cargo-sort"
+name = "cargo-sort"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cargo-sort"]

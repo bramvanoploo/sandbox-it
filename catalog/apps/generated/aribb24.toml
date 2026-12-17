@@ -1,0 +1,11 @@
+id = "aribb24"
+name = "aribb24"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aribb24"]
+
+[defaults]
+note = "Library plus arib24 CLI decoder"

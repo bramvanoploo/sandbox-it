@@ -1,0 +1,12 @@
+id = "lerna"
+name = "lerna"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lerna"]
+
+[defaults]
+extra_allowed_domains = ["registry.npmjs.org"]
+note = "Monorepo manager; needs npm registry"

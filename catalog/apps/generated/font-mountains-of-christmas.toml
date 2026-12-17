@@ -1,0 +1,11 @@
+id = "font-mountains-of-christmas"
+name = "font-mountains-of-christmas"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-mountains-of-christmas"]
+
+[defaults]
+note = "Font cask: installs typeface files only, no executable."

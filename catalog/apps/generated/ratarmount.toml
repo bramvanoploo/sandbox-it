@@ -1,0 +1,11 @@
+id = "ratarmount"
+name = "ratarmount"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ratarmount"]
+
+[defaults]
+note = "Mounts archives via FUSE; needs /dev/fuse access"

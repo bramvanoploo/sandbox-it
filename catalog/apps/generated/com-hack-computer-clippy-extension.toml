@@ -1,0 +1,11 @@
+id = "com-hack-computer-clippy-extension"
+name = "Clippy"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.hack_computer.Clippy.Extension"]
+
+[defaults]
+note = "VS Code extension component, not standalone"

@@ -1,0 +1,8 @@
+id = "prr"
+name = "prr"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["prr"]

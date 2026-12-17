@@ -1,0 +1,11 @@
+id = "io-github-brainstormtrooper-facteur"
+name = "Facteur"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.brainstormtrooper.facteur"]
+
+[defaults]
+note = "Template-based bulk email sender"

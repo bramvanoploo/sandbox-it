@@ -1,0 +1,11 @@
+id = "gitkraken"
+name = "gitkraken"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gitkraken"]
+
+[defaults]
+extra_allowed_domains = ["gitkraken.com", "api.gitkraken.dev", "dev.gitkraken.com"]

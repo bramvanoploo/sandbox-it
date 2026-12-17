@@ -1,0 +1,8 @@
+id = "vcfexpress"
+name = "vcfexpress"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vcfexpress"]

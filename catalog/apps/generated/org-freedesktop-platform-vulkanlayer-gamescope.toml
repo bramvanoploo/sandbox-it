@@ -1,0 +1,11 @@
+id = "org-freedesktop-platform-vulkanlayer-gamescope"
+name = "gamescope"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Platform.VulkanLayer.gamescope"]
+
+[defaults]
+note = "Micro-compositor launched from the command line to wrap game windows."

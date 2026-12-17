@@ -1,0 +1,11 @@
+id = "zulu"
+name = "zulu"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zulu"]
+
+[defaults]
+note = "OpenJDK distribution; provides java/javac binaries."

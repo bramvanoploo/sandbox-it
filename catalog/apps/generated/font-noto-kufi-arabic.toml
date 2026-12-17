@@ -1,0 +1,12 @@
+id = "font-noto-kufi-arabic"
+name = "font-noto-kufi-arabic"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-kufi-arabic"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts", "/Library/Fonts"]
+note = "Arabic typeface cask; no executable."

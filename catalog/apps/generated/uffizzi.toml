@@ -1,0 +1,8 @@
+id = "uffizzi"
+name = "uffizzi"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["uffizzi"]

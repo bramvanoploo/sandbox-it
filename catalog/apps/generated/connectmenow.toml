@@ -1,0 +1,11 @@
+id = "connectmenow"
+name = "connectmenow"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["connectmenow"]
+
+[defaults]
+note = "Mounts network shares"

@@ -1,0 +1,11 @@
+id = "leetcode-cli"
+name = "leetcode-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["leetcode-cli"]
+
+[defaults]
+extra_allowed_domains = ["leetcode.com"]

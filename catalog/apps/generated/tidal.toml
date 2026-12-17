@@ -1,0 +1,12 @@
+id = "tidal"
+name = "tidal"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tidal"]
+
+[defaults]
+extra_allowed_domains = ["tidal.com", "tidalcdn.com"]
+note = "Streaming client; requires network and audio output."

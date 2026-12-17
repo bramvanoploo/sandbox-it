@@ -1,0 +1,11 @@
+id = "redland"
+name = "redland"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["redland"]
+
+[defaults]
+note = "RDF library; ships command-line utilities"

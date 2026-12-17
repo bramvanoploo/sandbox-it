@@ -1,0 +1,8 @@
+id = "iam-policy-json-to-terraform"
+name = "iam-policy-json-to-terraform"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["iam-policy-json-to-terraform"]

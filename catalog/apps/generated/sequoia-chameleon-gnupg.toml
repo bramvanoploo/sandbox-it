@@ -1,0 +1,8 @@
+id = "sequoia-chameleon-gnupg"
+name = "sequoia-chameleon-gnupg"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sequoia-chameleon-gnupg"]

@@ -1,0 +1,8 @@
+id = "dev-bitritter-bitritter"
+name = "BitRitter"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.bitritter.BitRitter"]

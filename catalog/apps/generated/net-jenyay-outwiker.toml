@@ -1,0 +1,11 @@
+id = "net-jenyay-outwiker"
+name = "OutWiker"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.jenyay.Outwiker"]
+
+[defaults]
+note = "Personal wiki/outliner notes"

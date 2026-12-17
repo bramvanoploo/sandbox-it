@@ -1,0 +1,11 @@
+id = "nyx"
+name = "nyx"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["nyx"]
+
+[defaults]
+note = "Tor monitor"

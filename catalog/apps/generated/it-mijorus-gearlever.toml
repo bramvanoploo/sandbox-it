@@ -1,0 +1,11 @@
+id = "it-mijorus-gearlever"
+name = "Gear Lever"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["it.mijorus.gearlever"]
+
+[defaults]
+note = "AppImage manager"

@@ -1,0 +1,11 @@
+id = "labymod"
+name = "labymod"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["labymod"]
+
+[defaults]
+note = "Minecraft mod launcher"

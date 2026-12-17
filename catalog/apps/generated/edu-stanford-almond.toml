@@ -1,0 +1,11 @@
+id = "edu-stanford-almond"
+name = "Almond"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["edu.stanford.Almond"]
+
+[defaults]
+note = "Open virtual assistant frontend"

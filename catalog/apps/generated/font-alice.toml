@@ -1,0 +1,11 @@
+id = "font-alice"
+name = "font-alice"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-alice"]
+
+[defaults]
+note = "Font cask; Latin/Cyrillic typeface files only."

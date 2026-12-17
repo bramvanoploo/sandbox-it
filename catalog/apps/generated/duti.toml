@@ -1,0 +1,11 @@
+id = "duti"
+name = "duti"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["duti"]
+
+[defaults]
+note = "macOS-only; sets default app handlers."

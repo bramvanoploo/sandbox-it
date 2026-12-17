@@ -1,0 +1,8 @@
+id = "io-github-seja-arctic-fox-vidcom"
+name = "VidCom"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.seja_arctic_fox.vidcom"]

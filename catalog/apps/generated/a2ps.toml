@@ -1,0 +1,8 @@
+id = "a2ps"
+name = "a2ps"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["a2ps"]

@@ -1,0 +1,8 @@
+id = "nifi-toolkit"
+name = "nifi-toolkit"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nifi-toolkit"]

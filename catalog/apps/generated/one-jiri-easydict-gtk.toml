@@ -1,0 +1,11 @@
+id = "one-jiri-easydict-gtk"
+name = "EasyDict-GTK"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["one.jiri.easydict-gtk"]
+
+[defaults]
+note = "Offline dictionary/translator GUI"

@@ -1,0 +1,12 @@
+id = "movgrab"
+name = "movgrab"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["movgrab"]
+
+[defaults]
+extra_allowed_domains = ["youtube.com", "youtu.be", "dailymotion.com"]
+note = "Downloads video/audio from media sites"

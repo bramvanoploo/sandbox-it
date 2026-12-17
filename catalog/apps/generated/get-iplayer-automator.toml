@@ -1,0 +1,12 @@
+id = "get-iplayer-automator"
+name = "get-iplayer-automator"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["get-iplayer-automator"]
+
+[defaults]
+extra_allowed_domains = ["bbc.co.uk", "bbci.co.uk", "itv.com", "itvpn.com"]
+note = "Downloads and plays BBC/ITV streams"

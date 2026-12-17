@@ -1,0 +1,11 @@
+id = "freeimage"
+name = "freeimage"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["freeimage"]
+
+[defaults]
+note = "Graphics/image loading library, not a standalone app."

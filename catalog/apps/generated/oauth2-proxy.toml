@@ -1,0 +1,11 @@
+id = "oauth2-proxy"
+name = "oauth2_proxy"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["oauth2_proxy"]
+
+[defaults]
+note = "Reverse proxy daemon; needs OAuth provider config."

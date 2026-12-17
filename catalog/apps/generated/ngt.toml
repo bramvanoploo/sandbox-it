@@ -1,0 +1,11 @@
+id = "ngt"
+name = "ngt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ngt"]
+
+[defaults]
+note = "Indexing library; no interactive UI, build/link only"

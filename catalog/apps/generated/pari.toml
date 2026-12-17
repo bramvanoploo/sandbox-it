@@ -1,0 +1,11 @@
+id = "pari"
+name = "pari"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pari"]
+
+[defaults]
+note = "PARI/GP interactive calculator REPL"

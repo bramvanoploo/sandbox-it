@@ -1,0 +1,11 @@
+id = "spotify-player"
+name = "spotify_player"
+category = "audio-production"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["spotify_player"]
+
+[defaults]
+note = "TUI Spotify client; needs Spotify credentials/API."

@@ -1,0 +1,11 @@
+id = "openboardview"
+name = "openboardview"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["openboardview"]
+
+[defaults]
+note = "Viewer for .brd board files"

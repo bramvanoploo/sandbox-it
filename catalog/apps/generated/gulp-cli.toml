@@ -1,0 +1,8 @@
+id = "gulp-cli"
+name = "gulp-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gulp-cli"]

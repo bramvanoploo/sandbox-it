@@ -1,0 +1,8 @@
+id = "opera-developer"
+name = "opera@developer"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["opera@developer"]

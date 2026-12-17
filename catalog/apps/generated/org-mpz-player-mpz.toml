@@ -1,0 +1,8 @@
+id = "org-mpz-player-mpz"
+name = "mpz Music Player"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.mpz_player.mpz"]

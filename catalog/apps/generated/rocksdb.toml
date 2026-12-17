@@ -1,0 +1,11 @@
+id = "rocksdb"
+name = "rocksdb"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rocksdb"]
+
+[defaults]
+note = "Embeddable library; ships db_bench/sst_dump CLI tools"

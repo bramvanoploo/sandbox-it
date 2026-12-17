@@ -1,0 +1,12 @@
+id = "recoverjpeg"
+name = "recoverjpeg"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["recoverjpeg"]
+
+[defaults]
+working_dir = "."
+note = "Reads disk images and writes recovered JPEGs to output dir."

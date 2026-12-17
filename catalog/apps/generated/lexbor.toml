@@ -1,0 +1,11 @@
+id = "lexbor"
+name = "lexbor"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lexbor"]
+
+[defaults]
+note = "Embeddable C library, not a runnable app"

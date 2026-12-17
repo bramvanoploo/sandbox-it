@@ -1,0 +1,11 @@
+id = "fresh"
+name = "fresh"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["fresh"]
+
+[defaults]
+note = "Tracks recently modified files"

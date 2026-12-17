@@ -1,0 +1,11 @@
+id = "ee-ria-qdigidoc4"
+name = "DigiDoc4 Client"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ee.ria.qdigidoc4"]
+
+[defaults]
+note = "ID-card signing/encryption GUI; needs smartcard reader access"

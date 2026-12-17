@@ -1,0 +1,11 @@
+id = "org-freedesktop-platform-vulkanlayer-obsvkcapture"
+name = "OBS VkCapture tools"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Platform.VulkanLayer.OBSVkCapture"]
+
+[defaults]
+note = "Companion capture tools for the OBS VkCapture plugin"

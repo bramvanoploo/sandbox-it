@@ -1,0 +1,11 @@
+id = "faircamp"
+name = "faircamp"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["faircamp"]
+
+[defaults]
+note = "Generates static music release sites from a project directory"

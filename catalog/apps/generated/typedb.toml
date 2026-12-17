@@ -1,0 +1,11 @@
+id = "typedb"
+name = "typedb"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["typedb"]
+
+[defaults]
+note = "Runs as a database server daemon; needs a writable data directory."

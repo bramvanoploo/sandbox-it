@@ -1,0 +1,11 @@
+id = "geos"
+name = "geos"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["geos"]
+
+[defaults]
+note = "Geometry engine library; no standalone GUI."

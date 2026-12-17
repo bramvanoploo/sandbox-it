@@ -1,0 +1,11 @@
+id = "protobuf-33"
+name = "protobuf@33"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["protobuf@33"]
+
+[defaults]
+note = "Versioned formula (protobuf 33); protoc compiler + runtime libs."

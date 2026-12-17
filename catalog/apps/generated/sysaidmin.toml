@@ -1,0 +1,11 @@
+id = "sysaidmin"
+name = "sysaidmin"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sysaidmin"]
+
+[defaults]
+note = "Requires OpenAI API key; runs destructive sysadmin commands, keep sandboxed."

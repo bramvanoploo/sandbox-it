@@ -1,0 +1,8 @@
+id = "git-url-sub"
+name = "git-url-sub"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-url-sub"]

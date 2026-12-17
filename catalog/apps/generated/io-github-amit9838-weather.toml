@@ -1,0 +1,11 @@
+id = "io-github-amit9838-weather"
+name = "weather"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.amit9838.weather"]
+
+[defaults]
+note = "Small GUI weather widget; needs network for forecasts."

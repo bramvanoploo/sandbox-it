@@ -1,0 +1,8 @@
+id = "advanced-renamer"
+name = "advanced-renamer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["advanced-renamer"]

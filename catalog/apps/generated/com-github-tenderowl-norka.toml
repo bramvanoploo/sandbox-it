@@ -1,0 +1,11 @@
+id = "com-github-tenderowl-norka"
+name = "Norka"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.tenderowl.norka"]
+
+[defaults]
+note = "Continuous text editor."

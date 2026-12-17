@@ -1,0 +1,8 @@
+id = "adobe-acrobat-pro"
+name = "adobe-acrobat-pro"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["adobe-acrobat-pro"]

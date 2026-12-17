@@ -1,0 +1,11 @@
+id = "tableau"
+name = "tableau"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tableau"]
+
+[defaults]
+note = "Large GUI data-viz suite; needs license activation"

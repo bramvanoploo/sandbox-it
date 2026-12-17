@@ -1,0 +1,8 @@
+id = "dev-lunarsrl-novamusic"
+name = "Nova Music"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.lunarsrl.NovaMusic"]

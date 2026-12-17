@@ -1,0 +1,11 @@
+id = "font-genkigothic"
+name = "font-genkigothic"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-genkigothic"]
+
+[defaults]
+note = "Font cask: installs font files system-wide; no executable."

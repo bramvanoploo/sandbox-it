@@ -1,0 +1,11 @@
+id = "font-convergence"
+name = "font-convergence"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-convergence"]
+
+[defaults]
+note = "Font-only cask; installs typeface files, no executable."

@@ -1,0 +1,8 @@
+id = "gperftools"
+name = "gperftools"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gperftools"]

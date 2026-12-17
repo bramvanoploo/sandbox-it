@@ -1,0 +1,11 @@
+id = "pgrouting"
+name = "pgrouting"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pgrouting"]
+
+[defaults]
+note = "PostgreSQL/PostGIS extension loaded by the server"

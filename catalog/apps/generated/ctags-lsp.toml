@@ -1,0 +1,11 @@
+id = "ctags-lsp"
+name = "ctags-lsp"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ctags-lsp"]
+
+[defaults]
+note = "Language server process; launched by editors"

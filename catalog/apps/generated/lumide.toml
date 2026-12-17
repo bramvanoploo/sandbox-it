@@ -1,0 +1,8 @@
+id = "lumide"
+name = "lumide"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["lumide"]

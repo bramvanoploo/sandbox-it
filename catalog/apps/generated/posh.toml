@@ -1,0 +1,11 @@
+id = "posh"
+name = "posh"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["posh"]
+
+[defaults]
+note = "Shell wrapper enforcing policy rules."

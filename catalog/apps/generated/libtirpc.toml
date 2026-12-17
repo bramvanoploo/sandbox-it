@@ -1,0 +1,11 @@
+id = "libtirpc"
+name = "libtirpc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libtirpc"]
+
+[defaults]
+note = "RPC library dependency; no GUI"

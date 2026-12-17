@@ -1,0 +1,12 @@
+id = "oss-browser"
+name = "oss-browser"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["oss-browser"]
+
+[defaults]
+extra_allowed_domains = ["aliyuncs.com"]
+note = "Cloud object storage GUI client"

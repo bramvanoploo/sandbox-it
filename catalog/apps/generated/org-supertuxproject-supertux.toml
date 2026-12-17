@@ -1,0 +1,11 @@
+id = "org-supertuxproject-supertux"
+name = "SuperTux"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.supertuxproject.SuperTux"]
+
+[defaults]
+note = "2D side-scrolling platform game."

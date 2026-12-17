@@ -1,0 +1,11 @@
+id = "tfk8s"
+name = "tfk8s"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tfk8s"]
+
+[defaults]
+note = "Converts Kubernetes YAML manifests to Terraform HCL."

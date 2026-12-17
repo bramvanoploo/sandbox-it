@@ -1,0 +1,12 @@
+id = "font-hackgen"
+name = "font-hackgen"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-hackgen"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Japanese coding font; files only, no executable."

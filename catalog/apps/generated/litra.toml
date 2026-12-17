@@ -1,0 +1,11 @@
+id = "litra"
+name = "litra"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["litra"]
+
+[defaults]
+note = "Controls USB/HID Logitech Litra devices"

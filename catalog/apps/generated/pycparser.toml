@@ -1,0 +1,11 @@
+id = "pycparser"
+name = "pycparser"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pycparser"]
+
+[defaults]
+note = "C parser library for Python"

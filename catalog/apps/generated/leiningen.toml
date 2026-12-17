@@ -1,0 +1,12 @@
+id = "leiningen"
+name = "leiningen"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["leiningen"]
+
+[defaults]
+extra_allowed_domains = ["repo1.maven.org", "clojars.org"]
+note = "Build tool; fetches deps from Maven Central/Clojars"

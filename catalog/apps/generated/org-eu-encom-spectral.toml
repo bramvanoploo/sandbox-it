@@ -1,0 +1,12 @@
+id = "org-eu-encom-spectral"
+name = "Spectral"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.eu.encom.spectral"]
+
+[defaults]
+extra_allowed_domains = ["matrix.org"]
+note = "Matrix homeserver connections"

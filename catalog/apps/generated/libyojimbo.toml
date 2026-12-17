@@ -1,0 +1,11 @@
+id = "libyojimbo"
+name = "libyojimbo"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libyojimbo"]
+
+[defaults]
+note = "Networking library for games; no standalone app"

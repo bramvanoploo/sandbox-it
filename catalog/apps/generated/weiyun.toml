@@ -1,0 +1,11 @@
+id = "weiyun"
+name = "weiyun"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["weiyun"]
+
+[defaults]
+note = "Cloud backup/sync client for documents"

@@ -1,0 +1,8 @@
+id = "enscript"
+name = "enscript"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["enscript"]

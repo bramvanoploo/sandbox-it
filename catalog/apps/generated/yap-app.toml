@@ -1,0 +1,11 @@
+id = "yap-app"
+name = "yap-app"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["yap-app"]
+
+[defaults]
+note = "On-device speech-to-text dictation"

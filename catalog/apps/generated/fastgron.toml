@@ -1,0 +1,8 @@
+id = "fastgron"
+name = "fastgron"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fastgron"]

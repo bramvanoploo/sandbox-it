@@ -1,0 +1,11 @@
+id = "oracle-jdk-25"
+name = "oracle-jdk@25"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["oracle-jdk@25"]
+
+[defaults]
+note = "Java 25 compiler/runtime toolchain"

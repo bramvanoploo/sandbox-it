@@ -1,0 +1,8 @@
+id = "ammonite-repl"
+name = "ammonite-repl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ammonite-repl"]

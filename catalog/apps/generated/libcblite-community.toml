@@ -1,0 +1,11 @@
+id = "libcblite-community"
+name = "libcblite-community"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libcblite-community"]
+
+[defaults]
+note = "C/C++ library package, no standalone UI"

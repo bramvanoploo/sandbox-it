@@ -1,0 +1,12 @@
+id = "jrnl"
+name = "jrnl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jrnl"]
+
+[defaults]
+extra_allow_write = ["~/.local/share/jrnl"]
+note = "Persists notes to a local journal file"

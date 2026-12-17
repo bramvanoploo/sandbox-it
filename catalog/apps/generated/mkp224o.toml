@@ -1,0 +1,11 @@
+id = "mkp224o"
+name = "mkp224o"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mkp224o"]
+
+[defaults]
+note = "Long-running brute-force search; CPU intensive."

@@ -1,0 +1,11 @@
+id = "cat-xtec-clic-jclic"
+name = "JClic"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["cat.xtec.clic.JClic"]
+
+[defaults]
+note = "Educational activities/games"

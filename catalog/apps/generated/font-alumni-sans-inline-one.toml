@@ -1,0 +1,11 @@
+id = "font-alumni-sans-inline-one"
+name = "font-alumni-sans-inline-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-alumni-sans-inline-one"]
+
+[defaults]
+note = "Font cask: installs typeface files only, no executable"

@@ -1,0 +1,12 @@
+id = "io-github-sharkwouter-minigalaxy"
+name = "Minigalaxy"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.sharkwouter.Minigalaxy"]
+
+[defaults]
+extra_allowed_domains = ["gog.com", "api.gog.com"]
+note = "GOG game client/downloader"

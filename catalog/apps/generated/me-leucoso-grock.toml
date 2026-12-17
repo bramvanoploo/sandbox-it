@@ -1,0 +1,8 @@
+id = "me-leucoso-grock"
+name = "Grock"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["me.leucoso.Grock"]

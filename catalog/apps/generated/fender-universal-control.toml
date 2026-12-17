@@ -1,0 +1,8 @@
+id = "fender-universal-control"
+name = "fender-universal-control"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["fender-universal-control"]

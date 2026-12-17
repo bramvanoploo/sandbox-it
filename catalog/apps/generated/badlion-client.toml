@@ -1,0 +1,8 @@
+id = "badlion-client"
+name = "badlion-client"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["badlion-client"]

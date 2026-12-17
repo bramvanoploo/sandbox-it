@@ -1,0 +1,8 @@
+id = "wv2"
+name = "wv2"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wv2"]

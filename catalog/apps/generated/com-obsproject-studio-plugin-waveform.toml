@@ -1,0 +1,11 @@
+id = "com-obsproject-studio-plugin-waveform"
+name = "Waveform"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.obsproject.Studio.Plugin.waveform"]
+
+[defaults]
+note = "OBS Studio plugin, requires OBS installed"

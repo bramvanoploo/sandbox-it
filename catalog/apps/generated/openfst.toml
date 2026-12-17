@@ -1,0 +1,11 @@
+id = "openfst"
+name = "openfst"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openfst"]
+
+[defaults]
+note = "Library package (WFST), no interactive UI"

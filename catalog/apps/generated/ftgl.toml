@@ -1,0 +1,11 @@
+id = "ftgl"
+name = "ftgl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ftgl"]
+
+[defaults]
+note = "Freetype/OpenGL bridge library"

@@ -1,0 +1,11 @@
+id = "pro-vpup-vpuppr"
+name = "Virtual Puppet Project"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["pro.vpup.vpuppr"]
+
+[defaults]
+note = "VTuber puppet app; needs webcam access"

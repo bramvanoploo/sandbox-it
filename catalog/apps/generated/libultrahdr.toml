@@ -1,0 +1,11 @@
+id = "libultrahdr"
+name = "libultrahdr"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libultrahdr"]
+
+[defaults]
+note = "Ultra HDR image codec library"

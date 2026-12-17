@@ -1,0 +1,8 @@
+id = "zoho-cliq"
+name = "zoho-cliq"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["zoho-cliq"]

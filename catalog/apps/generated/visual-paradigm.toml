@@ -1,0 +1,8 @@
+id = "visual-paradigm"
+name = "visual-paradigm"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["visual-paradigm"]

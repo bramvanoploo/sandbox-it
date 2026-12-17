@@ -1,0 +1,8 @@
+id = "git-mob"
+name = "git-mob"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-mob"]

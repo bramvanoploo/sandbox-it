@@ -1,0 +1,8 @@
+id = "open-adventure"
+name = "open-adventure"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["open-adventure"]

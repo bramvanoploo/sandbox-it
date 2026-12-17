@@ -1,0 +1,11 @@
+id = "kubehound"
+name = "kubehound"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kubehound"]
+
+[defaults]
+note = "Builds Kubernetes attack paths from cluster state"

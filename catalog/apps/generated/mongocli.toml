@@ -1,0 +1,11 @@
+id = "mongocli"
+name = "mongocli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mongocli"]
+
+[defaults]
+note = "Manages MongoDB Cloud resources via API"

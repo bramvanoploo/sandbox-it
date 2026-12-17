@@ -1,0 +1,8 @@
+id = "affinity-photo-1"
+name = "affinity-photo@1"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["affinity-photo@1"]

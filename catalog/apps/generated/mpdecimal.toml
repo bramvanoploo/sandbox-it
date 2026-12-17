@@ -1,0 +1,11 @@
+id = "mpdecimal"
+name = "mpdecimal"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mpdecimal"]
+
+[defaults]
+note = "Library only; no standalone executable."

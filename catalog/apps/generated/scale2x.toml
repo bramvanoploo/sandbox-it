@@ -1,0 +1,11 @@
+id = "scale2x"
+name = "scale2x"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["scale2x"]
+
+[defaults]
+note = "SDL demo of the Scale2x image-scaling effect"

@@ -1,0 +1,8 @@
+id = "brainfm"
+name = "brainfm"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["brainfm"]

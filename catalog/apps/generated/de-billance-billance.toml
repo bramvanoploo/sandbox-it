@@ -1,0 +1,11 @@
+id = "de-billance-billance"
+name = "Billance"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.billance.billance"]
+
+[defaults]
+note = "E-invoice creation/validation; may need network for validation services"

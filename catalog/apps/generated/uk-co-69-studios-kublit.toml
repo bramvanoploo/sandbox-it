@@ -1,0 +1,8 @@
+id = "uk-co-69-studios-kublit"
+name = "Kublit"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["uk.co._69_studios.kublit"]

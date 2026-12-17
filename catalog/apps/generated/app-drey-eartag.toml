@@ -1,0 +1,11 @@
+id = "app-drey-eartag"
+name = "Ear Tag"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.drey.EarTag"]
+
+[defaults]
+note = "Audio file tag/metadata editor"

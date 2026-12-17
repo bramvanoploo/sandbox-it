@@ -1,0 +1,8 @@
+id = "org-vinegarhq-vinegar"
+name = "Vinegar"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.vinegarhq.Vinegar"]

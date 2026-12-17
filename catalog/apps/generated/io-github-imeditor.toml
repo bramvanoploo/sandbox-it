@@ -1,0 +1,8 @@
+id = "io-github-imeditor"
+name = "ImEditor"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.ImEditor"]

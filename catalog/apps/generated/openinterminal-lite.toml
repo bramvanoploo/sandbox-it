@@ -1,0 +1,8 @@
+id = "openinterminal-lite"
+name = "openinterminal-lite"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["openinterminal-lite"]

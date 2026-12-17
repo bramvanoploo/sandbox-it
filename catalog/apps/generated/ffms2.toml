@@ -1,0 +1,11 @@
+id = "ffms2"
+name = "ffms2"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ffms2"]
+
+[defaults]
+note = "Library/Avisynth plugin only; no standalone executable"

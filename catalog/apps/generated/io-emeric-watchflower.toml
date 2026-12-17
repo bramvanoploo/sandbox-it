@@ -1,0 +1,11 @@
+id = "io-emeric-watchflower"
+name = "WatchFlower"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.emeric.watchflower"]
+
+[defaults]
+note = "BLE plant sensor monitoring GUI"

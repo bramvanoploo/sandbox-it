@@ -1,0 +1,11 @@
+id = "material-maker"
+name = "material-maker"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["material-maker"]
+
+[defaults]
+note = "Godot-based 3D material/painting authoring tool"

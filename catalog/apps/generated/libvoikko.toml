@@ -1,0 +1,11 @@
+id = "libvoikko"
+name = "libvoikko"
+category = "productivity-chat"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libvoikko"]
+
+[defaults]
+note = "Finnish spell-check/linguistic library with CLI tools."

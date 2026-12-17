@@ -1,0 +1,11 @@
+id = "font-parkinsans"
+name = "font-parkinsans"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-parkinsans"]
+
+[defaults]
+note = "Font-only cask; installs font files, no executable."

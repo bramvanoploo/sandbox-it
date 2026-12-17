@@ -1,0 +1,8 @@
+id = "jetbrains-gateway"
+name = "jetbrains-gateway"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["jetbrains-gateway"]

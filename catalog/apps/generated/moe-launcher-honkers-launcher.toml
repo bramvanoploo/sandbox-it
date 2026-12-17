@@ -1,0 +1,11 @@
+id = "moe-launcher-honkers-launcher"
+name = "Honkers Launcher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["moe.launcher.honkers-launcher"]
+
+[defaults]
+note = "Game launcher for Third Impact"

@@ -1,0 +1,11 @@
+id = "paseo"
+name = "paseo"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["paseo"]
+
+[defaults]
+note = "Self-hosted daemon for AI coding agents"

@@ -1,0 +1,8 @@
+id = "git-machete"
+name = "git-machete"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-machete"]

@@ -1,0 +1,11 @@
+id = "ralph-orchestrator"
+name = "ralph-orchestrator"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ralph-orchestrator"]
+
+[defaults]
+note = "Autonomous multi-agent AI task runner; may need network and repo write access."

@@ -1,0 +1,11 @@
+id = "git-remote-hg"
+name = "git-remote-hg"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-remote-hg"]
+
+[defaults]
+note = "Bidirectional git/hg bridge; needs hg installed"

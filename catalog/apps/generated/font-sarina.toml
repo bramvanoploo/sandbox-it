@@ -1,0 +1,11 @@
+id = "font-sarina"
+name = "font-sarina"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-sarina"]
+
+[defaults]
+note = "Font cask: script display typeface files"

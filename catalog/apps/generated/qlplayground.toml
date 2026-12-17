@@ -1,0 +1,11 @@
+id = "qlplayground"
+name = "qlplayground"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qlplayground"]
+
+[defaults]
+note = "Quick Look generator plugin for Swift playgrounds"

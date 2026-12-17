@@ -1,0 +1,8 @@
+id = "org-turbowarp-turbowarp"
+name = "TurboWarp"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.turbowarp.TurboWarp"]

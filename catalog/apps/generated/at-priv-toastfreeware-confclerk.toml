@@ -1,0 +1,11 @@
+id = "at-priv-toastfreeware-confclerk"
+name = "ConfClerk"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["at.priv.toastfreeware.ConfClerk"]
+
+[defaults]
+note = "Offline conference schedule viewer"

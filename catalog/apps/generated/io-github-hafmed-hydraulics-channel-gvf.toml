@@ -1,0 +1,8 @@
+id = "io-github-hafmed-hydraulics-channel-gvf"
+name = "Hydraulics Channel GVF"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.hafmed.Hydraulics-Channel-GVF"]

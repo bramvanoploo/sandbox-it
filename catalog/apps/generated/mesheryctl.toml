@@ -1,0 +1,8 @@
+id = "mesheryctl"
+name = "mesheryctl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mesheryctl"]

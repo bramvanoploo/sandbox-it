@@ -1,0 +1,11 @@
+id = "bilibili"
+name = "bilibili"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bilibili"]
+
+[defaults]
+extra_allowed_domains = ["bilibili.com"]

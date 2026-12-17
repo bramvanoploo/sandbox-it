@@ -1,0 +1,8 @@
+id = "git-tools"
+name = "git-tools"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-tools"]

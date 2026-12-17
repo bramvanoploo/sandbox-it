@@ -1,0 +1,12 @@
+id = "font-give-you-glory"
+name = "font-give-you-glory"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-give-you-glory"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs typeface files for GUI apps."

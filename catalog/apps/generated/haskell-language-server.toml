@@ -1,0 +1,8 @@
+id = "haskell-language-server"
+name = "haskell-language-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["haskell-language-server"]

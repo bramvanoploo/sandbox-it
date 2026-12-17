@@ -1,0 +1,11 @@
+id = "muparser"
+name = "muparser"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["muparser"]
+
+[defaults]
+note = "C++ library (headers/static lib); no standalone executable"

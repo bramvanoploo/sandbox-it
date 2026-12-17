@@ -1,0 +1,8 @@
+id = "vlc-nightly"
+name = "vlc@nightly"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vlc@nightly"]

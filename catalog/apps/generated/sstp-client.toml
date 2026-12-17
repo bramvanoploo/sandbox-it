@@ -1,0 +1,11 @@
+id = "sstp-client"
+name = "sstp-client"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sstp-client"]
+
+[defaults]
+note = "VPN client daemon; needs network access and tun device"

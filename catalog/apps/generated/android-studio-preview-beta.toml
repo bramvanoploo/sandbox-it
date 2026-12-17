@@ -1,0 +1,8 @@
+id = "android-studio-preview-beta"
+name = "android-studio-preview@beta"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["android-studio-preview@beta"]

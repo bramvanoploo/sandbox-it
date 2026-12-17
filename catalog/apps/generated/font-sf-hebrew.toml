@@ -1,0 +1,12 @@
+id = "font-sf-hebrew"
+name = "font-sf-hebrew"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-sf-hebrew"]
+
+[defaults]
+extra_allow_write = ["/Library/Fonts", "~/Library/Fonts"]
+note = "Font cask; installs typeface files only"

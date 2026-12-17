@@ -1,0 +1,11 @@
+id = "activemq"
+name = "activemq"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["activemq"]
+
+[defaults]
+note = "Broker listens on 61616/61613; web console on 8161"

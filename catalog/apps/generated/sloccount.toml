@@ -1,0 +1,8 @@
+id = "sloccount"
+name = "sloccount"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sloccount"]

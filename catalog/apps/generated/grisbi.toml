@@ -1,0 +1,11 @@
+id = "grisbi"
+name = "grisbi"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["grisbi"]
+
+[defaults]
+note = "Personal finance manager; may need write access to data folder."

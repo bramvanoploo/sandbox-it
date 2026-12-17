@@ -1,0 +1,11 @@
+id = "silicon-labs-vcp-driver"
+name = "silicon-labs-vcp-driver"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["silicon-labs-vcp-driver"]
+
+[defaults]
+note = "USB-to-UART kernel driver; needs admin install"

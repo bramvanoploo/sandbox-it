@@ -1,0 +1,12 @@
+id = "saml2aws"
+name = "saml2aws"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["saml2aws"]
+
+[defaults]
+extra_allowed_domains = ["amazonaws.com"]
+note = "Fetches AWS SAML temporary credentials"

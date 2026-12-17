@@ -1,0 +1,11 @@
+id = "cubeb"
+name = "cubeb"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cubeb"]
+
+[defaults]
+note = "Audio playback library, not an app"

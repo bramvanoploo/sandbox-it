@@ -1,0 +1,8 @@
+id = "io-github-yuki-iptv-yuki-iptv"
+name = "yuki-iptv"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.yuki_iptv.yuki-iptv"]

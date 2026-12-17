@@ -1,0 +1,11 @@
+id = "font-signika-negative"
+name = "font-signika-negative"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-signika-negative"]
+
+[defaults]
+note = "Variable font package; installs font files only"

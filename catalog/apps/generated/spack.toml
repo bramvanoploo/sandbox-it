@@ -1,0 +1,13 @@
+id = "spack"
+name = "spack"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["spack"]
+
+[defaults]
+working_dir = "/opt/spack"
+extra_allow_write = ["/opt/spack", "~/.spack"]
+note = "Builds packages from source; needs write access to its install prefix."

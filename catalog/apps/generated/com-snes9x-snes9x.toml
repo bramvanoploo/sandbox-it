@@ -1,0 +1,8 @@
+id = "com-snes9x-snes9x"
+name = "Snes9x"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.snes9x.Snes9x"]

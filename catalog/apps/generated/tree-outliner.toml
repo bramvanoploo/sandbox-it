@@ -1,0 +1,8 @@
+id = "tree-outliner"
+name = "tree-outliner"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tree-outliner"]

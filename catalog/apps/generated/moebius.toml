@@ -1,0 +1,8 @@
+id = "moebius"
+name = "moebius"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["moebius"]

@@ -1,0 +1,11 @@
+id = "cardpresso"
+name = "cardpresso"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cardpresso"]
+
+[defaults]
+note = "Card design and print production tool"

@@ -1,0 +1,11 @@
+id = "veracrypt"
+name = "veracrypt"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["veracrypt"]
+
+[defaults]
+note = "Disk encryption GUI"

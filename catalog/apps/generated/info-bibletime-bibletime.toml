@@ -1,0 +1,11 @@
+id = "info-bibletime-bibletime"
+name = "BibleTime"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["info.bibletime.BibleTime"]
+
+[defaults]
+note = "Bible study reader; modules installed separately."

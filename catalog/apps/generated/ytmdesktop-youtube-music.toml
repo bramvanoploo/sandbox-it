@@ -1,0 +1,11 @@
+id = "ytmdesktop-youtube-music"
+name = "ytmdesktop-youtube-music"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ytmdesktop-youtube-music"]
+
+[defaults]
+note = "Electron YouTube Music client"

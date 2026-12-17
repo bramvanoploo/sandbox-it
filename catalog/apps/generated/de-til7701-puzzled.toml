@@ -1,0 +1,8 @@
+id = "de-til7701-puzzled"
+name = "Puzzled"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.til7701.Puzzled"]

@@ -1,0 +1,11 @@
+id = "io-github-glitterware-passy"
+name = "Passy"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.glitterware.Passy"]
+
+[defaults]
+note = "Offline password manager"

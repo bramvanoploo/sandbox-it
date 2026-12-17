@@ -1,0 +1,8 @@
+id = "cloudpan189-go"
+name = "cloudpan189-go"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cloudpan189-go"]

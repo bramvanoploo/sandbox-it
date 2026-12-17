@@ -1,0 +1,11 @@
+id = "libdshconfig"
+name = "libdshconfig"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libdshconfig"]
+
+[defaults]
+note = "Config-parsing library for dsh; no executable."

@@ -1,0 +1,8 @@
+id = "gama-jdk"
+name = "gama-jdk"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gama-jdk"]

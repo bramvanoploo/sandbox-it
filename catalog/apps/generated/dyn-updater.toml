@@ -1,0 +1,8 @@
+id = "dyn-updater"
+name = "dyn-updater"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dyn-updater"]

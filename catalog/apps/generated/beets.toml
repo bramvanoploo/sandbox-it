@@ -1,0 +1,8 @@
+id = "beets"
+name = "beets"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["beets"]

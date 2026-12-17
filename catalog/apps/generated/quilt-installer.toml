@@ -1,0 +1,11 @@
+id = "quilt-installer"
+name = "quilt-installer"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["quilt-installer"]
+
+[defaults]
+note = "Installs Quilt loader for the vanilla Minecraft launcher"

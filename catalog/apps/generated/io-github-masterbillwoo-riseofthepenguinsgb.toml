@@ -1,0 +1,11 @@
+id = "io-github-masterbillwoo-riseofthepenguinsgb"
+name = "Rise of the Penguins GB"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.masterbillwoo.RiseOfThePenguinsGB"]
+
+[defaults]
+note = "Retro Game Boy platformer game"

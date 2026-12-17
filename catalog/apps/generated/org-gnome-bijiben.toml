@@ -1,0 +1,8 @@
+id = "org-gnome-bijiben"
+name = "bijiben"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.bijiben"]

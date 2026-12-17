@@ -1,0 +1,8 @@
+id = "blisk"
+name = "blisk"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["blisk"]

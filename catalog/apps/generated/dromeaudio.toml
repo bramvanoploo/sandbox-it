@@ -1,0 +1,11 @@
+id = "dromeaudio"
+name = "dromeaudio"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dromeaudio"]
+
+[defaults]
+note = "Library for audio playback/manipulation, no GUI"

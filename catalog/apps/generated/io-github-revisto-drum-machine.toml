@@ -1,0 +1,8 @@
+id = "io-github-revisto-drum-machine"
+name = "Drum Machine"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.revisto.drum-machine"]

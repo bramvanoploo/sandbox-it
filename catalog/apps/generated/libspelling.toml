@@ -1,0 +1,11 @@
+id = "libspelling"
+name = "libspelling"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libspelling"]
+
+[defaults]
+note = "GTK 4 spellcheck library; no standalone GUI."

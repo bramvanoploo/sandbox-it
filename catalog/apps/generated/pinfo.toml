@@ -1,0 +1,8 @@
+id = "pinfo"
+name = "pinfo"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["pinfo"]

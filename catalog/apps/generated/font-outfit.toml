@@ -1,0 +1,12 @@
+id = "font-outfit"
+name = "font-outfit"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-outfit"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font package; no executable app"

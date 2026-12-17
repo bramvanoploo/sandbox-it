@@ -1,0 +1,11 @@
+id = "cpp-peglib"
+name = "cpp-peglib"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cpp-peglib"]
+
+[defaults]
+note = "Header-only library; no executable"

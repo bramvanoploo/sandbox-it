@@ -1,0 +1,11 @@
+id = "qthreads"
+name = "qthreads"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qthreads"]
+
+[defaults]
+note = "Lightweight user-level threading runtime library"

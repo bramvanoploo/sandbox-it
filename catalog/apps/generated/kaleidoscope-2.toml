@@ -1,0 +1,11 @@
+id = "kaleidoscope-2"
+name = "kaleidoscope@2"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["kaleidoscope@2"]
+
+[defaults]
+note = "GUI diff/merge tool for text and images"

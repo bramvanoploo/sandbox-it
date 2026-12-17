@@ -1,0 +1,8 @@
+id = "windows95"
+name = "windows95"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["windows95"]

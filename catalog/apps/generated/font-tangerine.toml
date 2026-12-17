@@ -1,0 +1,11 @@
+id = "font-tangerine"
+name = "font-tangerine"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tangerine"]
+
+[defaults]
+note = "Font package only; no executable, installed into font directories."

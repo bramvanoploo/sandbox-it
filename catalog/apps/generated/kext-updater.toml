@@ -1,0 +1,11 @@
+id = "kext-updater"
+name = "kext-updater"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["kext-updater"]
+
+[defaults]
+note = "Kernel extension updater; requires elevated privileges"

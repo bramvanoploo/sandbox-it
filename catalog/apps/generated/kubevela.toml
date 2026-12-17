@@ -1,0 +1,11 @@
+id = "kubevela"
+name = "kubevela"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kubevela"]
+
+[defaults]
+note = "kubectl plugin for the Vela application platform"

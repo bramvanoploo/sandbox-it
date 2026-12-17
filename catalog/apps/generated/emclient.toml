@@ -1,0 +1,8 @@
+id = "emclient"
+name = "emclient"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["emclient"]

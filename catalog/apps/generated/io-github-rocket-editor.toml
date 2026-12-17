@@ -1,0 +1,11 @@
+id = "io-github-rocket-editor"
+name = "Rocket"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.rocket.editor"]
+
+[defaults]
+note = "Text/code editor."

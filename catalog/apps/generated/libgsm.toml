@@ -1,0 +1,11 @@
+id = "libgsm"
+name = "libgsm"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libgsm"]
+
+[defaults]
+note = "Lossy speech compression library; no standalone executable"

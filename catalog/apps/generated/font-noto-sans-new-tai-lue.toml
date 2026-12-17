@@ -1,0 +1,11 @@
+id = "font-noto-sans-new-tai-lue"
+name = "font-noto-sans-new-tai-lue"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-new-tai-lue"]
+
+[defaults]
+note = "Font files only; no executable."

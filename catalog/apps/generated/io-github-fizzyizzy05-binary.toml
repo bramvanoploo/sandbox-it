@@ -1,0 +1,11 @@
+id = "io-github-fizzyizzy05-binary"
+name = "Binary"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.fizzyizzy05.binary"]
+
+[defaults]
+note = "Small base-conversion helper"

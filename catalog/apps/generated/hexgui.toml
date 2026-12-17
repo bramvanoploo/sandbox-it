@@ -1,0 +1,11 @@
+id = "hexgui"
+name = "hexgui"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["hexgui"]
+
+[defaults]
+note = "GUI client for Hex board game over HTP"

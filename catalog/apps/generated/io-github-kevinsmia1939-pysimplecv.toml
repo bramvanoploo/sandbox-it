@@ -1,0 +1,11 @@
+id = "io-github-kevinsmia1939-pysimplecv"
+name = "PySimpleCV"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.kevinsmia1939.PySimpleCV"]
+
+[defaults]
+note = "Electrochemistry plotting tool"

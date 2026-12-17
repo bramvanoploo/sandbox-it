@@ -1,0 +1,11 @@
+id = "apache-couchdb"
+name = "apache-couchdb"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["apache-couchdb"]
+
+[defaults]
+note = "Runs as a local database daemon listening on port 5984."

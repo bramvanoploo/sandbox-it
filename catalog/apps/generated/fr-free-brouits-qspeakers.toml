@@ -1,0 +1,8 @@
+id = "fr-free-brouits-qspeakers"
+name = "QSpeakers"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["fr.free.brouits.qspeakers"]

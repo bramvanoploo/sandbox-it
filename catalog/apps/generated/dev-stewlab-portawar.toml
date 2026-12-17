@@ -1,0 +1,11 @@
+id = "dev-stewlab-portawar"
+name = "Porta War"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.stewlab.PortaWar"]
+
+[defaults]
+note = "Game; no game category available"

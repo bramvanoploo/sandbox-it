@@ -1,0 +1,11 @@
+id = "font-ipamjmincho"
+name = "font-ipamjmincho"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-ipamjmincho"]
+
+[defaults]
+note = "Font cask: IPAMJ Mincho typeface for personal-name kanji; no executable."

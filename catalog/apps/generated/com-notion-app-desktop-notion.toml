@@ -1,0 +1,12 @@
+id = "com-notion-app-desktop-notion"
+name = "Notion"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.notion.app.desktop.notion"]
+
+[defaults]
+extra_allowed_domains = ["notion.com", "notion.so", "notion.site", "notion.new", "notion-static.com", "aws.amazon.com"]
+note = "Workspace app; needs network access to Notion APIs and asset CDN."

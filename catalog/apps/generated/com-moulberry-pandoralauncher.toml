@@ -1,0 +1,12 @@
+id = "com-moulberry-pandoralauncher"
+name = "Pandora Launcher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.moulberry.PandoraLauncher"]
+
+[defaults]
+extra_allowed_domains = ["pandoralauncher.com", "piston-meta.mojang.com", "sessionserver.mojang.com", "authserver.mojang.com", "api.mojang.com"]
+note = "Launcher downloads game assets and authenticates via Mojang."

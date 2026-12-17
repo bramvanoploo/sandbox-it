@@ -1,0 +1,11 @@
+id = "tgif"
+name = "tgif"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tgif"]
+
+[defaults]
+note = "X11 drawing tool; needs X display"

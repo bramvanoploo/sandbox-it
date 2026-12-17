@@ -1,0 +1,8 @@
+id = "io-github-dtsudo-chesscompstompwithhacks"
+name = "Chess Comp Stomp with Hacks"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.dtsudo.ChessCompStompWithHacks"]

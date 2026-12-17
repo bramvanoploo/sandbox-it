@@ -1,0 +1,11 @@
+id = "3dgenceslicer"
+name = "3dgenceslicer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["3dgenceslicer"]
+
+[defaults]
+note = "Slicer for 3DGence 3D printers"

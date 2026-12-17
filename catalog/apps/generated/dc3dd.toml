@@ -1,0 +1,11 @@
+id = "dc3dd"
+name = "dc3dd"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dc3dd"]
+
+[defaults]
+note = "Forensic imaging; needs read access to devices and write access to output images."

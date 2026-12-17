@@ -1,0 +1,11 @@
+id = "org-gnome-shotwell"
+name = "Shotwell"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.Shotwell"]
+
+[defaults]
+extra_allow_write = ["/app/photos"]

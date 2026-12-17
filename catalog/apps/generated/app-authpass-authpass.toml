@@ -1,0 +1,11 @@
+id = "app-authpass-authpass"
+name = "AuthPass"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.authpass.AuthPass"]
+
+[defaults]
+note = "Password manager; stores vault data locally"

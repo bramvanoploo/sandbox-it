@@ -1,0 +1,11 @@
+id = "font-archivo-black"
+name = "font-archivo-black"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-archivo-black"]
+
+[defaults]
+note = "Font package; no executable, installed into system font directory"

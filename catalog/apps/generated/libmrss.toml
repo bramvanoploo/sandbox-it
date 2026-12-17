@@ -1,0 +1,11 @@
+id = "libmrss"
+name = "libmrss"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmrss"]
+
+[defaults]
+note = "RSS parsing library; no standalone app."

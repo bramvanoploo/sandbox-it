@@ -1,0 +1,12 @@
+id = "droplr"
+name = "droplr"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["droplr"]
+
+[defaults]
+extra_allow_write = ["~/Pictures", "~/Movies"]
+note = "Screen capture and recording output."

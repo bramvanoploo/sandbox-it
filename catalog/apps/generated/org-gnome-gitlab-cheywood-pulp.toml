@@ -1,0 +1,11 @@
+id = "org-gnome-gitlab-cheywood-pulp"
+name = "Pulp"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.gitlab.cheywood.Pulp"]
+
+[defaults]
+note = "Article skimming/reading app"

@@ -1,0 +1,11 @@
+id = "font-tuffy"
+name = "font-tuffy"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tuffy"]
+
+[defaults]
+note = "Font files only; no executable"

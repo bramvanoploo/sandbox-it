@@ -1,0 +1,8 @@
+id = "pl-nieto-fityk"
+name = "Fityk"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["pl.nieto.fityk"]

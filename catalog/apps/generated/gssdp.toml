@@ -1,0 +1,11 @@
+id = "gssdp"
+name = "gssdp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gssdp"]
+
+[defaults]
+note = "SSDP/GUPnP discovery library with CLI helpers"

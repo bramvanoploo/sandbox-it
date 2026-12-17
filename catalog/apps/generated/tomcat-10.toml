@@ -1,0 +1,8 @@
+id = "tomcat-10"
+name = "tomcat@10"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tomcat@10"]

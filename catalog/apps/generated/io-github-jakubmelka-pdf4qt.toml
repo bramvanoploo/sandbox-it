@@ -1,0 +1,11 @@
+id = "io-github-jakubmelka-pdf4qt"
+name = "PDF4QT"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.JakubMelka.Pdf4qt"]
+
+[defaults]
+note = "PDF editing and annotation"

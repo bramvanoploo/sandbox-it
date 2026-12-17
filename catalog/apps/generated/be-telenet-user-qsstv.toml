@@ -1,0 +1,11 @@
+id = "be-telenet-user-qsstv"
+name = "QSSTV"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["be.telenet.user.QSSTV"]
+
+[defaults]
+note = "Amateur radio SSTV/ATV station app"

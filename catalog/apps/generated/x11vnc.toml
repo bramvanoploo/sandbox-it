@@ -1,0 +1,11 @@
+id = "x11vnc"
+name = "x11vnc"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["x11vnc"]
+
+[defaults]
+note = "VNC server daemon exposing a real X display"

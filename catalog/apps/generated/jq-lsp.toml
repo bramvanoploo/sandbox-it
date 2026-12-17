@@ -1,0 +1,8 @@
+id = "jq-lsp"
+name = "jq-lsp"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jq-lsp"]

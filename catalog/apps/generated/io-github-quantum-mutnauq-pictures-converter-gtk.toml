@@ -1,0 +1,8 @@
+id = "io-github-quantum-mutnauq-pictures-converter-gtk"
+name = "Pictures Converter"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.quantum_mutnauq.pictures_converter_gtk"]

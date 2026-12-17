@@ -1,0 +1,11 @@
+id = "pushpin"
+name = "pushpin"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pushpin"]
+
+[defaults]
+note = "Reverse proxy daemon for realtime services"

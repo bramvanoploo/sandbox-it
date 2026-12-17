@@ -1,0 +1,11 @@
+id = "font-metropolis"
+name = "font-metropolis"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-metropolis"]
+
+[defaults]
+note = "Font cask; installs typeface files into the user font directory."

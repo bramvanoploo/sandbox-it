@@ -1,0 +1,11 @@
+id = "pg-schema-diff"
+name = "pg-schema-diff"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pg-schema-diff"]
+
+[defaults]
+note = "Needs Postgres connection credentials"

@@ -1,0 +1,8 @@
+id = "atomgit-cli"
+name = "atomgit-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["atomgit-cli"]

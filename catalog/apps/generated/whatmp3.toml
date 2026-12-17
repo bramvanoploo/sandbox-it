@@ -1,0 +1,11 @@
+id = "whatmp3"
+name = "whatmp3"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["whatmp3"]
+
+[defaults]
+note = "Converts FLACs to mp3 and builds torrents; needs flac/ffmpeg/mkvtoolnix"

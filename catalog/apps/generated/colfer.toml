@@ -1,0 +1,8 @@
+id = "colfer"
+name = "colfer"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["colfer"]

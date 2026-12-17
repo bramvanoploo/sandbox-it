@@ -1,0 +1,11 @@
+id = "streamripper"
+name = "streamripper"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["streamripper"]
+
+[defaults]
+note = "Records and splits Shoutcast/Icecast streams"

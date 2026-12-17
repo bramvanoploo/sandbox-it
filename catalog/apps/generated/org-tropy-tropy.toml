@@ -1,0 +1,8 @@
+id = "org-tropy-tropy"
+name = "Tropy"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.tropy.Tropy"]

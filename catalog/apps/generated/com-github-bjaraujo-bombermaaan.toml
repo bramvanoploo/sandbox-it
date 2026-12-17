@@ -1,0 +1,11 @@
+id = "com-github-bjaraujo-bombermaaan"
+name = "Bombermaaan"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.bjaraujo.Bombermaaan"]
+
+[defaults]
+note = "Arcade bomber game"

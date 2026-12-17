@@ -1,0 +1,11 @@
+id = "quantlib"
+name = "quantlib"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["quantlib"]
+
+[defaults]
+note = "Quantitative finance library; no user-facing interface."

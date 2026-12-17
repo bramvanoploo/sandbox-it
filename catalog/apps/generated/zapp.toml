@@ -1,0 +1,11 @@
+id = "zapp"
+name = "zapp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zapp"]
+
+[defaults]
+note = "Needs USB access to ZSA keyboard"

@@ -1,0 +1,11 @@
+id = "gridtracker2"
+name = "gridtracker2"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gridtracker2"]
+
+[defaults]
+note = "Amateur radio reference/logbook GUI app."

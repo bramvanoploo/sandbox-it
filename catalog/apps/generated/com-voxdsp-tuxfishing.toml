@@ -1,0 +1,11 @@
+id = "com-voxdsp-tuxfishing"
+name = "Tux Fishing"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.voxdsp.TuxFishing"]
+
+[defaults]
+note = "3D fishing game"

@@ -1,0 +1,11 @@
+id = "com-ekonomikas-merkato"
+name = "Merkato"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.ekonomikas.merkato"]
+
+[defaults]
+note = "Market tracker; requires outbound network access for price data."

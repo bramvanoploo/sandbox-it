@@ -1,0 +1,11 @@
+id = "fr-free-qccrypt-qccrypt"
+name = "Qccrypt"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["fr.free.qccrypt.Qccrypt"]
+
+[defaults]
+note = "Qt frontend for ccrypt; requires ccrypt binary available."

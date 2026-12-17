@@ -1,0 +1,11 @@
+id = "libscfg"
+name = "libscfg"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libscfg"]
+
+[defaults]
+note = "C configuration-parsing library; no interactive interface."

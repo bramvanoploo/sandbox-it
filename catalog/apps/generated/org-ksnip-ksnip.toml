@@ -1,0 +1,11 @@
+id = "org-ksnip-ksnip"
+name = "ksnip"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.ksnip.ksnip"]
+
+[defaults]
+note = "Screenshot capture and annotation tool."

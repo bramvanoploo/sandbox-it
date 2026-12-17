@@ -1,0 +1,11 @@
+id = "coconutid"
+name = "coconutid"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["coconutid"]
+
+[defaults]
+note = "Small GUI utility showing Mac/iPhone manufacturing date."

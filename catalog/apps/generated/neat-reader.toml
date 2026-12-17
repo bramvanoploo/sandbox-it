@@ -1,0 +1,8 @@
+id = "neat-reader"
+name = "neat-reader"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["neat-reader"]

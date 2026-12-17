@@ -1,0 +1,12 @@
+id = "influxdb"
+name = "influxdb"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["influxdb"]
+
+[defaults]
+extra_allow_write = ["/opt/homebrew/var/db/influxdb", "/opt/homebrew/var/log/influxdb", "/opt/homebrew/etc/influxdb.conf"]
+note = "Runs as a background daemon"

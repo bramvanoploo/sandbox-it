@@ -1,0 +1,11 @@
+id = "default-handler"
+name = "default-handler"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["default-handler"]
+
+[defaults]
+note = "Sets default handlers for URL schemes"

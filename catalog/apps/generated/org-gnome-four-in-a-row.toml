@@ -1,0 +1,11 @@
+id = "org-gnome-four-in-a-row"
+name = "Four-in-a-row"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.Four-in-a-row"]
+
+[defaults]
+note = "Board game"

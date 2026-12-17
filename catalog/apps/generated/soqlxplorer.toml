@@ -1,0 +1,11 @@
+id = "soqlxplorer"
+name = "soqlxplorer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["soqlxplorer"]
+
+[defaults]
+note = "Salesforce SOQL desktop client"

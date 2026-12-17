@@ -1,0 +1,11 @@
+id = "frps"
+name = "frps"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["frps"]
+
+[defaults]
+note = "Reverse proxy server daemon; runs until stopped"

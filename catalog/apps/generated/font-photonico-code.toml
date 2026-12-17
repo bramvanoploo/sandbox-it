@@ -1,0 +1,11 @@
+id = "font-photonico-code"
+name = "font-photonico-code"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-photonico-code"]
+
+[defaults]
+note = "Monospaced coding font installed to system font directory"

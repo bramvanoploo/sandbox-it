@@ -1,0 +1,11 @@
+id = "font-twitter-color-emoji"
+name = "font-twitter-color-emoji"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-twitter-color-emoji"]
+
+[defaults]
+note = "Emoji font files only; no executable"

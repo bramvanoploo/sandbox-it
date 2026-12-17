@@ -1,0 +1,11 @@
+id = "xkey"
+name = "xkey"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["xkey"]
+
+[defaults]
+note = "Input method engine; needs system input permissions"

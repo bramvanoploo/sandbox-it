@@ -1,0 +1,11 @@
+id = "openvdb"
+name = "openvdb"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openvdb"]
+
+[defaults]
+note = "Library only; no standalone executable."

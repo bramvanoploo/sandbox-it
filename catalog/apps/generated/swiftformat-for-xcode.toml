@@ -1,0 +1,8 @@
+id = "swiftformat-for-xcode"
+name = "swiftformat-for-xcode"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["swiftformat-for-xcode"]

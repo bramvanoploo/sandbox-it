@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-plugins-uhhyouplugins"
+name = "UhhyouPlugins"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.UhhyouPlugins"]
+
+[defaults]
+note = "VST3 plugin bundle loaded by DAW hosts"

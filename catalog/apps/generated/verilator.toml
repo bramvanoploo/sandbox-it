@@ -1,0 +1,11 @@
+id = "verilator"
+name = "verilator"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["verilator"]
+
+[defaults]
+note = "Verilog simulator/compiler"

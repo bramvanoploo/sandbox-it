@@ -1,0 +1,11 @@
+id = "org-megamek-megamek"
+name = "MegaMek Launcher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.megamek.MegaMek"]
+
+[defaults]
+note = "Java game launcher/updater"

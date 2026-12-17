@@ -1,0 +1,8 @@
+id = "org-metamuffin-hurrycurry-client"
+name = "Hurry Curry!"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.metamuffin.hurrycurry.client"]

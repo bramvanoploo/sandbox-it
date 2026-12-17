@@ -1,0 +1,8 @@
+id = "sh4d0wup"
+name = "sh4d0wup"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sh4d0wup"]

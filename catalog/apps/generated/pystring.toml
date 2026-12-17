@@ -1,0 +1,11 @@
+id = "pystring"
+name = "pystring"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pystring"]
+
+[defaults]
+note = "String utility library; no standalone binary"

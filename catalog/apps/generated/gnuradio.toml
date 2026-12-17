@@ -1,0 +1,11 @@
+id = "gnuradio"
+name = "gnuradio"
+category = "cli-tool"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gnuradio"]
+
+[defaults]
+note = "Includes GNU Radio Companion flowgraph editor plus CLI utilities."

@@ -1,0 +1,11 @@
+id = "ggshield"
+name = "ggshield"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ggshield"]
+
+[defaults]
+note = "Scans repos for secrets; needs GitGuardian API access"

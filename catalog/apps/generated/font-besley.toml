@@ -1,0 +1,11 @@
+id = "font-besley"
+name = "font-besley"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-besley"]
+
+[defaults]
+note = "Font package; no executable UI"

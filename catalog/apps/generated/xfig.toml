@@ -1,0 +1,11 @@
+id = "xfig"
+name = "xfig"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["xfig"]
+
+[defaults]
+note = "Interactive figure drawing editor"

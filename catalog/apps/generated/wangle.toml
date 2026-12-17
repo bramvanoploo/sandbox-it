@@ -1,0 +1,11 @@
+id = "wangle"
+name = "wangle"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wangle"]
+
+[defaults]
+note = "C++ client/server framework library, not a standalone app"

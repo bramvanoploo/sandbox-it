@@ -1,0 +1,11 @@
+id = "clickshare"
+name = "clickshare"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["clickshare"]
+
+[defaults]
+note = "Screen sharing client for Barco conferencing systems"

@@ -1,0 +1,11 @@
+id = "alienator88-sentinel"
+name = "alienator88-sentinel"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["alienator88-sentinel"]
+
+[defaults]
+note = "Gatekeeper/quarantine and self-signing helper"

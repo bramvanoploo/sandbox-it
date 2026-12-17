@@ -1,0 +1,12 @@
+id = "font-over-the-rainbow"
+name = "font-over-the-rainbow"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-over-the-rainbow"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font package; no executable app"

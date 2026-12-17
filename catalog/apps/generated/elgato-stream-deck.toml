@@ -1,0 +1,8 @@
+id = "elgato-stream-deck"
+name = "elgato-stream-deck"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["elgato-stream-deck"]

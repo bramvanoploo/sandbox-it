@@ -1,0 +1,11 @@
+id = "font-fandol"
+name = "font-fandol"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-fandol"]
+
+[defaults]
+note = "Chinese TeX typefaces installed to system font directory"

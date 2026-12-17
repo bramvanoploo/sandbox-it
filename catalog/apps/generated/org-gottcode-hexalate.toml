@@ -1,0 +1,8 @@
+id = "org-gottcode-hexalate"
+name = "Hexalate"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gottcode.Hexalate"]

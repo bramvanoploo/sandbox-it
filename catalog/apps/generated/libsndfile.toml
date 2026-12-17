@@ -1,0 +1,11 @@
+id = "libsndfile"
+name = "libsndfile"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libsndfile"]
+
+[defaults]
+note = "Sampled-sound file I/O library"

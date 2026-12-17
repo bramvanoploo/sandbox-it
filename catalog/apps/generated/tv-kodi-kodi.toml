@@ -1,0 +1,11 @@
+id = "tv-kodi-kodi"
+name = "Kodi"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["tv.kodi.Kodi"]
+
+[defaults]
+note = "Media center; needs network for streaming and library metadata."

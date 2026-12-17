@@ -1,0 +1,12 @@
+id = "font-oleo-script-swash-caps"
+name = "font-oleo-script-swash-caps"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-oleo-script-swash-caps"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask: installs typeface files only"

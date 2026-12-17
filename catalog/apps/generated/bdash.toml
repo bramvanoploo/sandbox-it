@@ -1,0 +1,11 @@
+id = "bdash"
+name = "bdash"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bdash"]
+
+[defaults]
+note = "Lightweight SQL client for data analysis."

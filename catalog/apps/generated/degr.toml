@@ -1,0 +1,11 @@
+id = "degr"
+name = "degr"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["degr"]
+
+[defaults]
+note = "Temperature/clock screensaver"

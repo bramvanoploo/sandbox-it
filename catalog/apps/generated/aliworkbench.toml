@@ -1,0 +1,12 @@
+id = "aliworkbench"
+name = "aliworkbench"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["aliworkbench"]
+
+[defaults]
+extra_allowed_domains = ["taobao.com", "tmall.com"]
+note = "Seller workbench client for Taobao/Tmall"

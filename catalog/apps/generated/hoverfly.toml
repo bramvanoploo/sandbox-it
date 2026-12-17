@@ -1,0 +1,11 @@
+id = "hoverfly"
+name = "hoverfly"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hoverfly"]
+
+[defaults]
+note = "Runs a local proxy/simulator daemon"

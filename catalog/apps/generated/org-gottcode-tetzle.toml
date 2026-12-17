@@ -1,0 +1,8 @@
+id = "org-gottcode-tetzle"
+name = "Tetzle"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gottcode.Tetzle"]

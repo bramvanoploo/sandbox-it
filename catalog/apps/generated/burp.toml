@@ -1,0 +1,11 @@
+id = "burp"
+name = "burp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["burp"]
+
+[defaults]
+note = "Backup/restore client and server"

@@ -1,0 +1,11 @@
+id = "uvg266"
+name = "uvg266"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["uvg266"]
+
+[defaults]
+note = "VVC/H.266 video encoder CLI"

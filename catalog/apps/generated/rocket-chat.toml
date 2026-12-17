@@ -1,0 +1,11 @@
+id = "rocket-chat"
+name = "rocket-chat"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["rocket-chat"]
+
+[defaults]
+extra_allowed_domains = ["rocket.chat"]

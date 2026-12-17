@@ -1,0 +1,11 @@
+id = "napari"
+name = "napari"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["napari"]
+
+[defaults]
+note = "Python multi-dimensional image viewer"

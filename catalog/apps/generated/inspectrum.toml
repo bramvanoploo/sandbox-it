@@ -1,0 +1,11 @@
+id = "inspectrum"
+name = "inspectrum"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["inspectrum"]
+
+[defaults]
+note = "Qt GUI for offline IQ capture analysis"

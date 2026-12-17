@@ -1,0 +1,11 @@
+id = "strip-nondeterminism"
+name = "strip-nondeterminism"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["strip-nondeterminism"]
+
+[defaults]
+note = "Strips timestamps/metadata from build artifacts"

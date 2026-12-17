@@ -1,0 +1,8 @@
+id = "lm-studio-bionic"
+name = "lm-studio-bionic"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["lm-studio-bionic"]

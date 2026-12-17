@@ -1,0 +1,8 @@
+id = "time-to-leave"
+name = "time-to-leave"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["time-to-leave"]

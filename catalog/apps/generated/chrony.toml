@@ -1,0 +1,11 @@
+id = "chrony"
+name = "chrony"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["chrony"]
+
+[defaults]
+note = "chronyd daemon; chronyc for queries"

@@ -1,0 +1,11 @@
+id = "bigquery-emulator"
+name = "bigquery-emulator"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bigquery-emulator"]
+
+[defaults]
+note = "Local BigQuery emulator; listens on a local port"

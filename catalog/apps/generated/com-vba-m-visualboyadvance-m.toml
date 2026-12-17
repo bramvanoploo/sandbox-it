@@ -1,0 +1,11 @@
+id = "com-vba-m-visualboyadvance-m"
+name = "VisualBoyAdvance-M"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.vba_m.visualboyadvance-m"]
+
+[defaults]
+note = "Game Boy Advance emulator"

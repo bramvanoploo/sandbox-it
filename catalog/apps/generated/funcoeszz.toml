@@ -1,0 +1,8 @@
+id = "funcoeszz"
+name = "funcoeszz"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["funcoeszz"]

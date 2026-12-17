@@ -1,0 +1,11 @@
+id = "ideviceinstaller"
+name = "ideviceinstaller"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ideviceinstaller"]
+
+[defaults]
+note = "Requires USB access to a paired iOS device."

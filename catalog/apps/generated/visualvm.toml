@@ -1,0 +1,11 @@
+id = "visualvm"
+name = "visualvm"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["visualvm"]
+
+[defaults]
+note = "Requires a JDK"

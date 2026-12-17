@@ -1,0 +1,11 @@
+id = "font-gungsuhche"
+name = "font-gungsuhche"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-gungsuhche"]
+
+[defaults]
+note = "Font cask: installs typeface files only, no executable."

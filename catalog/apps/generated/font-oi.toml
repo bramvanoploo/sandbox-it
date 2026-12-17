@@ -1,0 +1,11 @@
+id = "font-oi"
+name = "font-oi"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-oi"]
+
+[defaults]
+note = "Font cask; installs typeface files only"

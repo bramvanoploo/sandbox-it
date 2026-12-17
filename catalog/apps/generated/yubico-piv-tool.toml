@@ -1,0 +1,8 @@
+id = "yubico-piv-tool"
+name = "yubico-piv-tool"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["yubico-piv-tool"]

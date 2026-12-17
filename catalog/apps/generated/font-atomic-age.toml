@@ -1,0 +1,11 @@
+id = "font-atomic-age"
+name = "font-atomic-age"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-atomic-age"]
+
+[defaults]
+note = "Font cask; display typeface."

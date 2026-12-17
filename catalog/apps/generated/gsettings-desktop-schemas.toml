@@ -1,0 +1,11 @@
+id = "gsettings-desktop-schemas"
+name = "gsettings-desktop-schemas"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gsettings-desktop-schemas"]
+
+[defaults]
+note = "Schema data package for GTK/desktop components; no standalone binary."

@@ -1,0 +1,11 @@
+id = "monika"
+name = "monika"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["monika"]
+
+[defaults]
+note = "Runs synthetic HTTP/TCP checks on a schedule"

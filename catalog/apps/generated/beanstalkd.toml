@@ -1,0 +1,11 @@
+id = "beanstalkd"
+name = "beanstalkd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["beanstalkd"]
+
+[defaults]
+note = "Work queue daemon; runs as a service listening on a TCP port."

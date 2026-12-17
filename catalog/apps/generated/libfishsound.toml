@@ -1,0 +1,11 @@
+id = "libfishsound"
+name = "libfishsound"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libfishsound"]
+
+[defaults]
+note = "Audio encode/decode library for Xiph codecs."

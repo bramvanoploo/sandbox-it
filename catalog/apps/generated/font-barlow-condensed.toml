@@ -1,0 +1,11 @@
+id = "font-barlow-condensed"
+name = "font-barlow-condensed"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-barlow-condensed"]
+
+[defaults]
+note = "Font cask (condensed sans typeface); no executable, files install to system font dir."

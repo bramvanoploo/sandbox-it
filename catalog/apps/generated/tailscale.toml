@@ -1,0 +1,12 @@
+id = "tailscale"
+name = "tailscale"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tailscale"]
+
+[defaults]
+note = "Runs tailscaled VPN daemon"
+extra_allow_write = ["/var/run/tailscale"]

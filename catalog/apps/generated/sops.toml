@@ -1,0 +1,11 @@
+id = "sops"
+name = "sops"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sops"]
+
+[defaults]
+note = "Encrypted file editor CLI"

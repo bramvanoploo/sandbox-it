@@ -1,0 +1,11 @@
+id = "org-freedesktop-sdk-extension-node24"
+name = "Node.js 24.x"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.node24"]
+
+[defaults]
+note = "Node.js 24 runtime (node/npm); SDK extension layer."

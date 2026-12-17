@@ -1,0 +1,11 @@
+id = "teip"
+name = "teip"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["teip"]
+
+[defaults]
+note = "Pipes stdin to multiple commands in parallel"

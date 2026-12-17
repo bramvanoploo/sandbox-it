@@ -1,0 +1,11 @@
+id = "zlint"
+name = "zlint"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zlint"]
+
+[defaults]
+note = "Lints X.509 certificates against Web PKI rules"

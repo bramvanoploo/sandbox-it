@@ -1,0 +1,12 @@
+id = "oci-cli"
+name = "oci-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["oci-cli"]
+
+[defaults]
+extra_allowed_domains = ["oraclecloud.com", "oci.oraclecloud.com", "ocix.net"]
+note = "Needs OCI credentials/config in ~/.oci"

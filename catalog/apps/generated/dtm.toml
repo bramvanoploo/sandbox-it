@@ -1,0 +1,8 @@
+id = "dtm"
+name = "dtm"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dtm"]

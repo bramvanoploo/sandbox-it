@@ -1,0 +1,12 @@
+id = "conan-1"
+name = "conan@1"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["conan@1"]
+
+[defaults]
+note = "Legacy conan 1.x; cache under ~/.conan."
+extra_allow_write = ["~/.conan"]

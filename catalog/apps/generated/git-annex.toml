@@ -1,0 +1,8 @@
+id = "git-annex"
+name = "git-annex"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-annex"]

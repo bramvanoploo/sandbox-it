@@ -1,0 +1,11 @@
+id = "se-sjoerd-datman"
+name = "DatMan"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["se.sjoerd.DatMan"]
+
+[defaults]
+note = "Purpose unclear from summary; treated as small GUI helper."

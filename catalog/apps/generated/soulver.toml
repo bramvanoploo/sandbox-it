@@ -1,0 +1,11 @@
+id = "soulver"
+name = "soulver"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["soulver"]
+
+[defaults]
+note = "Notepad with inline calculator"

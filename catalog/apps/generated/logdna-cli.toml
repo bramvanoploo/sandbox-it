@@ -1,0 +1,12 @@
+id = "logdna-cli"
+name = "logdna-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["logdna-cli"]
+
+[defaults]
+extra_allowed_domains = ["api.logdna.com"]
+note = "Requires LogDNA credentials"

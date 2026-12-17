@@ -1,0 +1,11 @@
+id = "unity-cli"
+name = "unity-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["unity-cli"]
+
+[defaults]
+note = "Command-line driver for Unity builds"

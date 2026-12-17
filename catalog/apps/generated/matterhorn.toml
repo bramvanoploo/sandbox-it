@@ -1,0 +1,11 @@
+id = "matterhorn"
+name = "matterhorn"
+category = "productivity-chat"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["matterhorn"]
+
+[defaults]
+note = "Terminal Mattermost client; needs server URL and credentials"

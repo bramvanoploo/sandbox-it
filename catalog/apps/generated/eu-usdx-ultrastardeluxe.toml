@@ -1,0 +1,11 @@
+id = "eu-usdx-ultrastardeluxe"
+name = "UltraStar Deluxe"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["eu.usdx.UltraStarDeluxe"]
+
+[defaults]
+note = "Karaoke singing game; needs microphone access"

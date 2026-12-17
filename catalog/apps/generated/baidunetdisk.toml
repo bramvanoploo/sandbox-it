@@ -1,0 +1,11 @@
+id = "baidunetdisk"
+name = "baidunetdisk"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["baidunetdisk"]
+
+[defaults]
+note = "Cloud sync client; runs a background sync agent"

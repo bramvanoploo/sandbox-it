@@ -1,0 +1,11 @@
+id = "xctu"
+name = "xctu"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["xctu"]
+
+[defaults]
+note = "GUI config tool for XBee/RF devices"

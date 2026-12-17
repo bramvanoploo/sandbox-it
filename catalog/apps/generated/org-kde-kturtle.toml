@@ -1,0 +1,11 @@
+id = "org-kde-kturtle"
+name = "KTurtle"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.kturtle"]
+
+[defaults]
+note = "Educational Logo-style programming environment"

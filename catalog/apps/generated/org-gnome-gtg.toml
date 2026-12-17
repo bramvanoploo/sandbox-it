@@ -1,0 +1,11 @@
+id = "org-gnome-gtg"
+name = "Getting Things GNOME!"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.GTG"]
+
+[defaults]
+note = "TODO/task organizer; stores data in ~/.local/share/getting-things-gnome"

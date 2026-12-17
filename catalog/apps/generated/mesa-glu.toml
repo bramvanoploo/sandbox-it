@@ -1,0 +1,11 @@
+id = "mesa-glu"
+name = "mesa-glu"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mesa-glu"]
+
+[defaults]
+note = "OpenGL utility library dependency"

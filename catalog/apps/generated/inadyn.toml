@@ -1,0 +1,11 @@
+id = "inadyn"
+name = "inadyn"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["inadyn"]
+
+[defaults]
+note = "Dynamic DNS update client; runs continuously or via cron"

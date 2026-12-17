@@ -1,0 +1,11 @@
+id = "font-puppies-play"
+name = "font-puppies-play"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-puppies-play"]
+
+[defaults]
+note = "Font cask; installs typeface files into the system font directory."

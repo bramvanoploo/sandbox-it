@@ -1,0 +1,11 @@
+id = "zfind"
+name = "zfind"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zfind"]
+
+[defaults]
+note = "SQL-WHERE style file search, incl. inside archives."

@@ -1,0 +1,11 @@
+id = "libgweather"
+name = "libgweather"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libgweather"]
+
+[defaults]
+note = "GNOME weather/location/timezone library"

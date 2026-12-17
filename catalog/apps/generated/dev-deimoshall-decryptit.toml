@@ -1,0 +1,11 @@
+id = "dev-deimoshall-decryptit"
+name = "Decrypt It"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.deimoshall.DecryptIt"]
+
+[defaults]
+note = "Decrypts DLC files; needs read/write on game data folders"

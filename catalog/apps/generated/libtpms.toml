@@ -1,0 +1,11 @@
+id = "libtpms"
+name = "libtpms"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libtpms"]
+
+[defaults]
+note = "Software TPM emulation library; no GUI"

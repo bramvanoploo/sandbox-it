@@ -1,0 +1,8 @@
+id = "io-github-milkshiift-goofcord"
+name = "GoofCord"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.milkshiift.GoofCord"]

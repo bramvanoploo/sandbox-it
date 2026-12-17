@@ -1,0 +1,11 @@
+id = "io-github-benini-scid"
+name = "SCID"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.benini.scid"]
+
+[defaults]
+note = "Chess database and training app"

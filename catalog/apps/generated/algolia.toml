@@ -1,0 +1,12 @@
+id = "algolia"
+name = "algolia"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["algolia"]
+
+[defaults]
+extra_allowed_domains = ["api.algolia.com"]
+note = "Manages Algolia apps via REST API"

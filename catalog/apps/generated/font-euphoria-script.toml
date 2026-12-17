@@ -1,0 +1,11 @@
+id = "font-euphoria-script"
+name = "font-euphoria-script"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-euphoria-script"]
+
+[defaults]
+note = "Typeface files only; no executable app."

@@ -1,0 +1,8 @@
+id = "com-bespokesynth-bespokesynth"
+name = "BespokeSynth"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.bespokesynth.BespokeSynth"]

@@ -1,0 +1,8 @@
+id = "sejda-pdf"
+name = "sejda-pdf"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sejda-pdf"]

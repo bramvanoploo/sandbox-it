@@ -1,0 +1,11 @@
+id = "font-asset"
+name = "font-asset"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-asset"]
+
+[defaults]
+note = "Font files only; no executable"

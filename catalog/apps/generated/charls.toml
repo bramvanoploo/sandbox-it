@@ -1,0 +1,11 @@
+id = "charls"
+name = "charls"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["charls"]
+
+[defaults]
+note = "Primarily a C++ library; CLI entry point only"

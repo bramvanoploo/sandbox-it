@@ -1,0 +1,12 @@
+id = "readwise-cli"
+name = "readwise-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["readwise-cli"]
+
+[defaults]
+extra_allowed_domains = ["readwise.io", "reader.readwise.io", "api.readwise.io"]
+note = "Requires Readwise/Reader API token."

@@ -1,0 +1,12 @@
+id = "fakecloud"
+name = "fakecloud"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fakecloud"]
+
+[defaults]
+extra_allowed_domains = ["localhost"]
+note = "Local AWS emulator for integration tests"

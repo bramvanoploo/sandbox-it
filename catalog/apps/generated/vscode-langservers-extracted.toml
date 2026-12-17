@@ -1,0 +1,8 @@
+id = "vscode-langservers-extracted"
+name = "vscode-langservers-extracted"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vscode-langservers-extracted"]

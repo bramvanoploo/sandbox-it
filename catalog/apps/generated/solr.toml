@@ -1,0 +1,11 @@
+id = "solr"
+name = "solr"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["solr"]
+
+[defaults]
+note = "Runs as a Java search server; needs writable data dir and network port."

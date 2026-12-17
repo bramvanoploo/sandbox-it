@@ -1,0 +1,8 @@
+id = "dev-geopjr-calligraphy"
+name = "Calligraphy"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.geopjr.Calligraphy"]

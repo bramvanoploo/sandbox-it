@@ -1,0 +1,11 @@
+id = "openkim-models"
+name = "openkim-models"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openkim-models"]
+
+[defaults]
+note = "Model/data collection for kim-api; no standalone GUI"

@@ -1,0 +1,11 @@
+id = "org-onionshare-onionshare"
+name = "OnionShare"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.onionshare.OnionShare"]
+
+[defaults]
+note = "GUI + CLI file sharing over Tor; starts local server"

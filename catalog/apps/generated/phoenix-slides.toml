@@ -1,0 +1,8 @@
+id = "phoenix-slides"
+name = "phoenix-slides"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["phoenix-slides"]

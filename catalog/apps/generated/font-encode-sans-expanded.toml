@@ -1,0 +1,11 @@
+id = "font-encode-sans-expanded"
+name = "font-encode-sans-expanded"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-encode-sans-expanded"]
+
+[defaults]
+note = "Font cask; installs expanded humanist sans typeface."

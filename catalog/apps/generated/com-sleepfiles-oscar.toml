@@ -1,0 +1,11 @@
+id = "com-sleepfiles-oscar"
+name = "OSCAR"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.sleepfiles.OSCAR"]
+
+[defaults]
+note = "CPAP therapy data analysis and reporting"

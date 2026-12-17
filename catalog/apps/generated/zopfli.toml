@@ -1,0 +1,8 @@
+id = "zopfli"
+name = "zopfli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zopfli"]

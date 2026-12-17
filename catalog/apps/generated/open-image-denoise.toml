@@ -1,0 +1,8 @@
+id = "open-image-denoise"
+name = "open-image-denoise"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["open-image-denoise"]

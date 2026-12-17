@@ -1,0 +1,8 @@
+id = "kubectl-klock"
+name = "kubectl-klock"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kubectl-klock"]

@@ -1,0 +1,11 @@
+id = "infisical"
+name = "infisical"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["infisical"]
+
+[defaults]
+extra_allowed_domains = ["api.infisical.com"]

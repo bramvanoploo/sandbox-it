@@ -1,0 +1,11 @@
+id = "orka-desktop"
+name = "orka-desktop"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["orka-desktop"]
+
+[defaults]
+note = "GUI for local macOS VMs and Orka image builds"

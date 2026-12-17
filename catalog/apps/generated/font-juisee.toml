@@ -1,0 +1,11 @@
+id = "font-juisee"
+name = "font-juisee"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-juisee"]
+
+[defaults]
+note = "Font cask; installs font files to ~/Library/Fonts"

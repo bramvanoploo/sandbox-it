@@ -1,0 +1,12 @@
+id = "flank"
+name = "flank"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["flank"]
+
+[defaults]
+extra_allowed_domains = ["googleapis.com"]
+note = "Runs tests remotely on Firebase Test Lab"

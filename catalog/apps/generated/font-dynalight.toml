@@ -1,0 +1,11 @@
+id = "font-dynalight"
+name = "font-dynalight"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-dynalight"]
+
+[defaults]
+note = "Font package; no executable app."

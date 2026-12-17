@@ -1,0 +1,8 @@
+id = "font-pixel-code"
+name = "font-pixel-code"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-pixel-code"]

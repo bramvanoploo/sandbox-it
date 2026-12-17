@@ -1,0 +1,11 @@
+id = "caesiumclt"
+name = "caesiumclt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["caesiumclt"]
+
+[defaults]
+note = "Image compression CLI"

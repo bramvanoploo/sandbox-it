@@ -1,0 +1,11 @@
+id = "libjuice"
+name = "libjuice"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libjuice"]
+
+[defaults]
+note = "Library only; no standalone executable."

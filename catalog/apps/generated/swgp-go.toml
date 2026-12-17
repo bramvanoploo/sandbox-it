@@ -1,0 +1,11 @@
+id = "swgp-go"
+name = "swgp-go"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["swgp-go"]
+
+[defaults]
+note = "WireGuard proxy daemon; runs in foreground as a service."

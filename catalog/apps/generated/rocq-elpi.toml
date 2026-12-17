@@ -1,0 +1,11 @@
+id = "rocq-elpi"
+name = "rocq-elpi"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rocq-elpi"]
+
+[defaults]
+note = "Rocq plugin library, used from rocq toploop"

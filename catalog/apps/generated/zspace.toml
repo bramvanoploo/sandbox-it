@@ -1,0 +1,11 @@
+id = "zspace"
+name = "zspace"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["zspace"]
+
+[defaults]
+note = "NAS client; requires network access to the NAS host."

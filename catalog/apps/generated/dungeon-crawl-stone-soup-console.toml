@@ -1,0 +1,8 @@
+id = "dungeon-crawl-stone-soup-console"
+name = "dungeon-crawl-stone-soup-console"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["dungeon-crawl-stone-soup-console"]

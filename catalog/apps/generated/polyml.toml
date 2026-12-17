@@ -1,0 +1,11 @@
+id = "polyml"
+name = "polyml"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["polyml"]
+
+[defaults]
+note = "Standard ML compiler and interactive REPL"

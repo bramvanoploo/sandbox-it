@@ -1,0 +1,8 @@
+id = "font-cascadia-code-nf"
+name = "font-cascadia-code-nf"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-cascadia-code-nf"]

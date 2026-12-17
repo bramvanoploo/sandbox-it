@@ -1,0 +1,11 @@
+id = "ai-studio"
+name = "ai-studio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ai-studio"]
+
+[defaults]
+note = "Data science platform"

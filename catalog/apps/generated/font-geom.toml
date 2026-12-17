@@ -1,0 +1,11 @@
+id = "font-geom"
+name = "font-geom"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-geom"]
+
+[defaults]
+note = "Font package (geometric sans); no executable, installed into system font directory"

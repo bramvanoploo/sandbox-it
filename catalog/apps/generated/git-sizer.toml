@@ -1,0 +1,8 @@
+id = "git-sizer"
+name = "git-sizer"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-sizer"]

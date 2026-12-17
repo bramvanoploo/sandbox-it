@@ -1,0 +1,11 @@
+id = "libcpuid"
+name = "libcpuid"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libcpuid"]
+
+[defaults]
+note = "Shared C library only; no executable."

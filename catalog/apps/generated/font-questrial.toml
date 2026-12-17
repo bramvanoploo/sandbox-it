@@ -1,0 +1,12 @@
+id = "font-questrial"
+name = "font-questrial"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-questrial"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts", "/Library/Fonts"]
+note = "Font cask; installs typeface files only, no executable."

@@ -1,0 +1,12 @@
+id = "ntp"
+name = "ntp"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ntp"]
+
+[defaults]
+note = "ntpd time-sync daemon"
+extra_allow_write = ["/var/lib/ntp", "/etc/ntp.conf"]

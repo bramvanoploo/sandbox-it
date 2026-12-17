@@ -1,0 +1,11 @@
+id = "yaml-cpp"
+name = "yaml-cpp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["yaml-cpp"]
+
+[defaults]
+note = "C++ YAML library, no executable"

@@ -1,0 +1,8 @@
+id = "tnefs-enough"
+name = "tnefs-enough"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tnefs-enough"]

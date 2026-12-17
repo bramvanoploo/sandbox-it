@@ -1,0 +1,11 @@
+id = "karing"
+name = "karing"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["karing"]
+
+[defaults]
+note = "Proxy client that runs a local sing-box core"

@@ -1,0 +1,11 @@
+id = "com-orcaslicer-orcaslicer"
+name = "OrcaSlicer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.orcaslicer.OrcaSlicer"]
+
+[defaults]
+note = "3D printer slicer; needs GPU access for preview rendering"

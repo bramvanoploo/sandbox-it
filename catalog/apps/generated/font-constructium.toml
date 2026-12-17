@@ -1,0 +1,11 @@
+id = "font-constructium"
+name = "font-constructium"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-constructium"]
+
+[defaults]
+note = "Font-only cask; Unicode constructed-script typeface."

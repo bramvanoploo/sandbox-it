@@ -1,0 +1,11 @@
+id = "de-wwwtech-colormate"
+name = "ColorMate"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.wwwtech.ColorMate"]
+
+[defaults]
+note = "CSS color notation converter"

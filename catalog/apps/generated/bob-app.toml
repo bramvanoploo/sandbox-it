@@ -1,0 +1,8 @@
+id = "bob-app"
+name = "bob-app"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bob-app"]

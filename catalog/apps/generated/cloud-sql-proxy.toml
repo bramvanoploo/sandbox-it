@@ -1,0 +1,11 @@
+id = "cloud-sql-proxy"
+name = "cloud-sql-proxy"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cloud-sql-proxy"]
+
+[defaults]
+note = "Long-running local proxy; needs GCP credentials"

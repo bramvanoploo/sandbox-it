@@ -1,0 +1,8 @@
+id = "com-alliedbits-abcalcplus"
+name = "ABCalc Plus"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.alliedbits.ABCalcPlus"]

@@ -1,0 +1,8 @@
+id = "com-rioterm-rio"
+name = "Rio"
+category = "cli-tool"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.rioterm.Rio"]

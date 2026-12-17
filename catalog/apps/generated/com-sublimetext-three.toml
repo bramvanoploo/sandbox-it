@@ -1,0 +1,12 @@
+id = "com-sublimetext-three"
+name = "Sublime Text"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.sublimetext.three"]
+
+[defaults]
+extra_allow_write = ["~/.config/sublime-text"]
+note = "Text/code editor"

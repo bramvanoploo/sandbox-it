@@ -1,0 +1,8 @@
+id = "in-co-nandakumar-vara"
+name = "Vara"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["in.co.nandakumar.vara"]

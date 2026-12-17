@@ -1,0 +1,11 @@
+id = "mysql-client-9-7"
+name = "mysql-client@9.7"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mysql-client@9.7"]
+
+[defaults]
+note = "Versioned MySQL client"

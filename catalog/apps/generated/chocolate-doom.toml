@@ -1,0 +1,11 @@
+id = "chocolate-doom"
+name = "chocolate-doom"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["chocolate-doom"]
+
+[defaults]
+note = "Doom source port (game); needs writable config/save dir and WAD files"

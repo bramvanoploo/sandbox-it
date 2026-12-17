@@ -1,0 +1,11 @@
+id = "weaviate"
+name = "weaviate"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["weaviate"]
+
+[defaults]
+note = "Vector database server daemon; run with data dir for persistence."

@@ -1,0 +1,12 @@
+id = "slack-mcp-server"
+name = "slack-mcp-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["slack-mcp-server"]
+
+[defaults]
+extra_allowed_domains = ["slack.com"]
+note = "Runs as a long-lived MCP server process; needs Slack token."

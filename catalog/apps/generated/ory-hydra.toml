@@ -1,0 +1,8 @@
+id = "ory-hydra"
+name = "ory-hydra"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ory-hydra"]

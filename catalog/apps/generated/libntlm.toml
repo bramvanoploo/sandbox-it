@@ -1,0 +1,11 @@
+id = "libntlm"
+name = "libntlm"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libntlm"]
+
+[defaults]
+note = "NTLM authentication library; dependency, no user interface"

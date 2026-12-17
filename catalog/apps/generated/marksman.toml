@@ -1,0 +1,11 @@
+id = "marksman"
+name = "marksman"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["marksman"]
+
+[defaults]
+note = "LSP server for Markdown; runs as a stdio subprocess"

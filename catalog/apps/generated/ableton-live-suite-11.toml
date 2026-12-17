@@ -1,0 +1,8 @@
+id = "ableton-live-suite-11"
+name = "ableton-live-suite@11"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ableton-live-suite@11"]

@@ -1,0 +1,8 @@
+id = "p2p-kiwi"
+name = "p2p-kiwi"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["p2p-kiwi"]

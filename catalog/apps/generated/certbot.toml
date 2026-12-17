@@ -1,0 +1,13 @@
+id = "certbot"
+name = "certbot"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["certbot"]
+
+[defaults]
+extra_allow_write = ["/etc/letsencrypt"]
+extra_allowed_domains = ["acme-v02.api.letsencrypt.org", "acme-staging-v02.api.letsencrypt.org"]
+note = "Obtains/renews Let's Encrypt certificates."

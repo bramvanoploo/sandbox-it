@@ -1,0 +1,8 @@
+id = "wallpaper-wizard"
+name = "wallpaper-wizard"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["wallpaper-wizard"]

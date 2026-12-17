@@ -1,0 +1,11 @@
+id = "elfutils"
+name = "elfutils"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["elfutils"]
+
+[defaults]
+note = "readelf/strings-style ELF inspection utilities"

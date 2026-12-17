@@ -1,0 +1,8 @@
+id = "pycharm-oss"
+name = "pycharm-oss"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pycharm-oss"]

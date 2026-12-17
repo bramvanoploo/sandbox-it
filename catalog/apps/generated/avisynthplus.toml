@@ -1,0 +1,11 @@
+id = "avisynthplus"
+name = "avisynthplus"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["avisynthplus"]
+
+[defaults]
+note = "Frameserver for video processing scripts"

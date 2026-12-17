@@ -1,0 +1,11 @@
+id = "com-gitlab-jakobdev-jdreplace"
+name = "jdReplace"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.gitlab.JakobDev.jdReplace"]
+
+[defaults]
+note = "Batch file rename tool"

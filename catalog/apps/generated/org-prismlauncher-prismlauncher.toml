@@ -1,0 +1,8 @@
+id = "org-prismlauncher-prismlauncher"
+name = "Prism Launcher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.prismlauncher.PrismLauncher"]

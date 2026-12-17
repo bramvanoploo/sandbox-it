@@ -1,0 +1,11 @@
+id = "kontext"
+name = "kontext"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kontext"]
+
+[defaults]
+note = "Agent identity/credential management; may need network access to identity provider."

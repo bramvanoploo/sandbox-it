@@ -1,0 +1,8 @@
+id = "com-github-miguelmota-cointop"
+name = "Cointop"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.miguelmota.Cointop"]

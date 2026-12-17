@@ -1,0 +1,8 @@
+id = "kuto"
+name = "kuto"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kuto"]

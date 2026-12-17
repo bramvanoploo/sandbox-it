@@ -1,0 +1,11 @@
+id = "samba"
+name = "samba"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["samba"]
+
+[defaults]
+note = "SMB/CIFS daemon; needs network ports and config write access"

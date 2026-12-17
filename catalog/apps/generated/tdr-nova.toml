@@ -1,0 +1,8 @@
+id = "tdr-nova"
+name = "tdr-nova"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tdr-nova"]

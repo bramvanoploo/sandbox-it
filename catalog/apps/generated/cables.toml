@@ -1,0 +1,11 @@
+id = "cables"
+name = "cables"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cables"]
+
+[defaults]
+note = "Visual/patch-based programming environment"

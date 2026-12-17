@@ -1,0 +1,11 @@
+id = "gplcver"
+name = "gplcver"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gplcver"]
+
+[defaults]
+note = "Verilog simulator (GPL Cver 2001)"

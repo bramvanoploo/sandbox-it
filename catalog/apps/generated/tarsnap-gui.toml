@@ -1,0 +1,11 @@
+id = "tarsnap-gui"
+name = "tarsnap-gui"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tarsnap-gui"]
+
+[defaults]
+note = "GUI front-end for the tarsnap CLI"

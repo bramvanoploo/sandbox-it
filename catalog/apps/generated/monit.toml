@@ -1,0 +1,11 @@
+id = "monit"
+name = "monit"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["monit"]
+
+[defaults]
+note = "Daemon monitoring processes and resources"

@@ -1,0 +1,8 @@
+id = "pulumi"
+name = "pulumi"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pulumi"]

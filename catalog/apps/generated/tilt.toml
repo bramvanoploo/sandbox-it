@@ -1,0 +1,11 @@
+id = "tilt"
+name = "tilt"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tilt"]
+
+[defaults]
+note = "Long-running local daemon; needs Kubernetes context"

@@ -1,0 +1,8 @@
+id = "abi3audit"
+name = "abi3audit"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["abi3audit"]

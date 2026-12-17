@@ -1,0 +1,11 @@
+id = "speex"
+name = "speex"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["speex"]
+
+[defaults]
+note = "Speech codec library; ships speexenc/speexdec helpers."

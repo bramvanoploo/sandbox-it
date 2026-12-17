@@ -1,0 +1,11 @@
+id = "syncovery"
+name = "syncovery"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["syncovery"]
+
+[defaults]
+note = "File sync/backup with scheduled jobs"

@@ -1,0 +1,12 @@
+id = "dissent"
+name = "dissent"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dissent"]
+
+[defaults]
+extra_allowed_domains = ["discord.com", "discord.gg", "discordapp.com", "discordmedia.net"]
+note = "GTK4 Discord client"

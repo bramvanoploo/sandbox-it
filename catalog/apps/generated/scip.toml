@@ -1,0 +1,11 @@
+id = "scip"
+name = "scip"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["scip"]
+
+[defaults]
+note = "MIP/MINLP solver library"

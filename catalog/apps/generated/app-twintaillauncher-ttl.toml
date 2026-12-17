@@ -1,0 +1,11 @@
+id = "app-twintaillauncher-ttl"
+name = "Twintail Launcher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.twintaillauncher.ttl"]
+
+[defaults]
+note = "Launcher for visual novel/anime games"

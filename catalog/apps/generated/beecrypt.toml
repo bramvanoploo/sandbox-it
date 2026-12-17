@@ -1,0 +1,11 @@
+id = "beecrypt"
+name = "beecrypt"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["beecrypt"]
+
+[defaults]
+note = "C/C++ crypto library; no user-facing binary."

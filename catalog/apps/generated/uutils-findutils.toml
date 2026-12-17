@@ -1,0 +1,8 @@
+id = "uutils-findutils"
+name = "uutils-findutils"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["uutils-findutils"]

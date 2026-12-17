@@ -1,0 +1,11 @@
+id = "rstudio-daily"
+name = "rstudio@daily"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["rstudio@daily"]
+
+[defaults]
+note = "Daily build channel of RStudio"

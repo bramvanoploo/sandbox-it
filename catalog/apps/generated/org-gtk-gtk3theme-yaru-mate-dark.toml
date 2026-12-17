@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-yaru-mate-dark"
+name = "Yaru-MATE-dark GTK theme"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Yaru-MATE-dark"]
+
+[defaults]
+note = "GTK theme extension; no standalone executable"

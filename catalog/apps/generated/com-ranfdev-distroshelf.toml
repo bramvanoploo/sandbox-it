@@ -1,0 +1,11 @@
+id = "com-ranfdev-distroshelf"
+name = "DistroShelf"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.ranfdev.DistroShelf"]
+
+[defaults]
+note = "Front-end for Distrobox; requires podman/docker on host"

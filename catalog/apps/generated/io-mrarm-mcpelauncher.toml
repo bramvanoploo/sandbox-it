@@ -1,0 +1,11 @@
+id = "io-mrarm-mcpelauncher"
+name = "Minecraft Bedrock Launcher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.mrarm.mcpelauncher"]
+
+[defaults]
+note = "Game launcher; requires user-supplied Minecraft Bedrock files."

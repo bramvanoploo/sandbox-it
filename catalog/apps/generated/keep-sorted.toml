@@ -1,0 +1,8 @@
+id = "keep-sorted"
+name = "keep-sorted"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["keep-sorted"]

@@ -1,0 +1,11 @@
+id = "landrop"
+name = "landrop"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["landrop"]
+
+[defaults]
+note = "LAN file sharing; needs local network access"

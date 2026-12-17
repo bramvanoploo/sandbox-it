@@ -1,0 +1,11 @@
+id = "pydantic"
+name = "pydantic"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pydantic"]
+
+[defaults]
+note = "Data validation library"

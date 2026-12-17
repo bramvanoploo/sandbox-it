@@ -1,0 +1,8 @@
+id = "net-blumia-pineapple-steam-recording-exporter"
+name = "Pineapple Steam Recording Exporter"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.blumia.pineapple-steam-recording-exporter"]

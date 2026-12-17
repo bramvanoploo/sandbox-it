@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-lv2plugins-kapitonovpluginspack"
+name = "KapitonovPluginsPack"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Lv2Plugins.KapitonovPluginsPack"]
+
+[defaults]
+note = "LV2 plugin bundle; loaded by a DAW host"

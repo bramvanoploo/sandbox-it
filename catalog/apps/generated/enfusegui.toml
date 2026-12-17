@@ -1,0 +1,11 @@
+id = "enfusegui"
+name = "enfusegui"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["enfusegui"]
+
+[defaults]
+note = "HDR image creation tool"

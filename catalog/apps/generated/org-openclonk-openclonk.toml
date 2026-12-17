@@ -1,0 +1,11 @@
+id = "org-openclonk-openclonk"
+name = "OpenClonk"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.openclonk.OpenClonk"]
+
+[defaults]
+note = "Multiplayer action game"

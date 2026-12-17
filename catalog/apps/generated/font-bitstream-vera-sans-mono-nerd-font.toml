@@ -1,0 +1,11 @@
+id = "font-bitstream-vera-sans-mono-nerd-font"
+name = "font-bitstream-vera-sans-mono-nerd-font"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-bitstream-vera-sans-mono-nerd-font"]
+
+[defaults]
+note = "Patched Nerd Font; font-only cask"

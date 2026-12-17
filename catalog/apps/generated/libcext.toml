@@ -1,0 +1,11 @@
+id = "libcext"
+name = "libcext"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libcext"]
+
+[defaults]
+note = "C utility library for CPL; no standalone executable"

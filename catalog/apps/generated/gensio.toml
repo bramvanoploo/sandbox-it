@@ -1,0 +1,11 @@
+id = "gensio"
+name = "gensio"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gensio"]
+
+[defaults]
+note = "Stream I/O library; no standalone GUI, used as a dependency."

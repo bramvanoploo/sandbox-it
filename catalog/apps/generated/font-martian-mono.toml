@@ -1,0 +1,11 @@
+id = "font-martian-mono"
+name = "font-martian-mono"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-martian-mono"]
+
+[defaults]
+note = "Monospaced font files installed to system font directory"

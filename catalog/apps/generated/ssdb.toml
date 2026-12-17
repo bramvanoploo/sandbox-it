@@ -1,0 +1,11 @@
+id = "ssdb"
+name = "ssdb"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ssdb"]
+
+[defaults]
+note = "Runs as ssdb-server daemon on port 8888."

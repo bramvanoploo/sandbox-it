@@ -1,0 +1,11 @@
+id = "klayout"
+name = "klayout"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["klayout"]
+
+[defaults]
+note = "IC layout viewer/editor; writes layout files in working_dir"

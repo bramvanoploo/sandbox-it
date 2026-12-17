@@ -1,0 +1,11 @@
+id = "oxker"
+name = "oxker"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["oxker"]
+
+[defaults]
+note = "TUI docker container manager; needs access to the docker socket."

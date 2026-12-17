@@ -1,0 +1,11 @@
+id = "alexjs"
+name = "alexjs"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["alexjs"]
+
+[defaults]
+note = "Style linter run over markdown/text files"

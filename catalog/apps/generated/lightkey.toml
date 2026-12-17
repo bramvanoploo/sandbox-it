@@ -1,0 +1,11 @@
+id = "lightkey"
+name = "lightkey"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["lightkey"]
+
+[defaults]
+note = "DMX lighting control for stage/show hardware"

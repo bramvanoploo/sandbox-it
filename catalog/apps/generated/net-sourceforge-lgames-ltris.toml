@@ -1,0 +1,11 @@
+id = "net-sourceforge-lgames-ltris"
+name = "LTris2"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sourceforge.lgames.LTris"]
+
+[defaults]
+note = "Tetris clone with local multiplayer"

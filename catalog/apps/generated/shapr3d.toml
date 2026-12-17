@@ -1,0 +1,11 @@
+id = "shapr3d"
+name = "shapr3d"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["shapr3d"]
+
+[defaults]
+note = "3D CAD modeling"

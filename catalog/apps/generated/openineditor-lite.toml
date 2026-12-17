@@ -1,0 +1,8 @@
+id = "openineditor-lite"
+name = "openineditor-lite"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["openineditor-lite"]

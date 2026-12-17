@@ -1,0 +1,11 @@
+id = "avrdude"
+name = "avrdude"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["avrdude"]
+
+[defaults]
+note = "Needs USB access to AVR programmer hardware"

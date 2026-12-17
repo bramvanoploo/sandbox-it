@@ -1,0 +1,11 @@
+id = "io-github-jacalz-hegelmote"
+name = "Hegelmote"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.jacalz.hegelmote"]
+
+[defaults]
+note = "Remote control for Hegel amp over local network"

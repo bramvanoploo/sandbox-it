@@ -1,0 +1,11 @@
+id = "mono-mdk"
+name = "mono-mdk"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mono-mdk"]
+
+[defaults]
+note = "Mono/.NET runtime framework, not a standalone app"

@@ -1,0 +1,11 @@
+id = "libotr"
+name = "libotr"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libotr"]
+
+[defaults]
+note = "OTR encryption library linked by chat clients"

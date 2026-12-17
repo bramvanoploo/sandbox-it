@@ -1,0 +1,11 @@
+id = "webviewscreensaver"
+name = "webviewscreensaver"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["webviewscreensaver"]
+
+[defaults]
+note = "Screen saver module rendering web pages"

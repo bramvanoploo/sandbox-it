@@ -1,0 +1,11 @@
+id = "mailtrap-local"
+name = "mailtrap-local"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mailtrap-local"]
+
+[defaults]
+note = "Local SMTP sandbox with web UI and JSON API"

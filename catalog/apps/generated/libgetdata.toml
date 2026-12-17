@@ -1,0 +1,11 @@
+id = "libgetdata"
+name = "libgetdata"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libgetdata"]
+
+[defaults]
+note = "Dirfile Standards library, no GUI"

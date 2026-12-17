@@ -1,0 +1,11 @@
+id = "com-beakerbrowser-beaker"
+name = "Beaker"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.beakerbrowser.Beaker"]
+
+[defaults]
+note = "Peer-to-peer dat:// browser"

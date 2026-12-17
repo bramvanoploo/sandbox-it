@@ -1,0 +1,8 @@
+id = "srecord"
+name = "srecord"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["srecord"]

@@ -1,0 +1,8 @@
+id = "applepi-baker"
+name = "applepi-baker"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["applepi-baker"]

@@ -1,0 +1,11 @@
+id = "zls"
+name = "zls"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zls"]
+
+[defaults]
+note = "Zig language server (LSP) started by editor"

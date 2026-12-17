@@ -1,0 +1,11 @@
+id = "terragrunt"
+name = "terragrunt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["terragrunt"]
+
+[defaults]
+note = "Wrapper around terraform; requires terraform binary."

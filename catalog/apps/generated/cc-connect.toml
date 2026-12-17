@@ -1,0 +1,11 @@
+id = "cc-connect"
+name = "cc-connect"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cc-connect"]
+
+[defaults]
+note = "Long-running bridge between local coding agents and messaging platforms."

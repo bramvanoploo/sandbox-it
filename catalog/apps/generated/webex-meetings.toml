@@ -1,0 +1,8 @@
+id = "webex-meetings"
+name = "webex-meetings"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["webex-meetings"]

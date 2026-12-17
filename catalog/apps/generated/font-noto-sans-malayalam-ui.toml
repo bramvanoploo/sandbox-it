@@ -1,0 +1,11 @@
+id = "font-noto-sans-malayalam-ui"
+name = "font-noto-sans-malayalam-ui"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-malayalam-ui"]
+
+[defaults]
+note = "Font package; no executable, installs typeface files"

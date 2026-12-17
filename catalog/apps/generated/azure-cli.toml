@@ -1,0 +1,12 @@
+id = "azure-cli"
+name = "azure-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["azure-cli"]
+
+[defaults]
+extra_allow_write = ["~/.azure"]
+note = "Azure CLI; stores subscriptions and auth tokens locally."

@@ -1,0 +1,11 @@
+id = "fetchmail"
+name = "fetchmail"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fetchmail"]
+
+[defaults]
+note = "Mail retrieval client; supports daemon mode with polling interval."

@@ -1,0 +1,11 @@
+id = "apache-arrow-adbc-glib"
+name = "apache-arrow-adbc-glib"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["apache-arrow-adbc-glib"]
+
+[defaults]
+note = "GLib bindings for ADBC; library only"

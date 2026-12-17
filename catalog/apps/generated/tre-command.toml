@@ -1,0 +1,8 @@
+id = "tre-command"
+name = "tre-command"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tre-command"]

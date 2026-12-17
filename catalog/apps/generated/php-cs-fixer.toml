@@ -1,0 +1,8 @@
+id = "php-cs-fixer"
+name = "php-cs-fixer"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["php-cs-fixer"]

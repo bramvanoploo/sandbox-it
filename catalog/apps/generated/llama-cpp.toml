@@ -1,0 +1,11 @@
+id = "llama-cpp"
+name = "llama.cpp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["llama.cpp"]
+
+[defaults]
+note = "Local LLM inference; may need model files and extra write access"

@@ -1,0 +1,11 @@
+id = "safe-rm"
+name = "safe-rm"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["safe-rm"]
+
+[defaults]
+note = "Configure exclusion list before use."

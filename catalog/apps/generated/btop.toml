@@ -1,0 +1,8 @@
+id = "btop"
+name = "btop"
+category = "system-utility"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["btop"]

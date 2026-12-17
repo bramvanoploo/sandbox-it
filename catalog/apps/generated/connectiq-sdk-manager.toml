@@ -1,0 +1,11 @@
+id = "connectiq-sdk-manager"
+name = "connectiq-sdk-manager"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["connectiq-sdk-manager"]
+
+[defaults]
+note = "Downloads and manages Connect IQ SDKs/device definitions"

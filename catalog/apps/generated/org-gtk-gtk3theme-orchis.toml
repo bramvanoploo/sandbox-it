@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-orchis"
+name = "Orchis Gtk Theme"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Orchis"]
+
+[defaults]
+note = "GTK/GNOME theme package, no runtime needs"

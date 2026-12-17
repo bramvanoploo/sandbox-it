@@ -1,0 +1,11 @@
+id = "apache-flink-1"
+name = "apache-flink@1"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["apache-flink@1"]
+
+[defaults]
+note = "Flink cluster/job manager runs as long-lived service; flink CLI for job submission."

@@ -1,0 +1,8 @@
+id = "license-eye"
+name = "license-eye"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["license-eye"]

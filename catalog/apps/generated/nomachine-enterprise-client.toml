@@ -1,0 +1,8 @@
+id = "nomachine-enterprise-client"
+name = "nomachine-enterprise-client"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["nomachine-enterprise-client"]

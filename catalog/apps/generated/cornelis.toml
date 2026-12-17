@@ -1,0 +1,11 @@
+id = "cornelis"
+name = "cornelis"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cornelis"]
+
+[defaults]
+note = "Neovim plugin for Agda; invoked via editor."

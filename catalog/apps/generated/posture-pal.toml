@@ -1,0 +1,11 @@
+id = "posture-pal"
+name = "posture-pal"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["posture-pal"]
+
+[defaults]
+note = "Menu bar posture reminder"

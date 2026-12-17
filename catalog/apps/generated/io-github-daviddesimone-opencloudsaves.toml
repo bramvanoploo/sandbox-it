@@ -1,0 +1,12 @@
+id = "io-github-daviddesimone-opencloudsaves"
+name = "Open Cloud Save"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.daviddesimone.opencloudsaves"]
+
+[defaults]
+extra_allow_write = ["~/.config", "~/Games"]
+note = "Syncs save files across devices."

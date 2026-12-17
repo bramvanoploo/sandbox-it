@@ -1,0 +1,8 @@
+id = "brave-origin-nightly"
+name = "brave-origin@nightly"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["brave-origin@nightly"]

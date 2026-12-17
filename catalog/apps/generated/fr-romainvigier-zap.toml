@@ -1,0 +1,11 @@
+id = "fr-romainvigier-zap"
+name = "zap"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["fr.romainvigier.zap"]
+
+[defaults]
+note = "No summary provided; purpose unverified"

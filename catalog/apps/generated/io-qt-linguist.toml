@@ -1,0 +1,8 @@
+id = "io-qt-linguist"
+name = "Qt Linguist"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.qt.Linguist"]

@@ -1,0 +1,11 @@
+id = "org-tuxfamily-xmoto"
+name = "X-Moto"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.tuxfamily.XMoto"]
+
+[defaults]
+note = "2D motocross platform game."

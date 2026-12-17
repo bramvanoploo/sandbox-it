@@ -1,0 +1,11 @@
+id = "curlftpfs"
+name = "curlftpfs"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["curlftpfs"]
+
+[defaults]
+note = "FUSE mount of FTP hosts"

@@ -1,0 +1,11 @@
+id = "com-github-wwmm-pulseeffects"
+name = "PulseEffects"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.wwmm.pulseeffects"]
+
+[defaults]
+note = "PulseAudio/LADSPA effect chain processor"

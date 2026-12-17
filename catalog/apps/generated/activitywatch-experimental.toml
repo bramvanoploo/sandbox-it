@@ -1,0 +1,11 @@
+id = "activitywatch-experimental"
+name = "activitywatch@experimental"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["activitywatch@experimental"]
+
+[defaults]
+note = "Experimental build of ActivityWatch time tracker"

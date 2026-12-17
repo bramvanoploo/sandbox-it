@@ -1,0 +1,11 @@
+id = "org-openmsx-openmsx"
+name = "openMSX"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.openmsx.openMSX"]
+
+[defaults]
+note = "MSX emulator; needs writable disk/tape image dir"

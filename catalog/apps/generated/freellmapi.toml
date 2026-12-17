@@ -1,0 +1,11 @@
+id = "freellmapi"
+name = "freellmapi"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["freellmapi"]
+
+[defaults]
+note = "Local OpenAI-compatible LLM router daemon"

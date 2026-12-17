@@ -1,0 +1,11 @@
+id = "ipbt"
+name = "ipbt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ipbt"]
+
+[defaults]
+note = "Records terminal session output to a file."

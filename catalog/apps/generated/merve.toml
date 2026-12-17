@@ -1,0 +1,11 @@
+id = "merve"
+name = "merve"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["merve"]
+
+[defaults]
+note = "C++ lexer library, no user interface"

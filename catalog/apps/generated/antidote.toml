@@ -1,0 +1,11 @@
+id = "antidote"
+name = "antidote"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["antidote"]
+
+[defaults]
+note = "zsh plugin manager; CLI wrapper around zplug"

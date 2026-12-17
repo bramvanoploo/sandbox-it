@@ -1,0 +1,11 @@
+id = "confd"
+name = "confd"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["confd"]
+
+[defaults]
+note = "Template-based config rendering; may watch backends."

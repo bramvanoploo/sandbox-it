@@ -1,0 +1,11 @@
+id = "td-agent"
+name = "td-agent"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["td-agent"]
+
+[defaults]
+note = "Fluentd daemon; runs as background service, config in /etc/td-agent"

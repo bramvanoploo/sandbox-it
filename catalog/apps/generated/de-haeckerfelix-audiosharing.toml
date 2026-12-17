@@ -1,0 +1,8 @@
+id = "de-haeckerfelix-audiosharing"
+name = "Audio Sharing"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.haeckerfelix.AudioSharing"]

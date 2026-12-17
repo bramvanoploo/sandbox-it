@@ -1,0 +1,12 @@
+id = "com-github-bcedu-vgrive"
+name = "vgrive"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.bcedu.vgrive"]
+
+[defaults]
+extra_allowed_domains = ["drive.google.com"]
+note = "Google Drive sync client; needs write access to sync folder"

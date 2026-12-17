@@ -1,0 +1,11 @@
+id = "com-st-stm32cubeide"
+name = "STM32CubeIDE"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.st.STM32CubeIDE"]
+
+[defaults]
+note = "Embedded IDE; may need USB/serial access for flashing"

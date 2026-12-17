@@ -1,0 +1,8 @@
+id = "whodb-cli"
+name = "whodb-cli"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["whodb-cli"]

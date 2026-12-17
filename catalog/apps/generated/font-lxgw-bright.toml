@@ -1,0 +1,11 @@
+id = "font-lxgw-bright"
+name = "font-lxgw-bright"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-lxgw-bright"]
+
+[defaults]
+note = "Font cask: installs typeface files only, no executable"

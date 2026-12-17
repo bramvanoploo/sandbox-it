@@ -1,0 +1,11 @@
+id = "psqlodbc"
+name = "psqlodbc"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["psqlodbc"]
+
+[defaults]
+note = "Shared-library ODBC driver, not a standalone program"

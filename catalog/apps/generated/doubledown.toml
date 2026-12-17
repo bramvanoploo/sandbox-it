@@ -1,0 +1,8 @@
+id = "doubledown"
+name = "doubledown"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["doubledown"]

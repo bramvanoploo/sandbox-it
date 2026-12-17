@@ -1,0 +1,11 @@
+id = "jsoncpp"
+name = "jsoncpp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jsoncpp"]
+
+[defaults]
+note = "JSON library, no interactive UI"

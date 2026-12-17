@@ -1,0 +1,11 @@
+id = "chemdoodle"
+name = "chemdoodle"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["chemdoodle"]
+
+[defaults]
+note = "Java-based 2D chemical drawing app"

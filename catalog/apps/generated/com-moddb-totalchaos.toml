@@ -1,0 +1,11 @@
+id = "com-moddb-totalchaos"
+name = "Total Chaos"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.moddb.TotalChaos"]
+
+[defaults]
+note = "Game; no game category available"

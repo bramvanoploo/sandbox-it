@@ -1,0 +1,11 @@
+id = "ktoblzcheck"
+name = "ktoblzcheck"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ktoblzcheck"]
+
+[defaults]
+note = "Bank-code validation library; no standalone executable"

@@ -1,0 +1,12 @@
+id = "font-noto-nastaliq-urdu"
+name = "font-noto-nastaliq-urdu"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-nastaliq-urdu"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts", "/Library/Fonts"]
+note = "Urdu Nastaliq typeface cask; no executable."

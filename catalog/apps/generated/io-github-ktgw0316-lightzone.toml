@@ -1,0 +1,8 @@
+id = "io-github-ktgw0316-lightzone"
+name = "LightZone"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.ktgw0316.LightZone"]

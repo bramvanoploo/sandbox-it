@@ -1,0 +1,8 @@
+id = "page-codeberg-zynequ-pingveno"
+name = "Pingveno"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.zynequ.Pingveno"]

@@ -1,0 +1,11 @@
+id = "asciidoctorj"
+name = "asciidoctorj"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["asciidoctorj"]
+
+[defaults]
+note = "Java library/bindings, not a standalone app"

@@ -1,0 +1,11 @@
+id = "youtube-to-mp3"
+name = "youtube-to-mp3"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["youtube-to-mp3"]
+
+[defaults]
+extra_allowed_domains = ["youtube.com"]

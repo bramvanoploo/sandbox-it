@@ -1,0 +1,8 @@
+id = "ktlint"
+name = "ktlint"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ktlint"]

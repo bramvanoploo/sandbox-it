@@ -1,0 +1,11 @@
+id = "libxmp-lite"
+name = "libxmp-lite"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxmp-lite"]
+
+[defaults]
+note = "Reduced module music playback library"

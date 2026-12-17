@@ -1,0 +1,11 @@
+id = "openal-soft"
+name = "openal-soft"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openal-soft"]
+
+[defaults]
+note = "OpenAL 3D audio library"

@@ -1,0 +1,11 @@
+id = "libdap"
+name = "libdap"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libdap"]
+
+[defaults]
+note = "C library for scientific data access/networking; no standalone UI."

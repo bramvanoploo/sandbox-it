@@ -1,0 +1,11 @@
+id = "gpg-suite-no-mail"
+name = "gpg-suite-no-mail"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gpg-suite-no-mail"]
+
+[defaults]
+extra_allow_write = ["~/.gnupg"]

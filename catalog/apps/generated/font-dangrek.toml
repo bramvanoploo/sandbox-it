@@ -1,0 +1,11 @@
+id = "font-dangrek"
+name = "font-dangrek"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-dangrek"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable."

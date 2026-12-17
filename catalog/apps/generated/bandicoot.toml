@@ -1,0 +1,11 @@
+id = "bandicoot"
+name = "bandicoot"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bandicoot"]
+
+[defaults]
+note = "C++ GPU linear algebra library; no interactive interface"

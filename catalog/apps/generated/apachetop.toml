@@ -1,0 +1,11 @@
+id = "apachetop"
+name = "apachetop"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["apachetop"]
+
+[defaults]
+note = "ncurses top-like Apache log viewer."

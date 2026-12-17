@@ -1,0 +1,12 @@
+id = "lakekeeper"
+name = "lakekeeper"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lakekeeper"]
+
+[defaults]
+note = "Iceberg REST catalog server daemon"
+extra_allow_write = ["./lakekeeper-data"]

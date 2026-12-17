@@ -1,0 +1,11 @@
+id = "zug"
+name = "zug"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zug"]
+
+[defaults]
+note = "Header-only C++ transducer library; no executable"

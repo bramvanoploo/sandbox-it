@@ -1,0 +1,11 @@
+id = "nifi-registry"
+name = "nifi-registry"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["nifi-registry"]
+
+[defaults]
+note = "Daemon with web UI (default port 18080) for NiFi shared resources."

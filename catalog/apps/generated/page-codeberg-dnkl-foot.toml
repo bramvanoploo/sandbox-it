@@ -1,0 +1,11 @@
+id = "page-codeberg-dnkl-foot"
+name = "foot"
+category = "cli-tool"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.dnkl.foot"]
+
+[defaults]
+note = "Wayland terminal emulator hosting shell/CLI work"

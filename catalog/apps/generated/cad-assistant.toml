@@ -1,0 +1,8 @@
+id = "cad-assistant"
+name = "cad-assistant"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cad-assistant"]

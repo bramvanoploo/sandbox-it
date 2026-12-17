@@ -1,0 +1,11 @@
+id = "avfs"
+name = "avfs"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["avfs"]
+
+[defaults]
+note = "mount helper avfsd; needs FUSE"

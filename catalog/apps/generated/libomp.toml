@@ -1,0 +1,11 @@
+id = "libomp"
+name = "libomp"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libomp"]
+
+[defaults]
+note = "OpenMP runtime library, no executable entrypoint"

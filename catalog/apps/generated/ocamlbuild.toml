@@ -1,0 +1,12 @@
+id = "ocamlbuild"
+name = "ocamlbuild"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ocamlbuild"]
+
+[defaults]
+working_dir = "/tmp"
+note = "Build tool writes _build/ in project dir"

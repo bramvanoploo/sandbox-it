@@ -1,0 +1,11 @@
+id = "purr"
+name = "purr"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["purr"]
+
+[defaults]
+note = "Needs adb and a connected device"

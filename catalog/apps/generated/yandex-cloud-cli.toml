@@ -1,0 +1,8 @@
+id = "yandex-cloud-cli"
+name = "yandex-cloud-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["yandex-cloud-cli"]

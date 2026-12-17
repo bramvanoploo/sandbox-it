@@ -1,0 +1,8 @@
+id = "font-playwrite-de-sas"
+name = "font-playwrite-de-sas"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-de-sas"]

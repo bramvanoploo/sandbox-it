@@ -1,0 +1,11 @@
+id = "vapoursynth-vszip"
+name = "vapoursynth-vszip"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vapoursynth-vszip"]
+
+[defaults]
+note = "VapourSynth plugin"

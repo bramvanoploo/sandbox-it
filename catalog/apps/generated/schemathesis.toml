@@ -1,0 +1,11 @@
+id = "schemathesis"
+name = "schemathesis"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["schemathesis"]
+
+[defaults]
+note = "Property-based API testing from OpenAPI specs"

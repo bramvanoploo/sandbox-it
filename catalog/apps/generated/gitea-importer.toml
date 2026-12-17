@@ -1,0 +1,11 @@
+id = "gitea-importer"
+name = "gitea-importer"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gitea-importer"]
+
+[defaults]
+extra_allowed_domains = ["github.com", "gitlab.com", "gitea.com"]

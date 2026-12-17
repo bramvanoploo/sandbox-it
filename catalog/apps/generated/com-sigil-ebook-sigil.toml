@@ -1,0 +1,11 @@
+id = "com-sigil-ebook-sigil"
+name = "Sigil"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.sigil_ebook.Sigil"]
+
+[defaults]
+extra_allow_write = ["~/Documents"]

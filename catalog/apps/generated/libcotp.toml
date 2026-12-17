@@ -1,0 +1,11 @@
+id = "libcotp"
+name = "libcotp"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libcotp"]
+
+[defaults]
+note = "TOTP/HOTP generation library"

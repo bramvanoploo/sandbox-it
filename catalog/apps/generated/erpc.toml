@@ -1,0 +1,11 @@
+id = "erpc"
+name = "erpc"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["erpc"]
+
+[defaults]
+note = "Long-running RPC proxy daemon"

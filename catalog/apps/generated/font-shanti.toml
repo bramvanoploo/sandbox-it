@@ -1,0 +1,11 @@
+id = "font-shanti"
+name = "font-shanti"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-shanti"]
+
+[defaults]
+note = "Font cask; installs typeface files system-wide"

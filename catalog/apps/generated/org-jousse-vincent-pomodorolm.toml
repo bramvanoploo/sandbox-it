@@ -1,0 +1,11 @@
+id = "org-jousse-vincent-pomodorolm"
+name = "Concentré"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.jousse.vincent.Pomodorolm"]
+
+[defaults]
+note = "Pomodoro focus timer with work/break rounds."

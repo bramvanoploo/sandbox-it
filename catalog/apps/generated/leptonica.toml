@@ -1,0 +1,11 @@
+id = "leptonica"
+name = "leptonica"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["leptonica"]
+
+[defaults]
+note = "Image processing library, no standalone GUI"

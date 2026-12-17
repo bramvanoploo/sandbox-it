@@ -1,0 +1,11 @@
+id = "metalang99"
+name = "metalang99"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["metalang99"]
+
+[defaults]
+note = "Header-only metaprogramming library"

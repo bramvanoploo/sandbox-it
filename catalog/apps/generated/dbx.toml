@@ -1,0 +1,11 @@
+id = "dbx"
+name = "dbx"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dbx"]
+
+[defaults]
+note = "Summary is ambiguous; treated as CLI database tool."

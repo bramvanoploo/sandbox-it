@@ -1,0 +1,11 @@
+id = "onedrive"
+name = "onedrive"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["onedrive"]
+
+[defaults]
+note = "Cloud sync agent runs continuously"

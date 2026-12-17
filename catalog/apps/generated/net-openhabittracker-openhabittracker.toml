@@ -1,0 +1,8 @@
+id = "net-openhabittracker-openhabittracker"
+name = "OpenHabitTracker"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.openhabittracker.OpenHabitTracker"]

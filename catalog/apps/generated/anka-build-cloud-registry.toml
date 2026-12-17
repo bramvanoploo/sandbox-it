@@ -1,0 +1,11 @@
+id = "anka-build-cloud-registry"
+name = "anka-build-cloud-registry"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["anka-build-cloud-registry"]
+
+[defaults]
+note = "VM registry service exposing an API"

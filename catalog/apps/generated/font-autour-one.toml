@@ -1,0 +1,11 @@
+id = "font-autour-one"
+name = "font-autour-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-autour-one"]
+
+[defaults]
+note = "Font cask; handwritten display typeface."

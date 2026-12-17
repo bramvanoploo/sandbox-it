@@ -1,0 +1,11 @@
+id = "packetbeat"
+name = "packetbeat"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["packetbeat"]
+
+[defaults]
+note = "Network packet shipper daemon; requires elevated capture privileges."

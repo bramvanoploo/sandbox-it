@@ -1,0 +1,11 @@
+id = "hypre"
+name = "hypre"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hypre"]
+
+[defaults]
+note = "Parallel multigrid library; ships test binaries only."

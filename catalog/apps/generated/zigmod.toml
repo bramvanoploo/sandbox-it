@@ -1,0 +1,12 @@
+id = "zigmod"
+name = "zigmod"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zigmod"]
+
+[defaults]
+note = "Zig package manager; fetches remote dependencies."
+extra_allowed_domains = ["github.com"]

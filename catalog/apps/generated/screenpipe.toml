@@ -1,0 +1,11 @@
+id = "screenpipe"
+name = "screenpipe"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["screenpipe"]
+
+[defaults]
+note = "Runs as a local capture daemon; needs screen/audio recording access"

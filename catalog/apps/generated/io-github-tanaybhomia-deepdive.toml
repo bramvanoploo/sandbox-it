@@ -1,0 +1,11 @@
+id = "io-github-tanaybhomia-deepdive"
+name = "Deep Dive"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.tanaybhomia.DeepDive"]
+
+[defaults]
+note = "Focus/usage limiter"

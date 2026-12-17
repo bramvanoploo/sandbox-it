@@ -1,0 +1,12 @@
+id = "gallery-dl"
+name = "gallery-dl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gallery-dl"]
+
+[defaults]
+extra_allowed_domains = ["imgur.com", "pixiv.net", "deviantart.com", "twitter.com", "x.com", "flickr.com", "reddit.com", "instagram.com"]
+note = "Downloads image galleries from hosting sites"

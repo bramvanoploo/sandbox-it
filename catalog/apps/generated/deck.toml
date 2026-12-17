@@ -1,0 +1,12 @@
+id = "deck"
+name = "deck"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["deck"]
+
+[defaults]
+extra_allowed_domains = ["accounts.google.com", "www.googleapis.com"]
+note = "Requires Google account auth for Slides API"

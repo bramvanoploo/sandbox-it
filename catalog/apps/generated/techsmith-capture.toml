@@ -1,0 +1,11 @@
+id = "techsmith-capture"
+name = "techsmith-capture"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["techsmith-capture"]
+
+[defaults]
+note = "Screen/screencast capture"

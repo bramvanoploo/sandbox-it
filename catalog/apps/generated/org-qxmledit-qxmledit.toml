@@ -1,0 +1,11 @@
+id = "org-qxmledit-qxmledit"
+name = "QXmlEdit"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.qxmledit.QXmlEdit"]
+
+[defaults]
+note = "XML editor/viewer"

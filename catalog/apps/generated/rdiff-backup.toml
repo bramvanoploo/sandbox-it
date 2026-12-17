@@ -1,0 +1,11 @@
+id = "rdiff-backup"
+name = "rdiff-backup"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rdiff-backup"]
+
+[defaults]
+note = "Needs read/write access to source and destination backup paths."

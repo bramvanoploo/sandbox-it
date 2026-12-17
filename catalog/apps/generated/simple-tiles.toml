@@ -1,0 +1,11 @@
+id = "simple-tiles"
+name = "simple-tiles"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["simple-tiles"]
+
+[defaults]
+note = "Tile image generation library; no interactive binary."

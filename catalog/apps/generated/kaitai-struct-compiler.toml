@@ -1,0 +1,11 @@
+id = "kaitai-struct-compiler"
+name = "kaitai-struct-compiler"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kaitai-struct-compiler"]
+
+[defaults]
+note = "Generates parsers; output targets may need Java/Python toolchains."

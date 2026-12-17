@@ -1,0 +1,8 @@
+id = "touchosc-bridge"
+name = "touchosc-bridge"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["touchosc-bridge"]

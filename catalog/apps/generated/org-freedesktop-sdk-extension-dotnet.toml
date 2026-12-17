@@ -1,0 +1,11 @@
+id = "org-freedesktop-sdk-extension-dotnet"
+name = ".NET Core SDK extension"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.dotnet"]
+
+[defaults]
+note = "SDK/runtime extension, invoked via dotnet CLI"

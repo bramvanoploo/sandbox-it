@@ -1,0 +1,11 @@
+id = "rustypaste"
+name = "rustypaste"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rustypaste"]
+
+[defaults]
+note = "HTTP file-upload/pastebin daemon; bind address and data dir set via config file"

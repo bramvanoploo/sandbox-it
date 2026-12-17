@@ -1,0 +1,11 @@
+id = "font-workbench"
+name = "font-workbench"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-workbench"]
+
+[defaults]
+note = "Font cask; monospaced pixel font for terminals/editors."

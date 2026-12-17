@@ -1,0 +1,11 @@
+id = "font-zeyada"
+name = "font-zeyada"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-zeyada"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable."

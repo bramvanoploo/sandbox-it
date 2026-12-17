@@ -1,0 +1,12 @@
+id = "font-noto-color-emoji-compat-test"
+name = "font-noto-color-emoji-compat-test"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-color-emoji-compat-test"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts", "/Library/Fonts"]
+note = "Test build of colour emoji font; no executable."

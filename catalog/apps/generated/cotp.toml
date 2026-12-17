@@ -1,0 +1,8 @@
+id = "cotp"
+name = "cotp"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["cotp"]

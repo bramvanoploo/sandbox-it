@@ -1,0 +1,12 @@
+id = "ai-loomfy-loomfy"
+name = "Loomfy"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ai.loomfy.Loomfy"]
+
+[defaults]
+note = "Local AI meeting transcription"
+extra_allow_write = ["~/.local/share/loomfy"]

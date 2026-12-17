@@ -1,0 +1,11 @@
+id = "activitywatch-beta"
+name = "activitywatch@beta"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["activitywatch@beta"]
+
+[defaults]
+note = "Beta build of ActivityWatch time tracker"

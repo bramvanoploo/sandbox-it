@@ -1,0 +1,11 @@
+id = "cassandra"
+name = "cassandra"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cassandra"]
+
+[defaults]
+note = "Runs as a long-lived database daemon; needs writable data dir."

@@ -1,0 +1,11 @@
+id = "font-genyogothic"
+name = "font-genyogothic"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-genyogothic"]
+
+[defaults]
+note = "Font package (East Asian Gothic typeface); no executable, installed into system font directory"

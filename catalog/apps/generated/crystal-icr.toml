@@ -1,0 +1,11 @@
+id = "crystal-icr"
+name = "crystal-icr"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["crystal-icr"]
+
+[defaults]
+note = "Interactive REPL"

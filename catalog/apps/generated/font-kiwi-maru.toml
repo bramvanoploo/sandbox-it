@@ -1,0 +1,11 @@
+id = "font-kiwi-maru"
+name = "font-kiwi-maru"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-kiwi-maru"]
+
+[defaults]
+note = "Font files only; installed to ~/Library/Fonts"

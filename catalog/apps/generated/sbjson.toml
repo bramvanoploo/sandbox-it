@@ -1,0 +1,8 @@
+id = "sbjson"
+name = "sbjson"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sbjson"]

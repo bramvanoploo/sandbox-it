@@ -1,0 +1,11 @@
+id = "libigloo"
+name = "libigloo"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libigloo"]
+
+[defaults]
+note = "Icecast support framework; dependency only"

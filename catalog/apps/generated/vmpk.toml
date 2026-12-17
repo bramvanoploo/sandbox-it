@@ -1,0 +1,8 @@
+id = "vmpk"
+name = "vmpk"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vmpk"]

@@ -1,0 +1,8 @@
+id = "jython"
+name = "jython"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jython"]

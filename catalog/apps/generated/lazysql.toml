@@ -1,0 +1,8 @@
+id = "lazysql"
+name = "lazysql"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["lazysql"]

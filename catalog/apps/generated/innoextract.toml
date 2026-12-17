@@ -1,0 +1,8 @@
+id = "innoextract"
+name = "innoextract"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["innoextract"]

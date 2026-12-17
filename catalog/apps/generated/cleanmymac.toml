@@ -1,0 +1,11 @@
+id = "cleanmymac"
+name = "cleanmymac"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cleanmymac"]
+
+[defaults]
+note = "Disk cleanup GUI; needs write access to user caches and app support dirs"

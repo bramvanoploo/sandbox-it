@@ -1,0 +1,11 @@
+id = "libbdplus"
+name = "libbdplus"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libbdplus"]
+
+[defaults]
+note = "BD+ decryption library used by media players."

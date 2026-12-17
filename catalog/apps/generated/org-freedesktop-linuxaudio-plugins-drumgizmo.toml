@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-plugins-drumgizmo"
+name = "DrumGizmo"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.DrumGizmo"]
+
+[defaults]
+note = "LV2 drum machine plugin; loaded by an LV2 host"

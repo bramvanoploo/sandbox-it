@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-zukitwo"
+name = "Zukitwo Gtk+ theme"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Zukitwo"]
+
+[defaults]
+note = "GTK theme only; no runtime needed"

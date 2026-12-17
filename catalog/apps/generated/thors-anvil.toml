@@ -1,0 +1,11 @@
+id = "thors-anvil"
+name = "thors-anvil"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["thors-anvil"]
+
+[defaults]
+note = "C++20 header library; build-time dependency"

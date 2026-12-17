@@ -1,0 +1,11 @@
+id = "font-mozilla-text"
+name = "font-mozilla-text"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-mozilla-text"]
+
+[defaults]
+note = "Font cask: installs typeface files only, no executable."

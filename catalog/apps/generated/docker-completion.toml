@@ -1,0 +1,11 @@
+id = "docker-completion"
+name = "docker-completion"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["docker-completion"]
+
+[defaults]
+note = "Shell completion scripts only; no executable binary."

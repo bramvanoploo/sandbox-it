@@ -1,0 +1,11 @@
+id = "pipewire-gstreamer"
+name = "pipewire-gstreamer"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pipewire-gstreamer"]
+
+[defaults]
+note = "GStreamer plugin library, not a standalone app"

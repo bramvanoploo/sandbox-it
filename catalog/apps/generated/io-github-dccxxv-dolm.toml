@@ -1,0 +1,8 @@
+id = "io-github-dccxxv-dolm"
+name = "Dolm"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.DCCXXV.dolm"]

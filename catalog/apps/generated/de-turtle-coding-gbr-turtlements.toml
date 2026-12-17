@@ -1,0 +1,8 @@
+id = "de-turtle-coding-gbr-turtlements"
+name = "Turtlements"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.turtle_coding_gbr.turtlements"]

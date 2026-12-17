@@ -1,0 +1,11 @@
+id = "allegro"
+name = "allegro"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["allegro"]
+
+[defaults]
+note = "C/C++ game dev library; build artifacts only, no standalone app"

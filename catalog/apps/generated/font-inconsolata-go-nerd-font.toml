@@ -1,0 +1,11 @@
+id = "font-inconsolata-go-nerd-font"
+name = "font-inconsolata-go-nerd-font"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-inconsolata-go-nerd-font"]
+
+[defaults]
+note = "Font cask; Nerd Fonts patched typeface"

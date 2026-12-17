@@ -1,0 +1,11 @@
+id = "ubiquiti-unifi-controller"
+name = "ubiquiti-unifi-controller"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ubiquiti-unifi-controller"]
+
+[defaults]
+note = "Runs as a service with a local web UI"

@@ -1,0 +1,11 @@
+id = "omnigraffle"
+name = "omnigraffle"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["omnigraffle"]
+
+[defaults]
+note = "Diagramming/visual communication app"

@@ -1,0 +1,8 @@
+id = "ssh-vault"
+name = "ssh-vault"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ssh-vault"]

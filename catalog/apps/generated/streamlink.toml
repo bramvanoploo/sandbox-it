@@ -1,0 +1,11 @@
+id = "streamlink"
+name = "streamlink"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["streamlink"]
+
+[defaults]
+note = "Extracts streams and hands off to an external player"

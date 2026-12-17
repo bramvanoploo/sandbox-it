@@ -1,0 +1,11 @@
+id = "djvulibre"
+name = "djvulibre"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["djvulibre"]
+
+[defaults]
+note = "DjVu viewer (ddjvu) plus CLI helpers"

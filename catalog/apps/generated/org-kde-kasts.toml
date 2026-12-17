@@ -1,0 +1,11 @@
+id = "org-kde-kasts"
+name = "Kasts"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.kasts"]
+
+[defaults]
+extra_allowed_domains = ["anchor.fm", "feeds.libsyn.com", "rss.art19.com"]

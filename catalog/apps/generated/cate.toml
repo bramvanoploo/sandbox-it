@@ -1,0 +1,11 @@
+id = "cate"
+name = "cate"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cate"]
+
+[defaults]
+note = "Zoomable canvas workspace with editor, terminal, browser panels"

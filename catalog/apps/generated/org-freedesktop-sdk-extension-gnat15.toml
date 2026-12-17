@@ -1,0 +1,11 @@
+id = "org-freedesktop-sdk-extension-gnat15"
+name = "GNAT 15"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.gnat15"]
+
+[defaults]
+note = "Ada/SPARK compiler toolchain provided as an SDK extension"

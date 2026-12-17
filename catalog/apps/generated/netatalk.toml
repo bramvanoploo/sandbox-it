@@ -1,0 +1,12 @@
+id = "netatalk"
+name = "netatalk"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["netatalk"]
+
+[defaults]
+note = "AFP file server daemon"
+extra_allow_write = ["/opt/homebrew/var/netatalk"]

@@ -1,0 +1,8 @@
+id = "slint-compiler"
+name = "slint-compiler"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["slint-compiler"]

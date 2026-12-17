@@ -1,0 +1,11 @@
+id = "quickapp-studio"
+name = "quickapp-studio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["quickapp-studio"]
+
+[defaults]
+note = "Quickapp development IDE"

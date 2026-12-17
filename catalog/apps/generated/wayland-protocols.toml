@@ -1,0 +1,11 @@
+id = "wayland-protocols"
+name = "wayland-protocols"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wayland-protocols"]
+
+[defaults]
+note = "Protocol XML data package; no standalone executable"

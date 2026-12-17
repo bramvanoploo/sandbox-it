@@ -1,0 +1,11 @@
+id = "camellia"
+name = "camellia"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["camellia"]
+
+[defaults]
+note = "Image processing library, no interactive interface"

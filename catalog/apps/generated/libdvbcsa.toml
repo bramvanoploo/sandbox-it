@@ -1,0 +1,11 @@
+id = "libdvbcsa"
+name = "libdvbcsa"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libdvbcsa"]
+
+[defaults]
+note = "DVB scrambling algorithm library; no executable."

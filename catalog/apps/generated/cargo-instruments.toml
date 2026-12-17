@@ -1,0 +1,11 @@
+id = "cargo-instruments"
+name = "cargo-instruments"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cargo-instruments"]
+
+[defaults]
+note = "Requires macOS Instruments toolchain"

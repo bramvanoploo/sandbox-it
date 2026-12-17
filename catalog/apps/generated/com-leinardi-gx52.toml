@@ -1,0 +1,8 @@
+id = "com-leinardi-gx52"
+name = "GX52"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.leinardi.gx52"]

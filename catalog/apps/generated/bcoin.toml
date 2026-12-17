@@ -1,0 +1,11 @@
+id = "bcoin"
+name = "bcoin"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bcoin"]
+
+[defaults]
+note = "Node.js bitcoin library/CLI; needs node runtime"

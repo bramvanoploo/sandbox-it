@@ -1,0 +1,11 @@
+id = "newrelic-infra-agent"
+name = "newrelic-infra-agent"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["newrelic-infra-agent"]
+
+[defaults]
+note = "Runs as a system daemon reporting telemetry"

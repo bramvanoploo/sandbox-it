@@ -1,0 +1,11 @@
+id = "soci"
+name = "soci"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["soci"]
+
+[defaults]
+note = "C++ database access library"

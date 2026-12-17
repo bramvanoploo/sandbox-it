@@ -1,0 +1,12 @@
+id = "com-toggl-toggldesktop"
+name = "TogglDesktop"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.toggl.TogglDesktop"]
+
+[defaults]
+extra_allowed_domains = ["toggl.com", "*.toggl.com", "api.track.toggl.com"]
+note = "Time tracking"

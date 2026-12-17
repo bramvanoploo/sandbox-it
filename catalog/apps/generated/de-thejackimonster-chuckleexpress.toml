@@ -1,0 +1,11 @@
+id = "de-thejackimonster-chuckleexpress"
+name = "Chuckle Express Demo"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.thejackimonster.ChuckleExpress"]
+
+[defaults]
+note = "Train driving game demo"

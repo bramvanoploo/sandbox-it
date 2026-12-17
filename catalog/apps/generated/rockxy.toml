@@ -1,0 +1,11 @@
+id = "rockxy"
+name = "rockxy"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["rockxy"]
+
+[defaults]
+note = "Local HTTP proxy daemon"

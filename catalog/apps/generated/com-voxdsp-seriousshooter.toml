@@ -1,0 +1,11 @@
+id = "com-voxdsp-seriousshooter"
+name = "Serious Shooter"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.voxdsp.SeriousShooter"]
+
+[defaults]
+note = "3D FPS game; no game category available"

@@ -1,0 +1,11 @@
+id = "xterm"
+name = "xterm"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["xterm"]
+
+[defaults]
+note = "X11 terminal emulator; needs DISPLAY"

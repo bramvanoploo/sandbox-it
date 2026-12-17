@@ -1,0 +1,11 @@
+id = "media-info"
+name = "media-info"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["media-info"]
+
+[defaults]
+note = "Displays technical and tag metadata for audio/video"

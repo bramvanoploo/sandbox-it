@@ -1,0 +1,11 @@
+id = "chkrootkit"
+name = "chkrootkit"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["chkrootkit"]
+
+[defaults]
+note = "Scans filesystem; read access outside sandbox likely needed"

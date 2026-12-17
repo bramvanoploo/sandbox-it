@@ -1,0 +1,8 @@
+id = "io-github-anirbandey1-chatbotclient"
+name = "ChatbotClient"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.anirbandey1.ChatbotClient"]

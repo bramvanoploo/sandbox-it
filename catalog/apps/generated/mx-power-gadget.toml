@@ -1,0 +1,11 @@
+id = "mx-power-gadget"
+name = "mx-power-gadget"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mx-power-gadget"]
+
+[defaults]
+note = "Power/thermal monitoring for Apple Silicon"

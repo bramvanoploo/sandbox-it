@@ -1,0 +1,11 @@
+id = "vernier-graphical-analysis"
+name = "vernier-graphical-analysis"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vernier-graphical-analysis"]
+
+[defaults]
+note = "Instrument data analysis GUI"

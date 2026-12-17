@@ -1,0 +1,11 @@
+id = "org-kde-kcachegrind"
+name = "KCachegrind"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.kcachegrind"]
+
+[defaults]
+note = "Profiler visualization frontend (callgrind data)"

@@ -1,0 +1,11 @@
+id = "openslp"
+name = "openslp"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openslp"]
+
+[defaults]
+note = "SLP registration/discovery daemon plus client tools"

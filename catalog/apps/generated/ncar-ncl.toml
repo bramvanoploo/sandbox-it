@@ -1,0 +1,8 @@
+id = "ncar-ncl"
+name = "ncar-ncl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ncar-ncl"]

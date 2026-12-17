@@ -1,0 +1,11 @@
+id = "zprint"
+name = "zprint"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zprint"]
+
+[defaults]
+note = "Clojure/ClojureScript source formatter invoked from the command line."

@@ -1,0 +1,11 @@
+id = "efm-langserver"
+name = "efm-langserver"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["efm-langserver"]
+
+[defaults]
+note = "LSP server, runs as a background process"

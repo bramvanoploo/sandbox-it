@@ -1,0 +1,11 @@
+id = "font-noto-serif-georgian"
+name = "font-noto-serif-georgian"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-serif-georgian"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable UI"

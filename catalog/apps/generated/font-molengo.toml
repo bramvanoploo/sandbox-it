@@ -1,0 +1,11 @@
+id = "font-molengo"
+name = "font-molengo"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-molengo"]
+
+[defaults]
+note = "Font-only cask; no executable binary."

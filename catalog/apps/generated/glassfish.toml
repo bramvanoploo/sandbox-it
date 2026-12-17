@@ -1,0 +1,12 @@
+id = "glassfish"
+name = "glassfish"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["glassfish"]
+
+[defaults]
+note = "Java EE app server; managed via asadmin"
+working_dir = "/tmp"

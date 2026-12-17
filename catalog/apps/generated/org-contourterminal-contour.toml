@@ -1,0 +1,11 @@
+id = "org-contourterminal-contour"
+name = "Contour Terminal Emulator"
+category = "cli-tool"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.contourterminal.Contour"]
+
+[defaults]
+note = "GUI terminal emulator hosting shell sessions"

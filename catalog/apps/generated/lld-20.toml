@@ -1,0 +1,8 @@
+id = "lld-20"
+name = "lld@20"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lld@20"]

@@ -1,0 +1,11 @@
+id = "libicns"
+name = "libicns"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libicns"]
+
+[defaults]
+note = "macOS .icns library; includes icnsutil CLI"

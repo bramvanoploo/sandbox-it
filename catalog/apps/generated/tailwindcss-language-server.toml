@@ -1,0 +1,11 @@
+id = "tailwindcss-language-server"
+name = "tailwindcss-language-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tailwindcss-language-server"]
+
+[defaults]
+note = "LSP server for editors"

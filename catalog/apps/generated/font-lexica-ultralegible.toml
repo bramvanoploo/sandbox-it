@@ -1,0 +1,12 @@
+id = "font-lexica-ultralegible"
+name = "font-lexica-ultralegible"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-lexica-ultralegible"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font files installed to ~/Library/Fonts; no executable."

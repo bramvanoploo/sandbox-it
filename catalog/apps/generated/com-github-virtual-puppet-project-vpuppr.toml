@@ -1,0 +1,11 @@
+id = "com-github-virtual-puppet-project-vpuppr"
+name = "vpuppr"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.virtual_puppet_project.vpuppr"]
+
+[defaults]
+note = "GUI client for querying PuppetDB"

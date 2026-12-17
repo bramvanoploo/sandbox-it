@@ -1,0 +1,12 @@
+id = "com-github-donadigo-appeditor"
+name = "AppEditor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.donadigo.appeditor"]
+
+[defaults]
+extra_allow_write = ["/usr/share/applications", "~/.local/share/applications"]
+note = "Edits .desktop menu entries"

@@ -1,0 +1,11 @@
+id = "de-schmidhuberj-tubefeeder"
+name = "Pipeline"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.schmidhuberj.tubefeeder"]
+
+[defaults]
+extra_allowed_domains = ["youtube.com", "ytimg.com", "invidious.instance.example"]

@@ -1,0 +1,11 @@
+id = "net-dengine-doomsday"
+name = "Doomsday Engine"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.dengine.Doomsday"]
+
+[defaults]
+note = "Doom/Heretic/Hexen source port"

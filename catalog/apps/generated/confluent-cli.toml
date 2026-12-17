@@ -1,0 +1,12 @@
+id = "confluent-cli"
+name = "confluent-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["confluent-cli"]
+
+[defaults]
+extra_allowed_domains = ["api.confluent.io", "login.confluent.io"]
+note = "Manages Confluent Cloud resources from the terminal"

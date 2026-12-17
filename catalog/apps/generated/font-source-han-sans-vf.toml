@@ -1,0 +1,11 @@
+id = "font-source-han-sans-vf"
+name = "font-source-han-sans-vf"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-source-han-sans-vf"]
+
+[defaults]
+note = "Variable CJK font installed to system font directory"

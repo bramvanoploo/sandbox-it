@@ -1,0 +1,11 @@
+id = "org-greenfoot-greenfoot"
+name = "Greenfoot"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.greenfoot.Greenfoot"]
+
+[defaults]
+note = "Educational Java IDE"

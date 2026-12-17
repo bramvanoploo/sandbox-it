@@ -1,0 +1,11 @@
+id = "csound-plugins"
+name = "csound-plugins"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["csound-plugins"]
+
+[defaults]
+note = "Opcode plugin library loaded by Csound"

@@ -1,0 +1,11 @@
+id = "nanoflann"
+name = "nanoflann"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nanoflann"]
+
+[defaults]
+note = "Header-only C++ library, no binary"

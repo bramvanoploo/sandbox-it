@@ -1,0 +1,11 @@
+id = "vamp-plugin-sdk"
+name = "vamp-plugin-sdk"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vamp-plugin-sdk"]
+
+[defaults]
+note = "Plugin SDK library; no standalone binary"

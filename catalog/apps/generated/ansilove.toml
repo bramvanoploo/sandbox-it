@@ -1,0 +1,8 @@
+id = "ansilove"
+name = "ansilove"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ansilove"]

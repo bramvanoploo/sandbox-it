@@ -1,0 +1,11 @@
+id = "com-github-artemanufrij-graphui"
+name = "GraphUI"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.artemanufrij.graphui"]
+
+[defaults]
+note = "Graph visualization tool"

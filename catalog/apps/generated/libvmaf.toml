@@ -1,0 +1,11 @@
+id = "libvmaf"
+name = "libvmaf"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libvmaf"]
+
+[defaults]
+note = "Video quality metric library (vmaf CLI available)."

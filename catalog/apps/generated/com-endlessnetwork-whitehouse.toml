@@ -1,0 +1,11 @@
+id = "com-endlessnetwork-whitehouse"
+name = "White House"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.endlessnetwork.whitehouse"]
+
+[defaults]
+note = "CSS puzzle game"

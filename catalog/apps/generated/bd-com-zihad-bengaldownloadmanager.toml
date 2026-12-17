@@ -1,0 +1,12 @@
+id = "bd-com-zihad-bengaldownloadmanager"
+name = "Bengal Download Manager"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["bd.com.zihad.BengalDownloadManager"]
+
+[defaults]
+extra_allow_write = ["~/Downloads"]
+note = "Downloader"

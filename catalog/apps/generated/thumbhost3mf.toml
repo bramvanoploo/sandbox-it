@@ -1,0 +1,11 @@
+id = "thumbhost3mf"
+name = "thumbhost3mf"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["thumbhost3mf"]
+
+[defaults]
+note = "Finder thumbnail/Quick Look extension for .gcode, .bgcode, .3mf"

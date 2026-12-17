@@ -1,0 +1,11 @@
+id = "ngircd"
+name = "ngircd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ngircd"]
+
+[defaults]
+note = "IRC daemon; runs headless, listens on TCP 6667"

@@ -1,0 +1,11 @@
+id = "sqlitecpp"
+name = "sqlitecpp"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sqlitecpp"]
+
+[defaults]
+note = "C++ library wrapper, no executable entrypoint"

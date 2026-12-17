@@ -1,0 +1,11 @@
+id = "wgsl-analyzer"
+name = "wgsl-analyzer"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wgsl-analyzer"]
+
+[defaults]
+note = "Language server for WGSL/WESL, runs over stdio"

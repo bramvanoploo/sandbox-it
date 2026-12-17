@@ -1,0 +1,11 @@
+id = "zbctl"
+name = "zbctl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zbctl"]
+
+[defaults]
+extra_allowed_domains = ["localhost", "gateway.zeebe.io"]

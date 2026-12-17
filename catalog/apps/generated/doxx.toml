@@ -1,0 +1,8 @@
+id = "doxx"
+name = "doxx"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["doxx"]

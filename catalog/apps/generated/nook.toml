@@ -1,0 +1,8 @@
+id = "nook"
+name = "nook"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["nook"]

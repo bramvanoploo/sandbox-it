@@ -1,0 +1,8 @@
+id = "ogdesign-eagle"
+name = "ogdesign-eagle"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ogdesign-eagle"]

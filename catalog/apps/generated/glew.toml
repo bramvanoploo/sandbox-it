@@ -1,0 +1,11 @@
+id = "glew"
+name = "glew"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["glew"]
+
+[defaults]
+note = "OpenGL extension loading library"

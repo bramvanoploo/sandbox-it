@@ -1,0 +1,8 @@
+id = "headlamp"
+name = "headlamp"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["headlamp"]

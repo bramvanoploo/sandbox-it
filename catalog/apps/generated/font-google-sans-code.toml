@@ -1,0 +1,12 @@
+id = "font-google-sans-code"
+name = "font-google-sans-code"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-google-sans-code"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Monospaced coding typeface cask."

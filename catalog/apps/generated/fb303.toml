@@ -1,0 +1,11 @@
+id = "fb303"
+name = "fb303"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fb303"]
+
+[defaults]
+note = "Thrift service status library"

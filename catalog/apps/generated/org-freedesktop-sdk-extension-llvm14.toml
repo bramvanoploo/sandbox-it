@@ -1,0 +1,11 @@
+id = "org-freedesktop-sdk-extension-llvm14"
+name = "LLVM 14"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.llvm14"]
+
+[defaults]
+note = "Compiler/toolchain extension for Freedesktop SDK"

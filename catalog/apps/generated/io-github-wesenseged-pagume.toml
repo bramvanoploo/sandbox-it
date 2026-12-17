@@ -1,0 +1,11 @@
+id = "io-github-wesenseged-pagume"
+name = "Pagume"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.wesenseged.Pagume"]
+
+[defaults]
+note = "Ethiopian calendar viewer"

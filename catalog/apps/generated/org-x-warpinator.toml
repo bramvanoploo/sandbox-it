@@ -1,0 +1,12 @@
+id = "org-x-warpinator"
+name = "Warpinator"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.x.Warpinator"]
+
+[defaults]
+note = "LAN file sharing; runs local service on port 1714"
+extra_allow_write = ["/home/user/Downloads"]

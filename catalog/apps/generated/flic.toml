@@ -1,0 +1,11 @@
+id = "flic"
+name = "flic"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["flic"]
+
+[defaults]
+note = "Bluetooth button driver/helper."

@@ -1,0 +1,11 @@
+id = "takt"
+name = "takt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["takt"]
+
+[defaults]
+note = "Text-based live music programming language, run from terminal"

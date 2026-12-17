@@ -1,0 +1,11 @@
+id = "nifi"
+name = "nifi"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["nifi"]
+
+[defaults]
+note = "Runs as a long-lived data-flow service with web UI (default port 8080)."

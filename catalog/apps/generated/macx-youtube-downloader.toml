@@ -1,0 +1,8 @@
+id = "macx-youtube-downloader"
+name = "macx-youtube-downloader"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["macx-youtube-downloader"]

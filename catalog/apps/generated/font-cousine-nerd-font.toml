@@ -1,0 +1,12 @@
+id = "font-cousine-nerd-font"
+name = "font-cousine-nerd-font"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-cousine-nerd-font"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Patched font with Nerd Fonts icons; terminal-friendly."

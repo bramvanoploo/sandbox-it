@@ -1,0 +1,11 @@
+id = "spoof-mac"
+name = "spoof-mac"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["spoof-mac"]
+
+[defaults]
+note = "Requires root; modifies network interface MAC."

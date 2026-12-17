@@ -1,0 +1,8 @@
+id = "dcm2niix"
+name = "dcm2niix"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dcm2niix"]

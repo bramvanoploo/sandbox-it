@@ -1,0 +1,11 @@
+id = "basictex"
+name = "basictex"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["basictex"]
+
+[defaults]
+note = "Compact TeX distribution; binaries added to PATH"

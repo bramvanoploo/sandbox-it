@@ -1,0 +1,11 @@
+id = "net-xmind-zen"
+name = "ZEN"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.xmind.ZEN"]
+
+[defaults]
+note = "Mind mapping tool"

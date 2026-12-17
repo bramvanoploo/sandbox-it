@@ -1,0 +1,8 @@
+id = "org-sil-reading-app-builder"
+name = "Reading App Builder"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.sil.reading-app-builder"]

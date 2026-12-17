@@ -1,0 +1,11 @@
+id = "font-chocolate-classical-sans"
+name = "font-chocolate-classical-sans"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-chocolate-classical-sans"]
+
+[defaults]
+note = "Font cask; installs typeface files into system font directory"

@@ -1,0 +1,11 @@
+id = "jpadilla-redis"
+name = "jpadilla-redis"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["jpadilla-redis"]
+
+[defaults]
+note = "Wrapper launching Redis server"

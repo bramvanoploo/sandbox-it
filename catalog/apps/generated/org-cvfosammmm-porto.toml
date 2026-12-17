@@ -1,0 +1,11 @@
+id = "org-cvfosammmm-porto"
+name = "Porto"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.cvfosammmm.Porto"]
+
+[defaults]
+note = "No summary provided; assumed small GUI app"

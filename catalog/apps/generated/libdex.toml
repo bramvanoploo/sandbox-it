@@ -1,0 +1,11 @@
+id = "libdex"
+name = "libdex"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libdex"]
+
+[defaults]
+note = "GLib library; no GUI entrypoint"

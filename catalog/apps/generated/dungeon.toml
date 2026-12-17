@@ -1,0 +1,11 @@
+id = "dungeon"
+name = "dungeon"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["dungeon"]
+
+[defaults]
+note = "Curses text adventure game"

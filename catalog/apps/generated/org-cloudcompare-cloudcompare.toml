@@ -1,0 +1,11 @@
+id = "org-cloudcompare-cloudcompare"
+name = "CloudCompare"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.cloudcompare.CloudCompare"]
+
+[defaults]
+note = "3D point cloud/mesh viewer and processing tool"

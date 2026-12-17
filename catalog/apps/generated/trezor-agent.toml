@@ -1,0 +1,11 @@
+id = "trezor-agent"
+name = "trezor-agent"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["trezor-agent"]
+
+[defaults]
+note = "SSH/GPG agent daemon; needs access to hardware device"

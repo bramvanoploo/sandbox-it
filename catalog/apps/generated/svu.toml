@@ -1,0 +1,11 @@
+id = "svu"
+name = "svu"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["svu"]
+
+[defaults]
+note = "Semantic version bump utility."

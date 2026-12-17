@@ -1,0 +1,8 @@
+id = "adobe-dng-converter"
+name = "adobe-dng-converter"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["adobe-dng-converter"]

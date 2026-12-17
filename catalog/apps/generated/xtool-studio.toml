@@ -1,0 +1,8 @@
+id = "xtool-studio"
+name = "xtool-studio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["xtool-studio"]

@@ -1,0 +1,8 @@
+id = "tracy-genomics"
+name = "tracy-genomics"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tracy-genomics"]

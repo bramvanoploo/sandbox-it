@@ -1,0 +1,11 @@
+id = "galen"
+name = "galen"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["galen"]
+
+[defaults]
+note = "browser-based visual testing; needs target site access"

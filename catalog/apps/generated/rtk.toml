@@ -1,0 +1,11 @@
+id = "rtk"
+name = "rtk"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rtk"]
+
+[defaults]
+note = "CLI proxy that compresses LLM token usage."

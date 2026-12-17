@@ -1,0 +1,8 @@
+id = "temurin-17"
+name = "temurin@17"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["temurin@17"]

@@ -1,0 +1,11 @@
+id = "font-brawler"
+name = "font-brawler"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-brawler"]
+
+[defaults]
+note = "Font cask; typeface files only, no executable"

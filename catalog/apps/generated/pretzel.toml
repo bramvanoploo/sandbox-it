@@ -1,0 +1,8 @@
+id = "pretzel"
+name = "pretzel"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pretzel"]

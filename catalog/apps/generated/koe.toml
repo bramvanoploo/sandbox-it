@@ -1,0 +1,11 @@
+id = "koe"
+name = "koe"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["koe"]
+
+[defaults]
+note = "Voice input tool; needs microphone access"

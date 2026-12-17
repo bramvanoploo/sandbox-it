@@ -1,0 +1,8 @@
+id = "com-synology-synology-note-station"
+name = "Synology Note Station"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.synology.synology-note-station"]

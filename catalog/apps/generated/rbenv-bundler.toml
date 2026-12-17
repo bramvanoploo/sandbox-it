@@ -1,0 +1,11 @@
+id = "rbenv-bundler"
+name = "rbenv-bundler"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rbenv-bundler"]
+
+[defaults]
+note = "rbenv plugin for bundle-aware shims"

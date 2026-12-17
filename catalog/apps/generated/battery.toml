@@ -1,0 +1,11 @@
+id = "battery"
+name = "battery"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["battery"]
+
+[defaults]
+note = "Menu-bar battery charging manager; also installs a CLI helper on first use."

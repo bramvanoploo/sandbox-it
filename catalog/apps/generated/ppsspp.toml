@@ -1,0 +1,11 @@
+id = "ppsspp"
+name = "ppsspp"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ppsspp"]
+
+[defaults]
+note = "PSP emulator; needs GPU/audio access"

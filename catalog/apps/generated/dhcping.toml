@@ -1,0 +1,11 @@
+id = "dhcping"
+name = "dhcping"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dhcping"]
+
+[defaults]
+note = "Sends raw DHCP packets; may need elevated privileges"

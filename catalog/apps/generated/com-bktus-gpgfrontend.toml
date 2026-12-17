@@ -1,0 +1,11 @@
+id = "com-bktus-gpgfrontend"
+name = "Gpg Frontend"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.bktus.gpgfrontend"]
+
+[defaults]
+note = "GUI frontend for GPG encrypt/sign operations"

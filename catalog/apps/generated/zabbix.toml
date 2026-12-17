@@ -1,0 +1,11 @@
+id = "zabbix"
+name = "zabbix"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zabbix"]
+
+[defaults]
+note = "Server/agent daemon for monitoring"

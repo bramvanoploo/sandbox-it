@@ -1,0 +1,11 @@
+id = "scribus-devel"
+name = "scribus@devel"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["scribus@devel"]
+
+[defaults]
+note = "Development/pre-release build of Scribus"

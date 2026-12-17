@@ -1,0 +1,11 @@
+id = "it-cuteworks-pacmanlogviewer"
+name = "Pacman Log Viewer"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["it.cuteworks.pacmanlogviewer"]
+
+[defaults]
+note = "Reads /var/log/pacman.log read-only"

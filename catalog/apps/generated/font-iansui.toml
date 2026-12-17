@@ -1,0 +1,11 @@
+id = "font-iansui"
+name = "font-iansui"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-iansui"]
+
+[defaults]
+note = "Font files only; no executable UI"

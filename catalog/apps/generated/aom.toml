@@ -1,0 +1,11 @@
+id = "aom"
+name = "aom"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aom"]
+
+[defaults]
+note = "AV1 codec library; used via CLI tools/examples"

@@ -1,0 +1,11 @@
+id = "dump1090-fa"
+name = "dump1090-fa"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dump1090-fa"]
+
+[defaults]
+note = "Long-running ADS-B decoder daemon; needs SDR device access"

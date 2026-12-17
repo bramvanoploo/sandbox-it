@@ -1,0 +1,12 @@
+id = "font-hermit"
+name = "font-hermit"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-hermit"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Monospaced coding font installed to user font directory"

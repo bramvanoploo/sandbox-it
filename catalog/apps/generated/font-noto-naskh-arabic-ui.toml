@@ -1,0 +1,12 @@
+id = "font-noto-naskh-arabic-ui"
+name = "font-noto-naskh-arabic-ui"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-naskh-arabic-ui"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts", "/Library/Fonts"]
+note = "UI-tuned Arabic Naskh font; no executable."

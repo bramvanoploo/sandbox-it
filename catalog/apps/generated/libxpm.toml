@@ -1,0 +1,11 @@
+id = "libxpm"
+name = "libxpm"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxpm"]
+
+[defaults]
+note = "XPM image format library"

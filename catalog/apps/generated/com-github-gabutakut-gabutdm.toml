@@ -1,0 +1,11 @@
+id = "com-github-gabutakut-gabutdm"
+name = "Gabut Download Manager"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.gabutakut.gabutdm"]
+
+[defaults]
+note = "GUI download manager"

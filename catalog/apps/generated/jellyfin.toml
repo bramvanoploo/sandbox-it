@@ -1,0 +1,11 @@
+id = "jellyfin"
+name = "jellyfin"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jellyfin"]
+
+[defaults]
+note = "Media server daemon; accessed via web UI"

@@ -1,0 +1,11 @@
+id = "phrase-cli"
+name = "phrase-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["phrase-cli"]
+
+[defaults]
+extra_allowed_domains = ["api.phrase.com"]

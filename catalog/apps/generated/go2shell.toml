@@ -1,0 +1,11 @@
+id = "go2shell"
+name = "go2shell"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["go2shell"]
+
+[defaults]
+note = "Finder extension that launches Terminal at the current folder"

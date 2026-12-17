@@ -1,0 +1,8 @@
+id = "file-juicer"
+name = "file-juicer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["file-juicer"]

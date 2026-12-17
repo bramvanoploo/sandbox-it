@@ -1,0 +1,11 @@
+id = "libcbor"
+name = "libcbor"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libcbor"]
+
+[defaults]
+note = "CBOR library; build dependency, no user-facing app"

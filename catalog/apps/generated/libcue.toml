@@ -1,0 +1,11 @@
+id = "libcue"
+name = "libcue"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libcue"]
+
+[defaults]
+note = "Cue sheet parser library; no standalone app."

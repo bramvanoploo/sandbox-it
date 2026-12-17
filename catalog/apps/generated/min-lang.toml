@@ -1,0 +1,8 @@
+id = "min-lang"
+name = "min-lang"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["min-lang"]

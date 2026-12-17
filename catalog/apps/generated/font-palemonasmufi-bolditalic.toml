@@ -1,0 +1,11 @@
+id = "font-palemonasmufi-bolditalic"
+name = "font-palemonasmufi-bolditalic"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-palemonasmufi-bolditalic"]
+
+[defaults]
+note = "Font files installed to the system font directory"

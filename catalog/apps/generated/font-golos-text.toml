@@ -1,0 +1,12 @@
+id = "font-golos-text"
+name = "font-golos-text"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-golos-text"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Text typeface cask."

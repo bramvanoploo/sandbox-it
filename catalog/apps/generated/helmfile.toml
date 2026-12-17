@@ -1,0 +1,11 @@
+id = "helmfile"
+name = "helmfile"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["helmfile"]
+
+[defaults]
+extra_allow_write = ["~/.kube", "~/.helm"]

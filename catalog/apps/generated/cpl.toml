@@ -1,0 +1,11 @@
+id = "cpl"
+name = "cpl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cpl"]
+
+[defaults]
+note = "C library only; no executable"

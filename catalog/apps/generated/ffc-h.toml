@@ -1,0 +1,11 @@
+id = "ffc-h"
+name = "ffc.h"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ffc.h"]
+
+[defaults]
+note = "Header-only C99 float parsing library; no standalone executable."

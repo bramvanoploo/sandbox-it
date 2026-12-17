@@ -1,0 +1,11 @@
+id = "font-playwrite-vn"
+name = "font-playwrite-vn"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-vn"]
+
+[defaults]
+note = "Font files only; no runnable executable."

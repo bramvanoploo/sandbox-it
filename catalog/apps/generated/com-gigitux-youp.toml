@@ -1,0 +1,8 @@
+id = "com-gigitux-youp"
+name = "Youp for whatsapp"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.gigitux.youp"]

@@ -1,0 +1,11 @@
+id = "envd"
+name = "envd"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["envd"]
+
+[defaults]
+note = "Build/run tool for reproducible AI/ML environments; may spawn a local daemon"

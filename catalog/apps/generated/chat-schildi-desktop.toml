@@ -1,0 +1,11 @@
+id = "chat-schildi-desktop"
+name = "SchildiChat"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["chat.schildi.desktop"]
+
+[defaults]
+extra_allowed_domains = ["matrix.org"]

@@ -1,0 +1,11 @@
+id = "net-sourceforge-chromium-bsu"
+name = "Chromium B.S.U."
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sourceforge.chromium-bsu"]
+
+[defaults]
+note = "Arcade space shooter."

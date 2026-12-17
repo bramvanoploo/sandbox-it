@@ -1,0 +1,11 @@
+id = "font-timmana"
+name = "font-timmana"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-timmana"]
+
+[defaults]
+note = "Font-only cask; no executable, installs typeface files"

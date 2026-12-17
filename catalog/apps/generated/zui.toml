@@ -1,0 +1,11 @@
+id = "zui"
+name = "zui"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["zui"]
+
+[defaults]
+note = "Read-only viewer for Zed lake data; needs access to lake store."

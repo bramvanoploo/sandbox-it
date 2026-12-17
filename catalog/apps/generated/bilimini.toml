@@ -1,0 +1,12 @@
+id = "bilimini"
+name = "bilimini"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bilimini"]
+
+[defaults]
+extra_allowed_domains = ["bilibili.com"]
+note = "Minimal-window BiliBili client"

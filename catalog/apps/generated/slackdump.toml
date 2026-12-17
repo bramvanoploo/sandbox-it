@@ -1,0 +1,12 @@
+id = "slackdump"
+name = "slackdump"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["slackdump"]
+
+[defaults]
+extra_allowed_domains = ["slack.com"]
+note = "Exports Slack data; needs user token."

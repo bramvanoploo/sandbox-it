@@ -1,0 +1,8 @@
+id = "aircrack-ng"
+name = "aircrack-ng"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aircrack-ng"]

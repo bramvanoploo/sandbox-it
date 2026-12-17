@@ -1,0 +1,8 @@
+id = "cakebrewjs"
+name = "cakebrewjs"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cakebrewjs"]

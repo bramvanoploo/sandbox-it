@@ -1,0 +1,11 @@
+id = "geocode-glib"
+name = "geocode-glib"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["geocode-glib"]
+
+[defaults]
+note = "GNOME geocoding library; no standalone executable."

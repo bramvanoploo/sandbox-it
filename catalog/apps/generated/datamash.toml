@@ -1,0 +1,8 @@
+id = "datamash"
+name = "datamash"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["datamash"]

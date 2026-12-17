@@ -1,0 +1,8 @@
+id = "io-github-tobagin-digger"
+name = "Digger"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.tobagin.digger"]

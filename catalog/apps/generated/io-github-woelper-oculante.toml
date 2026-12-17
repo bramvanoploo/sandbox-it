@@ -1,0 +1,11 @@
+id = "io-github-woelper-oculante"
+name = "Oculante"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.woelper.Oculante"]
+
+[defaults]
+note = "Fast image viewer with light editing."

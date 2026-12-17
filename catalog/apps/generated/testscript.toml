@@ -1,0 +1,11 @@
+id = "testscript"
+name = "testscript"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["testscript"]
+
+[defaults]
+note = "Test framework library for CLI apps; no standalone binary."

@@ -1,0 +1,11 @@
+id = "io-github-chris2511-xca"
+name = "XCA"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.chris2511.xca"]
+
+[defaults]
+note = "Certificate and key management GUI"

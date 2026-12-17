@@ -1,0 +1,8 @@
+id = "one-naiara-kuychi"
+name = "K’uychi"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["one.naiara.Kuychi"]

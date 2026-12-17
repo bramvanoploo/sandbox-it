@@ -1,0 +1,11 @@
+id = "de-uni-heidelberg-zah-gaiasky"
+name = "GaiaSky"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.uni_heidelberg.zah.GaiaSky"]
+
+[defaults]
+note = "3D visualization of Gaia star catalog data"

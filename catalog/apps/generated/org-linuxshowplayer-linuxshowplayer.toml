@@ -1,0 +1,8 @@
+id = "org-linuxshowplayer-linuxshowplayer"
+name = "Linux Show Player"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.linuxshowplayer.LinuxShowPlayer"]

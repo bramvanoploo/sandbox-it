@@ -1,0 +1,11 @@
+id = "cuadriver"
+name = "cuadriver"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cuadriver"]
+
+[defaults]
+note = "Runs persistently to drive desktop automation; needs accessibility/screen-recording permissions."

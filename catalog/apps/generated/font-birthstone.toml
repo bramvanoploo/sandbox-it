@@ -1,0 +1,11 @@
+id = "font-birthstone"
+name = "font-birthstone"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-birthstone"]
+
+[defaults]
+note = "Font family installed to system font directory"

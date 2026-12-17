@@ -1,0 +1,11 @@
+id = "matlab2tikz"
+name = "matlab2tikz"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["matlab2tikz"]
+
+[defaults]
+note = "MATLAB function library; requires MATLAB/Octave runtime."

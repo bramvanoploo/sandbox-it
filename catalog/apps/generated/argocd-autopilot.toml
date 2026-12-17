@@ -1,0 +1,8 @@
+id = "argocd-autopilot"
+name = "argocd-autopilot"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["argocd-autopilot"]

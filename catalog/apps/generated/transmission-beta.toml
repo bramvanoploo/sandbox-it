@@ -1,0 +1,11 @@
+id = "transmission-beta"
+name = "transmission@beta"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["transmission@beta"]
+
+[defaults]
+note = "Beta BitTorrent client; needs download dir write and peer network access"

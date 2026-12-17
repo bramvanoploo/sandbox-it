@@ -1,0 +1,11 @@
+id = "midnight-commander"
+name = "midnight-commander"
+category = "desktop-utility"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["midnight-commander"]
+
+[defaults]
+note = "TUI file manager; needs write access to managed directories"

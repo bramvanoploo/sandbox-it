@@ -1,0 +1,11 @@
+id = "eu-acall-smart-sip-phone-hybrid"
+name = "Smart-SIP-Phone"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["eu.acall.smart-sip-phone-hybrid"]
+
+[defaults]
+note = "VoIP client; needs UDP/TCP SIP ports and microphone access."

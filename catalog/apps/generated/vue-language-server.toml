@@ -1,0 +1,11 @@
+id = "vue-language-server"
+name = "vue-language-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vue-language-server"]
+
+[defaults]
+note = "LSP server started by editors over stdio"

@@ -1,0 +1,11 @@
+id = "chinadns-c"
+name = "chinadns-c"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["chinadns-c"]
+
+[defaults]
+note = "Runs as local DNS proxy daemon"

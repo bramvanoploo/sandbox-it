@@ -1,0 +1,11 @@
+id = "me-aandrew-ytdownloader"
+name = "ytdownloader"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["me.aandrew.ytdownloader"]
+
+[defaults]
+note = "Downloads YouTube videos; needs network access."

@@ -1,0 +1,11 @@
+id = "font-tomorrow"
+name = "font-tomorrow"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tomorrow"]
+
+[defaults]
+note = "Font package (geometric sans serif)"

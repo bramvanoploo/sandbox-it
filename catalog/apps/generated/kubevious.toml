@@ -1,0 +1,11 @@
+id = "kubevious"
+name = "kubevious"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kubevious"]
+
+[defaults]
+note = "Also serves a local web dashboard"

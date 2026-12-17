@@ -1,0 +1,11 @@
+id = "sdlpop"
+name = "sdlpop"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sdlpop"]
+
+[defaults]
+note = "SDL2 game; GUI app"

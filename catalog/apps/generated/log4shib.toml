@@ -1,0 +1,11 @@
+id = "log4shib"
+name = "log4shib"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["log4shib"]
+
+[defaults]
+note = "Shibboleth fork of log4cpp; library only."

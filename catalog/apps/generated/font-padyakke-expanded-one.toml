@@ -1,0 +1,11 @@
+id = "font-padyakke-expanded-one"
+name = "font-padyakke-expanded-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-padyakke-expanded-one"]
+
+[defaults]
+note = "Font files installed to the system font directory"

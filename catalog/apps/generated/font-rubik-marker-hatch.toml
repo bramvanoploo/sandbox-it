@@ -1,0 +1,11 @@
+id = "font-rubik-marker-hatch"
+name = "font-rubik-marker-hatch"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-rubik-marker-hatch"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable"

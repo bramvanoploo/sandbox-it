@@ -1,0 +1,11 @@
+id = "dmenu"
+name = "dmenu"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dmenu"]
+
+[defaults]
+note = "X11 dynamic menu, typically invoked from shell"

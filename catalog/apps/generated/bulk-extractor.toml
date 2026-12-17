@@ -1,0 +1,8 @@
+id = "bulk-extractor"
+name = "bulk_extractor"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bulk_extractor"]

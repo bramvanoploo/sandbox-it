@@ -1,0 +1,11 @@
+id = "gg-gameglass-hub"
+name = "GameGlass Hub"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["gg.gameglass.hub"]
+
+[defaults]
+note = "Game companion touch overlay hub"

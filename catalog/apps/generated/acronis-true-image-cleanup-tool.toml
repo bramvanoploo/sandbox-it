@@ -1,0 +1,11 @@
+id = "acronis-true-image-cleanup-tool"
+name = "acronis-true-image-cleanup-tool"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["acronis-true-image-cleanup-tool"]
+
+[defaults]
+note = "Removes Acronis True Image drivers/filters"

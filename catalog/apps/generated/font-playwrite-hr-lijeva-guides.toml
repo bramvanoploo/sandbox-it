@@ -1,0 +1,11 @@
+id = "font-playwrite-hr-lijeva-guides"
+name = "font-playwrite-hr-lijeva-guides"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-hr-lijeva-guides"]
+
+[defaults]
+note = "Font-only cask; left-handed handwriting font with guides, no executable."

@@ -1,0 +1,11 @@
+id = "langgraph-cli"
+name = "langgraph-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["langgraph-cli"]
+
+[defaults]
+note = "Deploy CLI for LangGraph Platform; needs API credentials"

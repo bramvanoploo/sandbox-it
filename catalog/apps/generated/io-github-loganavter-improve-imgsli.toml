@@ -1,0 +1,8 @@
+id = "io-github-loganavter-improve-imgsli"
+name = "Improve ImgSLI"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.Loganavter.Improve-ImgSLI"]

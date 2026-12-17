@@ -1,0 +1,11 @@
+id = "mailpit"
+name = "mailpit"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mailpit"]
+
+[defaults]
+note = "SMTP testing daemon with web UI and JSON API"

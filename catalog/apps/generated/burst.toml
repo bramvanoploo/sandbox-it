@@ -1,0 +1,11 @@
+id = "burst"
+name = "burst"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["burst"]
+
+[defaults]
+note = "Header-only C++ library; no standalone binary"

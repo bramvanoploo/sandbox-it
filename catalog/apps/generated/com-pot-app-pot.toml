@@ -1,0 +1,8 @@
+id = "com-pot-app-pot"
+name = "Pot"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.pot_app.pot"]

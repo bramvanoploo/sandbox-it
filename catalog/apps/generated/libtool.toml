@@ -1,0 +1,11 @@
+id = "libtool"
+name = "libtool"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libtool"]
+
+[defaults]
+note = "Provides libtool/libtoolize build scripts"

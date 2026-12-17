@@ -1,0 +1,11 @@
+id = "com-github-wwmm-pulseeffects-plugin-lsp-plugins"
+name = "LSP (Linux Studio Plugins)"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.wwmm.pulseeffects.plugin.lsp-plugins"]
+
+[defaults]
+note = "LV2 plugin set loaded by audio hosts"

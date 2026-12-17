@@ -1,0 +1,11 @@
+id = "maven-shell"
+name = "maven-shell"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["maven-shell"]
+
+[defaults]
+note = "Interactive Maven shell; requires maven and JDK"

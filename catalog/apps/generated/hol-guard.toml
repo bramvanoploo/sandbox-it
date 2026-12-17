@@ -1,0 +1,11 @@
+id = "hol-guard"
+name = "hol-guard"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["hol-guard"]
+
+[defaults]
+note = "Runtime firewall proxy for AI coding agents"

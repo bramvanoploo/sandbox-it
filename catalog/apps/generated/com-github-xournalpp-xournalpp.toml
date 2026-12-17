@@ -1,0 +1,8 @@
+id = "com-github-xournalpp-xournalpp"
+name = "Xournal++"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.xournalpp.xournalpp"]

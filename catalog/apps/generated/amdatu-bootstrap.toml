@@ -1,0 +1,8 @@
+id = "amdatu-bootstrap"
+name = "amdatu-bootstrap"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["amdatu-bootstrap"]

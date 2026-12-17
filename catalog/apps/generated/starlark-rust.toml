@@ -1,0 +1,8 @@
+id = "starlark-rust"
+name = "starlark-rust"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["starlark-rust"]

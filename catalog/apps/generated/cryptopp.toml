@@ -1,0 +1,11 @@
+id = "cryptopp"
+name = "cryptopp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cryptopp"]
+
+[defaults]
+note = "C++ crypto library; no standalone binary"

@@ -1,0 +1,13 @@
+id = "claws-mail"
+name = "claws-mail"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["claws-mail"]
+
+[defaults]
+working_dir = "~/Mail"
+extra_allow_write = ["~/.config/claws-mail", "~/Mail"]
+note = "Email client; needs outbound SMTP/IMAP access to user's mail servers."

@@ -1,0 +1,8 @@
+id = "org-sugarlabs-memorize"
+name = "Memorize"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.sugarlabs.Memorize"]

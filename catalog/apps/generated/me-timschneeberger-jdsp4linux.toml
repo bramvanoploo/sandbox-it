@@ -1,0 +1,11 @@
+id = "me-timschneeberger-jdsp4linux"
+name = "JamesDSP"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["me.timschneeberger.jdsp4linux"]
+
+[defaults]
+note = "PipeWire audio effect processor with GUI."

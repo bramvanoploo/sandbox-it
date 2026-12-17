@@ -1,0 +1,11 @@
+id = "font-bitcount-single-ink"
+name = "font-bitcount-single-ink"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-bitcount-single-ink"]
+
+[defaults]
+note = "Font-only cask; no executable"

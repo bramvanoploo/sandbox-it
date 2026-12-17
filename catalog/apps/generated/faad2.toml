@@ -1,0 +1,8 @@
+id = "faad2"
+name = "faad2"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["faad2"]

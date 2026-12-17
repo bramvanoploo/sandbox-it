@@ -1,0 +1,11 @@
+id = "maxima"
+name = "maxima"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["maxima"]
+
+[defaults]
+note = "Interactive computer algebra REPL"

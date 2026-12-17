@@ -1,0 +1,8 @@
+id = "font-climate-crisis"
+name = "font-climate-crisis"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-climate-crisis"]

@@ -1,0 +1,11 @@
+id = "font-geist-mono"
+name = "font-geist-mono"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-geist-mono"]
+
+[defaults]
+note = "Font cask; monospaced typeface files only, no executable."

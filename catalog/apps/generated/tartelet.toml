@@ -1,0 +1,8 @@
+id = "tartelet"
+name = "tartelet"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tartelet"]

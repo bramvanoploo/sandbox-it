@@ -1,0 +1,11 @@
+id = "elf2uf2-rs"
+name = "elf2uf2-rs"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["elf2uf2-rs"]
+
+[defaults]
+note = "Writes UF2 to mounted RP2040 bootloader volume"

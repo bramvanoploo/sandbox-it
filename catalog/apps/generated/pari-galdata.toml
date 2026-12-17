@@ -1,0 +1,11 @@
+id = "pari-galdata"
+name = "pari-galdata"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pari-galdata"]
+
+[defaults]
+note = "Data package for PARI/GP; no executable entrypoint"

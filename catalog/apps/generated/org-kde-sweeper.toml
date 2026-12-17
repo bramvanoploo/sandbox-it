@@ -1,0 +1,11 @@
+id = "org-kde-sweeper"
+name = "sweeper"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.sweeper"]
+
+[defaults]
+note = "Minesweeper-style game"

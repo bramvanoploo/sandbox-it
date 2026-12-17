@@ -1,0 +1,11 @@
+id = "boost-mpi"
+name = "boost-mpi"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["boost-mpi"]
+
+[defaults]
+note = "Header-only C++ library; no standalone binary"

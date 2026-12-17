@@ -1,0 +1,11 @@
+id = "libmng"
+name = "libmng"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmng"]
+
+[defaults]
+note = "MNG/JNG image codec library; no standalone executable."

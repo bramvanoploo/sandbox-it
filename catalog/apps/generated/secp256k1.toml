@@ -1,0 +1,11 @@
+id = "secp256k1"
+name = "secp256k1"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["secp256k1"]
+
+[defaults]
+note = "C library only; no standalone executable"

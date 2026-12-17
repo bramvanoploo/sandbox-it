@@ -1,0 +1,11 @@
+id = "pycodestyle"
+name = "pycodestyle"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pycodestyle"]
+
+[defaults]
+note = "Command-line Python style checker"

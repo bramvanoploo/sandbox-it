@@ -1,0 +1,12 @@
+id = "parca"
+name = "parca"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["parca"]
+
+[defaults]
+extra_allow_write = ["~/.config/parca"]
+note = "Runs as continuous profiling server daemon"

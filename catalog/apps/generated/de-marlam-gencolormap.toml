@@ -1,0 +1,8 @@
+id = "de-marlam-gencolormap"
+name = "gencolormap"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.marlam.gencolormap"]

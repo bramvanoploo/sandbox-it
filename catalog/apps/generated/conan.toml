@@ -1,0 +1,12 @@
+id = "conan"
+name = "conan"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["conan"]
+
+[defaults]
+note = "C/C++ package manager; needs writable cache dir."
+extra_allow_write = ["~/.conan2"]

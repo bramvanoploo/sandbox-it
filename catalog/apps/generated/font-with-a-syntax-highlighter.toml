@@ -1,0 +1,11 @@
+id = "font-with-a-syntax-highlighter"
+name = "font-with-a-syntax-highlighter"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-with-a-syntax-highlighter"]
+
+[defaults]
+note = "Font cask; colour font relying on OpenType contextual alternates."

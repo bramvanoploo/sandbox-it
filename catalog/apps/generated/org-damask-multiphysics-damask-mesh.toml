@@ -1,0 +1,8 @@
+id = "org-damask-multiphysics-damask-mesh"
+name = "DAMASK mesh"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.damask_multiphysics.DAMASK_mesh"]

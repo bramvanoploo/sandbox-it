@@ -1,0 +1,11 @@
+id = "font-tasa-orbiter"
+name = "font-tasa-orbiter"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tasa-orbiter"]
+
+[defaults]
+note = "Variable font package; no executable."

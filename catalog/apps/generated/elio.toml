@@ -1,0 +1,11 @@
+id = "elio"
+name = "elio"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["elio"]
+
+[defaults]
+note = "Terminal file manager; needs write access to managed dirs"

@@ -1,0 +1,8 @@
+id = "qrkey"
+name = "qrkey"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qrkey"]

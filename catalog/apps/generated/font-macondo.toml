@@ -1,0 +1,11 @@
+id = "font-macondo"
+name = "font-macondo"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-macondo"]
+
+[defaults]
+note = "Font files only; no executable."

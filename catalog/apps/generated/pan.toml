@@ -1,0 +1,11 @@
+id = "pan"
+name = "pan"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pan"]
+
+[defaults]
+note = "Usenet newsreader; needs outbound NNTP access"

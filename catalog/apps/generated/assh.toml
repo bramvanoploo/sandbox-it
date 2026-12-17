@@ -1,0 +1,11 @@
+id = "assh"
+name = "assh"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["assh"]
+
+[defaults]
+note = "SSH wrapper; reads ~/.ssh config."

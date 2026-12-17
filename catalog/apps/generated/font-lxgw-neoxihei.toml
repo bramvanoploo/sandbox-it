@@ -1,0 +1,11 @@
+id = "font-lxgw-neoxihei"
+name = "font-lxgw-neoxihei"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-lxgw-neoxihei"]
+
+[defaults]
+note = "Font cask: Chinese sans derived from IPAex Gothic"

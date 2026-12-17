@@ -1,0 +1,11 @@
+id = "sshuttle"
+name = "sshuttle"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sshuttle"]
+
+[defaults]
+note = "Runs a transparent proxy/VPN over SSH"

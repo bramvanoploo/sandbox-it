@@ -1,0 +1,11 @@
+id = "puzzles"
+name = "puzzles"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["puzzles"]
+
+[defaults]
+note = "GNOME puzzle game collection"

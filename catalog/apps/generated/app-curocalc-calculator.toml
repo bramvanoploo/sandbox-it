@@ -1,0 +1,8 @@
+id = "app-curocalc-calculator"
+name = "Curo Calculator"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.curocalc.calculator"]

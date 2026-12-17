@@ -1,0 +1,11 @@
+id = "libpano"
+name = "libpano"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libpano"]
+
+[defaults]
+note = "Panorama stitching library; ships ptptool CLI"

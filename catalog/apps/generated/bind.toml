@@ -1,0 +1,11 @@
+id = "bind"
+name = "bind"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bind"]
+
+[defaults]
+note = "DNS server daemon (named); needs port 53"

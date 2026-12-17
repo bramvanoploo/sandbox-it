@@ -1,0 +1,11 @@
+id = "autoconf-archive"
+name = "autoconf-archive"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["autoconf-archive"]
+
+[defaults]
+note = "Macro collection only; no executable entrypoint"

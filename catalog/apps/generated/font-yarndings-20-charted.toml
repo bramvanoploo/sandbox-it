@@ -1,0 +1,11 @@
+id = "font-yarndings-20-charted"
+name = "font-yarndings-20-charted"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-yarndings-20-charted"]
+
+[defaults]
+note = "Font package (knitting symbol grid); no executable"

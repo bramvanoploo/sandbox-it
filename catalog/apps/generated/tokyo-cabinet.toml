@@ -1,0 +1,11 @@
+id = "tokyo-cabinet"
+name = "tokyo-cabinet"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tokyo-cabinet"]
+
+[defaults]
+note = "Library plus bundled db utility binaries"

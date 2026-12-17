@@ -1,0 +1,11 @@
+id = "libxxf86vm"
+name = "libxxf86vm"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxxf86vm"]
+
+[defaults]
+note = "X11 VidMode extension library; no standalone app"

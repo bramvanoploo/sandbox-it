@@ -1,0 +1,12 @@
+id = "font-edu-vic-wa-nt-beginner"
+name = "font-edu-vic-wa-nt-beginner"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-edu-vic-wa-nt-beginner"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font-only cask; installs typeface files, no executable app."

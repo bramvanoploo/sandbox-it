@@ -1,0 +1,11 @@
+id = "libcds"
+name = "libcds"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libcds"]
+
+[defaults]
+note = "Header-only concurrent data structure library"

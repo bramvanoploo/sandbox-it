@@ -1,0 +1,12 @@
+id = "gam"
+name = "gam"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gam"]
+
+[defaults]
+extra_allowed_domains = ["accounts.google.com", "www.googleapis.com", "admin.google.com"]
+note = "Manages Google Workspace users/domains"

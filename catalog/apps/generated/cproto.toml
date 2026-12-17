@@ -1,0 +1,11 @@
+id = "cproto"
+name = "cproto"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cproto"]
+
+[defaults]
+note = "Generates C function prototypes from source files"

@@ -1,0 +1,11 @@
+id = "conmon"
+name = "conmon"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["conmon"]
+
+[defaults]
+note = "Container runtime monitor daemon"

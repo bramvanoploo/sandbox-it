@@ -1,0 +1,11 @@
+id = "tkrzw"
+name = "tkrzw"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tkrzw"]
+
+[defaults]
+note = "DBM library, no interactive UI"

@@ -1,0 +1,11 @@
+id = "librefang"
+name = "librefang"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["librefang"]
+
+[defaults]
+note = "Self-hosted autonomous agent platform with web UI"

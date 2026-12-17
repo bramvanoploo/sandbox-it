@@ -1,0 +1,11 @@
+id = "font-east-sea-dokdo"
+name = "font-east-sea-dokdo"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-east-sea-dokdo"]
+
+[defaults]
+note = "Font package; no executable app."

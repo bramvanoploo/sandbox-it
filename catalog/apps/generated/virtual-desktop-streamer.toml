@@ -1,0 +1,8 @@
+id = "virtual-desktop-streamer"
+name = "virtual-desktop-streamer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["virtual-desktop-streamer"]

@@ -1,0 +1,8 @@
+id = "org-texmacs-texmacs-plugin-pack1"
+name = "Macaulay2 and Giac"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.texmacs.TeXmacs.Plugin.pack1"]

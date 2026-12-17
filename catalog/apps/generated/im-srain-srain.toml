@@ -1,0 +1,8 @@
+id = "im-srain-srain"
+name = "Srain"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["im.srain.Srain"]

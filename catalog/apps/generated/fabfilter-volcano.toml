@@ -1,0 +1,8 @@
+id = "fabfilter-volcano"
+name = "fabfilter-volcano"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["fabfilter-volcano"]

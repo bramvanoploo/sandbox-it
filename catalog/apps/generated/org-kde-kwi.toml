@@ -1,0 +1,8 @@
+id = "org-kde-kwi"
+name = "Kwi"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.kwi"]

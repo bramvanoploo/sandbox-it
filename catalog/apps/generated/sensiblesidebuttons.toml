@@ -1,0 +1,8 @@
+id = "sensiblesidebuttons"
+name = "sensiblesidebuttons"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sensiblesidebuttons"]

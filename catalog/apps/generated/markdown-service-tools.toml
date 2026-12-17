@@ -1,0 +1,11 @@
+id = "markdown-service-tools"
+name = "markdown-service-tools"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["markdown-service-tools"]
+
+[defaults]
+note = "Collection of macOS Services for Markdown text"

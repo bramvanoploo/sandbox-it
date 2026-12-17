@@ -1,0 +1,8 @@
+id = "net-leatherclient-leatherclient"
+name = "Leather Client"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.leatherclient.LeatherClient"]

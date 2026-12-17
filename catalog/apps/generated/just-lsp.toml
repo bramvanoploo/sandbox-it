@@ -1,0 +1,11 @@
+id = "just-lsp"
+name = "just-lsp"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["just-lsp"]
+
+[defaults]
+note = "Language server process for just files"

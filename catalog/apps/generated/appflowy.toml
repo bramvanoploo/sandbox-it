@@ -1,0 +1,8 @@
+id = "appflowy"
+name = "appflowy"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["appflowy"]

@@ -1,0 +1,12 @@
+id = "eclipse-platform"
+name = "eclipse-platform"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["eclipse-platform"]
+
+[defaults]
+extra_allow_write = ["~/eclipse-workspace"]
+note = "Eclipse SDK platform; needs writable workspace dir"

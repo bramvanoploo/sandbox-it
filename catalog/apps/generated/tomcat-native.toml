@@ -1,0 +1,11 @@
+id = "tomcat-native"
+name = "tomcat-native"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tomcat-native"]
+
+[defaults]
+note = "JNI library for Tomcat; no standalone binary"

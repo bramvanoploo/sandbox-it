@@ -1,0 +1,11 @@
+id = "front"
+name = "front"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["front"]
+
+[defaults]
+note = "Shared inbox / customer communication platform"

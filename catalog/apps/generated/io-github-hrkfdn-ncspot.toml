@@ -1,0 +1,11 @@
+id = "io-github-hrkfdn-ncspot"
+name = "ncspot"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.hrkfdn.ncspot"]
+
+[defaults]
+note = "ncurses Spotify client; requires Spotify Connect credentials"

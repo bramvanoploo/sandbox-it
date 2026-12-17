@@ -1,0 +1,11 @@
+id = "font-asar"
+name = "font-asar"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-asar"]
+
+[defaults]
+note = "Font files only; no executable"

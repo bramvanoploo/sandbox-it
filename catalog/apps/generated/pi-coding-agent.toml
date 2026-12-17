@@ -1,0 +1,8 @@
+id = "pi-coding-agent"
+name = "pi-coding-agent"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pi-coding-agent"]

@@ -1,0 +1,12 @@
+id = "cargo-shuttle"
+name = "cargo-shuttle"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cargo-shuttle"]
+
+[defaults]
+extra_allow_write = ["~/.cargo"]
+note = "Deploys backends to Shuttle cloud; needs network access."

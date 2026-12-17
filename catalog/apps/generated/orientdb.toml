@@ -1,0 +1,11 @@
+id = "orientdb"
+name = "orientdb"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["orientdb"]
+
+[defaults]
+note = "Database server daemon; console client included"

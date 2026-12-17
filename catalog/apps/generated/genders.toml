@@ -1,0 +1,11 @@
+id = "genders"
+name = "genders"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["genders"]
+
+[defaults]
+note = "Static cluster configuration data package; no interactive UI."

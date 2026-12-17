@@ -1,0 +1,8 @@
+id = "kics"
+name = "kics"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kics"]

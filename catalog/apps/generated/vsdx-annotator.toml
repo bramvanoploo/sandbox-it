@@ -1,0 +1,8 @@
+id = "vsdx-annotator"
+name = "vsdx-annotator"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vsdx-annotator"]

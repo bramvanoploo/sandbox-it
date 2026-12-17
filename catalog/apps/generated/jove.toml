@@ -1,0 +1,11 @@
+id = "jove"
+name = "jove"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jove"]
+
+[defaults]
+note = "Terminal Emacs-like editor"

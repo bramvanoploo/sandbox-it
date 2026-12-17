@@ -1,0 +1,11 @@
+id = "eless"
+name = "eless"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["eless"]
+
+[defaults]
+note = "Pager wrapper around less/Emacs view-mode"

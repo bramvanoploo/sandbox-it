@@ -1,0 +1,8 @@
+id = "font-playwrite-de-la-guides"
+name = "font-playwrite-de-la-guides"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-de-la-guides"]

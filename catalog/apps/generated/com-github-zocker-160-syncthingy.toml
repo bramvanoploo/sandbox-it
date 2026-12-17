@@ -1,0 +1,11 @@
+id = "com-github-zocker-160-syncthingy"
+name = "SyncThingy"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.zocker_160.SyncThingy"]
+
+[defaults]
+note = "Syncthing tray wrapper; runs sync daemon in background"

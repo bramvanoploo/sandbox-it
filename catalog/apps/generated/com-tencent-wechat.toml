@@ -1,0 +1,11 @@
+id = "com-tencent-wechat"
+name = "WeChat"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.tencent.WeChat"]
+
+[defaults]
+note = "Messaging app; needs outbound network access to Tencent servers."

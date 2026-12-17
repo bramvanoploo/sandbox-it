@@ -1,0 +1,11 @@
+id = "org-gnome-tau"
+name = "Tau"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.Tau"]
+
+[defaults]
+note = "GTK frontend for the xi text editor"

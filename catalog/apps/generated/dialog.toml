@@ -1,0 +1,11 @@
+id = "dialog"
+name = "dialog"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["dialog"]
+
+[defaults]
+note = "Renders ncurses message boxes for shell scripts"

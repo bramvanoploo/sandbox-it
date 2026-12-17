@@ -1,0 +1,11 @@
+id = "simg2img"
+name = "simg2img"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["simg2img"]
+
+[defaults]
+note = "Android sparse image conversion CLI."

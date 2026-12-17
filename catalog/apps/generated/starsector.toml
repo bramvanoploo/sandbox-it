@@ -1,0 +1,11 @@
+id = "starsector"
+name = "starsector"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["starsector"]
+
+[defaults]
+note = "Game; no matching category, treated as GUI app"

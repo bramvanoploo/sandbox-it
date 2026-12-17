@@ -1,0 +1,11 @@
+id = "hivemind"
+name = "hivemind"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hivemind"]
+
+[defaults]
+note = "Runs Procfile-defined processes as a long-lived service"

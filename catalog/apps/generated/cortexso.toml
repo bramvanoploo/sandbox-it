@@ -1,0 +1,8 @@
+id = "cortexso"
+name = "cortexso"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cortexso"]

@@ -1,0 +1,8 @@
+id = "fcitx-remote-for-osx"
+name = "fcitx-remote-for-osx"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fcitx-remote-for-osx"]

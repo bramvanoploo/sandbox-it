@@ -1,0 +1,8 @@
+id = "io-github-denysmb-unify"
+name = "Unify"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.denysmb.unify"]

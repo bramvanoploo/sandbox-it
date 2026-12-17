@@ -1,0 +1,8 @@
+id = "ascii2binary"
+name = "ascii2binary"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ascii2binary"]

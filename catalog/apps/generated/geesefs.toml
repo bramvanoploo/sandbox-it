@@ -1,0 +1,11 @@
+id = "geesefs"
+name = "geesefs"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["geesefs"]
+
+[defaults]
+note = "FUSE mount daemon over S3"

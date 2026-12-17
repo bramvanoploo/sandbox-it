@@ -1,0 +1,11 @@
+id = "rsnapshot"
+name = "rsnapshot"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rsnapshot"]
+
+[defaults]
+note = "Needs write access to snapshot destination directory."

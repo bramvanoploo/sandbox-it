@@ -1,0 +1,11 @@
+id = "pangene"
+name = "pangene"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pangene"]
+
+[defaults]
+note = "Bioinformatics pangenome graph builder."

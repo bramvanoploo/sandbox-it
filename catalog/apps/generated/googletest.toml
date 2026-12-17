@@ -1,0 +1,11 @@
+id = "googletest"
+name = "googletest"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["googletest"]
+
+[defaults]
+note = "C++ test framework library; test binaries built with it"

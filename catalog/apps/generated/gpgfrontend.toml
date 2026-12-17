@@ -1,0 +1,11 @@
+id = "gpgfrontend"
+name = "gpgfrontend"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gpgfrontend"]
+
+[defaults]
+note = "GUI frontend for GnuPG signing and key management"

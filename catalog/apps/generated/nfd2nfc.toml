@@ -1,0 +1,8 @@
+id = "nfd2nfc"
+name = "nfd2nfc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nfd2nfc"]

@@ -1,0 +1,11 @@
+id = "clifm"
+name = "clifm"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["clifm"]
+
+[defaults]
+note = "Terminal file manager; operates on the filesystem."

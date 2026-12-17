@@ -1,0 +1,11 @@
+id = "minizip"
+name = "minizip"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["minizip"]
+
+[defaults]
+note = "Library only; no standalone binary to run."

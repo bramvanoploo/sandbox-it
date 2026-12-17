@@ -1,0 +1,8 @@
+id = "mixed-in-key-live"
+name = "mixed-in-key-live"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mixed-in-key-live"]

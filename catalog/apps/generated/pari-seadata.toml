@@ -1,0 +1,11 @@
+id = "pari-seadata"
+name = "pari-seadata"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pari-seadata"]
+
+[defaults]
+note = "Data package for PARI/GP; no executable entrypoint"

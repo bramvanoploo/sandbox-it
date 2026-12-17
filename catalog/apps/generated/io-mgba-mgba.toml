@@ -1,0 +1,11 @@
+id = "io-mgba-mgba"
+name = "mGBA"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.mgba.mGBA"]
+
+[defaults]
+note = "GBA emulator; needs write access to ROM/save directory."

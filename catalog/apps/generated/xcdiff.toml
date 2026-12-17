@@ -1,0 +1,8 @@
+id = "xcdiff"
+name = "xcdiff"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xcdiff"]

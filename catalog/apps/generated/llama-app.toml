@@ -1,0 +1,11 @@
+id = "llama-app"
+name = "llama-app"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["llama-app"]
+
+[defaults]
+note = "Menu bar local LLM runner"

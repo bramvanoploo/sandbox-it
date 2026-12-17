@@ -1,0 +1,11 @@
+id = "chronosync"
+name = "chronosync"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["chronosync"]
+
+[defaults]
+note = "Sync and backup tool"

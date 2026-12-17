@@ -1,0 +1,11 @@
+id = "eu-ototu-quteqoin"
+name = "Quteqoin"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["eu.ototu.Quteqoin"]
+
+[defaults]
+note = "Summary unclear ('desktop mouling agent'); treated as small desktop GUI helper."

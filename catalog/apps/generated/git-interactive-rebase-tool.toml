@@ -1,0 +1,8 @@
+id = "git-interactive-rebase-tool"
+name = "git-interactive-rebase-tool"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["git-interactive-rebase-tool"]

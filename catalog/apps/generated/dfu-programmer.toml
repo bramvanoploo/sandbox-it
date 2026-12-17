@@ -1,0 +1,11 @@
+id = "dfu-programmer"
+name = "dfu-programmer"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dfu-programmer"]
+
+[defaults]
+note = "USB firmware programmer for Atmel chips; needs USB device access"

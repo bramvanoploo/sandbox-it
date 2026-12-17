@@ -1,0 +1,11 @@
+id = "liboping"
+name = "liboping"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["liboping"]
+
+[defaults]
+note = "ICMP library; needs raw socket access if used"

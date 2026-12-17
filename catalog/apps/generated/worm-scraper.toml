@@ -1,0 +1,11 @@
+id = "worm-scraper"
+name = "worm-scraper"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["worm-scraper"]
+
+[defaults]
+note = "Scrapes web serials into EPUB; needs network access."

@@ -1,0 +1,11 @@
+id = "synology-drive"
+name = "synology-drive"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["synology-drive"]
+
+[defaults]
+note = "Sync/backup client; requires a Synology NAS account"

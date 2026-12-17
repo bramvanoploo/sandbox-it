@@ -1,0 +1,8 @@
+id = "nushell"
+name = "nushell"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nushell"]

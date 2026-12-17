@@ -1,0 +1,11 @@
+id = "lbdb"
+name = "lbdb"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lbdb"]
+
+[defaults]
+note = "Query-helper scripts used by mutt; no GUI."

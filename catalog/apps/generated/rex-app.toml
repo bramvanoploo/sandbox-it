@@ -1,0 +1,11 @@
+id = "rex-app"
+name = "rex-app"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["rex-app"]
+
+[defaults]
+note = "Terminal multiplexer; persistent sessions stored in home dir"

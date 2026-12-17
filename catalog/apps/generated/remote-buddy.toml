@@ -1,0 +1,8 @@
+id = "remote-buddy"
+name = "remote-buddy"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["remote-buddy"]

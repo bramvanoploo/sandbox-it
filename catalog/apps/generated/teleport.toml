@@ -1,0 +1,11 @@
+id = "teleport"
+name = "teleport"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["teleport"]
+
+[defaults]
+note = "SSH access server daemon; needs config, state dir, and network listeners"

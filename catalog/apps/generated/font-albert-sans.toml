@@ -1,0 +1,12 @@
+id = "font-albert-sans"
+name = "font-albert-sans"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-albert-sans"]
+
+[defaults]
+extra_allow_write = ["/Library/Fonts", "~/Library/Fonts"]
+note = "Font cask: installs typeface files only"

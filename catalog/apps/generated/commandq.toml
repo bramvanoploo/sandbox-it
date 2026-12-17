@@ -1,0 +1,8 @@
+id = "commandq"
+name = "commandq"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["commandq"]

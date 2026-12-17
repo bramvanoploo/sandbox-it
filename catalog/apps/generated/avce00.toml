@@ -1,0 +1,8 @@
+id = "avce00"
+name = "avce00"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["avce00"]

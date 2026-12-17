@@ -1,0 +1,11 @@
+id = "glibc-2-17"
+name = "glibc@2.17"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["glibc@2.17"]
+
+[defaults]
+note = "Core C library; no standalone UI."

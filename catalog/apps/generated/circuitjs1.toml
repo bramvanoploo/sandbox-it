@@ -1,0 +1,8 @@
+id = "circuitjs1"
+name = "circuitjs1"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["circuitjs1"]

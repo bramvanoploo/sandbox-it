@@ -1,0 +1,11 @@
+id = "net-openbve-project-openbve"
+name = "OpenBVE"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.openbve_project.OpenBVE"]
+
+[defaults]
+note = "Train simulator; needs OpenGL and read access to route data."

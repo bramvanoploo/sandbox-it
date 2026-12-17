@@ -1,0 +1,8 @@
+id = "org-kde-krecorder"
+name = "Recorder"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.krecorder"]

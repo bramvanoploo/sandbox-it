@@ -1,0 +1,11 @@
+id = "dhall"
+name = "dhall"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dhall"]
+
+[defaults]
+note = "Interpreter for the Dhall configuration language"

@@ -1,0 +1,11 @@
+id = "chessx"
+name = "chessx"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["chessx"]
+
+[defaults]
+note = "Chess PGN database manager"

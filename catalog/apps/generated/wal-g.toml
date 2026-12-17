@@ -1,0 +1,11 @@
+id = "wal-g"
+name = "wal-g"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wal-g"]
+
+[defaults]
+note = "Needs object storage credentials (S3/GCS/Azure)"

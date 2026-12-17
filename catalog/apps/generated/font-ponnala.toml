@@ -1,0 +1,11 @@
+id = "font-ponnala"
+name = "font-ponnala"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-ponnala"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]

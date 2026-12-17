@@ -1,0 +1,11 @@
+id = "libkeccak"
+name = "libkeccak"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libkeccak"]
+
+[defaults]
+note = "Hashing library only; no executable."

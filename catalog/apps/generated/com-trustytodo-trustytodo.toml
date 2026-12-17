@@ -1,0 +1,11 @@
+id = "com-trustytodo-trustytodo"
+name = "TrustyTodo"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.trustytodo.trustytodo"]
+
+[defaults]
+note = "CalDAV task manager; needs user's CalDAV server URL"

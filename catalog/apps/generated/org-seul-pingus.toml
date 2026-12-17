@@ -1,0 +1,11 @@
+id = "org-seul-pingus"
+name = "pingus"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.seul.pingus"]
+
+[defaults]
+note = "Puzzle/platformer game; no dedicated game category"

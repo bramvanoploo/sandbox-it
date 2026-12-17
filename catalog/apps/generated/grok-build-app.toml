@@ -1,0 +1,11 @@
+id = "grok-build-app"
+name = "grok-build-app"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["grok-build-app"]
+
+[defaults]
+note = "AI code editor/chat GUI."

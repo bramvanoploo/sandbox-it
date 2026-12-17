@@ -1,0 +1,11 @@
+id = "codeburn-app"
+name = "codeburn-app"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["codeburn-app"]
+
+[defaults]
+note = "GUI dashboard for AI coding token usage and cost."

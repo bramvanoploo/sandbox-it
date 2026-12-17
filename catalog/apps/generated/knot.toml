@@ -1,0 +1,8 @@
+id = "knot"
+name = "knot"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["knot"]

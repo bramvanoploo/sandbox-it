@@ -1,0 +1,11 @@
+id = "org-subtitld-subtitld"
+name = "Subtitld"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.subtitld.Subtitld"]
+
+[defaults]
+note = "Subtitle creation, translation and dubbing tool"

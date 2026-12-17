@@ -1,0 +1,11 @@
+id = "nzbget"
+name = "nzbget"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nzbget"]
+
+[defaults]
+note = "Runs as download daemon with web UI; ncc console client available."

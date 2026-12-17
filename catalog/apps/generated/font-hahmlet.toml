@@ -1,0 +1,12 @@
+id = "font-hahmlet"
+name = "font-hahmlet"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-hahmlet"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask: installs font files only, no executable."

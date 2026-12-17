@@ -1,0 +1,11 @@
+id = "libxaw3d"
+name = "libxaw3d"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["libxaw3d"]
+
+[defaults]
+note = "3D Athena widget library; no standalone app."

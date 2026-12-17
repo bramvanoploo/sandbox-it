@@ -1,0 +1,11 @@
+id = "font-libre-barcode-39"
+name = "font-libre-barcode-39"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-libre-barcode-39"]
+
+[defaults]
+note = "Font cask: installs Code 39 barcode font files"

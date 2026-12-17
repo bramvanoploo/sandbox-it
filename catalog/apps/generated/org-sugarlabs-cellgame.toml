@@ -1,0 +1,8 @@
+id = "org-sugarlabs-cellgame"
+name = "CellGame"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.sugarlabs.CellGame"]

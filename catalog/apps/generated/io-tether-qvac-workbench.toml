@@ -1,0 +1,8 @@
+id = "io-tether-qvac-workbench"
+name = "QV.AC"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.tether.QVAC.Workbench"]

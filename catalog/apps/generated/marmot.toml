@@ -1,0 +1,11 @@
+id = "marmot"
+name = "marmot"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["marmot"]
+
+[defaults]
+note = "Metadata catalog service exposed to AI agents"

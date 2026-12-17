@@ -1,0 +1,11 @@
+id = "speedbump"
+name = "speedbump"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["speedbump"]
+
+[defaults]
+note = "TCP latency-simulating proxy; bind local port and forward upstream."

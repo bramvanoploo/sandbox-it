@@ -1,0 +1,11 @@
+id = "font-recursive-code"
+name = "font-recursive-code"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-recursive-code"]
+
+[defaults]
+note = "Font cask; monospaced coding typefaces"

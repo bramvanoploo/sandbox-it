@@ -1,0 +1,11 @@
+id = "bbedit"
+name = "bbedit"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bbedit"]
+
+[defaults]
+note = "Text, code, and markup editor."

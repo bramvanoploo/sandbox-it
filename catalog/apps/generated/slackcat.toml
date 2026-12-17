@@ -1,0 +1,12 @@
+id = "slackcat"
+name = "slackcat"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["slackcat"]
+
+[defaults]
+extra_allowed_domains = ["slack.com"]
+note = "Requires Slack API token."

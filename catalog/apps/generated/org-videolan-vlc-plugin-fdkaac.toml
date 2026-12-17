@@ -1,0 +1,11 @@
+id = "org-videolan-vlc-plugin-fdkaac"
+name = "FDK-AAC Encoding Plugin for VLC"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.videolan.VLC.Plugin.fdkaac"]
+
+[defaults]
+note = "VLC encoding plugin; requires VLC installed."

@@ -1,0 +1,8 @@
+id = "com-ampl-ide"
+name = "AMPL IDE"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.ampl.ide"]

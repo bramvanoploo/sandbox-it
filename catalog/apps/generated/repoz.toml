@@ -1,0 +1,8 @@
+id = "repoz"
+name = "repoz"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["repoz"]

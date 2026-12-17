@@ -1,0 +1,11 @@
+id = "org-zotero-zotero"
+name = "Zotero"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.zotero.Zotero"]
+
+[defaults]
+extra_allowed_domains = ["zotero.org"]

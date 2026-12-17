@@ -1,0 +1,11 @@
+id = "io-github-celluloid-player-celluloid"
+name = "Celluloid"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.celluloid_player.Celluloid"]
+
+[defaults]
+note = "GTK video player (MPV frontend)."

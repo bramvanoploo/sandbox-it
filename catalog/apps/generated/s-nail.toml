@@ -1,0 +1,11 @@
+id = "s-nail"
+name = "s-nail"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["s-nail"]
+
+[defaults]
+note = "Interactive terminal mail client (mailx fork)"

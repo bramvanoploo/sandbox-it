@@ -1,0 +1,11 @@
+id = "snapzy"
+name = "snapzy"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["snapzy"]
+
+[defaults]
+note = "Menu bar screenshot/recording tool"

@@ -1,0 +1,11 @@
+id = "perl-xml-parser"
+name = "perl-xml-parser"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["perl-xml-parser"]
+
+[defaults]
+note = "Perl XML parsing library; no standalone binary."

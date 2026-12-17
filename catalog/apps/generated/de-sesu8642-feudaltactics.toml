@@ -1,0 +1,8 @@
+id = "de-sesu8642-feudaltactics"
+name = "Feudal Tactics"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.sesu8642.feudaltactics"]

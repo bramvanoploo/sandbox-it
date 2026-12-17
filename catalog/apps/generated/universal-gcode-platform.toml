@@ -1,0 +1,8 @@
+id = "universal-gcode-platform"
+name = "universal-gcode-platform"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["universal-gcode-platform"]

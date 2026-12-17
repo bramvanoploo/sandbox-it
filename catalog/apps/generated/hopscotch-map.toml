@@ -1,0 +1,11 @@
+id = "hopscotch-map"
+name = "hopscotch-map"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hopscotch-map"]
+
+[defaults]
+note = "Header-only C++ library, no executable"

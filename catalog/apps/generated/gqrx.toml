@@ -1,0 +1,11 @@
+id = "gqrx"
+name = "gqrx"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gqrx"]
+
+[defaults]
+note = "SDR receiver; needs audio and radio device access"

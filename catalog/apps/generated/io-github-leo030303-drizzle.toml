@@ -1,0 +1,8 @@
+id = "io-github-leo030303-drizzle"
+name = "Drizzle"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.leo030303.drizzle"]

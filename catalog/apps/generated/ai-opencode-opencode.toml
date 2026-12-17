@@ -1,0 +1,8 @@
+id = "ai-opencode-opencode"
+name = "OpenCode"
+category = "ai-agent"
+app_type = "tui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ai.opencode.opencode"]

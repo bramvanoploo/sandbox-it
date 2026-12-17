@@ -1,0 +1,11 @@
+id = "sonar-scanner"
+name = "sonar-scanner"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sonar-scanner"]
+
+[defaults]
+note = "Launcher for SonarQube analysis; requires network access to the SonarQube server."

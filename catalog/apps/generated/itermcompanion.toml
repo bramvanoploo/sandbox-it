@@ -1,0 +1,11 @@
+id = "itermcompanion"
+name = "itermcompanion"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["itermcompanion"]
+
+[defaults]
+note = "Companion bridge for iTerm2 and iPhone app"

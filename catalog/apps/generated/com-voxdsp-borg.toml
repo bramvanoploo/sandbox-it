@@ -1,0 +1,8 @@
+id = "com-voxdsp-borg"
+name = "Borg ER-3"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.voxdsp.Borg"]

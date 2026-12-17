@@ -1,0 +1,11 @@
+id = "wallpaper"
+name = "wallpaper"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wallpaper"]
+
+[defaults]
+note = "Sets/manages desktop wallpaper from the command line"

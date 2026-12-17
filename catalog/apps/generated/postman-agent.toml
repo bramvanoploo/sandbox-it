@@ -1,0 +1,11 @@
+id = "postman-agent"
+name = "postman-agent"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["postman-agent"]
+
+[defaults]
+note = "Helper agent enabling desktop app access to Postman on the Web"

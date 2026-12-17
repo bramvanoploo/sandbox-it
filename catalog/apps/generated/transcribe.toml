@@ -1,0 +1,11 @@
+id = "transcribe"
+name = "transcribe"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["transcribe"]
+
+[defaults]
+note = "Transcribe music by ear; needs audio write access"

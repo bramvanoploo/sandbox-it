@@ -1,0 +1,11 @@
+id = "pixtuoid"
+name = "pixtuoid"
+category = "ai-agent"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["pixtuoid"]
+
+[defaults]
+note = "Terminal pixel-art office for AI coding agents"

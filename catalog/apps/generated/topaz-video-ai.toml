@@ -1,0 +1,8 @@
+id = "topaz-video-ai"
+name = "topaz-video-ai"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["topaz-video-ai"]

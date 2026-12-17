@@ -1,0 +1,11 @@
+id = "etl"
+name = "etl"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["etl"]
+
+[defaults]
+note = "Header-only C++ template library"

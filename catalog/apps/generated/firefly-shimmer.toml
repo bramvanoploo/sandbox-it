@@ -1,0 +1,11 @@
+id = "firefly-shimmer"
+name = "firefly-shimmer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["firefly-shimmer"]
+
+[defaults]
+note = "IOTA wallet"

@@ -1,0 +1,8 @@
+id = "io-github-vani-tty1-memerist"
+name = "Memerist"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.vani_tty1.memerist"]

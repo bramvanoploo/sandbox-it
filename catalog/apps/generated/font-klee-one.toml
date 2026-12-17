@@ -1,0 +1,11 @@
+id = "font-klee-one"
+name = "font-klee-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-klee-one"]
+
+[defaults]
+note = "Font files only; installed to ~/Library/Fonts"

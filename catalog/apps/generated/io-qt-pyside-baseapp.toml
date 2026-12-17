@@ -1,0 +1,11 @@
+id = "io-qt-pyside-baseapp"
+name = "PySide6 BaseApp"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.qt.PySide.BaseApp"]
+
+[defaults]
+note = "Flatpak runtime base module, not a standalone end-user app"

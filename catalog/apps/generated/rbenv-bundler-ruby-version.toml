@@ -1,0 +1,11 @@
+id = "rbenv-bundler-ruby-version"
+name = "rbenv-bundler-ruby-version"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rbenv-bundler-ruby-version"]
+
+[defaults]
+note = "rbenv plugin reading Ruby version from Gemfile"

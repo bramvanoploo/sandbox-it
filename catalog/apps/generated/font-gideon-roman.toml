@@ -1,0 +1,11 @@
+id = "font-gideon-roman"
+name = "font-gideon-roman"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-gideon-roman"]
+
+[defaults]
+note = "Font cask: installs typeface files, no runnable app"

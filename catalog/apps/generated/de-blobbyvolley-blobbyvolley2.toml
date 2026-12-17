@@ -1,0 +1,8 @@
+id = "de-blobbyvolley-blobbyvolley2"
+name = "Blobby Volley 2"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.blobbyvolley.BlobbyVolley2"]

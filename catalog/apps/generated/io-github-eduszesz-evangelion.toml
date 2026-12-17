@@ -1,0 +1,11 @@
+id = "io-github-eduszesz-evangelion"
+name = "Evangelion"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.eduszesz.Evangelion"]
+
+[defaults]
+note = "Game; no dedicated category available"

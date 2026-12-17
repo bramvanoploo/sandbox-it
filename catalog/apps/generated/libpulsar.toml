@@ -1,0 +1,11 @@
+id = "libpulsar"
+name = "libpulsar"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libpulsar"]
+
+[defaults]
+note = "Apache Pulsar C++ client library; no standalone UI"

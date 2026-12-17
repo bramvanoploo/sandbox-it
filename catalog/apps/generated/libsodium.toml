@@ -1,0 +1,11 @@
+id = "libsodium"
+name = "libsodium"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libsodium"]
+
+[defaults]
+note = "Cryptography/networking library"

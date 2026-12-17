@@ -1,0 +1,11 @@
+id = "udp2raw-multiplatform"
+name = "udp2raw-multiplatform"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["udp2raw-multiplatform"]
+
+[defaults]
+note = "Tunnel client; needs outbound network access"

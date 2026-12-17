@@ -1,0 +1,11 @@
+id = "crane"
+name = "crane"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["crane"]
+
+[defaults]
+extra_allowed_domains = ["index.docker.io", "registry-1.docker.io", "auth.docker.io", "ghcr.io", "gcr.io", "quay.io", "k8s.gcr.io", "registry.k8s.io"]

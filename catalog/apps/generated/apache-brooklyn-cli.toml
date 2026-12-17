@@ -1,0 +1,11 @@
+id = "apache-brooklyn-cli"
+name = "apache-brooklyn-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["apache-brooklyn-cli"]
+
+[defaults]
+note = "Talks to a Brooklyn server; needs endpoint config"

@@ -1,0 +1,11 @@
+id = "xml-tooling-c"
+name = "xml-tooling-c"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xml-tooling-c"]
+
+[defaults]
+note = "High-level XML processing library; no standalone GUI"

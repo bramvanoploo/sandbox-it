@@ -1,0 +1,11 @@
+id = "elfx86exts"
+name = "elfx86exts"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["elfx86exts"]
+
+[defaults]
+note = "Read-only binary ISA extension decoder"

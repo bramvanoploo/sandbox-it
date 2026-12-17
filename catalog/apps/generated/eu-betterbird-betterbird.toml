@@ -1,0 +1,11 @@
+id = "eu-betterbird-betterbird"
+name = "Betterbird"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["eu.betterbird.Betterbird"]
+
+[defaults]
+note = "Mail/news client; needs network and write access to profile dir."

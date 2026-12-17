@@ -1,0 +1,11 @@
+id = "font-playwrite-au-tas"
+name = "font-playwrite-au-tas"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-au-tas"]
+
+[defaults]
+note = "Font package (Tasmania school handwriting model), no executable"

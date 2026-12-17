@@ -1,0 +1,8 @@
+id = "eva"
+name = "eva"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["eva"]

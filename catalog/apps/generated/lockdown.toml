@@ -1,0 +1,11 @@
+id = "lockdown"
+name = "lockdown"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["lockdown"]
+
+[defaults]
+note = "Audits and changes system security settings"

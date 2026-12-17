@@ -1,0 +1,8 @@
+id = "warzone-2100"
+name = "warzone-2100"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["warzone-2100"]

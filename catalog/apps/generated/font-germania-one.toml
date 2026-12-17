@@ -1,0 +1,11 @@
+id = "font-germania-one"
+name = "font-germania-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-germania-one"]
+
+[defaults]
+note = "Font cask: installs typeface files, no runnable app"

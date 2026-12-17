@@ -1,0 +1,11 @@
+id = "font-playwrite-nz"
+name = "font-playwrite-nz"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-nz"]
+
+[defaults]
+note = "Font files installed system-wide; no executable to run."

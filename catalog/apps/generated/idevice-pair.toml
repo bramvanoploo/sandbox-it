@@ -1,0 +1,8 @@
+id = "idevice-pair"
+name = "idevice-pair"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["idevice-pair"]

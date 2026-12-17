@@ -1,0 +1,11 @@
+id = "teslamate"
+name = "teslamate"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["teslamate"]
+
+[defaults]
+note = "Self-hosted Tesla data logger; runs as a long-lived service (typically Docker + Postgres)."

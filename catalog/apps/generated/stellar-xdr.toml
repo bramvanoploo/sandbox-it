@@ -1,0 +1,8 @@
+id = "stellar-xdr"
+name = "stellar-xdr"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["stellar-xdr"]

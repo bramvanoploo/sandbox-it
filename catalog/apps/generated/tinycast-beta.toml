@@ -1,0 +1,8 @@
+id = "tinycast-beta"
+name = "tinycast@beta"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tinycast@beta"]

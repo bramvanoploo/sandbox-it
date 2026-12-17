@@ -1,0 +1,11 @@
+id = "org-seul-crimson"
+name = "Crimson Fields"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.seul.crimson"]
+
+[defaults]
+note = "Turn-based tactics game; no dedicated game category"

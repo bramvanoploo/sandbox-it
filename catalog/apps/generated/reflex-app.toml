@@ -1,0 +1,8 @@
+id = "reflex-app"
+name = "reflex-app"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["reflex-app"]

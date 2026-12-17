@@ -1,0 +1,11 @@
+id = "libplist"
+name = "libplist"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libplist"]
+
+[defaults]
+note = "Shared library for Apple plist parsing"

@@ -1,0 +1,11 @@
+id = "swagger2markup-cli"
+name = "swagger2markup-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["swagger2markup-cli"]
+
+[defaults]
+note = "Converts Swagger specs to AsciiDoc/Markdown."

@@ -1,0 +1,11 @@
+id = "transmission-remote-gui"
+name = "transmission-remote-gui"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["transmission-remote-gui"]
+
+[defaults]
+note = "Remote control GUI for a Transmission daemon"

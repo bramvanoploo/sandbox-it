@@ -1,0 +1,8 @@
+id = "icann-rdap"
+name = "icann-rdap"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["icann-rdap"]

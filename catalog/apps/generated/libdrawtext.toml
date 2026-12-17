@@ -1,0 +1,11 @@
+id = "libdrawtext"
+name = "libdrawtext"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libdrawtext"]
+
+[defaults]
+note = "OpenGL text-rendering library; no GUI entry point."

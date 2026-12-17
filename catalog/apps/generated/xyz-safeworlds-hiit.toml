@@ -1,0 +1,11 @@
+id = "xyz-safeworlds-hiit"
+name = "Exercise Timer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["xyz.safeworlds.hiit"]
+
+[defaults]
+note = "HIIT interval timer."

@@ -1,0 +1,8 @@
+id = "ponysay"
+name = "ponysay"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ponysay"]

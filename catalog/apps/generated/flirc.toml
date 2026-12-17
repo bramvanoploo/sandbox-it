@@ -1,0 +1,11 @@
+id = "flirc"
+name = "flirc"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["flirc"]
+
+[defaults]
+note = "USB IR receiver configurator."

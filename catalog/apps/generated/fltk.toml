@@ -1,0 +1,11 @@
+id = "fltk"
+name = "fltk"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["fltk"]
+
+[defaults]
+note = "GUI toolkit library, not a standalone app"

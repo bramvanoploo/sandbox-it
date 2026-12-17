@@ -1,0 +1,12 @@
+id = "space-rirusha-cassette"
+name = "Cassette"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["space.rirusha.Cassette"]
+
+[defaults]
+extra_allowed_domains = ["music.yandex.ru", "*.music.yandex.ru"]
+note = "Unofficial Yandex Music streaming client"

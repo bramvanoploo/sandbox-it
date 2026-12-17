@@ -1,0 +1,8 @@
+id = "org-flozz-yoga-image-optimizer"
+name = "YOGA Image Optimizer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.flozz.yoga-image-optimizer"]

@@ -1,0 +1,11 @@
+id = "io-github-kyuyrii-meganimus"
+name = "Meganimus"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.kyuyrii.meganimus"]
+
+[defaults]
+note = "Creates desktop shortcuts for games"

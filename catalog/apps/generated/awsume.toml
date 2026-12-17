@@ -1,0 +1,12 @@
+id = "awsume"
+name = "awsume"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["awsume"]
+
+[defaults]
+extra_allowed_domains = ["*.amazonaws.com"]
+note = "Assumes IAM roles; shells out to awscli."

@@ -1,0 +1,11 @@
+id = "font-poiret-one"
+name = "font-poiret-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-poiret-one"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]

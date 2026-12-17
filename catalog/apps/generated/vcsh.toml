@@ -1,0 +1,11 @@
+id = "vcsh"
+name = "vcsh"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vcsh"]
+
+[defaults]
+note = "Git-backed config manager; operates on ~/.config/vcsh."

@@ -1,0 +1,11 @@
+id = "vv"
+name = "vv"
+category = "cli-tool"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vv"]
+
+[defaults]
+note = "GUI wrapper around Neovim."

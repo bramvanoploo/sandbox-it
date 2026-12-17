@@ -1,0 +1,11 @@
+id = "hurl"
+name = "hurl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hurl"]
+
+[defaults]
+note = "HTTP request runner/tester; needs outbound network"

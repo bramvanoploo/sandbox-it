@@ -1,0 +1,11 @@
+id = "bluestacks"
+name = "bluestacks"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bluestacks"]
+
+[defaults]
+note = "Android emulator; may require virtualization support."

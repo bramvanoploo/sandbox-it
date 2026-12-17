@@ -1,0 +1,11 @@
+id = "org-btchd-btchd-qt"
+name = "BitcoinHD Core"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.btchd.btchd-qt"]
+
+[defaults]
+note = "P2P node client; runs continuously in background"

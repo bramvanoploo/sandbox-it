@@ -1,0 +1,11 @@
+id = "vit"
+name = "vit"
+category = "productivity-chat"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["vit"]
+
+[defaults]
+note = "Taskwarrior frontend; needs taskwarrior data dir"

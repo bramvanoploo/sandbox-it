@@ -1,0 +1,11 @@
+id = "cppzmq"
+name = "cppzmq"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cppzmq"]
+
+[defaults]
+note = "Header-only libzmq binding; no runnable binary"

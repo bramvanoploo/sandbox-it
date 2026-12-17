@@ -1,0 +1,12 @@
+id = "opkssh"
+name = "opkssh"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["opkssh"]
+
+[defaults]
+note = "SSH auth helper via OpenID Connect"
+extra_allow_write = ["~/.ssh"]

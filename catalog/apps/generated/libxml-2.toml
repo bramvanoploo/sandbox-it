@@ -1,0 +1,11 @@
+id = "libxml-2"
+name = "libxml++@2"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxml++@2"]
+
+[defaults]
+note = "libxml++@2 wrapper; build dependency only"

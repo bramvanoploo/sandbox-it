@@ -1,0 +1,12 @@
+id = "amazon-chime"
+name = "amazon-chime"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["amazon-chime"]
+
+[defaults]
+extra_allowed_domains = ["*.amazon-chime.com", "*.awsapps.com"]
+note = "Meeting client; needs network access for calls."

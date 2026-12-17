@@ -1,0 +1,8 @@
+id = "arp-scan-rs"
+name = "arp-scan-rs"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["arp-scan-rs"]

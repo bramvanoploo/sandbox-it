@@ -1,0 +1,8 @@
+id = "material-colors"
+name = "material-colors"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["material-colors"]

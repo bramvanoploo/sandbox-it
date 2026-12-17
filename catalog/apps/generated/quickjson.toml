@@ -1,0 +1,11 @@
+id = "quickjson"
+name = "quickjson"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["quickjson"]
+
+[defaults]
+note = "Quick Look preview plugin"

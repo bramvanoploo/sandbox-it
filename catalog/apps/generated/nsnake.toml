@@ -1,0 +1,8 @@
+id = "nsnake"
+name = "nsnake"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["nsnake"]

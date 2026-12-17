@@ -1,0 +1,11 @@
+id = "io-github-shundhammer-qdirstat"
+name = "QDirStat"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.shundhammer.qdirstat"]
+
+[defaults]
+note = "Read-only disk usage analysis; grant read access to target directories."

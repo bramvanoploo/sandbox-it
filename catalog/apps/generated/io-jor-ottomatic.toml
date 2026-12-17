@@ -1,0 +1,11 @@
+id = "io-jor-ottomatic"
+name = "Otto Matic"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.jor.ottomatic"]
+
+[defaults]
+note = "Retro 3D platformer"

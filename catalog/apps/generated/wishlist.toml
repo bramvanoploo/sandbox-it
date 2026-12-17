@@ -1,0 +1,11 @@
+id = "wishlist"
+name = "wishlist"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wishlist"]
+
+[defaults]
+note = "SSH endpoint launcher menu"

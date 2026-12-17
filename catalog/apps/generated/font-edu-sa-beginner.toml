@@ -1,0 +1,12 @@
+id = "font-edu-sa-beginner"
+name = "font-edu-sa-beginner"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-edu-sa-beginner"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font-only cask; installs typeface files, no executable app."

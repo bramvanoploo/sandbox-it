@@ -1,0 +1,11 @@
+id = "cryptominisat"
+name = "cryptominisat"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cryptominisat"]
+
+[defaults]
+note = "SAT solver; CPU-intensive"

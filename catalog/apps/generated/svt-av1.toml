@@ -1,0 +1,8 @@
+id = "svt-av1"
+name = "svt-av1"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["svt-av1"]

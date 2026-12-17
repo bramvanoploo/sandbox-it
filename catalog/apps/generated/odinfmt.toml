@@ -1,0 +1,11 @@
+id = "odinfmt"
+name = "odinfmt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["odinfmt"]
+
+[defaults]
+note = "Source formatter for Odin."

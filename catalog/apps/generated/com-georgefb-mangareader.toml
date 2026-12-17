@@ -1,0 +1,11 @@
+id = "com-georgefb-mangareader"
+name = "Manga Reader"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.georgefb.mangareader"]
+
+[defaults]
+note = "Reads local manga files; needs library directory access"

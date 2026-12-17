@@ -1,0 +1,11 @@
+id = "font-markazi-text"
+name = "font-markazi-text"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-markazi-text"]
+
+[defaults]
+note = "Font files installed to system font directory"

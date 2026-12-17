@@ -1,0 +1,11 @@
+id = "gcr"
+name = "gcr"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gcr"]
+
+[defaults]
+note = "Shared library only; no standalone executable"

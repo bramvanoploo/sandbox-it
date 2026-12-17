@@ -1,0 +1,8 @@
+id = "io-github-pixeldoted-cosmic-ext-color-picker"
+name = "Color Picker for COSMIC™"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.pixeldoted.cosmic-ext-color-picker"]

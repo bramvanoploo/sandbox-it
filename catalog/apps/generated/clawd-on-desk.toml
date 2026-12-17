@@ -1,0 +1,8 @@
+id = "clawd-on-desk"
+name = "clawd-on-desk"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["clawd-on-desk"]

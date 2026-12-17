@@ -1,0 +1,11 @@
+id = "eu-planete-kraus-tarot"
+name = "The Amazing Rules Of TAROT"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["eu.planete_kraus.Tarot"]
+
+[defaults]
+note = "Card game vs AI opponent"

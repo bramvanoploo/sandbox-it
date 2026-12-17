@@ -1,0 +1,8 @@
+id = "tdr-molotok"
+name = "tdr-molotok"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tdr-molotok"]

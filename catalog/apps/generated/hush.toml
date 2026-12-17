@@ -1,0 +1,11 @@
+id = "hush"
+name = "hush"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["hush"]
+
+[defaults]
+note = "Safari extension; requires browser setup"

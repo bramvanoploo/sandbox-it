@@ -1,0 +1,11 @@
+id = "libmikmod"
+name = "libmikmod"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmikmod"]
+
+[defaults]
+note = "Portable module sound playback library."

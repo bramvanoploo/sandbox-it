@@ -1,0 +1,8 @@
+id = "java-beta"
+name = "java@beta"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["java@beta"]

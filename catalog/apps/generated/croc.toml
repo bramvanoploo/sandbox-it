@@ -1,0 +1,11 @@
+id = "croc"
+name = "croc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["croc"]
+
+[defaults]
+note = "P2P file transfer via public rendezvous server"

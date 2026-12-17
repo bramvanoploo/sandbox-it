@@ -1,0 +1,8 @@
+id = "sloth-cli"
+name = "sloth-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sloth-cli"]

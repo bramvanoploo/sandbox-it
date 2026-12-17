@@ -1,0 +1,11 @@
+id = "capstone"
+name = "capstone"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["capstone"]
+
+[defaults]
+note = "Disassembly framework library"

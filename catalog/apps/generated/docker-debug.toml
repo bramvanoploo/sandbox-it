@@ -1,0 +1,8 @@
+id = "docker-debug"
+name = "docker-debug"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["docker-debug"]

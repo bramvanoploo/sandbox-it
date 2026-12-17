@@ -1,0 +1,11 @@
+id = "macfuse-dev"
+name = "macfuse@dev"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["macfuse@dev"]
+
+[defaults]
+note = "Development build of FUSE filesystem extension; requires system extension approval and reboot"

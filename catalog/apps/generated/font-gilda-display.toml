@@ -1,0 +1,11 @@
+id = "font-gilda-display"
+name = "font-gilda-display"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-gilda-display"]
+
+[defaults]
+note = "Font cask: installs typeface files, no runnable app"

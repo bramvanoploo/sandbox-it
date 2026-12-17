@@ -1,0 +1,8 @@
+id = "fruit-screensaver"
+name = "fruit-screensaver"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["fruit-screensaver"]

@@ -1,0 +1,11 @@
+id = "us-zoom-zoom"
+name = "Zoom"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["us.zoom.Zoom"]
+
+[defaults]
+extra_allowed_domains = ["zoom.us"]

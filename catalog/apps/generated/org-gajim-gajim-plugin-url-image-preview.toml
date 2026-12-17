@@ -1,0 +1,11 @@
+id = "org-gajim-gajim-plugin-url-image-preview"
+name = "url_image_preview"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gajim.Gajim.Plugin.url_image_preview"]
+
+[defaults]
+note = "Gajim plugin, requires Gajim"

@@ -1,0 +1,11 @@
+id = "org-americanmonk-tipitakapalireader"
+name = "Tipitaka Pali Reader"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.americanmonk.TipitakaPaliReader"]
+
+[defaults]
+note = "Pali text reader for study"

@@ -1,0 +1,11 @@
+id = "git-annex-remote-rclone"
+name = "git-annex-remote-rclone"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-annex-remote-rclone"]
+
+[defaults]
+note = "git-annex special remote helper for rclone"

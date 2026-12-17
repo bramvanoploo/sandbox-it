@@ -1,0 +1,11 @@
+id = "vapoursynth-imwri"
+name = "vapoursynth-imwri"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vapoursynth-imwri"]
+
+[defaults]
+note = "VapourSynth plugin; needs ImageMagick"

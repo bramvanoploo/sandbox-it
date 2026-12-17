@@ -1,0 +1,11 @@
+id = "kafkactl-gcp-plugin"
+name = "kafkactl-gcp-plugin"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kafkactl-gcp-plugin"]
+
+[defaults]
+note = "kafkactl plugin for GCP Kafka; requires kafkactl and gcloud auth."

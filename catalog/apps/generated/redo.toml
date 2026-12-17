@@ -1,0 +1,8 @@
+id = "redo"
+name = "redo"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["redo"]

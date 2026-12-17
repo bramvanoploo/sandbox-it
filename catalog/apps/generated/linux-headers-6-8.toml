@@ -1,0 +1,11 @@
+id = "linux-headers-6-8"
+name = "linux-headers@6.8"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["linux-headers@6.8"]
+
+[defaults]
+note = "Kernel headers only; no executables"

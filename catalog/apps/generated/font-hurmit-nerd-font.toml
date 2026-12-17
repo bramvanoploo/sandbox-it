@@ -1,0 +1,11 @@
+id = "font-hurmit-nerd-font"
+name = "font-hurmit-nerd-font"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-hurmit-nerd-font"]
+
+[defaults]
+note = "Font files only; no executable UI"

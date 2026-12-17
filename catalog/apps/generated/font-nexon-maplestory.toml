@@ -1,0 +1,11 @@
+id = "font-nexon-maplestory"
+name = "font-nexon-maplestory"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-nexon-maplestory"]
+
+[defaults]
+note = "Font package; no executable app"

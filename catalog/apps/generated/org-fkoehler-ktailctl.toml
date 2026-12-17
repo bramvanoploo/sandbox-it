@@ -1,0 +1,11 @@
+id = "org-fkoehler-ktailctl"
+name = "KTailctl"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.fkoehler.KTailctl"]
+
+[defaults]
+note = "GUI helper for managing/monitoring Tailscale"

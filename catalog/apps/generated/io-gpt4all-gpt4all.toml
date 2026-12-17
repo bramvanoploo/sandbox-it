@@ -1,0 +1,11 @@
+id = "io-gpt4all-gpt4all"
+name = "GPT4ALL"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gpt4all.gpt4all"]
+
+[defaults]
+note = "Local LLM assistant with model downloads"

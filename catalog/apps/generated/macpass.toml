@@ -1,0 +1,8 @@
+id = "macpass"
+name = "macpass"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["macpass"]

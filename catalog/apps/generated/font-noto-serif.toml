@@ -1,0 +1,11 @@
+id = "font-noto-serif"
+name = "font-noto-serif"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-serif"]
+
+[defaults]
+note = "Font files only; no executable"

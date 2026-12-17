@@ -1,0 +1,11 @@
+id = "font-monocraft"
+name = "font-monocraft"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-monocraft"]
+
+[defaults]
+note = "Font cask; installs typeface files into system font directories."

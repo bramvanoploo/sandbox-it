@@ -1,0 +1,12 @@
+id = "equinox"
+name = "equinox"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["equinox"]
+
+[defaults]
+extra_allow_write = ["~/Library/Application Support/equinox"]
+note = "Generates dynamic wallpaper assets; needs write access to wallpaper output dir."

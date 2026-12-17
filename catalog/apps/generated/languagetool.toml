@@ -1,0 +1,11 @@
+id = "languagetool"
+name = "languagetool"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["languagetool"]
+
+[defaults]
+note = "Runs a local HTTP grammar/style-check server (default port 8081)"

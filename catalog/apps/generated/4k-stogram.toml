@@ -1,0 +1,11 @@
+id = "4k-stogram"
+name = "4k-stogram"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["4k-stogram"]
+
+[defaults]
+extra_allowed_domains = ["instagram.com", "cdninstagram.com"]

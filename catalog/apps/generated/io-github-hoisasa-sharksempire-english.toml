@@ -1,0 +1,8 @@
+id = "io-github-hoisasa-sharksempire-english"
+name = "Sharks Empire: English"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.hoisasa.SharksEmpire-English"]

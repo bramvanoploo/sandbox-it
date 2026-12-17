@@ -1,0 +1,8 @@
+id = "font-ribeye-marrow"
+name = "font-ribeye-marrow"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-ribeye-marrow"]

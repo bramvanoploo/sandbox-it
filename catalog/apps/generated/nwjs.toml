@@ -1,0 +1,11 @@
+id = "nwjs"
+name = "nwjs"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["nwjs"]
+
+[defaults]
+note = "Chromium/Node desktop app runtime"

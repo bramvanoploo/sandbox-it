@@ -1,0 +1,11 @@
+id = "font-gurajada"
+name = "font-gurajada"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-gurajada"]
+
+[defaults]
+note = "Font cask: installs typeface files only, no executable."

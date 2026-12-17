@@ -1,0 +1,11 @@
+id = "botan"
+name = "botan"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["botan"]
+
+[defaults]
+note = "Primarily a C++ crypto library; formula also installs the botan CLI."

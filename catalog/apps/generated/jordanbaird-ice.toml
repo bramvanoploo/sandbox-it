@@ -1,0 +1,11 @@
+id = "jordanbaird-ice"
+name = "jordanbaird-ice"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["jordanbaird-ice"]
+
+[defaults]
+note = "Menu bar management helper"

@@ -1,0 +1,11 @@
+id = "ca-victorz-acr-assaultcubereloaded"
+name = "AssaultCube Reloaded"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ca.victorz.acr.AssaultCubeReloaded"]
+
+[defaults]
+note = "FPS game; no game category available"

@@ -1,0 +1,11 @@
+id = "wy60"
+name = "wy60"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["wy60"]
+
+[defaults]
+note = "Terminal emulator for Wyse 60 terminals."

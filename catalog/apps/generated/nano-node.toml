@@ -1,0 +1,8 @@
+id = "nano-node"
+name = "nano-node"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nano-node"]

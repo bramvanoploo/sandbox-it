@@ -1,0 +1,11 @@
+id = "postgres-app"
+name = "postgres-app"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["postgres-app"]
+
+[defaults]
+note = "Wrapper launching a local Postgres server"

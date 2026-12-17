@@ -1,0 +1,11 @@
+id = "powder"
+name = "powder"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["powder"]
+
+[defaults]
+note = "Physics sandbox game"

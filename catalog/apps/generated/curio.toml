@@ -1,0 +1,8 @@
+id = "curio"
+name = "curio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["curio"]

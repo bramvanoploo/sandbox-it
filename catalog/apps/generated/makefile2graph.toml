@@ -1,0 +1,8 @@
+id = "makefile2graph"
+name = "makefile2graph"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["makefile2graph"]

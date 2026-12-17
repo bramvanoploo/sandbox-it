@@ -1,0 +1,11 @@
+id = "zurl"
+name = "zurl"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zurl"]
+
+[defaults]
+note = "ZeroMQ worker daemon for HTTP/WebSocket fetches"

@@ -1,0 +1,11 @@
+id = "surf-deckr-deckr"
+name = "Deckr"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["surf.deckr.deckr"]
+
+[defaults]
+note = "Deckr desktop client"

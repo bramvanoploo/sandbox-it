@@ -1,0 +1,12 @@
+id = "com-easyeda-easyedapro"
+name = "EasyEDA Pro"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.easyeda.EasyEDAPro"]
+
+[defaults]
+extra_allowed_domains = ["easyeda.com"]
+note = "Online PCB design tool; needs network access to EasyEDA service."

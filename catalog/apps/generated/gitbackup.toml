@@ -1,0 +1,11 @@
+id = "gitbackup"
+name = "gitbackup"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gitbackup"]
+
+[defaults]
+extra_allowed_domains = ["github.com", "bitbucket.org", "gitlab.com"]

@@ -1,0 +1,11 @@
+id = "libtommath"
+name = "libtommath"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libtommath"]
+
+[defaults]
+note = "Big-integer math library; no GUI"

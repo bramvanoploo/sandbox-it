@@ -1,0 +1,8 @@
+id = "io-gitlab-gjwu-pdf-tinkerer"
+name = "PDF Tinkerer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gitlab.gjwu.pdf-tinkerer"]

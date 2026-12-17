@@ -1,0 +1,8 @@
+id = "font-proza-libre"
+name = "font-proza-libre"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-proza-libre"]

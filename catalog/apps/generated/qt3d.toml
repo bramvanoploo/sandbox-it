@@ -1,0 +1,11 @@
+id = "qt3d"
+name = "qt3d"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qt3d"]
+
+[defaults]
+note = "Qt 3D module library, not a standalone app"

@@ -1,0 +1,11 @@
+id = "com-lakoliu-furtherance"
+name = "Furtherance"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.lakoliu.Furtherance"]
+
+[defaults]
+note = "Task/todo tracker"

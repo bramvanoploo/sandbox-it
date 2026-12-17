@@ -1,0 +1,8 @@
+id = "cool-retro-term"
+name = "cool-retro-term"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cool-retro-term"]

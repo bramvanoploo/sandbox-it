@@ -1,0 +1,11 @@
+id = "git-crypt"
+name = "git-crypt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-crypt"]
+
+[defaults]
+note = "Transparent file encryption inside a git repo"

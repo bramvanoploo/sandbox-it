@@ -1,0 +1,11 @@
+id = "org-hdfgroup-hdfcompass"
+name = "HDFCompass"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.hdfgroup.HDFCompass"]
+
+[defaults]
+note = "Read-only HDF5 browsing and plotting"

@@ -1,0 +1,12 @@
+id = "font-libron"
+name = "font-libron"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-libron"]
+
+[defaults]
+note = "E-reader text typeface installed to ~/Library/Fonts"
+extra_allow_write = ["~/Library/Fonts"]

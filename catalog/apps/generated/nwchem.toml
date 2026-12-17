@@ -1,0 +1,11 @@
+id = "nwchem"
+name = "nwchem"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nwchem"]
+
+[defaults]
+note = "Computational chemistry suite"

@@ -1,0 +1,11 @@
+id = "sse2neon"
+name = "sse2neon"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sse2neon"]
+
+[defaults]
+note = "Header-only translation library; no standalone binary."

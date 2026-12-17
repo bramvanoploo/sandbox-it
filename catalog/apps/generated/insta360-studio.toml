@@ -1,0 +1,8 @@
+id = "insta360-studio"
+name = "insta360-studio"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["insta360-studio"]

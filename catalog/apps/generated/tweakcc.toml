@@ -1,0 +1,11 @@
+id = "tweakcc"
+name = "tweakcc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tweakcc"]
+
+[defaults]
+note = "Configures Claude Code settings files"

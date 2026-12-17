@@ -1,0 +1,12 @@
+id = "scdl"
+name = "scdl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["scdl"]
+
+[defaults]
+extra_allowed_domains = ["soundcloud.com", "*.soundcloud.com"]
+note = "Downloads SoundCloud tracks/sets"

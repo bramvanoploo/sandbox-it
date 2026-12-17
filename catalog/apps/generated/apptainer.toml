@@ -1,0 +1,11 @@
+id = "apptainer"
+name = "apptainer"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["apptainer"]
+
+[defaults]
+note = "Unprivileged container runtime; needs user namespaces."

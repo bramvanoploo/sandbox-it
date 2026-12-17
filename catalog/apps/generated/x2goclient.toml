@@ -1,0 +1,11 @@
+id = "x2goclient"
+name = "x2goclient"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["x2goclient"]
+
+[defaults]
+note = "Remote desktop client"

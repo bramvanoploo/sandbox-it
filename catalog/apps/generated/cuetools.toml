@@ -1,0 +1,11 @@
+id = "cuetools"
+name = "cuetools"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cuetools"]
+
+[defaults]
+note = "Utilities for .cue/.toc sheet images"

@@ -1,0 +1,8 @@
+id = "rakudo"
+name = "rakudo"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rakudo"]

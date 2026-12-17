@@ -1,0 +1,12 @@
+id = "com-xnview-xnconvert"
+name = "XnConvert"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.xnview.XnConvert"]
+
+[defaults]
+extra_allow_write = ["~/Pictures"]
+note = "Batch image conversion; also usable from CLI"

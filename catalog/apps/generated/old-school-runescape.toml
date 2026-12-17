@@ -1,0 +1,8 @@
+id = "old-school-runescape"
+name = "old-school-runescape"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["old-school-runescape"]

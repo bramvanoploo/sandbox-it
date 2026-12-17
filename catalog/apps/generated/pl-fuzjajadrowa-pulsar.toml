@@ -1,0 +1,8 @@
+id = "pl-fuzjajadrowa-pulsar"
+name = "Pulsar"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["pl.fuzjajadrowa.pulsar"]

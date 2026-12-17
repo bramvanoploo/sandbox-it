@@ -1,0 +1,8 @@
+id = "me-dumke-deliveries"
+name = "Deliveries"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["me.dumke.deliveries"]

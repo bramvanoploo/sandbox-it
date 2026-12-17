@@ -1,0 +1,8 @@
+id = "deepseek-harness"
+name = "deepseek-harness"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["deepseek-harness"]

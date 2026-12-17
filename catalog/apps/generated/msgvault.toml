@@ -1,0 +1,8 @@
+id = "msgvault"
+name = "msgvault"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["msgvault"]

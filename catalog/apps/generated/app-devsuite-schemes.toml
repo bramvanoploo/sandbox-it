@@ -1,0 +1,8 @@
+id = "app-devsuite-schemes"
+name = "Schemes"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.devsuite.Schemes"]

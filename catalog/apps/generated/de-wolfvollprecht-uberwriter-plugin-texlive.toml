@@ -1,0 +1,11 @@
+id = "de-wolfvollprecht-uberwriter-plugin-texlive"
+name = "TexLive"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.wolfvollprecht.UberWriter.Plugin.TexLive"]
+
+[defaults]
+note = "LaTeX runtime plugin for UberWriter; no standalone GUI"

@@ -1,0 +1,11 @@
+id = "julius"
+name = "julius"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["julius"]
+
+[defaults]
+note = "Two-pass LVCSR speech recognition engine, invoked from CLI"

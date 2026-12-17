@@ -1,0 +1,8 @@
+id = "elgato-game-capture-hd"
+name = "elgato-game-capture-hd"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["elgato-game-capture-hd"]

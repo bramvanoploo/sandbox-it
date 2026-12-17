@@ -1,0 +1,11 @@
+id = "font-playwrite-be-wal-guides"
+name = "font-playwrite-be-wal-guides"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-be-wal-guides"]
+
+[defaults]
+note = "Font package with writing guides; no executable"

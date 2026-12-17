@@ -1,0 +1,11 @@
+id = "liclipse"
+name = "liclipse"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["liclipse"]
+
+[defaults]
+note = "Eclipse plugin; requires Eclipse IDE"

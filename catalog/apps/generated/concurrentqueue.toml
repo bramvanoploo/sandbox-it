@@ -1,0 +1,11 @@
+id = "concurrentqueue"
+name = "concurrentqueue"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["concurrentqueue"]
+
+[defaults]
+note = "Header-only C++ library; no executable."

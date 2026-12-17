@@ -1,0 +1,8 @@
+id = "bandage"
+name = "bandage"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bandage"]

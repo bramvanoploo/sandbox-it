@@ -1,0 +1,8 @@
+id = "io-github-streetpea-chiaki4deck"
+name = "chiaki-ng"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.streetpea.Chiaki4deck"]

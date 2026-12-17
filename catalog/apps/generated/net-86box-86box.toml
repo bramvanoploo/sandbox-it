@@ -1,0 +1,8 @@
+id = "net-86box-86box"
+name = "86Box"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net._86box._86Box"]

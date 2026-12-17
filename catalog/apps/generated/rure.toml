@@ -1,0 +1,11 @@
+id = "rure"
+name = "rure"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rure"]
+
+[defaults]
+note = "Library crate (Rust regex C API); no standalone binary"

@@ -1,0 +1,8 @@
+id = "org-gnome-five-or-more"
+name = "Five or More"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.five-or-more"]

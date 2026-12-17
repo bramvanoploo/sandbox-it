@@ -1,0 +1,11 @@
+id = "io-github-moonlight-mod-moonlight-installer"
+name = "moonlight installer"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.moonlight_mod.moonlight-installer"]
+
+[defaults]
+note = "Installer script for a Discord client mod; needs write access to Discord install dir."

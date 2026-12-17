@@ -1,0 +1,11 @@
+id = "org-gnome-sudoku"
+name = "GNOME Sudoku"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.Sudoku"]
+
+[defaults]
+note = "Classic puzzle game; no dedicated game category"

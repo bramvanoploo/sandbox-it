@@ -1,0 +1,12 @@
+id = "org-jellyfin-jellyfinserver"
+name = "Jellyfin Server"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.jellyfin.JellyfinServer"]
+
+[defaults]
+note = "Runs as media server daemon with web UI"
+extra_allowed_domains = ["localhost", "127.0.0.1"]

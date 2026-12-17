@@ -1,0 +1,11 @@
+id = "numpy"
+name = "numpy"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["numpy"]
+
+[defaults]
+note = "Python library installed via pip"

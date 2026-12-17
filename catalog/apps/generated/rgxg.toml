@@ -1,0 +1,11 @@
+id = "rgxg"
+name = "rgxg"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rgxg"]
+
+[defaults]
+note = "C library plus rgxg CLI for generating regexes"

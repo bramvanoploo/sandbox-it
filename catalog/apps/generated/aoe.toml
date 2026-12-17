@@ -1,0 +1,8 @@
+id = "aoe"
+name = "aoe"
+category = "ai-agent"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["aoe"]

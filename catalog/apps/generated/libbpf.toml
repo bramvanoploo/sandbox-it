@@ -1,0 +1,11 @@
+id = "libbpf"
+name = "libbpf"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libbpf"]
+
+[defaults]
+note = "BPF library; kernel-facing, no GUI."

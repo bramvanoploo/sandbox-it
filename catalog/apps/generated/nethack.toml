@@ -1,0 +1,11 @@
+id = "nethack"
+name = "nethack"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["nethack"]
+
+[defaults]
+note = "Terminal roguelike game"

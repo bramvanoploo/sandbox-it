@@ -1,0 +1,11 @@
+id = "font-martel"
+name = "font-martel"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-martel"]
+
+[defaults]
+note = "Font files installed to system font directory"

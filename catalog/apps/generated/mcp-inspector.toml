@@ -1,0 +1,11 @@
+id = "mcp-inspector"
+name = "mcp-inspector"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mcp-inspector"]
+
+[defaults]
+note = "Launches a browser-based inspector UI for MCP servers"

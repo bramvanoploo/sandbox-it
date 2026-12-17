@@ -1,0 +1,8 @@
+id = "io-github-tanaybhomia-whisp"
+name = "Whisp"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.tanaybhomia.Whisp"]

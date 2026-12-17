@@ -1,0 +1,8 @@
+id = "baml"
+name = "baml"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["baml"]

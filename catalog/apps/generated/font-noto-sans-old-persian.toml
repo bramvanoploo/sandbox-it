@@ -1,0 +1,11 @@
+id = "font-noto-sans-old-persian"
+name = "font-noto-sans-old-persian"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-old-persian"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable."

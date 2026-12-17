@@ -1,0 +1,11 @@
+id = "pocket-id"
+name = "pocket-id"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pocket-id"]
+
+[defaults]
+note = "Runs as an auth server daemon; needs persistent data dir."

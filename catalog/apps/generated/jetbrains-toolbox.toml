@@ -1,0 +1,8 @@
+id = "jetbrains-toolbox"
+name = "jetbrains-toolbox"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["jetbrains-toolbox"]

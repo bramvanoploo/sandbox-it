@@ -1,0 +1,11 @@
+id = "nbping"
+name = "nbping"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["nbping"]
+
+[defaults]
+note = "Terminal UI ping monitor; requires raw socket/ICMP access."

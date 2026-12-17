@@ -1,0 +1,8 @@
+id = "com-kgurgul-cpuinfo"
+name = "CPU Info"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.kgurgul.cpuinfo"]

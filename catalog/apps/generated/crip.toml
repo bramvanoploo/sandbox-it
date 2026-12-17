@@ -1,0 +1,8 @@
+id = "crip"
+name = "crip"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["crip"]

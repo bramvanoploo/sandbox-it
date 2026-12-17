@@ -1,0 +1,8 @@
+id = "rake-completion"
+name = "rake-completion"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rake-completion"]

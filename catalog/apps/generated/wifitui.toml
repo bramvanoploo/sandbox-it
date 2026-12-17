@@ -1,0 +1,8 @@
+id = "wifitui"
+name = "wifitui"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["wifitui"]

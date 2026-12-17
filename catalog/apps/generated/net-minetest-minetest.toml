@@ -1,0 +1,12 @@
+id = "net-minetest-minetest"
+name = "Luanti"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.minetest.Minetest"]
+
+[defaults]
+note = "GUI game client; multiplayer may need outbound network access."
+extra_allowed_domains = ["minetest.net", "luanti.org"]

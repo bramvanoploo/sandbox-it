@@ -1,0 +1,11 @@
+id = "libvo-aacenc"
+name = "libvo-aacenc"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libvo-aacenc"]
+
+[defaults]
+note = "AAC encoder library only."

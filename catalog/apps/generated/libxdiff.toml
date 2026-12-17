@@ -1,0 +1,11 @@
+id = "libxdiff"
+name = "libxdiff"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxdiff"]
+
+[defaults]
+note = "Diff library; no standalone executable"

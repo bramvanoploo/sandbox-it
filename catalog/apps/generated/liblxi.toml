@@ -1,0 +1,11 @@
+id = "liblxi"
+name = "liblxi"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["liblxi"]
+
+[defaults]
+note = "C API library for LXI instruments; no executable"

@@ -1,0 +1,11 @@
+id = "com-ktechpit-orion"
+name = "Orion Torrent Client"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.ktechpit.orion"]
+
+[defaults]
+note = "BitTorrent client; needs inbound/outbound peer connectivity and writable download dir."

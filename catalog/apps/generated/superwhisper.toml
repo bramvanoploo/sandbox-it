@@ -1,0 +1,11 @@
+id = "superwhisper"
+name = "superwhisper"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["superwhisper"]
+
+[defaults]
+note = "Dictation app; needs microphone and accessibility permissions."

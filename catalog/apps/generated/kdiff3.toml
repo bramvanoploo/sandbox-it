@@ -1,0 +1,8 @@
+id = "kdiff3"
+name = "kdiff3"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["kdiff3"]

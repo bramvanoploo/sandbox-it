@@ -1,0 +1,11 @@
+id = "font-molle"
+name = "font-molle"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-molle"]
+
+[defaults]
+note = "Font cask: installs typeface files into the user font directory; no executable or GUI."

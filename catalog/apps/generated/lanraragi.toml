@@ -1,0 +1,11 @@
+id = "lanraragi"
+name = "lanraragi"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["lanraragi"]
+
+[defaults]
+note = "Self-hosted web server for manga/doujinshi archive; UI served on localhost"

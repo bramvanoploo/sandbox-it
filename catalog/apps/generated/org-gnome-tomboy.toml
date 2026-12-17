@@ -1,0 +1,12 @@
+id = "org-gnome-tomboy"
+name = "Tomboy"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.Tomboy"]
+
+[defaults]
+extra_allow_write = ["~/.local/share/tomboy"]
+note = "Note-taking"

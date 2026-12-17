@@ -1,0 +1,11 @@
+id = "org-opensurge2d-opensurge"
+name = "Surge Engine"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.opensurge2d.OpenSurge"]
+
+[defaults]
+note = "Retro platformer game and level editor"

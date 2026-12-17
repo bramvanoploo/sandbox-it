@@ -1,0 +1,11 @@
+id = "com-nolimitconnect-nolimitconnect"
+name = "NoLimitConnect"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.nolimitconnect.NoLimitConnect"]
+
+[defaults]
+note = "Social network client."

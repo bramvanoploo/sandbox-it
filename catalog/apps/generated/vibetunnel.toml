@@ -1,0 +1,11 @@
+id = "vibetunnel"
+name = "vibetunnel"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vibetunnel"]
+
+[defaults]
+note = "Serves terminal over local HTTP; access via localhost in browser."

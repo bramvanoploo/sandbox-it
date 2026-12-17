@@ -1,0 +1,11 @@
+id = "cpu-features"
+name = "cpu_features"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cpu_features"]
+
+[defaults]
+note = "C99 CPU feature detection library; no runnable binary"

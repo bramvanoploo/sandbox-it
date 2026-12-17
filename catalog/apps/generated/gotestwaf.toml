@@ -1,0 +1,11 @@
+id = "gotestwaf"
+name = "gotestwaf"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gotestwaf"]
+
+[defaults]
+note = "Security testing tool; only run against authorized targets."

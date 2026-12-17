@@ -1,0 +1,8 @@
+id = "spacewalker"
+name = "spacewalker"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["spacewalker"]

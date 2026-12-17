@@ -1,0 +1,11 @@
+id = "massdns"
+name = "massdns"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["massdns"]
+
+[defaults]
+note = "DNS enumeration/resolution CLI; needs outbound DNS access."

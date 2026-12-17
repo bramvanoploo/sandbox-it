@@ -1,0 +1,11 @@
+id = "rbenv-chefdk"
+name = "rbenv-chefdk"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rbenv-chefdk"]
+
+[defaults]
+note = "rbenv plugin exposing ChefDK as a Ruby version"

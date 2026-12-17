@@ -1,0 +1,11 @@
+id = "firestorm"
+name = "firestorm"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["firestorm"]
+
+[defaults]
+note = "Virtual world viewer client"

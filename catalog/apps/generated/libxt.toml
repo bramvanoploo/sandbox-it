@@ -1,0 +1,11 @@
+id = "libxt"
+name = "libxt"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxt"]
+
+[defaults]
+note = "X Toolkit Intrinsics library"

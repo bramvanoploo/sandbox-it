@@ -1,0 +1,11 @@
+id = "io-github-ec-quake3e-openarena"
+name = "OpenArena"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.ec_.Quake3e.OpenArena"]
+
+[defaults]
+note = "FPS game; no dedicated game category"

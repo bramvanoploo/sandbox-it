@@ -1,0 +1,11 @@
+id = "org-freedesktop-sdk-extension-dotnet5"
+name = ".NET 5 SDK extension"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.dotnet5"]
+
+[defaults]
+note = "SDK/runtime extension module, no GUI"

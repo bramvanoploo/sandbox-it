@@ -1,0 +1,11 @@
+id = "io-github-dtsudo-symbiosischess"
+name = "Symbiosis Chess"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.dtsudo.SymbiosisChess"]
+
+[defaults]
+note = "Chess game paired with Stockfish engine"

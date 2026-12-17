@@ -1,0 +1,12 @@
+id = "font-lekton-nerd-font"
+name = "font-lekton-nerd-font"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-lekton-nerd-font"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Patched monospace font with icon glyphs for terminals"

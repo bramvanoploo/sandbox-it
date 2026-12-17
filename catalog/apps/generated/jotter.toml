@@ -1,0 +1,8 @@
+id = "jotter"
+name = "jotter"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["jotter"]

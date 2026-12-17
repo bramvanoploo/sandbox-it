@@ -1,0 +1,11 @@
+id = "semeru-jdk-open-8"
+name = "semeru-jdk-open@8"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["semeru-jdk-open@8"]
+
+[defaults]
+note = "JDK 8 with OpenJ9 JVM; provides java/javac binaries"

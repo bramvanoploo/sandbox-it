@@ -1,0 +1,11 @@
+id = "io-gitlab-daikhan-stable"
+name = "Daikhan"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gitlab.daikhan.stable"]
+
+[defaults]
+note = "Media player for video/audio"

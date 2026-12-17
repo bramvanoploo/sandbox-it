@@ -1,0 +1,11 @@
+id = "retrobatch"
+name = "retrobatch"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["retrobatch"]
+
+[defaults]
+note = "Batch image processing"

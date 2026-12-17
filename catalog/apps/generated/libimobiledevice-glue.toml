@@ -1,0 +1,11 @@
+id = "libimobiledevice-glue"
+name = "libimobiledevice-glue"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libimobiledevice-glue"]
+
+[defaults]
+note = "Shared helper library for libimobiledevice projects"

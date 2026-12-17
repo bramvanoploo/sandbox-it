@@ -1,0 +1,11 @@
+id = "com-itopia-client"
+name = "itopia Remote Desktop Client"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.itopia.client"]
+
+[defaults]
+note = "RDP client; needs outbound TCP 3389 to user-configured hosts"

@@ -1,0 +1,11 @@
+id = "font-phetsarath"
+name = "font-phetsarath"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-phetsarath"]
+
+[defaults]
+note = "Font files installed to system font directory"

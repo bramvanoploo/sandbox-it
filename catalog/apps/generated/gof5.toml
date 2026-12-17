@@ -1,0 +1,8 @@
+id = "gof5"
+name = "gof5"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gof5"]

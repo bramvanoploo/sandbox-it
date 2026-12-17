@@ -1,0 +1,11 @@
+id = "odpi"
+name = "odpi"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["odpi"]
+
+[defaults]
+note = "ODPI driver library for Oracle; no interactive UI."

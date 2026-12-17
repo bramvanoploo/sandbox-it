@@ -1,0 +1,8 @@
+id = "openclaw-cli"
+name = "openclaw-cli"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openclaw-cli"]

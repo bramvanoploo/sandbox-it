@@ -1,0 +1,11 @@
+id = "serialosc"
+name = "serialosc"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["serialosc"]
+
+[defaults]
+note = "Daemon exposing a TCP control port for monome devices"

@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-vst3plugins-surge"
+name = "Surge"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Vst3Plugins.Surge"]
+
+[defaults]
+note = "VST3 synth plugin bundle"

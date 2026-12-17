@@ -1,0 +1,11 @@
+id = "libbcg729"
+name = "libbcg729"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libbcg729"]
+
+[defaults]
+note = "G.729 codec library; no standalone binary."

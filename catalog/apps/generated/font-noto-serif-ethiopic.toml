@@ -1,0 +1,11 @@
+id = "font-noto-serif-ethiopic"
+name = "font-noto-serif-ethiopic"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-serif-ethiopic"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable UI"

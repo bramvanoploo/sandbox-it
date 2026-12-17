@@ -1,0 +1,11 @@
+id = "font-biorhyme"
+name = "font-biorhyme"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-biorhyme"]
+
+[defaults]
+note = "Variable font family installed to system font directory"

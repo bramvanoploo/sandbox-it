@@ -1,0 +1,11 @@
+id = "com-voxdsp-tuxscape2"
+name = "TuxScape2"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.voxdsp.TuxScape2"]
+
+[defaults]
+note = "SDL2 adventure game; no sandbox category fits better."

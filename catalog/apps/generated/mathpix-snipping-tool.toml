@@ -1,0 +1,11 @@
+id = "mathpix-snipping-tool"
+name = "mathpix-snipping-tool"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mathpix-snipping-tool"]
+
+[defaults]
+note = "Screenshot OCR snipping tool; requires Mathpix account"

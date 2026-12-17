@@ -1,0 +1,11 @@
+id = "com-github-bcedu-valasimplehttpserver"
+name = "VServer"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.bcedu.valasimplehttpserver"]
+
+[defaults]
+note = "Serves local files over HTTP"

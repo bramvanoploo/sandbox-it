@@ -1,0 +1,11 @@
+id = "microsoft-openjdk-17"
+name = "microsoft-openjdk@17"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["microsoft-openjdk@17"]
+
+[defaults]
+note = "JDK 17 runtime; java/javac CLI tools"

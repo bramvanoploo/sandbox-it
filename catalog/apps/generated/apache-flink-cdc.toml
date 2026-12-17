@@ -1,0 +1,11 @@
+id = "apache-flink-cdc"
+name = "apache-flink-cdc"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["apache-flink-cdc"]
+
+[defaults]
+note = "Runs as a long-lived Flink streaming job"

@@ -1,0 +1,11 @@
+id = "io-github-sitraorg-sitra"
+name = "Sitra"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.sitraorg.sitra"]
+
+[defaults]
+note = "Downloads fonts from online repositories"

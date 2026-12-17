@@ -1,0 +1,12 @@
+id = "com-microsoft-azurestorageexplorer"
+name = "Azure Storage Explorer"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.microsoft.AzureStorageExplorer"]
+
+[defaults]
+extra_allowed_domains = ["management.azure.com", "login.microsoftonline.com", "core.windows.net"]
+note = "Manages Azure blob/queue/table storage over HTTPS"

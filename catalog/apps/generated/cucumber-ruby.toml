@@ -1,0 +1,11 @@
+id = "cucumber-ruby"
+name = "cucumber-ruby"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cucumber-ruby"]
+
+[defaults]
+note = "Ruby BDD test runner"

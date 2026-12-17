@@ -1,0 +1,8 @@
+id = "net-mediaarea-dvanalyzer"
+name = "DV Analyzer"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.mediaarea.DVAnalyzer"]

@@ -1,0 +1,8 @@
+id = "aiven-client"
+name = "aiven-client"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aiven-client"]

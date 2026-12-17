@@ -1,0 +1,11 @@
+id = "passenger"
+name = "passenger"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["passenger"]
+
+[defaults]
+note = "App server for Ruby/Python/Node"

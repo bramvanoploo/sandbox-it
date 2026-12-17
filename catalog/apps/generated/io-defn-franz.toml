@@ -1,0 +1,11 @@
+id = "io-defn-franz"
+name = "Franz"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.defn.Franz"]
+
+[defaults]
+note = "Desktop client for Apache Kafka topics/messaging"

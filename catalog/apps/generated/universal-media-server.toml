@@ -1,0 +1,8 @@
+id = "universal-media-server"
+name = "universal-media-server"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["universal-media-server"]

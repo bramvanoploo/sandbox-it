@@ -1,0 +1,11 @@
+id = "dynare"
+name = "dynare"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dynare"]
+
+[defaults]
+note = "Econometric/DSGE model estimation via CLI scripts"

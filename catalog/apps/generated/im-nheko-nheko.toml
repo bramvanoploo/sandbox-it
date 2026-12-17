@@ -1,0 +1,11 @@
+id = "im-nheko-nheko"
+name = "nheko"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["im.nheko.Nheko"]
+
+[defaults]
+note = "Matrix chat client; connects to user's homeserver."

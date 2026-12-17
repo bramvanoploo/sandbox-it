@@ -1,0 +1,8 @@
+id = "dev-geopjr-archives"
+name = "Archives"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.geopjr.Archives"]

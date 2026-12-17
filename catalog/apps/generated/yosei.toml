@@ -1,0 +1,11 @@
+id = "yosei"
+name = "yosei"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["yosei"]
+
+[defaults]
+note = "Remote desktop server; runs persistently to accept connections."

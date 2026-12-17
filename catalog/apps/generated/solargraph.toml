@@ -1,0 +1,11 @@
+id = "solargraph"
+name = "solargraph"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["solargraph"]
+
+[defaults]
+note = "Ruby LSP server, stdio daemon for editors"

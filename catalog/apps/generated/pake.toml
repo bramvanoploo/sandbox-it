@@ -1,0 +1,11 @@
+id = "pake"
+name = "pake"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pake"]
+
+[defaults]
+note = "Webview wrapper that repackages web apps as desktop windows"

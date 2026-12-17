@@ -1,0 +1,11 @@
+id = "rex-app-snapshot"
+name = "rex-app@snapshot"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["rex-app@snapshot"]
+
+[defaults]
+note = "Snapshot build of rex multiplexer"

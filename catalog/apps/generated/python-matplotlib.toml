@@ -1,0 +1,11 @@
+id = "python-matplotlib"
+name = "python-matplotlib"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["python-matplotlib"]
+
+[defaults]
+note = "Plotting library; scripts only."

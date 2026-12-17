@@ -1,0 +1,11 @@
+id = "vernier-spectral-analysis"
+name = "vernier-spectral-analysis"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vernier-spectral-analysis"]
+
+[defaults]
+note = "Spectrometer data analysis GUI"

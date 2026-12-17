@@ -1,0 +1,8 @@
+id = "kindle-comic-creator"
+name = "kindle-comic-creator"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["kindle-comic-creator"]

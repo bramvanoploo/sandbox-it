@@ -1,0 +1,11 @@
+id = "ankerwork"
+name = "ankerwork"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ankerwork"]
+
+[defaults]
+note = "Webcam and audio device configuration software"

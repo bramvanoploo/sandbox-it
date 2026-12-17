@@ -1,0 +1,11 @@
+id = "tile38"
+name = "tile38"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tile38"]
+
+[defaults]
+note = "Runs a TCP server on port 9851"

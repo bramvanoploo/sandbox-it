@@ -1,0 +1,11 @@
+id = "socket-vmnet"
+name = "socket_vmnet"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["socket_vmnet"]
+
+[defaults]
+note = "Runs as privileged daemon for rootless QEMU vmnet"

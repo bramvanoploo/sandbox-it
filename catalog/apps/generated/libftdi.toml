@@ -1,0 +1,11 @@
+id = "libftdi"
+name = "libftdi"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libftdi"]
+
+[defaults]
+note = "FTDI chip access library; no executable."

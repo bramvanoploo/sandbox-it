@@ -1,0 +1,11 @@
+id = "crystalline"
+name = "crystalline"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["crystalline"]
+
+[defaults]
+note = "LSP server over stdio"

@@ -1,0 +1,11 @@
+id = "font-bahiana"
+name = "font-bahiana"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-bahiana"]
+
+[defaults]
+note = "Font files only; no executable"

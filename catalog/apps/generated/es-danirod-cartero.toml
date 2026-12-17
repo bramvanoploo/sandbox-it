@@ -1,0 +1,11 @@
+id = "es-danirod-cartero"
+name = "Cartero"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["es.danirod.Cartero"]
+
+[defaults]
+note = "GUI HTTP/API client"

@@ -1,0 +1,12 @@
+id = "reckoner"
+name = "reckoner"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["reckoner"]
+
+[defaults]
+extra_allowed_domains = ["github.com", "raw.githubusercontent.com", "charts.chartmuseum.org"]
+note = "Manages Helm releases; needs kubeconfig and cluster access."

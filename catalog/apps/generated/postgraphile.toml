@@ -1,0 +1,11 @@
+id = "postgraphile"
+name = "postgraphile"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["postgraphile"]
+
+[defaults]
+note = "GraphQL API server; needs DATABASE_URL."

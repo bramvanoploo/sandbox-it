@@ -1,0 +1,11 @@
+id = "kubeaudit"
+name = "kubeaudit"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kubeaudit"]
+
+[defaults]
+note = "Audits clusters against common security controls."

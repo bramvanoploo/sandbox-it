@@ -1,0 +1,11 @@
+id = "herdr"
+name = "herdr"
+category = "ai-agent"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["herdr"]
+
+[defaults]
+note = "Terminal multiplexer for agent sessions"

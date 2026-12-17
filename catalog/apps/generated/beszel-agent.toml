@@ -1,0 +1,11 @@
+id = "beszel-agent"
+name = "beszel-agent"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["beszel-agent"]
+
+[defaults]
+note = "Long-running agent reporting to a Beszel hub."

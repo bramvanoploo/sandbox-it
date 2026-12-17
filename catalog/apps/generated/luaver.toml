@@ -1,0 +1,11 @@
+id = "luaver"
+name = "luaver"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["luaver"]
+
+[defaults]
+note = "Version manager for Lua/LuaJIT/Luarocks; installs into ~/.luaver."

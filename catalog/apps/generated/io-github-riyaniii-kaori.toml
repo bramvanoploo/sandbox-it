@@ -1,0 +1,11 @@
+id = "io-github-riyaniii-kaori"
+name = "Kaori"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.riyaniii.Kaori"]
+
+[defaults]
+note = "Comic reader"

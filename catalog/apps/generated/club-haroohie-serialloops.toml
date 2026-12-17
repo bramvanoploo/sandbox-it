@@ -1,0 +1,11 @@
+id = "club-haroohie-serialloops"
+name = "Serial Loops"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["club.haroohie.SerialLoops"]
+
+[defaults]
+note = "Editor tool for Suzumiya Haruhi no Chokuretsu"

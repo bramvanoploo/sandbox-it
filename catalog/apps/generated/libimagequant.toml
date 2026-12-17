@@ -1,0 +1,11 @@
+id = "libimagequant"
+name = "libimagequant"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libimagequant"]
+
+[defaults]
+note = "Palette quantization library; dependency only"

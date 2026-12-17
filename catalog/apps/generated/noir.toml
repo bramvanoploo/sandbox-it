@@ -1,0 +1,8 @@
+id = "noir"
+name = "noir"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["noir"]

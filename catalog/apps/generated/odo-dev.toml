@@ -1,0 +1,11 @@
+id = "odo-dev"
+name = "odo-dev"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["odo-dev"]
+
+[defaults]
+note = "Kubernetes/OpenShift developer CLI; needs cluster access."

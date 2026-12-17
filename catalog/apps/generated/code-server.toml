@@ -1,0 +1,11 @@
+id = "code-server"
+name = "code-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["code-server"]
+
+[defaults]
+note = "Serves VS Code web UI on localhost:8080"

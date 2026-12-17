@@ -1,0 +1,11 @@
+id = "com-github-needleandthread-vocal"
+name = "vocal"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.needleandthread.vocal"]
+
+[defaults]
+note = "Email client; needs network access to mail providers."

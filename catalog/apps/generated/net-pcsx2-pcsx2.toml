@@ -1,0 +1,8 @@
+id = "net-pcsx2-pcsx2"
+name = "PCSX2"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.pcsx2.PCSX2"]

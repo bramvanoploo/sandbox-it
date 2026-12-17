@@ -1,0 +1,11 @@
+id = "arrayfire"
+name = "arrayfire"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["arrayfire"]
+
+[defaults]
+note = "GPU library; needs an available OpenCL/CUDA device"

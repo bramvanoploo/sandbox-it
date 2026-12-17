@@ -1,0 +1,12 @@
+id = "gradle-8"
+name = "gradle@8"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gradle@8"]
+
+[defaults]
+extra_allow_write = ["~/.gradle"]
+note = "Versioned Gradle; needs writable Gradle cache/home."

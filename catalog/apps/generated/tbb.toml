@@ -1,0 +1,11 @@
+id = "tbb"
+name = "tbb"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tbb"]
+
+[defaults]
+note = "C++ threading library (TBB); no standalone binary"

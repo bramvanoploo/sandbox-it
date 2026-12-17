@@ -1,0 +1,11 @@
+id = "apache-drill"
+name = "apache-drill"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["apache-drill"]
+
+[defaults]
+note = "Runs drillbit daemon; web UI on port 8043"

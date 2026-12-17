@@ -1,0 +1,11 @@
+id = "com-bladecoder-adventure-editor"
+name = "Adventure Editor"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.bladecoder.adventure-editor"]
+
+[defaults]
+note = "Point-and-click adventure game engine and editor"

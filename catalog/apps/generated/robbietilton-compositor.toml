@@ -1,0 +1,8 @@
+id = "robbietilton-compositor"
+name = "robbietilton-compositor"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["robbietilton-compositor"]

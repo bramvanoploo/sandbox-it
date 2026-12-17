@@ -1,0 +1,11 @@
+id = "qlprettypatch"
+name = "qlprettypatch"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qlprettypatch"]
+
+[defaults]
+note = "Quick Look generator plugin for patch files"

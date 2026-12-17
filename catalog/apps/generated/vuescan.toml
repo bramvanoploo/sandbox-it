@@ -1,0 +1,11 @@
+id = "vuescan"
+name = "vuescan"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vuescan"]
+
+[defaults]
+note = "Requires scanner driver access; older hardware only."

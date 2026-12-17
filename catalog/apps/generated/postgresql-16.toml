@@ -1,0 +1,8 @@
+id = "postgresql-16"
+name = "postgresql@16"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["postgresql@16"]

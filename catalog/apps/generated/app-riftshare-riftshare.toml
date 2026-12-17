@@ -1,0 +1,11 @@
+id = "app-riftshare-riftshare"
+name = "RiftShare"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.riftshare.RiftShare"]
+
+[defaults]
+note = "File sharing via magic wormhole"

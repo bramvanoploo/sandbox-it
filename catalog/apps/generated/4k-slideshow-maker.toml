@@ -1,0 +1,11 @@
+id = "4k-slideshow-maker"
+name = "4k-slideshow-maker"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["4k-slideshow-maker"]
+
+[defaults]
+note = "Builds slideshows from photos"

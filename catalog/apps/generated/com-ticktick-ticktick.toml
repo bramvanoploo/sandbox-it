@@ -1,0 +1,11 @@
+id = "com-ticktick-ticktick"
+name = "TickTick"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.ticktick.TickTick"]
+
+[defaults]
+note = "To-do and task management"

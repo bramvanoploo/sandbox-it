@@ -1,0 +1,11 @@
+id = "mcp-remote"
+name = "mcp-remote"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mcp-remote"]
+
+[defaults]
+note = "OAuth flow may open a browser and cache tokens locally"

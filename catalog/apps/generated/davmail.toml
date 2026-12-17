@@ -1,0 +1,12 @@
+id = "davmail"
+name = "davmail"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["davmail"]
+
+[defaults]
+note = "Runs as a local mail/CalDAV gateway daemon"
+extra_allow_write = ["~/.davmail"]

@@ -1,0 +1,11 @@
+id = "io-github-sugarycandybar-crucible"
+name = "Crucible"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.sugarycandybar.Crucible"]
+
+[defaults]
+note = "Hardware info and stress testing; may need read access to /sys."

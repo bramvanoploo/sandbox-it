@@ -1,0 +1,8 @@
+id = "cn-toside-lxmusic-lx-music-desktop"
+name = "LX Music Desktop"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["cn.toside.lxmusic.lx-music-desktop"]

@@ -1,0 +1,11 @@
+id = "tableau-public"
+name = "tableau-public"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tableau-public"]
+
+[defaults]
+note = "Viewer/sharer for Tableau visualisations"

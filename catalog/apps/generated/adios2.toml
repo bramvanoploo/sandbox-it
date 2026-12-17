@@ -1,0 +1,11 @@
+id = "adios2"
+name = "adios2"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["adios2"]
+
+[defaults]
+note = "High-performance I/O library plus command-line conversion tools."

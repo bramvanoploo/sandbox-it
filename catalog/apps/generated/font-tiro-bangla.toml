@@ -1,0 +1,12 @@
+id = "font-tiro-bangla"
+name = "font-tiro-bangla"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tiro-bangla"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts", "/Library/Fonts"]
+note = "Font cask; Bengali/Latin typeface files only"

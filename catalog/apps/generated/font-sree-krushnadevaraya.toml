@@ -1,0 +1,11 @@
+id = "font-sree-krushnadevaraya"
+name = "font-sree-krushnadevaraya"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-sree-krushnadevaraya"]
+
+[defaults]
+note = "Font cask; Telugu/Latin typeface files only."

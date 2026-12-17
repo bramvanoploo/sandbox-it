@@ -1,0 +1,8 @@
+id = "bowtie2"
+name = "bowtie2"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bowtie2"]

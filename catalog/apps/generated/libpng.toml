@@ -1,0 +1,11 @@
+id = "libpng"
+name = "libpng"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libpng"]
+
+[defaults]
+note = "Shared PNG image library, dependency only"

@@ -1,0 +1,11 @@
+id = "libxfont"
+name = "libxfont"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxfont"]
+
+[defaults]
+note = "Legacy X11 font library; no standalone executable"

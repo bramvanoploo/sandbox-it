@@ -1,0 +1,11 @@
+id = "com-pragmar-interrobot"
+name = "InterroBot"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.pragmar.interrobot"]
+
+[defaults]
+note = "Website crawler/analyzer; needs outbound access to user-specified sites"

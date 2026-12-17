@@ -1,0 +1,8 @@
+id = "font-urw-core35"
+name = "font-urw-core35"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-urw-core35"]

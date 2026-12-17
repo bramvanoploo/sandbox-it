@@ -1,0 +1,8 @@
+id = "ifacemaker"
+name = "ifacemaker"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ifacemaker"]

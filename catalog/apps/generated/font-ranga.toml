@@ -1,0 +1,11 @@
+id = "font-ranga"
+name = "font-ranga"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-ranga"]
+
+[defaults]
+note = "Font cask; installs typeface files"

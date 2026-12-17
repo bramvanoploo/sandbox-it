@@ -1,0 +1,8 @@
+id = "lx-music"
+name = "lx-music"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["lx-music"]

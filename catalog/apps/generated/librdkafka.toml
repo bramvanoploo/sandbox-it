@@ -1,0 +1,11 @@
+id = "librdkafka"
+name = "librdkafka"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["librdkafka"]
+
+[defaults]
+note = "Apache Kafka C/C++ client library; no standalone UI"

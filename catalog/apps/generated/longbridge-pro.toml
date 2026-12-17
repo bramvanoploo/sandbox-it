@@ -1,0 +1,8 @@
+id = "longbridge-pro"
+name = "longbridge-pro"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["longbridge-pro"]

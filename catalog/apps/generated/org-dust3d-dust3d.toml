@@ -1,0 +1,8 @@
+id = "org-dust3d-dust3d"
+name = "Dust3D"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.dust3d.dust3d"]

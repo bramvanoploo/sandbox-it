@@ -1,0 +1,11 @@
+id = "clipsafe"
+name = "clipsafe"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["clipsafe"]
+
+[defaults]
+note = "Needs access to a Password Safe database file"

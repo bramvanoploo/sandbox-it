@@ -1,0 +1,11 @@
+id = "lunasvg"
+name = "lunasvg"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lunasvg"]
+
+[defaults]
+note = "C++ SVG rendering library; no interactive UI"

@@ -1,0 +1,11 @@
+id = "wasi-libc"
+name = "wasi-libc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wasi-libc"]
+
+[defaults]
+note = "WASI libc build artifact library"

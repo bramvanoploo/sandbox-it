@@ -1,0 +1,8 @@
+id = "zoom-m3-edit-and-play"
+name = "zoom-m3-edit-and-play"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["zoom-m3-edit-and-play"]

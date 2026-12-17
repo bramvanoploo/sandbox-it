@@ -1,0 +1,11 @@
+id = "openliberty-microprofile4"
+name = "openliberty-microprofile4"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openliberty-microprofile4"]
+
+[defaults]
+note = "MicroProfile 4 application server runtime (server start/stop CLI)"

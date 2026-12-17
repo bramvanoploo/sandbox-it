@@ -1,0 +1,11 @@
+id = "xyz-slothlife-diveboard"
+name = "Diveboard"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["xyz.slothlife.Diveboard"]
+
+[defaults]
+note = "Personal dive logbook GUI app"

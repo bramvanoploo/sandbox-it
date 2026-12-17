@@ -1,0 +1,8 @@
+id = "studio-3t"
+name = "studio-3t"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["studio-3t"]

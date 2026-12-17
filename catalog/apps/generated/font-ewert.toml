@@ -1,0 +1,11 @@
+id = "font-ewert"
+name = "font-ewert"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-ewert"]
+
+[defaults]
+note = "Typeface files only; no executable app."

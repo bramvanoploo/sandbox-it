@@ -1,0 +1,12 @@
+id = "ludusavi"
+name = "ludusavi"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ludusavi"]
+
+[defaults]
+extra_allow_write = ["~/.config/ludusavi", "~/.local/share/ludusavi"]
+note = "Game save backup tool; GUI plus CLI mode."

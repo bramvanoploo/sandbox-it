@@ -1,0 +1,8 @@
+id = "dita-ot"
+name = "dita-ot"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dita-ot"]

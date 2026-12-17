@@ -1,0 +1,8 @@
+id = "ipynb-quicklook"
+name = "ipynb-quicklook"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ipynb-quicklook"]

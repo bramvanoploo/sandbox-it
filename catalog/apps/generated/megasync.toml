@@ -1,0 +1,11 @@
+id = "megasync"
+name = "megasync"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["megasync"]
+
+[defaults]
+note = "Runs continuously to sync files with MEGA cloud"

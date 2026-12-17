@@ -1,0 +1,11 @@
+id = "elixir-ls"
+name = "elixir-ls"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["elixir-ls"]
+
+[defaults]
+note = "Language server started by an editor client"

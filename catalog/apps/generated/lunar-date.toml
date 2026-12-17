@@ -1,0 +1,11 @@
+id = "lunar-date"
+name = "lunar-date"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lunar-date"]
+
+[defaults]
+note = "Chinese lunar date library with CLI conversion utility."

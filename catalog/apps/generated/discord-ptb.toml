@@ -1,0 +1,8 @@
+id = "discord-ptb"
+name = "discord@ptb"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["discord@ptb"]

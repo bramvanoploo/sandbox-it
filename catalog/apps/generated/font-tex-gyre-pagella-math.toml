@@ -1,0 +1,11 @@
+id = "font-tex-gyre-pagella-math"
+name = "font-tex-gyre-pagella-math"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tex-gyre-pagella-math"]
+
+[defaults]
+note = "Math font files for TeX Gyre Pagella; no runnable app"

@@ -1,0 +1,11 @@
+id = "rtl-433"
+name = "rtl_433"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rtl_433"]
+
+[defaults]
+note = "Requires RTL-SDR device access."

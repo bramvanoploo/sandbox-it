@@ -1,0 +1,11 @@
+id = "de-marlam-qv"
+name = "qv (quickview)"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.marlam.qv"]
+
+[defaults]
+note = "Quick 2D data viewer"

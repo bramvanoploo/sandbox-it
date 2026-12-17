@@ -1,0 +1,11 @@
+id = "org-gephi-gephi"
+name = "Gephi"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gephi.Gephi"]
+
+[defaults]
+note = "Graph/network visualization tool"

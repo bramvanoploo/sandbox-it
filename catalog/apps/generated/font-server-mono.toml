@@ -1,0 +1,11 @@
+id = "font-server-mono"
+name = "font-server-mono"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-server-mono"]
+
+[defaults]
+note = "Font cask; installs font files only, no executable."

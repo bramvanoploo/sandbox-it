@@ -1,0 +1,11 @@
+id = "gtl"
+name = "gtl"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gtl"]
+
+[defaults]
+note = "Header-only C++ template library; no standalone executable"

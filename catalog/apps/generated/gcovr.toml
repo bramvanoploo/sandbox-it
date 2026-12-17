@@ -1,0 +1,11 @@
+id = "gcovr"
+name = "gcovr"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gcovr"]
+
+[defaults]
+note = "Reads gcov output, writes coverage reports"

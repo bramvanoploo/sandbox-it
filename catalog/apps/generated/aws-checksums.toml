@@ -1,0 +1,11 @@
+id = "aws-checksums"
+name = "aws-checksums"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aws-checksums"]
+
+[defaults]
+note = "C library dependency, no executable"

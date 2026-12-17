@@ -1,0 +1,11 @@
+id = "synology-chat"
+name = "synology-chat"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["synology-chat"]
+
+[defaults]
+note = "Requires a Synology NAS account"

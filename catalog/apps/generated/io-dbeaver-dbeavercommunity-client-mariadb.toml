@@ -1,0 +1,11 @@
+id = "io-dbeaver-dbeavercommunity-client-mariadb"
+name = "MariaDB Client"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.dbeaver.DBeaverCommunity.Client.mariadb"]
+
+[defaults]
+note = "GUI database client for MariaDB; needs network access to DB servers."

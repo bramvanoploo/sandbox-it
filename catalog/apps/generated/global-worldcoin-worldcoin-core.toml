@@ -1,0 +1,8 @@
+id = "global-worldcoin-worldcoin-core"
+name = "Worldcoin"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["global.worldcoin.worldcoin-core"]

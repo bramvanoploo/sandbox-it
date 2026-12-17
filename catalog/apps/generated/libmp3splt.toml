@@ -1,0 +1,11 @@
+id = "libmp3splt"
+name = "libmp3splt"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmp3splt"]
+
+[defaults]
+note = "Audio splitting library; ships CLI tool mp3splt"

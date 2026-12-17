@@ -1,0 +1,12 @@
+id = "co-headsetapp-headset"
+name = "Headset"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["co.headsetapp.headset"]
+
+[defaults]
+extra_allowed_domains = ["youtube.com", "ytimg.com"]
+note = "Music discovery/collection over YouTube"

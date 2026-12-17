@@ -1,0 +1,8 @@
+id = "io-github-adg-foundation-java-geometry-expert"
+name = "Java Geometry Expert"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.ADG_Foundation.Java-Geometry-Expert"]

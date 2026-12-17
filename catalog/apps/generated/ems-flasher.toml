@@ -1,0 +1,8 @@
+id = "ems-flasher"
+name = "ems-flasher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ems-flasher"]

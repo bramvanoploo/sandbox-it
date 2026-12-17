@@ -1,0 +1,8 @@
+id = "org-regular-dev-biplanes-revival"
+name = "Biplanes Revival"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.regular_dev.biplanes_revival"]

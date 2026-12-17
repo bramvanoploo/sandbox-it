@@ -1,0 +1,11 @@
+id = "libnfnetlink"
+name = "libnfnetlink"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libnfnetlink"]
+
+[defaults]
+note = "Low-level netlink library for netfilter"

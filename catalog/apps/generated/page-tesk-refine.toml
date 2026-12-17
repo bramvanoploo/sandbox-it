@@ -1,0 +1,8 @@
+id = "page-tesk-refine"
+name = "Refine"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.tesk.Refine"]

@@ -1,0 +1,8 @@
+id = "navicat-for-sqlite"
+name = "navicat-for-sqlite"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["navicat-for-sqlite"]

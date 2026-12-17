@@ -1,0 +1,11 @@
+id = "font-jsmath-cmr10"
+name = "font-jsmath-cmr10"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-jsmath-cmr10"]
+
+[defaults]
+note = "Font cask: jsMath Computer Modern upright letters"

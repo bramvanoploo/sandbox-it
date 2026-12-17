@@ -1,0 +1,11 @@
+id = "com-kaniansky-tunneler"
+name = "Tunneler"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.kaniansky.Tunneler"]
+
+[defaults]
+note = "Arcade game"

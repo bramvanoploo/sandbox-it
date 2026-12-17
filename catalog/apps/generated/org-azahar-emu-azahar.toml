@@ -1,0 +1,11 @@
+id = "org-azahar-emu-azahar"
+name = "Azahar"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.azahar_emu.Azahar"]
+
+[defaults]
+note = "3DS emulator; needs user-supplied ROM files"

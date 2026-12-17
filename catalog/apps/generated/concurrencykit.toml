@@ -1,0 +1,11 @@
+id = "concurrencykit"
+name = "concurrencykit"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["concurrencykit"]
+
+[defaults]
+note = "C library of lock-free primitives; no standalone executable."

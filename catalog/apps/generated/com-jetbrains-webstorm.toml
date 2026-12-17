@@ -1,0 +1,11 @@
+id = "com-jetbrains-webstorm"
+name = "WebStorm"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.jetbrains.WebStorm"]
+
+[defaults]
+note = "JavaScript/TypeScript IDE; needs write access to project directories"

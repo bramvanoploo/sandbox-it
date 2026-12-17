@@ -1,0 +1,11 @@
+id = "apache-arrow-adbc"
+name = "apache-arrow-adbc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["apache-arrow-adbc"]
+
+[defaults]
+note = "Arrow-native database access library"

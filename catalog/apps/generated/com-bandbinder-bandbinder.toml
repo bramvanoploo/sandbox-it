@@ -1,0 +1,11 @@
+id = "com-bandbinder-bandbinder"
+name = "BandBinder"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.bandbinder.BandBinder"]
+
+[defaults]
+note = "Band charts and setlists manager"

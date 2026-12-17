@@ -1,0 +1,11 @@
+id = "font-dawning-of-a-new-day"
+name = "font-dawning-of-a-new-day"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-dawning-of-a-new-day"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable."

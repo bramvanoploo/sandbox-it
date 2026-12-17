@@ -1,0 +1,8 @@
+id = "karn"
+name = "karn"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["karn"]

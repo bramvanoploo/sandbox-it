@@ -1,0 +1,11 @@
+id = "ffmate"
+name = "ffmate"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ffmate"]
+
+[defaults]
+note = "CLI automation wrapper around ffmpeg"

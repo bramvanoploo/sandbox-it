@@ -1,0 +1,12 @@
+id = "font-beau-rivage"
+name = "font-beau-rivage"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-beau-rivage"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs typeface files only, no executable."

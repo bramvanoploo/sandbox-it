@@ -1,0 +1,8 @@
+id = "okta-advanced-server-access"
+name = "okta-advanced-server-access"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["okta-advanced-server-access"]

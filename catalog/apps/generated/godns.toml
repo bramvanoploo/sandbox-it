@@ -1,0 +1,11 @@
+id = "godns"
+name = "godns"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["godns"]
+
+[defaults]
+note = "Runs as a long-lived dynamic DNS update client."

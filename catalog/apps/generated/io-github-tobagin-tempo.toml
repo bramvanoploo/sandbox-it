@@ -1,0 +1,11 @@
+id = "io-github-tobagin-tempo"
+name = "Tempo"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.tobagin.tempo"]
+
+[defaults]
+note = "Metronome for musicians"

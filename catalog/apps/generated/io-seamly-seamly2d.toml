@@ -1,0 +1,11 @@
+id = "io-seamly-seamly2d"
+name = "Seamly2D"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.seamly.seamly2d"]
+
+[defaults]
+note = "2D sewing pattern drafting"

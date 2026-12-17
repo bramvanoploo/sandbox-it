@@ -1,0 +1,11 @@
+id = "ca-uwaterloo-raven"
+name = "Raven"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ca.uwaterloo.Raven"]
+
+[defaults]
+note = "Scientific watershed modelling app; no matching category"

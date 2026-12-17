@@ -1,0 +1,11 @@
+id = "moor"
+name = "moor"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["moor"]
+
+[defaults]
+note = "Interactive pager for SQLite data"

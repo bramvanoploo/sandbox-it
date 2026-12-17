@@ -1,0 +1,11 @@
+id = "massren"
+name = "massren"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["massren"]
+
+[defaults]
+note = "Renames files via $EDITOR; needs a text editor available."

@@ -1,0 +1,8 @@
+id = "dhall-toml"
+name = "dhall-toml"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dhall-toml"]

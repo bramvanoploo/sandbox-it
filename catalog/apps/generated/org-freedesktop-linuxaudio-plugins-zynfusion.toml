@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-plugins-zynfusion"
+name = "ZynAddSubFx Synthesizer"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.ZynFusion"]
+
+[defaults]
+note = "DSSI/LV2/VST synth plugins for a DAW host"

@@ -1,0 +1,8 @@
+id = "spdx-sbom-generator"
+name = "spdx-sbom-generator"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["spdx-sbom-generator"]

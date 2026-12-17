@@ -1,0 +1,8 @@
+id = "do-not-disturb"
+name = "do-not-disturb"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["do-not-disturb"]

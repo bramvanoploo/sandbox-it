@@ -1,0 +1,8 @@
+id = "ubersicht"
+name = "ubersicht"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ubersicht"]

@@ -1,0 +1,11 @@
+id = "mariadb-connector-odbc"
+name = "mariadb-connector-odbc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mariadb-connector-odbc"]
+
+[defaults]
+note = "ODBC driver library"

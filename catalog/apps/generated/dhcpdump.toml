@@ -1,0 +1,11 @@
+id = "dhcpdump"
+name = "dhcpdump"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dhcpdump"]
+
+[defaults]
+note = "Packet capture; may need elevated privileges"

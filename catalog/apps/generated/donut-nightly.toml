@@ -1,0 +1,8 @@
+id = "donut-nightly"
+name = "donut@nightly"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["donut@nightly"]

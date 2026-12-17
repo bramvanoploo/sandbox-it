@@ -1,0 +1,8 @@
+id = "prizmo"
+name = "prizmo"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["prizmo"]

@@ -1,0 +1,8 @@
+id = "font-profont-nerd-font"
+name = "font-profont-nerd-font"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-profont-nerd-font"]

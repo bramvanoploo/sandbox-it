@@ -1,0 +1,8 @@
+id = "studiolinkstandalone"
+name = "studiolinkstandalone"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["studiolinkstandalone"]

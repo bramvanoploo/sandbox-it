@@ -1,0 +1,11 @@
+id = "libavif"
+name = "libavif"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libavif"]
+
+[defaults]
+note = "AVIF codec library; includes avifenc/avifdec CLI tools."

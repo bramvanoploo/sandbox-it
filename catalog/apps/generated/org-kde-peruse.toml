@@ -1,0 +1,11 @@
+id = "org-kde-peruse"
+name = "Peruse"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.peruse"]
+
+[defaults]
+note = "Comic book (CBZ/CBR) reader"

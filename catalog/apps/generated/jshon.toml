@@ -1,0 +1,11 @@
+id = "jshon"
+name = "jshon"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jshon"]
+
+[defaults]
+note = "JSON parsing for shell pipelines"

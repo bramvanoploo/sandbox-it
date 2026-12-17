@@ -1,0 +1,8 @@
+id = "hashcat"
+name = "hashcat"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hashcat"]

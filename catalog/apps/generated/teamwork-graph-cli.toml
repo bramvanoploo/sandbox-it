@@ -1,0 +1,8 @@
+id = "teamwork-graph-cli"
+name = "teamwork-graph-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["teamwork-graph-cli"]

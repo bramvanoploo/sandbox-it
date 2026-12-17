@@ -1,0 +1,11 @@
+id = "font-noto-sans-mahajani"
+name = "font-noto-sans-mahajani"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-mahajani"]
+
+[defaults]
+note = "Font package; no executable, installs typeface files"

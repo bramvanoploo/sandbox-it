@@ -1,0 +1,8 @@
+id = "asset-catalog-tinkerer"
+name = "asset-catalog-tinkerer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["asset-catalog-tinkerer"]

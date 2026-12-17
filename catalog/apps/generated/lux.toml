@@ -1,0 +1,11 @@
+id = "lux"
+name = "lux"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lux"]
+
+[defaults]
+note = "Downloads video from many sites; needs broad network access"

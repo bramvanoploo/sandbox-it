@@ -1,0 +1,8 @@
+id = "tic80"
+name = "tic80"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tic80"]

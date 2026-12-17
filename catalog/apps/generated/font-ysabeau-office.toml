@@ -1,0 +1,11 @@
+id = "font-ysabeau-office"
+name = "font-ysabeau-office"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-ysabeau-office"]
+
+[defaults]
+note = "Font cask; installs typeface files into the system font directory."

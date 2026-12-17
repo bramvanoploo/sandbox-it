@@ -1,0 +1,11 @@
+id = "font-chonburi"
+name = "font-chonburi"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-chonburi"]
+
+[defaults]
+note = "Font cask; installs typeface files into system font directory"

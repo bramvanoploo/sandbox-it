@@ -1,0 +1,11 @@
+id = "libtasn1"
+name = "libtasn1"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libtasn1"]
+
+[defaults]
+note = "ASN.1 parsing library dependency"

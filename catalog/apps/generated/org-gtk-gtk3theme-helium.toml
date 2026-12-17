@@ -1,0 +1,8 @@
+id = "org-gtk-gtk3theme-helium"
+name = "Helium Gtk Theme"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Helium"]

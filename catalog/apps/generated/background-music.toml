@@ -1,0 +1,11 @@
+id = "background-music"
+name = "background-music"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["background-music"]
+
+[defaults]
+note = "Plays background audio tracks"

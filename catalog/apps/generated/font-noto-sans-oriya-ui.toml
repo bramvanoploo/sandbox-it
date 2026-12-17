@@ -1,0 +1,11 @@
+id = "font-noto-sans-oriya-ui"
+name = "font-noto-sans-oriya-ui"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-oriya-ui"]
+
+[defaults]
+note = "Font-only cask; UI-optimized typeface, no app binary."

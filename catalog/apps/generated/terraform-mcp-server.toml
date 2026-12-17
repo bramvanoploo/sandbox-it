@@ -1,0 +1,8 @@
+id = "terraform-mcp-server"
+name = "terraform-mcp-server"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["terraform-mcp-server"]

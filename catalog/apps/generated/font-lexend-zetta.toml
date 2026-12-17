@@ -1,0 +1,12 @@
+id = "font-lexend-zetta"
+name = "font-lexend-zetta"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-lexend-zetta"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Variable font files installed to ~/Library/Fonts; no executable."

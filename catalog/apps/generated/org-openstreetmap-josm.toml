@@ -1,0 +1,11 @@
+id = "org-openstreetmap-josm"
+name = "JOSM"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.openstreetmap.josm"]
+
+[defaults]
+extra_allowed_domains = ["openstreetmap.org", "*.openstreetmap.org"]

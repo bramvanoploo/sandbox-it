@@ -1,0 +1,11 @@
+id = "lm-sensors"
+name = "lm-sensors"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lm-sensors"]
+
+[defaults]
+note = "sensors/detect hardware temp, voltage, fan readout"

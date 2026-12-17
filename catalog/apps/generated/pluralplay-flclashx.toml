@@ -1,0 +1,8 @@
+id = "pluralplay-flclashx"
+name = "pluralplay-flclashx"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pluralplay-flclashx"]

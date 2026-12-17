@@ -1,0 +1,8 @@
+id = "nextpnr-himbaechel"
+name = "nextpnr-himbaechel"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nextpnr-himbaechel"]

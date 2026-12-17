@@ -1,0 +1,8 @@
+id = "anomaly-spaceman"
+name = "anomaly-spaceman"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["anomaly-spaceman"]

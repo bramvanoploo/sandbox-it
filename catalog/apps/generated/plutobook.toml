@@ -1,0 +1,11 @@
+id = "plutobook"
+name = "plutobook"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["plutobook"]
+
+[defaults]
+note = "HTML rendering library; CLI wrapper only"

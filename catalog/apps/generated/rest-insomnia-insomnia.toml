@@ -1,0 +1,11 @@
+id = "rest-insomnia-insomnia"
+name = "Insomnia"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["rest.insomnia.Insomnia"]
+
+[defaults]
+note = "API client; outbound access to arbitrary API hosts"

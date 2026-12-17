@@ -1,0 +1,8 @@
+id = "de-swsnr-turnon"
+name = "Turn On"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.swsnr.turnon"]

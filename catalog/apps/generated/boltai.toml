@@ -1,0 +1,8 @@
+id = "boltai"
+name = "boltai"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["boltai"]

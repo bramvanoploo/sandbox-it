@@ -1,0 +1,11 @@
+id = "io-github-atsb-doom64ex-plus"
+name = "Doom64EX+"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.atsb.Doom64EX-Plus"]
+
+[defaults]
+note = "Requires user-supplied Doom 64 WAD; needs OpenGL/3D acceleration"

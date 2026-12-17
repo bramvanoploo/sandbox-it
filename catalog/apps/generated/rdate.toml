@@ -1,0 +1,11 @@
+id = "rdate"
+name = "rdate"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rdate"]
+
+[defaults]
+note = "Requires outbound network access to a time host; changing system clock needs elevated privileges."

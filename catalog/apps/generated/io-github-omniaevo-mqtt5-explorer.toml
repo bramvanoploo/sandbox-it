@@ -1,0 +1,11 @@
+id = "io-github-omniaevo-mqtt5-explorer"
+name = "MQTT5 Explorer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.Omniaevo.mqtt5-explorer"]
+
+[defaults]
+note = "MQTT client; connects to user-specified brokers."

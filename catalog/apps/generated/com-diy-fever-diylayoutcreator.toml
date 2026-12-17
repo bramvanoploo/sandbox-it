@@ -1,0 +1,8 @@
+id = "com-diy-fever-diylayoutcreator"
+name = "DIY Layout Creator"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.diy_fever.DIYLayoutCreator"]

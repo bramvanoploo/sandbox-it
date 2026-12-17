@@ -1,0 +1,8 @@
+id = "org-kde-kshisen"
+name = "KShisen"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.kshisen"]

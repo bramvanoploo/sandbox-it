@@ -1,0 +1,8 @@
+id = "im-riot-riot"
+name = "Element"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["im.riot.Riot"]

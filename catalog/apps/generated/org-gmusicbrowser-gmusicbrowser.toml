@@ -1,0 +1,12 @@
+id = "org-gmusicbrowser-gmusicbrowser"
+name = "gmusicbrowser"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gmusicbrowser.gmusicbrowser"]
+
+[defaults]
+extra_allow_write = ["~/.config/gmusicbrowser", "~/Music"]
+note = "Music library player/jukebox"

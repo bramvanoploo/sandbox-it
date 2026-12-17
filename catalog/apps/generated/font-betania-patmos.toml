@@ -1,0 +1,11 @@
+id = "font-betania-patmos"
+name = "font-betania-patmos"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-betania-patmos"]
+
+[defaults]
+note = "Font package; no executable UI"

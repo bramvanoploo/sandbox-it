@@ -1,0 +1,8 @@
+id = "crd2pulumi"
+name = "crd2pulumi"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["crd2pulumi"]

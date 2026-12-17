@@ -1,0 +1,11 @@
+id = "com-zhqli-wikit"
+name = "Wikit Desktop"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.zhqli.wikit"]
+
+[defaults]
+note = "Offline dictionary app"

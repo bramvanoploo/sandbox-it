@@ -1,0 +1,11 @@
+id = "libksba"
+name = "libksba"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libksba"]
+
+[defaults]
+note = "X.509/CMS crypto library, linked by other tools."

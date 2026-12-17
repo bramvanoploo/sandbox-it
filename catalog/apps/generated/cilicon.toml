@@ -1,0 +1,11 @@
+id = "cilicon"
+name = "cilicon"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cilicon"]
+
+[defaults]
+note = "Self-hosted ephemeral CI runner service"

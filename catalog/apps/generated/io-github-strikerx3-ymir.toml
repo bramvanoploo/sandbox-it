@@ -1,0 +1,11 @@
+id = "io-github-strikerx3-ymir"
+name = "Ymir"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.strikerx3.ymir"]
+
+[defaults]
+note = "Sega Saturn emulator"

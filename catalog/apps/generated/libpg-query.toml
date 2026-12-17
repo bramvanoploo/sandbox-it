@@ -1,0 +1,11 @@
+id = "libpg-query"
+name = "libpg_query"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libpg_query"]
+
+[defaults]
+note = "PostgreSQL parser library; no standalone app."

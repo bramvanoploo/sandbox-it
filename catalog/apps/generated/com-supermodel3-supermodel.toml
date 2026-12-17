@@ -1,0 +1,11 @@
+id = "com-supermodel3-supermodel"
+name = "Supermodel"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.supermodel3.Supermodel"]
+
+[defaults]
+note = "Arcade emulator; needs writable dir for ROMs, saves and config."

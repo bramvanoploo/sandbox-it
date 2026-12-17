@@ -1,0 +1,11 @@
+id = "libsoxr"
+name = "libsoxr"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libsoxr"]
+
+[defaults]
+note = "Shared library for sample-rate conversion; no GUI, built via CLI."

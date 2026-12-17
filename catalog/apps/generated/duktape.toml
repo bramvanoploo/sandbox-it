@@ -1,0 +1,11 @@
+id = "duktape"
+name = "duktape"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["duktape"]
+
+[defaults]
+note = "JS engine; ships a duktape REPL binary"

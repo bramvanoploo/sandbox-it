@@ -1,0 +1,12 @@
+id = "standard-notes"
+name = "standard-notes"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["standard-notes"]
+
+[defaults]
+extra_allow_write = ["~/Library/Application Support/Standard Notes"]
+note = "Encrypted notes app; needs write access to its data dir"

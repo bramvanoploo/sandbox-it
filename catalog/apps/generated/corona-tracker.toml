@@ -1,0 +1,11 @@
+id = "corona-tracker"
+name = "corona-tracker"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["corona-tracker"]
+
+[defaults]
+note = "Displays case maps and charts"

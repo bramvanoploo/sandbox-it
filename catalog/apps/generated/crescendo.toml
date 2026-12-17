@@ -1,0 +1,8 @@
+id = "crescendo"
+name = "crescendo"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["crescendo"]

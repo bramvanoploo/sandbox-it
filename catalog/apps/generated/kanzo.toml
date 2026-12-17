@@ -1,0 +1,11 @@
+id = "kanzo"
+name = "kanzo"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kanzo"]
+
+[defaults]
+note = "Self-hosted kanban board plus MCP server for coding agents."

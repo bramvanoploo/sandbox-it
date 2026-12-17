@@ -1,0 +1,11 @@
+id = "net-odamex-odamex"
+name = "Odamex"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.odamex.Odamex"]
+
+[defaults]
+note = "Online multiplayer needs network access"

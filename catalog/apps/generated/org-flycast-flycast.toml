@@ -1,0 +1,8 @@
+id = "org-flycast-flycast"
+name = "Flycast"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.flycast.Flycast"]

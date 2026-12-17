@@ -1,0 +1,11 @@
+id = "gambit-scheme"
+name = "gambit-scheme"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gambit-scheme"]
+
+[defaults]
+note = "Scheme interpreter (gosh)"

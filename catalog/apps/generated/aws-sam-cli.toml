@@ -1,0 +1,12 @@
+id = "aws-sam-cli"
+name = "aws-sam-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aws-sam-cli"]
+
+[defaults]
+extra_allow_write = ["~/.aws"]
+note = "Builds/tests/deploys SAM serverless apps"

@@ -1,0 +1,11 @@
+id = "static-web-server"
+name = "static-web-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["static-web-server"]
+
+[defaults]
+note = "Serves static files from working_dir; set working_dir to the site root."

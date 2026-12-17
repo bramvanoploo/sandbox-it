@@ -1,0 +1,11 @@
+id = "proxsuite"
+name = "proxsuite"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["proxsuite"]
+
+[defaults]
+note = "C++ optimization library; no standalone executable"

@@ -1,0 +1,8 @@
+id = "nextcloud-office"
+name = "nextcloud-office"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["nextcloud-office"]

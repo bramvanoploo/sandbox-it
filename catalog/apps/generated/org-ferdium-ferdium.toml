@@ -1,0 +1,8 @@
+id = "org-ferdium-ferdium"
+name = "Ferdium"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.ferdium.Ferdium"]

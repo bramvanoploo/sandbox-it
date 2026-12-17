@@ -1,0 +1,11 @@
+id = "font-kapakana"
+name = "font-kapakana"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-kapakana"]
+
+[defaults]
+note = "Font package; no runtime needed"

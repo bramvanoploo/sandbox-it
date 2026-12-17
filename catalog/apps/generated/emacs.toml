@@ -1,0 +1,11 @@
+id = "emacs"
+name = "emacs"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["emacs"]
+
+[defaults]
+note = "Text editor; also runnable in terminal via -nw"

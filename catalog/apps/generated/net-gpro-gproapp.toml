@@ -1,0 +1,8 @@
+id = "net-gpro-gproapp"
+name = "GPRO"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.gpro.gproapp"]

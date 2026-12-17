@@ -1,0 +1,11 @@
+id = "libvisio"
+name = "libvisio"
+category = "desktop-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libvisio"]
+
+[defaults]
+note = "Visio diagram import library"

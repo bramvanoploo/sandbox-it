@@ -1,0 +1,11 @@
+id = "font-nanum-square-neo"
+name = "font-nanum-square-neo"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-nanum-square-neo"]
+
+[defaults]
+note = "Font cask; installs Nanum Square Neo typeface files"

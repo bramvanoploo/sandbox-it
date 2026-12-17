@@ -1,0 +1,11 @@
+id = "app-polychromatic-controller"
+name = "Polychromatic"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.polychromatic.controller"]
+
+[defaults]
+note = "Requires OpenRazer drivers"

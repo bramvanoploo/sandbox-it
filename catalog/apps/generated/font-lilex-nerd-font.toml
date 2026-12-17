@@ -1,0 +1,12 @@
+id = "font-lilex-nerd-font"
+name = "font-lilex-nerd-font"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-lilex-nerd-font"]
+
+[defaults]
+note = "Nerd Fonts patched build installed to ~/Library/Fonts"
+extra_allow_write = ["~/Library/Fonts"]

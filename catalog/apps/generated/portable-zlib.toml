@@ -1,0 +1,11 @@
+id = "portable-zlib"
+name = "portable-zlib"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["portable-zlib"]
+
+[defaults]
+note = "Compression library, no GUI"

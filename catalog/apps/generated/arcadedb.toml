@@ -1,0 +1,11 @@
+id = "arcadedb"
+name = "arcadedb"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["arcadedb"]
+
+[defaults]
+note = "Runs as DBMS server with web console"

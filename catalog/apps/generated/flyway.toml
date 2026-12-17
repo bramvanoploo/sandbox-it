@@ -1,0 +1,11 @@
+id = "flyway"
+name = "flyway"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["flyway"]
+
+[defaults]
+note = "Needs DB connection details for migrations"

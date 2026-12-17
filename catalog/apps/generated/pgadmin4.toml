@@ -1,0 +1,8 @@
+id = "pgadmin4"
+name = "pgadmin4"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pgadmin4"]

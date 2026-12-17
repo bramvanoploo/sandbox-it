@@ -1,0 +1,11 @@
+id = "com-github-calo001-luna"
+name = "Luna"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.calo001.luna"]
+
+[defaults]
+note = "Calendar widget"

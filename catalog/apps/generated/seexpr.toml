@@ -1,0 +1,11 @@
+id = "seexpr"
+name = "seexpr"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["seexpr"]
+
+[defaults]
+note = "Embeddable library; no standalone executable"

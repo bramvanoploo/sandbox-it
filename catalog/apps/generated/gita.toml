@@ -1,0 +1,11 @@
+id = "gita"
+name = "gita"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gita"]
+
+[defaults]
+note = "Operates on git working copies"

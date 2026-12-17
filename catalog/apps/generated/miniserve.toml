@@ -1,0 +1,11 @@
+id = "miniserve"
+name = "miniserve"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["miniserve"]
+
+[defaults]
+note = "Serves a directory over HTTP; bind to localhost in sandbox."

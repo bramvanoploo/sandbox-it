@@ -1,0 +1,11 @@
+id = "datasette"
+name = "datasette"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["datasette"]
+
+[defaults]
+note = "Launches a local web server for browsing SQLite data (default port 8001)"

@@ -1,0 +1,11 @@
+id = "restic-browser"
+name = "restic-browser"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["restic-browser"]
+
+[defaults]
+note = "GUI browser/restorer for restic backup repositories"

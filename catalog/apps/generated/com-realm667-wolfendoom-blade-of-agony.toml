@@ -1,0 +1,11 @@
+id = "com-realm667-wolfendoom-blade-of-agony"
+name = "WolfenDoom_Blade_of_Agony"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.realm667.WolfenDoom_Blade_of_Agony"]
+
+[defaults]
+note = "Doom-based game mod"

@@ -1,0 +1,8 @@
+id = "greenfoot"
+name = "greenfoot"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["greenfoot"]

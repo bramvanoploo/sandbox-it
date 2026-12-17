@@ -1,0 +1,11 @@
+id = "libxc"
+name = "libxc"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxc"]
+
+[defaults]
+note = "Shared library for DFT functionals; no standalone app."

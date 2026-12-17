@@ -1,0 +1,11 @@
+id = "font-playwrite-fr-trad"
+name = "font-playwrite-fr-trad"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-fr-trad"]
+
+[defaults]
+note = "Font cask: French traditional handwriting font files."

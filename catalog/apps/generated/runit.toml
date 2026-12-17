@@ -1,0 +1,11 @@
+id = "runit"
+name = "runit"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["runit"]
+
+[defaults]
+note = "service supervisor daemon with svrun/sv tools"

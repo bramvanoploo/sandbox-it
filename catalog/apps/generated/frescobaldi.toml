@@ -1,0 +1,11 @@
+id = "frescobaldi"
+name = "frescobaldi"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["frescobaldi"]
+
+[defaults]
+note = "LilyPond sheet music editor"

@@ -1,0 +1,11 @@
+id = "font-noto-sans-khojki"
+name = "font-noto-sans-khojki"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-khojki"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable"

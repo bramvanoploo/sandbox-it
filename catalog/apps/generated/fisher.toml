@@ -1,0 +1,11 @@
+id = "fisher"
+name = "fisher"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fisher"]
+
+[defaults]
+note = "Plugin manager for fish"

@@ -1,0 +1,11 @@
+id = "com-github-gpuvis-gpuvis"
+name = "gpuvis"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.gpuvis.Gpuvis"]
+
+[defaults]
+note = "Visualizes GPU trace data"

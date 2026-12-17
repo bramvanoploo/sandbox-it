@@ -1,0 +1,8 @@
+id = "streamlabs"
+name = "streamlabs"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["streamlabs"]

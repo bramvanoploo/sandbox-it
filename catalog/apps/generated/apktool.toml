@@ -1,0 +1,11 @@
+id = "apktool"
+name = "apktool"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["apktool"]
+
+[defaults]
+note = "Decompiles/rebuilds Android APKs"

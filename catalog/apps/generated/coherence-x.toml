@@ -1,0 +1,8 @@
+id = "coherence-x"
+name = "coherence-x"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["coherence-x"]

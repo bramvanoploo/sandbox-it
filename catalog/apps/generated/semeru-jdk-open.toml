@@ -1,0 +1,8 @@
+id = "semeru-jdk-open"
+name = "semeru-jdk-open"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["semeru-jdk-open"]

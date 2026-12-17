@@ -1,0 +1,11 @@
+id = "org-kde-parley"
+name = "Parley"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.parley"]
+
+[defaults]
+note = "Vocabulary trainer; stores decks in user data dir."

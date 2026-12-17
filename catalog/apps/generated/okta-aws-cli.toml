@@ -1,0 +1,8 @@
+id = "okta-aws-cli"
+name = "okta-aws-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["okta-aws-cli"]

@@ -1,0 +1,11 @@
+id = "tig"
+name = "tig"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["tig"]
+
+[defaults]
+note = "Text-mode Git interface; needs a terminal"

@@ -1,0 +1,8 @@
+id = "openplc-editor"
+name = "openplc-editor"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["openplc-editor"]

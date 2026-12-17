@@ -1,0 +1,11 @@
+id = "miniforge"
+name = "miniforge"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["miniforge"]
+
+[defaults]
+note = "conda-forge based minimal conda installer; needs package index network access."

@@ -1,0 +1,11 @@
+id = "usb-overdrive"
+name = "usb-overdrive"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["usb-overdrive"]
+
+[defaults]
+note = "Driver install requires admin privileges"

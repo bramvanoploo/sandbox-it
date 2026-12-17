@@ -1,0 +1,11 @@
+id = "enigma-game"
+name = "enigma-game"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["enigma-game"]
+
+[defaults]
+note = "Puzzle game; no game category available"

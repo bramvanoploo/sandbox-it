@@ -1,0 +1,11 @@
+id = "fastd"
+name = "fastd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fastd"]
+
+[defaults]
+note = "VPN tunnelling daemon; needs network access"

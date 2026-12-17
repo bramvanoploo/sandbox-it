@@ -1,0 +1,11 @@
+id = "io-github-gtkwave-gtkwave"
+name = "GTKWave"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.gtkwave.GTKWave"]
+
+[defaults]
+note = "Digital logic waveform viewer for simulation output"

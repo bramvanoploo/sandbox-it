@@ -1,0 +1,11 @@
+id = "syncroom"
+name = "syncroom"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["syncroom"]
+
+[defaults]
+note = "Remote online concert/multiplayer service"

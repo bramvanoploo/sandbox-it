@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-plugins-fabla"
+name = "Fabla"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.Fabla"]
+
+[defaults]
+note = "LV2 drum sampler plugin; loaded by an LV2 host"

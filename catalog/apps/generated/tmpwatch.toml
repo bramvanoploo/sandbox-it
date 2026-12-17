@@ -1,0 +1,13 @@
+id = "tmpwatch"
+name = "tmpwatch"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tmpwatch"]
+
+[defaults]
+working_dir = "/tmp"
+extra_allow_write = ["/tmp"]
+note = "Removes files unaccessed for N days; restrict to /tmp."

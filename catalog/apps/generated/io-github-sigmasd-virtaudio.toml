@@ -1,0 +1,11 @@
+id = "io-github-sigmasd-virtaudio"
+name = "VirtAudio"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.sigmasd.VirtAudio"]
+
+[defaults]
+note = "Needs access to audio devices (PulseAudio/PipeWire)"

@@ -1,0 +1,11 @@
+id = "symboliclinker"
+name = "symboliclinker"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["symboliclinker"]
+
+[defaults]
+note = "Runs as Finder helper service"

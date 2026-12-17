@@ -1,0 +1,11 @@
+id = "beid-token"
+name = "beid-token"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["beid-token"]
+
+[defaults]
+note = "eID middleware daemon; requires browser middleware plugin"

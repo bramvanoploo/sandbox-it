@@ -1,0 +1,8 @@
+id = "configen"
+name = "configen"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["configen"]

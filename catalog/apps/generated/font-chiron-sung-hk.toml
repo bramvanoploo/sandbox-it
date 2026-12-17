@@ -1,0 +1,11 @@
+id = "font-chiron-sung-hk"
+name = "font-chiron-sung-hk"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-chiron-sung-hk"]
+
+[defaults]
+note = "Font cask; installs typeface files into system font directory"

@@ -1,0 +1,8 @@
+id = "pd"
+name = "pd"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pd"]

@@ -1,0 +1,11 @@
+id = "com-gesturedevelop-airsqlitemanager"
+name = "Air SQLite Manager"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.gesturedevelop.AirSQLiteManager"]
+
+[defaults]
+note = "SQLite database viewer/editor"

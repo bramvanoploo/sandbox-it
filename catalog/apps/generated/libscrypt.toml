@@ -1,0 +1,11 @@
+id = "libscrypt"
+name = "libscrypt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libscrypt"]
+
+[defaults]
+note = "scrypt hashing library; no interactive interface."

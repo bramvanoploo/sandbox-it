@@ -1,0 +1,8 @@
+id = "skype-for-business"
+name = "skype-for-business"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["skype-for-business"]

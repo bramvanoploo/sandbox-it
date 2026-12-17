@@ -1,0 +1,11 @@
+id = "mesh"
+name = "mesh"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mesh"]
+
+[defaults]
+note = "Private contacts/rolodex GUI app"

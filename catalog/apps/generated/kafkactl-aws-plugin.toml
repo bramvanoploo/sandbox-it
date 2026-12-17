@@ -1,0 +1,11 @@
+id = "kafkactl-aws-plugin"
+name = "kafkactl-aws-plugin"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kafkactl-aws-plugin"]
+
+[defaults]
+note = "AWS plugin for kafkactl; requires AWS credentials."

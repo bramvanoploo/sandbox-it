@@ -1,0 +1,11 @@
+id = "wetype"
+name = "wetype"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["wetype"]
+
+[defaults]
+note = "Input method runs as background IME process"

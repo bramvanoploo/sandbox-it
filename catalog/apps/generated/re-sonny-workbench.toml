@@ -1,0 +1,11 @@
+id = "re-sonny-workbench"
+name = "Workbench"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["re.sonny.Workbench"]
+
+[defaults]
+note = "Prototyping/demo app built with GNOME technologies"

@@ -1,0 +1,11 @@
+id = "athenacli"
+name = "athenacli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["athenacli"]
+
+[defaults]
+extra_allowed_domains = ["aws.amazon.com", "athena.amazonaws.com"]

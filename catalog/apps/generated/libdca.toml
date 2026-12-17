@@ -1,0 +1,11 @@
+id = "libdca"
+name = "libdca"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libdca"]
+
+[defaults]
+note = "Library decoding DTS Coherent Acoustics streams."

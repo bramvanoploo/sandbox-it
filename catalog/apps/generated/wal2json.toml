@@ -1,0 +1,11 @@
+id = "wal2json"
+name = "wal2json"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wal2json"]
+
+[defaults]
+note = "PostgreSQL logical decoding output plugin, loaded by the server"

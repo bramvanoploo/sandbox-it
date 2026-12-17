@@ -1,0 +1,8 @@
+id = "cycliqplus"
+name = "cycliqplus"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cycliqplus"]

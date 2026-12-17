@@ -1,0 +1,8 @@
+id = "org-srb2-srb2kart-saturn"
+name = "Sonic Robo Blast 2 Kart Saturn"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.srb2.SRB2Kart-Saturn"]

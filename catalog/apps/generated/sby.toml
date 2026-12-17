@@ -1,0 +1,11 @@
+id = "sby"
+name = "sby"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sby"]
+
+[defaults]
+note = "SymbiYosys formal verification front-end; needs Yosys on PATH."

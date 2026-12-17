@@ -1,0 +1,11 @@
+id = "urlwatch"
+name = "urlwatch"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["urlwatch"]
+
+[defaults]
+note = "Fetches user-configured URLs; allowlist domains per config"

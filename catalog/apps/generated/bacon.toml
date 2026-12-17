@@ -1,0 +1,8 @@
+id = "bacon"
+name = "bacon"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["bacon"]

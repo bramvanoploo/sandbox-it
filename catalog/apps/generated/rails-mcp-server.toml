@@ -1,0 +1,8 @@
+id = "rails-mcp-server"
+name = "rails-mcp-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rails-mcp-server"]

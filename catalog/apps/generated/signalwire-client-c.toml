@@ -1,0 +1,11 @@
+id = "signalwire-client-c"
+name = "signalwire-client-c"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["signalwire-client-c"]
+
+[defaults]
+note = "C client SDK library, no GUI."

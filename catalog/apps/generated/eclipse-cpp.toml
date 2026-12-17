@@ -1,0 +1,12 @@
+id = "eclipse-cpp"
+name = "eclipse-cpp"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["eclipse-cpp"]
+
+[defaults]
+extra_allow_write = ["~/eclipse-workspace"]
+note = "C/C++ IDE; needs writable workspace dir"

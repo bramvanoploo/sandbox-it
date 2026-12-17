@@ -1,0 +1,11 @@
+id = "io-github-sss-says-snek-diurnals"
+name = "Diurnals"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.sss_says_snek.diurnals"]
+
+[defaults]
+note = "Periodic Todoist reminder notifications"

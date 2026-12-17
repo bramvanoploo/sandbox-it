@@ -1,0 +1,11 @@
+id = "rustls-ffi"
+name = "rustls-ffi"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rustls-ffi"]
+
+[defaults]
+note = "Library/FFI bindings; no interactive entrypoint"

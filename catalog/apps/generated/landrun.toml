@@ -1,0 +1,11 @@
+id = "landrun"
+name = "landrun"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["landrun"]
+
+[defaults]
+note = "Landlock-based process sandbox wrapper"

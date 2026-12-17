@@ -1,0 +1,8 @@
+id = "org-chocolate-doom-chocolatedoom"
+name = "Chocolate Doom"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.chocolate_doom.ChocolateDoom"]

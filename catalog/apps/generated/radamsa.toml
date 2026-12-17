@@ -1,0 +1,11 @@
+id = "radamsa"
+name = "radamsa"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["radamsa"]
+
+[defaults]
+note = "Fuzzing/test-case generator CLI"

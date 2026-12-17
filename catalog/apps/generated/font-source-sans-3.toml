@@ -1,0 +1,11 @@
+id = "font-source-sans-3"
+name = "font-source-sans-3"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-source-sans-3"]
+
+[defaults]
+note = "Font package installed to system font directory; no executable."

@@ -1,0 +1,11 @@
+id = "ios-webkit-debug-proxy"
+name = "ios-webkit-debug-proxy"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ios-webkit-debug-proxy"]
+
+[defaults]
+note = "Runs as a long-lived DevTools proxy daemon."

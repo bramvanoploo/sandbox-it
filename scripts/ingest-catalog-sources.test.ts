@@ -68,8 +68,31 @@ describe('dedupeAndFilter', () => {
         { id: 'other', name: 'Other', summary: '', source: 'formula', binary: 'other' },
       ],
       curated,
+      new Set(),
     );
     expect(out.map((c) => c.id)).toEqual(['other']);
+  });
+
+  it('drops candidates whose slug id equals a curated id even when matchers differ', () => {
+    const out = dedupeAndFilter(
+      [{ id: 'helix', name: 'Helix', summary: '', source: 'formula', binary: 'helix' }],
+      new Set(['hx']),
+      new Set(['helix']),
+    );
+    expect(out).toHaveLength(0);
+  });
+
+  it('keeps one candidate per slug id when distinct matchers slug alike', () => {
+    const out = dedupeAndFilter(
+      [
+        { id: 'foo-bar', name: 'foo', summary: '', source: 'formula', binary: 'foo.bar' },
+        { id: 'foo-bar', name: 'foo', summary: 'GUI', source: 'cask', binary: 'foo-bar' },
+      ],
+      new Set(),
+      new Set(),
+    );
+    expect(out).toHaveLength(1);
+    expect(out[0].source).toBe('cask');
   });
 
   it('cask wins over formula for the same token', () => {
@@ -78,6 +101,7 @@ describe('dedupeAndFilter', () => {
         { id: 'ffmpeg', name: 'ffmpeg', summary: '', source: 'formula', binary: 'ffmpeg' },
         { id: 'ffmpeg', name: 'ffmpeg', summary: 'GUI player', source: 'cask', binary: 'ffmpeg' },
       ],
+      new Set(),
       new Set(),
     );
     expect(out).toHaveLength(1);
@@ -90,6 +114,7 @@ describe('dedupeAndFilter', () => {
         { id: 'wget', name: 'wget', summary: '', source: 'formula', binary: 'wget' },
         { id: 'wget', name: 'wget', summary: 'dup', source: 'formula', binary: 'wget' },
       ],
+      new Set(),
       new Set(),
     );
     expect(out).toHaveLength(1);

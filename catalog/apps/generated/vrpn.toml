@@ -1,0 +1,8 @@
+id = "vrpn"
+name = "vrpn"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vrpn"]

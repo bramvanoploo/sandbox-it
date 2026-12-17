@@ -1,0 +1,8 @@
+id = "dev-tony4-subscribi"
+name = "Subscribi"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.tony4.subscribi"]

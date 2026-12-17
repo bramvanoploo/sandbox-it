@@ -1,0 +1,11 @@
+id = "cmigemo"
+name = "cmigemo"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cmigemo"]
+
+[defaults]
+note = "Japanese incremental search helper; also used as a library"

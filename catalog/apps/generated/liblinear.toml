@@ -1,0 +1,11 @@
+id = "liblinear"
+name = "liblinear"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["liblinear"]
+
+[defaults]
+note = "Linear classification library; no GUI."

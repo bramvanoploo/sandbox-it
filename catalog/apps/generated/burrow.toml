@@ -1,0 +1,11 @@
+id = "burrow"
+name = "burrow"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["burrow"]
+
+[defaults]
+note = "Kafka consumer lag checking daemon"

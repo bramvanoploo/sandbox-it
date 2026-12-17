@@ -1,0 +1,8 @@
+id = "input-source-pro"
+name = "input-source-pro"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["input-source-pro"]

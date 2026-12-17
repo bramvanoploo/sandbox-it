@@ -1,0 +1,11 @@
+id = "font-noto-sans-limbu"
+name = "font-noto-sans-limbu"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-limbu"]
+
+[defaults]
+note = "Font package; no executable, installs typeface files"

@@ -1,0 +1,8 @@
+id = "guile-fibers"
+name = "guile-fibers"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["guile-fibers"]

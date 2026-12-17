@@ -1,0 +1,11 @@
+id = "font-iosevka-ss08"
+name = "font-iosevka-ss08"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-iosevka-ss08"]
+
+[defaults]
+note = "Monospaced coding font (Pragmata Pro letterforms); no runtime needs."

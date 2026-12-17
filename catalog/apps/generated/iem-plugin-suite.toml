@@ -1,0 +1,8 @@
+id = "iem-plugin-suite"
+name = "iem-plugin-suite"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["iem-plugin-suite"]

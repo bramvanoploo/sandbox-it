@@ -1,0 +1,11 @@
+id = "pagmo"
+name = "pagmo"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pagmo"]
+
+[defaults]
+note = "Library only; no interactive entry point"

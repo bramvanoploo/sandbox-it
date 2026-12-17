@@ -1,0 +1,11 @@
+id = "bwfmetaedit"
+name = "bwfmetaedit"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bwfmetaedit"]
+
+[defaults]
+note = "BWF metadata editor (wxWidgets)"

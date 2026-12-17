@@ -1,0 +1,11 @@
+id = "bareos-client"
+name = "bareos-client"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bareos-client"]
+
+[defaults]
+note = "bconsole/bat backup client tools"

@@ -1,0 +1,11 @@
+id = "font-playwrite-ca"
+name = "font-playwrite-ca"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-ca"]
+
+[defaults]
+note = "Font package (Canada handwriting model); no executable"

@@ -1,0 +1,11 @@
+id = "tabtab"
+name = "tabtab"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tabtab"]
+
+[defaults]
+note = "Window and tab manager"

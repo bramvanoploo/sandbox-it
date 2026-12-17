@@ -1,0 +1,11 @@
+id = "flagd"
+name = "flagd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["flagd"]
+
+[defaults]
+note = "Runs as a feature flag daemon"

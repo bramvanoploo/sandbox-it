@@ -1,0 +1,11 @@
+id = "mac-cleanup-py"
+name = "mac-cleanup-py"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mac-cleanup-py"]
+
+[defaults]
+note = "Cleanup script; may need write access to user caches"

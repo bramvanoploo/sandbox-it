@@ -1,0 +1,8 @@
+id = "doxygen-app"
+name = "doxygen-app"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["doxygen-app"]

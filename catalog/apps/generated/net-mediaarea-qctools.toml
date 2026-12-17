@@ -1,0 +1,11 @@
+id = "net-mediaarea-qctools"
+name = "QCTools"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.mediaarea.QCTools"]
+
+[defaults]
+note = "GUI for analyzing/preserving video and audio files"

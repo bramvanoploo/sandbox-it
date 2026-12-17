@@ -1,0 +1,11 @@
+id = "syncplay"
+name = "syncplay"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["syncplay"]
+
+[defaults]
+note = "Synchronises media playback across clients"

@@ -1,0 +1,11 @@
+id = "kim-api"
+name = "kim-api"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kim-api"]
+
+[defaults]
+note = "Library/runtime package, no standalone app"

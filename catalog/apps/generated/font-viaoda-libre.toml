@@ -1,0 +1,11 @@
+id = "font-viaoda-libre"
+name = "font-viaoda-libre"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-viaoda-libre"]
+
+[defaults]
+note = "Font cask; installs typeface files system-wide."

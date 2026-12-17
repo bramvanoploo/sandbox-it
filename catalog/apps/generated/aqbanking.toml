@@ -1,0 +1,11 @@
+id = "aqbanking"
+name = "aqbanking"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aqbanking"]
+
+[defaults]
+note = "HBCI/online-banking CLI tools (aqhbci)"

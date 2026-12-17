@@ -1,0 +1,8 @@
+id = "br-gov-fazenda-receita-gcap2024"
+name = "GCAP 2024"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["br.gov.fazenda.receita.gcap2024"]

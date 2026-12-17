@@ -1,0 +1,8 @@
+id = "bitfocus-buttons"
+name = "bitfocus-buttons"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bitfocus-buttons"]

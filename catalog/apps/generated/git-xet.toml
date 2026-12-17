@@ -1,0 +1,11 @@
+id = "git-xet"
+name = "git-xet"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-xet"]
+
+[defaults]
+note = "Git LFS transport plugin using Xet protocol"

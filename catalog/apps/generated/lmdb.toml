@@ -1,0 +1,11 @@
+id = "lmdb"
+name = "lmdb"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lmdb"]
+
+[defaults]
+note = "C library (memory-mapped KV store), no interactive UI"

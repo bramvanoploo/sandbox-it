@@ -1,0 +1,11 @@
+id = "eralchemy"
+name = "eralchemy"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["eralchemy"]
+
+[defaults]
+note = "Generates ER diagrams from DB schemas"

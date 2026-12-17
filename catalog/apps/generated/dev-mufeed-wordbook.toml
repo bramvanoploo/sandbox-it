@@ -1,0 +1,8 @@
+id = "dev-mufeed-wordbook"
+name = "Wordbook"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.mufeed.Wordbook"]

@@ -1,0 +1,11 @@
+id = "transnomino"
+name = "transnomino"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["transnomino"]
+
+[defaults]
+note = "Batch file rename utility; needs write access to target folders"

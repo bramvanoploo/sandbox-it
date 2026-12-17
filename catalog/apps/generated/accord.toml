@@ -1,0 +1,11 @@
+id = "accord"
+name = "accord"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["accord"]
+
+[defaults]
+note = "Third-party Discord client for macOS"

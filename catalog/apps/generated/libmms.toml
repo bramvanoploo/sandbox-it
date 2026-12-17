@@ -1,0 +1,11 @@
+id = "libmms"
+name = "libmms"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmms"]
+
+[defaults]
+note = "mms:// stream parsing library for media players."

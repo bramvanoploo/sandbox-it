@@ -1,0 +1,11 @@
+id = "openclaw"
+name = "openclaw"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["openclaw"]
+
+[defaults]
+note = "Personal AI assistant"

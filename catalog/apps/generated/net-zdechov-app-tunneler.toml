@@ -1,0 +1,8 @@
+id = "net-zdechov-app-tunneler"
+name = "Tunneler"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.zdechov.app.Tunneler"]

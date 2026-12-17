@@ -1,0 +1,12 @@
+id = "font-noto-emoji"
+name = "font-noto-emoji"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-emoji"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts", "/Library/Fonts"]
+note = "Monochrome variable emoji font; no executable."

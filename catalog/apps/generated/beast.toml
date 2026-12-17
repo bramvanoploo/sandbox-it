@@ -1,0 +1,11 @@
+id = "beast"
+name = "beast"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["beast"]
+
+[defaults]
+note = "Phylogenetic analysis suite with Java GUI."

@@ -1,0 +1,11 @@
+id = "glab-tui"
+name = "glab-tui"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["glab-tui"]
+
+[defaults]
+extra_allowed_domains = ["gitlab.com", "github.com"]

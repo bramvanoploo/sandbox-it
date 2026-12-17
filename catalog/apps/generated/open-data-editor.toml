@@ -1,0 +1,8 @@
+id = "open-data-editor"
+name = "open-data-editor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["open-data-editor"]

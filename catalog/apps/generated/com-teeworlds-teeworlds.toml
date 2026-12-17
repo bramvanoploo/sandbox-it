@@ -1,0 +1,11 @@
+id = "com-teeworlds-teeworlds"
+name = "Teeworlds"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.teeworlds.Teeworlds"]
+
+[defaults]
+note = "Multiplayer shooter; requires outbound network access to game servers."

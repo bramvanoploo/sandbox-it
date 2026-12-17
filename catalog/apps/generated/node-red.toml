@@ -1,0 +1,12 @@
+id = "node-red"
+name = "node-red"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["node-red"]
+
+[defaults]
+extra_allow_write = ["~/.node-red"]
+note = "Runs a local server with web editor on port 1880."

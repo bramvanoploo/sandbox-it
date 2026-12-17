@@ -1,0 +1,11 @@
+id = "org-openandroidinstaller-openandroidinstaller"
+name = "OpenAndroidInstaller"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.openandroidinstaller.OpenAndroidInstaller"]
+
+[defaults]
+note = "GUI installer for alternative Android distributions"

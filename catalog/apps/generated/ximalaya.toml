@@ -1,0 +1,11 @@
+id = "ximalaya"
+name = "ximalaya"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ximalaya"]
+
+[defaults]
+note = "Podcast/audio streaming client, not a production tool"

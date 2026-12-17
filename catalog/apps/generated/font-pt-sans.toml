@@ -1,0 +1,12 @@
+id = "font-pt-sans"
+name = "font-pt-sans"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-pt-sans"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs typeface files only, no executable."

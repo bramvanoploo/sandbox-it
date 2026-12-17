@@ -1,0 +1,12 @@
+id = "font-go-mono-nerd-font"
+name = "font-go-mono-nerd-font"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-go-mono-nerd-font"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Patched monospace font with Nerd Font icons."

@@ -1,0 +1,12 @@
+id = "cargo-bundle"
+name = "cargo-bundle"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cargo-bundle"]
+
+[defaults]
+extra_allow_write = ["target", "~/.cargo/bin"]
+note = "Produces OS-specific app bundles from built executables."

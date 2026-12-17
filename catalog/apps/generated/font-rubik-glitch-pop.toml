@@ -1,0 +1,11 @@
+id = "font-rubik-glitch-pop"
+name = "font-rubik-glitch-pop"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-rubik-glitch-pop"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable"

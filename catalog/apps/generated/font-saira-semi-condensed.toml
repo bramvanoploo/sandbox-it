@@ -1,0 +1,11 @@
+id = "font-saira-semi-condensed"
+name = "font-saira-semi-condensed"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-saira-semi-condensed"]
+
+[defaults]
+note = "Font cask; installs typeface files into system font directories."

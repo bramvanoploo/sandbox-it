@@ -1,0 +1,11 @@
+id = "owamp"
+name = "owamp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["owamp"]
+
+[defaults]
+note = "Includes owampd daemon and owamptest client."

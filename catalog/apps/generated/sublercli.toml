@@ -1,0 +1,8 @@
+id = "sublercli"
+name = "sublercli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sublercli"]

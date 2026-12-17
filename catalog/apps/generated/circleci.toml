@@ -1,0 +1,8 @@
+id = "circleci"
+name = "circleci"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["circleci"]

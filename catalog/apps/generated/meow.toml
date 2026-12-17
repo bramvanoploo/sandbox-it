@@ -1,0 +1,11 @@
+id = "meow"
+name = "meow"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["meow"]
+
+[defaults]
+note = "Runs as a long-lived proxy daemon"

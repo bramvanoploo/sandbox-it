@@ -1,0 +1,11 @@
+id = "toolhive-studio"
+name = "toolhive-studio"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["toolhive-studio"]
+
+[defaults]
+note = "Installs and runs MCP servers"

@@ -1,0 +1,11 @@
+id = "transfer"
+name = "transfer"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["transfer"]
+
+[defaults]
+note = "TFTP/FTP/SFTP server daemon; needs inbound ports and a data directory"

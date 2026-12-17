@@ -1,0 +1,11 @@
+id = "cncjs"
+name = "cncjs"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cncjs"]
+
+[defaults]
+note = "Node-based local web server; UI served on localhost"

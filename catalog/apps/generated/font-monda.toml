@@ -1,0 +1,11 @@
+id = "font-monda"
+name = "font-monda"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-monda"]
+
+[defaults]
+note = "Font cask; installs typeface files into system font directories."

@@ -1,0 +1,11 @@
+id = "org-gajim-gajim-plugin-pgp"
+name = "PGP Plugin"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gajim.Gajim.Plugin.pgp"]
+
+[defaults]
+note = "Gajim plugin, requires Gajim"

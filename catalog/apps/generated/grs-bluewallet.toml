@@ -1,0 +1,11 @@
+id = "grs-bluewallet"
+name = "grs-bluewallet"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["grs-bluewallet"]
+
+[defaults]
+note = "Groestlcoin + Lightning wallet GUI."

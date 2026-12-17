@@ -1,0 +1,11 @@
+id = "libatomic-ops"
+name = "libatomic_ops"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libatomic_ops"]
+
+[defaults]
+note = "Atomic memory operation primitives library."

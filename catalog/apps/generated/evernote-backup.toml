@@ -1,0 +1,11 @@
+id = "evernote-backup"
+name = "evernote-backup"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["evernote-backup"]
+
+[defaults]
+extra_allowed_domains = ["www.evernote.com"]

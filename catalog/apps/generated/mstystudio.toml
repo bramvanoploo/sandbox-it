@@ -1,0 +1,8 @@
+id = "mstystudio"
+name = "mstystudio"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mstystudio"]

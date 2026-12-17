@@ -1,0 +1,11 @@
+id = "phoenix"
+name = "phoenix"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["phoenix"]
+
+[defaults]
+note = "Runs as a background window-manager agent"

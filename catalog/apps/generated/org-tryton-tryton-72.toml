@@ -1,0 +1,11 @@
+id = "org-tryton-tryton-72"
+name = "Tryton 7.2"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.tryton.Tryton-72"]
+
+[defaults]
+note = "Tryton ERP client; needs network access to Tryton server"

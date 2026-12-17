@@ -1,0 +1,11 @@
+id = "flume"
+name = "flume"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["flume"]
+
+[defaults]
+note = "Hadoop-based log collection agent/daemon"

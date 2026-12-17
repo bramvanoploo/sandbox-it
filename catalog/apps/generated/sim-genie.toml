@@ -1,0 +1,11 @@
+id = "sim-genie"
+name = "sim-genie"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sim-genie"]
+
+[defaults]
+note = "GUI wrapper around Xcode Simulator"

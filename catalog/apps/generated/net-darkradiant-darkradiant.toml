@@ -1,0 +1,11 @@
+id = "net-darkradiant-darkradiant"
+name = "DarkRadiant"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.darkradiant.DarkRadiant"]
+
+[defaults]
+note = "3D level editor; needs write access to project/fmod directories"

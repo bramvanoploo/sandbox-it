@@ -1,0 +1,11 @@
+id = "com-alovoa-alovoa-electron"
+name = "alovoa-electron"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.alovoa.alovoa-electron"]
+
+[defaults]
+note = "Unknown-purpose Electron GUI app"

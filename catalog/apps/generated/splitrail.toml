@@ -1,0 +1,8 @@
+id = "splitrail"
+name = "splitrail"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["splitrail"]

@@ -1,0 +1,12 @@
+id = "com-cassidyjames-plausible"
+name = "Tally for Plausible"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.cassidyjames.plausible"]
+
+[defaults]
+extra_allowed_domains = ["plausible.io"]
+note = "Analytics dashboard wrapper"

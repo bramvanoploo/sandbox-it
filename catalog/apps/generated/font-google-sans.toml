@@ -1,0 +1,12 @@
+id = "font-google-sans"
+name = "font-google-sans"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-google-sans"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Sans serif typeface cask."

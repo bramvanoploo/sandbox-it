@@ -1,0 +1,11 @@
+id = "font-modern-antiqua"
+name = "font-modern-antiqua"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-modern-antiqua"]
+
+[defaults]
+note = "Font-only cask; no executable binary."

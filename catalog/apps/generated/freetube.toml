@@ -1,0 +1,11 @@
+id = "freetube"
+name = "freetube"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["freetube"]
+
+[defaults]
+note = "Privacy-focused YouTube desktop client"

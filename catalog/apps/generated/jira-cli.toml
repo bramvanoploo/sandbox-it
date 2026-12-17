@@ -1,0 +1,12 @@
+id = "jira-cli"
+name = "jira-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jira-cli"]
+
+[defaults]
+extra_allowed_domains = ["*.atlassian.net"]
+note = "Needs Jira API host access and auth token."

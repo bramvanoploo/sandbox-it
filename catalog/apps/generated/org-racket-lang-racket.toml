@@ -1,0 +1,11 @@
+id = "org-racket-lang-racket"
+name = "Racket"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.racket_lang.Racket"]
+
+[defaults]
+note = "Language runtime/REPL; DrRacket GUI also bundled"

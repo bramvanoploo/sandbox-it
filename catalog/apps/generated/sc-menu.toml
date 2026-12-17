@@ -1,0 +1,11 @@
+id = "sc-menu"
+name = "sc-menu"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sc-menu"]
+
+[defaults]
+note = "Menu bar smartcard helper"

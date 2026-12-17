@@ -1,0 +1,11 @@
+id = "mongodb-atlas-cli"
+name = "mongodb-atlas-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mongodb-atlas-cli"]
+
+[defaults]
+note = "Manages MongoDB Atlas via API"

@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-plugins-remid-lv2"
+name = "reMID"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.reMID-lv2"]
+
+[defaults]
+note = "LV2 plugin bundle; loaded by a DAW host, not standalone"

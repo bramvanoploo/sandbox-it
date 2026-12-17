@@ -1,0 +1,11 @@
+id = "lockrun"
+name = "lockrun"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lockrun"]
+
+[defaults]
+note = "Wrapper that runs cron jobs with lock/overrun protection."

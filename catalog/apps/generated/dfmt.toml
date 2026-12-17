@@ -1,0 +1,11 @@
+id = "dfmt"
+name = "dfmt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dfmt"]
+
+[defaults]
+note = "D source code formatter"

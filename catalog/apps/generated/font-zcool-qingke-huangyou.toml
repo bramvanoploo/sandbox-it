@@ -1,0 +1,8 @@
+id = "font-zcool-qingke-huangyou"
+name = "font-zcool-qingke-huangyou"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-zcool-qingke-huangyou"]

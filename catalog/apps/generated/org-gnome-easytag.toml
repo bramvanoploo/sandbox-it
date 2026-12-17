@@ -1,0 +1,8 @@
+id = "org-gnome-easytag"
+name = "EasyTAG"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.EasyTAG"]

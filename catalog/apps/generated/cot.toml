@@ -1,0 +1,8 @@
+id = "cot"
+name = "cot"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cot"]

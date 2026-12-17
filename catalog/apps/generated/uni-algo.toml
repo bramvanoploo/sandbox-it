@@ -1,0 +1,11 @@
+id = "uni-algo"
+name = "uni-algo"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["uni-algo"]
+
+[defaults]
+note = "C/C++ library only; no executable entrypoint"

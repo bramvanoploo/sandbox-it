@@ -1,0 +1,11 @@
+id = "twm"
+name = "twm"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["twm"]
+
+[defaults]
+note = "X11 tabbed window manager"

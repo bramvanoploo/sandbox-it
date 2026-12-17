@@ -1,0 +1,11 @@
+id = "org-emilien-spacelaunch"
+name = "SpaceLaunch"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.emilien.SpaceLaunch"]
+
+[defaults]
+note = "Summary unavailable; assumed small GUI launcher"

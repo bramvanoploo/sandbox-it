@@ -1,0 +1,11 @@
+id = "org-archivekeep-archivekeep"
+name = "ArchiveKeep"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.archivekeep.ArchiveKeep"]
+
+[defaults]
+extra_allow_write = ["~/ArchiveKeep"]

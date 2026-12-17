@@ -1,0 +1,8 @@
+id = "git-big-picture"
+name = "git-big-picture"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-big-picture"]

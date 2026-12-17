@@ -1,0 +1,11 @@
+id = "io-github-astralvixen-geforce-infinity"
+name = "GeForce Infinity"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.astralvixen.geforce-infinity"]
+
+[defaults]
+note = "GeForce NOW cloud gaming client"

@@ -1,0 +1,8 @@
+id = "pinboard-notes-backup"
+name = "pinboard-notes-backup"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pinboard-notes-backup"]

@@ -1,0 +1,11 @@
+id = "font-xanh-mono"
+name = "font-xanh-mono"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-xanh-mono"]
+
+[defaults]
+note = "Font cask; monospaced typeface files only."

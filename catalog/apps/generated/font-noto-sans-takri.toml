@@ -1,0 +1,11 @@
+id = "font-noto-sans-takri"
+name = "font-noto-sans-takri"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-takri"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable"

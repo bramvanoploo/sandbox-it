@@ -1,0 +1,8 @@
+id = "org-gnome-geary"
+name = "Geary"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.Geary"]

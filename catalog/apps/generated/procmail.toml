@@ -1,0 +1,11 @@
+id = "procmail"
+name = "procmail"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["procmail"]
+
+[defaults]
+note = "Mail filtering agent invoked by MTA"

@@ -1,0 +1,8 @@
+id = "font-nixie-one"
+name = "font-nixie-one"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-nixie-one"]

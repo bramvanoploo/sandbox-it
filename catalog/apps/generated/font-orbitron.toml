@@ -1,0 +1,11 @@
+id = "font-orbitron"
+name = "font-orbitron"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-orbitron"]
+
+[defaults]
+note = "Variable-weight font cask; font files only."

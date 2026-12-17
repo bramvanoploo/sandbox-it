@@ -1,0 +1,11 @@
+id = "com-adilhanney-saber"
+name = "Saber"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.adilhanney.saber"]
+
+[defaults]
+note = "Handwriting note-taking app"

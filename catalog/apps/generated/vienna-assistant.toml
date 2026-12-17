@@ -1,0 +1,8 @@
+id = "vienna-assistant"
+name = "vienna-assistant"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vienna-assistant"]

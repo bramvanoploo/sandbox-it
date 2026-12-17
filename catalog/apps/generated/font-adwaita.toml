@@ -1,0 +1,11 @@
+id = "font-adwaita"
+name = "font-adwaita"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-adwaita"]
+
+[defaults]
+note = "GNOME interface/mono fonts; no executable"

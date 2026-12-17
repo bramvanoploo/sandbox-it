@@ -1,0 +1,12 @@
+id = "font-playwrite-it-trad-guides"
+name = "font-playwrite-it-trad-guides"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-it-trad-guides"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font package with guide lines; no executable."

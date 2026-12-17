@@ -1,0 +1,11 @@
+id = "wireguard-go"
+name = "wireguard-go"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wireguard-go"]
+
+[defaults]
+note = "Userspace VPN tunnel; needs tun device and elevated privileges"

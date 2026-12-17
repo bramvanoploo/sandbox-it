@@ -1,0 +1,11 @@
+id = "tabixpp"
+name = "tabixpp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tabixpp"]
+
+[defaults]
+note = "C++ wrapper library for tabix indexing"

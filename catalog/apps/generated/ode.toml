@@ -1,0 +1,11 @@
+id = "ode"
+name = "ode"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ode"]
+
+[defaults]
+note = "Rigid body dynamics simulation library; no interactive UI."

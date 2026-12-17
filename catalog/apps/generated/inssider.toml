@@ -1,0 +1,11 @@
+id = "inssider"
+name = "inssider"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["inssider"]
+
+[defaults]
+note = "Wi-Fi scanner; requires wireless interface access"

@@ -1,0 +1,11 @@
+id = "com-github-liferooter-textpieces"
+name = "textpieces"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.liferooter.textpieces"]
+
+[defaults]
+note = "Text transformation utilities"

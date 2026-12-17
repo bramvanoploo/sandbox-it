@@ -1,0 +1,8 @@
+id = "com-katawa-shoujo-katawashoujo"
+name = "Katawa Shoujo"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.katawa_shoujo.KatawaShoujo"]

@@ -1,0 +1,8 @@
+id = "celestialteapot-runway"
+name = "celestialteapot-runway"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["celestialteapot-runway"]

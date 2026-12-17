@@ -1,0 +1,11 @@
+id = "libsamplerate"
+name = "libsamplerate"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libsamplerate"]
+
+[defaults]
+note = "Audio sample-rate conversion library; no GUI/daemon surface."

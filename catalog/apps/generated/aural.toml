@@ -1,0 +1,8 @@
+id = "aural"
+name = "aural"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["aural"]

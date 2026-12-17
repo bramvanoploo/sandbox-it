@@ -1,0 +1,11 @@
+id = "sonobuoy"
+name = "sonobuoy"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sonobuoy"]
+
+[defaults]
+note = "Kubernetes conformance report generator"

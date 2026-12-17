@@ -1,0 +1,8 @@
+id = "osv-scanner"
+name = "osv-scanner"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["osv-scanner"]

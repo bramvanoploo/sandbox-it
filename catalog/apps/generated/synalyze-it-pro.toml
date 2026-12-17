@@ -1,0 +1,11 @@
+id = "synalyze-it-pro"
+name = "synalyze-it-pro"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["synalyze-it-pro"]
+
+[defaults]
+note = "Hex/binary editor for file inspection"

@@ -1,0 +1,8 @@
+id = "freecad"
+name = "freecad"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["freecad"]

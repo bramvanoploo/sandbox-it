@@ -1,0 +1,12 @@
+id = "equibop"
+name = "equibop"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["equibop"]
+
+[defaults]
+extra_allowed_domains = ["discord.com", "discord.gg", "discordapp.com", "gateway.discord.gg"]
+note = "Discord client; needs network access to Discord gateways and CDN."

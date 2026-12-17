@@ -1,0 +1,11 @@
+id = "libnxml"
+name = "libnxml"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libnxml"]
+
+[defaults]
+note = "XML parsing/writing C library; dependency, no user interface"

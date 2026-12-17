@@ -1,0 +1,11 @@
+id = "font-simple-line-icons"
+name = "font-simple-line-icons"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-simple-line-icons"]
+
+[defaults]
+note = "Icon font cask; installs font files into the system font directory."

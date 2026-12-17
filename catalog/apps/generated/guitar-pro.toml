@@ -1,0 +1,8 @@
+id = "guitar-pro"
+name = "guitar-pro"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["guitar-pro"]

@@ -1,0 +1,8 @@
+id = "com-voxdsp-snowboarder"
+name = "Snowboarder"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.voxdsp.Snowboarder"]

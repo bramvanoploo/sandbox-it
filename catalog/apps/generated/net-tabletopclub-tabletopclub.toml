@@ -1,0 +1,8 @@
+id = "net-tabletopclub-tabletopclub"
+name = "Tabletop Club"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.tabletopclub.TabletopClub"]

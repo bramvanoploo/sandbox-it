@@ -1,0 +1,8 @@
+id = "h26forge"
+name = "h26forge"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["h26forge"]

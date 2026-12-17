@@ -1,0 +1,11 @@
+id = "org-scummvm-scummvm"
+name = "ScummVM"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.scummvm.ScummVM"]
+
+[defaults]
+note = "Runs classic point-and-click adventure games"

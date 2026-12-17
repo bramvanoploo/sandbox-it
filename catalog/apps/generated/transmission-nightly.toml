@@ -1,0 +1,11 @@
+id = "transmission-nightly"
+name = "transmission@nightly"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["transmission@nightly"]
+
+[defaults]
+note = "Nightly BitTorrent client; needs download dir write and peer network access"

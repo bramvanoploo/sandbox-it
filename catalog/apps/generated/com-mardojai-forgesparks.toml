@@ -1,0 +1,12 @@
+id = "com-mardojai-forgesparks"
+name = "Forge Sparks"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.mardojai.ForgeSparks"]
+
+[defaults]
+extra_allowed_domains = ["github.com", "gitlab.com", "codeberg.org"]
+note = "Polls Git forge APIs for notifications"

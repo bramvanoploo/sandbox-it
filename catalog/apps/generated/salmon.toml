@@ -1,0 +1,8 @@
+id = "salmon"
+name = "salmon"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["salmon"]

@@ -1,0 +1,8 @@
+id = "pdf-converter-master"
+name = "pdf-converter-master"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pdf-converter-master"]

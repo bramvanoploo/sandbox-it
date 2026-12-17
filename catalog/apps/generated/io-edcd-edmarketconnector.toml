@@ -1,0 +1,11 @@
+id = "io-edcd-edmarketconnector"
+name = "E:D Market Connector"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.edcd.EDMarketConnector"]
+
+[defaults]
+note = "Syncs Elite Dangerous journal data to EDDN"

@@ -1,0 +1,12 @@
+id = "backblaze"
+name = "backblaze"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["backblaze"]
+
+[defaults]
+note = "Runs continuously as backup agent"
+extra_allow_write = ["/Users/*/Backblaze"]

@@ -1,0 +1,11 @@
+id = "ladspa-sdk"
+name = "ladspa-sdk"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ladspa-sdk"]
+
+[defaults]
+note = "LADSPA plugin SDK; CLI tools for building/checking audio plugins"

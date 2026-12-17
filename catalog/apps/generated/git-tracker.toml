@@ -1,0 +1,12 @@
+id = "git-tracker"
+name = "git-tracker"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-tracker"]
+
+[defaults]
+extra_allowed_domains = ["pivotaltracker.com"]
+note = "Talks to Pivotal Tracker API"

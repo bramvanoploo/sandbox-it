@@ -1,0 +1,11 @@
+id = "go2tv"
+name = "go2tv"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["go2tv"]
+
+[defaults]
+note = "Casts media to Smart TV / Chromecast devices on the local network"

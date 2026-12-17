@@ -1,0 +1,8 @@
+id = "the-silver-searcher"
+name = "the_silver_searcher"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["the_silver_searcher"]

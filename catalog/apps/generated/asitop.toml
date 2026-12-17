@@ -1,0 +1,8 @@
+id = "asitop"
+name = "asitop"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["asitop"]

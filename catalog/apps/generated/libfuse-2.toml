@@ -1,0 +1,11 @@
+id = "libfuse-2"
+name = "libfuse@2"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libfuse@2"]
+
+[defaults]
+note = "Versioned FUSE 2 library; no standalone UI"

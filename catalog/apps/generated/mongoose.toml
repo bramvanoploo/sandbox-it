@@ -1,0 +1,11 @@
+id = "mongoose"
+name = "mongoose"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mongoose"]
+
+[defaults]
+note = "Embedded web server library/daemon"

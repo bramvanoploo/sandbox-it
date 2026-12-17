@@ -1,0 +1,11 @@
+id = "trash"
+name = "trash"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["trash"]
+
+[defaults]
+extra_allow_write = ["~/.local/share/Trash"]

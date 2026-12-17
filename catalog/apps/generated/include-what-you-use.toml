@@ -1,0 +1,8 @@
+id = "include-what-you-use"
+name = "include-what-you-use"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["include-what-you-use"]

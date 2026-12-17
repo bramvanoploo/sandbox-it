@@ -1,0 +1,11 @@
+id = "npth"
+name = "npth"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["npth"]
+
+[defaults]
+note = "Library package; no standalone executable"

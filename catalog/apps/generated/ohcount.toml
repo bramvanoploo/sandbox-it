@@ -1,0 +1,8 @@
+id = "ohcount"
+name = "ohcount"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ohcount"]

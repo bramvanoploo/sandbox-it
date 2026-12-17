@@ -1,0 +1,8 @@
+id = "hive-app"
+name = "hive-app"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["hive-app"]

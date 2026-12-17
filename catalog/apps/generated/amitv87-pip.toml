@@ -1,0 +1,8 @@
+id = "amitv87-pip"
+name = "amitv87-pip"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["amitv87-pip"]

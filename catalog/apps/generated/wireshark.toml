@@ -1,0 +1,11 @@
+id = "wireshark"
+name = "wireshark"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wireshark"]
+
+[defaults]
+note = "Headless build; tshark/capinfos only"

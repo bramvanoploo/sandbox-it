@@ -1,0 +1,11 @@
+id = "font-ruda"
+name = "font-ruda"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-ruda"]
+
+[defaults]
+note = "Font cask: installs typeface files only, no executable"

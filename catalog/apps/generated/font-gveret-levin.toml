@@ -1,0 +1,11 @@
+id = "font-gveret-levin"
+name = "font-gveret-levin"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-gveret-levin"]
+
+[defaults]
+note = "Font cask: installs typeface files only, no executable."

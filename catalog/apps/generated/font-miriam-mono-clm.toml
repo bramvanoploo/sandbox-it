@@ -1,0 +1,12 @@
+id = "font-miriam-mono-clm"
+name = "font-miriam-mono-clm"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-miriam-mono-clm"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Monospace Hebrew typeface cask."

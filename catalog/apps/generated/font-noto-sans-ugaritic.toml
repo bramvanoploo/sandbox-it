@@ -1,0 +1,11 @@
+id = "font-noto-sans-ugaritic"
+name = "font-noto-sans-ugaritic"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-ugaritic"]
+
+[defaults]
+note = "Font files only; no executable"

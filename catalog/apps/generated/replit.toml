@@ -1,0 +1,11 @@
+id = "replit"
+name = "replit"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["replit"]
+
+[defaults]
+note = "Desktop client for Replit dev/deploy platform"

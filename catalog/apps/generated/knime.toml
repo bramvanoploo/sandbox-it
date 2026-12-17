@@ -1,0 +1,11 @@
+id = "knime"
+name = "knime"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["knime"]
+
+[defaults]
+note = "Data science workflow platform; writes projects and workflows"

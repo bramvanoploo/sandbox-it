@@ -1,0 +1,8 @@
+id = "lcdf-typetools"
+name = "lcdf-typetools"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lcdf-typetools"]

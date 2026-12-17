@@ -1,0 +1,11 @@
+id = "summarize"
+name = "summarize"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["summarize"]
+
+[defaults]
+note = "Multi-modal extraction/summarization CLI"

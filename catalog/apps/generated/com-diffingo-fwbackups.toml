@@ -1,0 +1,11 @@
+id = "com-diffingo-fwbackups"
+name = "fwbackups"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.diffingo.fwbackups"]
+
+[defaults]
+note = "Backup tool; needs write access to user-chosen backup destinations"

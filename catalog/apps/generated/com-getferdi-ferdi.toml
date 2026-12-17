@@ -1,0 +1,11 @@
+id = "com-getferdi-ferdi"
+name = "Ferdi"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.getferdi.Ferdi"]
+
+[defaults]
+note = "Electron multi-service web app wrapper"

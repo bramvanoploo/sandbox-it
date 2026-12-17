@@ -1,0 +1,11 @@
+id = "libzip"
+name = "libzip"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libzip"]
+
+[defaults]
+note = "Zip archive library; ships small zipinfo/zipdetails helpers"

@@ -1,0 +1,11 @@
+id = "ba-connected"
+name = "ba-connected"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ba-connected"]
+
+[defaults]
+note = "GUI configurator for BrightSign media players"

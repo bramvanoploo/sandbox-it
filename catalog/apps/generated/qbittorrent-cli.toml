@@ -1,0 +1,12 @@
+id = "qbittorrent-cli"
+name = "qbittorrent-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qbittorrent-cli"]
+
+[defaults]
+note = "Talks to a qBittorrent daemon over its WebAPI"
+extra_allow_write = ["~/.config/qbittorrent-cli"]

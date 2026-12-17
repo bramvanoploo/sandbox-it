@@ -1,0 +1,12 @@
+id = "font-gohufont-nerd-font"
+name = "font-gohufont-nerd-font"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-gohufont-nerd-font"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Patched monospace font with Nerd Font icons."

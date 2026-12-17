@@ -1,0 +1,11 @@
+id = "araxis-merge"
+name = "araxis-merge"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["araxis-merge"]
+
+[defaults]
+note = "File/folder diff and merge"

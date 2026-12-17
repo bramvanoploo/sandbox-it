@@ -1,0 +1,11 @@
+id = "stringtie"
+name = "stringtie"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["stringtie"]
+
+[defaults]
+note = "RNA-Seq transcript assembly and quantification"

@@ -1,0 +1,11 @@
+id = "foremost"
+name = "foremost"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["foremost"]
+
+[defaults]
+note = "File carving/recovery tool"

@@ -1,0 +1,11 @@
+id = "org-2006scape-launcher"
+name = "2006Scape"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org._2006Scape.Launcher"]
+
+[defaults]
+note = "RuneScape 2006 game client/launcher"

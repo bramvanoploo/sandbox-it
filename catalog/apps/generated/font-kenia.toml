@@ -1,0 +1,11 @@
+id = "font-kenia"
+name = "font-kenia"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-kenia"]
+
+[defaults]
+note = "Font package (stencil display); no executable"

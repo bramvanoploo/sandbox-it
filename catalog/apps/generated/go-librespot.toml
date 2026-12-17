@@ -1,0 +1,11 @@
+id = "go-librespot"
+name = "go-librespot"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["go-librespot"]
+
+[defaults]
+note = "Spotify Connect client daemon"

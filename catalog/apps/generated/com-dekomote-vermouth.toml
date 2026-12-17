@@ -1,0 +1,11 @@
+id = "com-dekomote-vermouth"
+name = "Vermouth"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.dekomote.vermouth"]
+
+[defaults]
+note = "Launcher for Windows games on KDE; needs access to Steam/Wine installs."

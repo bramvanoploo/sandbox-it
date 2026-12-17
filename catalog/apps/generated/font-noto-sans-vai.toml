@@ -1,0 +1,11 @@
+id = "font-noto-sans-vai"
+name = "font-noto-sans-vai"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-vai"]
+
+[defaults]
+note = "Font files only; no executable"

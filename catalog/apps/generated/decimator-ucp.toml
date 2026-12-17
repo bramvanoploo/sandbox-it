@@ -1,0 +1,11 @@
+id = "decimator-ucp"
+name = "decimator-ucp"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["decimator-ucp"]
+
+[defaults]
+note = "Control/update utility for Decimator converters"

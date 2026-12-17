@@ -1,0 +1,8 @@
+id = "mkvtools"
+name = "mkvtools"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mkvtools"]

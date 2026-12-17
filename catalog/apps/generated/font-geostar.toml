@@ -1,0 +1,11 @@
+id = "font-geostar"
+name = "font-geostar"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-geostar"]
+
+[defaults]
+note = "Font package (inline display typeface); no executable, installed into system font directory"

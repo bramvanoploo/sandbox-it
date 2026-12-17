@@ -1,0 +1,8 @@
+id = "net-mccompanion-mccompanion"
+name = "MCCompanion"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.mccompanion.MCCompanion"]

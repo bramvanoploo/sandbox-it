@@ -1,0 +1,11 @@
+id = "io-qt-qtcreator"
+name = "Qt Creator"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.qt.QtCreator"]
+
+[defaults]
+note = "Qt IDE; needs write access to project dirs"

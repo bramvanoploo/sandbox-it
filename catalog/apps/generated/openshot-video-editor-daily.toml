@@ -1,0 +1,11 @@
+id = "openshot-video-editor-daily"
+name = "openshot-video-editor@daily"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["openshot-video-editor@daily"]
+
+[defaults]
+note = "Daily/nightly build of OpenShot"

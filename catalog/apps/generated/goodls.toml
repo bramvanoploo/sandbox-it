@@ -1,0 +1,11 @@
+id = "goodls"
+name = "goodls"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["goodls"]
+
+[defaults]
+extra_allowed_domains = ["drive.google.com", "accounts.google.com"]

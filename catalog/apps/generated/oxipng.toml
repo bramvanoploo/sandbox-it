@@ -1,0 +1,8 @@
+id = "oxipng"
+name = "oxipng"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["oxipng"]

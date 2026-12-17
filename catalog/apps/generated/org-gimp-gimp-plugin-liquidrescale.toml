@@ -1,0 +1,11 @@
+id = "org-gimp-gimp-plugin-liquidrescale"
+name = "LiquidRescale"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gimp.GIMP.Plugin.LiquidRescale"]
+
+[defaults]
+note = "GIMP plugin, not standalone; requires GIMP"

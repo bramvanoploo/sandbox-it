@@ -1,0 +1,8 @@
+id = "taskwarrior-tui"
+name = "taskwarrior-tui"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["taskwarrior-tui"]

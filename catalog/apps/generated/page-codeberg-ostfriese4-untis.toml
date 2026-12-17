@@ -1,0 +1,8 @@
+id = "page-codeberg-ostfriese4-untis"
+name = "Untix"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.ostfriese4.Untis"]

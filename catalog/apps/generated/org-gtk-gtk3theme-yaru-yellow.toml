@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-yaru-yellow"
+name = "Yaru-Yellow GTK theme"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Yaru-Yellow"]
+
+[defaults]
+note = "GTK theme package only; no executable entrypoint."

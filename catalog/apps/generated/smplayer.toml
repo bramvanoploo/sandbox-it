@@ -1,0 +1,8 @@
+id = "smplayer"
+name = "smplayer"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["smplayer"]

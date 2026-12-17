@@ -1,0 +1,11 @@
+id = "libesedb"
+name = "libesedb"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libesedb"]
+
+[defaults]
+note = "ESE database library with command-line tools"

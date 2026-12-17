@@ -1,0 +1,11 @@
+id = "magpie"
+name = "magpie"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["magpie"]
+
+[defaults]
+note = "Local LLM gateway/proxy for coding agents; needs outbound API access"

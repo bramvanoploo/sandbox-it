@@ -1,0 +1,11 @@
+id = "jackett"
+name = "jackett"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jackett"]
+
+[defaults]
+note = "HTTP service with web UI for torrent indexers"

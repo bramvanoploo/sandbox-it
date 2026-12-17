@@ -1,0 +1,8 @@
+id = "errcheck"
+name = "errcheck"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["errcheck"]

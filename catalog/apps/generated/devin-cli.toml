@@ -1,0 +1,8 @@
+id = "devin-cli"
+name = "devin-cli"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["devin-cli"]

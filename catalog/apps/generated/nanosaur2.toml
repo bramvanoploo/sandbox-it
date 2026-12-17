@@ -1,0 +1,11 @@
+id = "nanosaur2"
+name = "nanosaur2"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["nanosaur2"]
+
+[defaults]
+note = "Retro 3D shooter game sequel"

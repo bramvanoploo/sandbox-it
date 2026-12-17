@@ -1,0 +1,12 @@
+id = "com-tdameritrade-thinkorswim"
+name = "thinkorswim"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.tdameritrade.ThinkOrSwim"]
+
+[defaults]
+extra_allowed_domains = ["thinkorswim.com", "schwab.com", "thinkorswim.com"]
+note = "Trading platform; needs network access to broker APIs"

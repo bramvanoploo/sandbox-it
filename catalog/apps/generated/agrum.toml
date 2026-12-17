@@ -1,0 +1,11 @@
+id = "agrum"
+name = "agrum"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["agrum"]
+
+[defaults]
+note = "C++ library, no standalone GUI"

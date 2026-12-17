@@ -1,0 +1,11 @@
+id = "flarectl"
+name = "flarectl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["flarectl"]
+
+[defaults]
+extra_allowed_domains = ["api.cloudflare.com"]

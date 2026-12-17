@@ -1,0 +1,11 @@
+id = "net-peercoin-peercoin-qt"
+name = "Peercoin"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.peercoin.peercoin-qt"]
+
+[defaults]
+note = "Crypto wallet; syncs blockchain over P2P and needs wallet write access"

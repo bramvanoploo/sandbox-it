@@ -1,0 +1,12 @@
+id = "font-menlo-for-powerline"
+name = "font-menlo-for-powerline"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-menlo-for-powerline"]
+
+[defaults]
+extra_allow_write = ["/Library/Fonts", "~/Library/Fonts"]
+note = "Patched Menlo with Powerline glyphs"

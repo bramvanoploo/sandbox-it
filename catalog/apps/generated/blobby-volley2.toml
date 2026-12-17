@@ -1,0 +1,8 @@
+id = "blobby-volley2"
+name = "blobby-volley2"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["blobby-volley2"]

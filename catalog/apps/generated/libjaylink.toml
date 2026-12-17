@@ -1,0 +1,11 @@
+id = "libjaylink"
+name = "libjaylink"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libjaylink"]
+
+[defaults]
+note = "Hardware access library for J-Link"

@@ -1,0 +1,11 @@
+id = "csshx"
+name = "csshx"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["csshx"]
+
+[defaults]
+note = "Generates Terminal.app profiles; macOS-oriented"

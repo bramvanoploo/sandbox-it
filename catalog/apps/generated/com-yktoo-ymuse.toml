@@ -1,0 +1,11 @@
+id = "com-yktoo-ymuse"
+name = "Ymuse"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.yktoo.ymuse"]
+
+[defaults]
+note = "GTK client for Music Player Daemon; needs a reachable MPD server."

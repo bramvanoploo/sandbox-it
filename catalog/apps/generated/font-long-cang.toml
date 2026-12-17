@@ -1,0 +1,11 @@
+id = "font-long-cang"
+name = "font-long-cang"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-long-cang"]
+
+[defaults]
+note = "Font cask; installs font files only, no executable"

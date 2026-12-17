@@ -1,0 +1,8 @@
+id = "serve"
+name = "serve"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["serve"]

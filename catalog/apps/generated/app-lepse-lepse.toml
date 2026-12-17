@@ -1,0 +1,11 @@
+id = "app-lepse-lepse"
+name = "Lepse"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.lepse.Lepse"]
+
+[defaults]
+note = "Focus timer companion"

@@ -1,0 +1,11 @@
+id = "io-github-alamahant-tarotcaster"
+name = "TarotCaster"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.alamahant.TarotCaster"]
+
+[defaults]
+note = "Tarot card reading app"

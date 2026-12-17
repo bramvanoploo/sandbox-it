@@ -1,0 +1,11 @@
+id = "sound-siphon"
+name = "sound-siphon"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sound-siphon"]
+
+[defaults]
+note = "Captures audio output from apps"

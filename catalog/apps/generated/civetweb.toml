@@ -1,0 +1,11 @@
+id = "civetweb"
+name = "civetweb"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["civetweb"]
+
+[defaults]
+note = "Embeddable web server library"

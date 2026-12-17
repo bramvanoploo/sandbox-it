@@ -1,0 +1,8 @@
+id = "com-github-itext-i7j-rups"
+name = "i7j_rups"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.itext.i7j_rups"]

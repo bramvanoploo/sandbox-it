@@ -1,0 +1,11 @@
+id = "heimdall-suite"
+name = "heimdall-suite"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["heimdall-suite"]
+
+[defaults]
+note = "Flashes Samsung firmware; needs USB device access"

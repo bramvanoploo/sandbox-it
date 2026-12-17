@@ -1,0 +1,12 @@
+id = "switchhosts"
+name = "switchhosts"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["switchhosts"]
+
+[defaults]
+extra_allow_write = ["/etc/hosts"]
+note = "Edits system hosts file"

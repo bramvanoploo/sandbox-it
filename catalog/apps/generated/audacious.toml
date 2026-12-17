@@ -1,0 +1,8 @@
+id = "audacious"
+name = "audacious"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["audacious"]

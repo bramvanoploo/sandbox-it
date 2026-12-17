@@ -1,0 +1,11 @@
+id = "llvm-19"
+name = "llvm@19"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["llvm@19"]
+
+[defaults]
+note = "LLVM 19 toolchain (clang, lld, opt, llvm-*)"

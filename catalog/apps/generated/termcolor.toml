@@ -1,0 +1,11 @@
+id = "termcolor"
+name = "termcolor"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["termcolor"]
+
+[defaults]
+note = "Header-only library, no executable"

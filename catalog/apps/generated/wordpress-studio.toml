@@ -1,0 +1,11 @@
+id = "wordpress-studio"
+name = "wordpress-studio"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["wordpress-studio"]
+
+[defaults]
+note = "Runs local PHP/MySQL/nginx servers for WordPress sites"

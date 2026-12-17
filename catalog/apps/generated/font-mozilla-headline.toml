@@ -1,0 +1,11 @@
+id = "font-mozilla-headline"
+name = "font-mozilla-headline"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-mozilla-headline"]
+
+[defaults]
+note = "Font cask: installs typeface files only, no executable."

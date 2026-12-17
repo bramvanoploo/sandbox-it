@@ -1,0 +1,11 @@
+id = "libgtop"
+name = "libgtop"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libgtop"]
+
+[defaults]
+note = "Library for portable process information"

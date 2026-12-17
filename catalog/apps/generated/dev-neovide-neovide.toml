@@ -1,0 +1,11 @@
+id = "dev-neovide-neovide"
+name = "neovide"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.neovide.neovide"]
+
+[defaults]
+note = "Graphical Neovim frontend; needs neovim installed"

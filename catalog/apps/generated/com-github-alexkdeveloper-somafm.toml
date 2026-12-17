@@ -1,0 +1,12 @@
+id = "com-github-alexkdeveloper-somafm"
+name = "somafm"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.alexkdeveloper.somafm"]
+
+[defaults]
+extra_allowed_domains = ["somafm.com"]
+note = "Internet radio streaming player"

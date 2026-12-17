@@ -1,0 +1,12 @@
+id = "font-meie-script"
+name = "font-meie-script"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-meie-script"]
+
+[defaults]
+extra_allow_write = ["/Library/Fonts", "~/Library/Fonts"]
+note = "Font cask; installs typeface files only"

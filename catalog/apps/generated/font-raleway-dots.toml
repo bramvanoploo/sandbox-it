@@ -1,0 +1,11 @@
+id = "font-raleway-dots"
+name = "font-raleway-dots"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-raleway-dots"]
+
+[defaults]
+note = "Font files only; no GUI, installed to system font directory"

@@ -1,0 +1,8 @@
+id = "tla-toolbox"
+name = "tla+-toolbox"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tla+-toolbox"]

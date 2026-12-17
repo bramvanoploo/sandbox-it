@@ -1,0 +1,11 @@
+id = "claude-squad"
+name = "claude-squad"
+category = "ai-agent"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["claude-squad"]
+
+[defaults]
+note = "Terminal multiplexer for AI coding agents; needs git and agent CLIs available."

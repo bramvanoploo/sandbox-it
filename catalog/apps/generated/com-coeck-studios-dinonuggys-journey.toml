@@ -1,0 +1,11 @@
+id = "com-coeck-studios-dinonuggys-journey"
+name = "Dinonuggy's Journey"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.coeck_studios.Dinonuggys-Journey"]
+
+[defaults]
+note = "2D platformer game"

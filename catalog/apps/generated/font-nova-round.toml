@@ -1,0 +1,12 @@
+id = "font-nova-round"
+name = "font-nova-round"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-nova-round"]
+
+[defaults]
+extra_allow_write = ["/Library/Fonts", "~/Library/Fonts"]
+note = "Font package; no executable, installs font files only."

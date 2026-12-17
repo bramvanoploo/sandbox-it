@@ -1,0 +1,8 @@
+id = "xournal"
+name = "xournal++"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["xournal++"]

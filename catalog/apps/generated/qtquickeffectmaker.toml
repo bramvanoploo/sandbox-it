@@ -1,0 +1,11 @@
+id = "qtquickeffectmaker"
+name = "qtquickeffectmaker"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qtquickeffectmaker"]
+
+[defaults]
+note = "Small GUI tool for authoring Qt Quick shader effects."

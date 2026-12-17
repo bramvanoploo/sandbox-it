@@ -1,0 +1,11 @@
+id = "wtype"
+name = "wtype"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wtype"]
+
+[defaults]
+note = "Requires a Wayland session with virtual keyboard support."

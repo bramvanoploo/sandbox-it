@@ -1,0 +1,8 @@
+id = "work-louder-input"
+name = "work-louder-input"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["work-louder-input"]

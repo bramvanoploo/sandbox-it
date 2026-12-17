@@ -1,0 +1,11 @@
+id = "solar2d"
+name = "solar2d"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["solar2d"]
+
+[defaults]
+note = "Lua game engine SDK with simulator app"

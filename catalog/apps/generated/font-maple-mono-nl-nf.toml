@@ -1,0 +1,12 @@
+id = "font-maple-mono-nl-nf"
+name = "font-maple-mono-nl-nf"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-maple-mono-nl-nf"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Ligature-free coding font with Nerd Fonts icons; installs into ~/Library/Fonts"

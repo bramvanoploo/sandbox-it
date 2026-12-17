@@ -1,0 +1,11 @@
+id = "dd-utility"
+name = "dd-utility"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dd-utility"]
+
+[defaults]
+note = "Writes disk images to removable media"

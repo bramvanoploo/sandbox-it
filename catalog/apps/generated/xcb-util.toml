@@ -1,0 +1,11 @@
+id = "xcb-util"
+name = "xcb-util"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xcb-util"]
+
+[defaults]
+note = "XCB extension library; no standalone GUI"

@@ -1,0 +1,8 @@
+id = "io-github-lincity-ng-lincity-ng"
+name = "LinCity-NG"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.lincity_ng.lincity-ng"]

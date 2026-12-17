@@ -1,0 +1,11 @@
+id = "com-jetbrains-pycharm-extensions-python2-7"
+name = "Python 2.7"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.jetbrains.PyCharm.Extensions.Python2-7"]
+
+[defaults]
+note = "PyCharm extension providing a Python 2.7 interpreter, not a standalone app."

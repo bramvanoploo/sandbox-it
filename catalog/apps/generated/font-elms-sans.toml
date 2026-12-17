@@ -1,0 +1,12 @@
+id = "font-elms-sans"
+name = "font-elms-sans"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-elms-sans"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font-only cask; variable-weight typeface, no executable app."

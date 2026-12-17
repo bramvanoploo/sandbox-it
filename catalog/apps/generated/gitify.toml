@@ -1,0 +1,11 @@
+id = "gitify"
+name = "gitify"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gitify"]
+
+[defaults]
+note = "Menu-bar GitHub notification viewer"

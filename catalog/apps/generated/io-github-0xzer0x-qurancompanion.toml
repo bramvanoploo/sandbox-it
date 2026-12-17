@@ -1,0 +1,8 @@
+id = "io-github-0xzer0x-qurancompanion"
+name = "Quran Companion"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github._0xzer0x.qurancompanion"]

@@ -1,0 +1,11 @@
+id = "io-github-peazip-peazip-addon-i386"
+name = "peazip i386 addon"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.peazip.PeaZip.Addon.i386"]
+
+[defaults]
+note = "PeaZip addon package: i386 libs and extra archive formats"

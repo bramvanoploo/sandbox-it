@@ -1,0 +1,11 @@
+id = "quiet"
+name = "quiet"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["quiet"]
+
+[defaults]
+note = "P2p chat over Tor/IPFS; needs broad outbound network access"

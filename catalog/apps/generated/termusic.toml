@@ -1,0 +1,8 @@
+id = "termusic"
+name = "termusic"
+category = "audio-production"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["termusic"]

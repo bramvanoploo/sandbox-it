@@ -1,0 +1,11 @@
+id = "spectra-app"
+name = "spectra-app"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["spectra-app"]
+
+[defaults]
+note = "Document/spec management workspace"

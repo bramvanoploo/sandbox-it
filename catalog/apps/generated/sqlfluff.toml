@@ -1,0 +1,11 @@
+id = "sqlfluff"
+name = "sqlfluff"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sqlfluff"]
+
+[defaults]
+note = "Lints/formats SQL files in the working directory."

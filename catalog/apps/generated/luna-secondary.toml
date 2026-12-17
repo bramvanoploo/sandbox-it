@@ -1,0 +1,8 @@
+id = "luna-secondary"
+name = "luna-secondary"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["luna-secondary"]

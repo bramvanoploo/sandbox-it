@@ -1,0 +1,11 @@
+id = "io-github-aganzha-stage"
+name = "Stage"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.aganzha.Stage"]
+
+[defaults]
+note = "Git GUI client"

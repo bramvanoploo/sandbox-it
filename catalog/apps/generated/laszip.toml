@@ -1,0 +1,11 @@
+id = "laszip"
+name = "laszip"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["laszip"]
+
+[defaults]
+note = "Lossless LiDAR (LAS) compression library"

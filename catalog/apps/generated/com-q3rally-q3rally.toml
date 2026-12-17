@@ -1,0 +1,11 @@
+id = "com-q3rally-q3rally"
+name = "Q3Rally"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.q3rally.Q3Rally"]
+
+[defaults]
+note = "Racing game; no game category available"

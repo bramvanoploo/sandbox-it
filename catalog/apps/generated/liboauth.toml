@@ -1,0 +1,11 @@
+id = "liboauth"
+name = "liboauth"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["liboauth"]
+
+[defaults]
+note = "OAuth 1.0 C library; dependency, no user interface"

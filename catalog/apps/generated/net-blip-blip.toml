@@ -1,0 +1,8 @@
+id = "net-blip-blip"
+name = "Blip"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.blip.Blip"]

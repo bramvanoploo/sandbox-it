@@ -1,0 +1,11 @@
+id = "com-github-dimkr-gplaces"
+name = "gplaces"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.dimkr.gplaces"]
+
+[defaults]
+note = "Terminal Gemini client; needs network access"

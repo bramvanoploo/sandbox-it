@@ -1,0 +1,11 @@
+id = "font-0xproto-nerd-font"
+name = "font-0xproto-nerd-font"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-0xproto-nerd-font"]
+
+[defaults]
+note = "Nerd Font patched font package; no executable"

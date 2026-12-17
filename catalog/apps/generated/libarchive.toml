@@ -1,0 +1,11 @@
+id = "libarchive"
+name = "libarchive"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libarchive"]
+
+[defaults]
+note = "Archive/compression library dependency only."

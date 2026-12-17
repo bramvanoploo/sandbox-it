@@ -1,0 +1,11 @@
+id = "libbitcoin-consensus"
+name = "libbitcoin-consensus"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libbitcoin-consensus"]
+
+[defaults]
+note = "Consensus library dependency; not runnable."

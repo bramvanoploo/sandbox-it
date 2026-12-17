@@ -1,0 +1,8 @@
+id = "org-vim-vim"
+name = "Vim"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.vim.Vim"]

@@ -1,0 +1,11 @@
+id = "fireworks"
+name = "fireworks"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["fireworks"]
+
+[defaults]
+note = "Particle effects editor"

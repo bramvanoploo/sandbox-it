@@ -1,0 +1,11 @@
+id = "gnhf"
+name = "gnhf"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gnhf"]
+
+[defaults]
+note = "Autonomous coding agent; needs write access to a workspace dir."

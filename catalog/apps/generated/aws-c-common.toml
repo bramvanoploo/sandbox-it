@@ -1,0 +1,11 @@
+id = "aws-c-common"
+name = "aws-c-common"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aws-c-common"]
+
+[defaults]
+note = "C99 library dependency, no executable"

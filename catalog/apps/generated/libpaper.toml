@@ -1,0 +1,11 @@
+id = "libpaper"
+name = "libpaper"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libpaper"]
+
+[defaults]
+note = "Paper size/characteristics library"

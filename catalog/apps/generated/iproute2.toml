@@ -1,0 +1,11 @@
+id = "iproute2"
+name = "iproute2"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["iproute2"]
+
+[defaults]
+note = "ip/ss/tc/bridge etc.; requires root for most changes."

@@ -1,0 +1,11 @@
+id = "font-libertinus-sans"
+name = "font-libertinus-sans"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-libertinus-sans"]
+
+[defaults]
+note = "Font cask: Libertinus Sans typeface."

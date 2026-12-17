@@ -1,0 +1,11 @@
+id = "thorvg"
+name = "thorvg"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["thorvg"]
+
+[defaults]
+note = "Vector graphics library; build-time dependency"

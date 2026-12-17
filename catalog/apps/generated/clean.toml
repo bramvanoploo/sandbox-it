@@ -1,0 +1,11 @@
+id = "clean"
+name = "clean"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["clean"]
+
+[defaults]
+note = "Deletes files matching a regex; restrict working_dir"

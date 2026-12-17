@@ -1,0 +1,11 @@
+id = "libmatio"
+name = "libmatio"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmatio"]
+
+[defaults]
+note = "MAT-file I/O library; no executable"

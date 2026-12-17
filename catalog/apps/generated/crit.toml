@@ -1,0 +1,11 @@
+id = "crit"
+name = "crit"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["crit"]
+
+[defaults]
+note = "Reviews agent plans/code locally"

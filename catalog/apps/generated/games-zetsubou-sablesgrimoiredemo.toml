@@ -1,0 +1,11 @@
+id = "games-zetsubou-sablesgrimoiredemo"
+name = "Sable's Grimoire (Demo)"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["games.zetsubou.SablesGrimoireDemo"]
+
+[defaults]
+note = "Visual novel demo; no dedicated game category"

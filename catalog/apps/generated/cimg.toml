@@ -1,0 +1,11 @@
+id = "cimg"
+name = "cimg"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cimg"]
+
+[defaults]
+note = "Header-only C++ image processing library; no standalone binary"

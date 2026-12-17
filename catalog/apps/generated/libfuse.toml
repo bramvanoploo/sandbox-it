@@ -1,0 +1,11 @@
+id = "libfuse"
+name = "libfuse"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libfuse"]
+
+[defaults]
+note = "FUSE library; ships mount.fuse helper, no standalone UI"

@@ -1,0 +1,11 @@
+id = "font-neonderthaw"
+name = "font-neonderthaw"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-neonderthaw"]
+
+[defaults]
+note = "Font cask; installs Neonderthaw script typeface"

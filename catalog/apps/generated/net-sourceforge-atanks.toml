@@ -1,0 +1,11 @@
+id = "net-sourceforge-atanks"
+name = "Atomic Tanks"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sourceforge.atanks"]
+
+[defaults]
+note = "GUI game; no game category available."

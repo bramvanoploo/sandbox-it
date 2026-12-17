@@ -1,0 +1,12 @@
+id = "com-dropbox-client"
+name = "Dropbox"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.dropbox.Client"]
+
+[defaults]
+note = "File sync daemon with tray GUI"
+extra_allow_write = ["~/Dropbox"]

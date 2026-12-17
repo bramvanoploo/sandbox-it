@@ -1,0 +1,11 @@
+id = "cadubi"
+name = "cadubi"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cadubi"]
+
+[defaults]
+note = "ASCII art drawing tool"

@@ -1,0 +1,8 @@
+id = "extraterm"
+name = "extraterm"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["extraterm"]

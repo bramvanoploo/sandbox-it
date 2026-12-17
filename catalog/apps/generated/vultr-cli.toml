@@ -1,0 +1,11 @@
+id = "vultr-cli"
+name = "vultr-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vultr-cli"]
+
+[defaults]
+extra_allowed_domains = ["api.vultr.com"]

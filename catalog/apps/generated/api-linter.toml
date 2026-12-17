@@ -1,0 +1,8 @@
+id = "api-linter"
+name = "api-linter"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["api-linter"]

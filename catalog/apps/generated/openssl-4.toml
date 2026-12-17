@@ -1,0 +1,8 @@
+id = "openssl-4"
+name = "openssl@4"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openssl@4"]

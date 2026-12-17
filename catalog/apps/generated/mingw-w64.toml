@@ -1,0 +1,8 @@
+id = "mingw-w64"
+name = "mingw-w64"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mingw-w64"]

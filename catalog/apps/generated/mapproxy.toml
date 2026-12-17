@@ -1,0 +1,11 @@
+id = "mapproxy"
+name = "mapproxy"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mapproxy"]
+
+[defaults]
+note = "Web map tile proxy server daemon"

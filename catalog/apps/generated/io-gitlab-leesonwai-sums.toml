@@ -1,0 +1,11 @@
+id = "io-gitlab-leesonwai-sums"
+name = "Sums"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gitlab.leesonwai.Sums"]
+
+[defaults]
+note = "Postfix notation calculator"

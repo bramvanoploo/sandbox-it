@@ -1,0 +1,11 @@
+id = "tg-pro"
+name = "tg-pro"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tg-pro"]
+
+[defaults]
+note = "Fan control may require elevated privileges"

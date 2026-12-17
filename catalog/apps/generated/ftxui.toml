@@ -1,0 +1,11 @@
+id = "ftxui"
+name = "ftxui"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["ftxui"]
+
+[defaults]
+note = "Terminal UI library"

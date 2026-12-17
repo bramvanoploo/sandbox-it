@@ -1,0 +1,8 @@
+id = "pyspelling"
+name = "pyspelling"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pyspelling"]

@@ -1,0 +1,11 @@
+id = "grafana-agent"
+name = "grafana-agent"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["grafana-agent"]
+
+[defaults]
+note = "Daemon collecting and shipping metrics/logs/traces."

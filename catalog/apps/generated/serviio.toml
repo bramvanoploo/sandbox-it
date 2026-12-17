@@ -1,0 +1,11 @@
+id = "serviio"
+name = "serviio"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["serviio"]
+
+[defaults]
+note = "Runs as a media server daemon; console GUI for configuration."

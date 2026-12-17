@@ -1,0 +1,11 @@
+id = "io-github-rirusha-cassette"
+name = "Cassette"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.Rirusha.Cassette"]
+
+[defaults]
+note = "YouTube Music desktop client"

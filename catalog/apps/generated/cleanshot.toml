@@ -1,0 +1,12 @@
+id = "cleanshot"
+name = "cleanshot"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cleanshot"]
+
+[defaults]
+extra_allow_write = ["~/Pictures", "~/Desktop"]
+note = "Screenshot capture and annotation"

@@ -1,0 +1,11 @@
+id = "font-danfo"
+name = "font-danfo"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-danfo"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable."

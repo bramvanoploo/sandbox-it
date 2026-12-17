@@ -1,0 +1,12 @@
+id = "rmtrash"
+name = "rmtrash"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rmtrash"]
+
+[defaults]
+extra_allow_write = ["~/.local/share/Trash"]
+note = "Moves files to trash"

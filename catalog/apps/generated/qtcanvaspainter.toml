@@ -1,0 +1,11 @@
+id = "qtcanvaspainter"
+name = "qtcanvaspainter"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qtcanvaspainter"]
+
+[defaults]
+note = "Qt Quick 2D painting library module"

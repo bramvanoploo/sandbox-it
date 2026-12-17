@@ -1,0 +1,11 @@
+id = "net-blockout-blockoutii"
+name = "BlockOut II"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.blockout.BlockOutII"]
+
+[defaults]
+note = "3D block puzzle game; no dedicated game category"

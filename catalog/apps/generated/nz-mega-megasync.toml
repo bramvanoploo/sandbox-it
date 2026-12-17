@@ -1,0 +1,8 @@
+id = "nz-mega-megasync"
+name = "MEGAsync"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["nz.mega.MEGAsync"]

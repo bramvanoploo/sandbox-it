@@ -1,0 +1,11 @@
+id = "cloudflare-warp"
+name = "cloudflare-warp"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cloudflare-warp"]
+
+[defaults]
+note = "VPN client with persistent tunnel service"

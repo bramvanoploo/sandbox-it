@@ -1,0 +1,11 @@
+id = "org-bzdev-cvrdecode"
+name = "CVRDecode"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.bzdev.CVRDecode"]
+
+[defaults]
+note = "Decodes SMART Health Card vaccine records"

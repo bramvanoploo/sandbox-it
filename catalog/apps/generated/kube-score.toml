@@ -1,0 +1,11 @@
+id = "kube-score"
+name = "kube-score"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kube-score"]
+
+[defaults]
+note = "Scores Kubernetes manifests for reliability and security."

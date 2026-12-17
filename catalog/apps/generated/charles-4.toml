@@ -1,0 +1,11 @@
+id = "charles-4"
+name = "charles@4"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["charles@4"]
+
+[defaults]
+note = "HTTP proxy/monitoring tool; needs local proxy port access"

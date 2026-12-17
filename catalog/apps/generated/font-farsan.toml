@@ -1,0 +1,11 @@
+id = "font-farsan"
+name = "font-farsan"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-farsan"]
+
+[defaults]
+note = "Gujarati/Latin display typeface installed to system font directory"

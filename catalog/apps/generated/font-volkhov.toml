@@ -1,0 +1,11 @@
+id = "font-volkhov"
+name = "font-volkhov"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-volkhov"]
+
+[defaults]
+note = "Font cask; typeface files only"

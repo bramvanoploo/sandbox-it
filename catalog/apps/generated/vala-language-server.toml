@@ -1,0 +1,11 @@
+id = "vala-language-server"
+name = "vala-language-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vala-language-server"]
+
+[defaults]
+note = "LSP server, runs over stdio for editors"

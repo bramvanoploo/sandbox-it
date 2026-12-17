@@ -1,0 +1,11 @@
+id = "font-aref-ruqaa"
+name = "font-aref-ruqaa"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-aref-ruqaa"]
+
+[defaults]
+note = "Font package; no executable, installed into system font directory"

@@ -1,0 +1,8 @@
+id = "org-videolan-vlc"
+name = "VLC"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.videolan.VLC"]

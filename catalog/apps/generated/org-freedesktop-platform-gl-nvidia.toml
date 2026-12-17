@@ -1,0 +1,8 @@
+id = "org-freedesktop-platform-gl-nvidia"
+name = "nvidia"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Platform.GL.nvidia"]

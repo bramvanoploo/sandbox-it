@@ -1,0 +1,8 @@
+id = "pomsky"
+name = "pomsky"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pomsky"]

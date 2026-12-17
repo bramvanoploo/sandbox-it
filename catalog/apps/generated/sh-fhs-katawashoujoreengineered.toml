@@ -1,0 +1,11 @@
+id = "sh-fhs-katawashoujoreengineered"
+name = "KatawaShoujoReEngineered"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["sh.fhs.KatawaShoujoReEngineered"]
+
+[defaults]
+note = "Visual novel game (Katawa Shoujo re-engineered)."

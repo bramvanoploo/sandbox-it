@@ -1,0 +1,8 @@
+id = "com-frac-tion-teleport"
+name = "Teleport"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.frac_tion.teleport"]

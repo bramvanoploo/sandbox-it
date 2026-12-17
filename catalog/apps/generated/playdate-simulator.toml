@@ -1,0 +1,8 @@
+id = "playdate-simulator"
+name = "playdate-simulator"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["playdate-simulator"]

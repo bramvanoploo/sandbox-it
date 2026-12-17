@@ -1,0 +1,11 @@
+id = "qca"
+name = "qca"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qca"]
+
+[defaults]
+note = "Qt crypto library; no standalone executable"

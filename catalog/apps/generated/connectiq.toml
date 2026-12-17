@@ -1,0 +1,11 @@
+id = "connectiq"
+name = "connectiq"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["connectiq"]
+
+[defaults]
+note = "Garmin Connect IQ SDK with simulator"

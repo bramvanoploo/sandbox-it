@@ -1,0 +1,11 @@
+id = "lager"
+name = "lager"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lager"]
+
+[defaults]
+note = "C++ library only; no interactive binary"

@@ -1,0 +1,11 @@
+id = "com-maplerain-telsis-translator-flutter"
+name = "Telsis language translator"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.maplerain.telsis_translator_flutter"]
+
+[defaults]
+note = "Fictional-language translator app"

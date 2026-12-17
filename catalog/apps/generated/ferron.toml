@@ -1,0 +1,11 @@
+id = "ferron"
+name = "ferron"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ferron"]
+
+[defaults]
+note = "Rust web server; runs as a listening service."

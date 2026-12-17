@@ -1,0 +1,12 @@
+id = "font-moo-lah-lah"
+name = "font-moo-lah-lah"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-moo-lah-lah"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs typeface files only."

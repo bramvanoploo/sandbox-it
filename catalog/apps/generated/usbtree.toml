@@ -1,0 +1,8 @@
+id = "usbtree"
+name = "usbtree"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["usbtree"]

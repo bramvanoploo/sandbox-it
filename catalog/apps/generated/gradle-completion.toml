@@ -1,0 +1,11 @@
+id = "gradle-completion"
+name = "gradle-completion"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gradle-completion"]
+
+[defaults]
+note = "Shell completion scripts only; no runtime of its own."

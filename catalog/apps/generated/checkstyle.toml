@@ -1,0 +1,11 @@
+id = "checkstyle"
+name = "checkstyle"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["checkstyle"]
+
+[defaults]
+note = "Java-based; requires a JDK runtime."

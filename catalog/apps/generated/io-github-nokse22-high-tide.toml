@@ -1,0 +1,8 @@
+id = "io-github-nokse22-high-tide"
+name = "High Tide"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.nokse22.high-tide"]

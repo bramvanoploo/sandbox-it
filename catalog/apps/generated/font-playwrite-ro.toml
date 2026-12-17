@@ -1,0 +1,11 @@
+id = "font-playwrite-ro"
+name = "font-playwrite-ro"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-ro"]
+
+[defaults]
+note = "Font-only cask; installs handwriting font files, no executable."

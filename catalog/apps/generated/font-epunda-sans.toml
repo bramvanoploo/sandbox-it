@@ -1,0 +1,12 @@
+id = "font-epunda-sans"
+name = "font-epunda-sans"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-epunda-sans"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Variable font cask; installs into user font directory."

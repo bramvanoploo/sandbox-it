@@ -1,0 +1,8 @@
+id = "ip-in-menu-bar"
+name = "ip-in-menu-bar"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ip-in-menu-bar"]

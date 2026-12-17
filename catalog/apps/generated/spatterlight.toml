@@ -1,0 +1,11 @@
+id = "spatterlight"
+name = "spatterlight"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["spatterlight"]
+
+[defaults]
+note = "Interactive fiction player"

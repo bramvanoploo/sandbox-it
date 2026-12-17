@@ -1,0 +1,11 @@
+id = "meshlab"
+name = "meshlab"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["meshlab"]
+
+[defaults]
+note = "3D mesh processing and viewing tool"

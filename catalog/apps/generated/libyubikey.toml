@@ -1,0 +1,11 @@
+id = "libyubikey"
+name = "libyubikey"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libyubikey"]
+
+[defaults]
+note = "Yubikey OTP helper library; no standalone app"

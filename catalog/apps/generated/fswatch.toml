@@ -1,0 +1,11 @@
+id = "fswatch"
+name = "fswatch"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fswatch"]
+
+[defaults]
+note = "Watches directories and runs shell command on change"

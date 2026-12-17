@@ -1,0 +1,8 @@
+id = "font-code-new-roman-nerd-font"
+name = "font-code-new-roman-nerd-font"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-code-new-roman-nerd-font"]

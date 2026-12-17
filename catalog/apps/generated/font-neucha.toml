@@ -1,0 +1,12 @@
+id = "font-neucha"
+name = "font-neucha"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-neucha"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask: installs typeface files"

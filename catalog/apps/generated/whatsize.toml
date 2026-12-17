@@ -1,0 +1,8 @@
+id = "whatsize"
+name = "whatsize"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["whatsize"]

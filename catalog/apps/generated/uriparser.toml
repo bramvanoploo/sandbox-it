@@ -1,0 +1,11 @@
+id = "uriparser"
+name = "uriparser"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["uriparser"]
+
+[defaults]
+note = "URI parsing library; no standalone executable entrypoint"

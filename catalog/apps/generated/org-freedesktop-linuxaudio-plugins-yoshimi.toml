@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-plugins-yoshimi"
+name = "Yoshimi"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.Yoshimi"]
+
+[defaults]
+note = "Soft synth with LV2 plugin output; load from a host"

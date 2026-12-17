@@ -1,0 +1,11 @@
+id = "studio-eufonia-eufoniaclient"
+name = "Eufonia Client"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["studio.eufonia.EufoniaClient"]
+
+[defaults]
+note = "Minecraft event client"

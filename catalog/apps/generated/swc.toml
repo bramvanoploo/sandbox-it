@@ -1,0 +1,11 @@
+id = "swc"
+name = "swc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["swc"]
+
+[defaults]
+note = "Rust-based JS/TS compiler."

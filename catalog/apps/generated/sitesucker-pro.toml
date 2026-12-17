@@ -1,0 +1,11 @@
+id = "sitesucker-pro"
+name = "sitesucker-pro"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sitesucker-pro"]
+
+[defaults]
+note = "Needs write access to a download directory for mirrored sites."

@@ -1,0 +1,11 @@
+id = "font-noto-serif-display"
+name = "font-noto-serif-display"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-serif-display"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable UI"

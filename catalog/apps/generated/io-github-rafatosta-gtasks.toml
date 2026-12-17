@@ -1,0 +1,12 @@
+id = "io-github-rafatosta-gtasks"
+name = "GTasks"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.rafatosta.gtasks"]
+
+[defaults]
+extra_allowed_domains = ["accounts.google.com", "tasks.google.com"]
+note = "Task list app; Google Tasks sync needs account + tasks API domains."

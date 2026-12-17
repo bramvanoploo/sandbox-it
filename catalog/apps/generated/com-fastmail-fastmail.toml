@@ -1,0 +1,12 @@
+id = "com-fastmail-fastmail"
+name = "Fastmail"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.fastmail.Fastmail"]
+
+[defaults]
+note = "Fastmail email client."
+extra_allowed_domains = ["fastmail.com", "www.fastmail.com"]

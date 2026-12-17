@@ -1,0 +1,11 @@
+id = "io-github-jazztickets-openflap"
+name = "openflap"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.jazztickets.openflap"]
+
+[defaults]
+note = "game"

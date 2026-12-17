@@ -1,0 +1,11 @@
+id = "aqua-voice"
+name = "aqua-voice"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["aqua-voice"]
+
+[defaults]
+note = "Local ML speech-to-text dictation"

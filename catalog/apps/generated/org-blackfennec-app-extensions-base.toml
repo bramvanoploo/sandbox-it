@@ -1,0 +1,11 @@
+id = "org-blackfennec-app-extensions-base"
+name = "Base"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.blackfennec.app.extensions.base"]
+
+[defaults]
+note = "Extension library, no standalone entry point"

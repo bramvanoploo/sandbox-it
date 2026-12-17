@@ -1,0 +1,11 @@
+id = "docker-machine-driver-vultr"
+name = "docker-machine-driver-vultr"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["docker-machine-driver-vultr"]
+
+[defaults]
+note = "docker-machine plugin binary; needs Vultr API credentials."

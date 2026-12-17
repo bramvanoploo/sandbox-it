@@ -1,0 +1,8 @@
+id = "gloom"
+name = "gloom"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gloom"]

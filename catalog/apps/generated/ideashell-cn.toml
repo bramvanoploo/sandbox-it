@@ -1,0 +1,8 @@
+id = "ideashell-cn"
+name = "ideashell-cn"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ideashell-cn"]

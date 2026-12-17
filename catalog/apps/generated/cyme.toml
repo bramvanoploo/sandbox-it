@@ -1,0 +1,8 @@
+id = "cyme"
+name = "cyme"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cyme"]

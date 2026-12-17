@@ -1,0 +1,12 @@
+id = "flactag"
+name = "flactag"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["flactag"]
+
+[defaults]
+extra_allowed_domains = ["musicbrainz.org"]
+note = "Fetches CUE sheet metadata from MusicBrainz"

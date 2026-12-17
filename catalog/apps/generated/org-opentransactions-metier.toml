@@ -1,0 +1,11 @@
+id = "org-opentransactions-metier"
+name = "Métier"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.opentransactions.metier"]
+
+[defaults]
+note = "Blockchain wallet client; may need network access"

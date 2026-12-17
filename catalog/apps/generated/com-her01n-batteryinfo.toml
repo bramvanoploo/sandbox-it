@@ -1,0 +1,11 @@
+id = "com-her01n-batteryinfo"
+name = "Battery Info"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.her01n.BatteryInfo"]
+
+[defaults]
+note = "Reads battery status via sysfs/UPower."

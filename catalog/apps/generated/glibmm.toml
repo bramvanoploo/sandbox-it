@@ -1,0 +1,11 @@
+id = "glibmm"
+name = "glibmm"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["glibmm"]
+
+[defaults]
+note = "C++ bindings library, no executable UI."

@@ -1,0 +1,11 @@
+id = "font-libertinus-math"
+name = "font-libertinus-math"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-libertinus-math"]
+
+[defaults]
+note = "Font cask: Libertinus Math for equation typesetting."

@@ -1,0 +1,11 @@
+id = "lcm"
+name = "lcm"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lcm"]
+
+[defaults]
+note = "Library plus command-line tools for message marshalling."

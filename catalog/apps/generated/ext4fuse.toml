@@ -1,0 +1,11 @@
+id = "ext4fuse"
+name = "ext4fuse"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ext4fuse"]
+
+[defaults]
+note = "Read-only FUSE mount; needs /dev/fuse access"

@@ -1,0 +1,11 @@
+id = "picard-tools"
+name = "picard-tools"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["picard-tools"]
+
+[defaults]
+note = "Java-based bioinformatics (HTS) utilities"

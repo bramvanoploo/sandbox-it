@@ -1,0 +1,11 @@
+id = "babl"
+name = "babl"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["babl"]
+
+[defaults]
+note = "Shared pixel-format library; no standalone binary"

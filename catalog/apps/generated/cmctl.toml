@@ -1,0 +1,8 @@
+id = "cmctl"
+name = "cmctl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cmctl"]

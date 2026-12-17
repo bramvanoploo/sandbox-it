@@ -1,0 +1,11 @@
+id = "font-zen-kaku-gothic-new"
+name = "font-zen-kaku-gothic-new"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-zen-kaku-gothic-new"]
+
+[defaults]
+note = "Font-only cask; installs font files, no executable"

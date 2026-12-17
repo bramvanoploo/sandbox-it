@@ -1,0 +1,11 @@
+id = "lft"
+name = "lft"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lft"]
+
+[defaults]
+note = "Network traceroute; may need raw socket privileges"

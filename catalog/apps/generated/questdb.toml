@@ -1,0 +1,12 @@
+id = "questdb"
+name = "questdb"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["questdb"]
+
+[defaults]
+extra_allow_write = ["./questdb"]
+note = "Runs as a DB server; web console on 9000/9003"

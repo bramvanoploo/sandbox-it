@@ -1,0 +1,11 @@
+id = "libselinux"
+name = "libselinux"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libselinux"]
+
+[defaults]
+note = "SELinux library plus small CLI utilities (matchpathcon, selinux_*)."

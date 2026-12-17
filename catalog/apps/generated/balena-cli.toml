@@ -1,0 +1,12 @@
+id = "balena-cli"
+name = "balena-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["balena-cli"]
+
+[defaults]
+extra_allowed_domains = ["api.balena-cloud.com", "dashboard.balena-cloud.com"]
+note = "Needs balenaCloud auth token"

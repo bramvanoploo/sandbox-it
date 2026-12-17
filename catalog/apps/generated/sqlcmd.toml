@@ -1,0 +1,11 @@
+id = "sqlcmd"
+name = "sqlcmd"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sqlcmd"]
+
+[defaults]
+note = "Connects to a remote SQL Server instance."

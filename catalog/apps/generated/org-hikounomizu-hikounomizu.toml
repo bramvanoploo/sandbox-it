@@ -1,0 +1,11 @@
+id = "org-hikounomizu-hikounomizu"
+name = "Hikou no mizu"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.hikounomizu.HikouNoMizu"]
+
+[defaults]
+note = "Game; no dedicated category available"

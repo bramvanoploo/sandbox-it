@@ -1,0 +1,12 @@
+id = "font-fredoka"
+name = "font-fredoka"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-fredoka"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Variable typeface installed to user font directory"

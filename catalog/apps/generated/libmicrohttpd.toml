@@ -1,0 +1,11 @@
+id = "libmicrohttpd"
+name = "libmicrohttpd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmicrohttpd"]
+
+[defaults]
+note = "Embedded HTTP/1.1 server library linked into services."

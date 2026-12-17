@@ -1,0 +1,11 @@
+id = "org-plomgrading-plomclient"
+name = "Plom Client"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.plomgrading.PlomClient"]
+
+[defaults]
+note = "Networked grading/marking client for Plom server"

@@ -1,0 +1,11 @@
+id = "font-b612"
+name = "font-b612"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-b612"]
+
+[defaults]
+note = "Font files only; no executable"

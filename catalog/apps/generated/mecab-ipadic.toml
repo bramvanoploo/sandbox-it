@@ -1,0 +1,11 @@
+id = "mecab-ipadic"
+name = "mecab-ipadic"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mecab-ipadic"]
+
+[defaults]
+note = "IPA dictionary data for MeCab"

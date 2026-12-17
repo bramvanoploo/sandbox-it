@@ -1,0 +1,13 @@
+id = "font-sauce-code-pro-nerd-font"
+name = "font-sauce-code-pro-nerd-font"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-sauce-code-pro-nerd-font"]
+
+[defaults]
+working_dir = "~/Library/Fonts"
+extra_allow_write = ["~/Library/Fonts"]
+note = "Patched monospace font for terminals; files only"

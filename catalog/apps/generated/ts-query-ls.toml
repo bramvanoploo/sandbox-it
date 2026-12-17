@@ -1,0 +1,11 @@
+id = "ts-query-ls"
+name = "ts_query_ls"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ts_query_ls"]
+
+[defaults]
+note = "LSP server; launched on demand by an editor over stdio."

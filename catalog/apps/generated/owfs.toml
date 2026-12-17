@@ -1,0 +1,11 @@
+id = "owfs"
+name = "owfs"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["owfs"]
+
+[defaults]
+note = "Runs owfs daemon plus FUSE mounts for 1-wire devices."

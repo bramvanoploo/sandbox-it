@@ -1,0 +1,8 @@
+id = "trzsz-ssh"
+name = "trzsz-ssh"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["trzsz-ssh"]

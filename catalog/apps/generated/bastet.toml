@@ -1,0 +1,11 @@
+id = "bastet"
+name = "bastet"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["bastet"]
+
+[defaults]
+note = "ncurses Tetris game"

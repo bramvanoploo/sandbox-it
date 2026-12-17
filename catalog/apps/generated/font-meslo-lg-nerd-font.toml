@@ -1,0 +1,11 @@
+id = "font-meslo-lg-nerd-font"
+name = "font-meslo-lg-nerd-font"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-meslo-lg-nerd-font"]
+
+[defaults]
+note = "Nerd Fonts patched monospace for terminals"

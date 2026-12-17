@@ -1,0 +1,11 @@
+id = "font-boogaloo"
+name = "font-boogaloo"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-boogaloo"]
+
+[defaults]
+note = "Font files only, no executable"

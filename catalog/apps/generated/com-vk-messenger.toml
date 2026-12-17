@@ -1,0 +1,8 @@
+id = "com-vk-messenger"
+name = "VK Messenger"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.VK.Messenger"]

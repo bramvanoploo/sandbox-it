@@ -1,0 +1,11 @@
+id = "libimobiledevice"
+name = "libimobiledevice"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libimobiledevice"]
+
+[defaults]
+note = "iOS device communication library plus CLI tools"

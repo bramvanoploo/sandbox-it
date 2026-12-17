@@ -1,0 +1,8 @@
+id = "pg-activity"
+name = "pg_activity"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["pg_activity"]

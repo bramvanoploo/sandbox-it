@@ -1,0 +1,11 @@
+id = "orc"
+name = "orc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["orc"]
+
+[defaults]
+note = "JIT compiler library with CLI utilities"

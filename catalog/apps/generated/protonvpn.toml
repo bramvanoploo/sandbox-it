@@ -1,0 +1,11 @@
+id = "protonvpn"
+name = "protonvpn"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["protonvpn"]
+
+[defaults]
+note = "VPN client; requires privileged tunnel configuration."

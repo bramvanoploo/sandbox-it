@@ -1,0 +1,11 @@
+id = "simsim"
+name = "simsim"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["simsim"]
+
+[defaults]
+note = "Explores iOS device app containers; needs connected device access"

@@ -1,0 +1,12 @@
+id = "dev-mrquantumoff-mcmodpackmanager"
+name = "Quadrant for Minecraft"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.mrquantumoff.mcmodpackmanager"]
+
+[defaults]
+extra_allowed_domains = ["modrinth.com", "curseforge.com"]
+note = "Downloads mods/modpacks"

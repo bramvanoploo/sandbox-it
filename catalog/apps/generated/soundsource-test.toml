@@ -1,0 +1,11 @@
+id = "soundsource-test"
+name = "soundsource@test"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["soundsource@test"]
+
+[defaults]
+note = "Test/beta build of Soundsource"

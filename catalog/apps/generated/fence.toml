@@ -1,0 +1,11 @@
+id = "fence"
+name = "fence"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fence"]
+
+[defaults]
+note = "Sandbox wrapper; nested sandboxing may be limited."

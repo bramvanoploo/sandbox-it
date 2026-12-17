@@ -1,0 +1,11 @@
+id = "lolcat"
+name = "lolcat"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lolcat"]
+
+[defaults]
+note = "Colors piped text output in the terminal"

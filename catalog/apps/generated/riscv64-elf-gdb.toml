@@ -1,0 +1,8 @@
+id = "riscv64-elf-gdb"
+name = "riscv64-elf-gdb"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["riscv64-elf-gdb"]

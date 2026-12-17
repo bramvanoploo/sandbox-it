@@ -1,0 +1,11 @@
+id = "cryptography"
+name = "cryptography"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cryptography"]
+
+[defaults]
+note = "Python library only; no standalone executable"

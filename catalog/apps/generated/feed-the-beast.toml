@@ -1,0 +1,8 @@
+id = "feed-the-beast"
+name = "feed-the-beast"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["feed-the-beast"]

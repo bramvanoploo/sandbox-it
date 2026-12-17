@@ -1,0 +1,11 @@
+id = "font-tex-gyre-schola"
+name = "font-tex-gyre-schola"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tex-gyre-schola"]
+
+[defaults]
+note = "Font-only cask; installs typeface files, no runnable app"

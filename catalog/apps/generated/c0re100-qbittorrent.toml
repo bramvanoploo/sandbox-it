@@ -1,0 +1,8 @@
+id = "c0re100-qbittorrent"
+name = "c0re100-qbittorrent"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["c0re100-qbittorrent"]

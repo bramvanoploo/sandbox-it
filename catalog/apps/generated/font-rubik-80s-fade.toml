@@ -1,0 +1,8 @@
+id = "font-rubik-80s-fade"
+name = "font-rubik-80s-fade"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-rubik-80s-fade"]

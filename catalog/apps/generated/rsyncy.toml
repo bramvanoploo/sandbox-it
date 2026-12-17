@@ -1,0 +1,11 @@
+id = "rsyncy"
+name = "rsyncy"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rsyncy"]
+
+[defaults]
+note = "Terminal progress bar wrapper for rsync."

@@ -1,0 +1,8 @@
+id = "preevy"
+name = "preevy"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["preevy"]

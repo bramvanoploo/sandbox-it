@@ -1,0 +1,11 @@
+id = "font-mogra"
+name = "font-mogra"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-mogra"]
+
+[defaults]
+note = "Font-only cask; no executable binary."

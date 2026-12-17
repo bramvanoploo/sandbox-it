@@ -1,0 +1,11 @@
+id = "sentencepiece"
+name = "sentencepiece"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sentencepiece"]
+
+[defaults]
+note = "Tokenizer library with bundled training CLI tools."

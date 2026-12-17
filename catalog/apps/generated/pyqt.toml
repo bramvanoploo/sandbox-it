@@ -1,0 +1,11 @@
+id = "pyqt"
+name = "pyqt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pyqt"]
+
+[defaults]
+note = "Qt bindings library; no standalone binary"

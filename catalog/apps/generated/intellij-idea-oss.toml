@@ -1,0 +1,12 @@
+id = "intellij-idea-oss"
+name = "intellij-idea-oss"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["intellij-idea-oss"]
+
+[defaults]
+working_dir = "~/projects"
+note = "JVM-based IDE; needs write access to project dirs and caches"

@@ -1,0 +1,11 @@
+id = "com-strlen-treesheets"
+name = "TreeSheets"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.strlen.TreeSheets"]
+
+[defaults]
+note = "Free-form data organizer."

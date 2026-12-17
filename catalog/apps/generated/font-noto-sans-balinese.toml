@@ -1,0 +1,11 @@
+id = "font-noto-sans-balinese"
+name = "font-noto-sans-balinese"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-balinese"]
+
+[defaults]
+note = "Font package; installs typeface files only, no executable"

@@ -1,0 +1,11 @@
+id = "fr-handbrake-ghb-plugin-intelmediasdk"
+name = "IntelMediaSDK plugin for HandBrake"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["fr.handbrake.ghb.Plugin.IntelMediaSDK"]
+
+[defaults]
+note = "HandBrake plugin; requires HandBrake installed"

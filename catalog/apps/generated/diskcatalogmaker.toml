@@ -1,0 +1,8 @@
+id = "diskcatalogmaker"
+name = "diskcatalogmaker"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["diskcatalogmaker"]

@@ -1,0 +1,8 @@
+id = "purei-play"
+name = "purei-play"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["purei-play"]

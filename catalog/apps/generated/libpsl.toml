@@ -1,0 +1,11 @@
+id = "libpsl"
+name = "libpsl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libpsl"]
+
+[defaults]
+note = "Public Suffix List C library."

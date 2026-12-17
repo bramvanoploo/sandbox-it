@@ -1,0 +1,11 @@
+id = "xfr"
+name = "xfr"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["xfr"]
+
+[defaults]
+note = "Network bandwidth tester with TUI"

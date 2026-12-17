@@ -1,0 +1,11 @@
+id = "libcdio-paranoia"
+name = "libcdio-paranoia"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libcdio-paranoia"]
+
+[defaults]
+note = "Provides cd-paranoia CLI for CD ripping"

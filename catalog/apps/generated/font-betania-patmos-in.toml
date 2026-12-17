@@ -1,0 +1,11 @@
+id = "font-betania-patmos-in"
+name = "font-betania-patmos-in"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-betania-patmos-in"]
+
+[defaults]
+note = "Font files installed to user font directory"

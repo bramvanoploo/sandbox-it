@@ -1,0 +1,11 @@
+id = "font-hanalei-fill"
+name = "font-hanalei-fill"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-hanalei-fill"]
+
+[defaults]
+note = "Font package; no runtime interface."

@@ -1,0 +1,8 @@
+id = "bit-fiddle"
+name = "bit-fiddle"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bit-fiddle"]

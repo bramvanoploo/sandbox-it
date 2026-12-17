@@ -1,0 +1,11 @@
+id = "libgpg-error"
+name = "libgpg-error"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libgpg-error"]
+
+[defaults]
+note = "Error-value library for GnuPG components; no standalone binary"

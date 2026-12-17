@@ -1,0 +1,11 @@
+id = "katana-app"
+name = "katana-app"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["katana-app"]
+
+[defaults]
+note = "Screenshot capture utility"

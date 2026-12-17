@@ -1,0 +1,8 @@
+id = "qt3dstudio"
+name = "qt3dstudio"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qt3dstudio"]

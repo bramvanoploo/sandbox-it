@@ -1,0 +1,8 @@
+id = "lv-martinsz-millionaire"
+name = "Who Wants To Be a Millionaire"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["lv.martinsz.millionaire"]

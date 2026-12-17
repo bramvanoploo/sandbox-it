@@ -1,0 +1,11 @@
+id = "libmspub"
+name = "libmspub"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmspub"]
+
+[defaults]
+note = "Publisher file import library; no UI."

@@ -1,0 +1,12 @@
+id = "font-sf-georgian"
+name = "font-sf-georgian"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-sf-georgian"]
+
+[defaults]
+extra_allow_write = ["/Library/Fonts", "~/Library/Fonts"]
+note = "Font cask; installs typeface files only"

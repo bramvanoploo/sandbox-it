@@ -1,0 +1,8 @@
+id = "widgettoggler"
+name = "widgettoggler"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["widgettoggler"]

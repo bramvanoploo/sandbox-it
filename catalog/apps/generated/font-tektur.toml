@@ -1,0 +1,11 @@
+id = "font-tektur"
+name = "font-tektur"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tektur"]
+
+[defaults]
+note = "Font cask: installs typeface files into the system font directory; no executable."

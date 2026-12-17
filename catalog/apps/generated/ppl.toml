@@ -1,0 +1,11 @@
+id = "ppl"
+name = "ppl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ppl"]
+
+[defaults]
+note = "library plus bundled analysis tools"

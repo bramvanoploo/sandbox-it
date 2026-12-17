@@ -1,0 +1,11 @@
+id = "deadbolt"
+name = "deadbolt"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["deadbolt"]
+
+[defaults]
+note = "File/folder encryption tool"

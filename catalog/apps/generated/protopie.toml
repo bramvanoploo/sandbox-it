@@ -1,0 +1,11 @@
+id = "protopie"
+name = "protopie"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["protopie"]
+
+[defaults]
+note = "Interactive prototyping/animation design tool."

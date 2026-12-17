@@ -1,0 +1,11 @@
+id = "xml-security-c"
+name = "xml-security-c"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xml-security-c"]
+
+[defaults]
+note = "XML security library; no standalone GUI"

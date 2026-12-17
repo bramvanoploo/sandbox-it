@@ -1,0 +1,11 @@
+id = "net-zdechov-app-c-evo"
+name = "C-evo: New Horizons"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.zdechov.app.C-evo"]
+
+[defaults]
+note = "Turn-based strategy game"

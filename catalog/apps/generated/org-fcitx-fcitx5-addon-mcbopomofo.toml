@@ -1,0 +1,11 @@
+id = "org-fcitx-fcitx5-addon-mcbopomofo"
+name = "McBopomofo for Fcitx 5"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.fcitx.Fcitx5.Addon.McBopomofo"]
+
+[defaults]
+note = "Fcitx 5 input method addon"

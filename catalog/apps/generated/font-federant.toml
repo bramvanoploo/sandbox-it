@@ -1,0 +1,11 @@
+id = "font-federant"
+name = "font-federant"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-federant"]
+
+[defaults]
+note = "Font cask; installs typeface files into system font directory"

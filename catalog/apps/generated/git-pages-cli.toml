@@ -1,0 +1,8 @@
+id = "git-pages-cli"
+name = "git-pages-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-pages-cli"]

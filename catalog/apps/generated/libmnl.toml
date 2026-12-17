@@ -1,0 +1,11 @@
+id = "libmnl"
+name = "libmnl"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmnl"]
+
+[defaults]
+note = "Netlink helper library for network tooling."

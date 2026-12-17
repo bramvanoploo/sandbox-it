@@ -1,0 +1,8 @@
+id = "dnsgen"
+name = "dnsgen"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dnsgen"]

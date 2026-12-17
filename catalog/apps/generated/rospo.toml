@@ -1,0 +1,11 @@
+id = "rospo"
+name = "rospo"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rospo"]
+
+[defaults]
+note = "Runs persistent SSH tunnels; long-running foreground process"

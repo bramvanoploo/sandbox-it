@@ -1,0 +1,12 @@
+id = "ioquake3"
+name = "ioquake3"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ioquake3"]
+
+[defaults]
+extra_allow_write = ["~/Library/Application Support/quake3"]
+note = "Game engine; needs write for config and mods"

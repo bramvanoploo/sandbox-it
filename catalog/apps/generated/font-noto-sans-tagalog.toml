@@ -1,0 +1,11 @@
+id = "font-noto-sans-tagalog"
+name = "font-noto-sans-tagalog"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-tagalog"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable"

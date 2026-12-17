@@ -1,0 +1,11 @@
+id = "cx-modal-testcenter"
+name = "Test Center"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["cx.modal.TestCenter"]
+
+[defaults]
+note = "Companion GUI for Modal experiments; requires Modal account."

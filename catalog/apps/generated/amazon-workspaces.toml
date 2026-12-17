@@ -1,0 +1,8 @@
+id = "amazon-workspaces"
+name = "amazon-workspaces"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["amazon-workspaces"]

@@ -1,0 +1,11 @@
+id = "limesuite"
+name = "limesuite"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["limesuite"]
+
+[defaults]
+note = "SDR device drivers plus GUI/CLI utilities for LimeSDR hardware"

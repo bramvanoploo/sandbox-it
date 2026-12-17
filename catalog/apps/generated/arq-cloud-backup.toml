@@ -1,0 +1,8 @@
+id = "arq-cloud-backup"
+name = "arq-cloud-backup"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["arq-cloud-backup"]

@@ -1,0 +1,12 @@
+id = "font-tiro-devanagari-marathi"
+name = "font-tiro-devanagari-marathi"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tiro-devanagari-marathi"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts", "/Library/Fonts"]
+note = "Font cask; Devanagari/Latin typeface files only"

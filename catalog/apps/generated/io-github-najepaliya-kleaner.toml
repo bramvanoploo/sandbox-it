@@ -1,0 +1,8 @@
+id = "io-github-najepaliya-kleaner"
+name = "Kleaner"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.najepaliya.kleaner"]

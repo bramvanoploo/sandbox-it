@@ -1,0 +1,8 @@
+id = "me-proton-lumo"
+name = "Lumo"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["me.proton.Lumo"]

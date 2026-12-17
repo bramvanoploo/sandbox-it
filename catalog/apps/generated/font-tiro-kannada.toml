@@ -1,0 +1,12 @@
+id = "font-tiro-kannada"
+name = "font-tiro-kannada"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tiro-kannada"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts", "/Library/Fonts"]
+note = "Font cask; Kannada/Latin typeface files only"

@@ -1,0 +1,8 @@
+id = "browser-deputy"
+name = "browser-deputy"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["browser-deputy"]

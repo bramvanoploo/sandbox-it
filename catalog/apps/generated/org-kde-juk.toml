@@ -1,0 +1,11 @@
+id = "org-kde-juk"
+name = "JuK"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.juk"]
+
+[defaults]
+note = "KDE music player/jukebox"

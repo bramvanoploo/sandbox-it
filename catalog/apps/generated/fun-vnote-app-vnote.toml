@@ -1,0 +1,8 @@
+id = "fun-vnote-app-vnote"
+name = "VNote"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["fun.vnote.app.VNote"]

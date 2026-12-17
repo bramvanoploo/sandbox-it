@@ -1,0 +1,8 @@
+id = "apple-juice"
+name = "apple-juice"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["apple-juice"]

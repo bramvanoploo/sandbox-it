@@ -1,0 +1,12 @@
+id = "font-cherry-cream-soda"
+name = "font-cherry-cream-soda"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-cherry-cream-soda"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts", "/Library/Fonts"]
+note = "Font files only; no executable or GUI."

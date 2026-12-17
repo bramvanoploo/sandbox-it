@@ -1,0 +1,12 @@
+id = "eclipse-php"
+name = "eclipse-php"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["eclipse-php"]
+
+[defaults]
+extra_allow_write = ["~/eclipse-workspace"]
+note = "PHP IDE; needs writable workspace dir"

@@ -1,0 +1,11 @@
+id = "deepstream"
+name = "deepstream"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["deepstream"]
+
+[defaults]
+note = "Realtime data-sync server daemon; runs headless, needs network listen port."

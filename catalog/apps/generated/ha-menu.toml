@@ -1,0 +1,8 @@
+id = "ha-menu"
+name = "ha-menu"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ha-menu"]

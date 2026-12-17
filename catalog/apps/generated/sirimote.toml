@@ -1,0 +1,8 @@
+id = "sirimote"
+name = "sirimote"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sirimote"]

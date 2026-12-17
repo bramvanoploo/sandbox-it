@@ -1,0 +1,11 @@
+id = "font-pathway-gothic-one"
+name = "font-pathway-gothic-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-pathway-gothic-one"]
+
+[defaults]
+note = "Font-only cask; installs font files, no executable."

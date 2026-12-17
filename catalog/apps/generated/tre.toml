@@ -1,0 +1,11 @@
+id = "tre"
+name = "tre"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tre"]
+
+[defaults]
+note = "Regex library; little/no interactive use."

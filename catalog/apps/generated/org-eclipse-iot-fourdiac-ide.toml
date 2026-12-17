@@ -1,0 +1,11 @@
+id = "org-eclipse-iot-fourdiac-ide"
+name = "Eclipse 4DIAC IDE"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.eclipse.iot.fourdiac.Ide"]
+
+[defaults]
+note = "IEC 61499 PLC IDE (Eclipse RCP)."

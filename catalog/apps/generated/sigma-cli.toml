@@ -1,0 +1,8 @@
+id = "sigma-cli"
+name = "sigma-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sigma-cli"]

@@ -1,0 +1,11 @@
+id = "rootlesskit"
+name = "rootlesskit"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rootlesskit"]
+
+[defaults]
+note = "Runs as a userspace daemon providing fake root for rootless containers."

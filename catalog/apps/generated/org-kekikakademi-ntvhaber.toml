@@ -1,0 +1,12 @@
+id = "org-kekikakademi-ntvhaber"
+name = "ntvHaber"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kekikakademi.ntvHaber"]
+
+[defaults]
+extra_allowed_domains = ["ntv.com.tr"]
+note = "Turkish news reader app"

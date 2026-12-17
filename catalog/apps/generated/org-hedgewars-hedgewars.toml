@@ -1,0 +1,11 @@
+id = "org-hedgewars-hedgewars"
+name = "Hedgewars"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.hedgewars.Hedgewars"]
+
+[defaults]
+note = "Turn-based artillery game; no game category available"

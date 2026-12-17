@@ -1,0 +1,11 @@
+id = "asdf"
+name = "asdf"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["asdf"]
+
+[defaults]
+note = "Shells out to many language runtimes and version managers"

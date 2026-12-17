@@ -1,0 +1,8 @@
+id = "sipp"
+name = "sipp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sipp"]

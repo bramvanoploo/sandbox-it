@@ -1,0 +1,8 @@
+id = "sgn"
+name = "sgn"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sgn"]

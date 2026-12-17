@@ -1,0 +1,11 @@
+id = "docbook-xsl"
+name = "docbook-xsl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["docbook-xsl"]
+
+[defaults]
+note = "XSL stylesheet package used with docbook tools"

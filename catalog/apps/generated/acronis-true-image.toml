@@ -1,0 +1,11 @@
+id = "acronis-true-image"
+name = "acronis-true-image"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["acronis-true-image"]
+
+[defaults]
+note = "Disk imaging/backup; needs elevated privileges"

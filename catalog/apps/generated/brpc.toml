@@ -1,0 +1,8 @@
+id = "brpc"
+name = "brpc"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["brpc"]

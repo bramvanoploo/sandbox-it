@@ -1,0 +1,11 @@
+id = "font-wire-one"
+name = "font-wire-one"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-wire-one"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable."

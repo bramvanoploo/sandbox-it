@@ -1,0 +1,11 @@
+id = "postgis"
+name = "postgis"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["postgis"]
+
+[defaults]
+note = "PostgreSQL extension; requires a running postgres instance."

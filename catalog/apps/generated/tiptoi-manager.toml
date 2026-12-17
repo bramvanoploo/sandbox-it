@@ -1,0 +1,8 @@
+id = "tiptoi-manager"
+name = "tiptoi-manager"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tiptoi-manager"]

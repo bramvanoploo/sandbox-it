@@ -1,0 +1,11 @@
+id = "com-chirpmyradio-chirp"
+name = "CHIRP"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.chirpmyradio.chirp"]
+
+[defaults]
+note = "Programming tool for radios; needs serial/USB device access"

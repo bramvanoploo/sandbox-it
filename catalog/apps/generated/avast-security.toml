@@ -1,0 +1,11 @@
+id = "avast-security"
+name = "avast-security"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["avast-security"]
+
+[defaults]
+note = "Antivirus with kernel extensions and system extension approval."

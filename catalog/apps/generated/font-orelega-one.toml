@@ -1,0 +1,12 @@
+id = "font-orelega-one"
+name = "font-orelega-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-orelega-one"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font package; no executable app"

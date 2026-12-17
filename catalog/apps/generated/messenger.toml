@@ -1,0 +1,11 @@
+id = "messenger"
+name = "messenger"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["messenger"]
+
+[defaults]
+note = "Native Facebook Messenger client"

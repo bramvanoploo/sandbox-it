@@ -1,0 +1,11 @@
+id = "langflow"
+name = "langflow"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["langflow"]
+
+[defaults]
+note = "Runs a local workflow server UI"

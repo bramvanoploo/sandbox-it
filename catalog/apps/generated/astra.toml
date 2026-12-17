@@ -1,0 +1,12 @@
+id = "astra"
+name = "astra"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["astra"]
+
+[defaults]
+extra_allowed_domains = ["api.astra.datastax.com"]
+note = "Talks to DataStax Astra API; needs credentials."

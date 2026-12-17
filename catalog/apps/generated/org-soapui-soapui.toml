@@ -1,0 +1,8 @@
+id = "org-soapui-soapui"
+name = "SoapUI Open Source"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.soapui.SoapUI"]

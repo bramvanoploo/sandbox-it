@@ -1,0 +1,11 @@
+id = "tfmigrate"
+name = "tfmigrate"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tfmigrate"]
+
+[defaults]
+note = "Terraform/OpenTofu state migration for GitOps workflows."

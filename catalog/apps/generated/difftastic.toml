@@ -1,0 +1,8 @@
+id = "difftastic"
+name = "difftastic"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["difftastic"]

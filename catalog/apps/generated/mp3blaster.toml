@@ -1,0 +1,8 @@
+id = "mp3blaster"
+name = "mp3blaster"
+category = "audio-production"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["mp3blaster"]

@@ -1,0 +1,8 @@
+id = "faust"
+name = "faust"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["faust"]

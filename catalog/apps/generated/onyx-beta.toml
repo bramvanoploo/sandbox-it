@@ -1,0 +1,8 @@
+id = "onyx-beta"
+name = "onyx@beta"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["onyx@beta"]

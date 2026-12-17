@@ -1,0 +1,11 @@
+id = "font-lugrasimo"
+name = "font-lugrasimo"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-lugrasimo"]
+
+[defaults]
+note = "Font cask: installs typeface files only, no executable"

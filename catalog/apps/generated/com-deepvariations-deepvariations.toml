@@ -1,0 +1,8 @@
+id = "com-deepvariations-deepvariations"
+name = "DeepVariations"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.deepvariations.DeepVariations"]

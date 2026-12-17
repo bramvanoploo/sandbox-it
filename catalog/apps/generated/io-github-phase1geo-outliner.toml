@@ -1,0 +1,8 @@
+id = "io-github-phase1geo-outliner"
+name = "Outliner"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.phase1geo.outliner"]

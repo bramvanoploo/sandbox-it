@@ -1,0 +1,11 @@
+id = "openvino"
+name = "openvino"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openvino"]
+
+[defaults]
+note = "Intel OpenVINO inference toolkit; CLI utilities only"

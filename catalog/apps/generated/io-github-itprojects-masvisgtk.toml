@@ -1,0 +1,11 @@
+id = "io-github-itprojects-masvisgtk"
+name = "MasVisGtk"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.itprojects.MasVisGtk"]
+
+[defaults]
+note = "Audio spectrum/analysis visualisation"

@@ -1,0 +1,11 @@
+id = "caldigit-usb-hub-support-driver"
+name = "caldigit-usb-hub-support-driver"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["caldigit-usb-hub-support-driver"]
+
+[defaults]
+note = "Driver/system extension package; requires admin install."

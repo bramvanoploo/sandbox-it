@@ -1,0 +1,11 @@
+id = "libdbi"
+name = "libdbi"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libdbi"]
+
+[defaults]
+note = "Database-independent abstraction layer library."

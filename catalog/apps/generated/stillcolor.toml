@@ -1,0 +1,11 @@
+id = "stillcolor"
+name = "stillcolor"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["stillcolor"]
+
+[defaults]
+note = "Disables temporal dithering on Apple Silicon displays"

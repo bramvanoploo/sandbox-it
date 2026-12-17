@@ -1,0 +1,8 @@
+id = "winx-hd-video-converter"
+name = "winx-hd-video-converter"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["winx-hd-video-converter"]

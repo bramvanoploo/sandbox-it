@@ -1,0 +1,11 @@
+id = "vtk"
+name = "vtk"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vtk"]
+
+[defaults]
+note = "3D graphics/visualization toolkit library; examples only"

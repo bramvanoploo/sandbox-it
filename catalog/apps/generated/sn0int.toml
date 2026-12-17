@@ -1,0 +1,11 @@
+id = "sn0int"
+name = "sn0int"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sn0int"]
+
+[defaults]
+note = "OSINT framework; network access to many hosts"

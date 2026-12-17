@@ -1,0 +1,12 @@
+id = "info-mumble-mumble"
+name = "Mumble"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["info.mumble.Mumble"]
+
+[defaults]
+extra_allowed_domains = ["mumble.info"]
+note = "Low-latency encrypted VoIP client"

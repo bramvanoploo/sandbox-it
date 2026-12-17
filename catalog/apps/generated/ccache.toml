@@ -1,0 +1,12 @@
+id = "ccache"
+name = "ccache"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ccache"]
+
+[defaults]
+extra_allow_write = ["~/.ccache"]
+note = "Compiler wrapper; needs a writable cache directory."

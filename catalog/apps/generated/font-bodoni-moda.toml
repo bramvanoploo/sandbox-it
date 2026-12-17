@@ -1,0 +1,8 @@
+id = "font-bodoni-moda"
+name = "font-bodoni-moda"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-bodoni-moda"]

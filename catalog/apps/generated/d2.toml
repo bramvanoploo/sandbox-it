@@ -1,0 +1,8 @@
+id = "d2"
+name = "d2"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["d2"]

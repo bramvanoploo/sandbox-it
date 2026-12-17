@@ -1,0 +1,11 @@
+id = "aws-c-compression"
+name = "aws-c-compression"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aws-c-compression"]
+
+[defaults]
+note = "C99 library dependency, no executable"

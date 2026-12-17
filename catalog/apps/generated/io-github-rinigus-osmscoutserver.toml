@@ -1,0 +1,11 @@
+id = "io-github-rinigus-osmscoutserver"
+name = "OSM Scout Server"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.rinigus.OSMScoutServer"]
+
+[defaults]
+note = "Local maps/tiles/geocoder/router daemon; needs write access for map data cache."

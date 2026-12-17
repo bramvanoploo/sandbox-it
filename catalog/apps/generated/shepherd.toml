@@ -1,0 +1,11 @@
+id = "shepherd"
+name = "shepherd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["shepherd"]
+
+[defaults]
+note = "Service manager daemon."

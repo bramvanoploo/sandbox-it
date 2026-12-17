@@ -1,0 +1,11 @@
+id = "font-fira-code"
+name = "font-fira-code"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-fira-code"]
+
+[defaults]
+note = "Monospaced coding font cask"

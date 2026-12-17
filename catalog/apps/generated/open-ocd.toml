@@ -1,0 +1,11 @@
+id = "open-ocd"
+name = "open-ocd"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["open-ocd"]
+
+[defaults]
+note = "JTAG/on-chip debugging front-end"

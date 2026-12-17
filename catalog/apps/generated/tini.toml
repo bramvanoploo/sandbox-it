@@ -1,0 +1,8 @@
+id = "tini"
+name = "tini"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tini"]

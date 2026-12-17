@@ -1,0 +1,11 @@
+id = "font-noto-sans-multani"
+name = "font-noto-sans-multani"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-multani"]
+
+[defaults]
+note = "Font files only; no executable."

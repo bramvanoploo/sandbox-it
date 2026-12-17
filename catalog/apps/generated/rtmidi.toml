@@ -1,0 +1,11 @@
+id = "rtmidi"
+name = "rtmidi"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rtmidi"]
+
+[defaults]
+note = "Library only; no standalone executable."

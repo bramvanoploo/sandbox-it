@@ -1,0 +1,11 @@
+id = "dmagnetic"
+name = "dmagnetic"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["dmagnetic"]
+
+[defaults]
+note = "Interactive fiction interpreter, runs in terminal"

@@ -1,0 +1,11 @@
+id = "org-zealdocs-zeal"
+name = "Zeal"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.zealdocs.Zeal"]
+
+[defaults]
+note = "Offline doc browser; docsets downloaded separately."

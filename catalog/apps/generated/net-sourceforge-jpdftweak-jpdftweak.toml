@@ -1,0 +1,11 @@
+id = "net-sourceforge-jpdftweak-jpdftweak"
+name = "jPDF Tweak"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sourceforge.jpdftweak.jPdfTweak"]
+
+[defaults]
+note = "Java GUI for merging/splitting/rotating PDFs"

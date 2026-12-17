@@ -1,0 +1,11 @@
+id = "overturemaps"
+name = "overturemaps"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["overturemaps"]
+
+[defaults]
+note = "Python CLI for Overture Maps data; needs network access to data endpoints."

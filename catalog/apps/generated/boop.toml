@@ -1,0 +1,11 @@
+id = "boop"
+name = "boop"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["boop"]
+
+[defaults]
+note = "Scriptable scratchpad"

@@ -1,0 +1,11 @@
+id = "miniflux"
+name = "miniflux"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["miniflux"]
+
+[defaults]
+note = "Self-hosted feed reader; web UI served on localhost"

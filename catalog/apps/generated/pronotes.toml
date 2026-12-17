@@ -1,0 +1,8 @@
+id = "pronotes"
+name = "pronotes"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pronotes"]

@@ -1,0 +1,11 @@
+id = "ocproxy"
+name = "ocproxy"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ocproxy"]
+
+[defaults]
+note = "User-level SOCKS/port-forwarding proxy daemon"

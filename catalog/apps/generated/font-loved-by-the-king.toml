@@ -1,0 +1,11 @@
+id = "font-loved-by-the-king"
+name = "font-loved-by-the-king"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-loved-by-the-king"]
+
+[defaults]
+note = "Font cask; installs font files only, no executable"

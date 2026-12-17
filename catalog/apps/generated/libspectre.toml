@@ -1,0 +1,11 @@
+id = "libspectre"
+name = "libspectre"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libspectre"]
+
+[defaults]
+note = "PostScript rendering library; no standalone GUI."

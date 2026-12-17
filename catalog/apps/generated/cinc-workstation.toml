@@ -1,0 +1,11 @@
+id = "cinc-workstation"
+name = "cinc-workstation"
+category = "cli-tool"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cinc-workstation"]
+
+[defaults]
+note = "GUI installer for Chef/Cinc CLI toolchain"

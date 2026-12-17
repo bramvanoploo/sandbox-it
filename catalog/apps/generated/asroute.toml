@@ -1,0 +1,11 @@
+id = "asroute"
+name = "asroute"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["asroute"]
+
+[defaults]
+note = "Reads traceroute -a output; needs network for DNS lookups."

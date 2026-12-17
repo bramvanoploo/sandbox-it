@@ -1,0 +1,8 @@
+id = "openapi-generator"
+name = "openapi-generator"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openapi-generator"]

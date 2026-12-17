@@ -1,0 +1,8 @@
+id = "org-kde-francis"
+name = "Francis"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.francis"]

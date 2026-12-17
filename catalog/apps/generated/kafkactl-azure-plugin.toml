@@ -1,0 +1,11 @@
+id = "kafkactl-azure-plugin"
+name = "kafkactl-azure-plugin"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kafkactl-azure-plugin"]
+
+[defaults]
+note = "kafkactl plugin for Azure Kafka; requires kafkactl and az auth."

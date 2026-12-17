@@ -1,0 +1,11 @@
+id = "ricochet-refresh"
+name = "ricochet-refresh"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ricochet-refresh"]
+
+[defaults]
+note = "Routes traffic over Tor; needs Tor network access"

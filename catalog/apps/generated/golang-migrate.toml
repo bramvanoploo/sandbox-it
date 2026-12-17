@@ -1,0 +1,11 @@
+id = "golang-migrate"
+name = "golang-migrate"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["golang-migrate"]
+
+[defaults]
+note = "Runs database migrations; needs DB connection."

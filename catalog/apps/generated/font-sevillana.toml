@@ -1,0 +1,11 @@
+id = "font-sevillana"
+name = "font-sevillana"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-sevillana"]
+
+[defaults]
+note = "Font cask; installs font files only, no executable."

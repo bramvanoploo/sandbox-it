@@ -1,0 +1,11 @@
+id = "font-charter"
+name = "font-charter"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-charter"]
+
+[defaults]
+note = "Font cask; installs typeface files into the system font directory"

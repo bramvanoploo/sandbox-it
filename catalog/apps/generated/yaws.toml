@@ -1,0 +1,8 @@
+id = "yaws"
+name = "yaws"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["yaws"]

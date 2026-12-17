@@ -1,0 +1,11 @@
+id = "font-noto-serif-armenian"
+name = "font-noto-serif-armenian"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-serif-armenian"]
+
+[defaults]
+note = "Font cask: Noto Serif typeface files, no executable"

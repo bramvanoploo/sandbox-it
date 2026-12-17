@@ -1,0 +1,11 @@
+id = "hysteria"
+name = "hysteria"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hysteria"]
+
+[defaults]
+note = "Runs as a proxy/relay daemon."

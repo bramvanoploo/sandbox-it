@@ -1,0 +1,11 @@
+id = "edu-stanford-protege"
+name = "Protégé"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["edu.stanford.protege"]
+
+[defaults]
+note = "Java-based ontology editing environment."

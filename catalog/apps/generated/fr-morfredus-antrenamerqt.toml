@@ -1,0 +1,8 @@
+id = "fr-morfredus-antrenamerqt"
+name = "Ant Renamer Qt"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["fr.morfredus.AntRenamerQt"]

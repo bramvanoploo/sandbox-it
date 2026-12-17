@@ -1,0 +1,11 @@
+id = "zrok"
+name = "zrok"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zrok"]
+
+[defaults]
+note = "Shares local endpoints over OpenZiti; outbound network access required."

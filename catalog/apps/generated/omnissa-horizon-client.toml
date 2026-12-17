@@ -1,0 +1,8 @@
+id = "omnissa-horizon-client"
+name = "omnissa-horizon-client"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["omnissa-horizon-client"]

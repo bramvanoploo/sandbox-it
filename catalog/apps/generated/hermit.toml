@@ -1,0 +1,11 @@
+id = "hermit"
+name = "hermit"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hermit"]
+
+[defaults]
+note = "Manages per-project isolated tool sets"

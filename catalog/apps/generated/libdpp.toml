@@ -1,0 +1,11 @@
+id = "libdpp"
+name = "libdpp"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libdpp"]
+
+[defaults]
+note = "C++ Discord bot library; linked by user programs, not run directly."

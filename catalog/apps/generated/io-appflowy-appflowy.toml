@@ -1,0 +1,8 @@
+id = "io-appflowy-appflowy"
+name = "AppFlowy"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.appflowy.AppFlowy"]

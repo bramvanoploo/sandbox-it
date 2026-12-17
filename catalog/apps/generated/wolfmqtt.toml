@@ -1,0 +1,11 @@
+id = "wolfmqtt"
+name = "wolfmqtt"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wolfmqtt"]
+
+[defaults]
+note = "C library, no user-facing binary"

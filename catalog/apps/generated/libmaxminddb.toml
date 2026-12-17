@@ -1,0 +1,11 @@
+id = "libmaxminddb"
+name = "libmaxminddb"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmaxminddb"]
+
+[defaults]
+note = "Shared C library for MaxMind DB lookups; no standalone executable."

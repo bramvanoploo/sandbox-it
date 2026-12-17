@@ -1,0 +1,11 @@
+id = "zf"
+name = "zf"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zf"]
+
+[defaults]
+note = "Fuzzy filename finder; pairs with shell key bindings."

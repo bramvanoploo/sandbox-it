@@ -1,0 +1,11 @@
+id = "fleet-desktop"
+name = "fleet-desktop"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["fleet-desktop"]
+
+[defaults]
+note = "Self-service portal for Fleet-managed devices."

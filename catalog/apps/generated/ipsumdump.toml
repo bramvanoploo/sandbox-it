@@ -1,0 +1,11 @@
+id = "ipsumdump"
+name = "ipsumdump"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ipsumdump"]
+
+[defaults]
+note = "Reads pcap/tcpdump input, writes ASCII summary to stdout."

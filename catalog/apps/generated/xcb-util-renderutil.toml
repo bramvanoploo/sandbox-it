@@ -1,0 +1,11 @@
+id = "xcb-util-renderutil"
+name = "xcb-util-renderutil"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xcb-util-renderutil"]
+
+[defaults]
+note = "X Render extension helper library"

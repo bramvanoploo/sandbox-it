@@ -1,0 +1,11 @@
+id = "nano"
+name = "nano"
+category = "desktop-utility"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["nano"]
+
+[defaults]
+note = "Terminal text editor"

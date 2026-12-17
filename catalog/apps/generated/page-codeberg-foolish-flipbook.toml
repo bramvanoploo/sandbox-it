@@ -1,0 +1,11 @@
+id = "page-codeberg-foolish-flipbook"
+name = "Flipbook"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.foolish.Flipbook"]
+
+[defaults]
+note = "Hand-drawn animation creation"

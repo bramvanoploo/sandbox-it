@@ -1,0 +1,8 @@
+id = "translate-toolkit"
+name = "translate-toolkit"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["translate-toolkit"]

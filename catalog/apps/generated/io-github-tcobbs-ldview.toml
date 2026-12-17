@@ -1,0 +1,11 @@
+id = "io-github-tcobbs-ldview"
+name = "LDView"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.tcobbs.LDView"]
+
+[defaults]
+note = "LDraw 3D model viewer"

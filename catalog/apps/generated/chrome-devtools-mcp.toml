@@ -1,0 +1,11 @@
+id = "chrome-devtools-mcp"
+name = "chrome-devtools-mcp"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["chrome-devtools-mcp"]
+
+[defaults]
+note = "MCP server for coding agents; stdio transport"

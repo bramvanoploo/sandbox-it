@@ -1,0 +1,11 @@
+id = "blocky"
+name = "blocky"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["blocky"]
+
+[defaults]
+note = "DNS proxy daemon; needs config dir write access"

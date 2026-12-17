@@ -1,0 +1,11 @@
+id = "uwsgi"
+name = "uwsgi"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["uwsgi"]
+
+[defaults]
+note = "uWSGI application server daemon"

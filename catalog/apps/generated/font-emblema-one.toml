@@ -1,0 +1,11 @@
+id = "font-emblema-one"
+name = "font-emblema-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-emblema-one"]
+
+[defaults]
+note = "Font cask; installs stencil typeface files."

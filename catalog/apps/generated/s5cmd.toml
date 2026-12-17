@@ -1,0 +1,8 @@
+id = "s5cmd"
+name = "s5cmd"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["s5cmd"]

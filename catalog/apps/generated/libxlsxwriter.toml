@@ -1,0 +1,11 @@
+id = "libxlsxwriter"
+name = "libxlsxwriter"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxlsxwriter"]
+
+[defaults]
+note = "C library for writing XLSX; build dependency only"

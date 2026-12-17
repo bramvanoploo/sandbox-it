@@ -1,0 +1,12 @@
+id = "font-life-savers"
+name = "font-life-savers"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-life-savers"]
+
+[defaults]
+note = "Display typeface installed to ~/Library/Fonts"
+extra_allow_write = ["~/Library/Fonts"]

@@ -1,0 +1,11 @@
+id = "font-signika-negative-sc"
+name = "font-signika-negative-sc"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-signika-negative-sc"]
+
+[defaults]
+note = "Font cask; installs typeface files into the system font directory."

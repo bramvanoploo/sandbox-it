@@ -1,0 +1,11 @@
+id = "spglib"
+name = "spglib"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["spglib"]
+
+[defaults]
+note = "C library for crystal symmetry detection; no user-facing binary."

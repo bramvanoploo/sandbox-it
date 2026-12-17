@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-lv2plugins-lsp"
+name = "LSP"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Lv2Plugins.LSP"]
+
+[defaults]
+note = "LV2 plugin set; requires an LV2 host"

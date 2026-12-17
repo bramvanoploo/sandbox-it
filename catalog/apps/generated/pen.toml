@@ -1,0 +1,8 @@
+id = "pen"
+name = "pen"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pen"]

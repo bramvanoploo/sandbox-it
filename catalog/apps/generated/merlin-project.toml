@@ -1,0 +1,8 @@
+id = "merlin-project"
+name = "merlin-project"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["merlin-project"]

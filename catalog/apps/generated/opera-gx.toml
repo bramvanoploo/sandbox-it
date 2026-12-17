@@ -1,0 +1,8 @@
+id = "opera-gx"
+name = "opera-gx"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["opera-gx"]

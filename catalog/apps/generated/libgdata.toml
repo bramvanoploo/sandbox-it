@@ -1,0 +1,11 @@
+id = "libgdata"
+name = "libgdata"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libgdata"]
+
+[defaults]
+note = "GLib-based online API access library"

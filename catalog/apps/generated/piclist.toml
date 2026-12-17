@@ -1,0 +1,8 @@
+id = "piclist"
+name = "piclist"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["piclist"]

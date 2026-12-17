@@ -1,0 +1,11 @@
+id = "kubelogin"
+name = "kubelogin"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kubelogin"]
+
+[defaults]
+note = "kubectl OIDC auth plugin; browser-based login flow"

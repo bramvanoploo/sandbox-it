@@ -1,0 +1,8 @@
+id = "de-unifreiburg-ellipticcurve"
+name = "Elliptic Curve Plotter"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.unifreiburg.ellipticcurve"]

@@ -1,0 +1,12 @@
+id = "gcli"
+name = "gcli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gcli"]
+
+[defaults]
+extra_allowed_domains = ["github.com", "gitlab.com", "codeberg.org", "api.github.com"]
+note = "Talks to GitHub/GitLab/Forgejo/Bugzilla APIs"

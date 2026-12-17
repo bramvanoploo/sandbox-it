@@ -1,0 +1,11 @@
+id = "distrobox"
+name = "distrobox"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["distrobox"]
+
+[defaults]
+note = "Runs containerized distros from the terminal"

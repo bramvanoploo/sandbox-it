@@ -1,0 +1,11 @@
+id = "clipboard-remote"
+name = "clipboard-remote"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["clipboard-remote"]
+
+[defaults]
+note = "Shares clipboard over LAN; may need local network access."

@@ -1,0 +1,8 @@
+id = "page-codeberg-bjawebos-filmbook"
+name = "Filmbook"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.bjawebos.Filmbook"]

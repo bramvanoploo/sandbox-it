@@ -1,0 +1,11 @@
+id = "io-gitlab-azymohliad-watchmate"
+name = "Watchmate"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gitlab.azymohliad.WatchMate"]
+
+[defaults]
+note = "GUI tool for managing PineTime smartwatch firmware/settings."

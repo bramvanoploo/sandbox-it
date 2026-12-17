@@ -1,0 +1,11 @@
+id = "nvi2"
+name = "nvi2"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nvi2"]
+
+[defaults]
+note = "Terminal text editor (nvi fork)"

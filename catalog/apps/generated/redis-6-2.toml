@@ -1,0 +1,11 @@
+id = "redis-6-2"
+name = "redis@6.2"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["redis@6.2"]
+
+[defaults]
+note = "Needs a writable data dir for dump.rdb/AOF persistence"

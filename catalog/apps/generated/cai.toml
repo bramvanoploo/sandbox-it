@@ -1,0 +1,11 @@
+id = "cai"
+name = "cai"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cai"]
+
+[defaults]
+note = "LLM prompting CLI"

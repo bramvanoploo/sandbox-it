@@ -1,0 +1,11 @@
+id = "avro-cpp"
+name = "avro-cpp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["avro-cpp"]
+
+[defaults]
+note = "C++ library package, no interactive UI"

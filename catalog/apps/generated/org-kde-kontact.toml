@@ -1,0 +1,8 @@
+id = "org-kde-kontact"
+name = "Kontact"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.kontact"]

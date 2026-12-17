@@ -1,0 +1,11 @@
+id = "libkrunfw"
+name = "libkrunfw"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libkrunfw"]
+
+[defaults]
+note = "Guest firmware payload consumed by libkrun."

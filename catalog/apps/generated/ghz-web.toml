@@ -1,0 +1,11 @@
+id = "ghz-web"
+name = "ghz-web"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ghz-web"]
+
+[defaults]
+note = "Serves ghz web UI on a local port"

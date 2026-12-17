@@ -1,0 +1,11 @@
+id = "yuque"
+name = "yuque"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["yuque"]
+
+[defaults]
+note = "Cloud knowledge base client"

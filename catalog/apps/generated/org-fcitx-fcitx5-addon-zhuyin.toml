@@ -1,0 +1,11 @@
+id = "org-fcitx-fcitx5-addon-zhuyin"
+name = "Zhuyin For Fcitx 5"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.fcitx.Fcitx5.Addon.Zhuyin"]
+
+[defaults]
+note = "Fcitx 5 input method engine addon"

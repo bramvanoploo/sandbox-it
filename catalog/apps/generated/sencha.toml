@@ -1,0 +1,11 @@
+id = "sencha"
+name = "sencha"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sencha"]
+
+[defaults]
+note = "Sencha Cmd build/optimisation CLI for Ext JS"

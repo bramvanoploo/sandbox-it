@@ -1,0 +1,11 @@
+id = "libdom"
+name = "libdom"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libdom"]
+
+[defaults]
+note = "Shared library (W3C DOM); no standalone executable."

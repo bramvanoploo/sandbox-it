@@ -1,0 +1,12 @@
+id = "fuego-firestore"
+name = "fuego-firestore"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fuego-firestore"]
+
+[defaults]
+extra_allowed_domains = ["firestore.googleapis.com"]
+note = "Talks to Google Firestore API"

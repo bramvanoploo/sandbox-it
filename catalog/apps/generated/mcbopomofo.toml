@@ -1,0 +1,11 @@
+id = "mcbopomofo"
+name = "mcbopomofo"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mcbopomofo"]
+
+[defaults]
+note = "Bopomofo input method; installed as system input source"

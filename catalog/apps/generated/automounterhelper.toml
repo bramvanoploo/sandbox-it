@@ -1,0 +1,11 @@
+id = "automounterhelper"
+name = "automounterhelper"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["automounterhelper"]
+
+[defaults]
+note = "Privileged helper for mounting network shares."

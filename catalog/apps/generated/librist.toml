@@ -1,0 +1,11 @@
+id = "librist"
+name = "librist"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["librist"]
+
+[defaults]
+note = "RIST streaming library; ships small CLI tools"

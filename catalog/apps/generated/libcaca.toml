@@ -1,0 +1,8 @@
+id = "libcaca"
+name = "libcaca"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["libcaca"]

@@ -1,0 +1,8 @@
+id = "multitouch"
+name = "multitouch"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["multitouch"]

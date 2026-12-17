@@ -1,0 +1,11 @@
+id = "pdal"
+name = "pdal"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pdal"]
+
+[defaults]
+note = "Point data library; CLI utilities only"

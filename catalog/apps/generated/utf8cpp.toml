@@ -1,0 +1,8 @@
+id = "utf8cpp"
+name = "utf8cpp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["utf8cpp"]

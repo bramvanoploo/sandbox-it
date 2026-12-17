@@ -1,0 +1,11 @@
+id = "libtiff"
+name = "libtiff"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libtiff"]
+
+[defaults]
+note = "TIFF library plus command-line image utilities"

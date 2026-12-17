@@ -1,0 +1,11 @@
+id = "kmeet"
+name = "kmeet"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["kmeet"]
+
+[defaults]
+note = "Videoconferencing client; needs network access"

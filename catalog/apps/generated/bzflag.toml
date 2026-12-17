@@ -1,0 +1,11 @@
+id = "bzflag"
+name = "bzflag"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bzflag"]
+
+[defaults]
+note = "Multiplayer game; no dedicated game category"

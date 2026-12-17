@@ -1,0 +1,8 @@
+id = "io-github-dzheremi2-lrcmake-gtk"
+name = "Chronograph"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.dzheremi2.lrcmake-gtk"]

@@ -1,0 +1,11 @@
+id = "qtspeech"
+name = "qtspeech"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qtspeech"]
+
+[defaults]
+note = "Qt text-to-speech library"

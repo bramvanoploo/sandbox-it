@@ -1,0 +1,8 @@
+id = "dev-fredol-open-tv"
+name = "Fred TV"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.fredol.open-tv"]

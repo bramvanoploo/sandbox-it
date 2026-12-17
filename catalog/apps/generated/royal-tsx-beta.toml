@@ -1,0 +1,11 @@
+id = "royal-tsx-beta"
+name = "royal-tsx@beta"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["royal-tsx@beta"]
+
+[defaults]
+note = "Beta build of Royal TSX remote manager"

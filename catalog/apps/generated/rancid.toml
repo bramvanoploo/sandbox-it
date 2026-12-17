@@ -1,0 +1,11 @@
+id = "rancid"
+name = "rancid"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rancid"]
+
+[defaults]
+note = "Network config differ; needs SSH access to devices."

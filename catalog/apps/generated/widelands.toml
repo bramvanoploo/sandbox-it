@@ -1,0 +1,11 @@
+id = "widelands"
+name = "widelands"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["widelands"]
+
+[defaults]
+note = "Real-time strategy game; no dedicated category"

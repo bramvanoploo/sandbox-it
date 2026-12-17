@@ -1,0 +1,11 @@
+id = "libxo"
+name = "libxo"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxo"]
+
+[defaults]
+note = "Output formatting library (text/XML/JSON/HTML)"

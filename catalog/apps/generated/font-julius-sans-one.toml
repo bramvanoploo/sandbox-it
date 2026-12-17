@@ -1,0 +1,11 @@
+id = "font-julius-sans-one"
+name = "font-julius-sans-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-julius-sans-one"]
+
+[defaults]
+note = "Font cask; installs font files to ~/Library/Fonts"

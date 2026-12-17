@@ -1,0 +1,11 @@
+id = "font-fontawesome"
+name = "font-fontawesome"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-fontawesome"]
+
+[defaults]
+note = "Icon font cask; installs font files into the system font directory."

@@ -1,0 +1,11 @@
+id = "io-github-sockeye-d-godl"
+name = "godl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.sockeye_d.godl"]
+
+[defaults]
+note = "Manages Godot engine versions"

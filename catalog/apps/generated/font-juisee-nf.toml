@@ -1,0 +1,11 @@
+id = "font-juisee-nf"
+name = "font-juisee-nf"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-juisee-nf"]
+
+[defaults]
+note = "Nerd Font variant; installs font files to ~/Library/Fonts"

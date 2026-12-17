@@ -1,0 +1,11 @@
+id = "com-mind-elixir-mindelixir"
+name = "Mind Elixir"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.mind_elixir.MindElixir"]
+
+[defaults]
+note = "Local-first mind map/outliner GUI"

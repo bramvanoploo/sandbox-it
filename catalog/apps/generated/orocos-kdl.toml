@@ -1,0 +1,11 @@
+id = "orocos-kdl"
+name = "orocos-kdl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["orocos-kdl"]
+
+[defaults]
+note = "C++ library, no standalone executable"

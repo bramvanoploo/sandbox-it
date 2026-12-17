@@ -1,0 +1,11 @@
+id = "kamal-proxy"
+name = "kamal-proxy"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kamal-proxy"]
+
+[defaults]
+note = "Runs as a long-lived HTTP/TCP proxy daemon."

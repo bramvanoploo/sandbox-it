@@ -1,0 +1,11 @@
+id = "readsb"
+name = "readsb"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["readsb"]
+
+[defaults]
+note = "Runs as a long-lived decoder; needs SDR/ADS-B feed input."

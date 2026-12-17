@@ -1,0 +1,8 @@
+id = "go-md2man"
+name = "go-md2man"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["go-md2man"]

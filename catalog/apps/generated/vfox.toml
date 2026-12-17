@@ -1,0 +1,11 @@
+id = "vfox"
+name = "vfox"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vfox"]
+
+[defaults]
+note = "Installs language runtimes into ~/.vfox"

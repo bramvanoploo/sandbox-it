@@ -1,0 +1,8 @@
+id = "io-gitlab-windstille-windstille-0-2"
+name = "Windstille-0_2"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gitlab.windstille.Windstille-0_2"]

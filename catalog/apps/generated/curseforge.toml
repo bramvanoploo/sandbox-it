@@ -1,0 +1,8 @@
+id = "curseforge"
+name = "curseforge"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["curseforge"]

@@ -1,0 +1,11 @@
+id = "dmalloc"
+name = "dmalloc"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dmalloc"]
+
+[defaults]
+note = "Debug malloc library; linked, not run directly"

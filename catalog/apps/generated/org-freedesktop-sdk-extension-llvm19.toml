@@ -1,0 +1,11 @@
+id = "org-freedesktop-sdk-extension-llvm19"
+name = "LLVM 19"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.llvm19"]
+
+[defaults]
+note = "SDK runtime extension: clang/LLVM toolchain"

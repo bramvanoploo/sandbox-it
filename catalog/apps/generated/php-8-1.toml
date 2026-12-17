@@ -1,0 +1,8 @@
+id = "php-8-1"
+name = "php@8.1"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["php@8.1"]

@@ -1,0 +1,8 @@
+id = "alsa-lib"
+name = "alsa-lib"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["alsa-lib"]

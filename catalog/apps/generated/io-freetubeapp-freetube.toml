@@ -1,0 +1,12 @@
+id = "io-freetubeapp-freetube"
+name = "FreeTube"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.freetubeapp.FreeTube"]
+
+[defaults]
+extra_allowed_domains = ["youtube.com", "googlevideo.com", "ytimg.com"]
+note = "Private YouTube client"

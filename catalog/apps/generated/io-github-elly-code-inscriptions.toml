@@ -1,0 +1,8 @@
+id = "io-github-elly-code-inscriptions"
+name = "Inscriptions"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.elly_code.inscriptions"]

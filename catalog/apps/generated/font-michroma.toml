@@ -1,0 +1,11 @@
+id = "font-michroma"
+name = "font-michroma"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-michroma"]
+
+[defaults]
+note = "Font cask; installs typeface files into the user font directory."

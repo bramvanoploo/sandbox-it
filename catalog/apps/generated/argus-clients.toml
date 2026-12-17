@@ -1,0 +1,8 @@
+id = "argus-clients"
+name = "argus-clients"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["argus-clients"]

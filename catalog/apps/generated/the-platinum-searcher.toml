@@ -1,0 +1,8 @@
+id = "the-platinum-searcher"
+name = "the_platinum_searcher"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["the_platinum_searcher"]

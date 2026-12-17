@@ -1,0 +1,11 @@
+id = "kallisto"
+name = "kallisto"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kallisto"]
+
+[defaults]
+note = "Needs reference transcript index built locally."

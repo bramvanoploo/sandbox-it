@@ -1,0 +1,11 @@
+id = "org-kicad-pcb-kicad-library-packages3d"
+name = "Packages3D"
+category = "desktop-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kicad_pcb.KiCad.Library.Packages3D"]
+
+[defaults]
+note = "KiCad 3D footprint model library; data only, used by KiCad"

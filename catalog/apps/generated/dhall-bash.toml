@@ -1,0 +1,11 @@
+id = "dhall-bash"
+name = "dhall-bash"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dhall-bash"]
+
+[defaults]
+note = "Compiles Dhall to Bash"

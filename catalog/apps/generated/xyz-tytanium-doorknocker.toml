@@ -1,0 +1,8 @@
+id = "xyz-tytanium-doorknocker"
+name = "Door Knocker"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["xyz.tytanium.DoorKnocker"]

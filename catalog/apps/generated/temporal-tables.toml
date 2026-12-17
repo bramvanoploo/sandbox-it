@@ -1,0 +1,11 @@
+id = "temporal-tables"
+name = "temporal_tables"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["temporal_tables"]
+
+[defaults]
+note = "PostgreSQL extension (shared library); loaded by the database server and used via SQL/psql."

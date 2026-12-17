@@ -1,0 +1,8 @@
+id = "org-cutwire-prism"
+name = "Prism"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.cutwire.Prism"]

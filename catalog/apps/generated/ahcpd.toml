@@ -1,0 +1,8 @@
+id = "ahcpd"
+name = "ahcpd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ahcpd"]

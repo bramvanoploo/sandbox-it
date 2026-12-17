@@ -1,0 +1,12 @@
+id = "font-encode-sans-semi-expanded"
+name = "font-encode-sans-semi-expanded"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-encode-sans-semi-expanded"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs typeface files into user font directory."

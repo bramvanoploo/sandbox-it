@@ -1,0 +1,11 @@
+id = "iperf3"
+name = "iperf3"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["iperf3"]
+
+[defaults]
+note = "Client/server modes; server mode listens on TCP/UDP port 5201."

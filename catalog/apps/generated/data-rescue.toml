@@ -1,0 +1,8 @@
+id = "data-rescue"
+name = "data-rescue"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["data-rescue"]

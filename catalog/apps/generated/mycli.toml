@@ -1,0 +1,8 @@
+id = "mycli"
+name = "mycli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mycli"]

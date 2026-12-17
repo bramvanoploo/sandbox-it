@@ -1,0 +1,11 @@
+id = "com-github-xenoveritas-abuse"
+name = "Abuse"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.Xenoveritas.abuse"]
+
+[defaults]
+note = "game"

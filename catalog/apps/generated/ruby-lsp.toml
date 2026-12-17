@@ -1,0 +1,11 @@
+id = "ruby-lsp"
+name = "ruby-lsp"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ruby-lsp"]
+
+[defaults]
+note = "LSP server launched by editors as a subprocess"

@@ -1,0 +1,8 @@
+id = "ubertooth"
+name = "ubertooth"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ubertooth"]

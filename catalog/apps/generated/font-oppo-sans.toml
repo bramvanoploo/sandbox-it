@@ -1,0 +1,11 @@
+id = "font-oppo-sans"
+name = "font-oppo-sans"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-oppo-sans"]
+
+[defaults]
+note = "Font cask: installs font files only, no executable."

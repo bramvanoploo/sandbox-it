@@ -1,0 +1,11 @@
+id = "digdag"
+name = "digdag"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["digdag"]
+
+[defaults]
+note = "Runs a scheduler/server process with web UI"

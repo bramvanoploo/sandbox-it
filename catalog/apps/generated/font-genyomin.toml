@@ -1,0 +1,11 @@
+id = "font-genyomin"
+name = "font-genyomin"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-genyomin"]
+
+[defaults]
+note = "Font package (East Asian Ming typeface); no executable, installed into system font directory"

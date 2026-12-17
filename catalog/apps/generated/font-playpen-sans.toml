@@ -1,0 +1,11 @@
+id = "font-playpen-sans"
+name = "font-playpen-sans"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playpen-sans"]
+
+[defaults]
+note = "Font-only cask; no executable"

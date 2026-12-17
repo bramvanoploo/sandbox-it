@@ -1,0 +1,11 @@
+id = "sdl2-net"
+name = "sdl2_net"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sdl2_net"]
+
+[defaults]
+note = "SDL2 networking library"

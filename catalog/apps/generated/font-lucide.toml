@@ -1,0 +1,11 @@
+id = "font-lucide"
+name = "font-lucide"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-lucide"]
+
+[defaults]
+note = "Icon font cask; installs font files only, no executable"

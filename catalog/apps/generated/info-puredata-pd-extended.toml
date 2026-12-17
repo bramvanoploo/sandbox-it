@@ -1,0 +1,12 @@
+id = "info-puredata-pd-extended"
+name = "Pd-extended"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["info.puredata.Pd-extended"]
+
+[defaults]
+extra_allow_write = ["~/.pd-extended"]
+note = "Visual multimedia/audio programming"

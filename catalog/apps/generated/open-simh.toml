@@ -1,0 +1,11 @@
+id = "open-simh"
+name = "open-simh"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["open-simh"]
+
+[defaults]
+note = "Emulates legacy systems from a console"

@@ -1,0 +1,8 @@
+id = "net-fasterland-converseen"
+name = "Converseen"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.fasterland.converseen"]

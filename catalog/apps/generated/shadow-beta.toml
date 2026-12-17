@@ -1,0 +1,11 @@
+id = "shadow-beta"
+name = "shadow@beta"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["shadow@beta"]
+
+[defaults]
+note = "Beta channel of Shadow"

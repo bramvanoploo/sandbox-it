@@ -1,0 +1,11 @@
+id = "fr-henri2h-minestrix"
+name = "MinesTRIX"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["fr.henri2h.minestrix"]
+
+[defaults]
+extra_allowed_domains = ["matrix.org"]

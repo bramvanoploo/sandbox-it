@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-yaru-bark-dark"
+name = "Yaru-bark-dark Gtk Theme"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Yaru-bark-dark"]
+
+[defaults]
+note = "GTK3 dark theme package"

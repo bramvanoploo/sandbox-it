@@ -1,0 +1,11 @@
+id = "dev-andy128k-hearts"
+name = "Hearts"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.andy128k.Hearts"]
+
+[defaults]
+note = "Card game; no game category available"

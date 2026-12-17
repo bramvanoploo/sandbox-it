@@ -1,0 +1,11 @@
+id = "vivid-app"
+name = "vivid-app"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vivid-app"]
+
+[defaults]
+note = "Adjusts display brightness/gamma"

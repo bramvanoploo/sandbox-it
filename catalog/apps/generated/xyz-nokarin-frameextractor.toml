@@ -1,0 +1,11 @@
+id = "xyz-nokarin-frameextractor"
+name = "FrameExtractor"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["xyz.nokarin.FrameExtractor"]
+
+[defaults]
+note = "Extracts individual frames from video files"

@@ -1,0 +1,8 @@
+id = "tea"
+name = "tea"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tea"]

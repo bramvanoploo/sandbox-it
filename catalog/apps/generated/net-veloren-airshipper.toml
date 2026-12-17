@@ -1,0 +1,11 @@
+id = "net-veloren-airshipper"
+name = "Airshipper"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.veloren.airshipper"]
+
+[defaults]
+note = "Game launcher for Veloren; downloads game files"

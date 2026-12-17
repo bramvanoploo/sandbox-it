@@ -1,0 +1,11 @@
+id = "org-freedesktop-sdk-extension-openjdk25"
+name = "OpenJDK 25 SDK Extension"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.openjdk25"]
+
+[defaults]
+note = "JDK/JRE runtime extension"

@@ -1,0 +1,11 @@
+id = "omnipresence"
+name = "omnipresence"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["omnipresence"]
+
+[defaults]
+note = "Sync daemon runs in background"

@@ -1,0 +1,8 @@
+id = "com-thebrokenrail-mcpireborn"
+name = "Minecraft: Pi Edition: Reborn"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.thebrokenrail.MCPIReborn"]

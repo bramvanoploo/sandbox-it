@@ -1,0 +1,11 @@
+id = "geoip2fast"
+name = "geoip2fast"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["geoip2fast"]
+
+[defaults]
+note = "CLI lookup tool; requires GeoIP2 database files and license key."

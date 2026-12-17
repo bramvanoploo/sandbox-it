@@ -1,0 +1,11 @@
+id = "libspnav"
+name = "libspnav"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libspnav"]
+
+[defaults]
+note = "Client library for 3Dconnexion input devices; no standalone GUI."

@@ -1,0 +1,8 @@
+id = "com-jovial-jrpn15"
+name = "jrpn15"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.jovial.jrpn15"]

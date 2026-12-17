@@ -1,0 +1,8 @@
+id = "midi-router-client"
+name = "midi-router-client"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["midi-router-client"]

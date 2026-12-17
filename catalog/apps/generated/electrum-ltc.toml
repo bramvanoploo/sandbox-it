@@ -1,0 +1,8 @@
+id = "electrum-ltc"
+name = "electrum-ltc"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["electrum-ltc"]

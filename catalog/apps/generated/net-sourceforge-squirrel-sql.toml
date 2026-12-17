@@ -1,0 +1,11 @@
+id = "net-sourceforge-squirrel-sql"
+name = "SQuirreL SQL Client"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sourceforge.squirrel_sql"]
+
+[defaults]
+note = "JDBC database client"

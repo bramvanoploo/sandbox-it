@@ -1,0 +1,11 @@
+id = "espresso"
+name = "espresso"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["espresso"]
+
+[defaults]
+note = "Website editor; needs write access to local site/project directories."

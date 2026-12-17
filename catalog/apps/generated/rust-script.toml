@@ -1,0 +1,11 @@
+id = "rust-script"
+name = "rust-script"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rust-script"]
+
+[defaults]
+note = "Compiles/runs Rust scripts; needs write to cargo cache"

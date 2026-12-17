@@ -1,0 +1,11 @@
+id = "caddy"
+name = "caddy"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["caddy"]
+
+[defaults]
+note = "Runs as a web server daemon; needs write access to config/cert dirs."

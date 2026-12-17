@@ -1,0 +1,11 @@
+id = "tfsec"
+name = "tfsec"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tfsec"]
+
+[defaults]
+note = "Static security scanner for Terraform code."

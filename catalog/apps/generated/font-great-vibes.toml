@@ -1,0 +1,12 @@
+id = "font-great-vibes"
+name = "font-great-vibes"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-great-vibes"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs typeface files for GUI apps."

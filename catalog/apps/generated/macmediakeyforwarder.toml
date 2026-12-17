@@ -1,0 +1,11 @@
+id = "macmediakeyforwarder"
+name = "macmediakeyforwarder"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["macmediakeyforwarder"]
+
+[defaults]
+note = "Runs as a background agent forwarding media keys"

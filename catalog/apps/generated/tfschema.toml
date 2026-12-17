@@ -1,0 +1,11 @@
+id = "tfschema"
+name = "tfschema"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tfschema"]
+
+[defaults]
+note = "Inspects Terraform/OpenTofu provider schemas."

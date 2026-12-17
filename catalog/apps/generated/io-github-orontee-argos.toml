@@ -1,0 +1,11 @@
+id = "io-github-orontee-argos"
+name = "Argos"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.orontee.Argos"]
+
+[defaults]
+note = "GUI client for Mopidy music server."

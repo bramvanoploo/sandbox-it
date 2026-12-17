@@ -1,0 +1,11 @@
+id = "com-parsecgaming-parsec"
+name = "Parsec"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.parsecgaming.parsec"]
+
+[defaults]
+note = "Low-latency remote streaming client; requires outbound network and UDP for game stream."

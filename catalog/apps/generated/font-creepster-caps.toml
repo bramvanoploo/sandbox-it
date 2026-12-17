@@ -1,0 +1,11 @@
+id = "font-creepster-caps"
+name = "font-creepster-caps"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-creepster-caps"]
+
+[defaults]
+note = "Font cask; no executable, installs typeface files"

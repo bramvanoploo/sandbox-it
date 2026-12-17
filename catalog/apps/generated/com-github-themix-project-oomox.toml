@@ -1,0 +1,11 @@
+id = "com-github-themix-project-oomox"
+name = "Oomox theme designer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.themix_project.Oomox"]
+
+[defaults]
+note = "GTK/icon theme designer"

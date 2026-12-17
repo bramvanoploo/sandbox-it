@@ -1,0 +1,8 @@
+id = "com-sciactive-quickdav"
+name = "QuickDAV"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.sciactive.QuickDAV"]

@@ -1,0 +1,8 @@
+id = "br-com-gualandi-xjump"
+name = "Xjump"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["br.com.gualandi.Xjump"]

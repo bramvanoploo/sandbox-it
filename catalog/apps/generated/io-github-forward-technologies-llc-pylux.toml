@@ -1,0 +1,11 @@
+id = "io-github-forward-technologies-llc-pylux"
+name = "Pylux"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.ForWard_Technologies_LLC.Pylux"]
+
+[defaults]
+note = "Remote Play streaming client; needs LAN/UDP access to console."

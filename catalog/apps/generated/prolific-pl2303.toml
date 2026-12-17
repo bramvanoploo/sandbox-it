@@ -1,0 +1,8 @@
+id = "prolific-pl2303"
+name = "prolific-pl2303"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["prolific-pl2303"]

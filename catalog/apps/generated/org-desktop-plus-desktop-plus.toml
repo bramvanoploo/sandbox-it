@@ -1,0 +1,8 @@
+id = "org-desktop-plus-desktop-plus"
+name = "Desktop Plus"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.desktop_plus.desktop-plus"]

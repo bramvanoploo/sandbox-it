@@ -1,0 +1,11 @@
+id = "opensearch"
+name = "opensearch"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["opensearch"]
+
+[defaults]
+note = "Runs as a daemon serving REST API"

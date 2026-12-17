@@ -1,0 +1,8 @@
+id = "cfssl"
+name = "cfssl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cfssl"]

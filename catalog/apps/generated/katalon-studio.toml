@@ -1,0 +1,11 @@
+id = "katalon-studio"
+name = "katalon-studio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["katalon-studio"]
+
+[defaults]
+note = "GUI test automation IDE; needs JDK"

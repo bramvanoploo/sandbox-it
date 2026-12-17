@@ -1,0 +1,11 @@
+id = "ekg2"
+name = "ekg2"
+category = "productivity-chat"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["ekg2"]
+
+[defaults]
+note = "Multiprotocol IM client, ncurses frontend"

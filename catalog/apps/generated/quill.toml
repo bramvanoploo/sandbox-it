@@ -1,0 +1,11 @@
+id = "quill"
+name = "quill"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["quill"]
+
+[defaults]
+note = "C++17 async logging library; no standalone executable"

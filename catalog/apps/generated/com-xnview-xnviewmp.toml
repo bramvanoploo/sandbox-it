@@ -1,0 +1,12 @@
+id = "com-xnview-xnviewmp"
+name = "XnView MP"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.xnview.XnViewMP"]
+
+[defaults]
+extra_allow_write = ["~/Pictures"]
+note = "Image viewer, converter and organizer"

@@ -1,0 +1,8 @@
+id = "io-github-mlm-games-plutonic"
+name = "Plutonic"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.mlm_games.plutonic"]

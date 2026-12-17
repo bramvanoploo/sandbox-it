@@ -1,0 +1,11 @@
+id = "font-wix-madefor-text"
+name = "font-wix-madefor-text"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-wix-madefor-text"]
+
+[defaults]
+note = "Font cask; typeface files only, no executable."

@@ -1,0 +1,8 @@
+id = "io-github-pragha-music-player-pragha"
+name = "Pragha Music Player"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.pragha_music_player.pragha"]

@@ -1,0 +1,11 @@
+id = "org-exbin-bined"
+name = "BinEd"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.exbin.BinEd"]
+
+[defaults]
+note = "Hex/binary editor"

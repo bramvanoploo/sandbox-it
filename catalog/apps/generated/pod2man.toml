@@ -1,0 +1,11 @@
+id = "pod2man"
+name = "pod2man"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pod2man"]
+
+[defaults]
+note = "Converts Perl POD docs to man pages."

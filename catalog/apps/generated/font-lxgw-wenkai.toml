@@ -1,0 +1,11 @@
+id = "font-lxgw-wenkai"
+name = "font-lxgw-wenkai"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-lxgw-wenkai"]
+
+[defaults]
+note = "Font cask: regular-script-style Chinese typeface"

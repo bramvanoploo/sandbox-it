@@ -1,0 +1,11 @@
+id = "font-edlo"
+name = "font-edlo"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-edlo"]
+
+[defaults]
+note = "Monospaced coding font cask; installs typeface files"

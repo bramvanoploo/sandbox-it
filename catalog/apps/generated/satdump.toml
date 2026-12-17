@@ -1,0 +1,11 @@
+id = "satdump"
+name = "satdump"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["satdump"]
+
+[defaults]
+note = "Satellite data processing GUI; also usable headless"

@@ -1,0 +1,12 @@
+id = "so-libdb-gtkcord4"
+name = "gtkcord4"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["so.libdb.gtkcord4"]
+
+[defaults]
+extra_allowed_domains = ["discord.com", "discord.gg", "discordapp.com", "discord.media", "discordapp.net"]
+note = "Unofficial Discord desktop client."

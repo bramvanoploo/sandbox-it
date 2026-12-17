@@ -1,0 +1,11 @@
+id = "filmcraft-cli"
+name = "filmcraft-cli"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["filmcraft-cli"]
+
+[defaults]
+note = "Headless CLI/MCP video editor; renders write output files"

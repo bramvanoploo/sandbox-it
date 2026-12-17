@@ -1,0 +1,12 @@
+id = "epr"
+name = "epr"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["epr"]
+
+[defaults]
+extra_allow_write = ["~/.config/epr"]
+note = "Reads EPUB files, writes cache/config"

@@ -1,0 +1,8 @@
+id = "com-blunix-currency-converter"
+name = "Currency Converter"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.blunix.currency_converter"]

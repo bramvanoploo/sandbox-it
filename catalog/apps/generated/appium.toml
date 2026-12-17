@@ -1,0 +1,11 @@
+id = "appium"
+name = "appium"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["appium"]
+
+[defaults]
+note = "Runs as an automation server daemon"

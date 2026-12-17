@@ -1,0 +1,11 @@
+id = "grok-build"
+name = "grok-build"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["grok-build"]
+
+[defaults]
+note = "Terminal coding agent; needs write access to project dirs."

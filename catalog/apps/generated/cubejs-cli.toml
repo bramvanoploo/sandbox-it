@@ -1,0 +1,11 @@
+id = "cubejs-cli"
+name = "cubejs-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cubejs-cli"]
+
+[defaults]
+note = "Cube.js CLI for project scaffolding and dev server"

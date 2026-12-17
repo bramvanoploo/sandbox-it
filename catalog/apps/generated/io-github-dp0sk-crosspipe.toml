@@ -1,0 +1,11 @@
+id = "io-github-dp0sk-crosspipe"
+name = "Crosspipe"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.dp0sk.Crosspipe"]
+
+[defaults]
+note = "Virtual audio/video stream routing"

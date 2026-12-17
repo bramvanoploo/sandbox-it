@@ -1,0 +1,11 @@
+id = "portop"
+name = "portop"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["portop"]
+
+[defaults]
+note = "Reads process/socket info; may need elevated privileges."

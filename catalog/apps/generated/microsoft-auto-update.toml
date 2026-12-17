@@ -1,0 +1,8 @@
+id = "microsoft-auto-update"
+name = "microsoft-auto-update"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["microsoft-auto-update"]

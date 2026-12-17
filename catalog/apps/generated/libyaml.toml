@@ -1,0 +1,11 @@
+id = "libyaml"
+name = "libyaml"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libyaml"]
+
+[defaults]
+note = "YAML parser library; no standalone app"

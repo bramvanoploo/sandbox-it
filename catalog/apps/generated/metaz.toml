@@ -1,0 +1,8 @@
+id = "metaz"
+name = "metaz"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["metaz"]

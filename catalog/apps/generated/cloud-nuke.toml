@@ -1,0 +1,11 @@
+id = "cloud-nuke"
+name = "cloud-nuke"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cloud-nuke"]
+
+[defaults]
+note = "Destructive: deletes cloud resources; requires provider credentials"

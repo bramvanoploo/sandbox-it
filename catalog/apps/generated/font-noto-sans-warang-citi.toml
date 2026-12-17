@@ -1,0 +1,11 @@
+id = "font-noto-sans-warang-citi"
+name = "font-noto-sans-warang-citi"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-warang-citi"]
+
+[defaults]
+note = "Font files only; no executable"

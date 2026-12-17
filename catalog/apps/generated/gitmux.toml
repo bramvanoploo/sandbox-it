@@ -1,0 +1,11 @@
+id = "gitmux"
+name = "gitmux"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gitmux"]
+
+[defaults]
+note = "Renders git status into tmux status bar; requires tmux."

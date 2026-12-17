@@ -1,0 +1,8 @@
+id = "opentoonz"
+name = "opentoonz"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["opentoonz"]

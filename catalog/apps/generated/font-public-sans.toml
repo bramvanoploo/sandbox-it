@@ -1,0 +1,11 @@
+id = "font-public-sans"
+name = "font-public-sans"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-public-sans"]
+
+[defaults]
+note = "Font cask; installs typeface files into the system font directory."

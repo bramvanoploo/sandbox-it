@@ -1,0 +1,11 @@
+id = "duply"
+name = "duply"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["duply"]
+
+[defaults]
+note = "Wrapper around duplicity; needs writable backup destination."

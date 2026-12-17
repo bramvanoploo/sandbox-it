@@ -1,0 +1,11 @@
+id = "libpoker-eval"
+name = "libpoker-eval"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libpoker-eval"]
+
+[defaults]
+note = "Shared library for poker hand evaluation"

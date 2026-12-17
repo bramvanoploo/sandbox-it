@@ -1,0 +1,8 @@
+id = "pipes-sh"
+name = "pipes-sh"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pipes-sh"]

@@ -1,0 +1,11 @@
+id = "wiredtiger"
+name = "wiredtiger"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wiredtiger"]
+
+[defaults]
+note = "Embedded database library, no standalone daemon"

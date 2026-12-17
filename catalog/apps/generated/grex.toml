@@ -1,0 +1,8 @@
+id = "grex"
+name = "grex"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["grex"]

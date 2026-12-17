@@ -1,0 +1,8 @@
+id = "blood-on-the-clocktower-online"
+name = "blood-on-the-clocktower-online"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["blood-on-the-clocktower-online"]

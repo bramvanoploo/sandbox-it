@@ -1,0 +1,11 @@
+id = "nylon"
+name = "nylon"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nylon"]
+
+[defaults]
+note = "Proxy server daemon"

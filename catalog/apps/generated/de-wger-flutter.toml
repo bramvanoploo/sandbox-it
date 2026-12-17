@@ -1,0 +1,8 @@
+id = "de-wger-flutter"
+name = "wger"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.wger.flutter"]

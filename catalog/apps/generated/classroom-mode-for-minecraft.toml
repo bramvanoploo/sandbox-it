@@ -1,0 +1,8 @@
+id = "classroom-mode-for-minecraft"
+name = "classroom-mode-for-minecraft"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["classroom-mode-for-minecraft"]

@@ -1,0 +1,11 @@
+id = "safety"
+name = "safety"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["safety"]
+
+[defaults]
+extra_allowed_domains = ["pyup.io", "api.pyup.io"]

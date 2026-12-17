@@ -1,0 +1,11 @@
+id = "immudb"
+name = "immudb"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["immudb"]
+
+[defaults]
+note = "Runs as a database server daemon with its own data directory"

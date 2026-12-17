@@ -1,0 +1,11 @@
+id = "de-easyroam-easyroam"
+name = "easyroam"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.easyroam.easyroam"]
+
+[defaults]
+note = "Manages easyroam profiles."

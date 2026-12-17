@@ -1,0 +1,11 @@
+id = "nudge"
+name = "nudge"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["nudge"]
+
+[defaults]
+note = "Runs periodically to enforce minimum macOS version"

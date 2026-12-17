@@ -1,0 +1,12 @@
+id = "com-hack-computer-clubhouse"
+name = "Hack"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.hack_computer.Clubhouse"]
+
+[defaults]
+extra_allowed_domains = ["hackclub.com"]
+note = "Hack Club community/learning app"

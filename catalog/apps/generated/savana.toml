@@ -1,0 +1,11 @@
+id = "savana"
+name = "savana"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["savana"]
+
+[defaults]
+note = "Transactional SVN workspace server"

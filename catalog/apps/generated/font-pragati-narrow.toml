@@ -1,0 +1,11 @@
+id = "font-pragati-narrow"
+name = "font-pragati-narrow"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-pragati-narrow"]
+
+[defaults]
+note = "Font package installed to system font directory"

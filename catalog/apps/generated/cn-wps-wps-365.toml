@@ -1,0 +1,11 @@
+id = "cn-wps-wps-365"
+name = "WPS 365"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["cn.wps.wps_365"]
+
+[defaults]
+note = "Office suite: documents, spreadsheets, presentations"

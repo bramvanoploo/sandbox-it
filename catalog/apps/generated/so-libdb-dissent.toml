@@ -1,0 +1,8 @@
+id = "so-libdb-dissent"
+name = "Dissent"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["so.libdb.dissent"]

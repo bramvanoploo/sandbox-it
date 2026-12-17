@@ -1,0 +1,11 @@
+id = "openmsx"
+name = "openmsx"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["openmsx"]
+
+[defaults]
+note = "MSX emulator with SDL GUI"

@@ -1,0 +1,11 @@
+id = "squidman"
+name = "squidman"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["squidman"]
+
+[defaults]
+note = "GUI wrapper that installs and runs the Squid proxy cache daemon"

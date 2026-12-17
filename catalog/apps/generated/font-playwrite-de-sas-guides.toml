@@ -1,0 +1,8 @@
+id = "font-playwrite-de-sas-guides"
+name = "font-playwrite-de-sas-guides"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-de-sas-guides"]

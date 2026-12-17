@@ -1,0 +1,11 @@
+id = "pgvector"
+name = "pgvector"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pgvector"]
+
+[defaults]
+note = "Postgres extension; no standalone binary"

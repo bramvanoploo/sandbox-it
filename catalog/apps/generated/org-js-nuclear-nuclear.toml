@@ -1,0 +1,11 @@
+id = "org-js-nuclear-nuclear"
+name = "Nuclear"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.js.nuclear.Nuclear"]
+
+[defaults]
+note = "Streaming music player; needs network access for metadata and audio sources."

@@ -1,0 +1,11 @@
+id = "libosinfo"
+name = "libosinfo"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libosinfo"]
+
+[defaults]
+note = "OS metadata database library, no executable entrypoint"

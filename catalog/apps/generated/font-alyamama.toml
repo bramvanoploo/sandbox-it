@@ -1,0 +1,11 @@
+id = "font-alyamama"
+name = "font-alyamama"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-alyamama"]
+
+[defaults]
+note = "Font cask: installs typeface files only, no executable"

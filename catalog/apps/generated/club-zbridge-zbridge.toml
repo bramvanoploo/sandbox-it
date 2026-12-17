@@ -1,0 +1,11 @@
+id = "club-zbridge-zbridge"
+name = "Zbridge"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["club.zbridge.zbridge"]
+
+[defaults]
+note = "Online contract bridge client (GUI game)"

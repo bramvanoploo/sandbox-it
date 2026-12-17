@@ -1,0 +1,11 @@
+id = "epics-base"
+name = "epics-base"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["epics-base"]
+
+[defaults]
+note = "IOC runtime/daemons for control system; listens on local ports."

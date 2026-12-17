@@ -1,0 +1,12 @@
+id = "edu-berkeley-boinc"
+name = "BOINC Manager"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["edu.berkeley.BOINC"]
+
+[defaults]
+extra_allowed_domains = ["worldcommunitygrid.org", "boinc.net"]
+note = "Distributed computing client; runs long-lived background work"

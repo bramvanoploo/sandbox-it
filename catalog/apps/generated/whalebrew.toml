@@ -1,0 +1,11 @@
+id = "whalebrew"
+name = "whalebrew"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["whalebrew"]
+
+[defaults]
+note = "Wraps Docker images as CLI commands; requires Docker daemon"

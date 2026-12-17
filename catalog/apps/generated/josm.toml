@@ -1,0 +1,12 @@
+id = "josm"
+name = "josm"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["josm"]
+
+[defaults]
+extra_allowed_domains = ["openstreetmap.org"]
+note = "Java-based OSM editor; needs map tile/server access"

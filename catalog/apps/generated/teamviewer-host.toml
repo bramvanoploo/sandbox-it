@@ -1,0 +1,11 @@
+id = "teamviewer-host"
+name = "teamviewer-host"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["teamviewer-host"]
+
+[defaults]
+note = "Unattended access component, runs in background"

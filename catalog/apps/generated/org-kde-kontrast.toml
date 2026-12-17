@@ -1,0 +1,11 @@
+id = "org-kde-kontrast"
+name = "Kontrast"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.kontrast"]
+
+[defaults]
+note = "Checks color contrast ratios"

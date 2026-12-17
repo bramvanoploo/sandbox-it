@@ -1,0 +1,8 @@
+id = "moe-clover-mm3d"
+name = "Maverick Model 3D"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["moe.clover.mm3d"]

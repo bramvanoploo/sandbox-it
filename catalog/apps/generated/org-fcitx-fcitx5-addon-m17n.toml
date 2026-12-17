@@ -1,0 +1,8 @@
+id = "org-fcitx-fcitx5-addon-m17n"
+name = "M17N for Fcitx 5"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.fcitx.Fcitx5.Addon.M17N"]

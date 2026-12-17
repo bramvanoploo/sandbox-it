@@ -1,0 +1,8 @@
+id = "cmake-lint"
+name = "cmake-lint"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cmake-lint"]

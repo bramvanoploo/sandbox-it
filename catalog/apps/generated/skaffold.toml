@@ -1,0 +1,11 @@
+id = "skaffold"
+name = "skaffold"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["skaffold"]
+
+[defaults]
+note = "Needs access to a local/remote Kubernetes cluster"

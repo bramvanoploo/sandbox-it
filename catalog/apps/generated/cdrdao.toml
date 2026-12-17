@@ -1,0 +1,8 @@
+id = "cdrdao"
+name = "cdrdao"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cdrdao"]

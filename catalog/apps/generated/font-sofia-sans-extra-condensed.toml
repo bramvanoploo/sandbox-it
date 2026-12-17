@@ -1,0 +1,11 @@
+id = "font-sofia-sans-extra-condensed"
+name = "font-sofia-sans-extra-condensed"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-sofia-sans-extra-condensed"]
+
+[defaults]
+note = "Font cask; installs typeface files into the system font directory."

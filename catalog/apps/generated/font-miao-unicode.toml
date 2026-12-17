@@ -1,0 +1,11 @@
+id = "font-miao-unicode"
+name = "font-miao-unicode"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-miao-unicode"]
+
+[defaults]
+note = "Font cask; installs typeface files into the user font directory."

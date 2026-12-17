@@ -1,0 +1,8 @@
+id = "cool-ldr-lfy"
+name = "lfy"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["cool.ldr.lfy"]

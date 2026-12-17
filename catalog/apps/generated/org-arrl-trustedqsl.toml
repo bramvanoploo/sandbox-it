@@ -1,0 +1,11 @@
+id = "org-arrl-trustedqsl"
+name = "TrustedQSL"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.arrl.trustedqsl"]
+
+[defaults]
+note = "Amateur radio QSL contact validation"

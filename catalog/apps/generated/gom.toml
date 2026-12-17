@@ -1,0 +1,11 @@
+id = "gom"
+name = "gom"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gom"]
+
+[defaults]
+note = "GObject SQLite wrapper library; no standalone executable."

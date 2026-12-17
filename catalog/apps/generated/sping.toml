@@ -1,0 +1,8 @@
+id = "sping"
+name = "sping"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sping"]

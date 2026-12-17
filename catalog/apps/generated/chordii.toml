@@ -1,0 +1,11 @@
+id = "chordii"
+name = "chordii"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["chordii"]
+
+[defaults]
+note = "Converts chord text to music sheet output"

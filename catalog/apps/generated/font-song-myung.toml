@@ -1,0 +1,11 @@
+id = "font-song-myung"
+name = "font-song-myung"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-song-myung"]
+
+[defaults]
+note = "Font cask; installs typeface files into the system font directory."

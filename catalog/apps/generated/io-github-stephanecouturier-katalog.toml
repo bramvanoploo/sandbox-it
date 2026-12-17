@@ -1,0 +1,8 @@
+id = "io-github-stephanecouturier-katalog"
+name = "Katalog"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.stephanecouturier.Katalog"]

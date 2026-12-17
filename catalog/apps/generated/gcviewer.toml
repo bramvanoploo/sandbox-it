@@ -1,0 +1,11 @@
+id = "gcviewer"
+name = "gcviewer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gcviewer"]
+
+[defaults]
+note = "Java Swing viewer for GC log files"

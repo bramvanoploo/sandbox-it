@@ -1,0 +1,11 @@
+id = "font-poprumcute"
+name = "font-poprumcute"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-poprumcute"]
+
+[defaults]
+note = "Font package installed to system font directory"

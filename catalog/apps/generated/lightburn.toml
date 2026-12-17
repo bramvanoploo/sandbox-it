@@ -1,0 +1,11 @@
+id = "lightburn"
+name = "lightburn"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["lightburn"]
+
+[defaults]
+note = "Controls laser cutter hardware"

@@ -1,0 +1,8 @@
+id = "goread"
+name = "goread"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["goread"]

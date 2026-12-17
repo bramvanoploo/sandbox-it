@@ -1,0 +1,11 @@
+id = "libxcb"
+name = "libxcb"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["libxcb"]
+
+[defaults]
+note = "X protocol client library; no standalone app."

@@ -1,0 +1,8 @@
+id = "org-b3log-siyuan"
+name = "SiYuan"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.b3log.siyuan"]

@@ -1,0 +1,11 @@
+id = "com-jeffser-alpaca-plugins-ollama"
+name = "Ollama Instance"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.jeffser.Alpaca.Plugins.Ollama"]
+
+[defaults]
+note = "Runs a local Ollama model server; needs model store write access."

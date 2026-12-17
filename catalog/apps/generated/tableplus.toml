@@ -1,0 +1,11 @@
+id = "tableplus"
+name = "tableplus"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tableplus"]
+
+[defaults]
+note = "GUI client for relational databases"

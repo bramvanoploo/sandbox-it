@@ -1,0 +1,11 @@
+id = "uk-co-studiopond-spiderbro"
+name = "Spiderbro"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["uk.co.studiopond.spiderbro"]
+
+[defaults]
+note = "Puzzle game."

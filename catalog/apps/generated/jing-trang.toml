@@ -1,0 +1,8 @@
+id = "jing-trang"
+name = "jing-trang"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jing-trang"]

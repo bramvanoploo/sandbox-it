@@ -1,0 +1,11 @@
+id = "vapoursynth-mvtools"
+name = "vapoursynth-mvtools"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vapoursynth-mvtools"]
+
+[defaults]
+note = "VapourSynth motion estimation plugin"

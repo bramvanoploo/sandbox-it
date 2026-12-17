@@ -1,0 +1,11 @@
+id = "libclc"
+name = "libclc"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libclc"]
+
+[defaults]
+note = "OpenCL C library requirements implementation"

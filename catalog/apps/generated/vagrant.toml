@@ -1,0 +1,12 @@
+id = "vagrant"
+name = "vagrant"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vagrant"]
+
+[defaults]
+extra_allow_write = ["~/.vagrant.d"]
+note = "Needs write access to project dirs and Vagrant data dir"

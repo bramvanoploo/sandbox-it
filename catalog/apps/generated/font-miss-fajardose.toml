@@ -1,0 +1,12 @@
+id = "font-miss-fajardose"
+name = "font-miss-fajardose"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-miss-fajardose"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Typeface cask; installs font files only."

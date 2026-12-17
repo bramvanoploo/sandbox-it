@@ -1,0 +1,11 @@
+id = "htmlcxx"
+name = "htmlcxx"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["htmlcxx"]
+
+[defaults]
+note = "C++ parsing library; no standalone executable"

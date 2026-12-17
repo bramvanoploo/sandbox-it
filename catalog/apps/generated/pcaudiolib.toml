@@ -1,0 +1,11 @@
+id = "pcaudiolib"
+name = "pcaudiolib"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pcaudiolib"]
+
+[defaults]
+note = "Audio library only; no standalone executable."

@@ -1,0 +1,8 @@
+id = "roblox-ts"
+name = "roblox-ts"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["roblox-ts"]

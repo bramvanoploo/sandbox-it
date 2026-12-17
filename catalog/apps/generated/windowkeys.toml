@@ -1,0 +1,8 @@
+id = "windowkeys"
+name = "windowkeys"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["windowkeys"]

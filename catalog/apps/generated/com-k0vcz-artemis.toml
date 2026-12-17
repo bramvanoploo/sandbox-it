@@ -1,0 +1,11 @@
+id = "com-k0vcz-artemis"
+name = "Trailwave"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.k0vcz.Artemis"]
+
+[defaults]
+note = "Parks on the Air hunting companion"

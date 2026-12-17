@@ -1,0 +1,11 @@
+id = "font-comme"
+name = "font-comme"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-comme"]
+
+[defaults]
+note = "Variable-weight font cask; installs into system font directory."

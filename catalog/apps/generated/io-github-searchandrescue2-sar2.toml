@@ -1,0 +1,8 @@
+id = "io-github-searchandrescue2-sar2"
+name = "Search and Rescue II"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.searchandrescue2.sar2"]

@@ -1,0 +1,11 @@
+id = "org-hectabit-burgernotes"
+name = "Burgernotes"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.hectabit.Burgernotes"]
+
+[defaults]
+working_dir = "/home/user/notes"

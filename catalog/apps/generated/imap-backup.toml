@@ -1,0 +1,11 @@
+id = "imap-backup"
+name = "imap-backup"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["imap-backup"]
+
+[defaults]
+note = "Backs up IMAP mailboxes to local disk"

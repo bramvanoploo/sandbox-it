@@ -1,0 +1,11 @@
+id = "font-elsie-swash-caps"
+name = "font-elsie-swash-caps"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-elsie-swash-caps"]
+
+[defaults]
+note = "Font cask; installs swash caps variant of Elsie typeface."

@@ -1,0 +1,11 @@
+id = "logcheck"
+name = "logcheck"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["logcheck"]
+
+[defaults]
+note = "Runs periodically from cron to mail log anomalies."

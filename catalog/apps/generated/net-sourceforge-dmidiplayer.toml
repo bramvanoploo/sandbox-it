@@ -1,0 +1,11 @@
+id = "net-sourceforge-dmidiplayer"
+name = "dmidiplayer"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sourceforge.dmidiplayer"]
+
+[defaults]
+note = "MIDI playback via Drumstick"

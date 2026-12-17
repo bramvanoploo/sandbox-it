@@ -1,0 +1,11 @@
+id = "ctlptl"
+name = "ctlptl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ctlptl"]
+
+[defaults]
+note = "Requires access to a local container runtime"

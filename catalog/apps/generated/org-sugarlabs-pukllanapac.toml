@@ -1,0 +1,11 @@
+id = "org-sugarlabs-pukllanapac"
+name = "Pukllanapac"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.sugarlabs.Pukllanapac"]
+
+[defaults]
+note = "Sliding-puzzle game"

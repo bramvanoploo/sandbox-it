@@ -1,0 +1,12 @@
+id = "dev-geopjr-turntable"
+name = "Turntable"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.geopjr.Turntable"]
+
+[defaults]
+extra_allowed_domains = ["last.fm"]
+note = "Scrobbles played tracks"

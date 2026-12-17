@@ -1,0 +1,12 @@
+id = "buku"
+name = "buku"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["buku"]
+
+[defaults]
+extra_allow_write = ["~/.config/buku"]
+note = "Stores bookmarks in a local SQLite database."

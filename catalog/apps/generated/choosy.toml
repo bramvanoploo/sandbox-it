@@ -1,0 +1,8 @@
+id = "choosy"
+name = "choosy"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["choosy"]

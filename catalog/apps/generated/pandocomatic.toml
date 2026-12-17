@@ -1,0 +1,11 @@
+id = "pandocomatic"
+name = "pandocomatic"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pandocomatic"]
+
+[defaults]
+note = "Wraps pandoc via YAML config; needs pandoc installed."

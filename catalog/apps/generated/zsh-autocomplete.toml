@@ -1,0 +1,11 @@
+id = "zsh-autocomplete"
+name = "zsh-autocomplete"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zsh-autocomplete"]
+
+[defaults]
+note = "Zsh plugin for real-time type-ahead completion"

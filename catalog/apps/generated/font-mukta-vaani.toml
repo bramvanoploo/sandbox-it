@@ -1,0 +1,11 @@
+id = "font-mukta-vaani"
+name = "font-mukta-vaani"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-mukta-vaani"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable"

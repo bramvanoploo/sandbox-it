@@ -1,0 +1,11 @@
+id = "nicotine-plus"
+name = "nicotine-plus"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["nicotine-plus"]
+
+[defaults]
+note = "Soulseek P2P GUI client; uses its own peer protocol, not plain HTTP"

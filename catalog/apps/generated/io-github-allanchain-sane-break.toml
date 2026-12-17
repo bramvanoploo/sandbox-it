@@ -1,0 +1,8 @@
+id = "io-github-allanchain-sane-break"
+name = "Sane Break"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.AllanChain.sane-break"]

@@ -1,0 +1,11 @@
+id = "thangs-sync"
+name = "thangs-sync"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["thangs-sync"]
+
+[defaults]
+note = "Cloud sync client, runs in background"

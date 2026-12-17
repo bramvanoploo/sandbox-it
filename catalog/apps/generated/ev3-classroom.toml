@@ -1,0 +1,11 @@
+id = "ev3-classroom"
+name = "ev3-classroom"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ev3-classroom"]
+
+[defaults]
+note = "LEGO EV3 companion app"

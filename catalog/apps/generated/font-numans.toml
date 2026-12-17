@@ -1,0 +1,11 @@
+id = "font-numans"
+name = "font-numans"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-numans"]
+
+[defaults]
+note = "Font cask; installs typeface files only"

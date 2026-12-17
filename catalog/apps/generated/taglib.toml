@@ -1,0 +1,11 @@
+id = "taglib"
+name = "taglib"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["taglib"]
+
+[defaults]
+note = "Library package; no standalone binary"

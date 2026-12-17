@@ -1,0 +1,11 @@
+id = "gopls"
+name = "gopls"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gopls"]
+
+[defaults]
+note = "Go language server, started by editors"

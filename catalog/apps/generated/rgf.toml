@@ -1,0 +1,11 @@
+id = "rgf"
+name = "rgf"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rgf"]
+
+[defaults]
+note = "Regularized Greedy Forest library; no standalone GUI"

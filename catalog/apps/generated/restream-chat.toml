@@ -1,0 +1,11 @@
+id = "restream-chat"
+name = "restream-chat"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["restream-chat"]
+
+[defaults]
+note = "Aggregates streaming chat in one window"

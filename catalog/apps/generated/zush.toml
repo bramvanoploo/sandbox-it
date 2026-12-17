@@ -1,0 +1,12 @@
+id = "zush"
+name = "zush"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zush"]
+
+[defaults]
+note = "AI-assisted batch file renaming/organising"
+extra_allow_write = ["."]

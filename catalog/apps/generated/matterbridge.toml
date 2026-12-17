@@ -1,0 +1,11 @@
+id = "matterbridge"
+name = "matterbridge"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["matterbridge"]
+
+[defaults]
+note = "Config-driven chat bridge daemon; needs outbound access to chat networks."

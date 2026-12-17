@@ -1,0 +1,12 @@
+id = "net-studio08-xbplay"
+name = "XBPlay: Remote Play for Xbox"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.studio08.xbplay"]
+
+[defaults]
+extra_allowed_domains = ["*.xboxlive.com", "*.microsoft.com", "*.xbox.com"]
+note = "Streams from Xbox console/xCloud; requires network and gamepad input."

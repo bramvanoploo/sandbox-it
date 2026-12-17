@@ -1,0 +1,8 @@
+id = "io-github-mightycreak-diffuse"
+name = "Diffuse"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.mightycreak.Diffuse"]

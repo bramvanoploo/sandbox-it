@@ -1,0 +1,11 @@
+id = "com-github-bajoja-indicator-kdeconnect"
+name = "indicator-kdeconnect"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.bajoja.indicator-kdeconnect"]
+
+[defaults]
+note = "Tray indicator for KDE Connect; needs local network discovery."

@@ -1,0 +1,11 @@
+id = "libopusenc"
+name = "libopusenc"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libopusenc"]
+
+[defaults]
+note = "Opus encoding library, no executable entrypoint"

@@ -1,0 +1,11 @@
+id = "httptap"
+name = "httptap"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["httptap"]
+
+[defaults]
+note = "CLI HTTP request visualizer with timing breakdown"

@@ -1,0 +1,8 @@
+id = "de-leopoldluley-clapgrep"
+name = "Clapgrep"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.leopoldluley.Clapgrep"]

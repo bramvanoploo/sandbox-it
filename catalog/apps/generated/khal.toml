@@ -1,0 +1,12 @@
+id = "khal"
+name = "khal"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["khal"]
+
+[defaults]
+extra_allow_write = ["~/.config/khal", "~/.local/share/khal"]
+note = "CalDAV calendar CLI; syncs with remote calendar servers."

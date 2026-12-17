@@ -1,0 +1,8 @@
+id = "dcp-o-matic-playlist-editor"
+name = "dcp-o-matic-playlist-editor"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dcp-o-matic-playlist-editor"]

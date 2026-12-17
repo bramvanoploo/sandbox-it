@@ -1,0 +1,11 @@
+id = "autobrr"
+name = "autobrr"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["autobrr"]
+
+[defaults]
+note = "Daemon with web UI; needs persistent config/data dir"

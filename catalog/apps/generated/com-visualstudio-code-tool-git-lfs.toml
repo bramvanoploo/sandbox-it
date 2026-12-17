@@ -1,0 +1,8 @@
+id = "com-visualstudio-code-tool-git-lfs"
+name = "git-lfs"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.visualstudio.code.tool.git-lfs"]

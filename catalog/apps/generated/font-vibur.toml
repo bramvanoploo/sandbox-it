@@ -1,0 +1,11 @@
+id = "font-vibur"
+name = "font-vibur"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-vibur"]
+
+[defaults]
+note = "Font cask; installs typeface files system-wide."

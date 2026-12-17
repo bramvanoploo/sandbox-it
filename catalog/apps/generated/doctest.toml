@@ -1,0 +1,11 @@
+id = "doctest"
+name = "doctest"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["doctest"]
+
+[defaults]
+note = "Single-header C++ test framework; used at build/test time"

@@ -1,0 +1,11 @@
+id = "net-huitsi-phantomoverload"
+name = "Phantom Overload"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.huitsi.PhantomOverload"]
+
+[defaults]
+note = "FPS game; no game category available"

@@ -1,0 +1,11 @@
+id = "font-chelsea-market"
+name = "font-chelsea-market"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-chelsea-market"]
+
+[defaults]
+note = "Font cask; installs typeface files into the system font directory"

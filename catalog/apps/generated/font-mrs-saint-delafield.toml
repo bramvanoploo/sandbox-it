@@ -1,0 +1,11 @@
+id = "font-mrs-saint-delafield"
+name = "font-mrs-saint-delafield"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-mrs-saint-delafield"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable"

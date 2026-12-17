@@ -1,0 +1,11 @@
+id = "net-shrew-ike-qikea"
+name = "Shrew Soft VPN Access Manager"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.shrew.ike.qikea"]
+
+[defaults]
+note = "VPN client; requires network/tun access"

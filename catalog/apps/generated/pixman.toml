@@ -1,0 +1,11 @@
+id = "pixman"
+name = "pixman"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pixman"]
+
+[defaults]
+note = "Low-level pixel manipulation library, no UI"

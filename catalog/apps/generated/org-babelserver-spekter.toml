@@ -1,0 +1,11 @@
+id = "org-babelserver-spekter"
+name = "Spekter"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.babelserver.spekter"]
+
+[defaults]
+note = "File/folder diff viewer"

@@ -1,0 +1,11 @@
+id = "bitchx"
+name = "bitchx"
+category = "productivity-chat"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["bitchx"]
+
+[defaults]
+note = "Text-mode IRC client; needs outbound access to IRC servers"

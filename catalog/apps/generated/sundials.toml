@@ -1,0 +1,11 @@
+id = "sundials"
+name = "sundials"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sundials"]
+
+[defaults]
+note = "ODE/DAE solver library with example drivers"

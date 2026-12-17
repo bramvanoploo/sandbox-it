@@ -1,0 +1,11 @@
+id = "net-codelogistics-clicker"
+name = "Clicker"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.codelogistics.clicker"]
+
+[defaults]
+note = "Auto-clicker; simulates input events"

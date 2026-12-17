@@ -1,0 +1,8 @@
+id = "tfstate-lookup"
+name = "tfstate-lookup"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tfstate-lookup"]

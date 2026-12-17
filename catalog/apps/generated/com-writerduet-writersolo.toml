@@ -1,0 +1,11 @@
+id = "com-writerduet-writersolo"
+name = "WriterSolo"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.writerduet.writersolo"]
+
+[defaults]
+note = "Screenplay writing and format conversion tool"

@@ -1,0 +1,8 @@
+id = "com-github-junrrein-pdfslicer"
+name = "PDF Slicer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.junrrein.PDFSlicer"]

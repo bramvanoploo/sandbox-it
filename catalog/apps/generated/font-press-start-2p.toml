@@ -1,0 +1,8 @@
+id = "font-press-start-2p"
+name = "font-press-start-2p"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-press-start-2p"]

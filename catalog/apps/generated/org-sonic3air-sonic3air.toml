@@ -1,0 +1,8 @@
+id = "org-sonic3air-sonic3air"
+name = "Sonic 3: A.I.R"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.sonic3air.Sonic3AIR"]

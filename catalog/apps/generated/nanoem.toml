@@ -1,0 +1,11 @@
+id = "nanoem"
+name = "nanoem"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["nanoem"]
+
+[defaults]
+note = "MMD-compatible 3D animation tool"

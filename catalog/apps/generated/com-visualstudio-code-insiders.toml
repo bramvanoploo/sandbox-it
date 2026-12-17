@@ -1,0 +1,11 @@
+id = "com-visualstudio-code-insiders"
+name = "insiders"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.visualstudio.code.insiders"]
+
+[defaults]
+note = "VS Code Insiders code editor"

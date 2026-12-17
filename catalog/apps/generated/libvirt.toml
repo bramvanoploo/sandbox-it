@@ -1,0 +1,11 @@
+id = "libvirt"
+name = "libvirt"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libvirt"]
+
+[defaults]
+note = "Virtualization API plus libvirtd daemon"

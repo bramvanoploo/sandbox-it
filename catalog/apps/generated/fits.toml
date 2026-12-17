@@ -1,0 +1,11 @@
+id = "fits"
+name = "fits"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fits"]
+
+[defaults]
+note = "Extracts file format metadata"

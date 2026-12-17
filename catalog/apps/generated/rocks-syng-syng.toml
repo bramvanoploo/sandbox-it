@@ -1,0 +1,8 @@
+id = "rocks-syng-syng"
+name = "Syng"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["rocks.syng.Syng"]

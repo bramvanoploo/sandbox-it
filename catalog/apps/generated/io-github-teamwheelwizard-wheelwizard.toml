@@ -1,0 +1,11 @@
+id = "io-github-teamwheelwizard-wheelwizard"
+name = "Wheel Wizard"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.TeamWheelWizard.WheelWizard"]
+
+[defaults]
+note = "Game mod manager; needs write access to game/mod directories."

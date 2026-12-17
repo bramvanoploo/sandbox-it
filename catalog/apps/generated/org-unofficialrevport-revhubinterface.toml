@@ -1,0 +1,11 @@
+id = "org-unofficialrevport-revhubinterface"
+name = "REV Hub Interface - Community Edition"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.unofficialrevport.REVHubInterface"]
+
+[defaults]
+note = "Hardware control GUI for REV Expansion Hub; may need USB/serial access"

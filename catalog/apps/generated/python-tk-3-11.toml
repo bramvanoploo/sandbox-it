@@ -1,0 +1,11 @@
+id = "python-tk-3-11"
+name = "python-tk@3.11"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["python-tk@3.11"]
+
+[defaults]
+note = "Tk GUI bindings for Python 3.11."

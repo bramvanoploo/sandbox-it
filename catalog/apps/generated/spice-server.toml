@@ -1,0 +1,11 @@
+id = "spice-server"
+name = "spice-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["spice-server"]
+
+[defaults]
+note = "Runs as a remote-display daemon"

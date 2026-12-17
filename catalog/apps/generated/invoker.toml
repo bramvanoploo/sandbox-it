@@ -1,0 +1,12 @@
+id = "invoker"
+name = "invoker"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["invoker"]
+
+[defaults]
+working_dir = "~/projects"
+note = "Laravel project management helper"

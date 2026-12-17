@@ -1,0 +1,11 @@
+id = "codex-app"
+name = "codex-app"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["codex-app"]
+
+[defaults]
+extra_allowed_domains = ["chatgpt.com", "api.openai.com", "github.com"]

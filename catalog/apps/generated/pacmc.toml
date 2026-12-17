@@ -1,0 +1,8 @@
+id = "pacmc"
+name = "pacmc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pacmc"]

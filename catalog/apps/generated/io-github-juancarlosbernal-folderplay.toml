@@ -1,0 +1,11 @@
+id = "io-github-juancarlosbernal-folderplay"
+name = "FolderPlay"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.juancarlosbernal.FolderPlay"]
+
+[defaults]
+note = "Plays music organized by folders; needs read access to music library"

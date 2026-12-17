@@ -1,0 +1,11 @@
+id = "de-billardgl-billardgl"
+name = "Billiards"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.billardgl.Billardgl"]
+
+[defaults]
+note = "3D billiards game"

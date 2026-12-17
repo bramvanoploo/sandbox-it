@@ -1,0 +1,11 @@
+id = "com-github-kmwallio-thiefmd"
+name = "ThiefMD"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.kmwallio.thiefmd"]
+
+[defaults]
+note = "Markdown writing editor"

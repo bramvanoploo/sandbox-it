@@ -1,0 +1,11 @@
+id = "org-sugarlabs-musicblocks"
+name = "Music Blocks"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.sugarlabs.MusicBlocks"]
+
+[defaults]
+note = "Block-based music education tool"

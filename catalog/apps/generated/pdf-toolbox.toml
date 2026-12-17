@@ -1,0 +1,8 @@
+id = "pdf-toolbox"
+name = "pdf-toolbox"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pdf-toolbox"]

@@ -1,0 +1,11 @@
+id = "xdotool"
+name = "xdotool"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xdotool"]
+
+[defaults]
+note = "Injects synthetic X input; requires X display"

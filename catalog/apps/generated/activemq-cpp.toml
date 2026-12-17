@@ -1,0 +1,11 @@
+id = "activemq-cpp"
+name = "activemq-cpp"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["activemq-cpp"]
+
+[defaults]
+note = "C++ client library, no standalone binary"

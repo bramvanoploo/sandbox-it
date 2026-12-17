@@ -1,0 +1,8 @@
+id = "page-codeberg-petsoi-griddle"
+name = "Griddle"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.petsoi.griddle"]

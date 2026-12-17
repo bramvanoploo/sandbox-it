@@ -1,0 +1,8 @@
+id = "font-noto-sans-javanese"
+name = "font-noto-sans-javanese"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-javanese"]

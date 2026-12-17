@@ -1,0 +1,12 @@
+id = "aws-console"
+name = "aws-console"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aws-console"]
+
+[defaults]
+extra_allowed_domains = ["console.aws.amazon.com", "signin.aws.amazon.com"]
+note = "Opens AWS console URL using CLI credentials"

@@ -1,0 +1,8 @@
+id = "nim"
+name = "nim"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nim"]

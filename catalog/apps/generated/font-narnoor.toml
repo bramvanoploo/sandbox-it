@@ -1,0 +1,11 @@
+id = "font-narnoor"
+name = "font-narnoor"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-narnoor"]
+
+[defaults]
+note = "Font cask; installs Narnoor typeface files"

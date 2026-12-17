@@ -1,0 +1,11 @@
+id = "sfml"
+name = "sfml"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sfml"]
+
+[defaults]
+note = "Multimedia library; no standalone executable"

@@ -1,0 +1,11 @@
+id = "io-github-trackballs-trackballs"
+name = "Trackballs"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.trackballs.Trackballs"]
+
+[defaults]
+note = "Marble labyrinth arcade game"

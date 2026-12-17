@@ -1,0 +1,11 @@
+id = "cql"
+name = "cql"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cql"]
+
+[defaults]
+note = "Runs a local node/daemon; binds a local port for peer sync."

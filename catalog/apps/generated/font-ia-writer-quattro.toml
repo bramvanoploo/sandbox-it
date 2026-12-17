@@ -1,0 +1,11 @@
+id = "font-ia-writer-quattro"
+name = "font-ia-writer-quattro"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-ia-writer-quattro"]
+
+[defaults]
+note = "Font files only; no executable UI"

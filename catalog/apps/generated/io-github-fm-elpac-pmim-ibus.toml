@@ -1,0 +1,11 @@
+id = "io-github-fm-elpac-pmim-ibus"
+name = "PMIM"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.fm_elpac.pmim_ibus"]
+
+[defaults]
+note = "IBus pinyin input engine; runs under ibus-daemon"

@@ -1,0 +1,11 @@
+id = "art-taunoerik-tauno-serial-plotter"
+name = "Tauno Serial Plotter"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["art.taunoerik.tauno-serial-plotter"]
+
+[defaults]
+note = "Serial data plotting"

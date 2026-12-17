@@ -1,0 +1,11 @@
+id = "sdedit"
+name = "sdedit"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sdedit"]
+
+[defaults]
+note = "GUI sequence-diagram editor"

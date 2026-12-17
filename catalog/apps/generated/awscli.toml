@@ -1,0 +1,12 @@
+id = "awscli"
+name = "awscli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["awscli"]
+
+[defaults]
+extra_allow_write = ["~/.aws"]
+note = "Official AWS CLI"

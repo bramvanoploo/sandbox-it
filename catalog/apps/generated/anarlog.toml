@@ -1,0 +1,8 @@
+id = "anarlog"
+name = "anarlog"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["anarlog"]

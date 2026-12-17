@@ -1,0 +1,11 @@
+id = "font-ma-shan-zheng"
+name = "font-ma-shan-zheng"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-ma-shan-zheng"]
+
+[defaults]
+note = "Font files only; no executable."

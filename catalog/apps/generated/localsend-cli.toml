@@ -1,0 +1,11 @@
+id = "localsend-cli"
+name = "localsend-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["localsend-cli"]
+
+[defaults]
+note = "Sends files over local network; needs read access to chosen files"

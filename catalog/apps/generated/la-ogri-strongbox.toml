@@ -1,0 +1,11 @@
+id = "la-ogri-strongbox"
+name = "Strongbox"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["la.ogri.strongbox"]
+
+[defaults]
+note = "GUI addon manager for World of Warcraft"

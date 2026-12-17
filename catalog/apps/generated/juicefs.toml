@@ -1,0 +1,12 @@
+id = "juicefs"
+name = "juicefs"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["juicefs"]
+
+[defaults]
+note = "Runs as mount/gateway daemon"
+extra_allow_write = ["/var/run", "/mnt"]

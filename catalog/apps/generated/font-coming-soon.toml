@@ -1,0 +1,11 @@
+id = "font-coming-soon"
+name = "font-coming-soon"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-coming-soon"]
+
+[defaults]
+note = "Font cask; installs typeface into system font directory."

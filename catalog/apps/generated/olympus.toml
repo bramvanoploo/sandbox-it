@@ -1,0 +1,11 @@
+id = "olympus"
+name = "olympus"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["olympus"]
+
+[defaults]
+note = "Celeste mod loader installer/manager"

@@ -1,0 +1,8 @@
+id = "kitchen-sync"
+name = "kitchen-sync"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kitchen-sync"]

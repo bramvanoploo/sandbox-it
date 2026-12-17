@@ -1,0 +1,11 @@
+id = "org-raspberrypi-rpi-imager"
+name = "Raspberry Pi Imager"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.raspberrypi.rpi-imager"]
+
+[defaults]
+note = "Writes images to removable drives"

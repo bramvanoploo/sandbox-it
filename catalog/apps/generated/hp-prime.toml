@@ -1,0 +1,8 @@
+id = "hp-prime"
+name = "hp-prime"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["hp-prime"]

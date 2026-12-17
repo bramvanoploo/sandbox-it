@@ -1,0 +1,12 @@
+id = "org-kde-ktorrent"
+name = "KTorrent"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.ktorrent"]
+
+[defaults]
+extra_allow_write = ["/downloads"]
+note = "Long-running BitTorrent transfer client"

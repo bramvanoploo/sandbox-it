@@ -1,0 +1,11 @@
+id = "pyside"
+name = "pyside"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pyside"]
+
+[defaults]
+note = "Qt bindings library; no standalone binary"

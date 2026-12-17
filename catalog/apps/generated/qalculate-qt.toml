@@ -1,0 +1,8 @@
+id = "qalculate-qt"
+name = "qalculate-qt"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qalculate-qt"]

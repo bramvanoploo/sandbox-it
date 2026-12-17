@@ -1,0 +1,8 @@
+id = "atomcode"
+name = "atomcode"
+category = "ai-agent"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["atomcode"]

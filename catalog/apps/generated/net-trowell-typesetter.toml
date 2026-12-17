@@ -1,0 +1,11 @@
+id = "net-trowell-typesetter"
+name = "Typesetter"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.trowell.typesetter"]
+
+[defaults]
+note = "Typst-based writing editor"

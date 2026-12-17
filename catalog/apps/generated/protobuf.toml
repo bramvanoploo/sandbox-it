@@ -1,0 +1,11 @@
+id = "protobuf"
+name = "protobuf"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["protobuf"]
+
+[defaults]
+note = "Includes protoc compiler"

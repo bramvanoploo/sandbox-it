@@ -1,0 +1,11 @@
+id = "endlessh"
+name = "endlessh"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["endlessh"]
+
+[defaults]
+note = "Runs as a daemon tarpitting SSH connections"

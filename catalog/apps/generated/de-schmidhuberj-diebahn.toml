@@ -1,0 +1,11 @@
+id = "de-schmidhuberj-diebahn"
+name = "Railway"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.schmidhuberj.DieBahn"]
+
+[defaults]
+note = "German rail travel information"

@@ -1,0 +1,11 @@
+id = "org-solarus-games-solarus-launcher"
+name = "Solarus Launcher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.solarus_games.solarus.Launcher"]
+
+[defaults]
+note = "GUI launcher for Solarus game engine titles"

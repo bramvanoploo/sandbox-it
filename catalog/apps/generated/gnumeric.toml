@@ -1,0 +1,11 @@
+id = "gnumeric"
+name = "gnumeric"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gnumeric"]
+
+[defaults]
+note = "GNOME spreadsheet; GUI app, needs X display"

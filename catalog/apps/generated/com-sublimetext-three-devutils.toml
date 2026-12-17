@@ -1,0 +1,11 @@
+id = "com-sublimetext-three-devutils"
+name = "Sublime Text Developer Utilities"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.sublimetext.three.DevUtils"]
+
+[defaults]
+note = "Add-on package for Sublime Text, not standalone"

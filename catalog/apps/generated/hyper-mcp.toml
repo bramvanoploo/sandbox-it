@@ -1,0 +1,11 @@
+id = "hyper-mcp"
+name = "hyper-mcp"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hyper-mcp"]
+
+[defaults]
+note = "MCP server process; extend via WASM plugins."

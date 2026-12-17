@@ -1,0 +1,11 @@
+id = "org-kde-index"
+name = "Index"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.index"]
+
+[defaults]
+note = "KDE file manager"

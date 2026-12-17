@@ -1,0 +1,11 @@
+id = "mavsdk"
+name = "mavsdk"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mavsdk"]
+
+[defaults]
+note = "C++17 library for MAVLink systems; no interactive binary"

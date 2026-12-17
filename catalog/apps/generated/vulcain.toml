@@ -1,0 +1,11 @@
+id = "vulcain"
+name = "vulcain"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vulcain"]
+
+[defaults]
+note = "Rust library crate, no standalone binary"

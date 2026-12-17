@@ -1,0 +1,8 @@
+id = "sql-migrate"
+name = "sql-migrate"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sql-migrate"]

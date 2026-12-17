@@ -1,0 +1,12 @@
+id = "me-proton-pass"
+name = "Proton Pass"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["me.proton.Pass"]
+
+[defaults]
+extra_allowed_domains = ["proton.me", "protonpass.com"]
+note = "Password manager; syncs with Proton account."

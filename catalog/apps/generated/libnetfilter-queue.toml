@@ -1,0 +1,11 @@
+id = "libnetfilter-queue"
+name = "libnetfilter-queue"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libnetfilter-queue"]
+
+[defaults]
+note = "Userspace netfilter queue API library"

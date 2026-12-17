@@ -1,0 +1,11 @@
+id = "prometheus-cpp"
+name = "prometheus-cpp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["prometheus-cpp"]
+
+[defaults]
+note = "C++ client library, no standalone binary"

@@ -1,0 +1,11 @@
+id = "io-github-nate-xyz-resonance"
+name = "Resonance"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.nate_xyz.Resonance"]
+
+[defaults]
+note = "Audio listening/EQ utility, not a production tool."

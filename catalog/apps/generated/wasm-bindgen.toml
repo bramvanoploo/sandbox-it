@@ -1,0 +1,11 @@
+id = "wasm-bindgen"
+name = "wasm-bindgen"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wasm-bindgen"]
+
+[defaults]
+note = "Generates JS bindings for Wasm modules"

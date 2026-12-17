@@ -1,0 +1,11 @@
+id = "font-balthazar"
+name = "font-balthazar"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-balthazar"]
+
+[defaults]
+note = "Font cask (serif typeface); no executable, files install to system font dir."

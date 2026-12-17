@@ -1,0 +1,11 @@
+id = "libgosu"
+name = "libgosu"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libgosu"]
+
+[defaults]
+note = "2D game development library; no standalone binary"

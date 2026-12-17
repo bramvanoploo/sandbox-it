@@ -1,0 +1,8 @@
+id = "org-armagetronad-armagetronadvanced"
+name = "Armagetron Advanced"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.armagetronad.ArmagetronAdvanced"]

@@ -1,0 +1,11 @@
+id = "ruff-lsp"
+name = "ruff-lsp"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ruff-lsp"]
+
+[defaults]
+note = "LSP server launched by editors as a subprocess"

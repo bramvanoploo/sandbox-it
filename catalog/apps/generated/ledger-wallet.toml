@@ -1,0 +1,11 @@
+id = "ledger-wallet"
+name = "ledger-wallet"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ledger-wallet"]
+
+[defaults]
+note = "Crypto wallet; requires USB/HID access to device and network for sync"

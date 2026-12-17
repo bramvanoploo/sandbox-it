@@ -1,0 +1,11 @@
+id = "unordered-dense"
+name = "unordered_dense"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["unordered_dense"]
+
+[defaults]
+note = "Header-only C++ hashmap/hashset library; no executable binary, only headers for compilation."

@@ -1,0 +1,11 @@
+id = "all-in-one-messenger"
+name = "all-in-one-messenger"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["all-in-one-messenger"]
+
+[defaults]
+note = "Aggregates multiple messaging platforms"

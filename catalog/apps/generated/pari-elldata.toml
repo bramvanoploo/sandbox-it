@@ -1,0 +1,11 @@
+id = "pari-elldata"
+name = "pari-elldata"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pari-elldata"]
+
+[defaults]
+note = "Data package for PARI/GP; no executable"

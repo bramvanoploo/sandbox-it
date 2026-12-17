@@ -1,0 +1,11 @@
+id = "lilv"
+name = "lilv"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lilv"]
+
+[defaults]
+note = "LV2 host library; no standalone binary"

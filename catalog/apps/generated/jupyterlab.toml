@@ -1,0 +1,11 @@
+id = "jupyterlab"
+name = "jupyterlab"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["jupyterlab"]
+
+[defaults]
+note = "Runs local server, UI accessed via browser"

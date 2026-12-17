@@ -1,0 +1,11 @@
+id = "org-gnome-networkdisplays"
+name = "GNOME Network Displays"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.NetworkDisplays"]
+
+[defaults]
+note = "Screencast/displays settings app; uses mDNS and local network discovery."

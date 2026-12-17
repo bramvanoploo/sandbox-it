@@ -1,0 +1,11 @@
+id = "font-noto-sans-chakma"
+name = "font-noto-sans-chakma"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-chakma"]
+
+[defaults]
+note = "Font-only cask; installs typeface files, no executable."

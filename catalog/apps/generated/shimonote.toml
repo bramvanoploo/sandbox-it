@@ -1,0 +1,8 @@
+id = "shimonote"
+name = "shimonote"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["shimonote"]

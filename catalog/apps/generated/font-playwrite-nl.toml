@@ -1,0 +1,11 @@
+id = "font-playwrite-nl"
+name = "font-playwrite-nl"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-nl"]
+
+[defaults]
+note = "Font files installed system-wide; no executable to run."

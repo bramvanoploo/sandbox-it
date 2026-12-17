@@ -1,0 +1,11 @@
+id = "libart"
+name = "libart"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libart"]
+
+[defaults]
+note = "Header-only 2D graphics library, no standalone binary."

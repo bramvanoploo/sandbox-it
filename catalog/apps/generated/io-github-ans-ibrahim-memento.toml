@@ -1,0 +1,11 @@
+id = "io-github-ans-ibrahim-memento"
+name = "Memento"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.ans_ibrahim.Memento"]
+
+[defaults]
+note = "Personal movie/TV tracking"

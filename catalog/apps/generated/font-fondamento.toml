@@ -1,0 +1,11 @@
+id = "font-fondamento"
+name = "font-fondamento"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-fondamento"]
+
+[defaults]
+note = "Font cask; installs font files into the system font directory."

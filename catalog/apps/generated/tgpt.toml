@@ -1,0 +1,8 @@
+id = "tgpt"
+name = "tgpt"
+category = "productivity-chat"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tgpt"]

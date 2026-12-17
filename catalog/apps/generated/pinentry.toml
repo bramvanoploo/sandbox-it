@@ -1,0 +1,8 @@
+id = "pinentry"
+name = "pinentry"
+category = "desktop-utility"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["pinentry"]

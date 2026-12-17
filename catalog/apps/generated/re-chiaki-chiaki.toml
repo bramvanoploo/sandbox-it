@@ -1,0 +1,8 @@
+id = "re-chiaki-chiaki"
+name = "Chiaki"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["re.chiaki.Chiaki"]

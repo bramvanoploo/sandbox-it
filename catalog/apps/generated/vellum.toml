@@ -1,0 +1,11 @@
+id = "vellum"
+name = "vellum"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vellum"]
+
+[defaults]
+note = "Ebook authoring/creation app"

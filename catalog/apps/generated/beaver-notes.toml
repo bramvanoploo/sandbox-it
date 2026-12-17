@@ -1,0 +1,8 @@
+id = "beaver-notes"
+name = "beaver-notes"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["beaver-notes"]

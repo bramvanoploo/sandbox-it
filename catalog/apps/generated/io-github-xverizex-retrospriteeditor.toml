@@ -1,0 +1,11 @@
+id = "io-github-xverizex-retrospriteeditor"
+name = "Retro Sprite"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.xverizex.RetroSpriteEditor"]
+
+[defaults]
+note = "Pixel-art sprite editor for retro consoles"

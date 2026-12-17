@@ -1,0 +1,11 @@
+id = "io-github-v81d-wattage"
+name = "Wattage"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.v81d.Wattage"]
+
+[defaults]
+note = "Monitors power/battery devices."

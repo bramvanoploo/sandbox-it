@@ -1,0 +1,11 @@
+id = "onioncat"
+name = "onioncat"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["onioncat"]
+
+[defaults]
+note = "VPN/TUN daemon for Tor or I2P"

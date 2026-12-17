@@ -1,0 +1,11 @@
+id = "tabulate"
+name = "tabulate"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tabulate"]
+
+[defaults]
+note = "C++ table formatting library"

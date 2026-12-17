@@ -1,0 +1,11 @@
+id = "xyz-rust4diva-rust4diva"
+name = "Rust4Diva"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["xyz.rust4diva.Rust4Diva"]
+
+[defaults]
+note = "Mod manager for Project Diva Mega Mix+; needs write access to game/mod folders."

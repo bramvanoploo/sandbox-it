@@ -1,0 +1,12 @@
+id = "polynote"
+name = "polynote"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["polynote"]
+
+[defaults]
+extra_allowed_domains = ["localhost"]
+note = "Web notebook UI served on port 8888"

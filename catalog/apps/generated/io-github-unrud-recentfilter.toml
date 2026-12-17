@@ -1,0 +1,8 @@
+id = "io-github-unrud-recentfilter"
+name = "Recent Filter"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.unrud.RecentFilter"]

@@ -1,0 +1,8 @@
+id = "enter-tex"
+name = "enter-tex"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["enter-tex"]

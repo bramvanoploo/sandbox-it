@@ -1,0 +1,11 @@
+id = "tmux-xpanes"
+name = "tmux-xpanes"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["tmux-xpanes"]
+
+[defaults]
+note = "Splits terminal into panes via tmux."

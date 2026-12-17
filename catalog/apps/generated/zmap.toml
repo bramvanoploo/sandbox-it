@@ -1,0 +1,8 @@
+id = "zmap"
+name = "zmap"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zmap"]

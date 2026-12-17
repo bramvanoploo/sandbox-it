@@ -1,0 +1,11 @@
+id = "miniconda"
+name = "miniconda"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["miniconda"]
+
+[defaults]
+note = "Installs conda environment manager; writes to user home."

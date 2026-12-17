@@ -1,0 +1,11 @@
+id = "de-danielnoethen-butt"
+name = "butt"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.danielnoethen.butt"]
+
+[defaults]
+note = "Icecast/Shoutcast streaming client"

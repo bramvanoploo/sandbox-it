@@ -1,0 +1,11 @@
+id = "qlmarkdown"
+name = "qlmarkdown"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qlmarkdown"]
+
+[defaults]
+note = "Quick Look generator plugin for Markdown"

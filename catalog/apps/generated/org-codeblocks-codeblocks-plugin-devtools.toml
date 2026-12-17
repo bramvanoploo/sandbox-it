@@ -1,0 +1,8 @@
+id = "org-codeblocks-codeblocks-plugin-devtools"
+name = "DevTools"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.codeblocks.codeblocks.Plugin.devtools"]

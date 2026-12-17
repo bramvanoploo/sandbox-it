@@ -1,0 +1,11 @@
+id = "baguette"
+name = "baguette"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["baguette"]
+
+[defaults]
+note = "Headless iOS simulator control; needs simulator runtime present"

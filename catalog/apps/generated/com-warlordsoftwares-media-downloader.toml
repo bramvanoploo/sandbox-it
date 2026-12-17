@@ -1,0 +1,12 @@
+id = "com-warlordsoftwares-media-downloader"
+name = "Media Downloader"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.warlordsoftwares.media-downloader"]
+
+[defaults]
+extra_allowed_domains = ["youtube.com", "ytimg.com"]
+note = "GUI YouTube video downloader; needs outbound HTTPS."

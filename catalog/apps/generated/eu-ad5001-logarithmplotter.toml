@@ -1,0 +1,8 @@
+id = "eu-ad5001-logarithmplotter"
+name = "LogarithmPlotter"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["eu.ad5001.LogarithmPlotter"]

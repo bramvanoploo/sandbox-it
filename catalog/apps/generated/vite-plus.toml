@@ -1,0 +1,8 @@
+id = "vite-plus"
+name = "vite-plus"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vite-plus"]

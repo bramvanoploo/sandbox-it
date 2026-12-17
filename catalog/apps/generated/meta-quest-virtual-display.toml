@@ -1,0 +1,11 @@
+id = "meta-quest-virtual-display"
+name = "meta-quest-virtual-display"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["meta-quest-virtual-display"]
+
+[defaults]
+note = "Virtual display companion for Meta Quest"

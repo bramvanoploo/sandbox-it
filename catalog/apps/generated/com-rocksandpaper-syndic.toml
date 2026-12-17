@@ -1,0 +1,11 @@
+id = "com-rocksandpaper-syndic"
+name = "Syndic"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.rocksandpaper.syndic"]
+
+[defaults]
+note = "RSS/feed reader; needs network access."

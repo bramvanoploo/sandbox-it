@@ -1,0 +1,12 @@
+id = "newsboat"
+name = "newsboat"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["newsboat"]
+
+[defaults]
+extra_allow_write = ["~/.config/newsboat"]
+note = "Terminal RSS reader; config and cache in ~/.config/newsboat"

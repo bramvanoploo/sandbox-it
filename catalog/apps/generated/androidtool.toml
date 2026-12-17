@@ -1,0 +1,11 @@
+id = "androidtool"
+name = "androidtool"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["androidtool"]
+
+[defaults]
+note = "Screen recording and app install helper for iOS/Android devices"

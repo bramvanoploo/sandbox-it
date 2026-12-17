@@ -1,0 +1,8 @@
+id = "prezi-video"
+name = "prezi-video"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["prezi-video"]

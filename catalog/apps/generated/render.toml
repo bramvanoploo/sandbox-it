@@ -1,0 +1,12 @@
+id = "render"
+name = "render"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["render"]
+
+[defaults]
+extra_allowed_domains = ["api.render.com"]
+note = "Needs Render API access and auth token."

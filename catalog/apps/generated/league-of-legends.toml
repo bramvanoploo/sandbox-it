@@ -1,0 +1,11 @@
+id = "league-of-legends"
+name = "league-of-legends"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["league-of-legends"]
+
+[defaults]
+note = "Game; needs network and GPU access"

@@ -1,0 +1,11 @@
+id = "forbidden"
+name = "forbidden"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["forbidden"]
+
+[defaults]
+note = "HTTP 4xx bypass utility."

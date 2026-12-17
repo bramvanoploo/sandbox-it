@@ -1,0 +1,11 @@
+id = "wput"
+name = "wput"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wput"]
+
+[defaults]
+note = "FTP upload client; needs outbound network."

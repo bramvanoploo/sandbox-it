@@ -1,0 +1,11 @@
+id = "com-tradingview-tradingview"
+name = "TradingView"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.tradingview.tradingview"]
+
+[defaults]
+extra_allowed_domains = ["tradingview.com"]

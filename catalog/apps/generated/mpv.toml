@@ -1,0 +1,8 @@
+id = "mpv"
+name = "mpv"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mpv"]

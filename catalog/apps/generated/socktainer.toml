@@ -1,0 +1,12 @@
+id = "socktainer"
+name = "socktainer"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["socktainer"]
+
+[defaults]
+note = "REST API daemon; clients talk over local socket"
+extra_allow_write = ["/var/run"]

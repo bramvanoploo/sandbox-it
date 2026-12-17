@@ -1,0 +1,8 @@
+id = "com-github-neithern-g4music"
+name = "Gapless"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.neithern.g4music"]

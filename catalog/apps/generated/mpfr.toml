@@ -1,0 +1,11 @@
+id = "mpfr"
+name = "mpfr"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mpfr"]
+
+[defaults]
+note = "Library only; no standalone executable."

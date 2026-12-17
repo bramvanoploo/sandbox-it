@@ -1,0 +1,11 @@
+id = "celero"
+name = "celero"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["celero"]
+
+[defaults]
+note = "C++ benchmarking library/framework."

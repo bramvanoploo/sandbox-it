@@ -1,0 +1,8 @@
+id = "zeplin"
+name = "zeplin"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["zeplin"]

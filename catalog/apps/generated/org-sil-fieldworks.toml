@@ -1,0 +1,11 @@
+id = "org-sil-fieldworks"
+name = "FieldWorks Language Explorer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.sil.FieldWorks"]
+
+[defaults]
+note = "Language/cultural data management; needs write access to project data dir"

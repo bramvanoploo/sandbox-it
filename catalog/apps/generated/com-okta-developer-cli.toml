@@ -1,0 +1,8 @@
+id = "com-okta-developer-cli"
+name = "Okta CLI"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.okta.developer.CLI"]

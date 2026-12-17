@@ -1,0 +1,11 @@
+id = "libnice"
+name = "libnice"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libnice"]
+
+[defaults]
+note = "GLib ICE library, no standalone UI"

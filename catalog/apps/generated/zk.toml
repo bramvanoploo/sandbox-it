@@ -1,0 +1,12 @@
+id = "zk"
+name = "zk"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zk"]
+
+[defaults]
+note = "Plain-text notes; store in ~/notes"
+extra_allow_write = ["~/notes"]

@@ -1,0 +1,8 @@
+id = "8bitdo-firmware-updater"
+name = "8bitdo-firmware-updater"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["8bitdo-firmware-updater"]

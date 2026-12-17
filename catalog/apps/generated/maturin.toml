@@ -1,0 +1,11 @@
+id = "maturin"
+name = "maturin"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["maturin"]
+
+[defaults]
+note = "Builds/publishes Rust crates as Python packages; needs Rust toolchain."

@@ -1,0 +1,11 @@
+id = "boost-1-85"
+name = "boost@1.85"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["boost@1.85"]
+
+[defaults]
+note = "Versioned Boost C++ library collection; build dependency"

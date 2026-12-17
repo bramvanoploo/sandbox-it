@@ -1,0 +1,11 @@
+id = "ink-scribl-scribl"
+name = "Scribl"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ink.scribl.Scribl"]
+
+[defaults]
+extra_allow_write = ["~/.var/app/ink.scribl.scribl"]

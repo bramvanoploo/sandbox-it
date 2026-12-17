@@ -1,0 +1,12 @@
+id = "io-dbeaver-dbeavercommunity-client-pgsql"
+name = "PostgreSQL Client"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.dbeaver.DBeaverCommunity.Client.pgsql"]
+
+[defaults]
+extra_allowed_domains = ["*.postgresql.org", "localhost", "127.0.0.1"]
+note = "DBeaver PostgreSQL client"

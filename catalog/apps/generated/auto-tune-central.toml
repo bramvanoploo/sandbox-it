@@ -1,0 +1,8 @@
+id = "auto-tune-central"
+name = "auto-tune-central"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["auto-tune-central"]

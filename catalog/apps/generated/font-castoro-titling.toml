@@ -1,0 +1,8 @@
+id = "font-castoro-titling"
+name = "font-castoro-titling"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-castoro-titling"]

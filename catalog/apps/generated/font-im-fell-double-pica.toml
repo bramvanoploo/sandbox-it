@@ -1,0 +1,12 @@
+id = "font-im-fell-double-pica"
+name = "font-im-fell-double-pica"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-im-fell-double-pica"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs font files only, no executable."

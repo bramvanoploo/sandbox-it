@@ -1,0 +1,11 @@
+id = "tesseract-lang"
+name = "tesseract-lang"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tesseract-lang"]
+
+[defaults]
+note = "Language data pack for Tesseract; no standalone executable."

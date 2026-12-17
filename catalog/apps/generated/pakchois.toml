@@ -1,0 +1,11 @@
+id = "pakchois"
+name = "pakchois"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pakchois"]
+
+[defaults]
+note = "Library only; no interactive entry point"

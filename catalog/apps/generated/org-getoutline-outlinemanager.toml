@@ -1,0 +1,11 @@
+id = "org-getoutline-outlinemanager"
+name = "Outline Manager"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.getoutline.OutlineManager"]
+
+[defaults]
+note = "GUI manager for Outline VPN servers"

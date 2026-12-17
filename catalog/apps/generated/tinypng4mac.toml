@@ -1,0 +1,11 @@
+id = "tinypng4mac"
+name = "tinypng4mac"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tinypng4mac"]
+
+[defaults]
+extra_allowed_domains = ["api.tinypng.com"]

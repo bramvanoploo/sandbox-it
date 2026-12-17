@@ -1,0 +1,8 @@
+id = "daedalus-mainnet"
+name = "daedalus-mainnet"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["daedalus-mainnet"]

@@ -1,0 +1,11 @@
+id = "font-brass-mono"
+name = "font-brass-mono"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-brass-mono"]
+
+[defaults]
+note = "Font cask; typeface files only, no executable"

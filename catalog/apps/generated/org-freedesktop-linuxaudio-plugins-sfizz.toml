@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-plugins-sfizz"
+name = "sfizz"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.sfizz"]
+
+[defaults]
+note = "Sample-based synth LV2/VST3 plugin; loaded by a DAW host"

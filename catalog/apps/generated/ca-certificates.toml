@@ -1,0 +1,11 @@
+id = "ca-certificates"
+name = "ca-certificates"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ca-certificates"]
+
+[defaults]
+note = "CA certificate bundle used by TLS clients"

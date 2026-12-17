@@ -1,0 +1,8 @@
+id = "vieb"
+name = "vieb"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vieb"]

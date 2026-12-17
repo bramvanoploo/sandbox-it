@@ -1,0 +1,8 @@
+id = "blocs"
+name = "blocs"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["blocs"]

@@ -1,0 +1,11 @@
+id = "webp-pixbuf-loader"
+name = "webp-pixbuf-loader"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["webp-pixbuf-loader"]
+
+[defaults]
+note = "GdkPixbuf loader plugin; no standalone binary"

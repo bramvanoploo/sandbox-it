@@ -1,0 +1,11 @@
+id = "lcs"
+name = "lcs"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["lcs"]
+
+[defaults]
+note = "Console game, no network needed"

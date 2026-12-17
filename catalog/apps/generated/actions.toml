@@ -1,0 +1,11 @@
+id = "actions"
+name = "actions"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["actions"]
+
+[defaults]
+note = "No summary provided; classified as CLI by name"

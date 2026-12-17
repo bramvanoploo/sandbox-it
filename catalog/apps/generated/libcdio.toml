@@ -1,0 +1,11 @@
+id = "libcdio"
+name = "libcdio"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libcdio"]
+
+[defaults]
+note = "CD library plus iso-read/iso-info/iso-query CLI tools"

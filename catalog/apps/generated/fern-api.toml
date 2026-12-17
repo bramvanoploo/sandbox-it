@@ -1,0 +1,11 @@
+id = "fern-api"
+name = "fern-api"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fern-api"]
+
+[defaults]
+note = "Fern SDK/docs generator CLI."

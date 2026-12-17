@@ -1,0 +1,12 @@
+id = "cargo-mutants"
+name = "cargo-mutants"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cargo-mutants"]
+
+[defaults]
+extra_allow_write = ["~/.cargo"]
+note = "Runs test suites against mutated sources."

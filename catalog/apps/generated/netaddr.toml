@@ -1,0 +1,11 @@
+id = "netaddr"
+name = "netaddr"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["netaddr"]
+
+[defaults]
+note = "Python library; no standalone binary"

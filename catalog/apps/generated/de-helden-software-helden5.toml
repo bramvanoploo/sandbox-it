@@ -1,0 +1,8 @@
+id = "de-helden-software-helden5"
+name = "Helden-Software"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.helden_software.helden5"]

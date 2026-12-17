@@ -1,0 +1,11 @@
+id = "ku"
+name = "ku"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["ku"]
+
+[defaults]
+note = "Keyboard-driven Kubernetes TUI."

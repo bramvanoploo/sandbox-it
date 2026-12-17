@@ -1,0 +1,8 @@
+id = "macdown-3000"
+name = "macdown-3000"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["macdown-3000"]

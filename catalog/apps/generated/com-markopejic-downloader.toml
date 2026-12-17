@@ -1,0 +1,11 @@
+id = "com-markopejic-downloader"
+name = "Media Downloader"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.markopejic.downloader"]
+
+[defaults]
+note = "GUI front-end for yt-dlp; downloads media from many sites."

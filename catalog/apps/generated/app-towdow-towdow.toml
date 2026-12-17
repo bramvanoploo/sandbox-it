@@ -1,0 +1,8 @@
+id = "app-towdow-towdow"
+name = "TowDow"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.towdow.TowDow"]

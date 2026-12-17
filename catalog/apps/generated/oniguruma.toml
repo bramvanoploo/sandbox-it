@@ -1,0 +1,11 @@
+id = "oniguruma"
+name = "oniguruma"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["oniguruma"]
+
+[defaults]
+note = "Regex library, not a standalone app"

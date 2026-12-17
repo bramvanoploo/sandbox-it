@@ -1,0 +1,8 @@
+id = "safari-technology-preview"
+name = "safari-technology-preview"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["safari-technology-preview"]

@@ -1,0 +1,11 @@
+id = "com-alientrap-nexuiz-classic"
+name = "Nexuiz Classic"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.alientrap.nexuiz-classic"]
+
+[defaults]
+note = "Arena FPS game"

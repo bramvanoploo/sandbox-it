@@ -1,0 +1,13 @@
+id = "font-scheherazade"
+name = "font-scheherazade"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-scheherazade"]
+
+[defaults]
+working_dir = "~/Library/Fonts"
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font files only, no executable"

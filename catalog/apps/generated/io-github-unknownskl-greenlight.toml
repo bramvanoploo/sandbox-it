@@ -1,0 +1,11 @@
+id = "io-github-unknownskl-greenlight"
+name = "Greenlight"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.unknownskl.greenlight"]
+
+[defaults]
+note = "xCloud/Xbox game streaming client"

@@ -1,0 +1,12 @@
+id = "eiffelstudio"
+name = "eiffelstudio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["eiffelstudio"]
+
+[defaults]
+working_dir = "/opt/eiffelstudio"
+note = "Eiffel IDE; needs write access to project dirs"

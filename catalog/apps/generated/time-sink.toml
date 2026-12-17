@@ -1,0 +1,8 @@
+id = "time-sink"
+name = "time-sink"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["time-sink"]

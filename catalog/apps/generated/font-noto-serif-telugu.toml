@@ -1,0 +1,11 @@
+id = "font-noto-serif-telugu"
+name = "font-noto-serif-telugu"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-serif-telugu"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable"

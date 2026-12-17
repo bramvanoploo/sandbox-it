@@ -1,0 +1,11 @@
+id = "nanorc"
+name = "nanorc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nanorc"]
+
+[defaults]
+note = "Syntax highlighting files for the nano editor; data only"

@@ -1,0 +1,8 @@
+id = "org-pairinteraction-pairinteraction"
+name = "pairinteraction"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.pairinteraction.Pairinteraction"]

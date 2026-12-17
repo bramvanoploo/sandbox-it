@@ -1,0 +1,8 @@
+id = "cotypist"
+name = "cotypist"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cotypist"]

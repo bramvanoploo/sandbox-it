@@ -1,0 +1,8 @@
+id = "sponge"
+name = "sponge"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sponge"]

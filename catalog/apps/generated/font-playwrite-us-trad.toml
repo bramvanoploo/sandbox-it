@@ -1,0 +1,11 @@
+id = "font-playwrite-us-trad"
+name = "font-playwrite-us-trad"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-us-trad"]
+
+[defaults]
+note = "Font files only; no runnable executable."

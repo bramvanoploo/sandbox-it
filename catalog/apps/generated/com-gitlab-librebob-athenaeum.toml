@@ -1,0 +1,11 @@
+id = "com-gitlab-librebob-athenaeum"
+name = "Athenaeum"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.gitlab.librebob.Athenaeum"]
+
+[defaults]
+note = "Game library manager"

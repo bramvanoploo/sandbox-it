@@ -1,0 +1,8 @@
+id = "cz-pervoj-valdo-gtk"
+name = "valdo-gtk"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["cz.pervoj.valdo-gtk"]

@@ -1,0 +1,11 @@
+id = "rtptools"
+name = "rtptools"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rtptools"]
+
+[defaults]
+note = "RTP capture/analysis command-line tools"

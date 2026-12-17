@@ -1,0 +1,11 @@
+id = "kty"
+name = "kty"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["kty"]
+
+[defaults]
+note = "Terminal UI for browsing Kubernetes resources."

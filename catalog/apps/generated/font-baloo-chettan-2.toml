@@ -1,0 +1,11 @@
+id = "font-baloo-chettan-2"
+name = "font-baloo-chettan-2"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-baloo-chettan-2"]
+
+[defaults]
+note = "Font package only; no executable"

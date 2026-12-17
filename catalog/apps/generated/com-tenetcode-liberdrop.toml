@@ -1,0 +1,8 @@
+id = "com-tenetcode-liberdrop"
+name = "LiberDrop"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.tenetcode.LiberDrop"]

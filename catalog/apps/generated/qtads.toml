@@ -1,0 +1,11 @@
+id = "qtads"
+name = "qtads"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qtads"]
+
+[defaults]
+note = "Qt-based TADS interactive fiction interpreter"

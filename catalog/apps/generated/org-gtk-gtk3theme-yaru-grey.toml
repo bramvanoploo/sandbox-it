@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-yaru-grey"
+name = "Yaru-Grey GTK theme"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Yaru-Grey"]
+
+[defaults]
+note = "GTK theme extension; no standalone executable"

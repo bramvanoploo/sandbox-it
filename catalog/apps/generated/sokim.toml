@@ -1,0 +1,11 @@
+id = "sokim"
+name = "sokim"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sokim"]
+
+[defaults]
+note = "Korean IME runs as a background input-method process"

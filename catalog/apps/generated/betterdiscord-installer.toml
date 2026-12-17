@@ -1,0 +1,11 @@
+id = "betterdiscord-installer"
+name = "betterdiscord-installer"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["betterdiscord-installer"]
+
+[defaults]
+note = "Patches Discord client with BetterDiscord mods"

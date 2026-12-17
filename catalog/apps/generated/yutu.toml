@@ -1,0 +1,12 @@
+id = "yutu"
+name = "yutu"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["yutu"]
+
+[defaults]
+extra_allowed_domains = ["youtube.com", "google.com"]
+note = "CLI/MCP agent automating YouTube workflows"

@@ -1,0 +1,11 @@
+id = "redka"
+name = "redka"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["redka"]
+
+[defaults]
+note = "Redis-compatible server backed by SQLite"

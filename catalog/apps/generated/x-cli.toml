@@ -1,0 +1,12 @@
+id = "x-cli"
+name = "x-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["x-cli"]
+
+[defaults]
+extra_allowed_domains = ["x.com", "api.x.com", "twitter.com", "api.twitter.com"]
+note = "Requires API credentials."

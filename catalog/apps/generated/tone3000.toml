@@ -1,0 +1,11 @@
+id = "tone3000"
+name = "tone3000"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tone3000"]
+
+[defaults]
+note = "Amp model plugin for Neural Amp Modeler"

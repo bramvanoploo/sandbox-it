@@ -1,0 +1,11 @@
+id = "pibar"
+name = "pibar"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pibar"]
+
+[defaults]
+note = "Menu bar GUI for managing Pi-hole instances"

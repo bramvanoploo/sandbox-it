@@ -1,0 +1,8 @@
+id = "com-openwebui-open-webui"
+name = "Open WebUI"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.openwebui.open-webui"]

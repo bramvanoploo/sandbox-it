@@ -1,0 +1,8 @@
+id = "markdownlint-cli2"
+name = "markdownlint-cli2"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["markdownlint-cli2"]

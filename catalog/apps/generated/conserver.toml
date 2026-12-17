@@ -1,0 +1,11 @@
+id = "conserver"
+name = "conserver"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["conserver"]
+
+[defaults]
+note = "Serial console sharing daemon"

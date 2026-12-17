@@ -1,0 +1,11 @@
+id = "io-github-mlm-games-free-the-bugs"
+name = "FreeTheBugs"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.mlm_games.free-the-bugs"]
+
+[defaults]
+note = "Short puzzle game"

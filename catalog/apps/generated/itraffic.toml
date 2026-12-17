@@ -1,0 +1,11 @@
+id = "itraffic"
+name = "itraffic"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["itraffic"]
+
+[defaults]
+note = "Menu bar network/process traffic monitor"

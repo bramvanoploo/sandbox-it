@@ -1,0 +1,8 @@
+id = "io-github-hafmed-water-hammer-simulation"
+name = "Water Hammer Simulation"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.hafmed.Water-Hammer-Simulation"]

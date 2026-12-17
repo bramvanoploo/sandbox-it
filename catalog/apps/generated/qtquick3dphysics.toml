@@ -1,0 +1,11 @@
+id = "qtquick3dphysics"
+name = "qtquick3dphysics"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qtquick3dphysics"]
+
+[defaults]
+note = "Qt QML module adding physics simulation to Qt Quick 3D."

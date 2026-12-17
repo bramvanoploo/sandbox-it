@@ -1,0 +1,11 @@
+id = "cpptoml"
+name = "cpptoml"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cpptoml"]
+
+[defaults]
+note = "Header-only TOML parsing library; no runnable binary"

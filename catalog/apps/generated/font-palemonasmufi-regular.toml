@@ -1,0 +1,11 @@
+id = "font-palemonasmufi-regular"
+name = "font-palemonasmufi-regular"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-palemonasmufi-regular"]
+
+[defaults]
+note = "Font files installed to the system font directory"

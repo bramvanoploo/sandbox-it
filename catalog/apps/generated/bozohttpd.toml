@@ -1,0 +1,11 @@
+id = "bozohttpd"
+name = "bozohttpd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bozohttpd"]
+
+[defaults]
+note = "Runs as HTTP daemon; needs write access to served docroot"

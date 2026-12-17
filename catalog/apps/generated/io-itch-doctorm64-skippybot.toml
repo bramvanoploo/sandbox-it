@@ -1,0 +1,11 @@
+id = "io-itch-doctorm64-skippybot"
+name = "Skippy The Bot"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.itch.doctorm64.skippybot"]
+
+[defaults]
+note = "Game, not a productivity tool"

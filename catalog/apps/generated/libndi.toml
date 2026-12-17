@@ -1,0 +1,11 @@
+id = "libndi"
+name = "libndi"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libndi"]
+
+[defaults]
+note = "NDI SDK library; no GUI, headers/shared libs only"

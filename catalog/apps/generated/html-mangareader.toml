@@ -1,0 +1,8 @@
+id = "html-mangareader"
+name = "html-mangareader"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["html-mangareader"]

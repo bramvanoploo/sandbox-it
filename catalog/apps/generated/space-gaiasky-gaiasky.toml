@@ -1,0 +1,8 @@
+id = "space-gaiasky-gaiasky"
+name = "Gaia Sky"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["space.gaiasky.GaiaSky"]

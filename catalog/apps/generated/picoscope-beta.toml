@@ -1,0 +1,11 @@
+id = "picoscope-beta"
+name = "picoscope@beta"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["picoscope@beta"]
+
+[defaults]
+note = "Beta channel of PicoScope software"

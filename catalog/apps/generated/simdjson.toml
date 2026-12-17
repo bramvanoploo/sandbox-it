@@ -1,0 +1,11 @@
+id = "simdjson"
+name = "simdjson"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["simdjson"]
+
+[defaults]
+note = "C++ JSON parsing library; no interactive binary."

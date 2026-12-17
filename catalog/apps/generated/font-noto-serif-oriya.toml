@@ -1,0 +1,11 @@
+id = "font-noto-serif-oriya"
+name = "font-noto-serif-oriya"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-serif-oriya"]
+
+[defaults]
+note = "Font package; no executable, installs typeface files"

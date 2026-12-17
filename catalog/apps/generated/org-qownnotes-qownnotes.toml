@@ -1,0 +1,8 @@
+id = "org-qownnotes-qownnotes"
+name = "QOwnNotes"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.qownnotes.QOwnNotes"]

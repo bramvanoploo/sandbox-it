@@ -1,0 +1,11 @@
+id = "transmit"
+name = "transmit"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["transmit"]
+
+[defaults]
+note = "File transfer GUI"

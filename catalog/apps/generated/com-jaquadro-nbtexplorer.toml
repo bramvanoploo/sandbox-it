@@ -1,0 +1,11 @@
+id = "com-jaquadro-nbtexplorer"
+name = "NBTExplorer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.jaquadro.NBTExplorer"]
+
+[defaults]
+note = "Graphical editor for Minecraft NBT files"

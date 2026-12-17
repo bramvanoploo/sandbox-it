@@ -1,0 +1,11 @@
+id = "io-sourceforge-chart-geany-chart-geany"
+name = "Chart Geany"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.sourceforge.chart_geany.chart-geany"]
+
+[defaults]
+note = "Market charting and portfolio manager"

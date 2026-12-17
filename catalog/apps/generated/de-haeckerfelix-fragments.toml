@@ -1,0 +1,12 @@
+id = "de-haeckerfelix-fragments"
+name = "Fragments"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.haeckerfelix.Fragments"]
+
+[defaults]
+note = "GTK torrent download manager"
+extra_allow_write = ["~/Downloads"]

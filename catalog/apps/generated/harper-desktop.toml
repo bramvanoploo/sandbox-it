@@ -1,0 +1,8 @@
+id = "harper-desktop"
+name = "harper-desktop"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["harper-desktop"]

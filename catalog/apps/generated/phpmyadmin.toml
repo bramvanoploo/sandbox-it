@@ -1,0 +1,12 @@
+id = "phpmyadmin"
+name = "phpmyadmin"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["phpmyadmin"]
+
+[defaults]
+note = "PHP web app for MySQL/MariaDB, accessed via browser"
+extra_allowed_domains = ["localhost", "127.0.0.1"]

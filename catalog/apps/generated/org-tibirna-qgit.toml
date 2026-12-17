@@ -1,0 +1,11 @@
+id = "org-tibirna-qgit"
+name = "QGit"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.tibirna.qgit"]
+
+[defaults]
+note = "Git repository GUI viewer"

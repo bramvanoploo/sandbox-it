@@ -1,0 +1,11 @@
+id = "imaging-edge"
+name = "imaging-edge"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["imaging-edge"]
+
+[defaults]
+note = "RAW browsing/development; tethering uses USB."

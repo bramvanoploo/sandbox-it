@@ -1,0 +1,8 @@
+id = "vapor-app"
+name = "vapor-app"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vapor-app"]

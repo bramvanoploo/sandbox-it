@@ -1,0 +1,11 @@
+id = "python-packaging"
+name = "python-packaging"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["python-packaging"]
+
+[defaults]
+note = "Utility library for version/spec handling."

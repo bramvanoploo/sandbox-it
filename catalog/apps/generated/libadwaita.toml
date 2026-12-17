@@ -1,0 +1,11 @@
+id = "libadwaita"
+name = "libadwaita"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libadwaita"]
+
+[defaults]
+note = "Shared GNOME library; no standalone app."

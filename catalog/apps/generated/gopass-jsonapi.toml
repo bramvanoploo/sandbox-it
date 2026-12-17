@@ -1,0 +1,11 @@
+id = "gopass-jsonapi"
+name = "gopass-jsonapi"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gopass-jsonapi"]
+
+[defaults]
+note = "Local JSON API bridge between browser extension and gopass"

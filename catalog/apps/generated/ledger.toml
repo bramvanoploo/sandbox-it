@@ -1,0 +1,8 @@
+id = "ledger"
+name = "ledger"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ledger"]

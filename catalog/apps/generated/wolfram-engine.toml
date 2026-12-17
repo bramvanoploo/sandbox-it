@@ -1,0 +1,8 @@
+id = "wolfram-engine"
+name = "wolfram-engine"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wolfram-engine"]

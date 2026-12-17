@@ -1,0 +1,12 @@
+id = "com-airtame-client"
+name = "Airtame"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.airtame.Client"]
+
+[defaults]
+extra_allowed_domains = ["airtame.com", "*.airtame.com"]
+note = "Screen sharing client"

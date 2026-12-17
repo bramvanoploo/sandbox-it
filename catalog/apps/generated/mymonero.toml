@@ -1,0 +1,11 @@
+id = "mymonero"
+name = "mymonero"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mymonero"]
+
+[defaults]
+note = "Monero wallet; handle keys securely"

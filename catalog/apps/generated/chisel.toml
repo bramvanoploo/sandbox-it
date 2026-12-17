@@ -1,0 +1,11 @@
+id = "chisel"
+name = "chisel"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["chisel"]
+
+[defaults]
+note = "LLDB command extensions for iOS debugging"

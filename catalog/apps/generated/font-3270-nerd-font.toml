@@ -1,0 +1,11 @@
+id = "font-3270-nerd-font"
+name = "font-3270-nerd-font"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-3270-nerd-font"]
+
+[defaults]
+note = "Nerd Font patched font package; no executable"

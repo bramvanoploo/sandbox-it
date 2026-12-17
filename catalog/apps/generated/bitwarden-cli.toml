@@ -1,0 +1,12 @@
+id = "bitwarden-cli"
+name = "bitwarden-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bitwarden-cli"]
+
+[defaults]
+extra_allow_write = ["~/.config/Bitwarden CLI"]
+note = "Stores encrypted vault locally; sync requires network."

@@ -1,0 +1,11 @@
+id = "yalantinglibs"
+name = "yalantinglibs"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["yalantinglibs"]
+
+[defaults]
+note = "C++ header library collection, no executable"

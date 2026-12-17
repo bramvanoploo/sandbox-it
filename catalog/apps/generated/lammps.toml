@@ -1,0 +1,12 @@
+id = "lammps"
+name = "lammps"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lammps"]
+
+[defaults]
+note = "Molecular dynamics simulator; batch CLI runs"
+extra_allow_write = ["./output"]

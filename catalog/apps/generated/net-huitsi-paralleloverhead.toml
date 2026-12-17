@@ -1,0 +1,11 @@
+id = "net-huitsi-paralleloverhead"
+name = "Parallel Overhead"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.huitsi.ParallelOverhead"]
+
+[defaults]
+note = "Endless runner game"

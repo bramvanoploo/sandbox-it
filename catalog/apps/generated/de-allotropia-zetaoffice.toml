@@ -1,0 +1,11 @@
+id = "de-allotropia-zetaoffice"
+name = "ZetaOffice"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.allotropia.ZetaOffice"]
+
+[defaults]
+note = "Office suite: word processor, spreadsheet, presentation"

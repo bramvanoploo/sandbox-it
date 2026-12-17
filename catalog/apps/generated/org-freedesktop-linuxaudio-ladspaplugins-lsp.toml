@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-ladspaplugins-lsp"
+name = "LSP"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.LadspaPlugins.LSP"]
+
+[defaults]
+note = "LADSPA plugin bundle; loaded by hosts, not a standalone app."

@@ -1,0 +1,11 @@
+id = "font-sonsie-one"
+name = "font-sonsie-one"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-sonsie-one"]
+
+[defaults]
+note = "Font files installed to system font directory"

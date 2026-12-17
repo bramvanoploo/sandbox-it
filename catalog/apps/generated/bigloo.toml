@@ -1,0 +1,8 @@
+id = "bigloo"
+name = "bigloo"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bigloo"]

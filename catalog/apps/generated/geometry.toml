@@ -1,0 +1,11 @@
+id = "geometry"
+name = "geometry"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["geometry"]
+
+[defaults]
+note = "zsh prompt theme loaded by the shell, not a standalone program."

@@ -1,0 +1,11 @@
+id = "font-mona-sans"
+name = "font-mona-sans"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-mona-sans"]
+
+[defaults]
+note = "Font cask: installs typeface files into the user font directory; no executable or GUI."

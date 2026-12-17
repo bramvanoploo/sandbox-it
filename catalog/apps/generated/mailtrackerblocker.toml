@@ -1,0 +1,11 @@
+id = "mailtrackerblocker"
+name = "mailtrackerblocker"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mailtrackerblocker"]
+
+[defaults]
+note = "Apple Mail plugin blocking tracking pixels"

@@ -1,0 +1,8 @@
+id = "plantuml"
+name = "plantuml"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["plantuml"]

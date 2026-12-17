@@ -1,0 +1,11 @@
+id = "dehelper"
+name = "dehelper"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dehelper"]
+
+[defaults]
+note = "Chinese-German dictionary lookup"

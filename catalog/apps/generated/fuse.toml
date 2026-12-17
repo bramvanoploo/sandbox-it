@@ -1,0 +1,8 @@
+id = "fuse"
+name = "fuse"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["fuse"]

@@ -1,0 +1,8 @@
+id = "bb-cli"
+name = "bb-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bb-cli"]

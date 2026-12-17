@@ -1,0 +1,11 @@
+id = "font-langdon"
+name = "font-langdon"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-langdon"]
+
+[defaults]
+note = "Font cask; installs display typeface files, no runtime process."

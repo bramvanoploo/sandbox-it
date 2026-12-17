@@ -1,0 +1,8 @@
+id = "vrc-get"
+name = "vrc-get"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vrc-get"]

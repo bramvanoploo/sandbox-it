@@ -1,0 +1,11 @@
+id = "zeek"
+name = "zeek"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zeek"]
+
+[defaults]
+note = "Requires raw packet capture privileges"

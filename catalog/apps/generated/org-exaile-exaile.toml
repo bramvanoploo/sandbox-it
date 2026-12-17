@@ -1,0 +1,11 @@
+id = "org-exaile-exaile"
+name = "Exaile"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.exaile.Exaile"]
+
+[defaults]
+note = "Audio library player/manager"

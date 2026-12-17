@@ -1,0 +1,11 @@
+id = "org-gitfourchette-gitfourchette"
+name = "GitFourchette"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gitfourchette.gitfourchette"]
+
+[defaults]
+note = "Git repository GUI client."

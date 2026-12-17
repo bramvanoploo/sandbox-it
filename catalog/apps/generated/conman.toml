@@ -1,0 +1,11 @@
+id = "conman"
+name = "conman"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["conman"]
+
+[defaults]
+note = "Serial console daemon; needs serial device access"

@@ -1,0 +1,8 @@
+id = "org-freeciv-sdl2"
+name = "Freeciv SDL2 client"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freeciv.sdl2"]

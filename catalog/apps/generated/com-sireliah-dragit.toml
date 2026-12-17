@@ -1,0 +1,11 @@
+id = "com-sireliah-dragit"
+name = "Dragit"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.sireliah.Dragit"]
+
+[defaults]
+note = "Local-network file sharing; needs LAN multicast/peer access"

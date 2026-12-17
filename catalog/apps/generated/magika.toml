@@ -1,0 +1,11 @@
+id = "magika"
+name = "magika"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["magika"]
+
+[defaults]
+note = "Bundles ML model; needs write access to cache dir for model download"

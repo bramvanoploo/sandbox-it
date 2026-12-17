@@ -1,0 +1,11 @@
+id = "toxiproxy"
+name = "toxiproxy"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["toxiproxy"]
+
+[defaults]
+note = "Runs as a TCP proxy daemon; needs write access to its config/log dir."

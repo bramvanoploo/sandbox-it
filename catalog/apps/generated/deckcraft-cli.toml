@@ -1,0 +1,11 @@
+id = "deckcraft-cli"
+name = "deckcraft-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["deckcraft-cli"]
+
+[defaults]
+note = "Headless CLI; also exposes MCP server interface"

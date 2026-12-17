@@ -1,0 +1,11 @@
+id = "bunch"
+name = "bunch"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bunch"]
+
+[defaults]
+note = "Folder-based automation launcher"

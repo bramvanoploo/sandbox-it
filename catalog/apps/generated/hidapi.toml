@@ -1,0 +1,11 @@
+id = "hidapi"
+name = "hidapi"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hidapi"]
+
+[defaults]
+note = "Shared library for USB/Bluetooth HID; no executables"

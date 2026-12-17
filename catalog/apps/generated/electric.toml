@@ -1,0 +1,11 @@
+id = "electric"
+name = "electric"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["electric"]
+
+[defaults]
+note = "Postgres real-time sync service"

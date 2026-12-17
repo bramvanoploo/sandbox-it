@@ -1,0 +1,11 @@
+id = "com-fribbledom-telephant"
+name = "telephant"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.fribbledom.telephant"]
+
+[defaults]
+note = "Mastodon client; connects to user-chosen instance"

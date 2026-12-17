@@ -1,0 +1,12 @@
+id = "cjdns"
+name = "cjdns"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cjdns"]
+
+[defaults]
+note = "Runs as a routing daemon"
+extra_allow_write = ["/etc/cjdns"]

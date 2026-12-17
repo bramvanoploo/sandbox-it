@@ -1,0 +1,11 @@
+id = "cayley"
+name = "cayley"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cayley"]
+
+[defaults]
+note = "Graph database server; runs on local HTTP/Gremlin port"

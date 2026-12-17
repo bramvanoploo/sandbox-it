@@ -1,0 +1,8 @@
+id = "fl-studio"
+name = "fl-studio"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["fl-studio"]

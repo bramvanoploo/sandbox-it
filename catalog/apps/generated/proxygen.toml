@@ -1,0 +1,11 @@
+id = "proxygen"
+name = "proxygen"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["proxygen"]
+
+[defaults]
+note = "C++ HTTP library collection; no standalone GUI"

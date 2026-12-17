@@ -1,0 +1,11 @@
+id = "font-times-new-roman"
+name = "font-times-new-roman"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-times-new-roman"]
+
+[defaults]
+note = "Font-only cask; no executable, installs typeface files"

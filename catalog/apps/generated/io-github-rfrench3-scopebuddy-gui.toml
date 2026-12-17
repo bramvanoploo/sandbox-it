@@ -1,0 +1,11 @@
+id = "io-github-rfrench3-scopebuddy-gui"
+name = "Scopebuddy GUI"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.rfrench3.scopebuddy-gui"]
+
+[defaults]
+note = "GUI config helper for Gamescope/compositor settings"

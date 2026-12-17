@@ -1,0 +1,11 @@
+id = "libconfig"
+name = "libconfig"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libconfig"]
+
+[defaults]
+note = "Configuration file processing library"

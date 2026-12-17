@@ -1,0 +1,11 @@
+id = "notion-enhanced"
+name = "notion-enhanced"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["notion-enhanced"]
+
+[defaults]
+note = "Patches/customises the Notion desktop app"

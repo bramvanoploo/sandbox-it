@@ -1,0 +1,11 @@
+id = "uvw"
+name = "uvw"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["uvw"]
+
+[defaults]
+note = "Header-only C++ library; no standalone binary"

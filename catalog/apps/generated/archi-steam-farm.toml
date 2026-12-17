@@ -1,0 +1,11 @@
+id = "archi-steam-farm"
+name = "archi-steam-farm"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["archi-steam-farm"]
+
+[defaults]
+note = "Idles Steam cards across multiple accounts"

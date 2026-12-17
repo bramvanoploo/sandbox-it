@@ -1,0 +1,8 @@
+id = "lexido"
+name = "lexido"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lexido"]

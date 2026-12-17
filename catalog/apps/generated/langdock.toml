@@ -1,0 +1,11 @@
+id = "langdock"
+name = "langdock"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["langdock"]
+
+[defaults]
+note = "AI assistant platform"

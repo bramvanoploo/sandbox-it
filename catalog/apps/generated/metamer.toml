@@ -1,0 +1,11 @@
+id = "metamer"
+name = "metamer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["metamer"]
+
+[defaults]
+note = "Spotlight extended attribute metadata editor"

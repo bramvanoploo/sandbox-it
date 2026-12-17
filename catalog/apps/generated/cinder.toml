@@ -1,0 +1,11 @@
+id = "cinder"
+name = "cinder"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cinder"]
+
+[defaults]
+note = "C++ creative coding library; ships CLT command-line tools"

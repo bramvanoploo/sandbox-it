@@ -1,0 +1,11 @@
+id = "libdicom"
+name = "libdicom"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libdicom"]
+
+[defaults]
+note = "DICOM WSI read library; no GUI"

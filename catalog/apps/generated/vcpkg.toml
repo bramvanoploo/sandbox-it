@@ -1,0 +1,14 @@
+id = "vcpkg"
+name = "vcpkg"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vcpkg"]
+
+[defaults]
+working_dir = "/tmp/vcpkg"
+extra_allow_write = ["/tmp/vcpkg"]
+extra_allowed_domains = ["github.com", "raw.githubusercontent.com", "azurlane.azureedge.net"]
+note = "Downloads and builds C++ dependencies; needs network and a writable cache dir."

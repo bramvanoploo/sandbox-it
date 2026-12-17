@@ -1,0 +1,11 @@
+id = "net-xmind-xmind"
+name = "Xmind (2026)"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.xmind.XMind"]
+
+[defaults]
+note = "Mind mapping / brainstorming"

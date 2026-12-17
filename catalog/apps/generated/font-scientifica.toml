@@ -1,0 +1,12 @@
+id = "font-scientifica"
+name = "font-scientifica"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-scientifica"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; bitmap terminal typeface."

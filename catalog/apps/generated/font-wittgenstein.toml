@@ -1,0 +1,11 @@
+id = "font-wittgenstein"
+name = "font-wittgenstein"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-wittgenstein"]
+
+[defaults]
+note = "Font cask; variable-weight serif typeface files only."

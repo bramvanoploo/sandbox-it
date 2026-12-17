@@ -1,0 +1,8 @@
+id = "libreadline-java"
+name = "libreadline-java"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libreadline-java"]

@@ -1,0 +1,11 @@
+id = "parallel"
+name = "parallel"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["parallel"]
+
+[defaults]
+note = "Wraps arbitrary shell commands; sandbox child processes"

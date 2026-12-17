@@ -1,0 +1,8 @@
+id = "font-iosevka-ss13"
+name = "font-iosevka-ss13"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-iosevka-ss13"]

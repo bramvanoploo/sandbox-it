@@ -1,0 +1,8 @@
+id = "io-github-gopher64-gopher64"
+name = "Gopher64"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.gopher64.gopher64"]

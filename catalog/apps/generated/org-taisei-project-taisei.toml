@@ -1,0 +1,8 @@
+id = "org-taisei-project-taisei"
+name = "Taisei Project"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.taisei_project.Taisei"]

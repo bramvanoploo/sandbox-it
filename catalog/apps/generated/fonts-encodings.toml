@@ -1,0 +1,11 @@
+id = "fonts-encodings"
+name = "fonts-encodings"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fonts-encodings"]
+
+[defaults]
+note = "Data-only package: encoding tables for libfontenc."

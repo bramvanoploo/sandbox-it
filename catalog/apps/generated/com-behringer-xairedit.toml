@@ -1,0 +1,11 @@
+id = "com-behringer-xairedit"
+name = "X Air Edit"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.behringer.XAirEdit"]
+
+[defaults]
+note = "Editor for Behringer XR series mixers"

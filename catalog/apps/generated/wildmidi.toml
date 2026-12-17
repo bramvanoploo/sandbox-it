@@ -1,0 +1,11 @@
+id = "wildmidi"
+name = "wildmidi"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wildmidi"]
+
+[defaults]
+note = "MIDI playback only, needs soundfont file"

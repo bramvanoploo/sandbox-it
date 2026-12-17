@@ -1,0 +1,11 @@
+id = "ipaverse"
+name = "ipaverse"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ipaverse"]
+
+[defaults]
+note = "Downloads/re-signs IPAs; needs network access to Apple and IPA mirrors"

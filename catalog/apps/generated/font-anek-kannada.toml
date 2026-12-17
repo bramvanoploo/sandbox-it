@@ -1,0 +1,11 @@
+id = "font-anek-kannada"
+name = "font-anek-kannada"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-anek-kannada"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable UI"

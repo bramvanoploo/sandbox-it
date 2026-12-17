@@ -1,0 +1,11 @@
+id = "app-resp-resp"
+name = "RESP"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.resp.RESP"]
+
+[defaults]
+note = "GUI client for Redis databases; needs access to local/remote Redis hosts."

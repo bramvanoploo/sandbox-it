@@ -1,0 +1,8 @@
+id = "io-github-zefr0x-hashes"
+name = "Hashes"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.zefr0x.hashes"]

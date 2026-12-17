@@ -1,0 +1,11 @@
+id = "cx-ring-ring"
+name = "Ring"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["cx.ring.Ring"]
+
+[defaults]
+note = "SIP-based calling/messaging client; needs audio/video device access."

@@ -1,0 +1,11 @@
+id = "elfio"
+name = "elfio"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["elfio"]
+
+[defaults]
+note = "Header-only C++ library; no standalone executable"

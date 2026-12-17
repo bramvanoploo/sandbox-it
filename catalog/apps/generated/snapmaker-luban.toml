@@ -1,0 +1,8 @@
+id = "snapmaker-luban"
+name = "snapmaker-luban"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["snapmaker-luban"]

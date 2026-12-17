@@ -1,0 +1,12 @@
+id = "yewtube"
+name = "yewtube"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["yewtube"]
+
+[defaults]
+extra_allowed_domains = ["youtube.com", "youtu.be", "googlevideo.com", "ytimg.com"]
+note = "Streams/downloads media from YouTube"

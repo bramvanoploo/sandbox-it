@@ -1,0 +1,11 @@
+id = "font-rubik-lines"
+name = "font-rubik-lines"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-rubik-lines"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable"

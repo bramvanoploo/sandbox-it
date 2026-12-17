@@ -1,0 +1,8 @@
+id = "ok-json"
+name = "ok-json"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ok-json"]

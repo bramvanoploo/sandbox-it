@@ -1,0 +1,8 @@
+id = "net-sourceforge-uhexen2-uhexen2"
+name = "Hexen II: Hammer of Thyrion"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sourceforge.uhexen2.uhexen2"]

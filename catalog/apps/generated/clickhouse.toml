@@ -1,0 +1,12 @@
+id = "clickhouse"
+name = "clickhouse"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["clickhouse"]
+
+[defaults]
+extra_allow_write = ["/usr/local/var/clickhouse", "/opt/homebrew/var/clickhouse"]
+note = "Runs as a server daemon; needs writable data dir"

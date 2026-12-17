@@ -1,0 +1,11 @@
+id = "omnifocus"
+name = "omnifocus"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["omnifocus"]
+
+[defaults]
+note = "Task/GTD scheduling app"

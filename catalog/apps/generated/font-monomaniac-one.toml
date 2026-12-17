@@ -1,0 +1,11 @@
+id = "font-monomaniac-one"
+name = "font-monomaniac-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-monomaniac-one"]
+
+[defaults]
+note = "Font-only cask; installs typeface files, no executable."

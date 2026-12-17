@@ -1,0 +1,8 @@
+id = "io-github-foldex-r2mod"
+name = "r2mod"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.Foldex.r2mod"]

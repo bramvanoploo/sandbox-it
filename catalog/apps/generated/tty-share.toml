@@ -1,0 +1,11 @@
+id = "tty-share"
+name = "tty-share"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tty-share"]
+
+[defaults]
+note = "Shares terminal via remote server; needs outbound network."

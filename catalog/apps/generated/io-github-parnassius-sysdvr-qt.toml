@@ -1,0 +1,8 @@
+id = "io-github-parnassius-sysdvr-qt"
+name = "SysDVR-Qt"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.parnassius.SysDVR-Qt"]

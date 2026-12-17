@@ -1,0 +1,11 @@
+id = "font-maiden-orange"
+name = "font-maiden-orange"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-maiden-orange"]
+
+[defaults]
+note = "Font files only; no executable."

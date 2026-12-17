@@ -1,0 +1,8 @@
+id = "cdxgen"
+name = "cdxgen"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cdxgen"]

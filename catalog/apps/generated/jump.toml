@@ -1,0 +1,12 @@
+id = "jump"
+name = "jump"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jump"]
+
+[defaults]
+extra_allow_write = ["~/.config/jump"]
+note = "Learns directory habits, stores history in config dir"

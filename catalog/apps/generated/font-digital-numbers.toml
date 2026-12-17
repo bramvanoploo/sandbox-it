@@ -1,0 +1,11 @@
+id = "font-digital-numbers"
+name = "font-digital-numbers"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-digital-numbers"]
+
+[defaults]
+note = "Font files only; no executable."

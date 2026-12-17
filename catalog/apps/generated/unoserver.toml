@@ -1,0 +1,11 @@
+id = "unoserver"
+name = "unoserver"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["unoserver"]
+
+[defaults]
+note = "Long-running LibreOffice conversion server"

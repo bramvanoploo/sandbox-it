@@ -1,0 +1,11 @@
+id = "org-msweet-htmldoc"
+name = "HTMLDOC"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.msweet.htmldoc"]
+
+[defaults]
+note = "Converts HTML to PDF/PostScript from the command line"

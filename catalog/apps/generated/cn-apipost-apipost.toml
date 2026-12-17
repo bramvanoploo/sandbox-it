@@ -1,0 +1,8 @@
+id = "cn-apipost-apipost"
+name = "Apipost"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["cn.apipost.apipost"]

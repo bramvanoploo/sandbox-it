@@ -1,0 +1,11 @@
+id = "org-gaphor-gaphor"
+name = "Gaphor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gaphor.Gaphor"]
+
+[defaults]
+note = "UML/SysML diagramming tool"

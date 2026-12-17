@@ -1,0 +1,11 @@
+id = "checkov"
+name = "checkov"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["checkov"]
+
+[defaults]
+note = "Scans IaC locally; may fetch policy packs from network."

@@ -1,0 +1,11 @@
+id = "org-bitfighter-bitfighter"
+name = "Bitfighter"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.bitfighter.Bitfighter"]
+
+[defaults]
+note = "Multiplayer game; needs network access"

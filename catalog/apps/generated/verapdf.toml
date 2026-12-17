@@ -1,0 +1,11 @@
+id = "verapdf"
+name = "verapdf"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["verapdf"]
+
+[defaults]
+note = "PDF/A validation CLI"

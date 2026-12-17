@@ -1,0 +1,11 @@
+id = "tr-org-pardus-pen"
+name = "Pardus Pen"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["tr.org.pardus.pen"]
+
+[defaults]
+note = "Stylus/pen configuration tool for Pardus"

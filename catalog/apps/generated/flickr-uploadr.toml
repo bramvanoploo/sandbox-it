@@ -1,0 +1,12 @@
+id = "flickr-uploadr"
+name = "flickr-uploadr"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["flickr-uploadr"]
+
+[defaults]
+extra_allowed_domains = ["api.flickr.com", "up.flickr.com"]
+note = "Photo uploader to Flickr."

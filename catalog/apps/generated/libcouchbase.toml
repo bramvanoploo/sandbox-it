@@ -1,0 +1,11 @@
+id = "libcouchbase"
+name = "libcouchbase"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libcouchbase"]
+
+[defaults]
+note = "Shared C library only; no executable or GUI."

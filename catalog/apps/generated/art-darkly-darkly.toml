@@ -1,0 +1,8 @@
+id = "art-darkly-darkly"
+name = "Darkly"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["art.darkly.Darkly"]

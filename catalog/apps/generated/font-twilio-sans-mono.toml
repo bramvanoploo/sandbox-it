@@ -1,0 +1,11 @@
+id = "font-twilio-sans-mono"
+name = "font-twilio-sans-mono"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-twilio-sans-mono"]
+
+[defaults]
+note = "Monospaced font files only; no executable"

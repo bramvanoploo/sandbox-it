@@ -1,0 +1,11 @@
+id = "interviewman"
+name = "interviewman"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["interviewman"]
+
+[defaults]
+note = "AI assistant; may need mic/screen access"

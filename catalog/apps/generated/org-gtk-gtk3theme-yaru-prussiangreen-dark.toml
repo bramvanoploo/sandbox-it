@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-yaru-prussiangreen-dark"
+name = "Yaru-prussiangreen-dark Gtk Theme"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Yaru-prussiangreen-dark"]
+
+[defaults]
+note = "GTK theme only, no executable"

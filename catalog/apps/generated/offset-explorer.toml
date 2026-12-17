@@ -1,0 +1,8 @@
+id = "offset-explorer"
+name = "offset-explorer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["offset-explorer"]

@@ -1,0 +1,8 @@
+id = "net-brinkervii-grapejuice"
+name = "grapejuice"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.brinkervii.grapejuice"]

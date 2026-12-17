@@ -1,0 +1,11 @@
+id = "io-github-shonebinu-defuse"
+name = "Defuse"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.shonebinu.Defuse"]
+
+[defaults]
+note = "Local ML background removal; model weights cached in app data dir."

@@ -1,0 +1,11 @@
+id = "font-momo-signature"
+name = "font-momo-signature"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-momo-signature"]
+
+[defaults]
+note = "Font cask: installs typeface files into the user font directory; no executable or GUI."

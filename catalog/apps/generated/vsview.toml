@@ -1,0 +1,11 @@
+id = "vsview"
+name = "vsview"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vsview"]
+
+[defaults]
+note = "VapourSynth preview window; needs VapourSynth installed"

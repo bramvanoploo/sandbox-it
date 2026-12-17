@@ -1,0 +1,11 @@
+id = "libdvbpsi"
+name = "libdvbpsi"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libdvbpsi"]
+
+[defaults]
+note = "MPEG-TS/DVB PSI decode library for media tooling."

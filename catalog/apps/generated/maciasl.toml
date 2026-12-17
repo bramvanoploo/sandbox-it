@@ -1,0 +1,11 @@
+id = "maciasl"
+name = "maciasl"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["maciasl"]
+
+[defaults]
+note = "ACPI AML compiler with bundled IDE"

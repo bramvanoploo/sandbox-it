@@ -1,0 +1,11 @@
+id = "eu-ngdevelopment-tsukitag"
+name = "Tsuki-tag"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["eu.ngdevelopment.tsukitag"]
+
+[defaults]
+note = "Imageboard browser/downloader; needs network access"

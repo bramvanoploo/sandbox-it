@@ -1,0 +1,11 @@
+id = "git-review"
+name = "git-review"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-review"]
+
+[defaults]
+note = "Submits branches to a Gerrit server; needs Gerrit remote configured"

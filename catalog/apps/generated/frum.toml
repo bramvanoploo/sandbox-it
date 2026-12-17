@@ -1,0 +1,11 @@
+id = "frum"
+name = "frum"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["frum"]
+
+[defaults]
+extra_allow_write = ["~/.frum"]

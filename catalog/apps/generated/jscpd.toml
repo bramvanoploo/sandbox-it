@@ -1,0 +1,11 @@
+id = "jscpd"
+name = "jscpd"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jscpd"]
+
+[defaults]
+note = "Scans source trees for duplicated code"

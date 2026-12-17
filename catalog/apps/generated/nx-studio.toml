@@ -1,0 +1,8 @@
+id = "nx-studio"
+name = "nx-studio"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["nx-studio"]

@@ -1,0 +1,11 @@
+id = "karafun"
+name = "karafun"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["karafun"]
+
+[defaults]
+note = "Karaoke playback with vocal/pitch tools"

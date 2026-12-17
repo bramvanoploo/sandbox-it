@@ -1,0 +1,11 @@
+id = "qttools"
+name = "qttools"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qttools"]
+
+[defaults]
+note = "Qt dev tooling: qmake, lupdate, lrelease, designer"

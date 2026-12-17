@@ -1,0 +1,8 @@
+id = "haptic-touch-bar"
+name = "haptic-touch-bar"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["haptic-touch-bar"]

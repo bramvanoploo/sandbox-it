@@ -1,0 +1,11 @@
+id = "jrtplib"
+name = "jrtplib"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jrtplib"]
+
+[defaults]
+note = "C++ RTP library; builds via formula, no GUI"

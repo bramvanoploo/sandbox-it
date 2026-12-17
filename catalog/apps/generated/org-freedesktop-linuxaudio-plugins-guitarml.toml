@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-plugins-guitarml"
+name = "GuitarML"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.GuitarML"]
+
+[defaults]
+note = "Amp/pedal VST3 plugins"

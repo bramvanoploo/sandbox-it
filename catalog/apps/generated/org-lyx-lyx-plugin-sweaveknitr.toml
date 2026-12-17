@@ -1,0 +1,11 @@
+id = "org-lyx-lyx-plugin-sweaveknitr"
+name = "SweaveKnitr"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.lyx.LyX.Plugin.SweaveKnitr"]
+
+[defaults]
+note = "LyX plugin, not standalone; requires LyX and R"

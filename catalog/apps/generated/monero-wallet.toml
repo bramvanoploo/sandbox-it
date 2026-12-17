@@ -1,0 +1,8 @@
+id = "monero-wallet"
+name = "monero-wallet"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["monero-wallet"]

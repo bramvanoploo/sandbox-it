@@ -1,0 +1,8 @@
+id = "vn-suika3-engine"
+name = "Suika3"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["vn.suika3.engine"]

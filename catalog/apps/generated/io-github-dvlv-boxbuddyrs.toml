@@ -1,0 +1,12 @@
+id = "io-github-dvlv-boxbuddyrs"
+name = "BoxBuddy"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.dvlv.boxbuddyrs"]
+
+[defaults]
+extra_allow_write = ["~/.local/share/containers"]
+note = "Manages distrobox containers via podman/docker"

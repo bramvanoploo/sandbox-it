@@ -1,0 +1,11 @@
+id = "rnr"
+name = "rnr"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rnr"]
+
+[defaults]
+note = "Batch rename files and directories"

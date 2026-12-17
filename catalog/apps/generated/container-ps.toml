@@ -1,0 +1,8 @@
+id = "container-ps"
+name = "container-ps"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["container-ps"]

@@ -1,0 +1,8 @@
+id = "com-google-chromedev"
+name = "Google Chrome (unstable)"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.google.ChromeDev"]

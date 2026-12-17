@@ -1,0 +1,11 @@
+id = "ai-jan-jan"
+name = "Jan"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ai.jan.Jan"]
+
+[defaults]
+note = "Runs local models offline"

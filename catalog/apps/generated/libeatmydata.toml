@@ -1,0 +1,11 @@
+id = "libeatmydata"
+name = "libeatmydata"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libeatmydata"]
+
+[defaults]
+note = "Provides eatmydata wrapper command; library is LD_PRELOAD only."

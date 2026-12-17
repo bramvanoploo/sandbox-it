@@ -1,0 +1,11 @@
+id = "dev-nucleusframework-lab"
+name = "Nucleus Lab"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.nucleusframework.Lab"]
+
+[defaults]
+note = "API exploration/demo app"

@@ -1,0 +1,8 @@
+id = "com-warlordsoftwares-youtube-downloader-4ktube"
+name = "4KTUBE"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.warlordsoftwares.youtube-downloader-4ktube"]

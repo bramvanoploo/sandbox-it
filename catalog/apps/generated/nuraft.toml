@@ -1,0 +1,11 @@
+id = "nuraft"
+name = "nuraft"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nuraft"]
+
+[defaults]
+note = "C++ Raft library, no standalone binary"

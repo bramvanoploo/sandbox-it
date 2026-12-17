@@ -1,0 +1,12 @@
+id = "azurite"
+name = "azurite"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["azurite"]
+
+[defaults]
+extra_allowed_domains = ["127.0.0.1", "localhost"]
+note = "Local Azure Storage emulator server"

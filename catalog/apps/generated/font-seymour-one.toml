@@ -1,0 +1,11 @@
+id = "font-seymour-one"
+name = "font-seymour-one"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-seymour-one"]
+
+[defaults]
+note = "Font cask; installs font files only, no executable."

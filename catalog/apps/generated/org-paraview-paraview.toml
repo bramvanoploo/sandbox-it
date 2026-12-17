@@ -1,0 +1,11 @@
+id = "org-paraview-paraview"
+name = "ParaView"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.paraview.ParaView"]
+
+[defaults]
+note = "Scientific data visualization GUI; benefits from GPU/OpenGL access"

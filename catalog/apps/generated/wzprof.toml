@@ -1,0 +1,11 @@
+id = "wzprof"
+name = "wzprof"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wzprof"]
+
+[defaults]
+note = "Profiling tool for Wazero WebAssembly runtime."

@@ -1,0 +1,12 @@
+id = "com-konstantintutsch-lock"
+name = "Lock"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.konstantintutsch.Lock"]
+
+[defaults]
+note = "GnuPG file encryption frontend"
+extra_allow_write = ["~/.config/kleopatra"]

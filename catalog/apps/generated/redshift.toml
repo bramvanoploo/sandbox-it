@@ -1,0 +1,11 @@
+id = "redshift"
+name = "redshift"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["redshift"]
+
+[defaults]
+note = "Adjusts screen color temperature; needs display access"

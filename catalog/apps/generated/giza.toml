@@ -1,0 +1,11 @@
+id = "giza"
+name = "giza"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["giza"]
+
+[defaults]
+note = "Plotting library for C/Fortran; no standalone executable"

@@ -1,0 +1,11 @@
+id = "argocd-vault-plugin"
+name = "argocd-vault-plugin"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["argocd-vault-plugin"]
+
+[defaults]
+note = "Argo CD secret plugin binary, invoked by Argo CD"

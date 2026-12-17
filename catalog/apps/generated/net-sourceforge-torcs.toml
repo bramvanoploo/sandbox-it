@@ -1,0 +1,11 @@
+id = "net-sourceforge-torcs"
+name = "TORCS"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sourceforge.torcs"]
+
+[defaults]
+note = "GUI racing simulator; no game category available."

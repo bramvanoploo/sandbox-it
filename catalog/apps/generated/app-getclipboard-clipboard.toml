@@ -1,0 +1,11 @@
+id = "app-getclipboard-clipboard"
+name = "Clipboard"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.getclipboard.Clipboard"]
+
+[defaults]
+note = "Clipboard history manager"

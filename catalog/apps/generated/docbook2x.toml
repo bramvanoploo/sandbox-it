@@ -1,0 +1,8 @@
+id = "docbook2x"
+name = "docbook2x"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["docbook2x"]

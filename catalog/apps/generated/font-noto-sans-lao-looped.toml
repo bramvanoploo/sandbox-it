@@ -1,0 +1,11 @@
+id = "font-noto-sans-lao-looped"
+name = "font-noto-sans-lao-looped"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-lao-looped"]
+
+[defaults]
+note = "Font cask; looped-style Lao typeface, no executable"

@@ -1,0 +1,11 @@
+id = "visp"
+name = "visp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["visp"]
+
+[defaults]
+note = "C++ robotics vision library; no standalone GUI"

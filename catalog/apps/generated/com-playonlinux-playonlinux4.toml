@@ -1,0 +1,11 @@
+id = "com-playonlinux-playonlinux4"
+name = "PlayOnLinux 4"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.playonlinux.PlayOnLinux4"]
+
+[defaults]
+note = "Wine prefix manager/front-end"

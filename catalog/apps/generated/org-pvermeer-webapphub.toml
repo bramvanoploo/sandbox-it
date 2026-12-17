@@ -1,0 +1,11 @@
+id = "org-pvermeer-webapphub"
+name = "Web App Hub"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.pvermeer.WebAppHub"]
+
+[defaults]
+note = "Launches/manages web apps as windows"

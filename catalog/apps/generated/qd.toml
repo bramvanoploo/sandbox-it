@@ -1,0 +1,11 @@
+id = "qd"
+name = "qd"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qd"]
+
+[defaults]
+note = "Header/library package; no standalone executable"

@@ -1,0 +1,11 @@
+id = "pot"
+name = "pot"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pot"]
+
+[defaults]
+note = "OCR/translation app; uses online translation providers"

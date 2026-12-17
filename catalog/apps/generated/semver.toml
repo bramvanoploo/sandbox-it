@@ -1,0 +1,11 @@
+id = "semver"
+name = "semver"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["semver"]
+
+[defaults]
+note = "Primarily a Node library; minimal CLI surface."

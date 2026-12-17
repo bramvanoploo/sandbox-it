@@ -1,0 +1,11 @@
+id = "eve-online"
+name = "eve-online"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["eve-online"]
+
+[defaults]
+note = "Game launcher"

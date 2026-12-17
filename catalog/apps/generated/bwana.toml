@@ -1,0 +1,11 @@
+id = "bwana"
+name = "bwana"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bwana"]
+
+[defaults]
+note = "Generates HTML man pages for viewing in a browser"

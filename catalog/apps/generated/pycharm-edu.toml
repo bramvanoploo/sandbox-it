@@ -1,0 +1,8 @@
+id = "pycharm-edu"
+name = "pycharm-edu"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pycharm-edu"]

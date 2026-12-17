@@ -1,0 +1,11 @@
+id = "xiv-on-mac"
+name = "xiv-on-mac"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["xiv-on-mac"]
+
+[defaults]
+note = "Wine-based game launcher/wrapper"

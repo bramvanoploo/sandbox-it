@@ -1,0 +1,11 @@
+id = "solana"
+name = "solana"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["solana"]
+
+[defaults]
+note = "solana CLI/keygen; validator node runs as a daemon"

@@ -1,0 +1,12 @@
+id = "nave"
+name = "nave"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nave"]
+
+[defaults]
+extra_allow_write = ["~/.nave"]
+note = "Creates Node.js virtual environments under ~/.nave."

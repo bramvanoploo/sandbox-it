@@ -1,0 +1,11 @@
+id = "font-line-seed-jp"
+name = "font-line-seed-jp"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-line-seed-jp"]
+
+[defaults]
+note = "Font cask; CJK+Latin typeface files, no executable"

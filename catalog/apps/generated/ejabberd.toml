@@ -1,0 +1,12 @@
+id = "ejabberd"
+name = "ejabberd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ejabberd"]
+
+[defaults]
+note = "XMPP server daemon; runs via ejabberdctl"
+working_dir = "/opt/ejabberd"

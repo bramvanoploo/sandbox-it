@@ -1,0 +1,11 @@
+id = "qtkeychain"
+name = "qtkeychain"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qtkeychain"]
+
+[defaults]
+note = "Qt library for secure password storage"

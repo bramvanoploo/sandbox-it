@@ -1,0 +1,11 @@
+id = "net-sourceforge-btanks"
+name = "Battle Tanks"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sourceforge.btanks"]
+
+[defaults]
+note = "GUI game; no game category available."

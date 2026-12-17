@@ -1,0 +1,11 @@
+id = "font-libertinus-mono"
+name = "font-libertinus-mono"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-libertinus-mono"]
+
+[defaults]
+note = "Font cask: monospaced Libertinus typeface."

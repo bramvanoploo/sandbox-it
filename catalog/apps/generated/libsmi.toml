@@ -1,0 +1,11 @@
+id = "libsmi"
+name = "libsmi"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libsmi"]
+
+[defaults]
+note = "SMI/MIB access library with smi_* CLI tools"

@@ -1,0 +1,12 @@
+id = "font-awesome-terminal-fonts"
+name = "font-awesome-terminal-fonts"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-awesome-terminal-fonts"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Icon fonts for shell prompts; requires terminal font support."

@@ -1,0 +1,8 @@
+id = "ghost-browser"
+name = "ghost-browser"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ghost-browser"]

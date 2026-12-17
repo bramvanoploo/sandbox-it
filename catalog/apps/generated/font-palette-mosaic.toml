@@ -1,0 +1,11 @@
+id = "font-palette-mosaic"
+name = "font-palette-mosaic"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-palette-mosaic"]
+
+[defaults]
+note = "Font files installed to the system font directory"

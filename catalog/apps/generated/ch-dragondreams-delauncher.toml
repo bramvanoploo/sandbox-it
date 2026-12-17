@@ -1,0 +1,8 @@
+id = "ch-dragondreams-delauncher"
+name = "Dragengine Launcher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ch.dragondreams.delauncher"]

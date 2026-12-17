@@ -1,0 +1,8 @@
+id = "uk-co-electronstudio-comicreaderultimate"
+name = "ComicReaderUltimate"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["uk.co.electronstudio.ComicReaderUltimate"]

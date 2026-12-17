@@ -1,0 +1,11 @@
+id = "net-blix-bluemail"
+name = "BlueMail"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.blix.BlueMail"]
+
+[defaults]
+note = "Multi-account email client; needs IMAP/SMTP access"

@@ -1,0 +1,11 @@
+id = "de-hoppfoundation-klassenzimmer"
+name = "klassenzimmer"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.hoppfoundation.klassenzimmer"]
+
+[defaults]
+note = "Classroom/education GUI app; no summary provided"

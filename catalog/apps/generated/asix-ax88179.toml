@@ -1,0 +1,11 @@
+id = "asix-ax88179"
+name = "asix-ax88179"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["asix-ax88179"]
+
+[defaults]
+note = "USB ethernet driver package install"

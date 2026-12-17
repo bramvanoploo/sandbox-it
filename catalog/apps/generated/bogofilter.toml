@@ -1,0 +1,8 @@
+id = "bogofilter"
+name = "bogofilter"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bogofilter"]

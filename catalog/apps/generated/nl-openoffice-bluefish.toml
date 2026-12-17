@@ -1,0 +1,11 @@
+id = "nl-openoffice-bluefish"
+name = "Bluefish"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["nl.openoffice.bluefish"]
+
+[defaults]
+note = "Code/text editor GUI"

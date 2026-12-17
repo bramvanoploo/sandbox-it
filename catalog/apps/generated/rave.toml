@@ -1,0 +1,8 @@
+id = "rave"
+name = "rave"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["rave"]

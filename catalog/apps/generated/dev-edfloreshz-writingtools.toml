@@ -1,0 +1,11 @@
+id = "dev-edfloreshz-writingtools"
+name = "Writing Tools"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.edfloreshz.WritingTools"]
+
+[defaults]
+note = "Local AI writing assistant; no network access needed"

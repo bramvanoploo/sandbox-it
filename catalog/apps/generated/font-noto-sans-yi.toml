@@ -1,0 +1,11 @@
+id = "font-noto-sans-yi"
+name = "font-noto-sans-yi"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-yi"]
+
+[defaults]
+note = "Font files only; no executable"

@@ -1,0 +1,11 @@
+id = "libnsbmp"
+name = "libnsbmp"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libnsbmp"]
+
+[defaults]
+note = "BMP/ICO decoding library; dependency, no user interface"

@@ -1,0 +1,8 @@
+id = "sox"
+name = "sox"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sox"]

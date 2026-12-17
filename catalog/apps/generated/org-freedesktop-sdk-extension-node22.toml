@@ -1,0 +1,11 @@
+id = "org-freedesktop-sdk-extension-node22"
+name = "Node.js 22.x"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.node22"]
+
+[defaults]
+note = "Node.js runtime provided as a Freedesktop SDK extension"

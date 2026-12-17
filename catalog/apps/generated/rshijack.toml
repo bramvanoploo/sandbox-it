@@ -1,0 +1,11 @@
+id = "rshijack"
+name = "rshijack"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rshijack"]
+
+[defaults]
+note = "Intercepts TCP connections; requires elevated privileges."

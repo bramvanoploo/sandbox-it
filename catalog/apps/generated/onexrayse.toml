@@ -1,0 +1,11 @@
+id = "onexrayse"
+name = "onexrayse"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["onexrayse"]
+
+[defaults]
+note = "Xray-core proxy client"

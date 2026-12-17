@@ -1,0 +1,11 @@
+id = "itermbrowserplugin"
+name = "itermbrowserplugin"
+category = "web-browser"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["itermbrowserplugin"]
+
+[defaults]
+note = "iTerm2 plugin adding embedded browser"

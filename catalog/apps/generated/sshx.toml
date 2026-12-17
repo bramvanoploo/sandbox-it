@@ -1,0 +1,11 @@
+id = "sshx"
+name = "sshx"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sshx"]
+
+[defaults]
+note = "Starts local server, shares terminal via web URL"

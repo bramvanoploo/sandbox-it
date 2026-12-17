@@ -1,0 +1,11 @@
+id = "qtwebengine"
+name = "qtwebengine"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qtwebengine"]
+
+[defaults]
+note = "Web content rendering library used by Qt apps, not a browser app."

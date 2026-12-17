@@ -1,0 +1,8 @@
+id = "groff"
+name = "groff"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["groff"]

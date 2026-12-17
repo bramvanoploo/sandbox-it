@@ -1,0 +1,11 @@
+id = "com-voxdsp-thecatrooms"
+name = "The Catrooms"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.voxdsp.TheCatrooms"]
+
+[defaults]
+note = "Horror game; no game category available"

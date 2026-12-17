@@ -1,0 +1,12 @@
+id = "coolterm"
+name = "coolterm"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["coolterm"]
+
+[defaults]
+extra_allow_write = ["/dev/cu.*"]
+note = "Needs serial port device access."

@@ -1,0 +1,8 @@
+id = "zed-preview"
+name = "zed@preview"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["zed@preview"]

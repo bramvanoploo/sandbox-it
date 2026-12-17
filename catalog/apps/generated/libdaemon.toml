@@ -1,0 +1,11 @@
+id = "libdaemon"
+name = "libdaemon"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libdaemon"]
+
+[defaults]
+note = "Helper library for writing daemons; not a daemon itself."

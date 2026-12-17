@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-lv2plugins-stepseq"
+name = "stepseq"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Lv2Plugins.stepseq"]
+
+[defaults]
+note = "LV2 plugin; requires an LV2 host"

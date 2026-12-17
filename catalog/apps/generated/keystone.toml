@@ -1,0 +1,11 @@
+id = "keystone"
+name = "keystone"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["keystone"]
+
+[defaults]
+note = "Python assembler framework/library; no standalone binary."

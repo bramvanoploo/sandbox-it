@@ -1,0 +1,11 @@
+id = "font-bakbak-one"
+name = "font-bakbak-one"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-bakbak-one"]
+
+[defaults]
+note = "Font package only; no executable"

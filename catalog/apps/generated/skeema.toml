@@ -1,0 +1,11 @@
+id = "skeema"
+name = "skeema"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["skeema"]
+
+[defaults]
+note = "Requires MySQL/MariaDB connection credentials"

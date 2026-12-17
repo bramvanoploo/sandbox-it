@@ -1,0 +1,11 @@
+id = "libcmph"
+name = "libcmph"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libcmph"]
+
+[defaults]
+note = "Minimal perfect hashing library"

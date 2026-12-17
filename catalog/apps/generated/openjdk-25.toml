@@ -1,0 +1,8 @@
+id = "openjdk-25"
+name = "openjdk@25"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openjdk@25"]

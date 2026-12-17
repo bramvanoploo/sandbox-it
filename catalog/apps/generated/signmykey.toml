@@ -1,0 +1,11 @@
+id = "signmykey"
+name = "signmykey"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["signmykey"]
+
+[defaults]
+note = "Runs as an SSH certificate authority service; needs write access to issued CA keys."

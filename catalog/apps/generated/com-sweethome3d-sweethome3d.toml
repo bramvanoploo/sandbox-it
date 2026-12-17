@@ -1,0 +1,8 @@
+id = "com-sweethome3d-sweethome3d"
+name = "Sweet Home 3D"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.sweethome3d.Sweethome3d"]

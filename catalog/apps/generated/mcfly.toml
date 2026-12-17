@@ -1,0 +1,11 @@
+id = "mcfly"
+name = "mcfly"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mcfly"]
+
+[defaults]
+note = "Shell history search; reads shell history files"

@@ -1,0 +1,8 @@
+id = "jellyfin-media-player"
+name = "jellyfin-media-player"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["jellyfin-media-player"]

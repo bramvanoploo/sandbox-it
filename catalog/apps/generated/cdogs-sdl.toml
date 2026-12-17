@@ -1,0 +1,11 @@
+id = "cdogs-sdl"
+name = "cdogs-sdl"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cdogs-sdl"]
+
+[defaults]
+note = "SDL game; GUI app, no sandbox-relevant network needs"

@@ -1,0 +1,11 @@
+id = "io-github-mgerhardy-vengi-voxedit"
+name = "vengi VoxEdit"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.mgerhardy.vengi.voxedit"]
+
+[defaults]
+note = "3D voxel model editor"

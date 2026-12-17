@@ -1,0 +1,11 @@
+id = "mubu"
+name = "mubu"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mubu"]
+
+[defaults]
+note = "Outline note-taking app"

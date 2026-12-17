@@ -1,0 +1,11 @@
+id = "flexoptix"
+name = "flexoptix"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["flexoptix"]
+
+[defaults]
+note = "Wireless pairing/config for FlexRadio transceivers."

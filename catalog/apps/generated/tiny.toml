@@ -1,0 +1,8 @@
+id = "tiny"
+name = "tiny"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["tiny"]

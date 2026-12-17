@@ -1,0 +1,11 @@
+id = "font-fira-mono-nerd-font"
+name = "font-fira-mono-nerd-font"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-fira-mono-nerd-font"]
+
+[defaults]
+note = "Patched font with icon glyphs"

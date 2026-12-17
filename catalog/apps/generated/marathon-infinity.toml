@@ -1,0 +1,11 @@
+id = "marathon-infinity"
+name = "marathon-infinity"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["marathon-infinity"]
+
+[defaults]
+note = "Game"

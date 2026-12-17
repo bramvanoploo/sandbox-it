@@ -1,0 +1,11 @@
+id = "open-tyrian"
+name = "open-tyrian"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["open-tyrian"]
+
+[defaults]
+note = "Open-source shmup game"

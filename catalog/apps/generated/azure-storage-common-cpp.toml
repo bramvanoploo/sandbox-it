@@ -1,0 +1,11 @@
+id = "azure-storage-common-cpp"
+name = "azure-storage-common-cpp"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["azure-storage-common-cpp"]
+
+[defaults]
+note = "C++ SDK library, no executable"

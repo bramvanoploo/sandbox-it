@@ -1,0 +1,11 @@
+id = "crates-tui"
+name = "crates-tui"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["crates-tui"]
+
+[defaults]
+extra_allowed_domains = ["crates.io", "index.crates.io", "static.crates.io"]

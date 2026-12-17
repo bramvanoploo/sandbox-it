@@ -1,0 +1,11 @@
+id = "font-guguru-sans-code-nf"
+name = "font-guguru-sans-code-nf"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-guguru-sans-code-nf"]
+
+[defaults]
+note = "Nerd Font variant; installs patched typeface files only."

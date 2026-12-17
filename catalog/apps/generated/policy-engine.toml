@@ -1,0 +1,8 @@
+id = "policy-engine"
+name = "policy-engine"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["policy-engine"]

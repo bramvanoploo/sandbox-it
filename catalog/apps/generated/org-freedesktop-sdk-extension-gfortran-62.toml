@@ -1,0 +1,11 @@
+id = "org-freedesktop-sdk-extension-gfortran-62"
+name = "gfortran-62"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.gfortran-62"]
+
+[defaults]
+note = "Freedesktop SDK runtime extension providing gfortran 62; no GUI."

@@ -1,0 +1,11 @@
+id = "io-github-quodlibet-exfalso"
+name = "Ex Falso"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.quodlibet.ExFalso"]
+
+[defaults]
+note = "Audio tag editor"

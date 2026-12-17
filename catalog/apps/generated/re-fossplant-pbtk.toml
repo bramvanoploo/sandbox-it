@@ -1,0 +1,8 @@
+id = "re-fossplant-pbtk"
+name = "pbtk"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["re.fossplant.pbtk"]

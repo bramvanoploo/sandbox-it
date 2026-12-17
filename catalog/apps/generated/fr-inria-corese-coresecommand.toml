@@ -1,0 +1,8 @@
+id = "fr-inria-corese-coresecommand"
+name = "Corese Command"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["fr.inria.corese.CoreseCommand"]

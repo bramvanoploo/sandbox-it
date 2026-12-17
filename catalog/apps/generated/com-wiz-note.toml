@@ -1,0 +1,11 @@
+id = "com-wiz-note"
+name = "Wiz Note"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.wiz.Note"]
+
+[defaults]
+note = "Cloud-synced note taking"

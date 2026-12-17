@@ -1,0 +1,11 @@
+id = "org-octave-octave"
+name = "GNU Octave"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.octave.Octave"]
+
+[defaults]
+note = "Also ships a GUI front-end"

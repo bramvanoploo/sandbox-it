@@ -1,0 +1,11 @@
+id = "qtdeclarative"
+name = "qtdeclarative"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qtdeclarative"]
+
+[defaults]
+note = "Qt QML/Qt Quick library modules; not a standalone app"

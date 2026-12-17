@@ -1,0 +1,11 @@
+id = "octarine"
+name = "octarine"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["octarine"]
+
+[defaults]
+note = "Markdown note-taking; keep notes in a writable folder"

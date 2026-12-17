@@ -1,0 +1,11 @@
+id = "soapyrtlsdr"
+name = "soapyrtlsdr"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["soapyrtlsdr"]
+
+[defaults]
+note = "SDR hardware support library module"

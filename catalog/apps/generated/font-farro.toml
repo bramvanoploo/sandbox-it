@@ -1,0 +1,11 @@
+id = "font-farro"
+name = "font-farro"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-farro"]
+
+[defaults]
+note = "Sans serif typeface installed to system font directory"

@@ -1,0 +1,11 @@
+id = "apm"
+name = "apm"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["apm"]
+
+[defaults]
+note = "Dependency manager for AI agent configuration"

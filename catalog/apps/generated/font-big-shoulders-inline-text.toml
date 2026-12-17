@@ -1,0 +1,12 @@
+id = "font-big-shoulders-inline-text"
+name = "font-big-shoulders-inline-text"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-big-shoulders-inline-text"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs font files for GUI use"

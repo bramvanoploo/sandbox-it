@@ -1,0 +1,8 @@
+id = "org-blue-nebula-bluenebula"
+name = "Blue Nebula"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.blue_nebula.BlueNebula"]

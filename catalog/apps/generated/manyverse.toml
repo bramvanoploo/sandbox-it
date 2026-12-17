@@ -1,0 +1,11 @@
+id = "manyverse"
+name = "manyverse"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["manyverse"]
+
+[defaults]
+note = "SSB social client"

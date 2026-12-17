@@ -1,0 +1,11 @@
+id = "io-github-herve4m-hexkudo"
+name = "Hexkudo"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.herve4m.Hexkudo"]
+
+[defaults]
+note = "Puzzle game; no game category available"

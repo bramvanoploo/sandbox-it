@@ -1,0 +1,11 @@
+id = "font-lusitana"
+name = "font-lusitana"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-lusitana"]
+
+[defaults]
+note = "Font cask: installs typeface files only, no executable"

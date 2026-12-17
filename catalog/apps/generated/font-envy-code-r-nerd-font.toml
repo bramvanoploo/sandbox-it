@@ -1,0 +1,12 @@
+id = "font-envy-code-r-nerd-font"
+name = "font-envy-code-r-nerd-font"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-envy-code-r-nerd-font"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Patched Nerd Font; installs into user font directory."

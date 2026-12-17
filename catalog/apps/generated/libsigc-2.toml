@@ -1,0 +1,11 @@
+id = "libsigc-2"
+name = "libsigc++@2"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libsigc++@2"]
+
+[defaults]
+note = "Legacy libsigc++ 2.x callback library."

@@ -1,0 +1,11 @@
+id = "com-budgetwithbuckets-buckets"
+name = "Buckets"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.budgetwithbuckets.Buckets"]
+
+[defaults]
+note = "Personal/family budgeting app."

@@ -1,0 +1,8 @@
+id = "last-window-quits"
+name = "last-window-quits"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["last-window-quits"]

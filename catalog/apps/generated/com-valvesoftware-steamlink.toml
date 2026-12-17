@@ -1,0 +1,11 @@
+id = "com-valvesoftware-steamlink"
+name = "Steam Link"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.valvesoftware.SteamLink"]
+
+[defaults]
+note = "Streams games from a remote Steam host"

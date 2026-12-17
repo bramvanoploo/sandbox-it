@@ -1,0 +1,11 @@
+id = "crun"
+name = "crun"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["crun"]
+
+[defaults]
+note = "OCI container runtime; needs container/namespace access"

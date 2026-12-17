@@ -1,0 +1,8 @@
+id = "code2prompt"
+name = "code2prompt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["code2prompt"]

@@ -1,0 +1,8 @@
+id = "gocheat"
+name = "gocheat"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["gocheat"]

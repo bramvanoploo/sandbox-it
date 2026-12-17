@@ -1,0 +1,8 @@
+id = "fuzzy-find"
+name = "fuzzy-find"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fuzzy-find"]

@@ -1,0 +1,11 @@
+id = "org-unknown-horizons-unknownhorizons"
+name = "Unknown Horizons"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.unknown_horizons.UnknownHorizons"]
+
+[defaults]
+note = "Real-time economy simulation game; no closer category available"

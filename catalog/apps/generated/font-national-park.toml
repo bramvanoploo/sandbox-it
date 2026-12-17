@@ -1,0 +1,11 @@
+id = "font-national-park"
+name = "font-national-park"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-national-park"]
+
+[defaults]
+note = "Font cask; installs National Park variable font"

@@ -1,0 +1,11 @@
+id = "t-completion"
+name = "t-completion"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["t-completion"]
+
+[defaults]
+note = "Shell completion for the t Twitter CLI"

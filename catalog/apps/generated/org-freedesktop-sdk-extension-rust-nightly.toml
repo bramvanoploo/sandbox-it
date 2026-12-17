@@ -1,0 +1,8 @@
+id = "org-freedesktop-sdk-extension-rust-nightly"
+name = "Rust nightly Sdk extension"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.rust-nightly"]

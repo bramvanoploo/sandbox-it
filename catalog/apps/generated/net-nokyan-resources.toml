@@ -1,0 +1,8 @@
+id = "net-nokyan-resources"
+name = "Resources"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.nokyan.Resources"]

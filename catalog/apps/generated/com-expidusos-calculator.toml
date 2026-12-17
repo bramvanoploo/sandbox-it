@@ -1,0 +1,8 @@
+id = "com-expidusos-calculator"
+name = "Calculator"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.expidusos.calculator"]

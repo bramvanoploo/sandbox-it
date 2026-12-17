@@ -1,0 +1,11 @@
+id = "freerdp"
+name = "freerdp"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["freerdp"]
+
+[defaults]
+note = "X11 RDP client; requires X display and network access."

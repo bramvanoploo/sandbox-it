@@ -1,0 +1,11 @@
+id = "opencl-clhpp-headers"
+name = "opencl-clhpp-headers"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["opencl-clhpp-headers"]
+
+[defaults]
+note = "Header-only C++ library; no executable to run."

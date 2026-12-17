@@ -1,0 +1,11 @@
+id = "io-gitlab-jazztickets-emptyclip"
+name = "Empty Clip"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gitlab.jazztickets.emptyclip"]
+
+[defaults]
+note = "Game (top-down shooter); no game category available"

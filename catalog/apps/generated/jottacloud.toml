@@ -1,0 +1,12 @@
+id = "jottacloud"
+name = "jottacloud"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["jottacloud"]
+
+[defaults]
+extra_allowed_domains = ["jottacloud.com"]
+note = "Cloud storage sync client"

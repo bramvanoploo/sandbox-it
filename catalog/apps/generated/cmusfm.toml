@@ -1,0 +1,12 @@
+id = "cmusfm"
+name = "cmusfm"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cmusfm"]
+
+[defaults]
+extra_allowed_domains = ["last.fm", "www.last.fm", "post.audioscrobbler.com"]
+note = "Scrobbles to Last.fm"

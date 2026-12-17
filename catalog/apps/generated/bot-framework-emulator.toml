@@ -1,0 +1,8 @@
+id = "bot-framework-emulator"
+name = "bot-framework-emulator"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bot-framework-emulator"]

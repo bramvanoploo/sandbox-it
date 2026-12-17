@@ -1,0 +1,11 @@
+id = "srtp"
+name = "srtp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["srtp"]
+
+[defaults]
+note = "SRTP library with sample CLI binaries."

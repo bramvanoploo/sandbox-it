@@ -1,0 +1,11 @@
+id = "massdriver"
+name = "massdriver"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["massdriver"]
+
+[defaults]
+note = "Cloud CLI; requires Massdriver Cloud API access and credentials."

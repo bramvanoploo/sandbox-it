@@ -1,0 +1,11 @@
+id = "git-pages"
+name = "git-pages"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-pages"]
+
+[defaults]
+note = "Runs a static site server for git forges"

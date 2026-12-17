@@ -1,0 +1,12 @@
+id = "ca-edestcroix-recordbox"
+name = "Recordbox"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ca.edestcroix.Recordbox"]
+
+[defaults]
+note = "Local music library browser/player"
+extra_allow_write = ["~/Music"]

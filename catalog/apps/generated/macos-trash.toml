@@ -1,0 +1,12 @@
+id = "macos-trash"
+name = "macos-trash"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["macos-trash"]
+
+[defaults]
+extra_allow_write = ["~/.Trash"]
+note = "Moves files to Trash instead of deleting"

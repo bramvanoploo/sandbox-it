@@ -1,0 +1,11 @@
+id = "qlzipinfo"
+name = "qlzipinfo"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qlzipinfo"]
+
+[defaults]
+note = "Quick Look generator plugin listing zip contents"

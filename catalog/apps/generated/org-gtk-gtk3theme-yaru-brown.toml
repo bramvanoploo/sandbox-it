@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-yaru-brown"
+name = "Yaru-Brown GTK theme"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Yaru-Brown"]
+
+[defaults]
+note = "GTK theme package; no runnable app"

@@ -1,0 +1,11 @@
+id = "v2ray"
+name = "v2ray"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["v2ray"]
+
+[defaults]
+note = "Proxy daemon; needs outbound network access"

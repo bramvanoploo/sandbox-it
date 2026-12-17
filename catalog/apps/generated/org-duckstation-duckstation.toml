@@ -1,0 +1,11 @@
+id = "org-duckstation-duckstation"
+name = "DuckStation"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.duckstation.DuckStation"]
+
+[defaults]
+note = "PlayStation emulator; needs BIOS and game files"

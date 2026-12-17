@@ -1,0 +1,11 @@
+id = "suspicious-package"
+name = "suspicious-package"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["suspicious-package"]
+
+[defaults]
+note = "Inspects third-party installer packages; treat contents as untrusted."

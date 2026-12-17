@@ -1,0 +1,11 @@
+id = "font-ibm-plex-sans-jp"
+name = "font-ibm-plex-sans-jp"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-ibm-plex-sans-jp"]
+
+[defaults]
+note = "IBM Plex Sans Japanese typeface installed to ~/Library/Fonts"

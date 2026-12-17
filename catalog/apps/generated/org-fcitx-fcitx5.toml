@@ -1,0 +1,11 @@
+id = "org-fcitx-fcitx5"
+name = "Fcitx 5"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.fcitx.Fcitx5"]
+
+[defaults]
+note = "input method framework daemon"

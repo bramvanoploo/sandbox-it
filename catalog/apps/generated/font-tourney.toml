@@ -1,0 +1,11 @@
+id = "font-tourney"
+name = "font-tourney"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tourney"]
+
+[defaults]
+note = "Font package (variable display typeface)"

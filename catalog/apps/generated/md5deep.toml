@@ -1,0 +1,8 @@
+id = "md5deep"
+name = "md5deep"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["md5deep"]

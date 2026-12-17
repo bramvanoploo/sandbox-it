@@ -1,0 +1,11 @@
+id = "font-monaspace-var"
+name = "font-monaspace-var"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-monaspace-var"]
+
+[defaults]
+note = "Font cask: variable Monaspace fonts installed to the user font directory; no executable."

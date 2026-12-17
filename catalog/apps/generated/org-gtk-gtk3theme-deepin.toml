@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-deepin"
+name = "Deepin Gtk+ theme"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.deepin"]
+
+[defaults]
+note = "GTK3 theme package; no standalone executable"

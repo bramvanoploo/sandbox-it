@@ -1,0 +1,11 @@
+id = "io-github-sithlord48-blackchocobo"
+name = "Black Chocobo"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.sithlord48.blackchocobo"]
+
+[defaults]
+extra_allow_write = ["~/.blackchocobo"]

@@ -1,0 +1,11 @@
+id = "org-quelea-quelea"
+name = "Quelea"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.quelea.Quelea"]
+
+[defaults]
+note = "Song projection; needs display output and Bibles/hymns data"

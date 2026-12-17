@@ -1,0 +1,11 @@
+id = "nao"
+name = "nao"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["nao"]
+
+[defaults]
+note = "AI code editor for data work"

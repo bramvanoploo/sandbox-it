@@ -1,0 +1,8 @@
+id = "io-github-mlm-games-pomodorot"
+name = "Pomodorot"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.mlm_games.pomodorot"]

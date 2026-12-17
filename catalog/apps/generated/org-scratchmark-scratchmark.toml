@@ -1,0 +1,8 @@
+id = "org-scratchmark-scratchmark"
+name = "Scratchmark"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.scratchmark.Scratchmark"]

@@ -1,0 +1,8 @@
+id = "minimal-racket"
+name = "minimal-racket"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["minimal-racket"]

@@ -1,0 +1,8 @@
+id = "mvfst"
+name = "mvfst"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mvfst"]

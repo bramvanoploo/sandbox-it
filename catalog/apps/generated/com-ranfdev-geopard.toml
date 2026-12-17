@@ -1,0 +1,11 @@
+id = "com-ranfdev-geopard"
+name = "Geopard"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.ranfdev.Geopard"]
+
+[defaults]
+note = "Gemini protocol browser; not HTTP-based"

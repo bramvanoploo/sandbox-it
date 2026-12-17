@@ -1,0 +1,12 @@
+id = "github-beta"
+name = "github@beta"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["github@beta"]
+
+[defaults]
+extra_allowed_domains = ["github.com", "api.github.com", "objects.githubusercontent.com"]
+note = "Beta channel of GitHub Desktop"

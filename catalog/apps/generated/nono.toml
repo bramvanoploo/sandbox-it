@@ -1,0 +1,11 @@
+id = "nono"
+name = "nono"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nono"]
+
+[defaults]
+note = "Sandbox wrapper invoked around agent commands"

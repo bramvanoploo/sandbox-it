@@ -1,0 +1,11 @@
+id = "dynein"
+name = "dynein"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dynein"]
+
+[defaults]
+note = "DynamoDB command-line client"

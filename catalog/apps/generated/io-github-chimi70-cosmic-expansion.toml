@@ -1,0 +1,8 @@
+id = "io-github-chimi70-cosmic-expansion"
+name = "Cosmic Expansion"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.chimi70.cosmic-expansion"]

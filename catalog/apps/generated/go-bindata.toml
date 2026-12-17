@@ -1,0 +1,8 @@
+id = "go-bindata"
+name = "go-bindata"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["go-bindata"]

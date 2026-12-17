@@ -1,0 +1,11 @@
+id = "font-noto-sans-mongolian"
+name = "font-noto-sans-mongolian"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-mongolian"]
+
+[defaults]
+note = "Font-only cask; installs typeface files, no runnable app."

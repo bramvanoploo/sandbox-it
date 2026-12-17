@@ -1,0 +1,8 @@
+id = "mk-configure"
+name = "mk-configure"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mk-configure"]

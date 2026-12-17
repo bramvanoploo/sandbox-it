@@ -1,0 +1,11 @@
+id = "com-irealpro-irealpro"
+name = "iReal Pro"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.irealpro.irealpro"]
+
+[defaults]
+note = "Backing track generator and practice tool for musicians"

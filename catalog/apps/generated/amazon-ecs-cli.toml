@@ -1,0 +1,8 @@
+id = "amazon-ecs-cli"
+name = "amazon-ecs-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["amazon-ecs-cli"]

@@ -1,0 +1,11 @@
+id = "apache-directory-studio"
+name = "apache-directory-studio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["apache-directory-studio"]
+
+[defaults]
+note = "Eclipse-based LDAP client; requires a JDK."

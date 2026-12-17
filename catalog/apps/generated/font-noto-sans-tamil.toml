@@ -1,0 +1,11 @@
+id = "font-noto-sans-tamil"
+name = "font-noto-sans-tamil"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-tamil"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable"

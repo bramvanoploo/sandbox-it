@@ -1,0 +1,8 @@
+id = "com-francescogaglione-cosmicmoney"
+name = "Cosmic money"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.francescogaglione.cosmicmoney"]

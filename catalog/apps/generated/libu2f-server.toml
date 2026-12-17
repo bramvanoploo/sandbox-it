@@ -1,0 +1,11 @@
+id = "libu2f-server"
+name = "libu2f-server"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libu2f-server"]
+
+[defaults]
+note = "U2F server-side library; no GUI"

@@ -1,0 +1,11 @@
+id = "tableau-prep"
+name = "tableau-prep"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tableau-prep"]
+
+[defaults]
+note = "GUI data prep/shaping tool"

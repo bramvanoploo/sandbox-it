@@ -1,0 +1,11 @@
+id = "span-lite"
+name = "span-lite"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["span-lite"]
+
+[defaults]
+note = "Header-only library; no executable, used via includes."

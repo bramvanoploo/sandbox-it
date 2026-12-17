@@ -1,0 +1,11 @@
+id = "pgweb"
+name = "pgweb"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pgweb"]
+
+[defaults]
+note = "Launches a local web UI for browsing Postgres"

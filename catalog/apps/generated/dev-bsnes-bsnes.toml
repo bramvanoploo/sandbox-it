@@ -1,0 +1,8 @@
+id = "dev-bsnes-bsnes"
+name = "bsnes"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.bsnes.bsnes"]

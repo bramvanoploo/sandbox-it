@@ -1,0 +1,8 @@
+id = "editorconfig-checker"
+name = "editorconfig-checker"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["editorconfig-checker"]

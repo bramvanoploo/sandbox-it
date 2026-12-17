@@ -1,0 +1,11 @@
+id = "com-yubico-yubioath"
+name = "Yubico Authenticator"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.yubico.yubioath"]
+
+[defaults]
+note = "Needs USB access to YubiKey reader"

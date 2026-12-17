@@ -1,0 +1,11 @@
+id = "libzdb"
+name = "libzdb"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libzdb"]
+
+[defaults]
+note = "Database connection pool library; no standalone app"

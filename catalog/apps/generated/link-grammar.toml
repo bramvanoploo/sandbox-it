@@ -1,0 +1,8 @@
+id = "link-grammar"
+name = "link-grammar"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["link-grammar"]

@@ -1,0 +1,11 @@
+id = "lzlib"
+name = "lzlib"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lzlib"]
+
+[defaults]
+note = "Compression library; no standalone CLI binary"

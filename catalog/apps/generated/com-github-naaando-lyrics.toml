@@ -1,0 +1,11 @@
+id = "com-github-naaando-lyrics"
+name = "Lyrics"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.naaando.lyrics"]
+
+[defaults]
+note = "GNOME lyrics viewer"

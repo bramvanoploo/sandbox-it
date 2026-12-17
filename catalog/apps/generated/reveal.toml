@@ -1,0 +1,11 @@
+id = "reveal"
+name = "reveal"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["reveal"]
+
+[defaults]
+note = "iOS view debugger; requires simulator/device connection"

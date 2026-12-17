@@ -1,0 +1,11 @@
+id = "netcdf-fortran"
+name = "netcdf-fortran"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["netcdf-fortran"]
+
+[defaults]
+note = "Fortran library bindings for NetCDF"

@@ -1,0 +1,11 @@
+id = "org-gajim-gajim-plugin-openpgp"
+name = "OpenPGP Plugin"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gajim.Gajim.Plugin.openpgp"]
+
+[defaults]
+note = "Gajim plugin; requires Gajim host"

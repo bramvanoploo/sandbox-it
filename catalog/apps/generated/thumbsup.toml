@@ -1,0 +1,8 @@
+id = "thumbsup"
+name = "thumbsup"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["thumbsup"]

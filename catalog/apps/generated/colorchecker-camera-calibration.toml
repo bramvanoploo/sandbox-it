@@ -1,0 +1,8 @@
+id = "colorchecker-camera-calibration"
+name = "colorchecker-camera-calibration"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["colorchecker-camera-calibration"]

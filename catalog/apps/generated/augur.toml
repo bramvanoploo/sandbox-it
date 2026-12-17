@@ -1,0 +1,11 @@
+id = "augur"
+name = "augur"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["augur"]
+
+[defaults]
+note = "Bundles Augur UI and Node, deployed locally"

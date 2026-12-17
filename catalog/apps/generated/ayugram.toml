@@ -1,0 +1,12 @@
+id = "ayugram"
+name = "ayugram"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ayugram"]
+
+[defaults]
+extra_allowed_domains = ["telegram.org", "t.me"]
+note = "Telegram client requiring Telegram server connectivity."

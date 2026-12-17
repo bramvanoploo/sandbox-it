@@ -1,0 +1,11 @@
+id = "tektoncd-cli"
+name = "tektoncd-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tektoncd-cli"]
+
+[defaults]
+note = "Talks to Tekton pipelines via kubeconfig/API"

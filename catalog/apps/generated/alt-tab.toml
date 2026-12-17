@@ -1,0 +1,8 @@
+id = "alt-tab"
+name = "alt-tab"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["alt-tab"]

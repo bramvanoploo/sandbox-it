@@ -1,0 +1,11 @@
+id = "entityx"
+name = "entityx"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["entityx"]
+
+[defaults]
+note = "Header-only C++ ECS library; no executable entrypoint"

@@ -1,0 +1,11 @@
+id = "ktor"
+name = "ktor"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ktor"]
+
+[defaults]
+note = "Generates Ktor project scaffolding from the command line."

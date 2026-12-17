@@ -1,0 +1,11 @@
+id = "cairo"
+name = "cairo"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cairo"]
+
+[defaults]
+note = "Vector graphics library, no standalone binary"

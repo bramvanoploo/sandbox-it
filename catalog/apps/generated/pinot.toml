@@ -1,0 +1,11 @@
+id = "pinot"
+name = "pinot"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pinot"]
+
+[defaults]
+note = "OLAP datastore server daemon; runs as a long-lived service."

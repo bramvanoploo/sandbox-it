@@ -1,0 +1,11 @@
+id = "libnotify"
+name = "libnotify"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libnotify"]
+
+[defaults]
+note = "Desktop notification library; requires a notification daemon"

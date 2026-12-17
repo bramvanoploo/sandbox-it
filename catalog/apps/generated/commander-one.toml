@@ -1,0 +1,8 @@
+id = "commander-one"
+name = "commander-one"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["commander-one"]

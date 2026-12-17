@@ -1,0 +1,11 @@
+id = "rttr"
+name = "rttr"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rttr"]
+
+[defaults]
+note = "C++ reflection library; no executable"

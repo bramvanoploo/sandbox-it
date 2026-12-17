@@ -1,0 +1,11 @@
+id = "spice-gtk"
+name = "spice-gtk"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["spice-gtk"]
+
+[defaults]
+note = "GTK SPICE client libraries for remote desktop display."

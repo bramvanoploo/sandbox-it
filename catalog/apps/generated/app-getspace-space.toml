@@ -1,0 +1,8 @@
+id = "app-getspace-space"
+name = "Space"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.getspace.Space"]

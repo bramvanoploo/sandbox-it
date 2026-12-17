@@ -1,0 +1,11 @@
+id = "icoutils"
+name = "icoutils"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["icoutils"]
+
+[defaults]
+note = "Provides wrestool/icotool for .ico/.cur handling"

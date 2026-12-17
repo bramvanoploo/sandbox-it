@@ -1,0 +1,12 @@
+id = "eksctl"
+name = "eksctl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["eksctl"]
+
+[defaults]
+note = "Manages AWS EKS clusters; needs AWS credentials"
+extra_allowed_domains = ["*.amazonaws.com"]

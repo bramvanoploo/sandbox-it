@@ -1,0 +1,11 @@
+id = "limine"
+name = "limine"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["limine"]
+
+[defaults]
+note = "Bootloader; build-time tooling, no runtime GUI"

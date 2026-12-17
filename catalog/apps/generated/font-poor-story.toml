@@ -1,0 +1,11 @@
+id = "font-poor-story"
+name = "font-poor-story"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-poor-story"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]

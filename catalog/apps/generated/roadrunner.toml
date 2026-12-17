@@ -1,0 +1,11 @@
+id = "roadrunner"
+name = "roadrunner"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["roadrunner"]
+
+[defaults]
+note = "PHP app server/process manager; needs config file and listens on a port"

@@ -1,0 +1,8 @@
+id = "net-clonehero-clonehero"
+name = "Clone Hero"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.clonehero.CloneHero"]

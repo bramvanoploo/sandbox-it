@@ -1,0 +1,11 @@
+id = "syncalicious"
+name = "syncalicious"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["syncalicious"]
+
+[defaults]
+note = "Java app syncing dotfiles/preferences"

@@ -1,0 +1,11 @@
+id = "xquartz"
+name = "xquartz"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["xquartz"]
+
+[defaults]
+note = "X11 display server; runs as a background app."

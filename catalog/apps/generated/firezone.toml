@@ -1,0 +1,11 @@
+id = "firezone"
+name = "firezone"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["firezone"]
+
+[defaults]
+note = "Zero-trust VPN client; may require elevated privileges"

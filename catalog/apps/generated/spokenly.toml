@@ -1,0 +1,11 @@
+id = "spokenly"
+name = "spokenly"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["spokenly"]
+
+[defaults]
+note = "Dictation/transcription with AI editing"

@@ -1,0 +1,11 @@
+id = "lfe"
+name = "lfe"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lfe"]
+
+[defaults]
+note = "Lisp runtime/compiler for the Erlang VM"

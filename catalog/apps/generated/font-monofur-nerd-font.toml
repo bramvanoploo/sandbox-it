@@ -1,0 +1,11 @@
+id = "font-monofur-nerd-font"
+name = "font-monofur-nerd-font"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-monofur-nerd-font"]
+
+[defaults]
+note = "Patched Nerd Font cask; installs typeface files into system font directories."

@@ -1,0 +1,11 @@
+id = "libheif"
+name = "libheif"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libheif"]
+
+[defaults]
+note = "HEIF codec library; includes heif-convert/heif-enc CLI tools"

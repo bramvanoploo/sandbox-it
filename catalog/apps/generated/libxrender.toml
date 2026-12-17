@@ -1,0 +1,11 @@
+id = "libxrender"
+name = "libxrender"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxrender"]
+
+[defaults]
+note = "X Render extension library"

@@ -1,0 +1,12 @@
+id = "org-gnome-crosswords-puzzlesets-technopol"
+name = "TECHNOPOL crosswords downloader"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.Crosswords.PuzzleSets.technopol"]
+
+[defaults]
+note = "Downloads Polish crossword puzzle sets."
+extra_allowed_domains = ["technopol.com.pl"]

@@ -1,0 +1,11 @@
+id = "com-snekstudio-snekstudio"
+name = "Snek Studio"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.snekstudio.Snekstudio"]
+
+[defaults]
+note = "VTuber avatar animation/streaming tool"

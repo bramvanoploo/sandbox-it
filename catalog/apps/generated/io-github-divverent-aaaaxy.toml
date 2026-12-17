@@ -1,0 +1,11 @@
+id = "io-github-divverent-aaaaxy"
+name = "AAAAXY"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.divverent.aaaaxy"]
+
+[defaults]
+note = "Puzzle platformer game; no game category available"

@@ -1,0 +1,8 @@
+id = "json2hcl"
+name = "json2hcl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["json2hcl"]

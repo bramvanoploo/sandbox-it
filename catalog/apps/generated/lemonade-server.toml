@@ -1,0 +1,11 @@
+id = "lemonade-server"
+name = "lemonade-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lemonade-server"]
+
+[defaults]
+note = "Local LLM inference server; runs as daemon exposing API"

@@ -1,0 +1,11 @@
+id = "aws-c-event-stream"
+name = "aws-c-event-stream"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aws-c-event-stream"]
+
+[defaults]
+note = "C99 library dependency, no executable"

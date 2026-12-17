@@ -1,0 +1,11 @@
+id = "vde"
+name = "vde"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vde"]
+
+[defaults]
+note = "Runs vde_plu virtual Ethernet switch daemon; needs privileged networking."

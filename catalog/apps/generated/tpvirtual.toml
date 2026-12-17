@@ -1,0 +1,11 @@
+id = "tpvirtual"
+name = "tpvirtual"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tpvirtual"]
+
+[defaults]
+note = "Indoor cycling game GUI"

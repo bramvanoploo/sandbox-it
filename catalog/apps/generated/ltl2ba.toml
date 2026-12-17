@@ -1,0 +1,8 @@
+id = "ltl2ba"
+name = "ltl2ba"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ltl2ba"]

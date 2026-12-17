@@ -1,0 +1,11 @@
+id = "com-thincast-client"
+name = "Thincast Remote Desktop Client"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.thincast.client"]
+
+[defaults]
+note = "RDP client; connects to user-specified remote hosts"

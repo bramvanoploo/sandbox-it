@@ -1,0 +1,11 @@
+id = "meta-vr-developer-hub"
+name = "meta-vr-developer-hub"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["meta-vr-developer-hub"]
+
+[defaults]
+note = "VR development tooling GUI"

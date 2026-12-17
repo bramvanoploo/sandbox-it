@@ -1,0 +1,11 @@
+id = "org-freeplane-app"
+name = "Freeplane"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freeplane.App"]
+
+[defaults]
+note = "Mind mapping / knowledge management"

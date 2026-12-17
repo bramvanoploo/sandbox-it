@@ -1,0 +1,8 @@
+id = "consul-backinator"
+name = "consul-backinator"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["consul-backinator"]

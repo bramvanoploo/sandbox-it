@@ -1,0 +1,12 @@
+id = "font-dejavu-sans-mono-for-powerline"
+name = "font-dejavu-sans-mono-for-powerline"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-dejavu-sans-mono-for-powerline"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Patched monospace font for terminal/powerline use."

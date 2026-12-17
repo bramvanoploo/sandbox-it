@@ -1,0 +1,11 @@
+id = "libfyaml"
+name = "libfyaml"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libfyaml"]
+
+[defaults]
+note = "YAML parser/emitter library only"

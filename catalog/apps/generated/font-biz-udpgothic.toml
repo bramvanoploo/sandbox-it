@@ -1,0 +1,11 @@
+id = "font-biz-udpgothic"
+name = "font-biz-udpgothic"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-biz-udpgothic"]
+
+[defaults]
+note = "Font-only cask; no executable"

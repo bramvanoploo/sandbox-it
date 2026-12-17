@@ -1,0 +1,11 @@
+id = "kkterm"
+name = "kkterm"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["kkterm"]
+
+[defaults]
+note = "SSH/SFTP administration workspace; needs outbound network access"

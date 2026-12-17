@@ -1,0 +1,11 @@
+id = "font-diplomata"
+name = "font-diplomata"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-diplomata"]
+
+[defaults]
+note = "Font package; no executable, installs typeface files"

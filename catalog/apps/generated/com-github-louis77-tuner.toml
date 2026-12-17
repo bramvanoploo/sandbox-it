@@ -1,0 +1,8 @@
+id = "com-github-louis77-tuner"
+name = "Tuner"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.louis77.tuner"]

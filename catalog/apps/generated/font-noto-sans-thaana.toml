@@ -1,0 +1,11 @@
+id = "font-noto-sans-thaana"
+name = "font-noto-sans-thaana"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-thaana"]
+
+[defaults]
+note = "Font package; no executable to sandbox"

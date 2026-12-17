@@ -1,0 +1,11 @@
+id = "games-zetsubou-anadventurersgallantry"
+name = "An Adventurer's Gallantry"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["games.zetsubou.AnAdventurersGallantry"]
+
+[defaults]
+note = "Visual novel game; no dedicated game category"

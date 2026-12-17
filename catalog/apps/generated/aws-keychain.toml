@@ -1,0 +1,11 @@
+id = "aws-keychain"
+name = "aws-keychain"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aws-keychain"]
+
+[defaults]
+note = "AWS credential helper backed by macOS keychain"

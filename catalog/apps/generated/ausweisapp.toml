@@ -1,0 +1,8 @@
+id = "ausweisapp"
+name = "ausweisapp"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ausweisapp"]

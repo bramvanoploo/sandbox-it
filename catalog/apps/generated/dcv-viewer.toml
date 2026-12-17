@@ -1,0 +1,11 @@
+id = "dcv-viewer"
+name = "dcv-viewer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dcv-viewer"]
+
+[defaults]
+note = "Remote display client; needs outbound access to DCV broker/host"

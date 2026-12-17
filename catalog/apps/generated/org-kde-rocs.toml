@@ -1,0 +1,11 @@
+id = "org-kde-rocs"
+name = "Rocs"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.rocs"]
+
+[defaults]
+note = "Graph theory drawing and analysis tool"

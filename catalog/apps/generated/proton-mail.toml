@@ -1,0 +1,11 @@
+id = "proton-mail"
+name = "proton-mail"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["proton-mail"]
+
+[defaults]
+extra_allowed_domains = ["mail.proton.me", "account.proton.me"]

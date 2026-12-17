@@ -1,0 +1,11 @@
+id = "com-cloudchewie-cloudotp"
+name = "CloudOTP"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.cloudchewie.cloudotp"]
+
+[defaults]
+note = "TOTP/2FA authenticator"

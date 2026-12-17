@@ -1,0 +1,11 @@
+id = "com-todoist-todoist"
+name = "Todoist"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.todoist.Todoist"]
+
+[defaults]
+extra_allowed_domains = ["todoist.com", "api.todoist.com"]

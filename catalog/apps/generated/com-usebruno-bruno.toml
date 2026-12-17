@@ -1,0 +1,11 @@
+id = "com-usebruno-bruno"
+name = "Bruno"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.usebruno.Bruno"]
+
+[defaults]
+note = "GUI API client for REST requests"

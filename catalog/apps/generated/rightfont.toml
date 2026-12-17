@@ -1,0 +1,11 @@
+id = "rightfont"
+name = "rightfont"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["rightfont"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]

@@ -1,0 +1,11 @@
+id = "font-estedad"
+name = "font-estedad"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-estedad"]
+
+[defaults]
+note = "Typeface files only; no executable app."

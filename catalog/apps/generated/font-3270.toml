@@ -1,0 +1,11 @@
+id = "font-3270"
+name = "font-3270"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-3270"]
+
+[defaults]
+note = "Font package; installs into ~/Library/Fonts, no executable"

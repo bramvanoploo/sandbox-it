@@ -1,0 +1,8 @@
+id = "com-mediahuman-lyricsfinder"
+name = "Lyrics Finder"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.mediahuman.LyricsFinder"]

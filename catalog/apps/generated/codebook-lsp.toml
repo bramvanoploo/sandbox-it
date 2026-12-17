@@ -1,0 +1,11 @@
+id = "codebook-lsp"
+name = "codebook-lsp"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["codebook-lsp"]
+
+[defaults]
+note = "LSP server spawned by editors over stdio"

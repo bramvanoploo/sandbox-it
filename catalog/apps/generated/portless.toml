@@ -1,0 +1,11 @@
+id = "portless"
+name = "portless"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["portless"]
+
+[defaults]
+note = "Named local URLs replacing port numbers; runs a local proxy."

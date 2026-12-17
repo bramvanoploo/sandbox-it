@@ -1,0 +1,11 @@
+id = "font-nanum-square-round"
+name = "font-nanum-square-round"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-nanum-square-round"]
+
+[defaults]
+note = "Font cask; installs Nanum Square Round typeface files"

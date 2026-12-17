@@ -1,0 +1,11 @@
+id = "org-kde-kstars"
+name = "KStars"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.kstars"]
+
+[defaults]
+note = "Desktop planetarium"

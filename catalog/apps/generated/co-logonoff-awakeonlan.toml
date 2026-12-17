@@ -1,0 +1,8 @@
+id = "co-logonoff-awakeonlan"
+name = "Awake on LAN"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["co.logonoff.awakeonlan"]

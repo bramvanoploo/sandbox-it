@@ -1,0 +1,11 @@
+id = "font-anek-latin"
+name = "font-anek-latin"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-anek-latin"]
+
+[defaults]
+note = "Font cask; variable-weight typeface, no executable UI"

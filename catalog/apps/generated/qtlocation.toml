@@ -1,0 +1,11 @@
+id = "qtlocation"
+name = "qtlocation"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qtlocation"]
+
+[defaults]
+note = "Qt library module (location/navigational APIs), no standalone UI."

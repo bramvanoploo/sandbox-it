@@ -1,0 +1,11 @@
+id = "itsytv"
+name = "itsytv"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["itsytv"]
+
+[defaults]
+note = "Menu bar Apple TV remote"

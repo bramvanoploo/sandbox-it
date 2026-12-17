@@ -1,0 +1,11 @@
+id = "font-meslo-for-powerline"
+name = "font-meslo-for-powerline"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-meslo-for-powerline"]
+
+[defaults]
+note = "Patched monospace font for status line symbols"

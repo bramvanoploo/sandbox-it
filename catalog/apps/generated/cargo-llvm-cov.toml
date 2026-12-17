@@ -1,0 +1,8 @@
+id = "cargo-llvm-cov"
+name = "cargo-llvm-cov"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cargo-llvm-cov"]

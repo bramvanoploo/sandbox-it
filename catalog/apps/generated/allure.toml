@@ -1,0 +1,11 @@
+id = "allure"
+name = "allure"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["allure"]
+
+[defaults]
+note = "Generates static HTML reports; can serve them locally"

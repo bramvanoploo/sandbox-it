@@ -1,0 +1,11 @@
+id = "logstalgia"
+name = "logstalgia"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["logstalgia"]
+
+[defaults]
+note = "Reads web server access logs and renders animated visualization"

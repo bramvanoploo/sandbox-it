@@ -1,0 +1,11 @@
+id = "x32-edit"
+name = "x32-edit"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["x32-edit"]
+
+[defaults]
+note = "Remote editor for Behringer X32 consoles over LAN"

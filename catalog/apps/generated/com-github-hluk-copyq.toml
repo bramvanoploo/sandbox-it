@@ -1,0 +1,8 @@
+id = "com-github-hluk-copyq"
+name = "CopyQ"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.hluk.copyq"]

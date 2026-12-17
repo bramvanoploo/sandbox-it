@@ -1,0 +1,11 @@
+id = "com-seal-one-sealone"
+name = "Seal One"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.seal_one.SealOne"]
+
+[defaults]
+note = "Requires Seal One signature hardware access"

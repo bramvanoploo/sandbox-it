@@ -1,0 +1,11 @@
+id = "io-itch-keyikedalube-ndang-type-off"
+name = "Type Off"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.itch.keyikedalube_ndang.Type-Off"]
+
+[defaults]
+note = "Typing speed game"

@@ -1,0 +1,11 @@
+id = "insomnia-alpha"
+name = "insomnia@alpha"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["insomnia@alpha"]
+
+[defaults]
+note = "API client; outbound HTTP to user-configured endpoints"

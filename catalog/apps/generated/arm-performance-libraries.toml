@@ -1,0 +1,11 @@
+id = "arm-performance-libraries"
+name = "arm-performance-libraries"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["arm-performance-libraries"]
+
+[defaults]
+note = "Math library package, no user-facing UI"

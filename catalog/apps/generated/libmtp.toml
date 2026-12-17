@@ -1,0 +1,11 @@
+id = "libmtp"
+name = "libmtp"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmtp"]
+
+[defaults]
+note = "MTP device protocol library; no UI."

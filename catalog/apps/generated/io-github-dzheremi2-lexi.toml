@@ -1,0 +1,11 @@
+id = "io-github-dzheremi2-lexi"
+name = "Lexi"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.dzheremi2.lexi"]
+
+[defaults]
+note = "Custom dictionary builder"

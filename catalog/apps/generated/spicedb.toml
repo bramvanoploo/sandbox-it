@@ -1,0 +1,11 @@
+id = "spicedb"
+name = "spicedb"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["spicedb"]
+
+[defaults]
+note = "Long-running authorization database server"

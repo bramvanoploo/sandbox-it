@@ -1,0 +1,11 @@
+id = "gtranslator"
+name = "gtranslator"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gtranslator"]
+
+[defaults]
+note = "GUI editor for gettext PO translation files"

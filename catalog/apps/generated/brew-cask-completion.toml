@@ -1,0 +1,11 @@
+id = "brew-cask-completion"
+name = "brew-cask-completion"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["brew-cask-completion"]
+
+[defaults]
+note = "Fish shell completion file, not a standalone executable"

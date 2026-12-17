@@ -1,0 +1,8 @@
+id = "npm-check-updates"
+name = "npm-check-updates"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["npm-check-updates"]

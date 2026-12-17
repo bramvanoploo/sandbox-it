@@ -1,0 +1,8 @@
+id = "style-check"
+name = "style-check"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["style-check"]

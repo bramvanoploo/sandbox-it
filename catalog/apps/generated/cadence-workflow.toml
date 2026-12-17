@@ -1,0 +1,11 @@
+id = "cadence-workflow"
+name = "cadence-workflow"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cadence-workflow"]
+
+[defaults]
+note = "Long-running orchestration engine daemon."

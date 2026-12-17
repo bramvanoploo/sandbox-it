@@ -1,0 +1,11 @@
+id = "pg-partman"
+name = "pg_partman"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pg_partman"]
+
+[defaults]
+note = "PostgreSQL extension; managed via SQL"

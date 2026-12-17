@@ -1,0 +1,11 @@
+id = "org-freedesktop-sdk-extension-dmd"
+name = "dmd"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.dmd"]
+
+[defaults]
+note = "Runtime SDK extension providing the DMD compiler; no GUI entrypoint."

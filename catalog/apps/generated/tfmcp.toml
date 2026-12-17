@@ -1,0 +1,11 @@
+id = "tfmcp"
+name = "tfmcp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tfmcp"]
+
+[defaults]
+note = "Terraform MCP server, typically launched over stdio by an agent client."

@@ -1,0 +1,11 @@
+id = "font-acme"
+name = "font-acme"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-acme"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable"

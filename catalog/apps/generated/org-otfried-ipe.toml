@@ -1,0 +1,11 @@
+id = "org-otfried-ipe"
+name = "Ipe"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.otfried.Ipe"]
+
+[defaults]
+note = "Vector drawing editor for technical figures/PDF"

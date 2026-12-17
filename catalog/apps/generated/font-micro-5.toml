@@ -1,0 +1,11 @@
+id = "font-micro-5"
+name = "font-micro-5"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-micro-5"]
+
+[defaults]
+note = "Font cask; installs typeface files into the user font directory."

@@ -1,0 +1,8 @@
+id = "coq-platform"
+name = "coq-platform"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["coq-platform"]

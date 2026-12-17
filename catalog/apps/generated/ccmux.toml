@@ -1,0 +1,11 @@
+id = "ccmux"
+name = "ccmux"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ccmux"]
+
+[defaults]
+note = "Orchestrates AI coding agents inside tmux"

@@ -1,0 +1,11 @@
+id = "org-mitmproxy-mitmproxy"
+name = "mitmproxy"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.mitmproxy.mitmproxy"]
+
+[defaults]
+note = "Interactive HTTPS proxy; TUI front-end, mitmweb variant serves a web UI"

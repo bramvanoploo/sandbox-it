@@ -1,0 +1,11 @@
+id = "io-github-obiwankennedy-hotshots"
+name = "HotShots"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.obiwankennedy.HotShots"]
+
+[defaults]
+extra_allow_write = ["~/Pictures"]

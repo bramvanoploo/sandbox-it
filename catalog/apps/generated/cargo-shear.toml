@@ -1,0 +1,12 @@
+id = "cargo-shear"
+name = "cargo-shear"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cargo-shear"]
+
+[defaults]
+extra_allow_write = ["~/.cargo"]
+note = "Edits Cargo.toml to remove unused deps."

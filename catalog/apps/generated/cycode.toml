@@ -1,0 +1,11 @@
+id = "cycode"
+name = "cycode"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cycode"]
+
+[defaults]
+note = "Requires API token for scanning"

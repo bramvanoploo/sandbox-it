@@ -1,0 +1,11 @@
+id = "teleport-suite-17"
+name = "teleport-suite@17"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["teleport-suite@17"]
+
+[defaults]
+note = "SSH server daemon plus tctl/tsh CLI"

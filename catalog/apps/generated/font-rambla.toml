@@ -1,0 +1,11 @@
+id = "font-rambla"
+name = "font-rambla"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-rambla"]
+
+[defaults]
+note = "Font files only; no GUI, installed to system font directory"

@@ -1,0 +1,11 @@
+id = "font-economica"
+name = "font-economica"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-economica"]
+
+[defaults]
+note = "Font cask; installs typeface files, no GUI"

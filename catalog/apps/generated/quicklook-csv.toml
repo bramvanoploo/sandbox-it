@@ -1,0 +1,11 @@
+id = "quicklook-csv"
+name = "quicklook-csv"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["quicklook-csv"]
+
+[defaults]
+note = "Quick Look preview plugin"

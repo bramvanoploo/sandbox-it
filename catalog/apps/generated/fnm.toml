@@ -1,0 +1,12 @@
+id = "fnm"
+name = "fnm"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fnm"]
+
+[defaults]
+extra_allow_write = ["~/.fnm"]
+note = "Downloads and installs Node.js versions into ~/.fnm"

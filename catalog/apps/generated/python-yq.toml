@@ -1,0 +1,8 @@
+id = "python-yq"
+name = "python-yq"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["python-yq"]

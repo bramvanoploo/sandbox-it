@@ -1,0 +1,11 @@
+id = "libxdmcp"
+name = "libxdmcp"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxdmcp"]
+
+[defaults]
+note = "X11 protocol client library; no standalone executable"

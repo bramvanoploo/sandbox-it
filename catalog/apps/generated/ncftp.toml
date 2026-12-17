@@ -1,0 +1,8 @@
+id = "ncftp"
+name = "ncftp"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["ncftp"]

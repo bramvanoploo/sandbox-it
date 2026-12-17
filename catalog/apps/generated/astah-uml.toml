@@ -1,0 +1,8 @@
+id = "astah-uml"
+name = "astah-uml"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["astah-uml"]

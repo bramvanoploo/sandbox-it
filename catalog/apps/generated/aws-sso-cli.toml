@@ -1,0 +1,12 @@
+id = "aws-sso-cli"
+name = "aws-sso-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aws-sso-cli"]
+
+[defaults]
+extra_allow_write = ["~/.aws-sso"]
+note = "Manages AWS SSO credentials"

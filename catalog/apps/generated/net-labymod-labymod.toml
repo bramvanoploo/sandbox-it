@@ -1,0 +1,8 @@
+id = "net-labymod-labymod"
+name = "Laby Launcher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.labymod.LabyMod"]

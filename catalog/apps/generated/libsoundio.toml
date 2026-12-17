@@ -1,0 +1,11 @@
+id = "libsoundio"
+name = "libsoundio"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libsoundio"]
+
+[defaults]
+note = "Cross-platform audio I/O library"

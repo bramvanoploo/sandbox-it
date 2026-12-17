@@ -1,0 +1,11 @@
+id = "org-chipass-chipass"
+name = "ChiPass"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.chipass.ChiPass"]
+
+[defaults]
+note = "Password manager; browser integration may need native messaging host access."

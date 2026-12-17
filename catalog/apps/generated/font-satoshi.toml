@@ -1,0 +1,13 @@
+id = "font-satoshi"
+name = "font-satoshi"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-satoshi"]
+
+[defaults]
+working_dir = "~/Library/Fonts"
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font files only, no executable"

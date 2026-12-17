@@ -1,0 +1,11 @@
+id = "fstrm"
+name = "fstrm"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fstrm"]
+
+[defaults]
+note = "Frame Streams C library"

@@ -1,0 +1,11 @@
+id = "diffusionbee"
+name = "diffusionbee"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["diffusionbee"]
+
+[defaults]
+note = "Runs Stable Diffusion locally; needs GPU access and model downloads."

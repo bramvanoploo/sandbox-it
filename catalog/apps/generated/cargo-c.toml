@@ -1,0 +1,13 @@
+id = "cargo-c"
+name = "cargo-c"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cargo-c"]
+
+[defaults]
+extra_allow_write = ["~/.cargo/bin", "~/.cargo/registry", "~/.cargo/git"]
+extra_allowed_domains = ["crates.io", "index.crates.io", "static.crates.io"]
+note = "Builds and installs C-compatible libraries from Rust crates."

@@ -1,0 +1,11 @@
+id = "font-meslo-lg-dz"
+name = "font-meslo-lg-dz"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-meslo-lg-dz"]
+
+[defaults]
+note = "Programming typeface with dotted zeros"

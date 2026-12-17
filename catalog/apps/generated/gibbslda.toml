@@ -1,0 +1,11 @@
+id = "gibbslda"
+name = "gibbslda"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gibbslda"]
+
+[defaults]
+note = "Library package; no user-facing entrypoint"

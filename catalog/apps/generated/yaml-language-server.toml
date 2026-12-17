@@ -1,0 +1,8 @@
+id = "yaml-language-server"
+name = "yaml-language-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["yaml-language-server"]

@@ -1,0 +1,11 @@
+id = "org-kde-trojita"
+name = "trojita"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.trojita"]
+
+[defaults]
+note = "Qt email client"

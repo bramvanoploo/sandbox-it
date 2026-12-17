@@ -1,0 +1,11 @@
+id = "spice-protocol"
+name = "spice-protocol"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["spice-protocol"]
+
+[defaults]
+note = "Header-only protocol library; no runtime binary"

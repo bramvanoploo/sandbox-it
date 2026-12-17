@@ -1,0 +1,11 @@
+id = "font-esteban"
+name = "font-esteban"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-esteban"]
+
+[defaults]
+note = "Typeface files only; no executable app."

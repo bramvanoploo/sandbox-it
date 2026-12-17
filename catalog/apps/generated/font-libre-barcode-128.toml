@@ -1,0 +1,11 @@
+id = "font-libre-barcode-128"
+name = "font-libre-barcode-128"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-libre-barcode-128"]
+
+[defaults]
+note = "Font cask: installs Code 128 barcode font files"

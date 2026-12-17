@@ -1,0 +1,11 @@
+id = "qtgraphs"
+name = "qtgraphs"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qtgraphs"]
+
+[defaults]
+note = "Qt library module for 2D/3D graphs; not a standalone app"

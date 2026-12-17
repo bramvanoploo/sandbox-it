@@ -1,0 +1,11 @@
+id = "libpthread-stubs"
+name = "libpthread-stubs"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libpthread-stubs"]
+
+[defaults]
+note = "Empty stub library providing pthread-stubs.pc."

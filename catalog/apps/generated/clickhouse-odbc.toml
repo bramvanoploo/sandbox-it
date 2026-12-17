@@ -1,0 +1,11 @@
+id = "clickhouse-odbc"
+name = "clickhouse-odbc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["clickhouse-odbc"]
+
+[defaults]
+note = "ODBC driver library, not a user-facing app."

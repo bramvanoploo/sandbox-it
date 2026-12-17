@@ -1,0 +1,8 @@
+id = "alfred-prerelease"
+name = "alfred@prerelease"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["alfred@prerelease"]

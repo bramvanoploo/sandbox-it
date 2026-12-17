@@ -1,0 +1,11 @@
+id = "liblcf"
+name = "liblcf"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["liblcf"]
+
+[defaults]
+note = "Data-access library for RPG Maker 2000/2003 assets."

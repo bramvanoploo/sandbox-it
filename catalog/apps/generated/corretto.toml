@@ -1,0 +1,11 @@
+id = "corretto"
+name = "corretto"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["corretto"]
+
+[defaults]
+note = "Amazon OpenJDK distribution; provides java/javac"

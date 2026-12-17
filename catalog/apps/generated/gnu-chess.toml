@@ -1,0 +1,8 @@
+id = "gnu-chess"
+name = "gnu-chess"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gnu-chess"]

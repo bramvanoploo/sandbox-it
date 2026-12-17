@@ -1,0 +1,11 @@
+id = "imagesnap"
+name = "imagesnap"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["imagesnap"]
+
+[defaults]
+note = "Needs camera/microphone capture access."

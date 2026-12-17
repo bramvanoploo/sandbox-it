@@ -1,0 +1,12 @@
+id = "eclipse-dsl"
+name = "eclipse-dsl"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["eclipse-dsl"]
+
+[defaults]
+extra_allow_write = ["~/eclipse-workspace"]
+note = "Java/DSL IDE; needs writable workspace dir"

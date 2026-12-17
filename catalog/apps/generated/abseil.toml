@@ -1,0 +1,11 @@
+id = "abseil"
+name = "abseil"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["abseil"]
+
+[defaults]
+note = "C++ library; no standalone binary"

@@ -1,0 +1,11 @@
+id = "musikcube"
+name = "musikcube"
+category = "audio-production"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["musikcube"]
+
+[defaults]
+note = "Terminal music player/library server"

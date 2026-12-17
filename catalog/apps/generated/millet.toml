@@ -1,0 +1,11 @@
+id = "millet"
+name = "millet"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["millet"]
+
+[defaults]
+note = "SML language server; runs as an LSP process"

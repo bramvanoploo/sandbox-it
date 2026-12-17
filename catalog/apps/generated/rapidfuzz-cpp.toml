@@ -1,0 +1,11 @@
+id = "rapidfuzz-cpp"
+name = "rapidfuzz-cpp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rapidfuzz-cpp"]
+
+[defaults]
+note = "C++ fuzzy string matching library; no runnable binary"

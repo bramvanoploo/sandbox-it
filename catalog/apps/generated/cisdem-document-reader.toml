@@ -1,0 +1,8 @@
+id = "cisdem-document-reader"
+name = "cisdem-document-reader"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cisdem-document-reader"]

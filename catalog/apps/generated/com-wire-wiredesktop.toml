@@ -1,0 +1,11 @@
+id = "com-wire-wiredesktop"
+name = "Wire"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.wire.WireDesktop"]
+
+[defaults]
+extra_allowed_domains = ["wire.com", "app.wire.com"]

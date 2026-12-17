@@ -1,0 +1,8 @@
+id = "font-fahkwang"
+name = "font-fahkwang"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-fahkwang"]

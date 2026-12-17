@@ -1,0 +1,11 @@
+id = "neovide"
+name = "neovide"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["neovide"]
+
+[defaults]
+note = "GUI frontend; expects neovim on PATH"

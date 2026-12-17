@@ -1,0 +1,8 @@
+id = "5ire"
+name = "5ire"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["5ire"]

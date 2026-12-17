@@ -1,0 +1,11 @@
+id = "xdot"
+name = "xdot"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["xdot"]
+
+[defaults]
+note = "Interactive graph viewer; needs X display"

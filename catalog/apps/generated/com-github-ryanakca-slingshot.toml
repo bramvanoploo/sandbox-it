@@ -1,0 +1,11 @@
+id = "com-github-ryanakca-slingshot"
+name = "Slingshot"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.ryanakca.slingshot"]
+
+[defaults]
+note = "2D arcade game"

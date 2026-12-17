@@ -1,0 +1,8 @@
+id = "io-github-cmus-cmus"
+name = "C* Music Player"
+category = "audio-production"
+app_type = "tui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.cmus.cmus"]

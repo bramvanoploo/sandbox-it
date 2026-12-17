@@ -1,0 +1,8 @@
+id = "io-github-pantheon-tweaks-pantheon-tweaks"
+name = "Pantheon Tweaks"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.pantheon_tweaks.pantheon-tweaks"]

@@ -1,0 +1,11 @@
+id = "qtgrpc"
+name = "qtgrpc"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qtgrpc"]
+
+[defaults]
+note = "Qt library module for gRPC clients; not a standalone app"

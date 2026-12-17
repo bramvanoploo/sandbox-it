@@ -1,0 +1,11 @@
+id = "s2n"
+name = "s2n"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["s2n"]
+
+[defaults]
+note = "TLS/SSL library plus s2n client tools"

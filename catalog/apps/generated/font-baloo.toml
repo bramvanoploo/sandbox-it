@@ -1,0 +1,11 @@
+id = "font-baloo"
+name = "font-baloo"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-baloo"]
+
+[defaults]
+note = "Font package only; no executable"

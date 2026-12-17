@@ -1,0 +1,11 @@
+id = "perl"
+name = "perl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["perl"]
+
+[defaults]
+note = "Interpreter/runtime for Perl scripts."

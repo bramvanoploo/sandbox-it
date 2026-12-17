@@ -1,0 +1,11 @@
+id = "de-shorsh-discord-screenaudio"
+name = "discord-screenaudio"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.shorsh.discord-screenaudio"]
+
+[defaults]
+note = "Routes system audio into Discord screen share"

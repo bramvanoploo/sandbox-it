@@ -1,0 +1,11 @@
+id = "font-everson-mono"
+name = "font-everson-mono"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-everson-mono"]
+
+[defaults]
+note = "Typeface files only; no executable app."

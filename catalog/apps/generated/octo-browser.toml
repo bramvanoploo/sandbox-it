@@ -1,0 +1,11 @@
+id = "octo-browser"
+name = "octo-browser"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["octo-browser"]
+
+[defaults]
+note = "Chromium-based multi-profile browser"

@@ -1,0 +1,8 @@
+id = "nvidia-geforce-now"
+name = "nvidia-geforce-now"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["nvidia-geforce-now"]

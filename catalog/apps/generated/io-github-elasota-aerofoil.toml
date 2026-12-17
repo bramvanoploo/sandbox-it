@@ -1,0 +1,11 @@
+id = "io-github-elasota-aerofoil"
+name = "Aerofoil"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.elasota.aerofoil"]
+
+[defaults]
+note = "Glider PRO remake game."

@@ -1,0 +1,8 @@
+id = "transcrypt"
+name = "transcrypt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["transcrypt"]

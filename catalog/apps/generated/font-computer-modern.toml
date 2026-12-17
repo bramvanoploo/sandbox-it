@@ -1,0 +1,11 @@
+id = "font-computer-modern"
+name = "font-computer-modern"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-computer-modern"]
+
+[defaults]
+note = "TeX typeface family cask; installs into system font directory."

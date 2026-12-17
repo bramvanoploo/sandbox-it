@@ -1,0 +1,11 @@
+id = "font-jost"
+name = "font-jost"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-jost"]
+
+[defaults]
+note = "Font cask: installs typeface files into the system font directory"

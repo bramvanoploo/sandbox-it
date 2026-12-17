@@ -1,0 +1,8 @@
+id = "textream"
+name = "textream"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["textream"]

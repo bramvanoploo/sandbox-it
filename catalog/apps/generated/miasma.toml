@@ -1,0 +1,11 @@
+id = "miasma"
+name = "miasma"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["miasma"]
+
+[defaults]
+note = "Runs an HTTP honeypot server for AI scrapers"

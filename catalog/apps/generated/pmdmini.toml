@@ -1,0 +1,11 @@
+id = "pmdmini"
+name = "pmdmini"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pmdmini"]
+
+[defaults]
+note = "PMD chiptune player"

@@ -1,0 +1,11 @@
+id = "onnx"
+name = "onnx"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["onnx"]
+
+[defaults]
+note = "ML interoperability library, not a standalone app"

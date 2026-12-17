@@ -1,0 +1,11 @@
+id = "wartremover"
+name = "wartremover"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wartremover"]
+
+[defaults]
+note = "Scala lint plugin/CLI"

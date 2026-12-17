@@ -1,0 +1,11 @@
+id = "io-kinvolk-headlamp"
+name = "Headlamp"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.kinvolk.Headlamp"]
+
+[defaults]
+note = "Runs a local server and opens a browser-based Kubernetes dashboard"

@@ -1,0 +1,8 @@
+id = "freac"
+name = "freac"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["freac"]

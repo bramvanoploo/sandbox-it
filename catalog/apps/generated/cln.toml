@@ -1,0 +1,11 @@
+id = "cln"
+name = "cln"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cln"]
+
+[defaults]
+note = "Numeric library; no standalone executable"

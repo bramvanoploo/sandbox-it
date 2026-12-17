@@ -1,0 +1,8 @@
+id = "pd-l2ork"
+name = "pd-l2ork"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pd-l2ork"]

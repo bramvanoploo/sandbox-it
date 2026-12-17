@@ -1,0 +1,8 @@
+id = "mobi-snowball-snowball"
+name = "Snowball"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["mobi.snowball.Snowball"]

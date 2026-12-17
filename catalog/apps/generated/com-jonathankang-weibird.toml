@@ -1,0 +1,11 @@
+id = "com-jonathankang-weibird"
+name = "Weibird"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.jonathankang.Weibird"]
+
+[defaults]
+note = "purpose unverified from summary"

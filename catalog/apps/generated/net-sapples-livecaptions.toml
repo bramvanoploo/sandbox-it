@@ -1,0 +1,11 @@
+id = "net-sapples-livecaptions"
+name = "Live Captions"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sapples.LiveCaptions"]
+
+[defaults]
+note = "Real-time caption overlay; needs audio capture and network for speech service."

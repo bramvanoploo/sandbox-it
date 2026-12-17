@@ -1,0 +1,11 @@
+id = "font-stack-sans-text"
+name = "font-stack-sans-text"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-stack-sans-text"]
+
+[defaults]
+note = "Font cask; variable-weight typeface files only."

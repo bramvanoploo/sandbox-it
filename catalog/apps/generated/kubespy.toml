@@ -1,0 +1,8 @@
+id = "kubespy"
+name = "kubespy"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kubespy"]

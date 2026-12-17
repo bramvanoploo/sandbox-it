@@ -1,0 +1,8 @@
+id = "auto-editor"
+name = "auto-editor"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["auto-editor"]

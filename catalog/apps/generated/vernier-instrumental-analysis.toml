@@ -1,0 +1,11 @@
+id = "vernier-instrumental-analysis"
+name = "vernier-instrumental-analysis"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vernier-instrumental-analysis"]
+
+[defaults]
+note = "Instrument data acquisition GUI"

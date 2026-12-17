@@ -1,0 +1,8 @@
+id = "gpg-tui"
+name = "gpg-tui"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["gpg-tui"]

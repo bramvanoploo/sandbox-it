@@ -1,0 +1,11 @@
+id = "fish-lsp"
+name = "fish-lsp"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fish-lsp"]
+
+[defaults]
+note = "Language server for fish scripts"

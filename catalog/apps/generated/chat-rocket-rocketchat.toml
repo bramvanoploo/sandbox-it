@@ -1,0 +1,8 @@
+id = "chat-rocket-rocketchat"
+name = "Rocket.Chat"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["chat.rocket.RocketChat"]

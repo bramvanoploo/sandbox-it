@@ -1,0 +1,11 @@
+id = "font-playwrite-es-deco-guides"
+name = "font-playwrite-es-deco-guides"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-es-deco-guides"]
+
+[defaults]
+note = "Font cask: decorative handwriting font with guide lines."

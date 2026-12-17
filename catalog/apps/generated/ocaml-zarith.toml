@@ -1,0 +1,11 @@
+id = "ocaml-zarith"
+name = "ocaml-zarith"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ocaml-zarith"]
+
+[defaults]
+note = "OCaml library package; no GUI"

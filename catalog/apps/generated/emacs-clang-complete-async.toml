@@ -1,0 +1,11 @@
+id = "emacs-clang-complete-async"
+name = "emacs-clang-complete-async"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["emacs-clang-complete-async"]
+
+[defaults]
+note = "Emacs plugin, not a standalone executable"

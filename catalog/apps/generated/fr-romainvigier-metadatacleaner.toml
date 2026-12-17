@@ -1,0 +1,8 @@
+id = "fr-romainvigier-metadatacleaner"
+name = "Metadata Cleaner"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["fr.romainvigier.MetadataCleaner"]

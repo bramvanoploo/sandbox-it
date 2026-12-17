@@ -1,0 +1,11 @@
+id = "sakura"
+name = "sakura"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sakura"]
+
+[defaults]
+note = "SakuraFrp tunnel client launcher"

@@ -1,0 +1,11 @@
+id = "drone-cli"
+name = "drone-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["drone-cli"]
+
+[defaults]
+note = "Requires remote Drone CI server URL/token"

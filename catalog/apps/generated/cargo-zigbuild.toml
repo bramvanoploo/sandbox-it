@@ -1,0 +1,8 @@
+id = "cargo-zigbuild"
+name = "cargo-zigbuild"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cargo-zigbuild"]

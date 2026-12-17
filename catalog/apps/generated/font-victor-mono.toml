@@ -1,0 +1,11 @@
+id = "font-victor-mono"
+name = "font-victor-mono"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-victor-mono"]
+
+[defaults]
+note = "Font cask; installs typeface files system-wide."

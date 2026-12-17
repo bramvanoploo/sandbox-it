@@ -1,0 +1,11 @@
+id = "binkd"
+name = "binkd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["binkd"]
+
+[defaults]
+note = "Runs as a daemon; needs outbound TCP for FTN mail"

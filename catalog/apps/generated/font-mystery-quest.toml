@@ -1,0 +1,11 @@
+id = "font-mystery-quest"
+name = "font-mystery-quest"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-mystery-quest"]
+
+[defaults]
+note = "Font package; no executable, installed to user font directory"

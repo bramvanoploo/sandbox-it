@@ -1,0 +1,11 @@
+id = "chrome-cli"
+name = "chrome-cli"
+category = "web-browser"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["chrome-cli"]
+
+[defaults]
+note = "Drives an existing Chrome instance via native messaging host"

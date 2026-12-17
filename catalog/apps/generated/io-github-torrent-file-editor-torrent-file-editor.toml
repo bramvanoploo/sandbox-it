@@ -1,0 +1,11 @@
+id = "io-github-torrent-file-editor-torrent-file-editor"
+name = "Torrent File Editor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.torrent_file_editor.Torrent-file-editor"]
+
+[defaults]
+note = "Edits .torrent metadata files"

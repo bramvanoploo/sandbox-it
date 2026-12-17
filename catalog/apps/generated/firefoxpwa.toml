@@ -1,0 +1,11 @@
+id = "firefoxpwa"
+name = "firefoxpwa"
+category = "web-browser"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["firefoxpwa"]
+
+[defaults]
+note = "Installs and launches PWAs via Firefox"

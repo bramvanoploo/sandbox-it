@@ -1,0 +1,11 @@
+id = "io-jamulus-jamulus"
+name = "Jamulus"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.jamulus.Jamulus"]
+
+[defaults]
+note = "Real-time audio jam client; needs network to jam servers"

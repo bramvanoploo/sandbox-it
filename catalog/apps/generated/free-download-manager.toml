@@ -1,0 +1,8 @@
+id = "free-download-manager"
+name = "free-download-manager"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["free-download-manager"]

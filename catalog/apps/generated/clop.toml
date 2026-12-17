@@ -1,0 +1,12 @@
+id = "clop"
+name = "clop"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["clop"]
+
+[defaults]
+extra_allow_write = ["~/Downloads"]
+note = "Exports optimized images/video"

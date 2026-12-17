@@ -1,0 +1,11 @@
+id = "hyperestraier"
+name = "hyperestraier"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hyperestraier"]
+
+[defaults]
+note = "Search engine with HTTP search daemon plus CLI indexers."

@@ -1,0 +1,8 @@
+id = "net-sourceforge-artha-artha"
+name = "Artha"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sourceforge.artha.Artha"]

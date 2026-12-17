@@ -1,0 +1,11 @@
+id = "font-kelly-slab"
+name = "font-kelly-slab"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-kelly-slab"]
+
+[defaults]
+note = "Font package (Latin/Cyrillic display); no executable"

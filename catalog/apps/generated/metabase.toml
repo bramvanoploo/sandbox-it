@@ -1,0 +1,11 @@
+id = "metabase"
+name = "metabase"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["metabase"]
+
+[defaults]
+note = "BI server, web UI on port 3000"

@@ -1,0 +1,11 @@
+id = "lv2"
+name = "lv2"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lv2"]
+
+[defaults]
+note = "LilyPond-adjacent audio plugin spec/headers; no interactive app"

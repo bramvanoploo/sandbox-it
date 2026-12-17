@@ -1,0 +1,11 @@
+id = "chromium-gost"
+name = "chromium-gost"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["chromium-gost"]
+
+[defaults]
+note = "Chromium fork with GOST crypto support"

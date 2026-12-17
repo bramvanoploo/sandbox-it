@@ -1,0 +1,11 @@
+id = "gfxcardstatus"
+name = "gfxcardstatus"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gfxcardstatus"]
+
+[defaults]
+note = "Menu bar monitor for discrete/integrated GPU switching"

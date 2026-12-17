@@ -1,0 +1,8 @@
+id = "valley"
+name = "valley"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["valley"]

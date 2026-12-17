@@ -1,0 +1,11 @@
+id = "ml-prevete-daty"
+name = "Daty"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ml.prevete.Daty"]
+
+[defaults]
+note = "Edits Wikidata via API; requires network access."

@@ -1,0 +1,8 @@
+id = "ntfs2btrfs"
+name = "ntfs2btrfs"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ntfs2btrfs"]

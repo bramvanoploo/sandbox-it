@@ -1,0 +1,11 @@
+id = "dawn"
+name = "dawn"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dawn"]
+
+[defaults]
+note = "Minecraft launcher/client; needs write access to game dir"

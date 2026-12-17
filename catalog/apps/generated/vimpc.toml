@@ -1,0 +1,11 @@
+id = "vimpc"
+name = "vimpc"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["vimpc"]
+
+[defaults]
+note = "Talks to local MPD daemon on port 6600"

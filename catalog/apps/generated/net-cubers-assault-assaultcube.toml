@@ -1,0 +1,11 @@
+id = "net-cubers-assault-assaultcube"
+name = "AssaultCube"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.cubers.assault.AssaultCube"]
+
+[defaults]
+note = "Online multiplayer FPS; needs UDP network access"

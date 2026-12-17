@@ -1,0 +1,11 @@
+id = "org-tenacityaudio-tenacity"
+name = "Tenacity"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.tenacityaudio.Tenacity"]
+
+[defaults]
+note = "Audacity fork for recording and audio editing"

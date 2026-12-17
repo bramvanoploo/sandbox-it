@@ -1,0 +1,12 @@
+id = "lastpass-cli"
+name = "lastpass-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lastpass-cli"]
+
+[defaults]
+extra_allow_write = ["~/.lastpass"]
+note = "Caches decrypted vault data locally"

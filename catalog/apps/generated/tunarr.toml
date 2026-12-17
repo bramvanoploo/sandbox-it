@@ -1,0 +1,11 @@
+id = "tunarr"
+name = "tunarr"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tunarr"]
+
+[defaults]
+note = "Runs a local web UI server for virtual channels"

@@ -1,0 +1,11 @@
+id = "splice"
+name = "splice"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["splice"]
+
+[defaults]
+extra_allowed_domains = ["splice.com"]

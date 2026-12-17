@@ -1,0 +1,8 @@
+id = "com-valvesoftware-steam-compatibilitytool-boxtron"
+name = "Boxtron"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.valvesoftware.Steam.CompatibilityTool.Boxtron"]

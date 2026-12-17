@@ -1,0 +1,11 @@
+id = "revisionist"
+name = "revisionist"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["revisionist"]
+
+[defaults]
+note = "Git client; needs repo access and remote git hosts"

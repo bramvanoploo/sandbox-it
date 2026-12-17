@@ -1,0 +1,12 @@
+id = "font-epunda-slab"
+name = "font-epunda-slab"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-epunda-slab"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Variable font cask; installs into user font directory."

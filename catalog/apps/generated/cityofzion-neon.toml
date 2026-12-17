@@ -1,0 +1,8 @@
+id = "cityofzion-neon"
+name = "cityofzion-neon"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cityofzion-neon"]

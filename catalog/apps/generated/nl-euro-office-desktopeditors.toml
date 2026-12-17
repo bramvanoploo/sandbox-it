@@ -1,0 +1,8 @@
+id = "nl-euro-office-desktopeditors"
+name = "Euro-Office"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["nl.euro_office.desktopeditors"]

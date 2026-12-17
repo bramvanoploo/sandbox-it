@@ -1,0 +1,8 @@
+id = "ecflow-ui"
+name = "ecflow-ui"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ecflow-ui"]

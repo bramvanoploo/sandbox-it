@@ -1,0 +1,11 @@
+id = "pelican"
+name = "pelican"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pelican"]
+
+[defaults]
+note = "Static site generator invoked from the command line"

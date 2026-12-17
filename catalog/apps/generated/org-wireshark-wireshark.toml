@@ -1,0 +1,11 @@
+id = "org-wireshark-wireshark"
+name = "Wireshark"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.wireshark.Wireshark"]
+
+[defaults]
+note = "Capture support disabled; analysis of captures only."

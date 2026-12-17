@@ -1,0 +1,11 @@
+id = "font-b612-mono"
+name = "font-b612-mono"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-b612-mono"]
+
+[defaults]
+note = "Font files only; no executable"

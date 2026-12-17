@@ -1,0 +1,11 @@
+id = "mysql"
+name = "mysql"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mysql"]
+
+[defaults]
+note = "MySQL database server daemon (mysqld)"

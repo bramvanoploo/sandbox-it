@@ -1,0 +1,11 @@
+id = "lib3ds"
+name = "lib3ds"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lib3ds"]
+
+[defaults]
+note = "Shared library only; no standalone executable"

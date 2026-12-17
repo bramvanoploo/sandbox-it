@@ -1,0 +1,11 @@
+id = "opensaml"
+name = "opensaml"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["opensaml"]
+
+[defaults]
+note = "SAML library; no standalone app"

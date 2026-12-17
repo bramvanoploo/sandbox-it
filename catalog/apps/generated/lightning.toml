@@ -1,0 +1,11 @@
+id = "lightning"
+name = "lightning"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lightning"]
+
+[defaults]
+note = "Runtime codegen library; no standalone binary"

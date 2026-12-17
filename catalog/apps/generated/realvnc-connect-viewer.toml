@@ -1,0 +1,8 @@
+id = "realvnc-connect-viewer"
+name = "realvnc-connect-viewer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["realvnc-connect-viewer"]

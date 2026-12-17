@@ -1,0 +1,11 @@
+id = "fava"
+name = "fava"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["fava"]
+
+[defaults]
+note = "Runs a local web server serving the Beancount UI"

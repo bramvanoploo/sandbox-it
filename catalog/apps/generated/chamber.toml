@@ -1,0 +1,12 @@
+id = "chamber"
+name = "chamber"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["chamber"]
+
+[defaults]
+extra_allowed_domains = ["amazonaws.com"]
+note = "Talks to AWS SSM Parameter Store"

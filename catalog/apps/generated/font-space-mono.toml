@@ -1,0 +1,11 @@
+id = "font-space-mono"
+name = "font-space-mono"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-space-mono"]
+
+[defaults]
+note = "Font package installed to system font directory; no executable."

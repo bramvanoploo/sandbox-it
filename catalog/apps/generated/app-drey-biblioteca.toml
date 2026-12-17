@@ -1,0 +1,8 @@
+id = "app-drey-biblioteca"
+name = "Biblioteca"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.drey.Biblioteca"]

@@ -1,0 +1,11 @@
+id = "cloud-provider-kind"
+name = "cloud-provider-kind"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cloud-provider-kind"]
+
+[defaults]
+note = "Runs as a daemon alongside kind clusters"

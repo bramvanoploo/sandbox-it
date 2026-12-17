@@ -1,0 +1,11 @@
+id = "subfinder"
+name = "subfinder"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["subfinder"]
+
+[defaults]
+note = "Needs outbound DNS/HTTP for probing"

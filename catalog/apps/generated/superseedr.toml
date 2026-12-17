@@ -1,0 +1,8 @@
+id = "superseedr"
+name = "superseedr"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["superseedr"]

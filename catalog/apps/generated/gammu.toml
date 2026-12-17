@@ -1,0 +1,11 @@
+id = "gammu"
+name = "gammu"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gammu"]
+
+[defaults]
+note = "Controls phones via serial/Bluetooth/AT"

@@ -1,0 +1,12 @@
+id = "com-ktechpit-red"
+name = "Red"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.ktechpit.red"]
+
+[defaults]
+extra_allowed_domains = ["youtube.com", "googlevideo.com"]
+note = "Ad-free YouTube client"

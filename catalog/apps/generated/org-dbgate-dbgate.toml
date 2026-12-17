@@ -1,0 +1,8 @@
+id = "org-dbgate-dbgate"
+name = "DbGate"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.dbgate.DbGate"]

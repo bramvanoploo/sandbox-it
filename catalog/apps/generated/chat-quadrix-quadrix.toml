@@ -1,0 +1,11 @@
+id = "chat-quadrix-quadrix"
+name = "Quadrix"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["chat.quadrix.Quadrix"]
+
+[defaults]
+extra_allowed_domains = ["matrix.org"]

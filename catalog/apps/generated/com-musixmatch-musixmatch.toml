@@ -1,0 +1,11 @@
+id = "com-musixmatch-musixmatch"
+name = "Musixmatch"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.musixmatch.Musixmatch"]
+
+[defaults]
+note = "Lyrics/music companion app; no dedicated music-listening category"

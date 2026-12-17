@@ -1,0 +1,11 @@
+id = "libopenmpt"
+name = "libopenmpt"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libopenmpt"]
+
+[defaults]
+note = "Tracked-music decoding library, no executable entrypoint"

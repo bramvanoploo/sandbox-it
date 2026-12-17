@@ -1,0 +1,11 @@
+id = "rabbitmqadmin"
+name = "rabbitmqadmin"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rabbitmqadmin"]
+
+[defaults]
+note = "Talks to RabbitMQ management HTTP API on localhost:15672"

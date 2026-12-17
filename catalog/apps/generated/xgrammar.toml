@@ -1,0 +1,11 @@
+id = "xgrammar"
+name = "xgrammar"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xgrammar"]
+
+[defaults]
+note = "Structured generation library for LLMs"

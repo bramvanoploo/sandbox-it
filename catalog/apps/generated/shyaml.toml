@@ -1,0 +1,8 @@
+id = "shyaml"
+name = "shyaml"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["shyaml"]

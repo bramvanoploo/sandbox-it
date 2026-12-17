@@ -1,0 +1,8 @@
+id = "cfn-lint"
+name = "cfn-lint"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cfn-lint"]

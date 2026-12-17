@@ -1,0 +1,11 @@
+id = "pip-audit"
+name = "pip-audit"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pip-audit"]
+
+[defaults]
+extra_allowed_domains = ["pypi.org"]

@@ -1,0 +1,11 @@
+id = "freeradius-server"
+name = "freeradius-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["freeradius-server"]
+
+[defaults]
+note = "RADIUS authentication daemon; needs config and port binding."

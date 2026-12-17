@@ -1,0 +1,8 @@
+id = "io-github-seadve-kooha"
+name = "Kooha"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.seadve.Kooha"]

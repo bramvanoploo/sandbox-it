@@ -1,0 +1,11 @@
+id = "vtsls"
+name = "vtsls"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vtsls"]
+
+[defaults]
+note = "TypeScript LSP server; runs as stdio service"

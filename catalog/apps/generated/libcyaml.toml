@@ -1,0 +1,11 @@
+id = "libcyaml"
+name = "libcyaml"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libcyaml"]
+
+[defaults]
+note = "Shared C library only; no executable."

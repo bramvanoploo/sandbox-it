@@ -1,0 +1,11 @@
+id = "teamviewer-quicksupport"
+name = "teamviewer-quicksupport"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["teamviewer-quicksupport"]
+
+[defaults]
+note = "Remote support session client"

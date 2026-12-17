@@ -1,0 +1,8 @@
+id = "musicbrainz-picard"
+name = "musicbrainz-picard"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["musicbrainz-picard"]

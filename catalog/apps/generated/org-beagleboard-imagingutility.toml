@@ -1,0 +1,8 @@
+id = "org-beagleboard-imagingutility"
+name = "BeagleBoard Imager"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.beagleboard.imagingutility"]

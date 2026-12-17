@@ -1,0 +1,11 @@
+id = "lgeneral"
+name = "lgeneral"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["lgeneral"]
+
+[defaults]
+note = "SDL turn-based strategy game"

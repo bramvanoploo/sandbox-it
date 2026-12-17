@@ -1,0 +1,11 @@
+id = "s6"
+name = "s6"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["s6"]
+
+[defaults]
+note = "Process supervision suite; runs as supervisor daemon"

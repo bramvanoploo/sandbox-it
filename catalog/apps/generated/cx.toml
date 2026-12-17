@@ -1,0 +1,12 @@
+id = "cx"
+name = "cx"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cx"]
+
+[defaults]
+extra_allowed_domains = ["api.coralogix.com"]
+note = "Requires Coralogix API credentials"

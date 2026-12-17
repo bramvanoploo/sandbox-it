@@ -1,0 +1,8 @@
+id = "spencer"
+name = "spencer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["spencer"]

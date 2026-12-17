@@ -1,0 +1,12 @@
+id = "lan-orangutan"
+name = "lan-orangutan"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lan-orangutan"]
+
+[defaults]
+note = "Network scanner with web dashboard; long-running service"
+extra_allowed_domains = ["localhost"]

@@ -1,0 +1,8 @@
+id = "samsung-magician"
+name = "samsung-magician"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["samsung-magician"]

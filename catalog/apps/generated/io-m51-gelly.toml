@@ -1,0 +1,11 @@
+id = "io-m51-gelly"
+name = "Gelly"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.m51.Gelly"]
+
+[defaults]
+note = "Music player for Jellyfin/Subsonic servers"

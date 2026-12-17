@@ -1,0 +1,11 @@
+id = "font-eater"
+name = "font-eater"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-eater"]
+
+[defaults]
+note = "Font package; no executable app."

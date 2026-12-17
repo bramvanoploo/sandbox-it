@@ -1,0 +1,11 @@
+id = "font-togalite"
+name = "font-togalite"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-togalite"]
+
+[defaults]
+note = "Font package (Japanese typeface)"

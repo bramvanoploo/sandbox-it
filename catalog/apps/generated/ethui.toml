@@ -1,0 +1,12 @@
+id = "ethui"
+name = "ethui"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ethui"]
+
+[defaults]
+extra_allowed_domains = ["ethui.xyz", "github.com", "objects.githubusercontent.com"]
+note = "Ethereum dev toolkit (wallet + anvil); may need RPC endpoints and local node ports."

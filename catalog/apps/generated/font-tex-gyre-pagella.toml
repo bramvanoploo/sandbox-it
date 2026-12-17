@@ -1,0 +1,11 @@
+id = "font-tex-gyre-pagella"
+name = "font-tex-gyre-pagella"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tex-gyre-pagella"]
+
+[defaults]
+note = "Font-only cask; installs typeface files, no runnable app"

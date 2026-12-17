@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-lv2plugins-helm"
+name = "Helm"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Lv2Plugins.Helm"]
+
+[defaults]
+note = "LV2 synth plugin bundle"

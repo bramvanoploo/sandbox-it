@@ -1,0 +1,8 @@
+id = "io-github-philippkosarev-bmi"
+name = "BMI"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.philippkosarev.bmi"]

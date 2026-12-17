@@ -1,0 +1,11 @@
+id = "font-geomini"
+name = "font-geomini"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-geomini"]
+
+[defaults]
+note = "Font package (variable-weight sans); no executable, installed into system font directory"

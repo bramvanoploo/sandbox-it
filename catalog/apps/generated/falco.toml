@@ -1,0 +1,8 @@
+id = "falco"
+name = "falco"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["falco"]

@@ -1,0 +1,8 @@
+id = "io-gitlab-aimtrain-aimtrain"
+name = "Aim Train"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gitlab.aimtrain.aimtrain"]

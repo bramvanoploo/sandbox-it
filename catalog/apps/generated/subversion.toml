@@ -1,0 +1,11 @@
+id = "subversion"
+name = "subversion"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["subversion"]
+
+[defaults]
+note = "Needs network for remote repos"

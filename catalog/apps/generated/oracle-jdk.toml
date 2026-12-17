@@ -1,0 +1,11 @@
+id = "oracle-jdk"
+name = "oracle-jdk"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["oracle-jdk"]
+
+[defaults]
+note = "Java compiler/runtime toolchain"

@@ -1,0 +1,11 @@
+id = "font-migmix-1m"
+name = "font-migmix-1m"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-migmix-1m"]
+
+[defaults]
+note = "Font package; no executable, installed to system font dir"

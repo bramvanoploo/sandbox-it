@@ -1,0 +1,8 @@
+id = "buttercup"
+name = "buttercup"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["buttercup"]

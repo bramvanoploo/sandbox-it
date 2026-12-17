@@ -1,0 +1,8 @@
+id = "ru-yandex-browser"
+name = "Yandex Browser"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ru.yandex.Browser"]

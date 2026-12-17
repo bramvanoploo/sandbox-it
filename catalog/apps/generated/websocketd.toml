@@ -1,0 +1,11 @@
+id = "websocketd"
+name = "websocketd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["websocketd"]
+
+[defaults]
+note = "Daemon wrapping stdio programs as WebSocket endpoints"

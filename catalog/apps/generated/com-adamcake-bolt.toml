@@ -1,0 +1,8 @@
+id = "com-adamcake-bolt"
+name = "Bolt Launcher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.adamcake.Bolt"]

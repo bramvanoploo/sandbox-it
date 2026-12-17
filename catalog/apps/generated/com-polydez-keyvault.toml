@@ -1,0 +1,11 @@
+id = "com-polydez-keyvault"
+name = "OTP Authenticator App"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.polydez.KeyVault"]
+
+[defaults]
+note = "Stores 2FA/OTP secrets locally"

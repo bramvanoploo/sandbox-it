@@ -1,0 +1,11 @@
+id = "tmux-sessionizer"
+name = "tmux-sessionizer"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tmux-sessionizer"]
+
+[defaults]
+note = "Opens git repos as tmux sessions; needs tmux and a repo root."

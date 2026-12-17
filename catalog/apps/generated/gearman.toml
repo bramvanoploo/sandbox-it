@@ -1,0 +1,11 @@
+id = "gearman"
+name = "gearman"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gearman"]
+
+[defaults]
+note = "Job server framework; runs as a worker-dispatch daemon"

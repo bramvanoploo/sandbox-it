@@ -1,0 +1,11 @@
+id = "sc-im"
+name = "sc-im"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["sc-im"]
+
+[defaults]
+note = "ncurses spreadsheet; run in a terminal."

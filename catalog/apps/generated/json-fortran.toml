@@ -1,0 +1,11 @@
+id = "json-fortran"
+name = "json-fortran"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["json-fortran"]
+
+[defaults]
+note = "Fortran JSON API library module"

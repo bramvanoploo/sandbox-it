@@ -1,0 +1,8 @@
+id = "org-tabos-roger"
+name = "Roger Router"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.tabos.roger"]

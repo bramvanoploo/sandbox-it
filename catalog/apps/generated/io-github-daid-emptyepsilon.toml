@@ -1,0 +1,11 @@
+id = "io-github-daid-emptyepsilon"
+name = "EmptyEpsilon"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.daid.EmptyEpsilon"]
+
+[defaults]
+note = "Multiplayer bridge simulator game; no dedicated game category"

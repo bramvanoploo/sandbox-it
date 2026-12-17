@@ -1,0 +1,11 @@
+id = "jruby"
+name = "jruby"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jruby"]
+
+[defaults]
+note = "Ruby interpreter on JVM; run scripts with jruby"

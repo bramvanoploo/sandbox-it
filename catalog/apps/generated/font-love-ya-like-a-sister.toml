@@ -1,0 +1,11 @@
+id = "font-love-ya-like-a-sister"
+name = "font-love-ya-like-a-sister"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-love-ya-like-a-sister"]
+
+[defaults]
+note = "Font cask; installs font files only, no executable"

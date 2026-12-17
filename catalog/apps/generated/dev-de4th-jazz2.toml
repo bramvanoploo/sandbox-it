@@ -1,0 +1,11 @@
+id = "dev-de4th-jazz2"
+name = "Jazz² Resurrection"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.de4th.jazz2"]
+
+[defaults]
+note = "Jazz Jackrabbit 2 reimplementation; no game category available"

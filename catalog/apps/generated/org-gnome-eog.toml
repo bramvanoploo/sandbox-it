@@ -1,0 +1,11 @@
+id = "org-gnome-eog"
+name = "Eye of GNOME"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.eog"]
+
+[defaults]
+note = "Image viewer"

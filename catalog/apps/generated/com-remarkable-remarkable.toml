@@ -1,0 +1,12 @@
+id = "com-remarkable-remarkable"
+name = "reMarkable"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.remarkable.reMarkable"]
+
+[defaults]
+extra_allowed_domains = ["my.remarkable.com"]
+note = "Client for reMarkable e-ink tablet"

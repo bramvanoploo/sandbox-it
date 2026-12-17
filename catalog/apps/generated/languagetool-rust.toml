@@ -1,0 +1,11 @@
+id = "languagetool-rust"
+name = "languagetool-rust"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["languagetool-rust"]
+
+[defaults]
+note = "Rust library/crate wrapping the LanguageTool API"

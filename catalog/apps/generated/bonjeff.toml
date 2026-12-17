@@ -1,0 +1,11 @@
+id = "bonjeff"
+name = "bonjeff"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bonjeff"]
+
+[defaults]
+note = "Live Bonjour service browser"

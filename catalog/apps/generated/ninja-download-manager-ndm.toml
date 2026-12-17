@@ -1,0 +1,8 @@
+id = "ninja-download-manager-ndm"
+name = "ninja-download-manager-ndm"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ninja-download-manager-ndm"]

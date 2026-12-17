@@ -1,0 +1,11 @@
+id = "icecast"
+name = "icecast"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["icecast"]
+
+[defaults]
+note = "Streaming audio daemon; needs config file and network ports."

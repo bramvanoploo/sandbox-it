@@ -1,0 +1,8 @@
+id = "com-dreamsourcelab-dsview"
+name = "DSView"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.dreamsourcelab.DSView"]

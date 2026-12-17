@@ -1,0 +1,8 @@
+id = "readpe"
+name = "readpe"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["readpe"]

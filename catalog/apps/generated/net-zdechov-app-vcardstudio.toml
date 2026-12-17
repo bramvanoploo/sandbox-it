@@ -1,0 +1,12 @@
+id = "net-zdechov-app-vcardstudio"
+name = "vCard Studio"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.zdechov.app.vCardStudio"]
+
+[defaults]
+note = "vCard contact management"
+extra_allow_write = ["~/Contacts"]

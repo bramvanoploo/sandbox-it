@@ -1,0 +1,11 @@
+id = "net-sourceforge-osmo"
+name = "Osmo"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sourceforge.osmo"]
+
+[defaults]
+note = "Personal task/TODO organizer"

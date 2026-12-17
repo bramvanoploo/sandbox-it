@@ -1,0 +1,11 @@
+id = "atuin"
+name = "atuin"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["atuin"]
+
+[defaults]
+note = "Shell history client; sync features need atuin-server"

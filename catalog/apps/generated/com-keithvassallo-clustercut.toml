@@ -1,0 +1,11 @@
+id = "com-keithvassallo-clustercut"
+name = "ClusterCut"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.keithvassallo.clustercut"]
+
+[defaults]
+note = "Runs as a background clipboard sync service"

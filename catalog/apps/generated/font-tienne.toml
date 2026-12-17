@@ -1,0 +1,11 @@
+id = "font-tienne"
+name = "font-tienne"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tienne"]
+
+[defaults]
+note = "Font-only cask; no executable, installs typeface files"

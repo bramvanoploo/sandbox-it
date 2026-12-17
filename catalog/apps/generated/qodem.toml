@@ -1,0 +1,8 @@
+id = "qodem"
+name = "qodem"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qodem"]

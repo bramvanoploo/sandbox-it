@@ -1,0 +1,8 @@
+id = "font-antic-didone"
+name = "font-antic-didone"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-antic-didone"]

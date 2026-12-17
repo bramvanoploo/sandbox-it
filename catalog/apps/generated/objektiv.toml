@@ -1,0 +1,8 @@
+id = "objektiv"
+name = "objektiv"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["objektiv"]

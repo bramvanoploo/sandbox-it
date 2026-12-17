@@ -1,0 +1,8 @@
+id = "honker"
+name = "honker"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["honker"]

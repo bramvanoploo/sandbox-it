@@ -1,0 +1,8 @@
+id = "opendisplay-receiver"
+name = "opendisplay-receiver"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["opendisplay-receiver"]

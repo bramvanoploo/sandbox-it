@@ -1,0 +1,11 @@
+id = "io-github-bkbilly-lnxlink"
+name = "LNXlink"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.bkbilly.lnxlink"]
+
+[defaults]
+note = "MQTT-based remote machine management agent."

@@ -1,0 +1,11 @@
+id = "gtop"
+name = "gtop"
+category = "system-utility"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["gtop"]
+
+[defaults]
+note = "Terminal system/process monitor"

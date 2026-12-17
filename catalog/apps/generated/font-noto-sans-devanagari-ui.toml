@@ -1,0 +1,12 @@
+id = "font-noto-sans-devanagari-ui"
+name = "font-noto-sans-devanagari-ui"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-devanagari-ui"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font package (Devanagari UI)"

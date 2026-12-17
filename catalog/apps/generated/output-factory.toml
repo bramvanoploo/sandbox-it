@@ -1,0 +1,8 @@
+id = "output-factory"
+name = "output-factory"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["output-factory"]

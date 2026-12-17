@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-plugins-x42plugins"
+name = "x42Plugins"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.x42Plugins"]
+
+[defaults]
+note = "LV2 plugin bundle; used inside a DAW/host"

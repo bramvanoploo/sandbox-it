@@ -1,0 +1,11 @@
+id = "com-obsproject-studio-plugin-textpthread"
+name = "Pthread Text"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.obsproject.Studio.Plugin.TextPthread"]
+
+[defaults]
+note = "OBS Studio plugin, not standalone"

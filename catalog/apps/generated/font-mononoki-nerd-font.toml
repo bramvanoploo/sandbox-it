@@ -1,0 +1,11 @@
+id = "font-mononoki-nerd-font"
+name = "font-mononoki-nerd-font"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-mononoki-nerd-font"]
+
+[defaults]
+note = "Font-only cask; patched monospace typeface with icon glyphs."

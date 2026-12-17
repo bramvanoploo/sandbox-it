@@ -1,0 +1,12 @@
+id = "font-amstelvar-alpha"
+name = "font-amstelvar-alpha"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-amstelvar-alpha"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Variable typeface installed into user font directory."

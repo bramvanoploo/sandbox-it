@@ -1,0 +1,11 @@
+id = "freeling"
+name = "freeling"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["freeling"]
+
+[defaults]
+note = "Language analysis CLI tools and models."

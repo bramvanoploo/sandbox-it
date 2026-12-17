@@ -1,0 +1,11 @@
+id = "sqlancer"
+name = "sqlancer"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sqlancer"]
+
+[defaults]
+note = "Requires a reachable DBMS instance"

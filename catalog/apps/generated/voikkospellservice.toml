@@ -1,0 +1,11 @@
+id = "voikkospellservice"
+name = "voikkospellservice"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["voikkospellservice"]
+
+[defaults]
+note = "Runs as a background spell-check service"

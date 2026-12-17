@@ -1,0 +1,11 @@
+id = "reaver"
+name = "reaver"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["reaver"]
+
+[defaults]
+note = "Wireless audit tool; requires raw WiFi interface and elevated privileges."

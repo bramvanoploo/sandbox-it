@@ -1,0 +1,11 @@
+id = "font-inconsolata-for-powerline-bold"
+name = "font-inconsolata-for-powerline-bold"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-inconsolata-for-powerline-bold"]
+
+[defaults]
+note = "Font cask; Powerline-patched typeface"

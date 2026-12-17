@@ -1,0 +1,11 @@
+id = "qttranslations"
+name = "qttranslations"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qttranslations"]
+
+[defaults]
+note = "Qt translation catalog data package; no executable entrypoint."

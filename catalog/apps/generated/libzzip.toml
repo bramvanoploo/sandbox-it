@@ -1,0 +1,11 @@
+id = "libzzip"
+name = "libzzip"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libzzip"]
+
+[defaults]
+note = "ZIP-reading library, no user interface"

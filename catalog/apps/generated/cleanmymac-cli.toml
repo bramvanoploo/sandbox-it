@@ -1,0 +1,11 @@
+id = "cleanmymac-cli"
+name = "cleanmymac-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cleanmymac-cli"]
+
+[defaults]
+note = "CLI front-end for CleanMyMac cleanup tasks"

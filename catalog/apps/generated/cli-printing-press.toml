@@ -1,0 +1,11 @@
+id = "cli-printing-press"
+name = "cli-printing-press"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cli-printing-press"]
+
+[defaults]
+note = "Generates Go CLIs/MCP servers from OpenAPI specs"

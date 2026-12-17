@@ -1,0 +1,8 @@
+id = "cpdf"
+name = "cpdf"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cpdf"]

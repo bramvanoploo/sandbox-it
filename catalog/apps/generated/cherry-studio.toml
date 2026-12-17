@@ -1,0 +1,11 @@
+id = "cherry-studio"
+name = "cherry-studio"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cherry-studio"]
+
+[defaults]
+note = "Desktop client for multiple LLM providers"

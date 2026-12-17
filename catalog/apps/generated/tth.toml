@@ -1,0 +1,11 @@
+id = "tth"
+name = "tth"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tth"]
+
+[defaults]
+note = "Converts TeX/LaTeX to HTML on local files."

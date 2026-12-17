@@ -1,0 +1,11 @@
+id = "font-last-resort"
+name = "font-last-resort"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-last-resort"]
+
+[defaults]
+note = "Fallback font cask; shows Unicode block of missing glyphs."

@@ -1,0 +1,8 @@
+id = "countdown"
+name = "countdown"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["countdown"]

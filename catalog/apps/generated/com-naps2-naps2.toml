@@ -1,0 +1,11 @@
+id = "com-naps2-naps2"
+name = "NAPS2"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.naps2.Naps2"]
+
+[defaults]
+note = "Document scanner; needs scanner device access"

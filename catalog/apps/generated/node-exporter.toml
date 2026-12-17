@@ -1,0 +1,11 @@
+id = "node-exporter"
+name = "node_exporter"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["node_exporter"]
+
+[defaults]
+note = "Runs as a daemon exposing /metrics on a local port"

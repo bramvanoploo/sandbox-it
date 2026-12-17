@@ -1,0 +1,11 @@
+id = "font-mervale-script"
+name = "font-mervale-script"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-mervale-script"]
+
+[defaults]
+note = "Font cask; installs typeface files system-wide"

@@ -1,0 +1,11 @@
+id = "de-bund-ausweisapp-ausweisapp2"
+name = "AusweisApp"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.bund.ausweisapp.ausweisapp2"]
+
+[defaults]
+note = "German eID authentication client; needs smartcard/PCSC access."

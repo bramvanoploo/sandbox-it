@@ -1,0 +1,11 @@
+id = "org-laptop-turtleartactivity"
+name = "TurtleBlocks"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.laptop.TurtleArtActivity"]
+
+[defaults]
+note = "Educational visual programming"

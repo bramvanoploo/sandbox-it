@@ -1,0 +1,11 @@
+id = "jetty"
+name = "jetty"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jetty"]
+
+[defaults]
+note = "Runs a servlet container/webserver; listens on a TCP port (default 8080)."

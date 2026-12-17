@@ -1,0 +1,8 @@
+id = "phoronix-test-suite"
+name = "phoronix-test-suite"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["phoronix-test-suite"]

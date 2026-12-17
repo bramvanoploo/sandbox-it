@@ -1,0 +1,11 @@
+id = "thinkorswim"
+name = "thinkorswim"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["thinkorswim"]
+
+[defaults]
+note = "Trading client; requires network access to broker APIs."

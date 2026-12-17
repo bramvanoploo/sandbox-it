@@ -1,0 +1,11 @@
+id = "io-github-pithos"
+name = "Pithos"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.Pithos"]
+
+[defaults]
+extra_allowed_domains = ["pandora.com", "*.pandora.com"]

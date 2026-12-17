@@ -1,0 +1,11 @@
+id = "gtk4-layer-shell"
+name = "gtk4-layer-shell"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gtk4-layer-shell"]
+
+[defaults]
+note = "Wayland layer-shell library for GTK4"

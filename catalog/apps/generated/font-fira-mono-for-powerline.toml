@@ -1,0 +1,11 @@
+id = "font-fira-mono-for-powerline"
+name = "font-fira-mono-for-powerline"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-fira-mono-for-powerline"]
+
+[defaults]
+note = "Patched font with Powerline symbols"

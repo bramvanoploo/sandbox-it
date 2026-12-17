@@ -1,0 +1,11 @@
+id = "jollysfastvnc"
+name = "jollysfastvnc"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["jollysfastvnc"]
+
+[defaults]
+note = "Remote desktop control client"

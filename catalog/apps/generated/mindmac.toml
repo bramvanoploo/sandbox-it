@@ -1,0 +1,8 @@
+id = "mindmac"
+name = "mindmac"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mindmac"]

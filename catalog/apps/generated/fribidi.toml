@@ -1,0 +1,11 @@
+id = "fribidi"
+name = "fribidi"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fribidi"]
+
+[defaults]
+note = "BiDi text library, no GUI"

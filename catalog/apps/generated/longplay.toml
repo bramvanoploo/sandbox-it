@@ -1,0 +1,8 @@
+id = "longplay"
+name = "longplay"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["longplay"]

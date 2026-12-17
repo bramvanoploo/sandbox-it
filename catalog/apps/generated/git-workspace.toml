@@ -1,0 +1,12 @@
+id = "git-workspace"
+name = "git-workspace"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-workspace"]
+
+[defaults]
+extra_allowed_domains = ["github.com", "gitlab.com", "bitbucket.org"]
+note = "Syncs repos across git providers"

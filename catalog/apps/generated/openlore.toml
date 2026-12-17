@@ -1,0 +1,11 @@
+id = "openlore"
+name = "openlore"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openlore"]
+
+[defaults]
+note = "Persistent architectural memory store for AI coding agents"

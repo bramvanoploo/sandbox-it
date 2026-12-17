@@ -1,0 +1,11 @@
+id = "x-swiftformat"
+name = "x-swiftformat"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["x-swiftformat"]
+
+[defaults]
+note = "Swift source formatter (Xcode extension packaging)"

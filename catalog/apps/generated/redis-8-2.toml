@@ -1,0 +1,11 @@
+id = "redis-8-2"
+name = "redis@8.2"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["redis@8.2"]
+
+[defaults]
+note = "Runs as a daemon listening on port 6379"

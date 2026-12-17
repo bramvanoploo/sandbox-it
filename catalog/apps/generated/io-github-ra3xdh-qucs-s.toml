@@ -1,0 +1,11 @@
+id = "io-github-ra3xdh-qucs-s"
+name = "Qucs-S"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.ra3xdh.qucs_s"]
+
+[defaults]
+note = "SPICE-based circuit simulator"

@@ -1,0 +1,11 @@
+id = "qtmultimedia"
+name = "qtmultimedia"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qtmultimedia"]
+
+[defaults]
+note = "Qt library module for audio/video playback and recording APIs."

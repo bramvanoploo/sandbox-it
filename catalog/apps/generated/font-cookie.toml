@@ -1,0 +1,11 @@
+id = "font-cookie"
+name = "font-cookie"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-cookie"]
+
+[defaults]
+note = "Font-only cask; installs typeface files, no executable."

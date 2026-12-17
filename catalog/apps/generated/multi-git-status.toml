@@ -1,0 +1,8 @@
+id = "multi-git-status"
+name = "multi-git-status"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["multi-git-status"]

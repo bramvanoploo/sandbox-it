@@ -1,0 +1,11 @@
+id = "nmail"
+name = "nmail"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["nmail"]
+
+[defaults]
+note = "Terminal email client; needs IMAP/SMTP access."

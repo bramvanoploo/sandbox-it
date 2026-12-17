@@ -1,0 +1,8 @@
+id = "playcover-community"
+name = "playcover-community"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["playcover-community"]

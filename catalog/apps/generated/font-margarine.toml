@@ -1,0 +1,11 @@
+id = "font-margarine"
+name = "font-margarine"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-margarine"]
+
+[defaults]
+note = "Display font files installed to system font directory"

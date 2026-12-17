@@ -1,0 +1,11 @@
+id = "keyutils"
+name = "keyutils"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["keyutils"]
+
+[defaults]
+note = "CLI utilities (keyctl) for kernel key management."

@@ -1,0 +1,8 @@
+id = "io-github-fin-ger-ovgucanteen"
+name = "OvGU Canteen"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.fin_ger.OvGUCanteen"]

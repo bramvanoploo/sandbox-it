@@ -1,0 +1,8 @@
+id = "font-reddit-sans-condensed"
+name = "font-reddit-sans-condensed"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-reddit-sans-condensed"]

@@ -1,0 +1,11 @@
+id = "font-vend-sans"
+name = "font-vend-sans"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-vend-sans"]
+
+[defaults]
+note = "Font cask; installs typeface files system-wide."

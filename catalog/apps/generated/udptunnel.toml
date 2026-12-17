@@ -1,0 +1,11 @@
+id = "udptunnel"
+name = "udptunnel"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["udptunnel"]
+
+[defaults]
+note = "Tunnel client; needs outbound network access"

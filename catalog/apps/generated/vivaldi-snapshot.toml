@@ -1,0 +1,11 @@
+id = "vivaldi-snapshot"
+name = "vivaldi@snapshot"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vivaldi@snapshot"]
+
+[defaults]
+note = "Snapshot (pre-release) browser build"

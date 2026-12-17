@@ -1,0 +1,11 @@
+id = "font-yeseva-one"
+name = "font-yeseva-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-yeseva-one"]
+
+[defaults]
+note = "Font package; no executable"

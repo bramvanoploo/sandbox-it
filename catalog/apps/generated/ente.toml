@@ -1,0 +1,11 @@
+id = "ente"
+name = "ente"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ente"]
+
+[defaults]
+note = "Photos client; may need network access"

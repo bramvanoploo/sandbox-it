@@ -1,0 +1,12 @@
+id = "font-jockey-one"
+name = "font-jockey-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-jockey-one"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs TTFs into user font directory."

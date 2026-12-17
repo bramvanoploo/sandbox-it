@@ -1,0 +1,12 @@
+id = "font-hack-nerd-font"
+name = "font-hack-nerd-font"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-hack-nerd-font"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Patched font with icon glyphs; files only, no executable."

@@ -1,0 +1,8 @@
+id = "amethyst-nostr"
+name = "amethyst-nostr"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["amethyst-nostr"]

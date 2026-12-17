@@ -1,0 +1,11 @@
+id = "wgetpaste"
+name = "wgetpaste"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wgetpaste"]
+
+[defaults]
+note = "Uploads to various pastebin services; needs outbound HTTPS"

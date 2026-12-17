@@ -1,0 +1,11 @@
+id = "pioneers"
+name = "pioneers"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pioneers"]
+
+[defaults]
+note = "GTK board game client."

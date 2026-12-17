@@ -1,0 +1,12 @@
+id = "stu"
+name = "stu"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["stu"]
+
+[defaults]
+extra_allowed_domains = ["*.amazonaws.com"]
+note = "Interactive S3 browser; requires AWS credentials."

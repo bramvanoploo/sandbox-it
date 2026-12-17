@@ -1,0 +1,11 @@
+id = "sqlite-rsync"
+name = "sqlite-rsync"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sqlite-rsync"]
+
+[defaults]
+note = "Copies SQLite databases between local and remote paths."

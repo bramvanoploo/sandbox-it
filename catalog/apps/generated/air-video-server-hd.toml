@@ -1,0 +1,8 @@
+id = "air-video-server-hd"
+name = "air-video-server-hd"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["air-video-server-hd"]

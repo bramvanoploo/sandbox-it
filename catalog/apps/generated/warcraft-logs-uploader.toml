@@ -1,0 +1,8 @@
+id = "warcraft-logs-uploader"
+name = "warcraft-logs-uploader"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["warcraft-logs-uploader"]

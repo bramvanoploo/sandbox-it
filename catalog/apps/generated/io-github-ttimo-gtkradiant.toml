@@ -1,0 +1,11 @@
+id = "io-github-ttimo-gtkradiant"
+name = "GtkRadiant"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.TTimo.GtkRadiant"]
+
+[defaults]
+note = "3D level editor for ID Tech games"

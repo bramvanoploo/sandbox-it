@@ -1,0 +1,11 @@
+id = "raylib"
+name = "raylib"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["raylib"]
+
+[defaults]
+note = "Development library for game programming, not a standalone app"

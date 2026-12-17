@@ -1,0 +1,11 @@
+id = "lapack"
+name = "lapack"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lapack"]
+
+[defaults]
+note = "Numerical linear algebra library, linked by other software"

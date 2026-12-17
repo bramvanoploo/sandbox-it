@@ -1,0 +1,11 @@
+id = "libxdamage"
+name = "libxdamage"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["libxdamage"]
+
+[defaults]
+note = "X Damage extension library; no standalone app."

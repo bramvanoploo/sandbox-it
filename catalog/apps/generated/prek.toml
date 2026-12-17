@@ -1,0 +1,8 @@
+id = "prek"
+name = "prek"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["prek"]

@@ -1,0 +1,11 @@
+id = "idris2"
+name = "idris2"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["idris2"]
+
+[defaults]
+note = "Dependent-types language: compiler plus interactive REPL."

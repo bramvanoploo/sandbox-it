@@ -1,0 +1,11 @@
+id = "font-foldit"
+name = "font-foldit"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-foldit"]
+
+[defaults]
+note = "Font cask; installs font files into the system font directory."

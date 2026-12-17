@@ -1,0 +1,11 @@
+id = "font-poppins"
+name = "font-poppins"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-poppins"]
+
+[defaults]
+note = "Font package installed to system font directory"

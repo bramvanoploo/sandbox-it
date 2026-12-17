@@ -1,0 +1,11 @@
+id = "io-github-adrienverge-photocollage"
+name = "PhotoCollage"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.adrienverge.PhotoCollage"]
+
+[defaults]
+note = "Image collage/poster creator; needs read access to photo folders."

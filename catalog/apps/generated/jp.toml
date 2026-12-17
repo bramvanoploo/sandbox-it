@@ -1,0 +1,8 @@
+id = "jp"
+name = "jp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jp"]

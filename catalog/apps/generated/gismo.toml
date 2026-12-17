@@ -1,0 +1,11 @@
+id = "gismo"
+name = "gismo"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gismo"]
+
+[defaults]
+note = "C++ isogeometric analysis library"

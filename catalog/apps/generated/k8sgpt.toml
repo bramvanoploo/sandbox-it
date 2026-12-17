@@ -1,0 +1,11 @@
+id = "k8sgpt"
+name = "k8sgpt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["k8sgpt"]
+
+[defaults]
+note = "AI-assisted k8s diagnostics CLI; requires LLM API access."

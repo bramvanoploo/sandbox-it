@@ -1,0 +1,11 @@
+id = "font-tex-gyre-bonum-math"
+name = "font-tex-gyre-bonum-math"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tex-gyre-bonum-math"]
+
+[defaults]
+note = "Math font files for TeX Gyre Bonum; no runnable app"

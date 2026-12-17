@@ -1,0 +1,11 @@
+id = "aleph-one"
+name = "aleph-one"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["aleph-one"]
+
+[defaults]
+note = "Open-source Marathon 2 engine; GUI game client"

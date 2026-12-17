@@ -1,0 +1,11 @@
+id = "libpst"
+name = "libpst"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libpst"]
+
+[defaults]
+note = "Command-line utilities for Outlook PST files."

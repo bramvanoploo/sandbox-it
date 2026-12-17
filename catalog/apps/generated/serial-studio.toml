@@ -1,0 +1,8 @@
+id = "serial-studio"
+name = "serial-studio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["serial-studio"]

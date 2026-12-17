@@ -1,0 +1,11 @@
+id = "itsycal"
+name = "itsycal"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["itsycal"]
+
+[defaults]
+note = "Menu bar calendar"

@@ -1,0 +1,11 @@
+id = "qdbm"
+name = "qdbm"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qdbm"]
+
+[defaults]
+note = "Database library; no standalone executable"

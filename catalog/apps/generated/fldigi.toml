@@ -1,0 +1,11 @@
+id = "fldigi"
+name = "fldigi"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["fldigi"]
+
+[defaults]
+note = "Ham radio digital modem; decodes/encodes audio modes."

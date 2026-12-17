@@ -1,0 +1,8 @@
+id = "iriunwebcam"
+name = "iriunwebcam"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["iriunwebcam"]

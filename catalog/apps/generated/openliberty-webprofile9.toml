@@ -1,0 +1,11 @@
+id = "openliberty-webprofile9"
+name = "openliberty-webprofile9"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openliberty-webprofile9"]
+
+[defaults]
+note = "Jakarta EE Web Profile 9 server runtime (server start/stop CLI)"

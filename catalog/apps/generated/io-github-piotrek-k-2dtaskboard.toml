@@ -1,0 +1,11 @@
+id = "io-github-piotrek-k-2dtaskboard"
+name = "2dTaskBoard"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.piotrek_k._2dTaskBoard"]
+
+[defaults]
+note = "Markdown task board"

@@ -1,0 +1,11 @@
+id = "font-fascinate"
+name = "font-fascinate"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-fascinate"]
+
+[defaults]
+note = "Display typeface installed to system font directory"

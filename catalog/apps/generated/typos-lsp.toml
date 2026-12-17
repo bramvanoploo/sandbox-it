@@ -1,0 +1,11 @@
+id = "typos-lsp"
+name = "typos-lsp"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["typos-lsp"]
+
+[defaults]
+note = "LSP server; speaks LSP over stdio"

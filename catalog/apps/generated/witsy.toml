@@ -1,0 +1,8 @@
+id = "witsy"
+name = "witsy"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["witsy"]

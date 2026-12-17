@@ -1,0 +1,8 @@
+id = "osinfo-db-tools"
+name = "osinfo-db-tools"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["osinfo-db-tools"]

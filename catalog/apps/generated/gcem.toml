@@ -1,0 +1,11 @@
+id = "gcem"
+name = "gcem"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gcem"]
+
+[defaults]
+note = "Header-only C++ math library; no executable, used at compile time."

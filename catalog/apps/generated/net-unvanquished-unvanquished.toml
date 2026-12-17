@@ -1,0 +1,11 @@
+id = "net-unvanquished-unvanquished"
+name = "Unvanquished"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.unvanquished.Unvanquished"]
+
+[defaults]
+note = "FPS game; no dedicated game category"

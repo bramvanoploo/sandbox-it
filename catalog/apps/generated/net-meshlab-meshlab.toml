@@ -1,0 +1,11 @@
+id = "net-meshlab-meshlab"
+name = "MeshLab"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.meshlab.MeshLab"]
+
+[defaults]
+note = "3D mesh processing and editing"

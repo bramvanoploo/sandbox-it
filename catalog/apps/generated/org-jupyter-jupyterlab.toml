@@ -1,0 +1,11 @@
+id = "org-jupyter-jupyterlab"
+name = "JupyterLab Desktop"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.jupyter.JupyterLab"]
+
+[defaults]
+note = "Electron notebook IDE; local kernel execution"

@@ -1,0 +1,11 @@
+id = "font-tamzen"
+name = "font-tamzen"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tamzen"]
+
+[defaults]
+note = "Bitmap programming font package; no executable."

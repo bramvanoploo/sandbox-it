@@ -1,0 +1,8 @@
+id = "jd-gui"
+name = "jd-gui"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["jd-gui"]

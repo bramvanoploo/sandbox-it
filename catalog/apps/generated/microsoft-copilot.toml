@@ -1,0 +1,8 @@
+id = "microsoft-copilot"
+name = "microsoft-copilot"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["microsoft-copilot"]

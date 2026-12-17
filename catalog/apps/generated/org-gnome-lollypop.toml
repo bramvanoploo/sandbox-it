@@ -1,0 +1,12 @@
+id = "org-gnome-lollypop"
+name = "Lollypop"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.Lollypop"]
+
+[defaults]
+note = "Music library player; closest available category is audio."
+extra_allow_write = ["~/.local/share/lollypop", "~/.cache/lollypop"]

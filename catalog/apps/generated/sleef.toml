@@ -1,0 +1,11 @@
+id = "sleef"
+name = "sleef"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sleef"]
+
+[defaults]
+note = "Library package, no interactive entry point."

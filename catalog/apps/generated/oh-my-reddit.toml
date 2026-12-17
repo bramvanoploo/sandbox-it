@@ -1,0 +1,8 @@
+id = "oh-my-reddit"
+name = "oh-my-reddit"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["oh-my-reddit"]

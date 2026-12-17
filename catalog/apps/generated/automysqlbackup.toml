@@ -1,0 +1,11 @@
+id = "automysqlbackup"
+name = "automysqlbackup"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["automysqlbackup"]
+
+[defaults]
+note = "Scheduled backup script; needs MySQL credentials and a writable backup dir."

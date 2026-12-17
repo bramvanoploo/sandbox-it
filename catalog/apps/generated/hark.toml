@@ -1,0 +1,8 @@
+id = "hark"
+name = "hark"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["hark"]

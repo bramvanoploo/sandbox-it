@@ -1,0 +1,11 @@
+id = "font-titan-one"
+name = "font-titan-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-titan-one"]
+
+[defaults]
+note = "Font package (display typeface)"

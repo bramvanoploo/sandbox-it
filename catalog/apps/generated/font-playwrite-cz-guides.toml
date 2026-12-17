@@ -1,0 +1,11 @@
+id = "font-playwrite-cz-guides"
+name = "font-playwrite-cz-guides"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-cz-guides"]
+
+[defaults]
+note = "Font cask: handwriting font with guide lines, no executable"

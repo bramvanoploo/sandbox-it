@@ -1,0 +1,11 @@
+id = "vgmstream"
+name = "vgmstream"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vgmstream"]
+
+[defaults]
+note = "Game audio stream decoder/CLI players"

@@ -1,0 +1,11 @@
+id = "io-anytype-anytype"
+name = "Anytype"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.anytype.anytype"]
+
+[defaults]
+note = "Local-first notes/knowledge base with optional sync."

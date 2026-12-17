@@ -1,0 +1,8 @@
+id = "io-github-tfuxu-floodit"
+name = "Flood It"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.tfuxu.floodit"]

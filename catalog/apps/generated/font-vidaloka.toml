@@ -1,0 +1,11 @@
+id = "font-vidaloka"
+name = "font-vidaloka"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-vidaloka"]
+
+[defaults]
+note = "Font cask; typeface files only"

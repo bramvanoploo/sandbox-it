@@ -1,0 +1,11 @@
+id = "org-guitarix-guitarix"
+name = "guitarix"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.guitarix.Guitarix"]
+
+[defaults]
+note = "JACK audio plugin host; needs realtime audio access"

@@ -1,0 +1,11 @@
+id = "papilo"
+name = "papilo"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["papilo"]
+
+[defaults]
+note = "Parallel presolve/reduce for LP and MILP instances."

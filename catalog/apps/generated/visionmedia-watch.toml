@@ -1,0 +1,11 @@
+id = "visionmedia-watch"
+name = "visionmedia-watch"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["visionmedia-watch"]
+
+[defaults]
+note = "Polls and re-runs a command on change."

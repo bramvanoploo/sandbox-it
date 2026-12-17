@@ -1,0 +1,8 @@
+id = "gdu"
+name = "gdu"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["gdu"]

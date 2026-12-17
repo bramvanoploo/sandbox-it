@@ -1,0 +1,8 @@
+id = "org-zdoom-raze"
+name = "Raze"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.zdoom.Raze"]

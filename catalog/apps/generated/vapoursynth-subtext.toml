@@ -1,0 +1,11 @@
+id = "vapoursynth-subtext"
+name = "vapoursynth-subtext"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vapoursynth-subtext"]
+
+[defaults]
+note = "VapourSynth subtitling plugin"

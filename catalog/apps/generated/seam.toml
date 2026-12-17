@@ -1,0 +1,11 @@
+id = "seam"
+name = "seam"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["seam"]
+
+[defaults]
+note = "Seam API client; needs network access"

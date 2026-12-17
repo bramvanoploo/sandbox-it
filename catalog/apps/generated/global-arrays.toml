@@ -1,0 +1,11 @@
+id = "global-arrays"
+name = "global-arrays"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["global-arrays"]
+
+[defaults]
+note = "PGAS distributed array library."

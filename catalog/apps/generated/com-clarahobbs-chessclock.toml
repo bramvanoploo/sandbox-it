@@ -1,0 +1,8 @@
+id = "com-clarahobbs-chessclock"
+name = "chessclock"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.clarahobbs.chessclock"]

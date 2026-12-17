@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-catppuccin-latte-teal"
+name = "Catppuccin-Latte-Teal"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Catppuccin-Latte-Teal"]
+
+[defaults]
+note = "GTK3 theme extension (Catppuccin Latte Teal)"

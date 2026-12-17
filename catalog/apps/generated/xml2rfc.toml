@@ -1,0 +1,8 @@
+id = "xml2rfc"
+name = "xml2rfc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xml2rfc"]

@@ -1,0 +1,12 @@
+id = "gcx"
+name = "gcx"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gcx"]
+
+[defaults]
+extra_allowed_domains = ["grafana.net", "gcs.us-central1.grafana.net"]
+note = "Manages Grafana Cloud resources via API"

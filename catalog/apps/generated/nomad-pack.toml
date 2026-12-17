@@ -1,0 +1,8 @@
+id = "nomad-pack"
+name = "nomad-pack"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nomad-pack"]

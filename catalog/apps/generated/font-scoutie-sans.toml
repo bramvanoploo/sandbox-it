@@ -1,0 +1,12 @@
+id = "font-scoutie-sans"
+name = "font-scoutie-sans"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-scoutie-sans"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; variable-weight typeface."

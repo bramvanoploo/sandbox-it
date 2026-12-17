@@ -1,0 +1,8 @@
+id = "ampps"
+name = "ampps"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ampps"]

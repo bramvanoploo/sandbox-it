@@ -1,0 +1,11 @@
+id = "google-sparsehash"
+name = "google-sparsehash"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["google-sparsehash"]
+
+[defaults]
+note = "C++ hash_map library, not an app"

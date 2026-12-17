@@ -1,0 +1,11 @@
+id = "page-codeberg-imaginer-imaginer"
+name = "Imaginer"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.Imaginer.Imaginer"]
+
+[defaults]
+note = "AI image generation client"

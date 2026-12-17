@@ -1,0 +1,11 @@
+id = "font-meslo-lg"
+name = "font-meslo-lg"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-meslo-lg"]
+
+[defaults]
+note = "Programming typeface; installs font files"

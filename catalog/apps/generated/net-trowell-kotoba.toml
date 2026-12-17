@@ -1,0 +1,8 @@
+id = "net-trowell-kotoba"
+name = "Kotoba"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.trowell.kotoba"]

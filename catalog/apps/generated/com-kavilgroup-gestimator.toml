@@ -1,0 +1,8 @@
+id = "com-kavilgroup-gestimator"
+name = "GEstimator"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.kavilgroup.gestimator"]

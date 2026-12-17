@@ -1,0 +1,8 @@
+id = "pkcs11-tools"
+name = "pkcs11-tools"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pkcs11-tools"]

@@ -1,0 +1,11 @@
+id = "zsh-history-enquirer"
+name = "zsh-history-enquirer"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zsh-history-enquirer"]
+
+[defaults]
+note = "Zsh plugin for interactive history search"

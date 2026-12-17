@@ -1,0 +1,11 @@
+id = "docker-machine"
+name = "docker-machine"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["docker-machine"]
+
+[defaults]
+note = "Manages local and cloud Docker hosts; needs docker daemon access."

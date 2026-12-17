@@ -1,0 +1,8 @@
+id = "noseyparker"
+name = "noseyparker"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["noseyparker"]

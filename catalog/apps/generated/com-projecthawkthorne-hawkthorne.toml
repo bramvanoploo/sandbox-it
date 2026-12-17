@@ -1,0 +1,11 @@
+id = "com-projecthawkthorne-hawkthorne"
+name = "Journey to the Center of Hawkthorne"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.projecthawkthorne.Hawkthorne"]
+
+[defaults]
+note = "2D platformer game."

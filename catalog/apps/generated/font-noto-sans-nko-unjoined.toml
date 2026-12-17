@@ -1,0 +1,11 @@
+id = "font-noto-sans-nko-unjoined"
+name = "font-noto-sans-nko-unjoined"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-nko-unjoined"]
+
+[defaults]
+note = "Font files only; no executable."

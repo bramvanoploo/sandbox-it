@@ -1,0 +1,11 @@
+id = "font-rubik-puddles"
+name = "font-rubik-puddles"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-rubik-puddles"]
+
+[defaults]
+note = "Font cask: installs typeface files only, no executable"

@@ -1,0 +1,11 @@
+id = "io-github-youda008-doomrunner"
+name = "Doom Runner"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.Youda008.DoomRunner"]
+
+[defaults]
+note = "GUI launcher for ported Doom engines"

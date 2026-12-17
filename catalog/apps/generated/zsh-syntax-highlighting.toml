@@ -1,0 +1,11 @@
+id = "zsh-syntax-highlighting"
+name = "zsh-syntax-highlighting"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zsh-syntax-highlighting"]
+
+[defaults]
+note = "Zsh plugin sourced from .zshrc."

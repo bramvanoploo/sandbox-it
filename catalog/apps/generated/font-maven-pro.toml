@@ -1,0 +1,8 @@
+id = "font-maven-pro"
+name = "font-maven-pro"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-maven-pro"]

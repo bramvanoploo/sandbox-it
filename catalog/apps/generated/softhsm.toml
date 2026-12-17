@@ -1,0 +1,11 @@
+id = "softhsm"
+name = "softhsm"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["softhsm"]
+
+[defaults]
+note = "PKCS#11 token emulator; CLI utilities (softhsm2-util) plus provider library"

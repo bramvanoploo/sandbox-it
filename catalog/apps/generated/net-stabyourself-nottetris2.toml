@@ -1,0 +1,11 @@
+id = "net-stabyourself-nottetris2"
+name = "Not Tetris 2"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.stabyourself.nottetris2"]
+
+[defaults]
+note = "Physics-based Tetris game"

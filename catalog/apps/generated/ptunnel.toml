@@ -1,0 +1,11 @@
+id = "ptunnel"
+name = "ptunnel"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ptunnel"]
+
+[defaults]
+note = "ICMP tunnel proxy, runs as long-lived daemon"

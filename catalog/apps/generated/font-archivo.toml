@@ -1,0 +1,11 @@
+id = "font-archivo"
+name = "font-archivo"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-archivo"]
+
+[defaults]
+note = "Variable font package; no executable"

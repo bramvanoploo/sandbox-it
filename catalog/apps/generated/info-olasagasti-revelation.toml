@@ -1,0 +1,12 @@
+id = "info-olasagasti-revelation"
+name = "Revelation"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["info.olasagasti.revelation"]
+
+[defaults]
+extra_allow_write = ["~/.config/Revelation", "~/.local/share/Revelation"]
+note = "Password manager; stores encrypted database in user config"

@@ -1,0 +1,11 @@
+id = "colamd"
+name = "colamd"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["colamd"]
+
+[defaults]
+note = "Markdown editor"

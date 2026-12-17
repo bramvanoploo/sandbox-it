@@ -1,0 +1,11 @@
+id = "au-edu-uq-esys-escript"
+name = "esys-escript"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["au.edu.uq.esys.escript"]
+
+[defaults]
+note = "Python finite-element PDE solver, run via scripts"

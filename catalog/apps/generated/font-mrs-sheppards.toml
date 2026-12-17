@@ -1,0 +1,11 @@
+id = "font-mrs-sheppards"
+name = "font-mrs-sheppards"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-mrs-sheppards"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable"

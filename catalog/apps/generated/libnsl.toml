@@ -1,0 +1,11 @@
+id = "libnsl"
+name = "libnsl"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libnsl"]
+
+[defaults]
+note = "NIS/NIS+ client library; dependency, no user interface"

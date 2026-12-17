@@ -1,0 +1,8 @@
+id = "bettermouse"
+name = "bettermouse"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bettermouse"]

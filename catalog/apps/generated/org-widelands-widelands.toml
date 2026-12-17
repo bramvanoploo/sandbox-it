@@ -1,0 +1,11 @@
+id = "org-widelands-widelands"
+name = "Widelands"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.widelands.Widelands"]
+
+[defaults]
+note = "Real-time strategy game; no dedicated game category"

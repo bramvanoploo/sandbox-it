@@ -1,0 +1,11 @@
+id = "seadrive"
+name = "seadrive"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["seadrive"]
+
+[defaults]
+note = "Seafile sync client"

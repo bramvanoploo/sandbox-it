@@ -1,0 +1,8 @@
+id = "autocode"
+name = "autocode"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["autocode"]

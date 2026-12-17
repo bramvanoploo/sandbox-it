@@ -1,0 +1,8 @@
+id = "io-itch-domestique-baston-errore-404-sprint-non-trovato"
+name = "Errore 404: Sprint Non Trovato!"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.itch.domestique_baston.errore_404_sprint_non_trovato"]

@@ -1,0 +1,11 @@
+id = "ayatana-ido"
+name = "ayatana-ido"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ayatana-ido"]
+
+[defaults]
+note = "Shared library for menu/indicator objects, not a standalone app."

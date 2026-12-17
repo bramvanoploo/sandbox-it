@@ -1,0 +1,8 @@
+id = "org-blackcoinmore-blackmore-qt"
+name = "blackmore-qt"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.blackcoinmore.blackmore-qt"]

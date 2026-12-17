@@ -1,0 +1,11 @@
+id = "font-merriweather"
+name = "font-merriweather"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-merriweather"]
+
+[defaults]
+note = "Font cask; installs typeface files system-wide"

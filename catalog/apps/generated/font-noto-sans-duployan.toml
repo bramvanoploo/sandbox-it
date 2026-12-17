@@ -1,0 +1,11 @@
+id = "font-noto-sans-duployan"
+name = "font-noto-sans-duployan"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-duployan"]
+
+[defaults]
+note = "Font files installed to system font directory; no executable."

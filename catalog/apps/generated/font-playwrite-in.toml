@@ -1,0 +1,12 @@
+id = "font-playwrite-in"
+name = "font-playwrite-in"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-in"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font package; no executable, installs handwriting font files."

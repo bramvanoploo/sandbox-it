@@ -1,0 +1,11 @@
+id = "app-fotema-fotema"
+name = "Fotema"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.fotema.Fotema"]
+
+[defaults]
+note = "Photo viewer; needs read access to photo library"

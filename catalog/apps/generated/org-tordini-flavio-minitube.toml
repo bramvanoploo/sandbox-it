@@ -1,0 +1,8 @@
+id = "org-tordini-flavio-minitube"
+name = "Minitube"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.tordini.flavio.Minitube"]

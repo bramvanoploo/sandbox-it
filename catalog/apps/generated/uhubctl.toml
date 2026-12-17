@@ -1,0 +1,11 @@
+id = "uhubctl"
+name = "uhubctl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["uhubctl"]
+
+[defaults]
+note = "Requires USB access"

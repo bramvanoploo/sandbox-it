@@ -1,0 +1,8 @@
+id = "md2pdf"
+name = "md2pdf"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["md2pdf"]

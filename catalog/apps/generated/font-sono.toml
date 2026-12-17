@@ -1,0 +1,11 @@
+id = "font-sono"
+name = "font-sono"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-sono"]
+
+[defaults]
+note = "Font files installed to system font directory"

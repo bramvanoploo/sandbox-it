@@ -1,0 +1,11 @@
+id = "dropbox"
+name = "dropbox"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dropbox"]
+
+[defaults]
+extra_allow_write = ["~/Dropbox"]

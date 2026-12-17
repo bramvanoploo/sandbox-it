@@ -1,0 +1,11 @@
+id = "cpufetch"
+name = "cpufetch"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cpufetch"]
+
+[defaults]
+note = "Prints CPU architecture info in terminal"

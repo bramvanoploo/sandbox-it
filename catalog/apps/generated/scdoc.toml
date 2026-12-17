@@ -1,0 +1,11 @@
+id = "scdoc"
+name = "scdoc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["scdoc"]
+
+[defaults]
+note = "Generates man pages from simple markup"

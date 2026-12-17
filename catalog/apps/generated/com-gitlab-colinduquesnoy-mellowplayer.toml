@@ -1,0 +1,11 @@
+id = "com-gitlab-colinduquesnoy-mellowplayer"
+name = "MellowPlayer"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.gitlab.ColinDuquesnoy.MellowPlayer"]
+
+[defaults]
+note = "Desktop wrapper for cloud music services"

@@ -1,0 +1,11 @@
+id = "xyz-z3ntu-razergenie"
+name = "RazerGenie"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["xyz.z3ntu.razergenie"]
+
+[defaults]
+note = "Hardware configuration for Razer devices"

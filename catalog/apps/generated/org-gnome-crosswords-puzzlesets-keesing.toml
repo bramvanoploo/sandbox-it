@@ -1,0 +1,11 @@
+id = "org-gnome-crosswords-puzzlesets-keesing"
+name = "Keesing-puzzelsets"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.Crosswords.PuzzleSets.keesing"]
+
+[defaults]
+note = "Puzzle data package for GNOME Crosswords, no standalone app"

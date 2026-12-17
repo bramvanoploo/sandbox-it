@@ -1,0 +1,11 @@
+id = "steamguard-cli"
+name = "steamguard-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["steamguard-cli"]
+
+[defaults]
+note = "Stores Steam account secrets locally; keep config dir writable."

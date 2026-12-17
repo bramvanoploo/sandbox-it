@@ -1,0 +1,8 @@
+id = "io-github-denysmb-klaro"
+name = "Klaro"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.denysmb.klaro"]

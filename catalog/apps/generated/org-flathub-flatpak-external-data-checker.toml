@@ -1,0 +1,11 @@
+id = "org-flathub-flatpak-external-data-checker"
+name = "Flatpak External Data Checker"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.flathub.flatpak-external-data-checker"]
+
+[defaults]
+note = "Runs headless to check manifest external data"

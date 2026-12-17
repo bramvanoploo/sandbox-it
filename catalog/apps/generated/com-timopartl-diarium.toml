@@ -1,0 +1,8 @@
+id = "com-timopartl-diarium"
+name = "Diarium"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.timopartl.diarium"]

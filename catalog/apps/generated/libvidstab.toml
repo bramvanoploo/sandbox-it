@@ -1,0 +1,8 @@
+id = "libvidstab"
+name = "libvidstab"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libvidstab"]

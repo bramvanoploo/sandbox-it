@@ -1,0 +1,11 @@
+id = "libgfshare"
+name = "libgfshare"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libgfshare"]
+
+[defaults]
+note = "Secret sharing library, no GUI"

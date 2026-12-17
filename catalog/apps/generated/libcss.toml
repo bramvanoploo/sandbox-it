@@ -1,0 +1,11 @@
+id = "libcss"
+name = "libcss"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libcss"]
+
+[defaults]
+note = "Shared C library only; no executable."

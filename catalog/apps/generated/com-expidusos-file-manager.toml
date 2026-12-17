@@ -1,0 +1,11 @@
+id = "com-expidusos-file-manager"
+name = "File Manager"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.expidusos.file_manager"]
+
+[defaults]
+note = "GUI file browser"

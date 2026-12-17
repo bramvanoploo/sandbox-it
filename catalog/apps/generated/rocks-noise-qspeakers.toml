@@ -1,0 +1,11 @@
+id = "rocks-noise-qspeakers"
+name = "QSpeakers"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["rocks.noise.qspeakers"]
+
+[defaults]
+note = "Loudspeaker enclosure design tool"

@@ -1,0 +1,8 @@
+id = "mongodb-realm-studio"
+name = "mongodb-realm-studio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mongodb-realm-studio"]

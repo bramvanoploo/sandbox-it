@@ -1,0 +1,8 @@
+id = "xclip"
+name = "xclip"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xclip"]

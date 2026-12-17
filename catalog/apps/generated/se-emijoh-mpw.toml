@@ -1,0 +1,8 @@
+id = "se-emijoh-mpw"
+name = "MasterPasswordApp CLI"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["se.emijoh.mpw"]

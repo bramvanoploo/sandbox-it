@@ -1,0 +1,11 @@
+id = "check-postgres"
+name = "check_postgres"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["check_postgres"]
+
+[defaults]
+note = "Nagios-style CLI script for monitoring PostgreSQL databases; needs DB connection details."

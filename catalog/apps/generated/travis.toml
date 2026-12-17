@@ -1,0 +1,12 @@
+id = "travis"
+name = "travis"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["travis"]
+
+[defaults]
+extra_allowed_domains = ["travis-ci.com", "api.travis-ci.com"]
+note = "Requires Travis CI auth token."

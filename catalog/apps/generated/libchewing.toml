@@ -1,0 +1,11 @@
+id = "libchewing"
+name = "libchewing"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libchewing"]
+
+[defaults]
+note = "Phonetic input method library used by IME frontends"

@@ -1,0 +1,11 @@
+id = "net-corluma-corluma"
+name = "Corluma"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.corluma.Corluma"]
+
+[defaults]
+note = "Smart lighting controller for Hues, LIFX, Nanoleafs, WLED, Arduino."

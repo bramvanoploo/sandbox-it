@@ -1,0 +1,8 @@
+id = "anycable-go"
+name = "anycable-go"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["anycable-go"]

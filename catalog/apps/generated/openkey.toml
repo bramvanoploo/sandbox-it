@@ -1,0 +1,11 @@
+id = "openkey"
+name = "openkey"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["openkey"]
+
+[defaults]
+note = "Vietnamese input method agent"

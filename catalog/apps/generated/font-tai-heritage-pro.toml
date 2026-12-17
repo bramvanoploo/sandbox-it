@@ -1,0 +1,8 @@
+id = "font-tai-heritage-pro"
+name = "font-tai-heritage-pro"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tai-heritage-pro"]

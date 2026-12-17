@@ -1,0 +1,11 @@
+id = "nu"
+name = "nu"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["nu"]
+
+[defaults]
+note = "Interactive REPL shell"

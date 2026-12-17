@@ -1,0 +1,8 @@
+id = "chart-testing"
+name = "chart-testing"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["chart-testing"]

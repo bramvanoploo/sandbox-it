@@ -1,0 +1,8 @@
+id = "io-github-bacmanni-jellytune"
+name = "JellyTune"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.bacmanni.jellytune"]

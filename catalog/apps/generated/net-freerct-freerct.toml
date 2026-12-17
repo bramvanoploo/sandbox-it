@@ -1,0 +1,8 @@
+id = "net-freerct-freerct"
+name = "FreeRCT"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.freerct.FreeRCT"]

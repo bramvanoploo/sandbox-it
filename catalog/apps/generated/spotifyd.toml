@@ -1,0 +1,11 @@
+id = "spotifyd"
+name = "spotifyd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["spotifyd"]
+
+[defaults]
+note = "Runs as a daemon; needs Spotify credentials."

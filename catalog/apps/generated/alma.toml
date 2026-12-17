@@ -1,0 +1,11 @@
+id = "alma"
+name = "alma"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["alma"]
+
+[defaults]
+note = "AI chat client"

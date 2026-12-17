@@ -1,0 +1,8 @@
+id = "runcat-neo"
+name = "runcat-neo"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["runcat-neo"]

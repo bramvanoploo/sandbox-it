@@ -1,0 +1,11 @@
+id = "com-wings3d-wings"
+name = "Wings 3D"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.wings3d.WINGS"]
+
+[defaults]
+note = "3D subdivision modeler; creative asset production"

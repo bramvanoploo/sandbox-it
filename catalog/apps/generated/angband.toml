@@ -1,0 +1,11 @@
+id = "angband"
+name = "angband"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["angband"]
+
+[defaults]
+note = "Terminal dungeon crawler; no network needed."

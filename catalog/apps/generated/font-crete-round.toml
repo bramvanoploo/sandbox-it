@@ -1,0 +1,11 @@
+id = "font-crete-round"
+name = "font-crete-round"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-crete-round"]
+
+[defaults]
+note = "Font cask; no executable, installs typeface files"

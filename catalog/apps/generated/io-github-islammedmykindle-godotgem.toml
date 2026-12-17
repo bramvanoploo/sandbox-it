@@ -1,0 +1,11 @@
+id = "io-github-islammedmykindle-godotgem"
+name = "godotGem"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.iSlammedMyKindle.godotGem"]
+
+[defaults]
+note = "Emulates Xbox 360 controller; may need udev/input access."

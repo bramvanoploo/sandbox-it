@@ -1,0 +1,11 @@
+id = "com-qq-qqmusic"
+name = "QQ Music"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.qq.QQmusic"]
+
+[defaults]
+note = "Online streaming client; needs network access for playback."

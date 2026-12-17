@@ -1,0 +1,11 @@
+id = "libxcvt"
+name = "libxcvt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxcvt"]
+
+[defaults]
+note = "Generates VESA CVT modelines via cvt command."

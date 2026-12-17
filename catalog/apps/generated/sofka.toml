@@ -1,0 +1,11 @@
+id = "sofka"
+name = "sofka"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["sofka"]
+
+[defaults]
+note = "Kubernetes TUI; needs kubeconfig access"

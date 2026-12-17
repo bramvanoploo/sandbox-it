@@ -1,0 +1,11 @@
+id = "couchdb"
+name = "couchdb"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["couchdb"]
+
+[defaults]
+note = "Database server daemon; listens on local port 5984."

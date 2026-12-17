@@ -1,0 +1,8 @@
+id = "qprint"
+name = "qprint"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qprint"]

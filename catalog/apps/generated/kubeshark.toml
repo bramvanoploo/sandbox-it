@@ -1,0 +1,11 @@
+id = "kubeshark"
+name = "kubeshark"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kubeshark"]
+
+[defaults]
+note = "Runs capture daemon with web UI"

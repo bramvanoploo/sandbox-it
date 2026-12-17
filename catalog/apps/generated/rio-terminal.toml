@@ -1,0 +1,11 @@
+id = "rio-terminal"
+name = "rio-terminal"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["rio-terminal"]
+
+[defaults]
+note = "GPU-accelerated terminal emulator; needs GPU/WebGPU access"

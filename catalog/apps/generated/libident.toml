@@ -1,0 +1,11 @@
+id = "libident"
+name = "libident"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libident"]
+
+[defaults]
+note = "Ident protocol library; dependency only"

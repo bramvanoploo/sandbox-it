@@ -1,0 +1,8 @@
+id = "bower-mail"
+name = "bower-mail"
+category = "productivity-chat"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["bower-mail"]

@@ -1,0 +1,11 @@
+id = "font-shojumaru"
+name = "font-shojumaru"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-shojumaru"]
+
+[defaults]
+note = "Font package; installs font files only, no executable UI"

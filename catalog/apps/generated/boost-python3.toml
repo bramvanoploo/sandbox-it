@@ -1,0 +1,11 @@
+id = "boost-python3"
+name = "boost-python3"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["boost-python3"]
+
+[defaults]
+note = "Header-only C++/Python3 library; no standalone binary"

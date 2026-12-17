@@ -1,0 +1,11 @@
+id = "fontforge"
+name = "fontforge"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fontforge"]
+
+[defaults]
+note = "Font editing/conversion; also ships a GUI front-end."

@@ -1,0 +1,11 @@
+id = "libint"
+name = "libint"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libint"]
+
+[defaults]
+note = "Numerical library, no GUI"

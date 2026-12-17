@@ -1,0 +1,8 @@
+id = "org-claws-mail-claws-mail"
+name = "Claws-Mail"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.claws_mail.Claws-Mail"]

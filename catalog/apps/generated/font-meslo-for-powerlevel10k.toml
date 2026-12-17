@@ -1,0 +1,11 @@
+id = "font-meslo-for-powerlevel10k"
+name = "font-meslo-for-powerlevel10k"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-meslo-for-powerlevel10k"]
+
+[defaults]
+note = "Patched monospace font for shell prompt icons"

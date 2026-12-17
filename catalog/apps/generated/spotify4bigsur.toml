@@ -1,0 +1,11 @@
+id = "spotify4bigsur"
+name = "spotify4bigsur"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["spotify4bigsur"]
+
+[defaults]
+note = "Notification Center widget for Spotify"

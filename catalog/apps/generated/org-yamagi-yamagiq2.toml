@@ -1,0 +1,11 @@
+id = "org-yamagi-yamagiq2"
+name = "Yamagi Quake II"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.yamagi.YamagiQ2"]
+
+[defaults]
+note = "Quake II game client; needs game data files"

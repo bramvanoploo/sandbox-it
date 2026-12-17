@@ -1,0 +1,8 @@
+id = "font-nordwand-mono"
+name = "font-nordwand-mono"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-nordwand-mono"]

@@ -1,0 +1,8 @@
+id = "page-codeberg-jakobdev-jdreplace"
+name = "jdReplace"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.JakobDev.jdReplace"]

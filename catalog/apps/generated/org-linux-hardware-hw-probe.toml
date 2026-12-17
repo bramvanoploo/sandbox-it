@@ -1,0 +1,8 @@
+id = "org-linux-hardware-hw-probe"
+name = "Hardware Probe"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.linux_hardware.hw-probe"]

@@ -1,0 +1,12 @@
+id = "font-epilogue"
+name = "font-epilogue"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-epilogue"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Variable font cask; installs into user font directory."

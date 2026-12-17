@@ -1,0 +1,11 @@
+id = "zsh-patina"
+name = "zsh-patina"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zsh-patina"]
+
+[defaults]
+note = "Zsh plugin sourced from .zshrc."

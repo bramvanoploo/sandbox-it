@@ -1,0 +1,11 @@
+id = "font-modak"
+name = "font-modak"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-modak"]
+
+[defaults]
+note = "Font-only cask; no executable binary."

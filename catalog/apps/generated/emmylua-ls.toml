@@ -1,0 +1,8 @@
+id = "emmylua-ls"
+name = "emmylua_ls"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["emmylua_ls"]

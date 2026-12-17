@@ -1,0 +1,8 @@
+id = "com-valvesoftware-steam-utility-mangohud"
+name = "MangoHud"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.valvesoftware.Steam.Utility.MangoHud"]

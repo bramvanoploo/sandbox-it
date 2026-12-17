@@ -1,0 +1,11 @@
+id = "com-dosbox-dosbox"
+name = "DOSBox"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.dosbox.DOSBox"]
+
+[defaults]
+note = "DOS emulator; needs writable dir for mounted game files."

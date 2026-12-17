@@ -1,0 +1,11 @@
+id = "portable-libffi"
+name = "portable-libffi"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["portable-libffi"]
+
+[defaults]
+note = "Shared library (FFI runtime), no GUI"

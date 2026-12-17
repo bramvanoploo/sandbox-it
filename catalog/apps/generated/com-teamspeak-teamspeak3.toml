@@ -1,0 +1,8 @@
+id = "com-teamspeak-teamspeak3"
+name = "TeamSpeak 3"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.teamspeak.TeamSpeak3"]

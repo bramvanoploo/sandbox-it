@@ -1,0 +1,11 @@
+id = "org-freedesktop-sdk-extension-texlive"
+name = "TeX Live Sdk extension"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.texlive"]
+
+[defaults]
+note = "LaTeX SDK extension; provides CLI tools, no GUI entrypoint"

@@ -1,0 +1,11 @@
+id = "ser2net"
+name = "ser2net"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ser2net"]
+
+[defaults]
+note = "Daemon bridging TCP connections to serial ports; needs serial device access"

@@ -1,0 +1,11 @@
+id = "font-m-nerd-font"
+name = "font-m+-nerd-font"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-m+-nerd-font"]
+
+[defaults]
+note = "Font files only; no executable."

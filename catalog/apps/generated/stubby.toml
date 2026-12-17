@@ -1,0 +1,12 @@
+id = "stubby"
+name = "stubby"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["stubby"]
+
+[defaults]
+extra_allowed_domains = ["dns.resolver.arpa"]
+note = "Local DNS stub resolver daemon."

@@ -1,0 +1,8 @@
+id = "app-fluxer-fluxer"
+name = "Fluxer"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.fluxer.Fluxer"]

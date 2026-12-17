@@ -1,0 +1,8 @@
+id = "flow-tools"
+name = "flow-tools"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["flow-tools"]

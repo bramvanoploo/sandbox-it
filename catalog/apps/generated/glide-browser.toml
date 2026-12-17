@@ -1,0 +1,8 @@
+id = "glide-browser"
+name = "glide-browser"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["glide-browser"]

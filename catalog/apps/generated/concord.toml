@@ -1,0 +1,12 @@
+id = "concord"
+name = "concord"
+category = "productivity-chat"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["concord"]
+
+[defaults]
+note = "Terminal Discord client; needs network access."
+extra_allowed_domains = ["discord.com"]

@@ -1,0 +1,11 @@
+id = "gpgmepp"
+name = "gpgmepp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gpgmepp"]
+
+[defaults]
+note = "C++ bindings library; no runnable app"

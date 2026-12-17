@@ -1,0 +1,8 @@
+id = "fi-mooc-tmc-tmc-cli-rust"
+name = "TestMyCode CLI"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["fi.mooc.tmc.tmc-cli-rust"]

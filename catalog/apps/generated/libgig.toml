@@ -1,0 +1,11 @@
+id = "libgig"
+name = "libgig"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libgig"]
+
+[defaults]
+note = "Audio sample format library (Gigasampler/DLS), no GUI"

@@ -1,0 +1,12 @@
+id = "chatwork"
+name = "chatwork"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["chatwork"]
+
+[defaults]
+extra_allowed_domains = ["chatwork.com"]
+note = "Team messaging client"

@@ -1,0 +1,11 @@
+id = "azookey"
+name = "azookey"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["azookey"]
+
+[defaults]
+note = "Japanese IME; installs input method into the system."

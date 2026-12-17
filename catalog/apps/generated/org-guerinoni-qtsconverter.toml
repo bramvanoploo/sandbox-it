@@ -1,0 +1,11 @@
+id = "org-guerinoni-qtsconverter"
+name = "qTsConverter"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.guerinoni.qTsConverter"]
+
+[defaults]
+note = "Converts Qt .ts translation files"

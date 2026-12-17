@@ -1,0 +1,8 @@
+id = "legba"
+name = "legba"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["legba"]

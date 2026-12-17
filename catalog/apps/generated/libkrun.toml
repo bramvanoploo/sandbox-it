@@ -1,0 +1,11 @@
+id = "libkrun"
+name = "libkrun"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libkrun"]
+
+[defaults]
+note = "KVM isolation library; requires virtualization support."

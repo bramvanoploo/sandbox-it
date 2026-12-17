@@ -1,0 +1,11 @@
+id = "git-pkgs-proxy"
+name = "git-pkgs-proxy"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-pkgs-proxy"]
+
+[defaults]
+note = "Caching proxy for package registries"

@@ -1,0 +1,11 @@
+id = "vitalsource-bookshelf"
+name = "vitalsource-bookshelf"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vitalsource-bookshelf"]
+
+[defaults]
+note = "Requires account login for etextbooks"

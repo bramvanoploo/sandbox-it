@@ -1,0 +1,11 @@
+id = "net-crossfireatlas-crossfire"
+name = "Crossfire RPG"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.crossfireatlas.crossfire"]
+
+[defaults]
+note = "Multi-user roguelike; may need network for server play"

@@ -1,0 +1,11 @@
+id = "font-nexon-kart-gothic"
+name = "font-nexon-kart-gothic"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-nexon-kart-gothic"]
+
+[defaults]
+note = "Font package; no executable app"

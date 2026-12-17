@@ -1,0 +1,11 @@
+id = "mmctl"
+name = "mmctl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mmctl"]
+
+[defaults]
+note = "Requires a Mattermost server URL and auth token."

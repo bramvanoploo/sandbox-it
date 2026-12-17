@@ -1,0 +1,12 @@
+id = "joplin-cli"
+name = "joplin-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["joplin-cli"]
+
+[defaults]
+extra_allow_write = ["~/.config/joplin"]
+note = "Stores note database and sync config under ~/.config/joplin"

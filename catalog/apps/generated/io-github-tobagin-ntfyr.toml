@@ -1,0 +1,11 @@
+id = "io-github-tobagin-ntfyr"
+name = "Ntfyr"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.tobagin.Ntfyr"]
+
+[defaults]
+note = "ntfy notification client; may need network access to ntfy server"

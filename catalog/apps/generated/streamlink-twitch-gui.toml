@@ -1,0 +1,8 @@
+id = "streamlink-twitch-gui"
+name = "streamlink-twitch-gui"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["streamlink-twitch-gui"]

@@ -1,0 +1,11 @@
+id = "ortp"
+name = "ortp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ortp"]
+
+[defaults]
+note = "RTP library; only test utilities shipped"

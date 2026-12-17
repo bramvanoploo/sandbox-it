@@ -1,0 +1,11 @@
+id = "font-ranchers"
+name = "font-ranchers"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-ranchers"]
+
+[defaults]
+note = "Font cask; installs typeface files"

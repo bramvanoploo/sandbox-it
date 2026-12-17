@@ -1,0 +1,11 @@
+id = "font-xmind"
+name = "font-xmind"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-xmind"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable."

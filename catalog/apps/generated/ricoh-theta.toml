@@ -1,0 +1,11 @@
+id = "ricoh-theta"
+name = "ricoh-theta"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ricoh-theta"]
+
+[defaults]
+note = "Companion app for 360 cameras; may need USB/network for camera transfer"

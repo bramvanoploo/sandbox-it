@@ -1,0 +1,8 @@
+id = "ronn-ng"
+name = "ronn-ng"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ronn-ng"]

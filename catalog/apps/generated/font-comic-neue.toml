@@ -1,0 +1,11 @@
+id = "font-comic-neue"
+name = "font-comic-neue"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-comic-neue"]
+
+[defaults]
+note = "Font cask; installs typeface into system font directory."

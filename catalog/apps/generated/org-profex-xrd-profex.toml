@@ -1,0 +1,11 @@
+id = "org-profex-xrd-profex"
+name = "Profex"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.profex_xrd.Profex"]
+
+[defaults]
+note = "GUI for XRD plot and Rietveld refinement"

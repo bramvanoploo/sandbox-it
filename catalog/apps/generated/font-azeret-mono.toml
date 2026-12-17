@@ -1,0 +1,12 @@
+id = "font-azeret-mono"
+name = "font-azeret-mono"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-azeret-mono"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Monospaced font files installed to user font directory."

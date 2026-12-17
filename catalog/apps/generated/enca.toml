@@ -1,0 +1,8 @@
+id = "enca"
+name = "enca"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["enca"]

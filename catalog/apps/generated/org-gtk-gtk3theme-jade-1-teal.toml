@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-jade-1-teal"
+name = "Jade-1-Teal Gtk Theme"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Jade-1-Teal"]
+
+[defaults]
+note = "GTK3 theme extension, no executable"

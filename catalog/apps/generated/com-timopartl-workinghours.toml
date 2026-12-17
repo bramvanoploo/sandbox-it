@@ -1,0 +1,11 @@
+id = "com-timopartl-workinghours"
+name = "WorkingHours"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.timopartl.workinghours"]
+
+[defaults]
+note = "Time tracking GUI"

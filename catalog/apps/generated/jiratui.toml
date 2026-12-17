@@ -1,0 +1,12 @@
+id = "jiratui"
+name = "jiratui"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["jiratui"]
+
+[defaults]
+extra_allowed_domains = ["*.atlassian.net"]
+note = "Interactive TUI; needs Jira API host access."

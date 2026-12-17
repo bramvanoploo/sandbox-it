@@ -1,0 +1,11 @@
+id = "org-leocad-leocad"
+name = "LeoCAD"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.leocad.LeoCAD"]
+
+[defaults]
+note = "3D LEGO model design"

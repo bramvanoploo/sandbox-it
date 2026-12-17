@@ -1,0 +1,8 @@
+id = "io-github-jchempaint-jchempaint"
+name = "JChemPaint"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.jchempaint.JChemPaint"]

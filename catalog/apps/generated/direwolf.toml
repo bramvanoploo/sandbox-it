@@ -1,0 +1,11 @@
+id = "direwolf"
+name = "direwolf"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["direwolf"]
+
+[defaults]
+note = "Sound-card AX.25 modem/TNC; needs audio device access."

@@ -1,0 +1,11 @@
+id = "rtabmap"
+name = "rtabmap"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["rtabmap"]
+
+[defaults]
+note = "SLAM library plus standalone viewer app."

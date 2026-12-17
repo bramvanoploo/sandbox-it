@@ -1,0 +1,8 @@
+id = "org-gnome-zbrown-palette"
+name = "Palette"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.zbrown.Palette"]

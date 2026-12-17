@@ -1,0 +1,8 @@
+id = "maeparser"
+name = "maeparser"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["maeparser"]

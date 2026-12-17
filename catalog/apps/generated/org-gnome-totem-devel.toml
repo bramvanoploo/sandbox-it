@@ -1,0 +1,11 @@
+id = "org-gnome-totem-devel"
+name = "Devel"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.Totem.Devel"]
+
+[defaults]
+note = "Development build of Totem media player"

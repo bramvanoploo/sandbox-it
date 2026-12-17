@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-adapta-nokto"
+name = "Adapta-Nokto Gtk+ theme"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Adapta-Nokto"]
+
+[defaults]
+note = "GTK3 dark theme package; no runtime of its own"

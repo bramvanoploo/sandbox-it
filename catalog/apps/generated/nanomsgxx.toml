@@ -1,0 +1,11 @@
+id = "nanomsgxx"
+name = "nanomsgxx"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nanomsgxx"]
+
+[defaults]
+note = "C++11 header bindings for nanomsg; library only"

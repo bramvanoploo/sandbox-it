@@ -1,0 +1,8 @@
+id = "org-temple-bible"
+name = "Holy Bible"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.temple.Bible"]

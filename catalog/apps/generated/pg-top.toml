@@ -1,0 +1,8 @@
+id = "pg-top"
+name = "pg_top"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["pg_top"]

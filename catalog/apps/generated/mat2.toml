@@ -1,0 +1,11 @@
+id = "mat2"
+name = "mat2"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mat2"]
+
+[defaults]
+note = "Strips metadata from documents; optional GUI frontend."

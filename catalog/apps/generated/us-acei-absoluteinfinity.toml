@@ -1,0 +1,8 @@
+id = "us-acei-absoluteinfinity"
+name = "Absolute Infinity"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["us.acei.AbsoluteInfinity"]

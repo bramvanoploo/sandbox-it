@@ -1,0 +1,8 @@
+id = "xdeck"
+name = "xdeck"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["xdeck"]

@@ -1,0 +1,11 @@
+id = "com-jagex-runescape"
+name = "RuneScape"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.jagex.RuneScape"]
+
+[defaults]
+note = "Online MMORPG client; needs network access"

@@ -1,0 +1,12 @@
+id = "sitefetch"
+name = "sitefetch"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sitefetch"]
+
+[defaults]
+extra_allow_write = ["."]
+note = "Writes fetched site dump to a text file in cwd"

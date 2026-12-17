@@ -1,0 +1,11 @@
+id = "uptimed"
+name = "uptimed"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["uptimed"]
+
+[defaults]
+note = "uptime tracking daemon; uptop is the client"

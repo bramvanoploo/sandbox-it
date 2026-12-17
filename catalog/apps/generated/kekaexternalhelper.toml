@@ -1,0 +1,11 @@
+id = "kekaexternalhelper"
+name = "kekaexternalhelper"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["kekaexternalhelper"]
+
+[defaults]
+note = "Helper for Keka; launched by main app"

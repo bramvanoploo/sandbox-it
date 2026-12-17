@@ -1,0 +1,12 @@
+id = "font-aksara-bali-galang"
+name = "font-aksara-bali-galang"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-aksara-bali-galang"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask: installs typeface files"

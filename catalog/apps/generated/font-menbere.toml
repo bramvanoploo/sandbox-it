@@ -1,0 +1,12 @@
+id = "font-menbere"
+name = "font-menbere"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-menbere"]
+
+[defaults]
+extra_allow_write = ["/Library/Fonts", "~/Library/Fonts"]
+note = "Font cask; Ethiopic/Latin typeface"

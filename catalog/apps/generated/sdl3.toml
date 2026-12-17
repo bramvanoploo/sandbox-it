@@ -1,0 +1,11 @@
+id = "sdl3"
+name = "sdl3"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sdl3"]
+
+[defaults]
+note = "SDL3 core multimedia library"

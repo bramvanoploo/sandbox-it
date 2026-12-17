@@ -1,0 +1,11 @@
+id = "org-mypaint-mypaint"
+name = "MyPaint"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.mypaint.MyPaint"]
+
+[defaults]
+note = "Digital painting app; creative tool, not video editing"

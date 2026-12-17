@@ -1,0 +1,11 @@
+id = "net-windower-lumoria"
+name = "Lumoria"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.windower.Lumoria"]
+
+[defaults]
+note = "Classic MMORPG client; requires outbound game server access."

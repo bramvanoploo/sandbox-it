@@ -1,0 +1,11 @@
+id = "ios-app-signer"
+name = "ios-app-signer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ios-app-signer"]
+
+[defaults]
+note = "GUI wrapper around codesign for iOS IPA signing"

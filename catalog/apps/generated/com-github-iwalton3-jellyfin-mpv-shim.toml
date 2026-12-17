@@ -1,0 +1,11 @@
+id = "com-github-iwalton3-jellyfin-mpv-shim"
+name = "Jellyfin MPV Shim"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.iwalton3.jellyfin-mpv-shim"]
+
+[defaults]
+note = "Jellyfin media client using mpv"

@@ -1,0 +1,11 @@
+id = "font-im-fell-french-canon"
+name = "font-im-fell-french-canon"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-im-fell-french-canon"]
+
+[defaults]
+note = "Font package installed to ~/Library/Fonts; no executable."

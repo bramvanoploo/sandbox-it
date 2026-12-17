@@ -1,0 +1,11 @@
+id = "jpc-qlcolorcode"
+name = "jpc-qlcolorcode"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["jpc-qlcolorcode"]
+
+[defaults]
+note = "Quick Look extension; requires enabling in System Settings > Extensions."

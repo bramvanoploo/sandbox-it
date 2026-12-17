@@ -1,0 +1,8 @@
+id = "lyx"
+name = "lyx"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["lyx"]

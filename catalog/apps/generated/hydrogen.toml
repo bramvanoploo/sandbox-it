@@ -1,0 +1,8 @@
+id = "hydrogen"
+name = "hydrogen"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["hydrogen"]

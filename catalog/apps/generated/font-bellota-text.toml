@@ -1,0 +1,11 @@
+id = "font-bellota-text"
+name = "font-bellota-text"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-bellota-text"]
+
+[defaults]
+note = "Font package; no executable UI"

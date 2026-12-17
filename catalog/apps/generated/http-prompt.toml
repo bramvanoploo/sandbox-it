@@ -1,0 +1,8 @@
+id = "http-prompt"
+name = "http-prompt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["http-prompt"]

@@ -1,0 +1,12 @@
+id = "blueharvest"
+name = "blueharvest"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["blueharvest"]
+
+[defaults]
+extra_allow_write = ["/Volumes/"]
+note = "Needs write access to mounted external volumes."

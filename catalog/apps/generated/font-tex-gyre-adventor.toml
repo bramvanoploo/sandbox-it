@@ -1,0 +1,11 @@
+id = "font-tex-gyre-adventor"
+name = "font-tex-gyre-adventor"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tex-gyre-adventor"]
+
+[defaults]
+note = "Font-only cask; installs typeface files, no runnable app"

@@ -1,0 +1,11 @@
+id = "libpciaccess"
+name = "libpciaccess"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libpciaccess"]
+
+[defaults]
+note = "PCI access library; no standalone app."

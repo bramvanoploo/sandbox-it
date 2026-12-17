@@ -1,0 +1,11 @@
+id = "net-donnybeelo-convey"
+name = "Convey"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.donnybeelo.Convey"]
+
+[defaults]
+note = "Email client"

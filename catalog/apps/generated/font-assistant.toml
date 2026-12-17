@@ -1,0 +1,11 @@
+id = "font-assistant"
+name = "font-assistant"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-assistant"]
+
+[defaults]
+note = "Font files only; no executable"

@@ -1,0 +1,11 @@
+id = "font-iosevka-ss02"
+name = "font-iosevka-ss02"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-iosevka-ss02"]
+
+[defaults]
+note = "Monospaced coding font (Anonymous Pro letterforms); no runtime needs."

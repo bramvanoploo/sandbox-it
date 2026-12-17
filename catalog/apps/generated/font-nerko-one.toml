@@ -1,0 +1,11 @@
+id = "font-nerko-one"
+name = "font-nerko-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-nerko-one"]
+
+[defaults]
+note = "Font cask; installs Nerko One brush script typeface"

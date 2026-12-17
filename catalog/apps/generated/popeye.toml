@@ -1,0 +1,11 @@
+id = "popeye"
+name = "popeye"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["popeye"]
+
+[defaults]
+note = "Requires kubeconfig and cluster API access."

@@ -1,0 +1,11 @@
+id = "fail2ban"
+name = "fail2ban"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fail2ban"]
+
+[defaults]
+note = "Long-running daemon; needs read access to log files"

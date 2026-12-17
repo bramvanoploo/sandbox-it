@@ -1,0 +1,11 @@
+id = "sdrmm-app"
+name = "sdrmm-app"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sdrmm-app"]
+
+[defaults]
+note = "Client-server SDR"

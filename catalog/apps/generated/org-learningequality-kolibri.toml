@@ -1,0 +1,12 @@
+id = "org-learningequality-kolibri"
+name = "Kolibri"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.learningequality.Kolibri"]
+
+[defaults]
+working_dir = "~/.kolibri"
+note = "Offline learning platform; serves content locally"

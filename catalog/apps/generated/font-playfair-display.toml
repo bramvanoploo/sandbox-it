@@ -1,0 +1,11 @@
+id = "font-playfair-display"
+name = "font-playfair-display"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playfair-display"]
+
+[defaults]
+note = "Font-only cask; no executable"

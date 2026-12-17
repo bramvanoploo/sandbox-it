@@ -1,0 +1,11 @@
+id = "org-endlessos-key"
+name = "Endless Key"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.endlessos.Key"]
+
+[defaults]
+note = "Offline curated educational content browser"

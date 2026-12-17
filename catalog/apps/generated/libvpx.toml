@@ -1,0 +1,11 @@
+id = "libvpx"
+name = "libvpx"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libvpx"]
+
+[defaults]
+note = "VP8/VP9 codec library with vpxenc/vpxdec CLI tools."

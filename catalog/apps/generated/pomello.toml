@@ -1,0 +1,8 @@
+id = "pomello"
+name = "pomello"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pomello"]

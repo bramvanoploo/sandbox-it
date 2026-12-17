@@ -1,0 +1,11 @@
+id = "chronoid"
+name = "chronoid"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["chronoid"]
+
+[defaults]
+note = "Automatic time tracking and productivity insights"

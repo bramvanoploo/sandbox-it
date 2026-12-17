@@ -1,0 +1,8 @@
+id = "yingfu-online"
+name = "yingfu-online"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["yingfu-online"]

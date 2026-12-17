@@ -1,0 +1,8 @@
+id = "creality-print"
+name = "creality-print"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["creality-print"]

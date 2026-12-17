@@ -1,0 +1,11 @@
+id = "libaegis"
+name = "libaegis"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libaegis"]
+
+[defaults]
+note = "Crypto library dependency only."

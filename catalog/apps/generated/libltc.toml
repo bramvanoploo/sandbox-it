@@ -1,0 +1,11 @@
+id = "libltc"
+name = "libltc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libltc"]
+
+[defaults]
+note = "LTC timecode library only; no executable"

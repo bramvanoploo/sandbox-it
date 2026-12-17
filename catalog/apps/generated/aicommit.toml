@@ -1,0 +1,8 @@
+id = "aicommit"
+name = "aicommit"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aicommit"]

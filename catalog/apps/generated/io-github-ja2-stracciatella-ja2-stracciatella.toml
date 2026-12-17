@@ -1,0 +1,11 @@
+id = "io-github-ja2-stracciatella-ja2-stracciatella"
+name = "Jagged Alliance 2 Stracciatella"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.ja2_stracciatella.JA2-Stracciatella"]
+
+[defaults]
+note = "Open-source game runtime; requires original JA2 data files."

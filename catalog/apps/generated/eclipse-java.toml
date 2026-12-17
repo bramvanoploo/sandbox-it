@@ -1,0 +1,12 @@
+id = "eclipse-java"
+name = "eclipse-java"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["eclipse-java"]
+
+[defaults]
+extra_allow_write = ["~/eclipse-workspace"]
+note = "Java IDE; needs writable workspace dir"

@@ -1,0 +1,11 @@
+id = "dev-salanileo-forecast"
+name = "Forecast"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.salaniLeo.forecast"]
+
+[defaults]
+note = "Weather GUI app"

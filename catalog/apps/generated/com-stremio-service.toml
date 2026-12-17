@@ -1,0 +1,11 @@
+id = "com-stremio-service"
+name = "Stremio Service"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.stremio.Service"]
+
+[defaults]
+note = "Stremio streaming engine service."

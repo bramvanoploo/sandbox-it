@@ -1,0 +1,12 @@
+id = "stripe-mock"
+name = "stripe-mock"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["stripe-mock"]
+
+[defaults]
+extra_allowed_domains = ["localhost"]
+note = "Local mock Stripe API server"

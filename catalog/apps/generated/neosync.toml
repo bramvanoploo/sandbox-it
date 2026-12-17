@@ -1,0 +1,11 @@
+id = "neosync"
+name = "neosync"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["neosync"]
+
+[defaults]
+note = "Talks to remote Neosync instance"

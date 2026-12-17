@@ -1,0 +1,11 @@
+id = "fakeroot"
+name = "fakeroot"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fakeroot"]
+
+[defaults]
+note = "Runs commands in a fake root environment"

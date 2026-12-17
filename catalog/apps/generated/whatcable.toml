@@ -1,0 +1,11 @@
+id = "whatcable"
+name = "whatcable"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["whatcable"]
+
+[defaults]
+note = "Menu bar USB-C diagnostics helper"

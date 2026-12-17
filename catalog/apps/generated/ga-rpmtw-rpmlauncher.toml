@@ -1,0 +1,12 @@
+id = "ga-rpmtw-rpmlauncher"
+name = "RPMLauncher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ga.rpmtw.rpmlauncher"]
+
+[defaults]
+extra_allowed_domains = ["piston-meta.mojang.com", "launchermeta.mojang.com", "sessionserver.mojang.com", "api.mojang.com", "authserver.mojang.com"]
+note = "Minecraft launcher; needs Mojang auth/download endpoints"

@@ -1,0 +1,8 @@
+id = "com-github-elfenware-badger"
+name = "badger"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.elfenware.badger"]

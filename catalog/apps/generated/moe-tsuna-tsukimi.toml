@@ -1,0 +1,8 @@
+id = "moe-tsuna-tsukimi"
+name = "Tsukimi"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["moe.tsuna.tsukimi"]

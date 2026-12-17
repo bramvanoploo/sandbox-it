@@ -1,0 +1,11 @@
+id = "apache-serf"
+name = "apache-serf"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["apache-serf"]
+
+[defaults]
+note = "C++ async HTTP client library; no standalone GUI."

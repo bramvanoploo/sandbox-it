@@ -1,0 +1,12 @@
+id = "rmw"
+name = "rmw"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rmw"]
+
+[defaults]
+extra_allow_write = ["~/.local/share/Trash"]
+note = "Command-line trash utility"

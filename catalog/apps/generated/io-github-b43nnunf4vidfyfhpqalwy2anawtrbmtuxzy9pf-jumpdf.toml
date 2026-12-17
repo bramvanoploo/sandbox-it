@@ -1,0 +1,8 @@
+id = "io-github-b43nnunf4vidfyfhpqalwy2anawtrbmtuxzy9pf-jumpdf"
+name = "jumpdf"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.b43NnUNF4vidFYFhpqaLWy2ANawtRbMtUXZY9Pf.jumpdf"]

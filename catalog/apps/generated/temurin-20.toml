@@ -1,0 +1,11 @@
+id = "temurin-20"
+name = "temurin@20"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["temurin@20"]
+
+[defaults]
+note = "JDK 20 toolchain (javac/java)"

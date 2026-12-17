@@ -1,0 +1,8 @@
+id = "kcov"
+name = "kcov"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kcov"]

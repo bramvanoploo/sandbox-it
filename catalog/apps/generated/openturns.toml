@@ -1,0 +1,11 @@
+id = "openturns"
+name = "openturns"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openturns"]
+
+[defaults]
+note = "Library only; no standalone executable."

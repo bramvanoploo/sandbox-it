@@ -1,0 +1,8 @@
+id = "links"
+name = "links"
+category = "web-browser"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["links"]

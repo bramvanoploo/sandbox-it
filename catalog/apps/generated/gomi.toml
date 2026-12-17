@@ -1,0 +1,11 @@
+id = "gomi"
+name = "gomi"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gomi"]
+
+[defaults]
+note = "Trash-and-restore rm replacement; needs write access to trash dir."

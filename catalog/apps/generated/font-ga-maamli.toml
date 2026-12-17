@@ -1,0 +1,8 @@
+id = "font-ga-maamli"
+name = "font-ga-maamli"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-ga-maamli"]

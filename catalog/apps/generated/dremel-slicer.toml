@@ -1,0 +1,8 @@
+id = "dremel-slicer"
+name = "dremel-slicer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dremel-slicer"]

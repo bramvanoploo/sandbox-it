@@ -1,0 +1,11 @@
+id = "the-way"
+name = "the-way"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["the-way"]
+
+[defaults]
+note = "Stores snippets under ~/.config/the-way"

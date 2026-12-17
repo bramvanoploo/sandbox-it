@@ -1,0 +1,11 @@
+id = "libxcursor"
+name = "libxcursor"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["libxcursor"]
+
+[defaults]
+note = "X cursor management library; no standalone app."

@@ -1,0 +1,11 @@
+id = "font-londrina-sketch"
+name = "font-londrina-sketch"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-londrina-sketch"]
+
+[defaults]
+note = "Font cask; installs font files only, no executable"

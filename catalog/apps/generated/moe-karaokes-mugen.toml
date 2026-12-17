@@ -1,0 +1,11 @@
+id = "moe-karaokes-mugen"
+name = "Karaoke Mugen"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["moe.karaokes.mugen"]
+
+[defaults]
+note = "Karaoke session manager and player"

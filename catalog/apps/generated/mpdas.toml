@@ -1,0 +1,12 @@
+id = "mpdas"
+name = "mpdas"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mpdas"]
+
+[defaults]
+note = "Scrobbler client; needs local mpd and outbound last.fm access"
+extra_allowed_domains = ["last.fm", "audioscrobbler.com"]

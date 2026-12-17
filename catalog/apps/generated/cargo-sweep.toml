@@ -1,0 +1,8 @@
+id = "cargo-sweep"
+name = "cargo-sweep"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cargo-sweep"]

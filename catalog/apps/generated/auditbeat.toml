@@ -1,0 +1,8 @@
+id = "auditbeat"
+name = "auditbeat"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["auditbeat"]

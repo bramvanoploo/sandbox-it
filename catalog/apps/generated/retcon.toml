@@ -1,0 +1,11 @@
+id = "retcon"
+name = "retcon"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["retcon"]
+
+[defaults]
+note = "GUI git history editor; needs write access to repo working dirs"

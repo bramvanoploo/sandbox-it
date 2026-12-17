@@ -1,0 +1,11 @@
+id = "de-flinkebits-avaemailarchivar"
+name = "AvaEmailArchivar"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.flinkebits.AvaEmailArchivar"]
+
+[defaults]
+note = "IMAP email archiving/restoring GUI"

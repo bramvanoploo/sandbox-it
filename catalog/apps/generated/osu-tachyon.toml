@@ -1,0 +1,11 @@
+id = "osu-tachyon"
+name = "osu@tachyon"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["osu@tachyon"]
+
+[defaults]
+note = "Rhythm game (tachyon fork)"

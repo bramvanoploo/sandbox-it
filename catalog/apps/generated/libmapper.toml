@@ -1,0 +1,11 @@
+id = "libmapper"
+name = "libmapper"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmapper"]
+
+[defaults]
+note = "Media control mapping library; no executable"

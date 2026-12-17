@@ -1,0 +1,11 @@
+id = "sketch-beta"
+name = "sketch@beta"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sketch@beta"]
+
+[defaults]
+note = "Beta channel build of Sketch"

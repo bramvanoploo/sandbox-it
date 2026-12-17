@@ -1,0 +1,11 @@
+id = "aws-spiffe-workload-helper"
+name = "aws-spiffe-workload-helper"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aws-spiffe-workload-helper"]
+
+[defaults]
+note = "Runs as a credential-provider helper process"

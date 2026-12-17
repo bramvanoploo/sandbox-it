@@ -1,0 +1,11 @@
+id = "buckets-beta"
+name = "buckets@beta"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["buckets@beta"]
+
+[defaults]
+note = "Beta channel of Buckets budgeting app"

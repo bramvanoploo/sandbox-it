@@ -1,0 +1,11 @@
+id = "font-anek-tamil"
+name = "font-anek-tamil"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-anek-tamil"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable UI"

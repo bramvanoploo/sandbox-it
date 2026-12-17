@@ -1,0 +1,12 @@
+id = "navigraph-simlink"
+name = "navigraph-simlink"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["navigraph-simlink"]
+
+[defaults]
+extra_allowed_domains = ["navigraph.com"]
+note = "Bridges Navigraph account to flight simulators"

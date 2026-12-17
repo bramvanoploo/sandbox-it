@@ -1,0 +1,8 @@
+id = "fx-upscale"
+name = "fx-upscale"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fx-upscale"]

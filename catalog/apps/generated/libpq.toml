@@ -1,0 +1,11 @@
+id = "libpq"
+name = "libpq"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libpq"]
+
+[defaults]
+note = "PostgreSQL client library; headers linked by other builds."

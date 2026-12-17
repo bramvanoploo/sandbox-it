@@ -1,0 +1,11 @@
+id = "io-github-bollos00-libremines"
+name = "LibreMines"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.Bollos00.LibreMines"]
+
+[defaults]
+note = "Qt Minesweeper game"

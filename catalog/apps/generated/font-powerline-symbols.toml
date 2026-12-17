@@ -1,0 +1,11 @@
+id = "font-powerline-symbols"
+name = "font-powerline-symbols"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-powerline-symbols"]
+
+[defaults]
+note = "Symbol font for shell status lines; installed to system font directory"

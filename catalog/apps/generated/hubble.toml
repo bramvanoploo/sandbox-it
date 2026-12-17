@@ -1,0 +1,11 @@
+id = "hubble"
+name = "hubble"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hubble"]
+
+[defaults]
+note = "Observability CLI; hubble-relay runs as a daemon"

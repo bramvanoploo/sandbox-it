@@ -1,0 +1,8 @@
+id = "letta-code"
+name = "letta-code"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["letta-code"]

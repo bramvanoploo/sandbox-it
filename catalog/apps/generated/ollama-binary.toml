@@ -1,0 +1,12 @@
+id = "ollama-binary"
+name = "ollama-binary"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ollama-binary"]
+
+[defaults]
+extra_allowed_domains = ["ollama.com", "registry.ollama.ai"]
+note = "ollama CLI; also runs local model server"

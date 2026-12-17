@@ -1,0 +1,11 @@
+id = "curl-impersonate"
+name = "curl-impersonate"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["curl-impersonate"]
+
+[defaults]
+note = "curl variant with browser TLS fingerprints"

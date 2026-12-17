@@ -1,0 +1,11 @@
+id = "org-openmw-openmw"
+name = "OpenMW"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.openmw.OpenMW"]
+
+[defaults]
+note = "Game engine; requires Morrowind data files and OpenGL."

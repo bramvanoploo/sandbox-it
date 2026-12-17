@@ -1,0 +1,11 @@
+id = "unoconv"
+name = "unoconv"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["unoconv"]
+
+[defaults]
+note = "Requires a running LibreOffice/OpenOffice instance for conversion."

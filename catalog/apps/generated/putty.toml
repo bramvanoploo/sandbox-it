@@ -1,0 +1,11 @@
+id = "putty"
+name = "putty"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["putty"]
+
+[defaults]
+note = "SSH/Telnet client; GUI front-end also available"

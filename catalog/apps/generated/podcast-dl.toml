@@ -1,0 +1,8 @@
+id = "podcast-dl"
+name = "podcast-dl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["podcast-dl"]

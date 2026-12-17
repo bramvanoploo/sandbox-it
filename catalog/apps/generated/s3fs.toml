@@ -1,0 +1,12 @@
+id = "s3fs"
+name = "s3fs"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["s3fs"]
+
+[defaults]
+extra_allowed_domains = ["s3.amazonaws.com"]
+note = "FUSE filesystem daemon backed by S3"

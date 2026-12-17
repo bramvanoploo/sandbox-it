@@ -1,0 +1,8 @@
+id = "re-fossplant-vmlinux-to-elf"
+name = "vmlinux-to-elf"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["re.fossplant.vmlinux-to-elf"]

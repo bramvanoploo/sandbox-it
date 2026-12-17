@@ -1,0 +1,11 @@
+id = "io-jor-nanosaur2"
+name = "Nanosaur 2: Hatchling"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.jor.nanosaur2"]
+
+[defaults]
+note = "Game; no dedicated category"

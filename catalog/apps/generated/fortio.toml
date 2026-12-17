@@ -1,0 +1,8 @@
+id = "fortio"
+name = "fortio"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fortio"]

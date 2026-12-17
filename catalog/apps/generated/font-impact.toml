@@ -1,0 +1,11 @@
+id = "font-impact"
+name = "font-impact"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-impact"]
+
+[defaults]
+note = "Display font files only; no executable."

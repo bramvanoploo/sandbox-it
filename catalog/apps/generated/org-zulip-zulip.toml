@@ -1,0 +1,11 @@
+id = "org-zulip-zulip"
+name = "Zulip"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.zulip.Zulip"]
+
+[defaults]
+note = "Desktop chat client; needs network access to your Zulip server."

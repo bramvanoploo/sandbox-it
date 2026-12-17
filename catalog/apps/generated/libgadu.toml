@@ -1,0 +1,11 @@
+id = "libgadu"
+name = "libgadu"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libgadu"]
+
+[defaults]
+note = "ICQ protocol library, no UI"

@@ -1,0 +1,8 @@
+id = "org-catacombing-kumo"
+name = "Kumo"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.catacombing.kumo"]

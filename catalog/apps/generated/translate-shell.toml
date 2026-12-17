@@ -1,0 +1,12 @@
+id = "translate-shell"
+name = "translate-shell"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["translate-shell"]
+
+[defaults]
+extra_allowed_domains = ["translate.google.com", "dict.google.com"]
+note = "Uses Google Translate endpoints."

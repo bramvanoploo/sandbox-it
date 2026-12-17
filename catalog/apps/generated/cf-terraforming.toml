@@ -1,0 +1,12 @@
+id = "cf-terraforming"
+name = "cf-terraforming"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cf-terraforming"]
+
+[defaults]
+extra_allowed_domains = ["cloudflare.com", "api.cloudflare.com"]
+note = "Talks to Cloudflare API"

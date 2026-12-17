@@ -1,0 +1,11 @@
+id = "sh-loft-devpod"
+name = "Devpod"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["sh.loft.devpod"]
+
+[defaults]
+note = "Client-only dev environment manager; needs Docker/Podman socket access."

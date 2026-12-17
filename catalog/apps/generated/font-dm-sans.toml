@@ -1,0 +1,11 @@
+id = "font-dm-sans"
+name = "font-dm-sans"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-dm-sans"]
+
+[defaults]
+note = "Font package; no executable, installs typeface files"

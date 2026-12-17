@@ -1,0 +1,8 @@
+id = "atv-remote"
+name = "atv-remote"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["atv-remote"]

@@ -1,0 +1,8 @@
+id = "it-mq1-tinywiibackupmanager"
+name = "TinyWiiBackupManager"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["it.mq1.TinyWiiBackupManager"]

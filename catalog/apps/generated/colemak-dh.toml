@@ -1,0 +1,11 @@
+id = "colemak-dh"
+name = "colemak-dh"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["colemak-dh"]
+
+[defaults]
+note = "Installs Colemak-DH keyboard layout"

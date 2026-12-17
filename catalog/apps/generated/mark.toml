@@ -1,0 +1,12 @@
+id = "mark"
+name = "mark"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mark"]
+
+[defaults]
+extra_allowed_domains = ["api.atlassian.com"]
+note = "Syncs local markdown with Confluence pages"

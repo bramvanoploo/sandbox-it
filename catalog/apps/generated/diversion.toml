@@ -1,0 +1,8 @@
+id = "diversion"
+name = "diversion"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["diversion"]

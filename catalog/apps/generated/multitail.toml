@@ -1,0 +1,8 @@
+id = "multitail"
+name = "multitail"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["multitail"]

@@ -1,0 +1,11 @@
+id = "overtls"
+name = "overtls"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["overtls"]
+
+[defaults]
+note = "Local proxy tunnel; run as foreground CLI process."

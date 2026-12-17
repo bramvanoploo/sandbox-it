@@ -1,0 +1,8 @@
+id = "pixd"
+name = "pixd"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pixd"]

@@ -1,0 +1,11 @@
+id = "unity-ios-support-for-editor"
+name = "unity-ios-support-for-editor"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["unity-ios-support-for-editor"]
+
+[defaults]
+note = "Editor build-target module installed alongside Unity"

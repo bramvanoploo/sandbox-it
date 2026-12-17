@@ -1,0 +1,11 @@
+id = "usb-ids"
+name = "usb.ids"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["usb.ids"]
+
+[defaults]
+note = "Data-only package (USB ID database), no binary"

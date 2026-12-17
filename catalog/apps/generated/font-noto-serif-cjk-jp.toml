@@ -1,0 +1,11 @@
+id = "font-noto-serif-cjk-jp"
+name = "font-noto-serif-cjk-jp"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-serif-cjk-jp"]
+
+[defaults]
+note = "Font cask: Noto Serif CJK JP typeface files, no executable"

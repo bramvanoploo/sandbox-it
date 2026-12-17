@@ -1,0 +1,11 @@
+id = "font-noto-serif-vithkuqi"
+name = "font-noto-serif-vithkuqi"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-serif-vithkuqi"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable"

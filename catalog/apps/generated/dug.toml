@@ -1,0 +1,8 @@
+id = "dug"
+name = "dug"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dug"]

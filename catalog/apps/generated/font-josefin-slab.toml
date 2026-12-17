@@ -1,0 +1,11 @@
+id = "font-josefin-slab"
+name = "font-josefin-slab"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-josefin-slab"]
+
+[defaults]
+note = "Font cask: installs typeface files into the system font directory"

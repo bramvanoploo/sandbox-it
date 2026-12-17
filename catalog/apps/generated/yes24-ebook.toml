@@ -1,0 +1,8 @@
+id = "yes24-ebook"
+name = "yes24-ebook"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["yes24-ebook"]

@@ -1,0 +1,11 @@
+id = "font-mulish"
+name = "font-mulish"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-mulish"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable"

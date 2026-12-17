@@ -1,0 +1,8 @@
+id = "toml-bombadil"
+name = "toml-bombadil"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["toml-bombadil"]

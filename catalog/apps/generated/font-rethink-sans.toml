@@ -1,0 +1,8 @@
+id = "font-rethink-sans"
+name = "font-rethink-sans"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-rethink-sans"]

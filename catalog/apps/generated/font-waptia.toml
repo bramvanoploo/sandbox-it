@@ -1,0 +1,11 @@
+id = "font-waptia"
+name = "font-waptia"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-waptia"]
+
+[defaults]
+note = "Font cask: installs typeface files"

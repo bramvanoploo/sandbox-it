@@ -1,0 +1,11 @@
+id = "claudekit"
+name = "claudekit"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["claudekit"]
+
+[defaults]
+note = "Guardrails/workflow automation for Claude Code"

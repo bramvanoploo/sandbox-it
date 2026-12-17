@@ -1,0 +1,11 @@
+id = "python-markdown"
+name = "python-markdown"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["python-markdown"]
+
+[defaults]
+note = "Python library; no standalone GUI."

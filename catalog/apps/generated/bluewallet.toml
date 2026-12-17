@@ -1,0 +1,11 @@
+id = "bluewallet"
+name = "bluewallet"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bluewallet"]
+
+[defaults]
+note = "Crypto wallet; stores keys locally, keep backups."

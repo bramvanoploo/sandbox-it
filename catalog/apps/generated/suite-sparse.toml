@@ -1,0 +1,11 @@
+id = "suite-sparse"
+name = "suite-sparse"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["suite-sparse"]
+
+[defaults]
+note = "Sparse matrix solvers and CLI drivers"

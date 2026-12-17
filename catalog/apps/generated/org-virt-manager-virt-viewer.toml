@@ -1,0 +1,11 @@
+id = "org-virt-manager-virt-viewer"
+name = "Remote Viewer"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.virt_manager.virt-viewer"]
+
+[defaults]
+note = "Connects to VM consoles via SPICE/VNC."

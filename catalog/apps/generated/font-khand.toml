@@ -1,0 +1,11 @@
+id = "font-khand"
+name = "font-khand"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-khand"]
+
+[defaults]
+note = "Font package (Devanagari/Latin); no executable"

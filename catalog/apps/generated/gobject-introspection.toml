@@ -1,0 +1,8 @@
+id = "gobject-introspection"
+name = "gobject-introspection"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gobject-introspection"]

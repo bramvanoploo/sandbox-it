@@ -1,0 +1,11 @@
+id = "protokol"
+name = "protokol"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["protokol"]
+
+[defaults]
+note = "MIDI/OSC message monitor"

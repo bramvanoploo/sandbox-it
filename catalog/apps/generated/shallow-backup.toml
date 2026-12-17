@@ -1,0 +1,11 @@
+id = "shallow-backup"
+name = "shallow-backup"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["shallow-backup"]
+
+[defaults]
+note = "Git-integrated backup tool; CLI only"

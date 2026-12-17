@@ -1,0 +1,11 @@
+id = "font-elstobd"
+name = "font-elstobd"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-elstobd"]
+
+[defaults]
+note = "Font cask; installs variable typeface for medieval texts."

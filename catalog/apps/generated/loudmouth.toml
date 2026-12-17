@@ -1,0 +1,11 @@
+id = "loudmouth"
+name = "loudmouth"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["loudmouth"]
+
+[defaults]
+note = "C library for Jabber/XMPP; no standalone GUI"

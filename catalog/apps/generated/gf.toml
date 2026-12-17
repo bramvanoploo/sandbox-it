@@ -1,0 +1,11 @@
+id = "gf"
+name = "gf"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gf"]
+
+[defaults]
+note = "Golang app framework/library"

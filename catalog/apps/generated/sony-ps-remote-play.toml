@@ -1,0 +1,11 @@
+id = "sony-ps-remote-play"
+name = "sony-ps-remote-play"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sony-ps-remote-play"]
+
+[defaults]
+note = "PS4/PS5 remote play client"

@@ -1,0 +1,11 @@
+id = "dysk"
+name = "dysk"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dysk"]
+
+[defaults]
+note = "Filesystem/disk usage reporting"

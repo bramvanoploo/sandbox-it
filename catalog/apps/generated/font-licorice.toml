@@ -1,0 +1,12 @@
+id = "font-licorice"
+name = "font-licorice"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-licorice"]
+
+[defaults]
+note = "Script typeface installed to ~/Library/Fonts"
+extra_allow_write = ["~/Library/Fonts"]

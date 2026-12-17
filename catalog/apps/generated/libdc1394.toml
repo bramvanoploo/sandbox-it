@@ -1,0 +1,11 @@
+id = "libdc1394"
+name = "libdc1394"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libdc1394"]
+
+[defaults]
+note = "API library for IEEE 1394 (FireWire) cameras."

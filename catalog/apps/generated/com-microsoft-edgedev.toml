@@ -1,0 +1,11 @@
+id = "com-microsoft-edgedev"
+name = "Microsoft Edge (developer channel)"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.microsoft.EdgeDev"]
+
+[defaults]
+note = "Edge developer channel build"

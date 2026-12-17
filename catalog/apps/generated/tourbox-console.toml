@@ -1,0 +1,8 @@
+id = "tourbox-console"
+name = "tourbox-console"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tourbox-console"]

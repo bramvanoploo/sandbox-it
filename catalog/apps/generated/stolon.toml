@@ -1,0 +1,11 @@
+id = "stolon"
+name = "stolon"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["stolon"]
+
+[defaults]
+note = "Runs as sentinel/monitor/proxy daemons; needs a PostgreSQL cluster config."

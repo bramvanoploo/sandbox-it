@@ -1,0 +1,8 @@
+id = "aescrypt"
+name = "aescrypt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aescrypt"]

@@ -1,0 +1,11 @@
+id = "envoy"
+name = "envoy"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["envoy"]
+
+[defaults]
+note = "Runs as a daemon with a config file; needs network access for upstreams."

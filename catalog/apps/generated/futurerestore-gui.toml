@@ -1,0 +1,8 @@
+id = "futurerestore-gui"
+name = "futurerestore-gui"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["futurerestore-gui"]

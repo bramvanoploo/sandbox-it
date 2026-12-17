@@ -1,0 +1,11 @@
+id = "unity-windows-support-for-editor"
+name = "unity-windows-support-for-editor"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["unity-windows-support-for-editor"]
+
+[defaults]
+note = "Editor build-target module installed alongside Unity"

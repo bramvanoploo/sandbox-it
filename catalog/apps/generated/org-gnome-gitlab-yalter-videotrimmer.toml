@@ -1,0 +1,8 @@
+id = "org-gnome-gitlab-yalter-videotrimmer"
+name = "Video Trimmer"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.gitlab.YaLTeR.VideoTrimmer"]

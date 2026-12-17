@@ -1,0 +1,8 @@
+id = "io-github-vipaol-mobapp-game"
+name = "Mobapp Game"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.vipaol.mobapp-game"]

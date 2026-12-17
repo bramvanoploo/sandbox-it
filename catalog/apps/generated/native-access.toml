@@ -1,0 +1,11 @@
+id = "native-access"
+name = "native-access"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["native-access"]
+
+[defaults]
+note = "Native Instruments product administration"

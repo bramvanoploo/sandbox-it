@@ -1,0 +1,11 @@
+id = "syslog-ng"
+name = "syslog-ng"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["syslog-ng"]
+
+[defaults]
+note = "Daemon; needs config file and network/socket I/O permissions."

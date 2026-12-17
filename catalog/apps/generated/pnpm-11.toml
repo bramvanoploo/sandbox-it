@@ -1,0 +1,11 @@
+id = "pnpm-11"
+name = "pnpm@11"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pnpm@11"]
+
+[defaults]
+note = "Node package manager; needs write access to project node_modules/store dirs."

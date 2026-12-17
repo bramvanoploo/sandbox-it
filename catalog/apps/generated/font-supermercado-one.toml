@@ -1,0 +1,11 @@
+id = "font-supermercado-one"
+name = "font-supermercado-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-supermercado-one"]
+
+[defaults]
+note = "Font cask; installs typeface files for GUI use."

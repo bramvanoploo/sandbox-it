@@ -1,0 +1,11 @@
+id = "bbackupp"
+name = "bbackupp"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bbackupp"]
+
+[defaults]
+note = "iOS device backup tool."

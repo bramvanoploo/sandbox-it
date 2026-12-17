@@ -1,0 +1,11 @@
+id = "toontown-rewritten"
+name = "toontown-rewritten"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["toontown-rewritten"]
+
+[defaults]
+note = "Fan-made MMO game client; no game category available"

@@ -1,0 +1,11 @@
+id = "openh264"
+name = "openh264"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openh264"]
+
+[defaults]
+note = "H.264 codec library, no standalone UI"

@@ -1,0 +1,8 @@
+id = "swift-protobuf"
+name = "swift-protobuf"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["swift-protobuf"]

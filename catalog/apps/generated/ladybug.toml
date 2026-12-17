@@ -1,0 +1,11 @@
+id = "ladybug"
+name = "ladybug"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ladybug"]
+
+[defaults]
+note = "Embedded graph database; runs as a local service process"

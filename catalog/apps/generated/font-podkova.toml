@@ -1,0 +1,11 @@
+id = "font-podkova"
+name = "font-podkova"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-podkova"]
+
+[defaults]
+note = "Font files installed system-wide; no executable"

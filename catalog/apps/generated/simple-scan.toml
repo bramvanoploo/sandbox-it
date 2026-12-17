@@ -1,0 +1,11 @@
+id = "simple-scan"
+name = "simple-scan"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["simple-scan"]
+
+[defaults]
+note = "GNOME scanner GUI; needs scanner/sane access."

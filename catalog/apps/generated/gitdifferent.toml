@@ -1,0 +1,11 @@
+id = "gitdifferent"
+name = "gitdifferent"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gitdifferent"]
+
+[defaults]
+note = "Git client centered on three-way merge tooling"

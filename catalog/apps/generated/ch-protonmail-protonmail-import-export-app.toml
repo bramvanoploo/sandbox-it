@@ -1,0 +1,12 @@
+id = "ch-protonmail-protonmail-import-export-app"
+name = "ProtonMail Import-Export app"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ch.protonmail.protonmail-import-export-app"]
+
+[defaults]
+extra_allowed_domains = ["proton.me", "protonmail.com"]
+note = "Syncs mail/calendar/contacts"

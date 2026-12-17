@@ -1,0 +1,11 @@
+id = "com-zoho-notebook"
+name = "Notebook"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.zoho.Notebook"]
+
+[defaults]
+note = "Note-taking app; syncs with Zoho cloud"

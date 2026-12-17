@@ -1,0 +1,12 @@
+id = "pass"
+name = "pass"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pass"]
+
+[defaults]
+extra_allow_write = ["~/.password-store"]
+note = "GPG-encrypted password store"

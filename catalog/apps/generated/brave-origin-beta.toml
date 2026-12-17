@@ -1,0 +1,8 @@
+id = "brave-origin-beta"
+name = "brave-origin@beta"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["brave-origin@beta"]

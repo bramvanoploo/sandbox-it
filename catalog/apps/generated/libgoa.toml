@@ -1,0 +1,11 @@
+id = "libgoa"
+name = "libgoa"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libgoa"]
+
+[defaults]
+note = "GNOME SSO client library; no standalone binary"

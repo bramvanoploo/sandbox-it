@@ -1,0 +1,8 @@
+id = "requestly"
+name = "requestly"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["requestly"]

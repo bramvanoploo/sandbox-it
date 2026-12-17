@@ -1,0 +1,8 @@
+id = "elasticvue"
+name = "elasticvue"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["elasticvue"]

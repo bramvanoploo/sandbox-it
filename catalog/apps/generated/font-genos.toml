@@ -1,0 +1,11 @@
+id = "font-genos"
+name = "font-genos"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-genos"]
+
+[defaults]
+note = "Font cask: installs font files system-wide; no executable."

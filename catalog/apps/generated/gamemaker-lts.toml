@@ -1,0 +1,8 @@
+id = "gamemaker-lts"
+name = "gamemaker@lts"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gamemaker@lts"]

@@ -1,0 +1,11 @@
+id = "io-sourceforge-xtrkcad-fork-xtrkcad"
+name = "XTrackCAD"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.sourceforge.xtrkcad_fork.xtrkcad"]
+
+[defaults]
+note = "CAD-style model railroad layout designer"

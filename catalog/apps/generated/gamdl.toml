@@ -1,0 +1,12 @@
+id = "gamdl"
+name = "gamdl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gamdl"]
+
+[defaults]
+extra_allowed_domains = ["music.apple.com", "itunes.apple.com", "*.apple.com"]
+note = "Downloads Apple Music tracks and videos"

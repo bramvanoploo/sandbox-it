@@ -1,0 +1,8 @@
+id = "netxms-console"
+name = "netxms-console"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["netxms-console"]

@@ -1,0 +1,8 @@
+id = "page-codeberg-n-malo-luppolo"
+name = "Luppolo"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.n_malo.Luppolo"]

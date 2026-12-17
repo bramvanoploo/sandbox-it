@@ -1,0 +1,8 @@
+id = "omnara"
+name = "omnara"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["omnara"]

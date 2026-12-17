@@ -1,0 +1,11 @@
+id = "chezscheme"
+name = "chezscheme"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["chezscheme"]
+
+[defaults]
+note = "Scheme interpreter/compiler"

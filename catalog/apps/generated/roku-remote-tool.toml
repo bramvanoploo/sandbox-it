@@ -1,0 +1,8 @@
+id = "roku-remote-tool"
+name = "roku-remote-tool"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["roku-remote-tool"]

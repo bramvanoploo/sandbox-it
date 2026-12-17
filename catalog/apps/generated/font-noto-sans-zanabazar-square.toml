@@ -1,0 +1,11 @@
+id = "font-noto-sans-zanabazar-square"
+name = "font-noto-sans-zanabazar-square"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-zanabazar-square"]
+
+[defaults]
+note = "Font files only; no executable"

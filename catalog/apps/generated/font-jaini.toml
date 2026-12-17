@@ -1,0 +1,11 @@
+id = "font-jaini"
+name = "font-jaini"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-jaini"]
+
+[defaults]
+note = "Font files installed to system font directory; no executable."

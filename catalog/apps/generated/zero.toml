@@ -1,0 +1,11 @@
+id = "zero"
+name = "zero"
+category = "ai-agent"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["zero"]
+
+[defaults]
+note = "Terminal coding agent"

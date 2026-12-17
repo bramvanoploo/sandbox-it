@@ -1,0 +1,11 @@
+id = "camlpdf"
+name = "camlpdf"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["camlpdf"]
+
+[defaults]
+note = "OCaml library; no standalone GUI"

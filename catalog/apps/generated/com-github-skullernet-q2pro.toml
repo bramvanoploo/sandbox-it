@@ -1,0 +1,11 @@
+id = "com-github-skullernet-q2pro"
+name = "Q2PRO"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.skullernet.q2pro"]
+
+[defaults]
+note = "Quake 2 game client; needs UDP ports for online play."

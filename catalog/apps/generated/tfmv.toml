@@ -1,0 +1,11 @@
+id = "tfmv"
+name = "tfmv"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tfmv"]
+
+[defaults]
+note = "Renames Terraform resources and emits moved blocks."

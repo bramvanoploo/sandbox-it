@@ -1,0 +1,8 @@
+id = "mcloud"
+name = "mcloud"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mcloud"]

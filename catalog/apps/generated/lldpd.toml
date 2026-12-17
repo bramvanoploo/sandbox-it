@@ -1,0 +1,11 @@
+id = "lldpd"
+name = "lldpd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lldpd"]
+
+[defaults]
+note = "LLDP daemon; requires raw socket access and runs as a service."

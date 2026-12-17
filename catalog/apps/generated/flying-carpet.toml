@@ -1,0 +1,8 @@
+id = "flying-carpet"
+name = "flying-carpet"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["flying-carpet"]

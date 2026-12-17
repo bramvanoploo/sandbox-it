@@ -1,0 +1,11 @@
+id = "io-github-hexchat-plugin-otr"
+name = "OTR Plugin"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.Hexchat.Plugin.OTR"]
+
+[defaults]
+note = "Plugin for Hexchat; requires host client"

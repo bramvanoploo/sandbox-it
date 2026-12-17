@@ -1,0 +1,11 @@
+id = "glui"
+name = "glui"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["glui"]
+
+[defaults]
+note = "C++ GUI widget library; no standalone app"

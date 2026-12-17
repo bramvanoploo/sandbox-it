@@ -1,0 +1,12 @@
+id = "font-maple-mono-nf-cn"
+name = "font-maple-mono-nf-cn"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-maple-mono-nf-cn"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Coding font with CJK glyphs and Nerd Fonts icons; installs into ~/Library/Fonts"

@@ -1,0 +1,8 @@
+id = "hydrus-network"
+name = "hydrus-network"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["hydrus-network"]

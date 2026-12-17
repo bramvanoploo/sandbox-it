@@ -1,0 +1,11 @@
+id = "mu-editor"
+name = "mu-editor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mu-editor"]
+
+[defaults]
+note = "Beginner-friendly Python editor GUI"

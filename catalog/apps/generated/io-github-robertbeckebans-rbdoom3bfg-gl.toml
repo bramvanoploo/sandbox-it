@@ -1,0 +1,11 @@
+id = "io-github-robertbeckebans-rbdoom3bfg-gl"
+name = "RBDoom3BFG OpenGL"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.RobertBeckebans.RBDoom3BFG-GL"]
+
+[defaults]
+note = "Requires DOOM 3 BFG assets"

@@ -1,0 +1,11 @@
+id = "splashtop-streamer"
+name = "splashtop-streamer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["splashtop-streamer"]
+
+[defaults]
+note = "Remote desktop control/streaming client"

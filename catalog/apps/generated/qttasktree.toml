@@ -1,0 +1,11 @@
+id = "qttasktree"
+name = "qttasktree"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qttasktree"]
+
+[defaults]
+note = "Qt async task tree library"

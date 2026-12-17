@@ -1,0 +1,11 @@
+id = "chromedriver"
+name = "chromedriver"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["chromedriver"]
+
+[defaults]
+note = "WebDriver binary for Chrome automation/testing"

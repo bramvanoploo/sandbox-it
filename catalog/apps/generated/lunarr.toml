@@ -1,0 +1,11 @@
+id = "lunarr"
+name = "lunarr"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["lunarr"]
+
+[defaults]
+note = "Self-hosted media streaming server with web UI; runs as daemon."

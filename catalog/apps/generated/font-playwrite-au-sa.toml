@@ -1,0 +1,11 @@
+id = "font-playwrite-au-sa"
+name = "font-playwrite-au-sa"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-au-sa"]
+
+[defaults]
+note = "Font package (South Australia school handwriting model), no executable"

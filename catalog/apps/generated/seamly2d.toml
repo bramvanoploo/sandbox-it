@@ -1,0 +1,8 @@
+id = "seamly2d"
+name = "seamly2d"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["seamly2d"]

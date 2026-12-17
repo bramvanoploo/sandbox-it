@@ -1,0 +1,11 @@
+id = "io-github-labbots-niimprintx"
+name = "NiimPrintX"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.labbots.NiimPrintX"]
+
+[defaults]
+note = "Label design/printing for Niimbot printers"

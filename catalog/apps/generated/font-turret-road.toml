@@ -1,0 +1,11 @@
+id = "font-turret-road"
+name = "font-turret-road"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-turret-road"]
+
+[defaults]
+note = "Font files only; no executable"

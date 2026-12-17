@@ -1,0 +1,11 @@
+id = "io-github-snaggly-ps2-pnacher"
+name = "PS2 Pnacher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.Snaggly.PS2_Pnacher"]
+
+[defaults]
+note = "Patches PS2 ISOs"

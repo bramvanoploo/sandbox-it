@@ -1,0 +1,11 @@
+id = "sonarr"
+name = "sonarr"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sonarr"]
+
+[defaults]
+note = "Daemon with web UI"

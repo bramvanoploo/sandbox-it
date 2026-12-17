@@ -1,0 +1,11 @@
+id = "glaze"
+name = "glaze"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["glaze"]
+
+[defaults]
+note = "Header-only C++ library; no standalone binary"

@@ -1,0 +1,8 @@
+id = "com-gitlab-krypt0n-an-anime-game-launcher"
+name = "an-anime-game-launcher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.gitlab.KRypt0n_.an-anime-game-launcher"]

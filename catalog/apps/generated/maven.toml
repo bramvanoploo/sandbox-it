@@ -1,0 +1,12 @@
+id = "maven"
+name = "maven"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["maven"]
+
+[defaults]
+note = "Java build tool; needs JDK and network access for artifact downloads"
+extra_allow_write = ["~/.m2"]

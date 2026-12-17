@@ -1,0 +1,12 @@
+id = "speedtest-go"
+name = "speedtest-go"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["speedtest-go"]
+
+[defaults]
+extra_allowed_domains = ["speedtest.net"]
+note = "CLI plus Go library; needs outbound access to speedtest.net."

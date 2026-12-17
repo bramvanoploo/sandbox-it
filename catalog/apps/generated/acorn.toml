@@ -1,0 +1,11 @@
+id = "acorn"
+name = "acorn"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["acorn"]
+
+[defaults]
+note = "Raster image editor"

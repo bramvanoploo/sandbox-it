@@ -1,0 +1,8 @@
+id = "org-icculus-tennix"
+name = "Tennix"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.icculus.tennix"]

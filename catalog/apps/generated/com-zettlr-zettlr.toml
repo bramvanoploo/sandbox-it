@@ -1,0 +1,8 @@
+id = "com-zettlr-zettlr"
+name = "Zettlr"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.zettlr.Zettlr"]

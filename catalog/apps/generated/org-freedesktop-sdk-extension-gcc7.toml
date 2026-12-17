@@ -1,0 +1,8 @@
+id = "org-freedesktop-sdk-extension-gcc7"
+name = "gcc7"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.gcc7"]

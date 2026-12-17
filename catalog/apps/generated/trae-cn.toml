@@ -1,0 +1,11 @@
+id = "trae-cn"
+name = "trae-cn"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["trae-cn"]
+
+[defaults]
+note = "AI IDE, China build"

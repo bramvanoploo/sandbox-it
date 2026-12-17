@@ -1,0 +1,8 @@
+id = "xsane"
+name = "xsane"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["xsane"]

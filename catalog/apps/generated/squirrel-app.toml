@@ -1,0 +1,12 @@
+id = "squirrel-app"
+name = "squirrel-app"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["squirrel-app"]
+
+[defaults]
+extra_allow_write = ["~/Library/Rime"]
+note = "Rime input method frontend; config lives in ~/Library/Rime"

@@ -1,0 +1,8 @@
+id = "custom-install"
+name = "custom-install"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["custom-install"]

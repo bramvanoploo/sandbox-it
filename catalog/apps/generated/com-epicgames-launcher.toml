@@ -1,0 +1,11 @@
+id = "com-epicgames-launcher"
+name = "Epic Games Launcher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.epicgames.launcher"]
+
+[defaults]
+note = "Game store launcher; needs network access to Epic services"

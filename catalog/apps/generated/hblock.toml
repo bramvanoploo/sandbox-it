@@ -1,0 +1,12 @@
+id = "hblock"
+name = "hblock"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hblock"]
+
+[defaults]
+extra_allow_write = ["/etc/hosts"]
+note = "Rewrites /etc/hosts, typically requires elevated privileges."

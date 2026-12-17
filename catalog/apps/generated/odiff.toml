@@ -1,0 +1,11 @@
+id = "odiff"
+name = "odiff"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["odiff"]
+
+[defaults]
+note = "SIMD image comparison library with Node.js API."

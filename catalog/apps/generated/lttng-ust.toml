@@ -1,0 +1,11 @@
+id = "lttng-ust"
+name = "lttng-ust"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lttng-ust"]
+
+[defaults]
+note = "Userspace tracing library; tracing output dirs may need write access."

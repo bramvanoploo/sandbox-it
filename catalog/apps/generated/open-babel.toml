@@ -1,0 +1,8 @@
+id = "open-babel"
+name = "open-babel"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["open-babel"]

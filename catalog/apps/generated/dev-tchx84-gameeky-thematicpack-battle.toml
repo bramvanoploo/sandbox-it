@@ -1,0 +1,11 @@
+id = "dev-tchx84-gameeky-thematicpack-battle"
+name = "Battle"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.tchx84.Gameeky.ThematicPack.Battle"]
+
+[defaults]
+note = "Gameeky thematic pack / battle game"

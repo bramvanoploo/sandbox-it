@@ -1,0 +1,11 @@
+id = "mcp-toolbox"
+name = "mcp-toolbox"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mcp-toolbox"]
+
+[defaults]
+note = "Database access; grant write paths only for config/credentials"

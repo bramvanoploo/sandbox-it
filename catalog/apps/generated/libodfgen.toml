@@ -1,0 +1,11 @@
+id = "libodfgen"
+name = "libodfgen"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libodfgen"]
+
+[defaults]
+note = "ODF export library built on librevenge; dependency, no user interface"

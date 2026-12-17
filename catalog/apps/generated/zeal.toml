@@ -1,0 +1,12 @@
+id = "zeal"
+name = "zeal"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["zeal"]
+
+[defaults]
+extra_allow_write = ["~/Library/Application Support/Zeal"]
+note = "Offline docsets stored locally"

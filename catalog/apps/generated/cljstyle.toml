@@ -1,0 +1,11 @@
+id = "cljstyle"
+name = "cljstyle"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cljstyle"]
+
+[defaults]
+note = "Formats Clojure source in place; needs write access to project dirs."

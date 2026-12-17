@@ -1,0 +1,11 @@
+id = "wl-clipboard"
+name = "wl-clipboard"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wl-clipboard"]
+
+[defaults]
+note = "wl-copy/wl-paste for Wayland"

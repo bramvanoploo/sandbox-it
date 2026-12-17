@@ -1,0 +1,11 @@
+id = "agent-orchestrator"
+name = "agent-orchestrator"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["agent-orchestrator"]
+
+[defaults]
+note = "Supervises coding agents across parallel Git worktrees"

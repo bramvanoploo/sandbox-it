@@ -1,0 +1,11 @@
+id = "font-noto-sans-brahmi"
+name = "font-noto-sans-brahmi"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-brahmi"]
+
+[defaults]
+note = "Font package; installs typeface files only, no executable"

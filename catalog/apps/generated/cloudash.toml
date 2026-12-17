@@ -1,0 +1,8 @@
+id = "cloudash"
+name = "cloudash"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cloudash"]

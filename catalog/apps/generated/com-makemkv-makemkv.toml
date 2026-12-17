@@ -1,0 +1,11 @@
+id = "com-makemkv-makemkv"
+name = "MakeMKV"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.makemkv.MakeMKV"]
+
+[defaults]
+note = "Reads optical media; needs disc device access"

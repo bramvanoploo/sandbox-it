@@ -1,0 +1,8 @@
+id = "io-github-debasish-patra-1987-linuxthemestore"
+name = "Linux Theme Store"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.debasish_patra_1987.linuxthemestore"]

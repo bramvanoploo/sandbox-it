@@ -1,0 +1,11 @@
+id = "keychain"
+name = "keychain"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["keychain"]
+
+[defaults]
+note = "Shell wrapper around ssh-agent; sets SSH_AUTH_SOCK."

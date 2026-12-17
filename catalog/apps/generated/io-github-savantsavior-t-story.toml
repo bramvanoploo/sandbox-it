@@ -1,0 +1,11 @@
+id = "io-github-savantsavior-t-story"
+name = "T-Story 110%"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.savantsavior.t-story"]
+
+[defaults]
+note = "Falling-block puzzle game"

@@ -1,0 +1,11 @@
+id = "diagnostics"
+name = "diagnostics"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["diagnostics"]
+
+[defaults]
+extra_allow_write = ["~/Library/Logs/DiagnosticReports"]

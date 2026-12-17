@@ -1,0 +1,8 @@
+id = "com-endlessm-hatchpreviewer"
+name = "HatchPreviewer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.endlessm.HatchPreviewer"]

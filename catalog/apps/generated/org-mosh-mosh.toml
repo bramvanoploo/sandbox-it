@@ -1,0 +1,11 @@
+id = "org-mosh-mosh"
+name = "Mosh"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.mosh.mosh"]
+
+[defaults]
+note = "Remote shell over UDP; outbound connections to arbitrary hosts"

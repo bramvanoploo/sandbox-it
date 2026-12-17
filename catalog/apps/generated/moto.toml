@@ -1,0 +1,11 @@
+id = "moto"
+name = "moto"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["moto"]
+
+[defaults]
+note = "Mock AWS services; run moto_server as a local stub endpoint"

@@ -1,0 +1,8 @@
+id = "io-github-ecotubehq-player"
+name = "EcoTubeHQ"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.ecotubehq.player"]

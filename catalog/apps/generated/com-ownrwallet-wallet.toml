@@ -1,0 +1,11 @@
+id = "com-ownrwallet-wallet"
+name = "OWNR Crypto wallet & Visa Card"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.ownrwallet.wallet"]
+
+[defaults]
+note = "Crypto wallet GUI; handle private keys with care"

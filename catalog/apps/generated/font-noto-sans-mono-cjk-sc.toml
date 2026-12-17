@@ -1,0 +1,11 @@
+id = "font-noto-sans-mono-cjk-sc"
+name = "font-noto-sans-mono-cjk-sc"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-mono-cjk-sc"]
+
+[defaults]
+note = "Font-only cask; installs typeface files, no runnable app."

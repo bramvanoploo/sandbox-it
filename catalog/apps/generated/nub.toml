@@ -1,0 +1,11 @@
+id = "nub"
+name = "nub"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nub"]
+
+[defaults]
+extra_allowed_domains = ["registry.npmjs.org"]

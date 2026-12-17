@@ -1,0 +1,8 @@
+id = "google-chrome-beta"
+name = "google-chrome@beta"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["google-chrome@beta"]

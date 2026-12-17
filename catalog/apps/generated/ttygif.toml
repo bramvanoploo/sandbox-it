@@ -1,0 +1,11 @@
+id = "ttygif"
+name = "ttygif"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ttygif"]
+
+[defaults]
+note = "Converts ttyrec recordings to GIF; local files only."

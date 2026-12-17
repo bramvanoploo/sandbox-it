@@ -1,0 +1,11 @@
+id = "rqlite"
+name = "rqlite"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rqlite"]
+
+[defaults]
+note = "Runs as a long-lived database server daemon"

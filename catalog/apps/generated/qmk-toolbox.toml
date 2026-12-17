@@ -1,0 +1,11 @@
+id = "qmk-toolbox"
+name = "qmk-toolbox"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qmk-toolbox"]
+
+[defaults]
+note = "GUI companion app for QMK keyboard firmware"

@@ -1,0 +1,11 @@
+id = "qcoro6"
+name = "qcoro6"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qcoro6"]
+
+[defaults]
+note = "C++ library; no standalone executable"

@@ -1,0 +1,11 @@
+id = "font-faster-one"
+name = "font-faster-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-faster-one"]
+
+[defaults]
+note = "Display typeface installed to system font directory"

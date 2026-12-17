@@ -1,0 +1,8 @@
+id = "dteoh-devdocs"
+name = "dteoh-devdocs"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dteoh-devdocs"]

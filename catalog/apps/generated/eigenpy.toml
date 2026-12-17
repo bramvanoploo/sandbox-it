@@ -1,0 +1,11 @@
+id = "eigenpy"
+name = "eigenpy"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["eigenpy"]
+
+[defaults]
+note = "Python bindings library for Eigen; no standalone UI"

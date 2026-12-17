@@ -1,0 +1,11 @@
+id = "vte3"
+name = "vte3"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vte3"]
+
+[defaults]
+note = "Terminal emulator widget library used by GNOME Terminal; not a standalone app"

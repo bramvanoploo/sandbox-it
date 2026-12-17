@@ -1,0 +1,12 @@
+id = "font-amiri-quran"
+name = "font-amiri-quran"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-amiri-quran"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Typeface installed into user font directory."

@@ -1,0 +1,8 @@
+id = "git-series"
+name = "git-series"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-series"]

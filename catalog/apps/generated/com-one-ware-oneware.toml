@@ -1,0 +1,11 @@
+id = "com-one-ware-oneware"
+name = "OneWare"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.one_ware.OneWare"]
+
+[defaults]
+note = "Electronics IDE (GUI); no dedicated dev category available"

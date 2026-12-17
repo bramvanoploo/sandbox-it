@@ -1,0 +1,11 @@
+id = "simple-amqp-client"
+name = "simple-amqp-client"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["simple-amqp-client"]
+
+[defaults]
+note = "C++ AMQP client library; no executable."

@@ -1,0 +1,11 @@
+id = "com-github-carlos157oliveira-calculus"
+name = "Calculus"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.carlos157oliveira.Calculus"]
+
+[defaults]
+note = "Derivative/integral calculator GUI"

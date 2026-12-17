@@ -1,0 +1,11 @@
+id = "manticoresearch"
+name = "manticoresearch"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["manticoresearch"]
+
+[defaults]
+note = "Runs as searchd daemon on local ports"

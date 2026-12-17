@@ -1,0 +1,11 @@
+id = "fcft"
+name = "fcft"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fcft"]
+
+[defaults]
+note = "Font loading/rasterization library"

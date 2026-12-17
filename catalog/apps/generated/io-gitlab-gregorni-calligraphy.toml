@@ -1,0 +1,11 @@
+id = "io-gitlab-gregorni-calligraphy"
+name = "Calligraphy"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gitlab.gregorni.Calligraphy"]
+
+[defaults]
+note = "No summary provided; purpose unverified"

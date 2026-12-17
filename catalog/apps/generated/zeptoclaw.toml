@@ -1,0 +1,11 @@
+id = "zeptoclaw"
+name = "zeptoclaw"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zeptoclaw"]
+
+[defaults]
+note = "Personal AI gateway with safety controls"

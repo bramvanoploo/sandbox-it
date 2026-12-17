@@ -1,0 +1,11 @@
+id = "hamlib"
+name = "hamlib"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hamlib"]
+
+[defaults]
+note = "Radio control libraries plus CLI utilities; needs serial/USB device access."

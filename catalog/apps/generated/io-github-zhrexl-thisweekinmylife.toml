@@ -1,0 +1,8 @@
+id = "io-github-zhrexl-thisweekinmylife"
+name = "Schedule"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.zhrexl.thisweekinmylife"]

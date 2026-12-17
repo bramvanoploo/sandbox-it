@@ -1,0 +1,11 @@
+id = "orange"
+name = "orange"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["orange"]
+
+[defaults]
+note = "Visual data mining / workflow widget app"

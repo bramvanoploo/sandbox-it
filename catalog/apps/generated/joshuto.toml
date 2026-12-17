@@ -1,0 +1,12 @@
+id = "joshuto"
+name = "joshuto"
+category = "desktop-utility"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["joshuto"]
+
+[defaults]
+extra_allow_write = ["~/.config/joshuto"]
+note = "Terminal file manager; config and bookmarks in ~/.config/joshuto"

@@ -1,0 +1,12 @@
+id = "font-foundry-sterling"
+name = "font-foundry-sterling"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-foundry-sterling"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Typeface installed to user font directory"

@@ -1,0 +1,11 @@
+id = "commandbox"
+name = "commandbox"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["commandbox"]
+
+[defaults]
+note = "CLI with embedded CFML server; may bind a local port"

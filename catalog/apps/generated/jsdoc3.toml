@@ -1,0 +1,11 @@
+id = "jsdoc3"
+name = "jsdoc3"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jsdoc3"]
+
+[defaults]
+note = "Generates API docs into an output directory"

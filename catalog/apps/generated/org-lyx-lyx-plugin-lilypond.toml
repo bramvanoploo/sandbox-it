@@ -1,0 +1,11 @@
+id = "org-lyx-lyx-plugin-lilypond"
+name = "LilyPond"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.lyx.LyX.Plugin.LilyPond"]
+
+[defaults]
+note = "Music score engraving via LilyPond inside LyX"

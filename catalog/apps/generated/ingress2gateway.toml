@@ -1,0 +1,8 @@
+id = "ingress2gateway"
+name = "ingress2gateway"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ingress2gateway"]

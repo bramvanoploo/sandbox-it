@@ -1,0 +1,11 @@
+id = "synology-image-assistant"
+name = "synology-image-assistant"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["synology-image-assistant"]
+
+[defaults]
+note = "Adds HEIC/HEVC preview support"

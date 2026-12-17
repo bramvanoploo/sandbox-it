@@ -1,0 +1,11 @@
+id = "font-twinkle-star"
+name = "font-twinkle-star"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-twinkle-star"]
+
+[defaults]
+note = "Font files only; no executable"

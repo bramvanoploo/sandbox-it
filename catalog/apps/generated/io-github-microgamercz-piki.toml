@@ -1,0 +1,11 @@
+id = "io-github-microgamercz-piki"
+name = "Piki"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.microgamercz.piki"]
+
+[defaults]
+note = "Illustration/manga browsing client"

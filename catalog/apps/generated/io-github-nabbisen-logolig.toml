@@ -1,0 +1,11 @@
+id = "io-github-nabbisen-logolig"
+name = "Logolig"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.nabbisen.Logolig"]
+
+[defaults]
+note = "Generates favicons/logos from a source image"

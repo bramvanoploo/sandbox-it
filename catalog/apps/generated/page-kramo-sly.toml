@@ -1,0 +1,8 @@
+id = "page-kramo-sly"
+name = "Sly"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.kramo.Sly"]

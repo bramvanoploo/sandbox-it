@@ -1,0 +1,11 @@
+id = "gem-completion"
+name = "gem-completion"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gem-completion"]
+
+[defaults]
+note = "Shell completion snippets only"

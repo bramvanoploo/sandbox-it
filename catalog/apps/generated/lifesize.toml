@@ -1,0 +1,8 @@
+id = "lifesize"
+name = "lifesize"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["lifesize"]

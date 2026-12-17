@@ -1,0 +1,11 @@
+id = "ola"
+name = "ola"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ola"]
+
+[defaults]
+note = "DMX/Art-Net lighting daemon with local web UI"

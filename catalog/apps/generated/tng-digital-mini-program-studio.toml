@@ -1,0 +1,8 @@
+id = "tng-digital-mini-program-studio"
+name = "tng-digital-mini-program-studio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tng-digital-mini-program-studio"]

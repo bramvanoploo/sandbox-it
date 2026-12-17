@@ -1,0 +1,11 @@
+id = "libtrace"
+name = "libtrace"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libtrace"]
+
+[defaults]
+note = "Trace processing library plus CLI trace tools"

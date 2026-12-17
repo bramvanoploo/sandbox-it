@@ -1,0 +1,12 @@
+id = "cargo-release"
+name = "cargo-release"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cargo-release"]
+
+[defaults]
+extra_allow_write = ["~/.cargo"]
+note = "Commits, tags, and publishes to crates.io."

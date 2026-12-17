@@ -1,0 +1,8 @@
+id = "privatebin-cli"
+name = "privatebin-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["privatebin-cli"]

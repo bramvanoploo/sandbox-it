@@ -1,0 +1,11 @@
+id = "cpptest"
+name = "cpptest"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cpptest"]
+
+[defaults]
+note = "Unit testing framework library"

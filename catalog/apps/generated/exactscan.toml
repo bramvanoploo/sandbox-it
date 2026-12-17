@@ -1,0 +1,8 @@
+id = "exactscan"
+name = "exactscan"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["exactscan"]

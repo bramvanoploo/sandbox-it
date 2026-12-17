@@ -1,0 +1,8 @@
+id = "io-github-tobias-bucci-digitales-register"
+name = "Digitales Register"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.tobias_bucci.digitales_register"]

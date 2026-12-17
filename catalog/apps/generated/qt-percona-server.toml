@@ -1,0 +1,11 @@
+id = "qt-percona-server"
+name = "qt-percona-server"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qt-percona-server"]
+
+[defaults]
+note = "Qt SQL driver plugin library, not a standalone app"

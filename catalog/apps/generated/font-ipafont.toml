@@ -1,0 +1,11 @@
+id = "font-ipafont"
+name = "font-ipafont"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-ipafont"]
+
+[defaults]
+note = "Font cask: IPA Japanese Gothic/Mincho typefaces; no executable."

@@ -1,0 +1,8 @@
+id = "tinc"
+name = "tinc"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tinc"]

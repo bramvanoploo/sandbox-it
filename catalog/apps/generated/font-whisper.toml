@@ -1,0 +1,12 @@
+id = "font-whisper"
+name = "font-whisper"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-whisper"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts", "/Library/Fonts"]
+note = "Font cask; installs typeface files only."

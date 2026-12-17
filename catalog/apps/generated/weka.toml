@@ -1,0 +1,11 @@
+id = "weka"
+name = "weka"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["weka"]
+
+[defaults]
+note = "ML/data mining toolkit with GUI workbench"

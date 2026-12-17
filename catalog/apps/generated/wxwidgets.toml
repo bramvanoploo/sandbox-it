@@ -1,0 +1,11 @@
+id = "wxwidgets"
+name = "wxwidgets"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["wxwidgets"]
+
+[defaults]
+note = "C++ GUI toolkit library."

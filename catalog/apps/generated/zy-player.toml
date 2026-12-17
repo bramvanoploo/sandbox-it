@@ -1,0 +1,8 @@
+id = "zy-player"
+name = "zy-player"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["zy-player"]

@@ -1,0 +1,11 @@
+id = "font-noto-sans-hk"
+name = "font-noto-sans-hk"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-hk"]
+
+[defaults]
+note = "Font files only; no executable, installed to system font dir."

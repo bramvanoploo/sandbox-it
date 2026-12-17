@@ -1,0 +1,8 @@
+id = "addons-linter"
+name = "addons-linter"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["addons-linter"]

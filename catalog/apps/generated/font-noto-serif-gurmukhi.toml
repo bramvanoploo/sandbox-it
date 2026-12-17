@@ -1,0 +1,11 @@
+id = "font-noto-serif-gurmukhi"
+name = "font-noto-serif-gurmukhi"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-serif-gurmukhi"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable UI"

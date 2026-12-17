@@ -1,0 +1,11 @@
+id = "app-drey-typewriter"
+name = "Typewriter"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.drey.Typewriter"]
+
+[defaults]
+note = "Document composition tool"

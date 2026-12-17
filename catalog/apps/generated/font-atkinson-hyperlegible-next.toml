@@ -1,0 +1,11 @@
+id = "font-atkinson-hyperlegible-next"
+name = "font-atkinson-hyperlegible-next"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-atkinson-hyperlegible-next"]
+
+[defaults]
+note = "Font cask; variable-weight font family."

@@ -1,0 +1,11 @@
+id = "tableflip"
+name = "tableflip"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tableflip"]
+
+[defaults]
+note = "In-place plain-text table editing with export"

@@ -1,0 +1,11 @@
+id = "urdfdom-headers"
+name = "urdfdom_headers"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["urdfdom_headers"]
+
+[defaults]
+note = "header-only library, no runnable binary"

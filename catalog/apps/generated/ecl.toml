@@ -1,0 +1,11 @@
+id = "ecl"
+name = "ecl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ecl"]
+
+[defaults]
+note = "Embeddable Common Lisp interpreter/REPL"

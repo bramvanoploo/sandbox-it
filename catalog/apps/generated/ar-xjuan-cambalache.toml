@@ -1,0 +1,11 @@
+id = "ar-xjuan-cambalache"
+name = "Cambalache"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ar.xjuan.Cambalache"]
+
+[defaults]
+note = "GTK 4 UI designer"

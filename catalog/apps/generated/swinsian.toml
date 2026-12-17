@@ -1,0 +1,8 @@
+id = "swinsian"
+name = "swinsian"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["swinsian"]

@@ -1,0 +1,11 @@
+id = "opencl-icd-loader"
+name = "opencl-icd-loader"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["opencl-icd-loader"]
+
+[defaults]
+note = "Shared library (ICD loader); no standalone binary."

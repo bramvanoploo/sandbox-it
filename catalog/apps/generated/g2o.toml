@@ -1,0 +1,11 @@
+id = "g2o"
+name = "g2o"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["g2o"]
+
+[defaults]
+note = "graph optimization library with sample binaries"

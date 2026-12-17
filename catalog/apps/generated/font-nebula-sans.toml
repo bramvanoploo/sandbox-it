@@ -1,0 +1,11 @@
+id = "font-nebula-sans"
+name = "font-nebula-sans"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-nebula-sans"]
+
+[defaults]
+note = "Font cask; installs Nebula Sans typeface files"

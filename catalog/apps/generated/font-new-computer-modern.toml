@@ -1,0 +1,12 @@
+id = "font-new-computer-modern"
+name = "font-new-computer-modern"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-new-computer-modern"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask: LaTeX/math typeface family"

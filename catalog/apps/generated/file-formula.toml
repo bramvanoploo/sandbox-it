@@ -1,0 +1,8 @@
+id = "file-formula"
+name = "file-formula"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["file-formula"]

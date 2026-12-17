@@ -1,0 +1,11 @@
+id = "opentsdb"
+name = "opentsdb"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["opentsdb"]
+
+[defaults]
+note = "Runs as a long-lived TSDB service daemon."

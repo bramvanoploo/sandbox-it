@@ -1,0 +1,11 @@
+id = "qbec"
+name = "qbec"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qbec"]
+
+[defaults]
+note = "Generates Kubernetes manifests via jsonnet"

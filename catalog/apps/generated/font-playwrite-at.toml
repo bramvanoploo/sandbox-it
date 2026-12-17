@@ -1,0 +1,11 @@
+id = "font-playwrite-at"
+name = "font-playwrite-at"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-at"]
+
+[defaults]
+note = "Font package (Austrian school handwriting model), no executable"

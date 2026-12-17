@@ -1,0 +1,11 @@
+id = "io-github-seadve-mousai"
+name = "Mousai"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.seadve.Mousai"]
+
+[defaults]
+extra_allowed_domains = ["acoustid.org", "api.acoustid.org", "musicbrainz.org"]

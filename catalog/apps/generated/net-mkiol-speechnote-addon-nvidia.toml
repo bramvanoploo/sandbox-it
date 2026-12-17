@@ -1,0 +1,11 @@
+id = "net-mkiol-speechnote-addon-nvidia"
+name = "Speech Note NVIDIA"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.mkiol.SpeechNote.Addon.nvidia"]
+
+[defaults]
+note = "GPU acceleration addon for Speech Note, not standalone"

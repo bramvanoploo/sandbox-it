@@ -1,0 +1,11 @@
+id = "onigmo"
+name = "onigmo"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["onigmo"]
+
+[defaults]
+note = "Regex library, not a standalone app"

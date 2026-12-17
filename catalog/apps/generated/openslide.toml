@@ -1,0 +1,11 @@
+id = "openslide"
+name = "openslide"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openslide"]
+
+[defaults]
+note = "Library for reading whole-slide images; no GUI"

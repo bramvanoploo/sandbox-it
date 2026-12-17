@@ -1,0 +1,11 @@
+id = "com-zerobrane-studio"
+name = "ZeroBrane Studio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.zerobrane.studio"]
+
+[defaults]
+note = "Lua IDE"

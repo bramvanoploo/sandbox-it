@@ -1,0 +1,11 @@
+id = "com-dygma-bazecor"
+name = "Bazecor"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.dygma.bazecor"]
+
+[defaults]
+note = "Keyboard configurator; needs USB access"

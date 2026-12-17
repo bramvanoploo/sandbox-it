@@ -1,0 +1,11 @@
+id = "amd-power-gadget"
+name = "amd-power-gadget"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["amd-power-gadget"]
+
+[defaults]
+note = "Reads CPU power/temperature sensors; may need kernel extension."

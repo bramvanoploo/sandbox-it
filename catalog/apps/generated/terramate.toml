@@ -1,0 +1,11 @@
+id = "terramate"
+name = "terramate"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["terramate"]
+
+[defaults]
+note = "Manages terraform stacks; requires terraform binary."

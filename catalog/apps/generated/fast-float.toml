@@ -1,0 +1,11 @@
+id = "fast-float"
+name = "fast_float"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fast_float"]
+
+[defaults]
+note = "Header-only C++ from_chars parsing library; no runnable binary"

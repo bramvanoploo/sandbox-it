@@ -1,0 +1,12 @@
+id = "crowdin"
+name = "crowdin"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["crowdin"]
+
+[defaults]
+extra_allowed_domains = ["crowdin.com", "api.crowdin.com"]
+note = "Syncs translation resources with Crowdin API"

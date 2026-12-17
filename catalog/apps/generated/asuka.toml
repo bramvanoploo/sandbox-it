@@ -1,0 +1,12 @@
+id = "asuka"
+name = "asuka"
+category = "ai-agent"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["asuka"]
+
+[defaults]
+extra_allowed_domains = ["generativelanguage.googleapis.com"]
+note = "Gemini CLI client (ncurses TUI)"

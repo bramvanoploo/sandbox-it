@@ -1,0 +1,12 @@
+id = "juju"
+name = "juju"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["juju"]
+
+[defaults]
+note = "DevOps orchestration CLI; needs config dir"
+extra_allow_write = ["~/.local/share/juju"]

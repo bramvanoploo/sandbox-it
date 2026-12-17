@@ -1,0 +1,11 @@
+id = "libsoup"
+name = "libsoup"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libsoup"]
+
+[defaults]
+note = "HTTP client/server library for GNOME"

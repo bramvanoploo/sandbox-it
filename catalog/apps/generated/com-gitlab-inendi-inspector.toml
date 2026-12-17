@@ -1,0 +1,8 @@
+id = "com-gitlab-inendi-inspector"
+name = "Inspector"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.gitlab.inendi.Inspector"]

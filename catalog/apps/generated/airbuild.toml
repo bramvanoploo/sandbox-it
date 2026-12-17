@@ -1,0 +1,8 @@
+id = "airbuild"
+name = "airbuild"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["airbuild"]

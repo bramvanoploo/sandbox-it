@@ -1,0 +1,11 @@
+id = "org-free-astro-ser-player"
+name = "ser-player"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.free_astro.ser_player"]
+
+[defaults]
+note = "Plays SER astronomy imaging sequences"

@@ -1,0 +1,12 @@
+id = "mongosh"
+name = "mongosh"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mongosh"]
+
+[defaults]
+extra_allow_write = ["~/.mongosh"]
+note = "Interactive database shell"

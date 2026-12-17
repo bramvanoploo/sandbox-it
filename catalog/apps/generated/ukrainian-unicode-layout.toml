@@ -1,0 +1,8 @@
+id = "ukrainian-unicode-layout"
+name = "ukrainian-unicode-layout"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ukrainian-unicode-layout"]

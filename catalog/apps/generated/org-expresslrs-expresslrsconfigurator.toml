@@ -1,0 +1,8 @@
+id = "org-expresslrs-expresslrsconfigurator"
+name = "ExpressLRS Configurator"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.expresslrs.ExpressLRSConfigurator"]

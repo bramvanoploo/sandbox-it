@@ -1,0 +1,11 @@
+id = "dev-zelikos-rollit"
+name = "Chance"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.zelikos.rollit"]
+
+[defaults]
+note = "Dice roller utility"

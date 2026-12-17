@@ -1,0 +1,11 @@
+id = "paperjam"
+name = "paperjam"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["paperjam"]
+
+[defaults]
+note = "PDF page transformation tool."

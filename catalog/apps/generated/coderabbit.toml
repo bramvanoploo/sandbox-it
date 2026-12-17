@@ -1,0 +1,12 @@
+id = "coderabbit"
+name = "coderabbit"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["coderabbit"]
+
+[defaults]
+extra_allowed_domains = ["github.com", "api.coderabbit.ai"]
+note = "Runs against git repos and PRs."

@@ -1,0 +1,11 @@
+id = "font-bungee-outline"
+name = "font-bungee-outline"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-bungee-outline"]
+
+[defaults]
+note = "Font files installed to system font directory"

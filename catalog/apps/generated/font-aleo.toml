@@ -1,0 +1,11 @@
+id = "font-aleo"
+name = "font-aleo"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-aleo"]
+
+[defaults]
+note = "Font cask; variable-weight typeface files only."

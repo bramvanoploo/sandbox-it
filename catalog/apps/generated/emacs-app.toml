@@ -1,0 +1,11 @@
+id = "emacs-app"
+name = "emacs-app"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["emacs-app"]
+
+[defaults]
+note = "GNU Emacs editor; also runs as TUI via -nw"

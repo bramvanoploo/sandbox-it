@@ -1,0 +1,11 @@
+id = "dislocker"
+name = "dislocker"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dislocker"]
+
+[defaults]
+note = "FUSE mount helper; needs /dev access and fuse device"

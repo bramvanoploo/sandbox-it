@@ -1,0 +1,11 @@
+id = "portable-openssl"
+name = "portable-openssl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["portable-openssl"]
+
+[defaults]
+note = "openssl CLI plus libcrypto/libssl"

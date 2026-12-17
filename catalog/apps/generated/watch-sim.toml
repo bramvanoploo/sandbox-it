@@ -1,0 +1,8 @@
+id = "watch-sim"
+name = "watch-sim"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["watch-sim"]

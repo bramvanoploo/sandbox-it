@@ -1,0 +1,8 @@
+id = "betterzip"
+name = "betterzip"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["betterzip"]

@@ -1,0 +1,11 @@
+id = "eleventy"
+name = "eleventy"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["eleventy"]
+
+[defaults]
+note = "Static site generator; needs write access to site output dir"

@@ -1,0 +1,8 @@
+id = "find-any-file"
+name = "find-any-file"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["find-any-file"]

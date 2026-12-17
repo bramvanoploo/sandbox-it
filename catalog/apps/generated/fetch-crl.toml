@@ -1,0 +1,11 @@
+id = "fetch-crl"
+name = "fetch-crl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fetch-crl"]
+
+[defaults]
+note = "Fetches CRLs from distribution points; network access to arbitrary CA URLs."

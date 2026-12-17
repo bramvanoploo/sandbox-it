@@ -1,0 +1,12 @@
+id = "font-noto-sans-cypro-minoan"
+name = "font-noto-sans-cypro-minoan"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-cypro-minoan"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font package (Cypro Minoan)"

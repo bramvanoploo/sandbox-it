@@ -1,0 +1,11 @@
+id = "mp3fs"
+name = "mp3fs"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mp3fs"]
+
+[defaults]
+note = "FUSE mount; needs /dev/fuse and transcoder binaries"

@@ -1,0 +1,8 @@
+id = "br-com-wiselabs-simplexity"
+name = "Simplexity"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["br.com.wiselabs.simplexity"]

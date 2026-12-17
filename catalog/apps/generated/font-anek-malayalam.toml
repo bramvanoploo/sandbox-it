@@ -1,0 +1,11 @@
+id = "font-anek-malayalam"
+name = "font-anek-malayalam"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-anek-malayalam"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable UI"

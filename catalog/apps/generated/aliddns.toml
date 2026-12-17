@@ -1,0 +1,12 @@
+id = "aliddns"
+name = "aliddns"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aliddns"]
+
+[defaults]
+extra_allowed_domains = ["alidns.aliyuncs.com"]
+note = "Periodically updates Aliyun DNS records"

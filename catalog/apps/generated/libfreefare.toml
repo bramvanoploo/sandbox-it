@@ -1,0 +1,11 @@
+id = "libfreefare"
+name = "libfreefare"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libfreefare"]
+
+[defaults]
+note = "MIFARE card API library; no executable."

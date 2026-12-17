@@ -1,0 +1,11 @@
+id = "thefuck"
+name = "thefuck"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["thefuck"]
+
+[defaults]
+note = "Shell alias integration required"

@@ -1,0 +1,8 @@
+id = "opensca-cli"
+name = "opensca-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["opensca-cli"]

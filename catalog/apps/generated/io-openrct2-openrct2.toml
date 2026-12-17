@@ -1,0 +1,8 @@
+id = "io-openrct2-openrct2"
+name = "OpenRCT2"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.openrct2.OpenRCT2"]

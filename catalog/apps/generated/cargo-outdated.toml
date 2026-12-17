@@ -1,0 +1,12 @@
+id = "cargo-outdated"
+name = "cargo-outdated"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cargo-outdated"]
+
+[defaults]
+extra_allow_write = ["~/.cargo"]
+note = "Queries crates.io index for dependency versions."

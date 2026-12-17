@@ -1,0 +1,8 @@
+id = "trex"
+name = "trex"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["trex"]

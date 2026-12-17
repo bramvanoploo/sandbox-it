@@ -1,0 +1,11 @@
+id = "chef-workstation"
+name = "chef-workstation"
+category = "cli-tool"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["chef-workstation"]
+
+[defaults]
+note = "GUI installer bundling Chef CLI tools (knife, chef, etc.)"

@@ -1,0 +1,12 @@
+id = "hf-mount"
+name = "hf-mount"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hf-mount"]
+
+[defaults]
+extra_allowed_domains = ["huggingface.co"]
+note = "Mounts HF buckets/repos as local filesystems"

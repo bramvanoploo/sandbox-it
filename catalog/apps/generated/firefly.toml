@@ -1,0 +1,11 @@
+id = "firefly"
+name = "firefly"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["firefly"]
+
+[defaults]
+note = "CLI to create/manage Hyperledger FireFly stack"

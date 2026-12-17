@@ -1,0 +1,8 @@
+id = "paper-design"
+name = "paper-design"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["paper-design"]

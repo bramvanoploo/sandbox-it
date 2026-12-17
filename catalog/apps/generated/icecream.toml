@@ -1,0 +1,11 @@
+id = "icecream"
+name = "icecream"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["icecream"]
+
+[defaults]
+note = "Distributed compiler with scheduler daemon."

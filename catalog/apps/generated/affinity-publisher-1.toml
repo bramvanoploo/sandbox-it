@@ -1,0 +1,8 @@
+id = "affinity-publisher-1"
+name = "affinity-publisher@1"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["affinity-publisher@1"]

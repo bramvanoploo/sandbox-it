@@ -1,0 +1,11 @@
+id = "org-okstar-ok-msg"
+name = "OkMSG Desktop"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.okstar.ok-msg"]
+
+[defaults]
+note = "Enterprise team messaging client."

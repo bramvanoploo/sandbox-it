@@ -1,0 +1,11 @@
+id = "font-moulpali"
+name = "font-moulpali"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-moulpali"]
+
+[defaults]
+note = "Font cask: installs typeface files only, no executable."

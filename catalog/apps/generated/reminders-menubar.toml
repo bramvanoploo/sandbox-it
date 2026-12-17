@@ -1,0 +1,8 @@
+id = "reminders-menubar"
+name = "reminders-menubar"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["reminders-menubar"]

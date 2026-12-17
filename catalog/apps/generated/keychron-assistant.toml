@@ -1,0 +1,8 @@
+id = "keychron-assistant"
+name = "keychron-assistant"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["keychron-assistant"]

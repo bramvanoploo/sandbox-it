@@ -1,0 +1,11 @@
+id = "confuse"
+name = "confuse"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["confuse"]
+
+[defaults]
+note = "C library only, no executable"

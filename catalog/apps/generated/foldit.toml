@@ -1,0 +1,11 @@
+id = "foldit"
+name = "foldit"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["foldit"]
+
+[defaults]
+note = "GUI protein-folding game"

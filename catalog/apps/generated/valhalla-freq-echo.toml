@@ -1,0 +1,8 @@
+id = "valhalla-freq-echo"
+name = "valhalla-freq-echo"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["valhalla-freq-echo"]

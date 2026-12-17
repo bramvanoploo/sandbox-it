@@ -1,0 +1,11 @@
+id = "ki18n"
+name = "ki18n"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ki18n"]
+
+[defaults]
+note = "KDE i18n library, no standalone app"

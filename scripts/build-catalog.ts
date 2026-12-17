@@ -130,8 +130,13 @@ export function normalizeMatcher(kind: MatcherKind, value: string): string {
 
 export function checkCollisions(entries: CatalogEntry[]): string[] {
   const seen = new Map<string, string>();
+  const idsSeen = new Map<string, number>();
   const errors: string[] = [];
-  for (const entry of entries) {
+  for (let i = 0; i < entries.length; i++) {
+    const entry = entries[i];
+    const firstIdAt = idsSeen.get(entry.id);
+    if (firstIdAt === undefined) idsSeen.set(entry.id, i);
+    else errors.push(`id '${entry.id}' is duplicated (entries #${firstIdAt} and #${i})`);
     const pairs: Array<[MatcherKind, string]> = [
       ...entry.match.desktop_ids.map((v) => ['desktop_id', v] as [MatcherKind, string]),
       ...entry.match.flatpak_ids.map((v) => ['flatpak_id', v] as [MatcherKind, string]),

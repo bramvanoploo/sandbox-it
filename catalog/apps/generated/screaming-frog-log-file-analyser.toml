@@ -1,0 +1,8 @@
+id = "screaming-frog-log-file-analyser"
+name = "screaming-frog-log-file-analyser"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["screaming-frog-log-file-analyser"]

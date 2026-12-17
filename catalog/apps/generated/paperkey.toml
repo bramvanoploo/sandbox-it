@@ -1,0 +1,11 @@
+id = "paperkey"
+name = "paperkey"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["paperkey"]
+
+[defaults]
+note = "Extracts secret key material from OpenPGP keys."

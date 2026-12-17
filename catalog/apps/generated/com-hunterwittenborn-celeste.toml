@@ -1,0 +1,11 @@
+id = "com-hunterwittenborn-celeste"
+name = "Celeste"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.hunterwittenborn.Celeste"]
+
+[defaults]
+note = "Cloud file sync client"

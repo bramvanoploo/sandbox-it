@@ -1,0 +1,8 @@
+id = "io-itch-amcsquad-amcsquad"
+name = "The AMC Squad"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.itch.amcsquad.amcsquad"]

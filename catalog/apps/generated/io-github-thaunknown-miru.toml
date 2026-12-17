@@ -1,0 +1,8 @@
+id = "io-github-thaunknown-miru"
+name = "miru"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.thaunknown.miru"]

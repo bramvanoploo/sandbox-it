@@ -1,0 +1,8 @@
+id = "vis"
+name = "vis"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["vis"]

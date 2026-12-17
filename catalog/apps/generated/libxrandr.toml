@@ -1,0 +1,11 @@
+id = "libxrandr"
+name = "libxrandr"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxrandr"]
+
+[defaults]
+note = "X Resize/Rotate/Reflection extension library"

@@ -1,0 +1,11 @@
+id = "freetype"
+name = "freetype"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["freetype"]
+
+[defaults]
+note = "Font rendering library, no GUI"

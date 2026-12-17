@@ -68,9 +68,16 @@ export function normalizeCasks(json: unknown[]): Candidate[] {
 
 const SOURCE_PRIORITY: Record<CandidateSource, number> = { cask: 0, formula: 1, flathub: 2 };
 
-export function dedupeAndFilter(candidates: Candidate[], curatedMatcherValues: Set<string>): Candidate[] {
+export function dedupeAndFilter(
+  candidates: Candidate[],
+  curatedMatcherValues: Set<string>,
+  curatedIds: Set<string>,
+): Candidate[] {
   const kept = new Map<string, Candidate>();
   for (const candidate of candidates) {
+    // Curated ids win: a generated slug may equal a curated id even when matchers differ
+    // (e.g. curated helix matches "hx", a brew formula named "helix" would collide on id).
+    if (curatedIds.has(candidate.id)) continue;
     const key = (candidate.binary ?? candidate.flatpakId ?? '').toLowerCase();
     if (!key || curatedMatcherValues.has(key)) continue;
     const existing = kept.get(key);
@@ -78,7 +85,15 @@ export function dedupeAndFilter(candidates: Candidate[], curatedMatcherValues: S
       kept.set(key, candidate);
     }
   }
-  return [...kept.values()];
+  // Second pass: distinct matchers can slug to the same id; keep one per id.
+  const byId = new Map<string, Candidate>();
+  for (const candidate of kept.values()) {
+    const existing = byId.get(candidate.id);
+    if (!existing || SOURCE_PRIORITY[candidate.source] < SOURCE_PRIORITY[existing.source]) {
+      byId.set(candidate.id, candidate);
+    }
+  }
+  return [...byId.values()];
 }
 
 export function writeCandidates(candidates: Candidate[], path: string): void {
@@ -188,8 +203,10 @@ async function main(): Promise<void> {
     casks = casks.slice(0, sample);
   }
 
-  const curated = curatedMatcherValues(await loadCatalogEntries(catalogDir));
-  const candidates = dedupeAndFilter([...flathubCandidates, ...casks, ...formulae], curated);
+  const curatedEntries = await loadCatalogEntries(catalogDir);
+  const curated = curatedMatcherValues(curatedEntries);
+  const curatedIds = new Set(curatedEntries.map((e) => (e as { id: string }).id));
+  const candidates = dedupeAndFilter([...flathubCandidates, ...casks, ...formulae], curated, curatedIds);
   console.log(`curated matchers: ${curated.size}; candidates after dedupe: ${candidates.length}`);
   writeCandidates(candidates, join(catalogDir, 'candidates.json'));
   console.log('wrote catalog/candidates.json');

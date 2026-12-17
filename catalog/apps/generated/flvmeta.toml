@@ -1,0 +1,11 @@
+id = "flvmeta"
+name = "flvmeta"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["flvmeta"]
+
+[defaults]
+note = "FLV metadata manipulation utility"

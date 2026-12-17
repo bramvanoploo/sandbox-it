@@ -1,0 +1,11 @@
+id = "f-bar"
+name = "f-bar"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["f-bar"]
+
+[defaults]
+note = "Menubar client for Laravel Forge; needs account/API token."

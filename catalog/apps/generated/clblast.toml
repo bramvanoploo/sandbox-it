@@ -1,0 +1,11 @@
+id = "clblast"
+name = "clblast"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["clblast"]
+
+[defaults]
+note = "OpenCL BLAS library, no user interface"

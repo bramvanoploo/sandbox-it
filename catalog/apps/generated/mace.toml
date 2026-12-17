@@ -1,0 +1,11 @@
+id = "mace"
+name = "mace"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mace"]
+
+[defaults]
+note = "Compliance CLI; may need read access to system config paths."

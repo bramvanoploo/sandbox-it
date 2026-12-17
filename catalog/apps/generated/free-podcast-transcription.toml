@@ -1,0 +1,8 @@
+id = "free-podcast-transcription"
+name = "free-podcast-transcription"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["free-podcast-transcription"]

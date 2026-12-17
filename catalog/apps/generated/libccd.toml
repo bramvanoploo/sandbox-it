@@ -1,0 +1,11 @@
+id = "libccd"
+name = "libccd"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libccd"]
+
+[defaults]
+note = "Convex collision detection library; no executable"

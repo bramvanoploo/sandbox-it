@@ -1,0 +1,11 @@
+id = "pixlet"
+name = "pixlet"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["pixlet"]
+
+[defaults]
+note = "Terminal pixel-app runtime/toolkit library"

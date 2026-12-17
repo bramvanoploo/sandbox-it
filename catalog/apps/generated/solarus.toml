@@ -1,0 +1,11 @@
+id = "solarus"
+name = "solarus"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["solarus"]
+
+[defaults]
+note = "Runs Quest game data; needs game assets directory"

@@ -1,0 +1,8 @@
+id = "com-endlessnetwork-tankwarriors"
+name = "Tank Warriors"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.endlessnetwork.tankwarriors"]

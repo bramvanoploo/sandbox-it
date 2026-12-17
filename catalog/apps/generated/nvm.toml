@@ -1,0 +1,12 @@
+id = "nvm"
+name = "nvm"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nvm"]
+
+[defaults]
+extra_allow_write = ["~/.nvm"]
+note = "Shell function managing Node.js installs"

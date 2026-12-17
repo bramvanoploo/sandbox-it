@@ -1,0 +1,8 @@
+id = "pyinstaller"
+name = "pyinstaller"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pyinstaller"]

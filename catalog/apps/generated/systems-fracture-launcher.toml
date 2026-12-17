@@ -1,0 +1,11 @@
+id = "systems-fracture-launcher"
+name = "Fracture"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["systems.fracture.launcher"]
+
+[defaults]
+note = "Window manipulation and shader effects; needs access to compositor."

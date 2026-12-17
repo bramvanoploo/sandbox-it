@@ -1,0 +1,11 @@
+id = "font-sedgwick-ave-display"
+name = "font-sedgwick-ave-display"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-sedgwick-ave-display"]
+
+[defaults]
+note = "Font cask; installs font files only, no executable."

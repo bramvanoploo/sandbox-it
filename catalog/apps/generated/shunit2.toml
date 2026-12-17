@@ -1,0 +1,8 @@
+id = "shunit2"
+name = "shunit2"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["shunit2"]

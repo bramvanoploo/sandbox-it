@@ -1,0 +1,8 @@
+id = "monocle-app"
+name = "monocle-app"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["monocle-app"]

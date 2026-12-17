@@ -1,0 +1,11 @@
+id = "libassuan"
+name = "libassuan"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libassuan"]
+
+[defaults]
+note = "IPC library for GnuPG-style agent protocols."

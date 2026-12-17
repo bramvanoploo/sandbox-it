@@ -1,0 +1,11 @@
+id = "git-cola"
+name = "git-cola"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["git-cola"]
+
+[defaults]
+note = "Git GUI client; needs display access"

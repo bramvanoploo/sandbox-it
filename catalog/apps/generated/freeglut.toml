@@ -1,0 +1,11 @@
+id = "freeglut"
+name = "freeglut"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["freeglut"]
+
+[defaults]
+note = "OpenGL Utility Toolkit library, not a standalone app."

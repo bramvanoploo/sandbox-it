@@ -1,0 +1,11 @@
+id = "font-playwrite-be-wal"
+name = "font-playwrite-be-wal"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-be-wal"]
+
+[defaults]
+note = "Font package (Wallonia handwriting model); no executable"

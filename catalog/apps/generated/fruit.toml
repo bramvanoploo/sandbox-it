@@ -1,0 +1,11 @@
+id = "fruit"
+name = "fruit"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fruit"]
+
+[defaults]
+note = "C++ dependency injection library; no runnable binary"

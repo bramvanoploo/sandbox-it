@@ -1,0 +1,8 @@
+id = "loop-messenger"
+name = "loop-messenger"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["loop-messenger"]

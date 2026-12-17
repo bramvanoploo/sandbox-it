@@ -1,0 +1,11 @@
+id = "immich-cli"
+name = "immich-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["immich-cli"]
+
+[defaults]
+note = "Talks to a self-hosted Immich server via API URL/key"

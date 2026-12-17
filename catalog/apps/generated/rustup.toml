@@ -1,0 +1,12 @@
+id = "rustup"
+name = "rustup"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rustup"]
+
+[defaults]
+extra_allow_write = ["~/.rustup", "~/.cargo"]
+note = "Installs toolchains into ~/.rustup and ~/.cargo"

@@ -1,0 +1,8 @@
+id = "deutschlandgpt"
+name = "deutschlandgpt"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["deutschlandgpt"]

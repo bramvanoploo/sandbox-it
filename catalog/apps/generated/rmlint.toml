@@ -1,0 +1,12 @@
+id = "rmlint"
+name = "rmlint"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rmlint"]
+
+[defaults]
+extra_allow_write = ["/tmp"]
+note = "Scans filesystem for duplicates; writes reports"

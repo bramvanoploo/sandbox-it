@@ -1,0 +1,11 @@
+id = "cypher-shell"
+name = "cypher-shell"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cypher-shell"]
+
+[defaults]
+note = "Connects to remote Neo4j instance"

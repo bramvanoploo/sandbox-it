@@ -1,0 +1,8 @@
+id = "dante-via"
+name = "dante-via"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dante-via"]

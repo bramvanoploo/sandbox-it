@@ -1,0 +1,11 @@
+id = "moe-emmaexe-ntfydesktop"
+name = "Ntfy Desktop"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["moe.emmaexe.ntfyDesktop"]
+
+[defaults]
+note = "Runs in background to receive ntfy notifications"

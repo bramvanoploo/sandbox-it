@@ -1,0 +1,8 @@
+id = "mcpc"
+name = "mcpc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mcpc"]

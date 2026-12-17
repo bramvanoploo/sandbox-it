@@ -1,0 +1,11 @@
+id = "app-devsuite-ptyxis"
+name = "Ptyxis"
+category = "cli-tool"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.devsuite.Ptyxis"]
+
+[defaults]
+note = "GTK terminal emulator with container support"

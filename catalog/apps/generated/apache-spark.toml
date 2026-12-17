@@ -1,0 +1,11 @@
+id = "apache-spark"
+name = "apache-spark"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["apache-spark"]
+
+[defaults]
+note = "spark-submit/spark-shell entry points; masters/workers can run as services."

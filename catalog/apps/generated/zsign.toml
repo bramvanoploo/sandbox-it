@@ -1,0 +1,11 @@
+id = "zsign"
+name = "zsign"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zsign"]
+
+[defaults]
+note = "Needs signing identity/certificates available."

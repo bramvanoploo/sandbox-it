@@ -1,0 +1,11 @@
+id = "org-openrgb-openrgb-plugin-effects"
+name = "OpenRGB Effects Plugin"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.openrgb.OpenRGB.Plugin.Effects"]
+
+[defaults]
+note = "Plugin loaded by OpenRGB; needs USB/hidraw device access"

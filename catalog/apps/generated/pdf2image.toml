@@ -1,0 +1,8 @@
+id = "pdf2image"
+name = "pdf2image"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pdf2image"]

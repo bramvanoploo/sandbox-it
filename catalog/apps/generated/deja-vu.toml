@@ -1,0 +1,8 @@
+id = "deja-vu"
+name = "deja-vu"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["deja-vu"]

@@ -1,0 +1,11 @@
+id = "tl-expected"
+name = "tl-expected"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tl-expected"]
+
+[defaults]
+note = "Header-only C++ library; no runnable binary"

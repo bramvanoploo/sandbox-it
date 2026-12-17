@@ -1,0 +1,11 @@
+id = "font-atma"
+name = "font-atma"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-atma"]
+
+[defaults]
+note = "Font cask; Bengali/Latin display typeface."

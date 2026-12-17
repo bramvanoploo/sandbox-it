@@ -1,0 +1,11 @@
+id = "licensed-app"
+name = "licensed-app"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["licensed-app"]
+
+[defaults]
+note = "Software license manager"

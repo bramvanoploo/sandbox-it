@@ -1,0 +1,11 @@
+id = "xyz-dimtpap-coppwr"
+name = "coppwr"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["xyz.dimtpap.coppwr"]
+
+[defaults]
+note = "No summary provided; purpose unverified"

@@ -1,0 +1,11 @@
+id = "prestodb"
+name = "prestodb"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["prestodb"]
+
+[defaults]
+note = "Runs as a distributed SQL server; presto-cli used for queries."

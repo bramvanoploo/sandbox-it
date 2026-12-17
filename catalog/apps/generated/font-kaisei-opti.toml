@@ -1,0 +1,12 @@
+id = "font-kaisei-opti"
+name = "font-kaisei-opti"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-kaisei-opti"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts", "/Library/Fonts"]
+note = "Font files installed to user/system font directories."

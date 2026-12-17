@@ -1,0 +1,11 @@
+id = "info-portfolio-performance-portfolioperformance"
+name = "Portfolio Performance"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["info.portfolio_performance.PortfolioPerformance"]
+
+[defaults]
+note = "Java finance/portfolio tracking app"

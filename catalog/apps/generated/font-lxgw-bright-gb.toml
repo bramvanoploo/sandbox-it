@@ -1,0 +1,11 @@
+id = "font-lxgw-bright-gb"
+name = "font-lxgw-bright-gb"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-lxgw-bright-gb"]
+
+[defaults]
+note = "Font cask: Ysabeau/LXGW WenKai hybrid, Simplified Chinese glyphs"

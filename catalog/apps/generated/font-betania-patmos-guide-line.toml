@@ -1,0 +1,11 @@
+id = "font-betania-patmos-guide-line"
+name = "font-betania-patmos-guide-line"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-betania-patmos-guide-line"]
+
+[defaults]
+note = "Font package; no executable UI"

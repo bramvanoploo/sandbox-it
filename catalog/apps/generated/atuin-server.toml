@@ -1,0 +1,11 @@
+id = "atuin-server"
+name = "atuin-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["atuin-server"]
+
+[defaults]
+note = "Runs as a daemon serving atuin sync"

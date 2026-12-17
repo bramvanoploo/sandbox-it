@@ -1,0 +1,11 @@
+id = "liblockfile"
+name = "liblockfile"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["liblockfile"]
+
+[defaults]
+note = "Mailbox locking helpers for mail delivery agents."

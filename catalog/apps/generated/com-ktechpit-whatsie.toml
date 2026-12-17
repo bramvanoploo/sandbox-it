@@ -1,0 +1,11 @@
+id = "com-ktechpit-whatsie"
+name = "Whatsie"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.ktechpit.whatsie"]
+
+[defaults]
+extra_allowed_domains = ["web.whatsapp.com", "whatsapp.net", "whatsapp.com"]

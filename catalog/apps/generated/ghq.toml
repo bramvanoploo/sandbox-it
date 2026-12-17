@@ -1,0 +1,8 @@
+id = "ghq"
+name = "ghq"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ghq"]

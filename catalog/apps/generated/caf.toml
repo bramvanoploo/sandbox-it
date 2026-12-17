@@ -1,0 +1,11 @@
+id = "caf"
+name = "caf"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["caf"]
+
+[defaults]
+note = "C++ Actor Model library, no standalone binary"

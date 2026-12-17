@@ -1,0 +1,12 @@
+id = "cargo-run-bin"
+name = "cargo-run-bin"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cargo-run-bin"]
+
+[defaults]
+extra_allow_write = ["~/.cargo"]
+note = "Caches built binaries locally."

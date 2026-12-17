@@ -1,0 +1,11 @@
+id = "wmbusmeters"
+name = "wmbusmeters"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wmbusmeters"]
+
+[defaults]
+note = "Continuously polls meter devices; runs as daemon"

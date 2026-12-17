@@ -1,0 +1,11 @@
+id = "font-monofur-for-powerline"
+name = "font-monofur-for-powerline"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-monofur-for-powerline"]
+
+[defaults]
+note = "Patched font cask for Powerline; installs typeface files into system font directories."

@@ -1,0 +1,11 @@
+id = "chmlib"
+name = "chmlib"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["chmlib"]
+
+[defaults]
+note = "Library package; no user-facing executable"

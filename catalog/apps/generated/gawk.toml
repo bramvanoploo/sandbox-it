@@ -1,0 +1,8 @@
+id = "gawk"
+name = "gawk"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gawk"]

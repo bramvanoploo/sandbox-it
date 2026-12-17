@@ -1,0 +1,11 @@
+id = "libfastjson"
+name = "libfastjson"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libfastjson"]
+
+[defaults]
+note = "C JSON parsing library; no standalone app."

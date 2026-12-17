@@ -1,0 +1,11 @@
+id = "libmysofa"
+name = "libmysofa"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmysofa"]
+
+[defaults]
+note = "SOFA/HRTF reader library for spatial audio."

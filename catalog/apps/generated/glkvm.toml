@@ -1,0 +1,8 @@
+id = "glkvm"
+name = "glkvm"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["glkvm"]

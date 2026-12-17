@@ -1,0 +1,8 @@
+id = "io-github-zen-browser-zen"
+name = "zen"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.zen_browser.zen"]

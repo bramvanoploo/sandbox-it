@@ -1,0 +1,11 @@
+id = "adaptivecpp"
+name = "adaptivecpp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["adaptivecpp"]
+
+[defaults]
+note = "Header-only SYCL/C++ parallelism library for CPU and GPU builds."

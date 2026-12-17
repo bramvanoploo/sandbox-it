@@ -1,0 +1,11 @@
+id = "net-pioneerspacesim-pioneer"
+name = "Pioneer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.pioneerspacesim.Pioneer"]
+
+[defaults]
+note = "Space exploration game; needs network access to game servers."

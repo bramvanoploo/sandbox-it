@@ -1,0 +1,11 @@
+id = "ru-proninyaroslav-libretrack"
+name = "LibreTrack"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ru.proninyaroslav.libretrack"]
+
+[defaults]
+note = "Package tracking GUI"

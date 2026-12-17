@@ -1,0 +1,11 @@
+id = "com-github-arminstraub-krop"
+name = "krop"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.arminstraub.krop"]
+
+[defaults]
+note = "GTK tool for cropping PDF pages"

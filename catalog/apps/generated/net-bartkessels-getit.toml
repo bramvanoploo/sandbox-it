@@ -1,0 +1,11 @@
+id = "net-bartkessels-getit"
+name = "GetIt"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.bartkessels.getit"]
+
+[defaults]
+note = "GUI HTTP client for API endpoints; needs outbound network"

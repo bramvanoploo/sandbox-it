@@ -1,0 +1,11 @@
+id = "org-quetoo-quetoo"
+name = "Quetoo"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.quetoo.Quetoo"]
+
+[defaults]
+note = "First person shooter game"

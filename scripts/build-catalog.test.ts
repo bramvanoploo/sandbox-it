@@ -79,6 +79,13 @@ describe('checkCollisions', () => {
     const b = { ...base, id: 'app-two', match: { desktop_ids: [], flatpak_ids: ['app-one'], bundle_ids: [], binaries: [] } };
     expect(checkCollisions([a, b])).toEqual([]);
   });
+
+  it('rejects duplicate entry ids', () => {
+    const a = { ...base, id: 'firefox' };
+    const b = { ...base, id: 'firefox', match: { desktop_ids: [], flatpak_ids: ['org.mozilla.firefox'], bundle_ids: [], binaries: [] } };
+    const errors = checkCollisions([a, b]);
+    expect(errors.join(' ')).toContain('duplicated');
+  });
 });
 
 describe('resolveEntryConfigs', () => {

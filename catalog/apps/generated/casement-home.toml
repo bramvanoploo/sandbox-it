@@ -1,0 +1,11 @@
+id = "casement-home"
+name = "casement-home"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["casement-home"]
+
+[defaults]
+note = "Runs a remote desktop server for Casement clients"

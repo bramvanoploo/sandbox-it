@@ -1,0 +1,11 @@
+id = "realtek-rtl815x-ethernet"
+name = "realtek-rtl815x-ethernet"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["realtek-rtl815x-ethernet"]
+
+[defaults]
+note = "DriverKit driver package; no user interface"

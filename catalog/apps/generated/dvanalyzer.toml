@@ -1,0 +1,11 @@
+id = "dvanalyzer"
+name = "dvanalyzer"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dvanalyzer"]
+
+[defaults]
+note = "Inspects tape-to-file DV streams."

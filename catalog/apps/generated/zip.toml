@@ -1,0 +1,8 @@
+id = "zip"
+name = "zip"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zip"]

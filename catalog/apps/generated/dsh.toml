@@ -1,0 +1,8 @@
+id = "dsh"
+name = "dsh"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dsh"]

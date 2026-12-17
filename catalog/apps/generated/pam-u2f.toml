@@ -1,0 +1,11 @@
+id = "pam-u2f"
+name = "pam-u2f"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pam-u2f"]
+
+[defaults]
+note = "PAM shared module for U2F auth; configured via /etc/pam.d"

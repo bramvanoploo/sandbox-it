@@ -1,0 +1,11 @@
+id = "com-markdeepwell-gity"
+name = "GitY"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.markdeepwell.GitY"]
+
+[defaults]
+note = "Git history viewer/search GUI"

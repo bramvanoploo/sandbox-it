@@ -1,0 +1,8 @@
+id = "open-jtalk"
+name = "open-jtalk"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["open-jtalk"]

@@ -1,0 +1,11 @@
+id = "glbinding"
+name = "glbinding"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["glbinding"]
+
+[defaults]
+note = "OpenGL binding library; no standalone executable"

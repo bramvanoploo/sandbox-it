@@ -1,0 +1,11 @@
+id = "app-buddy"
+name = "app-buddy"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["app-buddy"]
+
+[defaults]
+note = "Companion helper for Sindre Sorhus apps"

@@ -1,0 +1,11 @@
+id = "dispenso"
+name = "dispenso"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dispenso"]
+
+[defaults]
+note = "C++ parallel library; no standalone executable"

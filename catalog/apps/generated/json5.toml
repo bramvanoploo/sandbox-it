@@ -1,0 +1,11 @@
+id = "json5"
+name = "json5"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["json5"]
+
+[defaults]
+note = "JSON5 spec/tooling library"

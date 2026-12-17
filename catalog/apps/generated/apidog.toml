@@ -1,0 +1,8 @@
+id = "apidog"
+name = "apidog"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["apidog"]

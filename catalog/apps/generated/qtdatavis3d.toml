@@ -1,0 +1,11 @@
+id = "qtdatavis3d"
+name = "qtdatavis3d"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qtdatavis3d"]
+
+[defaults]
+note = "Qt library module for 3D visualization; not a standalone app"

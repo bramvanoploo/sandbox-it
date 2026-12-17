@@ -1,0 +1,8 @@
+id = "intelli-shell"
+name = "intelli-shell"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["intelli-shell"]

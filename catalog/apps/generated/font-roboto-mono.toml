@@ -1,0 +1,11 @@
+id = "font-roboto-mono"
+name = "font-roboto-mono"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-roboto-mono"]
+
+[defaults]
+note = "Monospaced font files; installs to ~/Library/Fonts"

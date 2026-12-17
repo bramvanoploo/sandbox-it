@@ -1,0 +1,8 @@
+id = "fr-nationsglory-launcher"
+name = "Recube Launcher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["fr.nationsglory.launcher"]

@@ -1,0 +1,11 @@
+id = "bbedit-14"
+name = "bbedit@14"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bbedit@14"]
+
+[defaults]
+note = "Versioned build of BBEdit text/code editor."

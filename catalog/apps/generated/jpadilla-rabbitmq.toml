@@ -1,0 +1,11 @@
+id = "jpadilla-rabbitmq"
+name = "jpadilla-rabbitmq"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["jpadilla-rabbitmq"]
+
+[defaults]
+note = "Wrapper launching RabbitMQ broker"

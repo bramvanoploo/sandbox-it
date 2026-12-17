@@ -1,0 +1,8 @@
+id = "mdb-accdb-viewer"
+name = "mdb-accdb-viewer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mdb-accdb-viewer"]

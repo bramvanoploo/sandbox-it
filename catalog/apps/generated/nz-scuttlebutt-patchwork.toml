@@ -1,0 +1,8 @@
+id = "nz-scuttlebutt-patchwork"
+name = "Patchwork"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["nz.scuttlebutt.Patchwork"]

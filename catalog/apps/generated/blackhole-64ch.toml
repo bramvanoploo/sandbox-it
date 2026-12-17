@@ -1,0 +1,11 @@
+id = "blackhole-64ch"
+name = "blackhole-64ch"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["blackhole-64ch"]
+
+[defaults]
+note = "Virtual audio driver; needs system-level install"

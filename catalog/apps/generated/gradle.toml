@@ -1,0 +1,12 @@
+id = "gradle"
+name = "gradle"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gradle"]
+
+[defaults]
+extra_allow_write = ["~/.gradle"]
+note = "Build tool needs writable Gradle cache/home."

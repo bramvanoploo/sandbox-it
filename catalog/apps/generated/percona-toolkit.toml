@@ -1,0 +1,11 @@
+id = "percona-toolkit"
+name = "percona-toolkit"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["percona-toolkit"]
+
+[defaults]
+note = "Collection of MySQL/MariaDB and system CLI utilities"

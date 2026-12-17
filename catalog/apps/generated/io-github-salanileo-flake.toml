@@ -1,0 +1,11 @@
+id = "io-github-salanileo-flake"
+name = "flake"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.salaniLeo.flake"]
+
+[defaults]
+note = "No summary provided; assumed Nix flake helper"

@@ -1,0 +1,8 @@
+id = "red-tldr"
+name = "red-tldr"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["red-tldr"]

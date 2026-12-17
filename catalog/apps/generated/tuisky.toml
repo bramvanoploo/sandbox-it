@@ -1,0 +1,12 @@
+id = "tuisky"
+name = "tuisky"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["tuisky"]
+
+[defaults]
+extra_allowed_domains = ["bsky.app"]
+note = "Bluesky client, needs API access"

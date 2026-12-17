@@ -1,0 +1,8 @@
+id = "patch-package"
+name = "patch-package"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["patch-package"]

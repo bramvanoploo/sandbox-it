@@ -1,0 +1,11 @@
+id = "macosvpn"
+name = "macosvpn"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["macosvpn"]
+
+[defaults]
+note = "Configures VPN profiles; requires elevated privileges"

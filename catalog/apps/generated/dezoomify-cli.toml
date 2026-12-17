@@ -1,0 +1,11 @@
+id = "dezoomify-cli"
+name = "dezoomify-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dezoomify-cli"]
+
+[defaults]
+note = "Downloads tiled/zoomable images from museum and gallery viewers"

@@ -1,0 +1,8 @@
+id = "sleek-app"
+name = "sleek-app"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sleek-app"]

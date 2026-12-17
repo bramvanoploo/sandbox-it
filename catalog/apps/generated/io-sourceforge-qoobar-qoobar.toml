@@ -1,0 +1,11 @@
+id = "io-sourceforge-qoobar-qoobar"
+name = "Qoobar"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.sourceforge.qoobar.Qoobar"]
+
+[defaults]
+note = "Tag editor for classical music files"

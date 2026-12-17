@@ -1,0 +1,11 @@
+id = "libxmi"
+name = "libxmi"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxmi"]
+
+[defaults]
+note = "C/C++ rasterization library; build dependency only"

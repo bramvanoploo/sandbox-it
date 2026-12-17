@@ -1,0 +1,11 @@
+id = "zulu-17"
+name = "zulu@17"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zulu@17"]
+
+[defaults]
+note = "OpenJDK 17 distribution; provides java/javac binaries."

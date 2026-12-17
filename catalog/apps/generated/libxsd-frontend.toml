@@ -1,0 +1,11 @@
+id = "libxsd-frontend"
+name = "libxsd-frontend"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxsd-frontend"]
+
+[defaults]
+note = "Compiler frontend library for W3C XML Schema"

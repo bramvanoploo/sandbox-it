@@ -1,0 +1,11 @@
+id = "helm-ls"
+name = "helm-ls"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["helm-ls"]
+
+[defaults]
+note = "LSP server spawned by editors over stdio"

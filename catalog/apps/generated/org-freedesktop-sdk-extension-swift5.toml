@@ -1,0 +1,11 @@
+id = "org-freedesktop-sdk-extension-swift5"
+name = "Swift 5"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.swift5"]
+
+[defaults]
+note = "SDK extension providing Swift compiler toolchain"

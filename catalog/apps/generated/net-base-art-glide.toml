@@ -1,0 +1,11 @@
+id = "net-base-art-glide"
+name = "Glide"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.base_art.Glide"]
+
+[defaults]
+note = "Media player for movies and audio files."

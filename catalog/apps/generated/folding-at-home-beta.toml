@@ -1,0 +1,11 @@
+id = "folding-at-home-beta"
+name = "folding-at-home@beta"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["folding-at-home@beta"]
+
+[defaults]
+note = "Beta protein folding simulation client"

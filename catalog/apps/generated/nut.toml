@@ -1,0 +1,11 @@
+id = "nut"
+name = "nut"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nut"]
+
+[defaults]
+note = "UPS daemon/monitoring services; needs device config."

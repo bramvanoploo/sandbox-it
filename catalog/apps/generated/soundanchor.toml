@@ -1,0 +1,11 @@
+id = "soundanchor"
+name = "soundanchor"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["soundanchor"]
+
+[defaults]
+note = "Audio device utility"

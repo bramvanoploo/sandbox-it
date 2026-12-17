@@ -1,0 +1,11 @@
+id = "duplicity"
+name = "duplicity"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["duplicity"]
+
+[defaults]
+note = "Encrypted bandwidth-efficient backup; needs writable backup destination."

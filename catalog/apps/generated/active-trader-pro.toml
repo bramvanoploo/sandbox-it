@@ -1,0 +1,11 @@
+id = "active-trader-pro"
+name = "active-trader-pro"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["active-trader-pro"]
+
+[defaults]
+note = "Trading platform; network access to broker APIs"

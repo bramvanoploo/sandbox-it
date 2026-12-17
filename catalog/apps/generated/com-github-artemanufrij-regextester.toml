@@ -1,0 +1,8 @@
+id = "com-github-artemanufrij-regextester"
+name = "Regex Tester"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.artemanufrij.regextester"]

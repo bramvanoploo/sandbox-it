@@ -1,0 +1,8 @@
+id = "vint"
+name = "vint"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vint"]

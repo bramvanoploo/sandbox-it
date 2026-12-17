@@ -1,0 +1,11 @@
+id = "global"
+name = "global"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["global"]
+
+[defaults]
+note = "Source tag system; optional background daemon mode."

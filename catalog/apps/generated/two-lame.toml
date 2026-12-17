@@ -1,0 +1,8 @@
+id = "two-lame"
+name = "two-lame"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["two-lame"]

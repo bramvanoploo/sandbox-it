@@ -1,0 +1,12 @@
+id = "io-github-figma-linux-figma-linux"
+name = "figma_linux"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.Figma_Linux.figma_linux"]
+
+[defaults]
+extra_allowed_domains = ["figma.com", "*.figma.com"]
+note = "Electron wrapper for Figma; needs network access to figma.com"

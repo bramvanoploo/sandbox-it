@@ -1,0 +1,8 @@
+id = "parsehub"
+name = "parsehub"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["parsehub"]

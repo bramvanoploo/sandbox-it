@@ -1,0 +1,11 @@
+id = "s2geometry"
+name = "s2geometry"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["s2geometry"]
+
+[defaults]
+note = "Geometry library, not an end-user app"

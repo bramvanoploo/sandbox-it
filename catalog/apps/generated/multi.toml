@@ -1,0 +1,11 @@
+id = "multi"
+name = "multi"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["multi"]
+
+[defaults]
+note = "Wraps groups of websites as standalone apps"

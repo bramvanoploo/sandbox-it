@@ -1,0 +1,8 @@
+id = "io-github-alamahant-ichingdiviner"
+name = "IChingDiviner"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.alamahant.IChingDiviner"]

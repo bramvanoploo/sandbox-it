@@ -1,0 +1,8 @@
+id = "agent-desktop"
+name = "agent-desktop"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["agent-desktop"]

@@ -1,0 +1,8 @@
+id = "sourcekitten"
+name = "sourcekitten"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sourcekitten"]

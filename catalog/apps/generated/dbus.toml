@@ -1,0 +1,11 @@
+id = "dbus"
+name = "dbus"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dbus"]
+
+[defaults]
+note = "Message bus daemon; runs as a system session service."

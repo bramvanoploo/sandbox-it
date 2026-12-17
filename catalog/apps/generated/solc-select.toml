@@ -1,0 +1,11 @@
+id = "solc-select"
+name = "solc-select"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["solc-select"]
+
+[defaults]
+note = "Manages installed solc versions; needs write to compiler install dir"

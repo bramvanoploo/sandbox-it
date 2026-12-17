@@ -1,0 +1,11 @@
+id = "rarian"
+name = "rarian"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rarian"]
+
+[defaults]
+note = "Documentation metadata library; no runnable binary"

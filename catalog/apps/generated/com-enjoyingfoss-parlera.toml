@@ -1,0 +1,11 @@
+id = "com-enjoyingfoss-parlera"
+name = "Parlera"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.enjoyingfoss.Parlera"]
+
+[defaults]
+note = "Multiplayer party word game"

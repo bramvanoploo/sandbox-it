@@ -1,0 +1,11 @@
+id = "net-sourceforge-lgames-lgeneral"
+name = "LGeneral"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sourceforge.lgames.LGeneral"]
+
+[defaults]
+note = "Turn-based strategy game engine"

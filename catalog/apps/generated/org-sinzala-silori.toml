@@ -1,0 +1,11 @@
+id = "org-sinzala-silori"
+name = "Silori"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.sinzala.silori"]
+
+[defaults]
+note = "Screen capture tool; needs display/screen-share access"

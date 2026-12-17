@@ -1,0 +1,11 @@
+id = "g2"
+name = "g2"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["g2"]
+
+[defaults]
+note = "git client; needs repo access"

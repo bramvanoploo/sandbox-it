@@ -1,0 +1,11 @@
+id = "app-risuko-risuko"
+name = "Risuko"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.risuko.Risuko"]
+
+[defaults]
+note = "Multi-protocol download manager; fetches arbitrary user-supplied URLs."

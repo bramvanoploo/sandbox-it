@@ -1,0 +1,8 @@
+id = "org-99managers-futsal-edition"
+name = "99Managers Futsal"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org._99managers.futsal-edition"]

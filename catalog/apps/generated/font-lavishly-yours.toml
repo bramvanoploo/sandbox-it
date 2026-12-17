@@ -1,0 +1,11 @@
+id = "font-lavishly-yours"
+name = "font-lavishly-yours"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-lavishly-yours"]
+
+[defaults]
+note = "Font cask; handwritten typeface files."

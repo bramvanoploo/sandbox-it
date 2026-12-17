@@ -1,0 +1,11 @@
+id = "rsync-time-backup"
+name = "rsync-time-backup"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rsync-time-backup"]
+
+[defaults]
+note = "Time Machine-style backup; needs write access to backup target."

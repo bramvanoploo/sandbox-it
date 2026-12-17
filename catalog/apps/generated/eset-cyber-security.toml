@@ -1,0 +1,11 @@
+id = "eset-cyber-security"
+name = "eset-cyber-security"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["eset-cyber-security"]
+
+[defaults]
+note = "Security suite with kernel extensions and web/email filtering; requires elevated privileges."

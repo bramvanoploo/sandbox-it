@@ -1,0 +1,11 @@
+id = "org-kde-platforminputcontexts-maliitsailfishos"
+name = "Maliit plugin for SailfishOS"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.PlatformInputContexts.MaliitSailfishOS"]
+
+[defaults]
+note = "Input context plugin, not a standalone app"

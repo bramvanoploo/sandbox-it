@@ -1,0 +1,11 @@
+id = "work-openpaper-paperwork"
+name = "Paperwork"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["work.openpaper.Paperwork"]
+
+[defaults]
+note = "Personal document manager"

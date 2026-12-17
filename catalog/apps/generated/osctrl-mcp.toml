@@ -1,0 +1,8 @@
+id = "osctrl-mcp"
+name = "osctrl-mcp"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["osctrl-mcp"]

@@ -1,0 +1,8 @@
+id = "wordle"
+name = "wordle"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["wordle"]

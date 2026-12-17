@@ -1,0 +1,11 @@
+id = "curseofwar"
+name = "curseofwar"
+category = "desktop-utility"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["curseofwar"]
+
+[defaults]
+note = "Curses-based game; no dedicated game category"

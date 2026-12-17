@@ -1,0 +1,11 @@
+id = "org-eu-encom-matrique"
+name = "matrique"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.eu.encom.matrique"]
+
+[defaults]
+note = "Client for the Encom decentralized social network."

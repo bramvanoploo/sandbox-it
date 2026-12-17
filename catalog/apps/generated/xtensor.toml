@@ -1,0 +1,11 @@
+id = "xtensor"
+name = "xtensor"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xtensor"]
+
+[defaults]
+note = "C++ header-only array library; no runnable binary"

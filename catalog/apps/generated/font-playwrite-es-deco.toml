@@ -1,0 +1,11 @@
+id = "font-playwrite-es-deco"
+name = "font-playwrite-es-deco"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-es-deco"]
+
+[defaults]
+note = "Font cask: decorative handwriting font files."

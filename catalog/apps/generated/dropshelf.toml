@@ -1,0 +1,8 @@
+id = "dropshelf"
+name = "dropshelf"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dropshelf"]

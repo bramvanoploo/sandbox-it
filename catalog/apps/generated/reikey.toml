@@ -1,0 +1,8 @@
+id = "reikey"
+name = "reikey"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["reikey"]

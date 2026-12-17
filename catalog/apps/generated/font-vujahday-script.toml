@@ -1,0 +1,11 @@
+id = "font-vujahday-script"
+name = "font-vujahday-script"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-vujahday-script"]
+
+[defaults]
+note = "Font cask: installs typeface files"

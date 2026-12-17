@@ -1,0 +1,8 @@
+id = "io-github-mlm-asteroids-revenge"
+name = "asteroids_revenge"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.mlm.asteroids_revenge"]

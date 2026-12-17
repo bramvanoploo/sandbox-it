@@ -1,0 +1,8 @@
+id = "org-freeciv-gtk322"
+name = "Freeciv gtk+-3.22 client"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freeciv.gtk322"]

@@ -1,0 +1,11 @@
+id = "social-whalebird-whalebirddesktop"
+name = "Whalebird"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["social.whalebird.WhalebirdDesktop"]
+
+[defaults]
+extra_allowed_domains = ["mastodon.social"]

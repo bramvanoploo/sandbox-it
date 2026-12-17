@@ -1,0 +1,11 @@
+id = "epoll-shim"
+name = "epoll-shim"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["epoll-shim"]
+
+[defaults]
+note = "Library shim (epoll over kqueue), no standalone binary"

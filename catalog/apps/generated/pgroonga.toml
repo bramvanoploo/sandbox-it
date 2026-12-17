@@ -1,0 +1,11 @@
+id = "pgroonga"
+name = "pgroonga"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pgroonga"]
+
+[defaults]
+note = "PostgreSQL extension loaded by the server, not a standalone app"

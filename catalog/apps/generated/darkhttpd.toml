@@ -1,0 +1,11 @@
+id = "darkhttpd"
+name = "darkhttpd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["darkhttpd"]
+
+[defaults]
+note = "Static HTTP server daemon; binds a local port."

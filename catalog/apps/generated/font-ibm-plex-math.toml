@@ -1,0 +1,11 @@
+id = "font-ibm-plex-math"
+name = "font-ibm-plex-math"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-ibm-plex-math"]
+
+[defaults]
+note = "Font files only; no executable UI"

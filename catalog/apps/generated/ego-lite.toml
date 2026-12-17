@@ -1,0 +1,11 @@
+id = "ego-lite"
+name = "ego-lite"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ego-lite"]
+
+[defaults]
+note = "Chromium-based automation browser driven by AI agents."

@@ -1,0 +1,11 @@
+id = "anypointstudio"
+name = "anypointstudio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["anypointstudio"]
+
+[defaults]
+note = "Eclipse-based IDE; expects a JDK and workspace directory."

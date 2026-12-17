@@ -1,0 +1,11 @@
+id = "libpaho-mqtt"
+name = "libpaho-mqtt"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libpaho-mqtt"]
+
+[defaults]
+note = "MQTT client library, no daemon of its own"

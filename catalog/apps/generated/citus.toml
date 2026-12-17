@@ -1,0 +1,11 @@
+id = "citus"
+name = "citus"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["citus"]
+
+[defaults]
+note = "PostgreSQL extension; runs inside an existing Postgres server"

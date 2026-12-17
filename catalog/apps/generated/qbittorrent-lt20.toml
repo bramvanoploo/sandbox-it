@@ -1,0 +1,8 @@
+id = "qbittorrent-lt20"
+name = "qbittorrent@lt20"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qbittorrent@lt20"]

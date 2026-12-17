@@ -1,0 +1,12 @@
+id = "org-bitcoincore-bitcoin-qt"
+name = "Bitcoin Core"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.bitcoincore.bitcoin-qt"]
+
+[defaults]
+extra_allow_write = ["~/.bitcoin"]
+note = "Validating node, wallet and GUI; syncs over P2P"

@@ -1,0 +1,11 @@
+id = "com-sidevesh-luminance"
+name = "Luminance"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.sidevesh.Luminance"]
+
+[defaults]
+note = "Display brightness control"

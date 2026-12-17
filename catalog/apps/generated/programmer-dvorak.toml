@@ -1,0 +1,8 @@
+id = "programmer-dvorak"
+name = "programmer-dvorak"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["programmer-dvorak"]

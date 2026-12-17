@@ -1,0 +1,11 @@
+id = "font-symbols-only-nerd-font"
+name = "font-symbols-only-nerd-font"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-symbols-only-nerd-font"]
+
+[defaults]
+note = "Icon-only font for terminal symbol fallback"

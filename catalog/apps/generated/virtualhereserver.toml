@@ -1,0 +1,11 @@
+id = "virtualhereserver"
+name = "virtualhereserver"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["virtualhereserver"]
+
+[defaults]
+note = "Runs as a network USB server daemon"

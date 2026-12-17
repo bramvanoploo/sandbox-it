@@ -1,0 +1,8 @@
+id = "io-github-juergenfleiss-atrain"
+name = "aTrain"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.juergenfleiss.aTrain"]

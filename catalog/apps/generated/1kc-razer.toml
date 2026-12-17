@@ -1,0 +1,11 @@
+id = "1kc-razer"
+name = "1kc-razer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["1kc-razer"]
+
+[defaults]
+note = "Razer device RGB effects controller"

@@ -1,0 +1,11 @@
+id = "ansible-language-server"
+name = "ansible-language-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ansible-language-server"]
+
+[defaults]
+note = "LSP daemon spawned by editors over stdio."

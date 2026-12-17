@@ -1,0 +1,11 @@
+id = "ipmitool"
+name = "ipmitool"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ipmitool"]
+
+[defaults]
+note = "Talks to BMC via /dev/ipmi0 or LAN (ipmi) interface."

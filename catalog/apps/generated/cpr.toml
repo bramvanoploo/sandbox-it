@@ -1,0 +1,11 @@
+id = "cpr"
+name = "cpr"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cpr"]
+
+[defaults]
+note = "C++ HTTP requests library; no runnable binary"

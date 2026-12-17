@@ -1,0 +1,11 @@
+id = "libptytty"
+name = "libptytty"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libptytty"]
+
+[defaults]
+note = "Shared library for pseudo-TTY handling; no standalone UI"

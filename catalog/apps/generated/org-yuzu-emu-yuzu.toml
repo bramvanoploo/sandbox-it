@@ -1,0 +1,8 @@
+id = "org-yuzu-emu-yuzu"
+name = "yuzu"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.yuzu_emu.yuzu"]

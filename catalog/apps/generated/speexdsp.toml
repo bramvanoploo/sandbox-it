@@ -1,0 +1,11 @@
+id = "speexdsp"
+name = "speexdsp"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["speexdsp"]
+
+[defaults]
+note = "DSP library for speech (echo cancellation, resampling); no GUI."

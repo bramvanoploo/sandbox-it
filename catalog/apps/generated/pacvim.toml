@@ -1,0 +1,11 @@
+id = "pacvim"
+name = "pacvim"
+category = "desktop-utility"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["pacvim"]
+
+[defaults]
+note = "Terminal vim-learning game"

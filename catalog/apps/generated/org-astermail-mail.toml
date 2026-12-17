@@ -1,0 +1,11 @@
+id = "org-astermail-mail"
+name = "Aster Mail"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.astermail.Mail"]
+
+[defaults]
+note = "Encrypted email client; needs IMAP/SMTP access"

@@ -1,0 +1,8 @@
+id = "4peaks"
+name = "4peaks"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["4peaks"]

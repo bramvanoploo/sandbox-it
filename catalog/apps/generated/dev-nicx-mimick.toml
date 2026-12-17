@@ -1,0 +1,11 @@
+id = "dev-nicx-mimick"
+name = "Mimick"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.nicx.mimick"]
+
+[defaults]
+note = "Photo backup and browsing"

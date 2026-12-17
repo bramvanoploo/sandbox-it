@@ -1,0 +1,12 @@
+id = "font-tiro-gurmukhi"
+name = "font-tiro-gurmukhi"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tiro-gurmukhi"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts", "/Library/Fonts"]
+note = "Font cask; Gurmukhi/Latin typeface files only"

@@ -1,0 +1,11 @@
+id = "opendht"
+name = "opendht"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["opendht"]
+
+[defaults]
+note = "DHT library; not a standalone daemon"

@@ -1,0 +1,11 @@
+id = "com-github-unrud-remotetouchpad"
+name = "Remote Touchpad"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.unrud.RemoteTouchpad"]
+
+[defaults]
+note = "Listens for smartphone clients on the local network"

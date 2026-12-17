@@ -1,0 +1,8 @@
+id = "iexplorer"
+name = "iexplorer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["iexplorer"]

@@ -1,0 +1,11 @@
+id = "fastnetmon"
+name = "fastnetmon"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fastnetmon"]
+
+[defaults]
+note = "Runs as a daemon; needs privileged packet capture access."

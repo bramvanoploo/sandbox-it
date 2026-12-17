@@ -1,0 +1,8 @@
+id = "eu-nokun-mirrorhall"
+name = "Mirror Hall"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["eu.nokun.MirrorHall"]

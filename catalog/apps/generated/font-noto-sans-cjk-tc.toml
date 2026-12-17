@@ -1,0 +1,12 @@
+id = "font-noto-sans-cjk-tc"
+name = "font-noto-sans-cjk-tc"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-cjk-tc"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font package (Traditional Chinese)"

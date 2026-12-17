@@ -1,0 +1,12 @@
+id = "org-squidowl-halloy"
+name = "Halloy"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.squidowl.halloy"]
+
+[defaults]
+extra_allowed_domains = ["irc.libera.chat", "*.libera.chat", "*.freenode.net", "*.oftc.net"]
+note = "IRC client; needs IRC/TLS network access"

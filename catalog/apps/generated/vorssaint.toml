@@ -1,0 +1,8 @@
+id = "vorssaint"
+name = "vorssaint"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vorssaint"]

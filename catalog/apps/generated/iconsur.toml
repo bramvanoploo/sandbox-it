@@ -1,0 +1,11 @@
+id = "iconsur"
+name = "iconsur"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["iconsur"]
+
+[defaults]
+note = "Generates macOS Big Sur adaptive icon PNG sets"

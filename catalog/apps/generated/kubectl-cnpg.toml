@@ -1,0 +1,8 @@
+id = "kubectl-cnpg"
+name = "kubectl-cnpg"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kubectl-cnpg"]

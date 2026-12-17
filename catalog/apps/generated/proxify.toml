@@ -1,0 +1,11 @@
+id = "proxify"
+name = "proxify"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["proxify"]
+
+[defaults]
+note = "long-running capture/replay proxy"

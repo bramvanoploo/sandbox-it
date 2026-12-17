@@ -1,0 +1,8 @@
+id = "org-seekfast-seekfast"
+name = "SeekFast"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.seekfast.SeekFast"]

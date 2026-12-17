@@ -1,0 +1,11 @@
+id = "font-tiro-telugu"
+name = "font-tiro-telugu"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tiro-telugu"]
+
+[defaults]
+note = "Font package (Telugu/Latin typeface)"

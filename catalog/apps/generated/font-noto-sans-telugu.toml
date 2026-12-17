@@ -1,0 +1,11 @@
+id = "font-noto-sans-telugu"
+name = "font-noto-sans-telugu"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-telugu"]
+
+[defaults]
+note = "Font package; no executable to sandbox"

@@ -1,0 +1,8 @@
+id = "page-codeberg-elth0r0-iqpuzzle"
+name = "iQPuzzle"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.elth0r0.iqpuzzle"]

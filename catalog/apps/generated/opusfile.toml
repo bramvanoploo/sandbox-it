@@ -1,0 +1,11 @@
+id = "opusfile"
+name = "opusfile"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["opusfile"]
+
+[defaults]
+note = "Opus decoding library, no user interface"

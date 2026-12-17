@@ -1,0 +1,11 @@
+id = "compiledb"
+name = "compiledb"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["compiledb"]
+
+[defaults]
+note = "Writes compile_commands.json in working dir"

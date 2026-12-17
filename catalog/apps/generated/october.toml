@@ -1,0 +1,12 @@
+id = "october"
+name = "october"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["october"]
+
+[defaults]
+extra_allowed_domains = ["readwise.io", "readwise.com", "kobo.com"]
+note = "Syncs Kobo highlights to Readwise"

@@ -1,0 +1,8 @@
+id = "viber"
+name = "viber"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["viber"]

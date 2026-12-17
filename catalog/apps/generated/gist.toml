@@ -1,0 +1,11 @@
+id = "gist"
+name = "gist"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gist"]
+
+[defaults]
+extra_allowed_domains = ["gist.github.com", "api.github.com"]

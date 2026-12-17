@@ -1,0 +1,11 @@
+id = "qtsensors"
+name = "qtsensors"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qtsensors"]
+
+[defaults]
+note = "Qt sensor access library"

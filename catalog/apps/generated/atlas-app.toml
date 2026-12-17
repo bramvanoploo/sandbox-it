@@ -1,0 +1,8 @@
+id = "atlas-app"
+name = "atlas-app"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["atlas-app"]

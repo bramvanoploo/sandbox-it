@@ -1,0 +1,8 @@
+id = "git-branchless"
+name = "git-branchless"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-branchless"]

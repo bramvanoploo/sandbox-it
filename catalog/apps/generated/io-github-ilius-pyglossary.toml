@@ -1,0 +1,8 @@
+id = "io-github-ilius-pyglossary"
+name = "PyGlossary"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.ilius.pyglossary"]

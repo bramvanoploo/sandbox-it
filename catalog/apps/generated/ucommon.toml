@@ -1,0 +1,11 @@
+id = "ucommon"
+name = "ucommon"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ucommon"]
+
+[defaults]
+note = "C++ runtime library; no standalone GUI"

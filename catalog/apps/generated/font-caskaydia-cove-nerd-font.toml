@@ -1,0 +1,8 @@
+id = "font-caskaydia-cove-nerd-font"
+name = "font-caskaydia-cove-nerd-font"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-caskaydia-cove-nerd-font"]

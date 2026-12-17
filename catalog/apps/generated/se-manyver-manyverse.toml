@@ -1,0 +1,8 @@
+id = "se-manyver-manyverse"
+name = "Manyverse Desktop"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["se.manyver.Manyverse"]

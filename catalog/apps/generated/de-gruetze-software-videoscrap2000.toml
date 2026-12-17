@@ -1,0 +1,11 @@
+id = "de-gruetze-software-videoscrap2000"
+name = "VideoScrap 2000"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.gruetze_software.VideoScrap2000"]
+
+[defaults]
+note = "Movie/TV library manager, not a video editor"

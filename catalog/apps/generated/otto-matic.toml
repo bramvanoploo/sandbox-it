@@ -1,0 +1,11 @@
+id = "otto-matic"
+name = "otto-matic"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["otto-matic"]
+
+[defaults]
+note = "3D action/adventure game"

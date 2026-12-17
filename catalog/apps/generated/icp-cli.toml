@@ -1,0 +1,11 @@
+id = "icp-cli"
+name = "icp-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["icp-cli"]
+
+[defaults]
+note = "Needs network access to an ICP network endpoint"

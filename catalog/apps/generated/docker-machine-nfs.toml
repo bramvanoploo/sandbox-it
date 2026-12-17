@@ -1,0 +1,11 @@
+id = "docker-machine-nfs"
+name = "docker-machine-nfs"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["docker-machine-nfs"]
+
+[defaults]
+note = "docker-machine subcommand wrapper for NFS mounts."

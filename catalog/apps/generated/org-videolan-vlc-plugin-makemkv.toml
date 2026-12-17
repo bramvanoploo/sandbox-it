@@ -1,0 +1,11 @@
+id = "org-videolan-vlc-plugin-makemkv"
+name = "MakeMKV plugin for VLC"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.videolan.VLC.Plugin.makemkv"]
+
+[defaults]
+note = "VLC plugin only; license set via MakeMKV app"

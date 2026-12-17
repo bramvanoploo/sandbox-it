@@ -1,0 +1,8 @@
+id = "a-better-finder-attributes"
+name = "a-better-finder-attributes"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["a-better-finder-attributes"]

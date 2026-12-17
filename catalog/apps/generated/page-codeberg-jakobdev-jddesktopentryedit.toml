@@ -1,0 +1,11 @@
+id = "page-codeberg-jakobdev-jddesktopentryedit"
+name = "jdDesktopEntryEdit"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.JakobDev.jdDesktopEntryEdit"]
+
+[defaults]
+note = "Edits .desktop entry files"

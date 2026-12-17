@@ -1,0 +1,11 @@
+id = "font-potta-one"
+name = "font-potta-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-potta-one"]
+
+[defaults]
+note = "Font package installed to system font directory"

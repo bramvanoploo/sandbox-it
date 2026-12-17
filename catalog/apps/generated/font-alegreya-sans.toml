@@ -1,0 +1,12 @@
+id = "font-alegreya-sans"
+name = "font-alegreya-sans"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-alegreya-sans"]
+
+[defaults]
+extra_allow_write = ["/Library/Fonts", "~/Library/Fonts"]
+note = "Font cask: installs typeface files only"

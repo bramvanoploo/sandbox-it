@@ -1,0 +1,11 @@
+id = "ovsx"
+name = "ovsx"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ovsx"]
+
+[defaults]
+note = "Talks to the Open VSX registry over HTTPS."

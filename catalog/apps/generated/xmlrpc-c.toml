@@ -1,0 +1,11 @@
+id = "xmlrpc-c"
+name = "xmlrpc-c"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xmlrpc-c"]
+
+[defaults]
+note = "XML-RPC library; ships example clients rather than a GUI"

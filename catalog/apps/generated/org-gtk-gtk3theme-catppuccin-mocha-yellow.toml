@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-catppuccin-mocha-yellow"
+name = "Catppuccin-Mocha-Yellow"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Catppuccin-Mocha-Yellow"]
+
+[defaults]
+note = "GTK3 theme extension (Catppuccin Mocha Yellow)"

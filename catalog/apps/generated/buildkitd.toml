@@ -1,0 +1,11 @@
+id = "buildkitd"
+name = "buildkitd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["buildkitd"]
+
+[defaults]
+note = "Long-running build daemon; needs write access to its build root."

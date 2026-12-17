@@ -1,0 +1,8 @@
+id = "info-febvre-komikku"
+name = "Komikku"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["info.febvre.Komikku"]

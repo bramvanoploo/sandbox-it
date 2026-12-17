@@ -1,0 +1,11 @@
+id = "ecs-deploy"
+name = "ecs-deploy"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ecs-deploy"]
+
+[defaults]
+note = "Talks to AWS APIs; needs credentials"

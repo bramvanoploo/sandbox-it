@@ -1,0 +1,11 @@
+id = "provisionql"
+name = "provisionql"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["provisionql"]
+
+[defaults]
+note = "Quick Look extension for mobile app bundles and provisioning profiles."

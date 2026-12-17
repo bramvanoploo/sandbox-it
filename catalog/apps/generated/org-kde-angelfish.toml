@@ -1,0 +1,8 @@
+id = "org-kde-angelfish"
+name = "Angelfish"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.angelfish"]

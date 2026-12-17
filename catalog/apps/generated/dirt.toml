@@ -1,0 +1,11 @@
+id = "dirt"
+name = "dirt"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dirt"]
+
+[defaults]
+note = "Experimental sample playback tool."

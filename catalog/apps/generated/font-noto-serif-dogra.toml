@@ -1,0 +1,11 @@
+id = "font-noto-serif-dogra"
+name = "font-noto-serif-dogra"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-serif-dogra"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable UI"

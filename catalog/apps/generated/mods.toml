@@ -1,0 +1,8 @@
+id = "mods"
+name = "mods"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mods"]

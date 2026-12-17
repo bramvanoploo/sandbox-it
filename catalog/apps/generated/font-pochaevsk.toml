@@ -1,0 +1,11 @@
+id = "font-pochaevsk"
+name = "font-pochaevsk"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-pochaevsk"]
+
+[defaults]
+note = "Font files installed system-wide; no executable"

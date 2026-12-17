@@ -1,0 +1,11 @@
+id = "org-kde-kstyle-highcontrast"
+name = "HighContrast Theme"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.KStyle.HighContrast"]
+
+[defaults]
+note = "KDE widget theme package, not a standalone app"

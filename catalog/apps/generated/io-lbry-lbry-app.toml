@@ -1,0 +1,11 @@
+id = "io-lbry-lbry-app"
+name = "lbry-app"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.lbry.lbry-app"]
+
+[defaults]
+note = "Video/content platform client."

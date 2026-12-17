@@ -1,0 +1,8 @@
+id = "actions-batch"
+name = "actions-batch"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["actions-batch"]

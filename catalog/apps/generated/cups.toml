@@ -1,0 +1,12 @@
+id = "cups"
+name = "cups"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cups"]
+
+[defaults]
+extra_allow_write = ["/etc/cups", "/var/spool/cups", "/tmp"]
+note = "cupsd daemon; web admin on :631"

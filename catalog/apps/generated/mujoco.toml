@@ -1,0 +1,11 @@
+id = "mujoco"
+name = "mujoco"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mujoco"]
+
+[defaults]
+note = "Physics simulation engine/library"

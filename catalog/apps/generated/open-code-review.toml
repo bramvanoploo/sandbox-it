@@ -1,0 +1,8 @@
+id = "open-code-review"
+name = "open-code-review"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["open-code-review"]

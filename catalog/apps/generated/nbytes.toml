@@ -1,0 +1,11 @@
+id = "nbytes"
+name = "nbytes"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nbytes"]
+
+[defaults]
+note = "Node.js library, no interactive entrypoint"

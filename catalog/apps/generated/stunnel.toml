@@ -1,0 +1,11 @@
+id = "stunnel"
+name = "stunnel"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["stunnel"]
+
+[defaults]
+note = "SSL tunneling daemon."

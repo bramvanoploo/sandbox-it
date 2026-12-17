@@ -1,0 +1,11 @@
+id = "ndenv"
+name = "ndenv"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ndenv"]
+
+[defaults]
+note = "Node version manager shell script"

@@ -1,0 +1,12 @@
+id = "gnupg-1-4"
+name = "gnupg@1.4"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gnupg@1.4"]
+
+[defaults]
+extra_allow_write = ["~/.gnupg"]
+note = "Legacy 1.4 series; keep keyring separate from GnuPG 2.x."

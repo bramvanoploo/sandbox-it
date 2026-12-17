@@ -1,0 +1,11 @@
+id = "sync-my-l2p"
+name = "sync-my-l2p"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sync-my-l2p"]
+
+[defaults]
+note = "Java app syncing RWTH Aachen L2P/Moodle docs"

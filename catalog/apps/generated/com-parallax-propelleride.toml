@@ -1,0 +1,11 @@
+id = "com-parallax-propelleride"
+name = "PropellerIDE"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.parallax.PropellerIDE"]
+
+[defaults]
+note = "IDE for Parallax Propeller; needs serial/USB access for flashing"

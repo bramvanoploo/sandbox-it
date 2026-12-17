@@ -1,0 +1,12 @@
+id = "clicker-for-youtube"
+name = "clicker-for-youtube"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["clicker-for-youtube"]
+
+[defaults]
+extra_allowed_domains = ["youtube.com", "ytimg.com", "googlevideo.com"]
+note = "Wrapper app for YouTube"

@@ -1,0 +1,8 @@
+id = "nl-hjdskes-gcolor3"
+name = "Color Picker"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["nl.hjdskes.gcolor3"]

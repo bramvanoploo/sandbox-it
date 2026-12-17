@@ -1,0 +1,11 @@
+id = "zfp"
+name = "zfp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zfp"]
+
+[defaults]
+note = "Compressed numeric array library with CLI utilities."

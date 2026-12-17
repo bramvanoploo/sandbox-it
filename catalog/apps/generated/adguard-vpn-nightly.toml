@@ -1,0 +1,11 @@
+id = "adguard-vpn-nightly"
+name = "adguard-vpn@nightly"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["adguard-vpn@nightly"]
+
+[defaults]
+note = "Nightly build of AdGuard VPN"

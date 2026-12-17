@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-plugins-sosynthlv2"
+name = "So Synth LV2"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.SoSynthLV2"]
+
+[defaults]
+note = "LV2 subtractive synth plugin; loaded by an LV2 host"

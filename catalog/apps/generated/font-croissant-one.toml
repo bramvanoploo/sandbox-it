@@ -1,0 +1,11 @@
+id = "font-croissant-one"
+name = "font-croissant-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-croissant-one"]
+
+[defaults]
+note = "Font cask; no executable, installs typeface files"

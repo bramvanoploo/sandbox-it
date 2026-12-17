@@ -1,0 +1,12 @@
+id = "font-undefined-medium"
+name = "font-undefined-medium"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-undefined-medium"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; monospaced pixel typeface, files only."

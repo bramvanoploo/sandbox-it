@@ -1,0 +1,11 @@
+id = "dev-fishies-godl"
+name = "godl"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.fishies.godl"]
+
+[defaults]
+note = "Manages Godot editor versions; may download from upstream releases."

@@ -1,0 +1,11 @@
+id = "net-sourceforge-vmpk"
+name = "VMPK"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sourceforge.VMPK"]
+
+[defaults]
+note = "Virtual MIDI keyboard; needs ALSA MIDI access"

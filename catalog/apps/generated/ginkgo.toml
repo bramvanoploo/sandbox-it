@@ -1,0 +1,11 @@
+id = "ginkgo"
+name = "ginkgo"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ginkgo"]
+
+[defaults]
+note = "Numerical linear algebra library"

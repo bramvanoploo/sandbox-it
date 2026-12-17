@@ -1,0 +1,12 @@
+id = "com-github-mdh34-hackup"
+name = "HackUp"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.mdh34.hackup"]
+
+[defaults]
+extra_allowed_domains = ["news.ycombinator.com", "hackernews-api-mdh34.code.run"]
+note = "Hacker News desktop reader"

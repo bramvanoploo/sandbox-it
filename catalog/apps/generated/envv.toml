@@ -1,0 +1,8 @@
+id = "envv"
+name = "envv"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["envv"]

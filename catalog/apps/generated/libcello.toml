@@ -1,0 +1,11 @@
+id = "libcello"
+name = "libcello"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libcello"]
+
+[defaults]
+note = "C helper library; no executable"

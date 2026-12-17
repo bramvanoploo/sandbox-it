@@ -1,0 +1,11 @@
+id = "quakespasm"
+name = "quakespasm"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["quakespasm"]
+
+[defaults]
+note = "Requires original Quake game data files."

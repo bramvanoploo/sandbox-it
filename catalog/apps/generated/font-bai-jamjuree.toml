@@ -1,0 +1,11 @@
+id = "font-bai-jamjuree"
+name = "font-bai-jamjuree"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-bai-jamjuree"]
+
+[defaults]
+note = "Font files only; no executable"

@@ -1,0 +1,11 @@
+id = "font-encode-sans-semi-condensed"
+name = "font-encode-sans-semi-condensed"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-encode-sans-semi-condensed"]
+
+[defaults]
+note = "Font cask; installs semi-condensed humanist sans typeface."

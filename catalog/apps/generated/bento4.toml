@@ -1,0 +1,8 @@
+id = "bento4"
+name = "bento4"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bento4"]

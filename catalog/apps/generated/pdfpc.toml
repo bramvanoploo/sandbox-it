@@ -1,0 +1,11 @@
+id = "pdfpc"
+name = "pdfpc"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pdfpc"]
+
+[defaults]
+note = "Multi-monitor PDF presenter console"

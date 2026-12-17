@@ -1,0 +1,11 @@
+id = "caskhub"
+name = "caskhub"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["caskhub"]
+
+[defaults]
+note = "GUI front-end for Homebrew casks"

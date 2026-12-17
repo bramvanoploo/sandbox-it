@@ -1,0 +1,11 @@
+id = "font-lumanosimo"
+name = "font-lumanosimo"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-lumanosimo"]
+
+[defaults]
+note = "Font cask: installs typeface files only, no executable"

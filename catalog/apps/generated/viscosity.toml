@@ -1,0 +1,11 @@
+id = "viscosity"
+name = "viscosity"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["viscosity"]
+
+[defaults]
+note = "Menu-bar OpenVPN client"

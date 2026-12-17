@@ -1,0 +1,8 @@
+id = "font-mea-culpa"
+name = "font-mea-culpa"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-mea-culpa"]

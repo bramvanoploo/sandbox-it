@@ -1,0 +1,11 @@
+id = "twingate"
+name = "twingate"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["twingate"]
+
+[defaults]
+note = "Network access client; runs as background service"

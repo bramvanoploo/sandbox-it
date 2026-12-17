@@ -1,0 +1,11 @@
+id = "net-sourceforge-tomatoes-ihavenotomatoes"
+name = "I Have No Tomatoes"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sourceforge.tomatoes.IHaveNoTomatoes"]
+
+[defaults]
+note = "Arcade game; no game category available"

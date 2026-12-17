@@ -1,0 +1,8 @@
+id = "cc-spek-spek"
+name = "Spek"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["cc.spek.Spek"]

@@ -1,0 +1,11 @@
+id = "font-noto-sans-cjk-jp"
+name = "font-noto-sans-cjk-jp"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-cjk-jp"]
+
+[defaults]
+note = "Font-only cask; Japanese typeface, no executable."

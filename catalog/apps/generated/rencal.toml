@@ -1,0 +1,8 @@
+id = "rencal"
+name = "rencal"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["rencal"]

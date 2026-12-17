@@ -1,0 +1,12 @@
+id = "font-glory"
+name = "font-glory"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-glory"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; variable-weight typeface files for GUI apps."

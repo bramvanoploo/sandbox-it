@@ -1,0 +1,11 @@
+id = "io-github-nate-xyz-paleta"
+name = "Paleta"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.nate_xyz.Paleta"]
+
+[defaults]
+note = "Color palette generator"

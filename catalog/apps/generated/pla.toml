@@ -1,0 +1,8 @@
+id = "pla"
+name = "pla"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pla"]

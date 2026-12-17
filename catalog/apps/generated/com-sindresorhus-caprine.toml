@@ -1,0 +1,12 @@
+id = "com-sindresorhus-caprine"
+name = "Caprine"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.sindresorhus.Caprine"]
+
+[defaults]
+extra_allowed_domains = ["facebook.com", "www.facebook.com", "messenger.com", "static.xx.fbcdn.net"]
+note = "Electron Facebook Messenger client"

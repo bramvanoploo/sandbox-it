@@ -1,0 +1,8 @@
+id = "net-armatik-kitsune"
+name = "Kitsune"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.armatik.Kitsune"]

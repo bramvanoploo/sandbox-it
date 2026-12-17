@@ -1,0 +1,11 @@
+id = "strawberry-wallpaper"
+name = "strawberry-wallpaper"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["strawberry-wallpaper"]
+
+[defaults]
+note = "Periodically downloads and refreshes wallpaper files"

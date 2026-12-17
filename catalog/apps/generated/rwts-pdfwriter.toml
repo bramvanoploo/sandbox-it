@@ -1,0 +1,12 @@
+id = "rwts-pdfwriter"
+name = "rwts-pdfwriter"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["rwts-pdfwriter"]
+
+[defaults]
+note = "Installs a virtual printer driver"
+extra_allow_write = ["~/Documents"]

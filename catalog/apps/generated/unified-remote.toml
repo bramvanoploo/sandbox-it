@@ -1,0 +1,8 @@
+id = "unified-remote"
+name = "unified-remote"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["unified-remote"]

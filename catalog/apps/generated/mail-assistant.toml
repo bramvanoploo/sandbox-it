@@ -1,0 +1,11 @@
+id = "mail-assistant"
+name = "mail-assistant"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mail-assistant"]
+
+[defaults]
+note = "Companion helper for Drafts; sends HTML-formatted email"

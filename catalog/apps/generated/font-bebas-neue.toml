@@ -1,0 +1,12 @@
+id = "font-bebas-neue"
+name = "font-bebas-neue"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-bebas-neue"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs typeface files only, no executable."

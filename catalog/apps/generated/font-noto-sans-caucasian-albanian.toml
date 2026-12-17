@@ -1,0 +1,11 @@
+id = "font-noto-sans-caucasian-albanian"
+name = "font-noto-sans-caucasian-albanian"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-caucasian-albanian"]
+
+[defaults]
+note = "Font-only cask; installs typeface files, no executable."

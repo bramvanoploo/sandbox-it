@@ -1,0 +1,11 @@
+id = "libapplewm"
+name = "libapplewm"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libapplewm"]
+
+[defaults]
+note = "X11 extension library dependency only."

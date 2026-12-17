@@ -1,0 +1,11 @@
+id = "comtrya"
+name = "comtrya"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["comtrya"]
+
+[defaults]
+note = "Dotfile/config manager driven from the command line."

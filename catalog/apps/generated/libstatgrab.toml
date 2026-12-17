@@ -1,0 +1,8 @@
+id = "libstatgrab"
+name = "libstatgrab"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libstatgrab"]

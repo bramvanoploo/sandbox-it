@@ -1,0 +1,11 @@
+id = "font-ibm-plex-sans-tc"
+name = "font-ibm-plex-sans-tc"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-ibm-plex-sans-tc"]
+
+[defaults]
+note = "IBM Plex Sans Traditional Chinese typeface installed to ~/Library/Fonts"

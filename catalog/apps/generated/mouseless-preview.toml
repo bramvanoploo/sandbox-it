@@ -1,0 +1,8 @@
+id = "mouseless-preview"
+name = "mouseless@preview"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mouseless@preview"]

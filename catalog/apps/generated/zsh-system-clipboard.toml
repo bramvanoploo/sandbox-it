@@ -1,0 +1,11 @@
+id = "zsh-system-clipboard"
+name = "zsh-system-clipboard"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zsh-system-clipboard"]
+
+[defaults]
+note = "Zsh plugin sourced from .zshrc; needs clipboard access."

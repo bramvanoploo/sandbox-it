@@ -1,0 +1,11 @@
+id = "superhtml"
+name = "superhtml"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["superhtml"]
+
+[defaults]
+note = "HTML language server and templating library"

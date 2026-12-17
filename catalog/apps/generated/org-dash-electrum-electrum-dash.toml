@@ -1,0 +1,8 @@
+id = "org-dash-electrum-electrum-dash"
+name = "Dash Electrum"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.dash.electrum.electrum_dash"]

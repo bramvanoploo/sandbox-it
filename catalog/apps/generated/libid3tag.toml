@@ -1,0 +1,11 @@
+id = "libid3tag"
+name = "libid3tag"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libid3tag"]
+
+[defaults]
+note = "ID3 tag library; dependency, no standalone UI"

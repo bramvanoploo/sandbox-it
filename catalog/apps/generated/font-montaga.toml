@@ -1,0 +1,11 @@
+id = "font-montaga"
+name = "font-montaga"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-montaga"]
+
+[defaults]
+note = "Font-only cask; serif typeface, no executable."

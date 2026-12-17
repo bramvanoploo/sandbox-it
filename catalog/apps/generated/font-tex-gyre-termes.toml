@@ -1,0 +1,12 @@
+id = "font-tex-gyre-termes"
+name = "font-tex-gyre-termes"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tex-gyre-termes"]
+
+[defaults]
+working_dir = "~/Library/Fonts"
+note = "Font files installed to ~/Library/Fonts; no executable."

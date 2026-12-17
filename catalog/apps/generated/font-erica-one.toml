@@ -1,0 +1,11 @@
+id = "font-erica-one"
+name = "font-erica-one"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-erica-one"]
+
+[defaults]
+note = "Typeface files only; no executable app."

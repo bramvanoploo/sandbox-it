@@ -1,0 +1,11 @@
+id = "imgproxy"
+name = "imgproxy"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["imgproxy"]
+
+[defaults]
+note = "Runs as an HTTP image-resizing server; fetches remote source images"

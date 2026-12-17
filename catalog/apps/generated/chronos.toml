@@ -1,0 +1,11 @@
+id = "chronos"
+name = "chronos"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["chronos"]
+
+[defaults]
+note = "Desktop client for JIRA and Trello"

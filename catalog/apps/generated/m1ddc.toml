@@ -1,0 +1,8 @@
+id = "m1ddc"
+name = "m1ddc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["m1ddc"]

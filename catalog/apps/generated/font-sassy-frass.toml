@@ -1,0 +1,11 @@
+id = "font-sassy-frass"
+name = "font-sassy-frass"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-sassy-frass"]
+
+[defaults]
+note = "Font cask: script display typeface files"

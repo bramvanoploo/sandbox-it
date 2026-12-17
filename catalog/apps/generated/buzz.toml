@@ -1,0 +1,11 @@
+id = "buzz"
+name = "buzz"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["buzz"]
+
+[defaults]
+note = "Local Whisper-based transcription and translation"

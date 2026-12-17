@@ -1,0 +1,11 @@
+id = "ndiff"
+name = "ndiff"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ndiff"]
+
+[defaults]
+note = "Virtual package from nmap; diffs Nmap scan results"

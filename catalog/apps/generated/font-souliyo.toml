@@ -1,0 +1,11 @@
+id = "font-souliyo"
+name = "font-souliyo"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-souliyo"]
+
+[defaults]
+note = "Lao script font files installed to system font directory"

@@ -1,0 +1,11 @@
+id = "scrolla"
+name = "scrolla"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["scrolla"]
+
+[defaults]
+note = "Vim-motion scrolling helper"

@@ -1,0 +1,8 @@
+id = "open-video-downloader"
+name = "open-video-downloader"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["open-video-downloader"]

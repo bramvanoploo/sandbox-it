@@ -1,0 +1,8 @@
+id = "gnu-units"
+name = "gnu-units"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gnu-units"]

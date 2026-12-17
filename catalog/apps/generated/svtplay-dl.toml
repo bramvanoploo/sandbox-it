@@ -1,0 +1,12 @@
+id = "svtplay-dl"
+name = "svtplay-dl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["svtplay-dl"]
+
+[defaults]
+extra_allowed_domains = ["svtplay.se"]
+note = "CLI video downloader for SVT Play streams."

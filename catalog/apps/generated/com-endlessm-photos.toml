@@ -1,0 +1,11 @@
+id = "com-endlessm-photos"
+name = "Photo Editor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.endlessm.photos"]
+
+[defaults]
+note = "Photo editing/sharing GUI app"

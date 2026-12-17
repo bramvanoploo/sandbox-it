@@ -1,0 +1,11 @@
+id = "libaio"
+name = "libaio"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libaio"]
+
+[defaults]
+note = "Async I/O library dependency only."

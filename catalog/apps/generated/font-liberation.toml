@@ -1,0 +1,11 @@
+id = "font-liberation"
+name = "font-liberation"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-liberation"]
+
+[defaults]
+note = "Font cask: metric-compatible Arial/Times/Courier replacements; installs font files, no runnable app."

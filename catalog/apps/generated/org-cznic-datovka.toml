@@ -1,0 +1,11 @@
+id = "org-cznic-datovka"
+name = "Datovka"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.cznic.Datovka"]
+
+[defaults]
+note = "Client for Czech e-government data boxes."

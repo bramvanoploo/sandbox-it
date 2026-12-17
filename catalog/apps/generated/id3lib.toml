@@ -1,0 +1,11 @@
+id = "id3lib"
+name = "id3lib"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["id3lib"]
+
+[defaults]
+note = "ID3 tag library; no user-facing app"

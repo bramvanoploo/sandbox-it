@@ -1,0 +1,8 @@
+id = "geneious-prime"
+name = "geneious-prime"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["geneious-prime"]

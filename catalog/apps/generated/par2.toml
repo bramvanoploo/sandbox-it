@@ -1,0 +1,8 @@
+id = "par2"
+name = "par2"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["par2"]

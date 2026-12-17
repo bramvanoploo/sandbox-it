@@ -1,0 +1,8 @@
+id = "vramsteg"
+name = "vramsteg"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vramsteg"]

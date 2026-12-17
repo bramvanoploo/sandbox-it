@@ -1,0 +1,11 @@
+id = "font-badeen-display"
+name = "font-badeen-display"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-badeen-display"]
+
+[defaults]
+note = "Font files only; no executable"

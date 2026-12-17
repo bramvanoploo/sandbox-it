@@ -1,0 +1,11 @@
+id = "glulxe"
+name = "glulxe"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["glulxe"]
+
+[defaults]
+note = "Glulx/Z-machine interpreter for interactive fiction"

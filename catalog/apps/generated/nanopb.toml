@@ -1,0 +1,11 @@
+id = "nanopb"
+name = "nanopb"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nanopb"]
+
+[defaults]
+note = "C library for Protocol Buffers; library only"

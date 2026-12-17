@@ -1,0 +1,11 @@
+id = "font-baloo-thambi-2"
+name = "font-baloo-thambi-2"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-baloo-thambi-2"]
+
+[defaults]
+note = "Font cask (Tamil/Latin typeface); no executable, files install to system font dir."

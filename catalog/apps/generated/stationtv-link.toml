@@ -1,0 +1,8 @@
+id = "stationtv-link"
+name = "stationtv-link"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["stationtv-link"]

@@ -1,0 +1,11 @@
+id = "font-noto-sans-batak"
+name = "font-noto-sans-batak"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-batak"]
+
+[defaults]
+note = "Font package; installs typeface files only, no executable"

@@ -1,0 +1,8 @@
+id = "com-heroicgameslauncher-hgl"
+name = "Heroic"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.heroicgameslauncher.hgl"]

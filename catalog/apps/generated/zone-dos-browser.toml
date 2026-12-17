@@ -1,0 +1,8 @@
+id = "zone-dos-browser"
+name = "DOS Browser"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["zone.dos.Browser"]

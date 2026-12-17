@@ -1,0 +1,8 @@
+id = "di"
+name = "di"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["di"]

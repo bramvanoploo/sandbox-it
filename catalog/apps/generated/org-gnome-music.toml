@@ -1,0 +1,11 @@
+id = "org-gnome-music"
+name = "Music"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.Music"]
+
+[defaults]
+note = "Music library player, not an audio production tool"

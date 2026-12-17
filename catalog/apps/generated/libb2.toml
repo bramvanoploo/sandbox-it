@@ -1,0 +1,11 @@
+id = "libb2"
+name = "libb2"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libb2"]
+
+[defaults]
+note = "BLAKE2 hashing library."

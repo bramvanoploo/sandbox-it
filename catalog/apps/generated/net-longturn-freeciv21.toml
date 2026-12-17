@@ -1,0 +1,8 @@
+id = "net-longturn-freeciv21"
+name = "Freeciv21"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.longturn.freeciv21"]

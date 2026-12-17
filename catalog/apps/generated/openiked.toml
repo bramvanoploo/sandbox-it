@@ -1,0 +1,11 @@
+id = "openiked"
+name = "openiked"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openiked"]
+
+[defaults]
+note = "IKEv2 daemon; requires privileged network config"

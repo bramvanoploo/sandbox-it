@@ -1,0 +1,11 @@
+id = "llnode"
+name = "llnode"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["llnode"]
+
+[defaults]
+note = "LLDB plugin for Node.js debugging."

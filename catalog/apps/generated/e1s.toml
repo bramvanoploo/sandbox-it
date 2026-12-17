@@ -1,0 +1,11 @@
+id = "e1s"
+name = "e1s"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["e1s"]
+
+[defaults]
+note = "k9s-style AWS ECS manager"

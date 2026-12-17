@@ -1,0 +1,11 @@
+id = "org-frescobaldi-frescobaldi"
+name = "Frescobaldi"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.frescobaldi.Frescobaldi"]
+
+[defaults]
+note = "LilyPond sheet music editor; shells out to lilypond for engraving."

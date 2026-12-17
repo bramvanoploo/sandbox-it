@@ -1,0 +1,8 @@
+id = "git-when-merged"
+name = "git-when-merged"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-when-merged"]

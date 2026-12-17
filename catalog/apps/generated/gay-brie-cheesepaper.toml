@@ -1,0 +1,11 @@
+id = "gay-brie-cheesepaper"
+name = "Cheese Paper"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["gay.brie.CheesePaper"]
+
+[defaults]
+note = "Section-based writing app"

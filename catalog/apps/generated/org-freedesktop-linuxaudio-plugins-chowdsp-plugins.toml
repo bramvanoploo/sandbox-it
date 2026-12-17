@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-plugins-chowdsp-plugins"
+name = "ChowDSP-Plugins"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.ChowDSP-Plugins"]
+
+[defaults]
+note = "LV2/VST3 plugin bundle; loaded by a host DAW, no standalone UI"

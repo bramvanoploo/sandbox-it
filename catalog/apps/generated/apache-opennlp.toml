@@ -1,0 +1,11 @@
+id = "apache-opennlp"
+name = "apache-opennlp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["apache-opennlp"]
+
+[defaults]
+note = "Java NLP library with command-line trainers/taggers."

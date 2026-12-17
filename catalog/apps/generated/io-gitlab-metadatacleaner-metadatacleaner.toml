@@ -1,0 +1,11 @@
+id = "io-gitlab-metadatacleaner-metadatacleaner"
+name = "Metadata Cleaner"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gitlab.metadatacleaner.metadatacleaner"]
+
+[defaults]
+note = "View and strip metadata from files"

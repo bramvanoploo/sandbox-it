@@ -1,0 +1,11 @@
+id = "percona-server"
+name = "percona-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["percona-server"]
+
+[defaults]
+note = "MySQL-compatible database server daemon"

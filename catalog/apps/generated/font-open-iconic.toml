@@ -1,0 +1,12 @@
+id = "font-open-iconic"
+name = "font-open-iconic"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-open-iconic"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Icon webfont cask: installs font files only"

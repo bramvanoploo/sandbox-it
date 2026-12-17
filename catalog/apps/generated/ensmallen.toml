@@ -1,0 +1,11 @@
+id = "ensmallen"
+name = "ensmallen"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ensmallen"]
+
+[defaults]
+note = "Header-only C++ optimization library; no executable entrypoint"

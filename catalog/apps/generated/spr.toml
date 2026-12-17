@@ -1,0 +1,11 @@
+id = "spr"
+name = "spr"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["spr"]
+
+[defaults]
+note = "Needs GitHub auth token."

@@ -1,0 +1,11 @@
+id = "nudoku"
+name = "nudoku"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["nudoku"]
+
+[defaults]
+note = "ncurses game"

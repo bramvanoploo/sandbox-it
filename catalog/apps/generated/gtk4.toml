@@ -1,0 +1,11 @@
+id = "gtk4"
+name = "gtk4"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gtk4"]
+
+[defaults]
+note = "GUI toolkit library"

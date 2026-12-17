@@ -1,0 +1,8 @@
+id = "protoc-gen-grpc-web"
+name = "protoc-gen-grpc-web"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["protoc-gen-grpc-web"]

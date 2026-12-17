@@ -1,0 +1,8 @@
+id = "mp3splt"
+name = "mp3splt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mp3splt"]

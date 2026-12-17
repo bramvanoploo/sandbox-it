@@ -1,0 +1,11 @@
+id = "conductor"
+name = "conductor"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["conductor"]
+
+[defaults]
+note = "Orchestrates parallel Claude Code agent sessions"

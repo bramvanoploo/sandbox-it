@@ -1,0 +1,11 @@
+id = "hyx"
+name = "hyx"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["hyx"]
+
+[defaults]
+note = "Console hex editor."

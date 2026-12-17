@@ -1,0 +1,11 @@
+id = "com-ktechpit-ultimate-media-downloader"
+name = "Ultimate Media Downloader"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.ktechpit.ultimate-media-downloader"]
+
+[defaults]
+note = "Downloads media from many sites; needs broad network access"

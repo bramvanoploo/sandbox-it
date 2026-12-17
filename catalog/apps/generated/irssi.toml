@@ -1,0 +1,12 @@
+id = "irssi"
+name = "irssi"
+category = "productivity-chat"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["irssi"]
+
+[defaults]
+extra_allowed_domains = ["libera.org", "oftc.net", "irc.libera.chat"]
+note = "IRC client; needs outbound IRC/TLS"

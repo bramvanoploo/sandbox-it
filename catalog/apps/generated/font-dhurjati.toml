@@ -1,0 +1,11 @@
+id = "font-dhurjati"
+name = "font-dhurjati"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-dhurjati"]
+
+[defaults]
+note = "Font files only; no executable."

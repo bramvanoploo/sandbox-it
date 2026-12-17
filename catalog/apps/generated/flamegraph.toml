@@ -1,0 +1,11 @@
+id = "flamegraph"
+name = "flamegraph"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["flamegraph"]
+
+[defaults]
+note = "Stack trace visualizer"

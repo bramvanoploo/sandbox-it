@@ -1,0 +1,11 @@
+id = "font-lovers-quarrel"
+name = "font-lovers-quarrel"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-lovers-quarrel"]
+
+[defaults]
+note = "Font cask; installs font files only, no executable"

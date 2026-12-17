@@ -1,0 +1,8 @@
+id = "space-f1nn-chorus"
+name = "Chorus"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["space.f1nn.chorus"]

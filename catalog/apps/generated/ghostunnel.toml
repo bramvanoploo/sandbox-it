@@ -1,0 +1,11 @@
+id = "ghostunnel"
+name = "ghostunnel"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ghostunnel"]
+
+[defaults]
+note = "Runs as a long-lived TLS proxy listener"

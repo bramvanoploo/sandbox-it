@@ -1,0 +1,8 @@
+id = "com-warlordsoftwares-wallpaper-app-4kwall"
+name = "4KWALL"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.warlordsoftwares.wallpaper-app-4kwall"]

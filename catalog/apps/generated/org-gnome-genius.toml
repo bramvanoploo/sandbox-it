@@ -1,0 +1,11 @@
+id = "org-gnome-genius"
+name = "Genius"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.Genius"]
+
+[defaults]
+note = "GUI calculator with optional Python scripting."

@@ -1,0 +1,11 @@
+id = "proton-mail-bridge"
+name = "proton-mail-bridge"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["proton-mail-bridge"]
+
+[defaults]
+note = "Runs local IMAP/SMTP bridge; needs outbound access to Proton servers."

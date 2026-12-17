@@ -1,0 +1,12 @@
+id = "font-slabo-13px"
+name = "font-slabo-13px"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-slabo-13px"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs typeface files only"

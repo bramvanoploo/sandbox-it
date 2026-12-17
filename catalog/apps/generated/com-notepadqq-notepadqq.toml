@@ -1,0 +1,8 @@
+id = "com-notepadqq-notepadqq"
+name = "Notepadqq"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.notepadqq.Notepadqq"]

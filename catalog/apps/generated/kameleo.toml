@@ -1,0 +1,11 @@
+id = "kameleo"
+name = "kameleo"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["kameleo"]
+
+[defaults]
+note = "Chromium-based antidetect browser profiles"

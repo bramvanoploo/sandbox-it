@@ -1,0 +1,11 @@
+id = "libgxps"
+name = "libgxps"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libgxps"]
+
+[defaults]
+note = "XPS document handling/rendering library"

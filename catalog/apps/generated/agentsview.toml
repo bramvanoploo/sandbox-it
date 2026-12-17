@@ -1,0 +1,11 @@
+id = "agentsview"
+name = "agentsview"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["agentsview"]
+
+[defaults]
+note = "Read-only viewer for past AI coding sessions"

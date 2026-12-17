@@ -1,0 +1,11 @@
+id = "org-godotengine-godot-baseapp"
+name = "BaseApp"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.godotengine.godot.BaseApp"]
+
+[defaults]
+note = "Godot engine base app template"

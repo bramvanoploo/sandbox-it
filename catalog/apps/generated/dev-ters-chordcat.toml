@@ -1,0 +1,8 @@
+id = "dev-ters-chordcat"
+name = "Chordcat"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.ters.Chordcat"]

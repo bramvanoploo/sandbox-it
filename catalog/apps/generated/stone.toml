@@ -1,0 +1,11 @@
+id = "stone"
+name = "stone"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["stone"]
+
+[defaults]
+note = "Long-running packet forwarding daemon; needs privileged ports."

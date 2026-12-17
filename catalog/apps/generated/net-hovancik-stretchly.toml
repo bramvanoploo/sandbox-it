@@ -1,0 +1,11 @@
+id = "net-hovancik-stretchly"
+name = "Stretchly"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.hovancik.Stretchly"]
+
+[defaults]
+note = "Tray break reminder; runs persistently"

@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-vstplugins-dpf-plugins"
+name = "DPF-Plugins"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.VstPlugins.DPF-Plugins"]
+
+[defaults]
+note = "VST2 plugin bundle"

@@ -1,0 +1,8 @@
+id = "arm-none-eabi-gcc"
+name = "arm-none-eabi-gcc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["arm-none-eabi-gcc"]

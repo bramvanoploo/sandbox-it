@@ -1,0 +1,11 @@
+id = "libgovirt"
+name = "libgovirt"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libgovirt"]
+
+[defaults]
+note = "GObject library for oVirt REST API; no standalone binary"

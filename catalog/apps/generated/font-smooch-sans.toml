@@ -1,0 +1,11 @@
+id = "font-smooch-sans"
+name = "font-smooch-sans"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-smooch-sans"]
+
+[defaults]
+note = "Font cask; installs font files only, no executable"

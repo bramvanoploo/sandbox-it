@@ -1,0 +1,11 @@
+id = "quantum"
+name = "quantum++"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["quantum++"]
+
+[defaults]
+note = "C++ quantum computing library; headers/static lib only."

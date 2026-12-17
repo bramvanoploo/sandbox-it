@@ -1,0 +1,11 @@
+id = "xorgproto"
+name = "xorgproto"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xorgproto"]
+
+[defaults]
+note = "Header-only package, no executable"

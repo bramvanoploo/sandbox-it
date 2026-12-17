@@ -1,0 +1,8 @@
+id = "sonos-s1-controller"
+name = "sonos-s1-controller"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sonos-s1-controller"]

@@ -1,0 +1,11 @@
+id = "com-tencent-wemeet"
+name = "Wemeet"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.tencent.wemeet"]
+
+[defaults]
+extra_allowed_domains = ["meeting.tencent.com", "wemeet.qq.com"]

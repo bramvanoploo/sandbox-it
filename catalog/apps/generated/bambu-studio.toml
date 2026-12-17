@@ -1,0 +1,8 @@
+id = "bambu-studio"
+name = "bambu-studio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bambu-studio"]

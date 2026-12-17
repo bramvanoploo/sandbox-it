@@ -1,0 +1,11 @@
+id = "app-lith-lith"
+name = "Lith"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.lith.Lith"]
+
+[defaults]
+note = "WeeChat relay IRC client"

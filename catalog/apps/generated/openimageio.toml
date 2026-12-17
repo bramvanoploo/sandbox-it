@@ -1,0 +1,11 @@
+id = "openimageio"
+name = "openimageio"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openimageio"]
+
+[defaults]
+note = "Image I/O library plus small CLI utilities"

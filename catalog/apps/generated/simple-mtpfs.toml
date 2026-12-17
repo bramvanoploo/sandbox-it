@@ -1,0 +1,11 @@
+id = "simple-mtpfs"
+name = "simple-mtpfs"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["simple-mtpfs"]
+
+[defaults]
+note = "FUSE mount driver; runs as a foreground mount process."

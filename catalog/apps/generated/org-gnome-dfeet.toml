@@ -1,0 +1,11 @@
+id = "org-gnome-dfeet"
+name = "dfeet"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.dfeet"]
+
+[defaults]
+note = "GNOME desktop files extension helper"

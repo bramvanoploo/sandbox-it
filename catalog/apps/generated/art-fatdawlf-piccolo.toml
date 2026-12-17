@@ -1,0 +1,11 @@
+id = "art-fatdawlf-piccolo"
+name = "Piccolo"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["art.fatdawlf.Piccolo"]
+
+[defaults]
+note = "Color picker helper"

@@ -1,0 +1,11 @@
+id = "org-develz-crawl"
+name = "Dungeon Crawl Stone Soup"
+category = "desktop-utility"
+app_type = "tui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.develz.Crawl"]
+
+[defaults]
+note = "Roguelike dungeon crawler"

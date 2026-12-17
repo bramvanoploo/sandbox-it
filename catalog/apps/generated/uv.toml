@@ -1,0 +1,12 @@
+id = "uv"
+name = "uv"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["uv"]
+
+[defaults]
+extra_allow_write = ["~/.cache/uv", "~/.local/share/uv"]
+extra_allowed_domains = ["pypi.org", "files.pythonhosted.org"]

@@ -1,0 +1,11 @@
+id = "wren-cli"
+name = "wren-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wren-cli"]
+
+[defaults]
+note = "REPL and script runner for Wren."

@@ -1,0 +1,11 @@
+id = "font-rubik-mono-one"
+name = "font-rubik-mono-one"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-rubik-mono-one"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable"

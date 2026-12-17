@@ -1,0 +1,11 @@
+id = "consul-template"
+name = "consul-template"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["consul-template"]
+
+[defaults]
+note = "Can run as a long-lived watcher daemon"

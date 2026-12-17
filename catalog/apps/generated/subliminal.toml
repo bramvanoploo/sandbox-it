@@ -1,0 +1,11 @@
+id = "subliminal"
+name = "subliminal"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["subliminal"]
+
+[defaults]
+note = "Needs outbound network for subtitle providers"

@@ -1,0 +1,12 @@
+id = "ollama-app"
+name = "ollama-app"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ollama-app"]
+
+[defaults]
+extra_allowed_domains = ["ollama.com", "registry.ollama.ai"]
+note = "GUI wrapper for local LLM serving; needs model download access"

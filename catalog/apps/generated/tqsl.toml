@@ -1,0 +1,12 @@
+id = "tqsl"
+name = "tqsl"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tqsl"]
+
+[defaults]
+extra_allowed_domains = ["lotw.arrl.org"]
+note = "Uploads signed QSO records to LoTW"

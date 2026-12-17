@@ -1,0 +1,11 @@
+id = "gogs"
+name = "gogs"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gogs"]
+
+[defaults]
+note = "Self-hosted Git server daemon with web UI"

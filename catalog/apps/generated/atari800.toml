@@ -1,0 +1,11 @@
+id = "atari800"
+name = "atari800"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["atari800"]
+
+[defaults]
+note = "Atari 8-bit emulator; GUI frontend"

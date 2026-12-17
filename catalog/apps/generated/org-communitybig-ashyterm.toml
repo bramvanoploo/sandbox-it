@@ -1,0 +1,8 @@
+id = "org-communitybig-ashyterm"
+name = "Ashy Terminal"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.communitybig.ashyterm"]

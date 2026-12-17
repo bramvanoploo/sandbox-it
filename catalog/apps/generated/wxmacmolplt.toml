@@ -1,0 +1,11 @@
+id = "wxmacmolplt"
+name = "wxmacmolplt"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["wxmacmolplt"]
+
+[defaults]
+note = "GUI input generator for GAMESS chemistry calculations"

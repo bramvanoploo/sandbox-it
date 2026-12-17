@@ -1,0 +1,11 @@
+id = "font-iosevka-ss07"
+name = "font-iosevka-ss07"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-iosevka-ss07"]
+
+[defaults]
+note = "Monospaced coding font (Monaco letterforms); no runtime needs."

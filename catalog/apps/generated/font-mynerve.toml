@@ -1,0 +1,11 @@
+id = "font-mynerve"
+name = "font-mynerve"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-mynerve"]
+
+[defaults]
+note = "Font package; no executable, installed to user font directory"

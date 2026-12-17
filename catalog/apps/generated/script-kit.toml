@@ -1,0 +1,8 @@
+id = "script-kit"
+name = "script-kit"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["script-kit"]

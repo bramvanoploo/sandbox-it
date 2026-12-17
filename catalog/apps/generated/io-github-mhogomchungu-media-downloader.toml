@@ -1,0 +1,11 @@
+id = "io-github-mhogomchungu-media-downloader"
+name = "Media Downloader"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.mhogomchungu.media-downloader"]
+
+[defaults]
+note = "GUI front-end for yt-dlp/gallery-dl; needs outbound network access."

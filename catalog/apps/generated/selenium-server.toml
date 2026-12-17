@@ -1,0 +1,11 @@
+id = "selenium-server"
+name = "selenium-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["selenium-server"]
+
+[defaults]
+note = "Runs as a standalone WebDriver HTTP server for browser automation."

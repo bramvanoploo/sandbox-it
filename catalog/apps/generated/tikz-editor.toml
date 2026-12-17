@@ -1,0 +1,8 @@
+id = "tikz-editor"
+name = "tikz-editor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tikz-editor"]

@@ -1,0 +1,11 @@
+id = "clipgrab"
+name = "clipgrab"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["clipgrab"]
+
+[defaults]
+note = "Media downloader; needs outbound web access."

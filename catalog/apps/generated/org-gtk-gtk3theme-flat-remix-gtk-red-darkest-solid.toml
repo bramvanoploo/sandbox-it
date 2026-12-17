@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-flat-remix-gtk-red-darkest-solid"
+name = "Flat-Remix-GTK-Red-Darkest-Solid"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Flat-Remix-GTK-Red-Darkest-Solid"]
+
+[defaults]
+note = "GTK theme extension, not a standalone app"

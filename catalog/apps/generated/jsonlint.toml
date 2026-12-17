@@ -1,0 +1,8 @@
+id = "jsonlint"
+name = "jsonlint"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jsonlint"]

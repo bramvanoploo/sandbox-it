@@ -1,0 +1,8 @@
+id = "dev-creeperkatze-full-steam-ahead"
+name = "Full Steam Ahead"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.creeperkatze.full-steam-ahead"]

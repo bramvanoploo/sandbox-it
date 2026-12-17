@@ -1,0 +1,8 @@
+id = "selene"
+name = "selene"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["selene"]

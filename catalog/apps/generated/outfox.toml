@@ -1,0 +1,8 @@
+id = "outfox"
+name = "outfox"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["outfox"]

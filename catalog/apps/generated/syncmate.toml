@@ -1,0 +1,11 @@
+id = "syncmate"
+name = "syncmate"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["syncmate"]
+
+[defaults]
+note = "GUI front-end for rsync-based sync"

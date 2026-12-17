@@ -1,0 +1,11 @@
+id = "osaurus"
+name = "osaurus"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["osaurus"]
+
+[defaults]
+note = "Local MLX LLM server with OpenAI-compatible API"

@@ -1,0 +1,11 @@
+id = "firefly-iota-desktop"
+name = "firefly-iota-desktop"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["firefly-iota-desktop"]
+
+[defaults]
+note = "IOTA wallet"

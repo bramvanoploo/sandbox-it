@@ -1,0 +1,11 @@
+id = "ox"
+name = "ox"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["ox"]
+
+[defaults]
+note = "Terminal text editor."

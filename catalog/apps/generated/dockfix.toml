@@ -1,0 +1,8 @@
+id = "dockfix"
+name = "dockfix"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dockfix"]

@@ -1,0 +1,8 @@
+id = "cz-zeropage-formiko"
+name = "Formiko"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["cz.zeropage.Formiko"]

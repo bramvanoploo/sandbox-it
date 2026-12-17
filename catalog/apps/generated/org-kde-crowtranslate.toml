@@ -1,0 +1,8 @@
+id = "org-kde-crowtranslate"
+name = "Crow Translate"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.CrowTranslate"]

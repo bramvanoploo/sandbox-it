@@ -1,0 +1,11 @@
+id = "org-flarerpg-flare"
+name = "Flare: Empyrean Campaign"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.flarerpg.Flare"]
+
+[defaults]
+note = "2D action RPG game"

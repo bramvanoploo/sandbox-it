@@ -1,0 +1,8 @@
+id = "paintbrush"
+name = "paintbrush"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["paintbrush"]

@@ -1,0 +1,12 @@
+id = "font-hedvig-letters-sans"
+name = "font-hedvig-letters-sans"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-hedvig-letters-sans"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font files installed to user font directory"

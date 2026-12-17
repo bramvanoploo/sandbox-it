@@ -1,0 +1,11 @@
+id = "trae"
+name = "trae"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["trae"]
+
+[defaults]
+note = "AI IDE with agent features"

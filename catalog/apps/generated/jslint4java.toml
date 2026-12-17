@@ -1,0 +1,8 @@
+id = "jslint4java"
+name = "jslint4java"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jslint4java"]

@@ -1,0 +1,11 @@
+id = "font-yesteryear"
+name = "font-yesteryear"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-yesteryear"]
+
+[defaults]
+note = "Font package; no executable"

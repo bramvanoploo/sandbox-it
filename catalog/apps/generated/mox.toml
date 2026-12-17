@@ -1,0 +1,11 @@
+id = "mox"
+name = "mox"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mox"]
+
+[defaults]
+note = "Runs as a mail server daemon (SMTP/IMAP)"

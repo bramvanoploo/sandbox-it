@@ -1,0 +1,11 @@
+id = "lrdf"
+name = "lrdf"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lrdf"]
+
+[defaults]
+note = "LADSPA plugin metadata library; CLI tool included"

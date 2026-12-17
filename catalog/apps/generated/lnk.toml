@@ -1,0 +1,12 @@
+id = "lnk"
+name = "lnk"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lnk"]
+
+[defaults]
+extra_allow_write = ["~/.config/lnk"]
+note = "Dotfiles manager, needs write access to home dotfiles"

@@ -1,0 +1,11 @@
+id = "font-rajdhani"
+name = "font-rajdhani"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-rajdhani"]
+
+[defaults]
+note = "Font files only; no GUI, installed to system font directory"

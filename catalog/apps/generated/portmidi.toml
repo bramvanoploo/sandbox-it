@@ -1,0 +1,11 @@
+id = "portmidi"
+name = "portmidi"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["portmidi"]
+
+[defaults]
+note = "MIDI I/O library; needs MIDI device access."

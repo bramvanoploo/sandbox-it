@@ -1,0 +1,11 @@
+id = "incus"
+name = "incus"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["incus"]
+
+[defaults]
+note = "CLI client for the Incus container/VM daemon"

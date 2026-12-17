@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-plugins-tunefish4"
+name = "Tunefish4"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.Tunefish4"]
+
+[defaults]
+note = "VST plugin; load from a DAW or plugin host"

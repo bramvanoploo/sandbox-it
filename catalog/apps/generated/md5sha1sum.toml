@@ -1,0 +1,8 @@
+id = "md5sha1sum"
+name = "md5sha1sum"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["md5sha1sum"]

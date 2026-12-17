@@ -1,0 +1,12 @@
+id = "com-github-gi-lom-dialect"
+name = "dialect"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.gi_lom.dialect"]
+
+[defaults]
+extra_allowed_domains = ["libretranslate.com", "api.deepl.com"]
+note = "Translation client"

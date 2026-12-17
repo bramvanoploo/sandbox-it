@@ -1,0 +1,8 @@
+id = "sublime-merge-dev"
+name = "sublime-merge@dev"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sublime-merge@dev"]

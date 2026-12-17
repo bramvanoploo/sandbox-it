@@ -1,0 +1,12 @@
+id = "invesalius"
+name = "invesalius"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["invesalius"]
+
+[defaults]
+extra_allow_write = ["~/Invesalius"]
+note = "3D reconstruction; needs scratch space for volumes"

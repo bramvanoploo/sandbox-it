@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-plugins-surge-xt"
+name = "Surge XT Synthesizer VST3/CLAP"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.Surge-XT"]
+
+[defaults]
+note = "VST3/CLAP plugins loaded by a DAW host"

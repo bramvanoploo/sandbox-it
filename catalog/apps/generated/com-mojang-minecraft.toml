@@ -1,0 +1,8 @@
+id = "com-mojang-minecraft"
+name = "Minecraft Launcher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.mojang.Minecraft"]

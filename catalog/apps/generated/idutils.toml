@@ -1,0 +1,11 @@
+id = "idutils"
+name = "idutils"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["idutils"]
+
+[defaults]
+note = "Builds and queries ID databases; writes index files in working dir."

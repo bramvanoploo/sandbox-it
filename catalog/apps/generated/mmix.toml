@@ -1,0 +1,11 @@
+id = "mmix"
+name = "mmix"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mmix"]
+
+[defaults]
+note = "Knuth's MMIX architecture simulator/toolchain."

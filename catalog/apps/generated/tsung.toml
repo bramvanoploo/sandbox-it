@@ -1,0 +1,11 @@
+id = "tsung"
+name = "tsung"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tsung"]
+
+[defaults]
+note = "Load testing tool; targets arbitrary hosts, so no fixed domain allowlist."

@@ -1,0 +1,8 @@
+id = "zoho-workdrive"
+name = "zoho-workdrive"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["zoho-workdrive"]

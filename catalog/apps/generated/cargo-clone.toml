@@ -1,0 +1,13 @@
+id = "cargo-clone"
+name = "cargo-clone"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cargo-clone"]
+
+[defaults]
+extra_allow_write = ["."]
+extra_allowed_domains = ["crates.io", "static.crates.io", "index.crates.io"]
+note = "Downloads crate source into the current directory."

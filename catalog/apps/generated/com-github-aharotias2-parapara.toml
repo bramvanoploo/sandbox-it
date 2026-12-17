@@ -1,0 +1,12 @@
+id = "com-github-aharotias2-parapara"
+name = "ParaPara"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.aharotias2.parapara"]
+
+[defaults]
+extra_allow_write = ["~/.config/parapara"]
+note = "Image viewer"

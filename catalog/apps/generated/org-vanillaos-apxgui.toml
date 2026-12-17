@@ -1,0 +1,11 @@
+id = "org-vanillaos-apxgui"
+name = "Apx GUI"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.vanillaos.ApxGUI"]
+
+[defaults]
+note = "GUI frontend for apx dev environments"

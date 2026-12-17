@@ -1,0 +1,11 @@
+id = "g3log"
+name = "g3log"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["g3log"]
+
+[defaults]
+note = "async logging library"

@@ -1,0 +1,8 @@
+id = "net-puddletag-puddletag"
+name = "Puddletag"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.puddletag.puddletag"]

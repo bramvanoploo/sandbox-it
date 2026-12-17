@@ -1,0 +1,11 @@
+id = "inja"
+name = "inja"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["inja"]
+
+[defaults]
+note = "Header-only C++ template library"

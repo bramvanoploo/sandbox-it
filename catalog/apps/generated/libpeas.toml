@@ -1,0 +1,11 @@
+id = "libpeas"
+name = "libpeas"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libpeas"]
+
+[defaults]
+note = "GObject plugin library; no standalone app."

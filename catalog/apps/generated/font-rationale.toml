@@ -1,0 +1,11 @@
+id = "font-rationale"
+name = "font-rationale"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-rationale"]
+
+[defaults]
+note = "Font cask; installs typeface files"

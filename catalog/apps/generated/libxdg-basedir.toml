@@ -1,0 +1,11 @@
+id = "libxdg-basedir"
+name = "libxdg-basedir"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxdg-basedir"]
+
+[defaults]
+note = "XDG base directory helper library; no standalone app."

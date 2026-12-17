@@ -1,0 +1,11 @@
+id = "oclint"
+name = "oclint"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["oclint"]
+
+[defaults]
+note = "Run on source trees to produce static analysis reports"

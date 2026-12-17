@@ -1,0 +1,11 @@
+id = "git-sync"
+name = "git-sync"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-sync"]
+
+[defaults]
+note = "Runs as a long-lived sync daemon against a remote git repo"

@@ -1,0 +1,8 @@
+id = "org-tug-texworks"
+name = "TeXworks"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.tug.texworks"]

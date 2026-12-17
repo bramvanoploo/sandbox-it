@@ -1,0 +1,11 @@
+id = "drogon"
+name = "drogon"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["drogon"]
+
+[defaults]
+note = "C++ web framework; includes drogon_ctl scaffolding tool"

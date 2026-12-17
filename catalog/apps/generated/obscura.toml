@@ -1,0 +1,11 @@
+id = "obscura"
+name = "obscura"
+category = "web-browser"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["obscura"]
+
+[defaults]
+note = "Headless browser driven from CLI; needs outbound network."

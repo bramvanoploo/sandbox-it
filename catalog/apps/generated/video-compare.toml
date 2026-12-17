@@ -1,0 +1,11 @@
+id = "video-compare"
+name = "video-compare"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["video-compare"]
+
+[defaults]
+note = "Split-screen video comparison via FFmpeg/SDL2; needs writable output dir"

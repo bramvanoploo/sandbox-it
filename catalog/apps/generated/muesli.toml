@@ -1,0 +1,11 @@
+id = "muesli"
+name = "muesli"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["muesli"]
+
+[defaults]
+note = "Local dictation and meeting transcription"

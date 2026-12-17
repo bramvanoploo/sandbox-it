@@ -1,0 +1,8 @@
+id = "org-blackfennec-app"
+name = "Black Fennec"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.blackfennec.app"]

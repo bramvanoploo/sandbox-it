@@ -1,0 +1,8 @@
+id = "name-that-hash"
+name = "name-that-hash"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["name-that-hash"]

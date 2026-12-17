@@ -1,0 +1,8 @@
+id = "org-fcitx-fcitx5-addon-mcfoxim"
+name = "McFoxIM"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.fcitx.Fcitx5.Addon.McFoxIM"]

@@ -1,0 +1,11 @@
+id = "go-shiori"
+name = "go-shiori"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["go-shiori"]
+
+[defaults]
+note = "Self-hosted bookmark server with local web UI."

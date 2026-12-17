@@ -1,0 +1,11 @@
+id = "fuego"
+name = "fuego"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fuego"]
+
+[defaults]
+note = "C++ libraries for the game of Go"

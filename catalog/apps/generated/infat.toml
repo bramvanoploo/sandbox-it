@@ -1,0 +1,11 @@
+id = "infat"
+name = "infat"
+category = "desktop-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["infat"]
+
+[defaults]
+note = "Sets default handlers for file types and URL schemes on macOS"

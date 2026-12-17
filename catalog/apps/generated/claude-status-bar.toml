@@ -1,0 +1,8 @@
+id = "claude-status-bar"
+name = "claude-status-bar"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["claude-status-bar"]

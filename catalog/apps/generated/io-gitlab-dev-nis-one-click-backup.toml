@@ -1,0 +1,12 @@
+id = "io-gitlab-dev-nis-one-click-backup"
+name = "NIS One-Click-Backup"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gitlab.dev_nis.one-click-backup"]
+
+[defaults]
+extra_allow_write = ["/mnt", "/media", "/run/media"]
+note = "Needs write access to external backup destination"

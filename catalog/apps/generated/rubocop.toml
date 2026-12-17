@@ -1,0 +1,11 @@
+id = "rubocop"
+name = "rubocop"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rubocop"]
+
+[defaults]
+note = "Ruby linter/formatter"

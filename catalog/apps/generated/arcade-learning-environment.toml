@@ -1,0 +1,11 @@
+id = "arcade-learning-environment"
+name = "arcade-learning-environment"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["arcade-learning-environment"]
+
+[defaults]
+note = "RL/AI research environment library"

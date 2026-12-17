@@ -1,0 +1,8 @@
+id = "io-github-wesenseged-amharic-bible"
+name = "Amharic Bible"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.wesenseged.Amharic-bible"]

@@ -1,0 +1,11 @@
+id = "games-zetsubou-maxmassacre"
+name = "Max Massacre"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["games.zetsubou.MaxMassacre"]
+
+[defaults]
+note = "Visual novel; no dedicated game category."

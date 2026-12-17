@@ -1,0 +1,8 @@
+id = "font-coda"
+name = "font-coda"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-coda"]

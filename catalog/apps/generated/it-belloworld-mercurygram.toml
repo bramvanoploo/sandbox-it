@@ -1,0 +1,8 @@
+id = "it-belloworld-mercurygram"
+name = "Mercurygram"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["it.belloworld.mercurygram"]

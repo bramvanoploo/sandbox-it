@@ -1,0 +1,11 @@
+id = "io-github-diegoivan-pdf-metadata-editor"
+name = "Paper Clip"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.diegoivan.pdf_metadata_editor"]
+
+[defaults]
+note = "Edits PDF metadata"

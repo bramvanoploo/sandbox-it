@@ -1,0 +1,8 @@
+id = "google-japanese-ime"
+name = "google-japanese-ime"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["google-japanese-ime"]

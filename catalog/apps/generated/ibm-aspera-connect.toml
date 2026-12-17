@@ -1,0 +1,8 @@
+id = "ibm-aspera-connect"
+name = "ibm-aspera-connect"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ibm-aspera-connect"]

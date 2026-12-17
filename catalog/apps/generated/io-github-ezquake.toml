@@ -1,0 +1,11 @@
+id = "io-github-ezquake"
+name = "ezQuake"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.ezQuake"]
+
+[defaults]
+note = "QuakeWorld game client; needs outbound game server connections"

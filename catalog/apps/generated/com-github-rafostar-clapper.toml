@@ -1,0 +1,11 @@
+id = "com-github-rafostar-clapper"
+name = "Clapper"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.rafostar.Clapper"]
+
+[defaults]
+note = "GTK video player, not an editor"

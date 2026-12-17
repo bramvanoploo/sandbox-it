@@ -1,0 +1,8 @@
+id = "organize-tool"
+name = "organize-tool"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["organize-tool"]

@@ -1,0 +1,11 @@
+id = "libff"
+name = "libff"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libff"]
+
+[defaults]
+note = "C++ finite fields / elliptic curve library."

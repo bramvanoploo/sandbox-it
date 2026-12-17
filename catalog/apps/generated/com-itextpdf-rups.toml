@@ -1,0 +1,11 @@
+id = "com-itextpdf-rups"
+name = "iText RUPS"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.itextpdf.RUPS"]
+
+[defaults]
+note = "Swing GUI viewer for PDF internal structure"

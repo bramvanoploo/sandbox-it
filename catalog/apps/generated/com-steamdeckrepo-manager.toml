@@ -1,0 +1,8 @@
+id = "com-steamdeckrepo-manager"
+name = "Steam Deck Repo Manager"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.steamdeckrepo.manager"]

@@ -1,0 +1,11 @@
+id = "container-use"
+name = "container-use"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["container-use"]
+
+[defaults]
+note = "Manages containerized dev environments for coding agents"

@@ -1,0 +1,11 @@
+id = "dev-pulsar-edit-pulsar"
+name = "Pulsar"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.pulsar_edit.Pulsar"]
+
+[defaults]
+note = "Atom-fork text editor"

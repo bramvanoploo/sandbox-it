@@ -1,0 +1,8 @@
+id = "io-poez-poezio"
+name = "Poezio"
+category = "productivity-chat"
+app_type = "tui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.poez.Poezio"]

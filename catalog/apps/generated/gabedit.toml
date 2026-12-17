@@ -1,0 +1,11 @@
+id = "gabedit"
+name = "gabedit"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gabedit"]
+
+[defaults]
+note = "GUI front-end for quantum chemistry packages"

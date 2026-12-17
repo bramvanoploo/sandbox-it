@@ -1,0 +1,8 @@
+id = "stanford-ner"
+name = "stanford-ner"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["stanford-ner"]

@@ -1,0 +1,11 @@
+id = "tnftpd"
+name = "tnftpd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tnftpd"]
+
+[defaults]
+note = "FTP daemon; needs write access to served directories"

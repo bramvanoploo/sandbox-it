@@ -1,0 +1,11 @@
+id = "porter"
+name = "porter"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["porter"]
+
+[defaults]
+note = "Packaging/installer CLI tool"

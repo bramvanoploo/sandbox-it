@@ -1,0 +1,11 @@
+id = "br-gov-fazenda-receita-irpf"
+name = "irpf"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["br.gov.fazenda.receita.irpf"]
+
+[defaults]
+note = "Brazilian IRPF tax filing tool; no upstream summary"

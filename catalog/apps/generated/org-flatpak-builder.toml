@@ -1,0 +1,11 @@
+id = "org-flatpak-builder"
+name = "Flatpak Builder Flatpak"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.flatpak.Builder"]
+
+[defaults]
+note = "Builds flatpak bundles from manifests via CLI."

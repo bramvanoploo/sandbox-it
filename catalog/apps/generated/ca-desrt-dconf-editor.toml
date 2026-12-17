@@ -1,0 +1,11 @@
+id = "ca-desrt-dconf-editor"
+name = "Dconf Editor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ca.desrt.dconf-editor"]
+
+[defaults]
+note = "Edits dconf/GSettings database"

@@ -1,0 +1,11 @@
+id = "font-junge"
+name = "font-junge"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-junge"]
+
+[defaults]
+note = "Font cask; installs font files to ~/Library/Fonts"

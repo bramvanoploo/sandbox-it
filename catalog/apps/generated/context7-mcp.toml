@@ -1,0 +1,11 @@
+id = "context7-mcp"
+name = "context7-mcp"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["context7-mcp"]
+
+[defaults]
+note = "MCP server exposing version-accurate library docs to LLM code editors."

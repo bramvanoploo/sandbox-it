@@ -1,0 +1,11 @@
+id = "gokey"
+name = "gokey"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gokey"]
+
+[defaults]
+note = "Vaultless password manager; stores encrypted files in a chosen directory."

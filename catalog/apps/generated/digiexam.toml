@@ -1,0 +1,11 @@
+id = "digiexam"
+name = "digiexam"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["digiexam"]
+
+[defaults]
+note = "Exam lockdown client; may require elevated privileges and full-screen control."

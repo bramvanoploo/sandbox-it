@@ -1,0 +1,11 @@
+id = "org-openjkdf2-openjkdf2"
+name = "OpenJKDF2"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.openjkdf2.OpenJKDF2"]
+
+[defaults]
+note = "Game engine reimplementation; requires original game assets"

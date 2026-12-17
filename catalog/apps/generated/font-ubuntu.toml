@@ -1,0 +1,11 @@
+id = "font-ubuntu"
+name = "font-ubuntu"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-ubuntu"]
+
+[defaults]
+note = "Font files only; no executable"

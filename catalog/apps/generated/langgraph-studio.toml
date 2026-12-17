@@ -1,0 +1,11 @@
+id = "langgraph-studio"
+name = "langgraph-studio"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["langgraph-studio"]
+
+[defaults]
+note = "Local LangGraph prototyping/debugging UI"

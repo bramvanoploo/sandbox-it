@@ -1,0 +1,8 @@
+id = "dockviz"
+name = "dockviz"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["dockviz"]

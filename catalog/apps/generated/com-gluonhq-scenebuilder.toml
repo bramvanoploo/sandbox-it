@@ -1,0 +1,11 @@
+id = "com-gluonhq-scenebuilder"
+name = "Gluon Scene Builder"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.gluonhq.SceneBuilder"]
+
+[defaults]
+note = "JavaFX FXML UI designer"

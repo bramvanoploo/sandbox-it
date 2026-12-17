@@ -1,0 +1,11 @@
+id = "gpt4all"
+name = "gpt4all"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gpt4all"]
+
+[defaults]
+extra_allow_write = ["~/.cache/gpt4all"]

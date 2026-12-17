@@ -1,0 +1,11 @@
+id = "qbe"
+name = "qbe"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qbe"]
+
+[defaults]
+note = "Compiler backend invoked from command line"

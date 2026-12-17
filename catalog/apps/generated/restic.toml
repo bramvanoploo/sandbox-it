@@ -1,0 +1,8 @@
+id = "restic"
+name = "restic"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["restic"]

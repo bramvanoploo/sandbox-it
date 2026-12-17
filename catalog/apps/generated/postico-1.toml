@@ -1,0 +1,11 @@
+id = "postico-1"
+name = "postico@1"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["postico@1"]
+
+[defaults]
+note = "Versioned Postico client"

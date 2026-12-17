@@ -1,0 +1,11 @@
+id = "font-hannari"
+name = "font-hannari"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-hannari"]
+
+[defaults]
+note = "Font package; no runtime interface."

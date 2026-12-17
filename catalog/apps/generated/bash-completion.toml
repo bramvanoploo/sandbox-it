@@ -1,0 +1,8 @@
+id = "bash-completion"
+name = "bash-completion"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bash-completion"]

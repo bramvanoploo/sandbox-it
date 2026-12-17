@@ -1,0 +1,11 @@
+id = "font-iosevka-ss11"
+name = "font-iosevka-ss11"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-iosevka-ss11"]
+
+[defaults]
+note = "Monospaced coding font (X Window letterforms); no runtime needs."

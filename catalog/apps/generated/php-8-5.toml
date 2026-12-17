@@ -1,0 +1,11 @@
+id = "php-8-5"
+name = "php@8.5"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["php@8.5"]
+
+[defaults]
+note = "PHP 8.5 interpreter and CLI runtime"

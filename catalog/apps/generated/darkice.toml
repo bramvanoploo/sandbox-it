@@ -1,0 +1,11 @@
+id = "darkice"
+name = "darkice"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["darkice"]
+
+[defaults]
+note = "Streams audio to Icecast/Shoutcast; needs network egress."

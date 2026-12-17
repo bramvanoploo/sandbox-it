@@ -1,0 +1,11 @@
+id = "clock-signal"
+name = "clock-signal"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["clock-signal"]
+
+[defaults]
+note = "Retro platform emulator; may need JIT/exec memory."

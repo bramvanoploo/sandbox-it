@@ -1,0 +1,11 @@
+id = "org-mavlink-qgroundcontrol"
+name = "QGroundControl"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.mavlink.qgroundcontrol"]
+
+[defaults]
+note = "Talks to autopilot over UDP/TCP/serial."

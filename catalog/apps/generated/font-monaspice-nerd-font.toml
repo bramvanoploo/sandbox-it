@@ -1,0 +1,11 @@
+id = "font-monaspice-nerd-font"
+name = "font-monaspice-nerd-font"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-monaspice-nerd-font"]
+
+[defaults]
+note = "Font cask: Nerd Fonts-patched Monaspace; font files only, no executable or GUI."

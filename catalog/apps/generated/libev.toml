@@ -1,0 +1,8 @@
+id = "libev"
+name = "libev"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libev"]

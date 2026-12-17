@@ -1,0 +1,11 @@
+id = "openssh-sk-provider"
+name = "openssh-sk-provider"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openssh-sk-provider"]
+
+[defaults]
+note = "FIDO2 security key provider helper for OpenSSH"

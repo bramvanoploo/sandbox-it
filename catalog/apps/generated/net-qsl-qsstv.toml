@@ -1,0 +1,11 @@
+id = "net-qsl-qsstv"
+name = "QSSTV"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.qsl.QSSTV"]
+
+[defaults]
+note = "SSTV/HAMDRM radio mode transceiver"

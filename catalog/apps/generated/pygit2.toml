@@ -1,0 +1,11 @@
+id = "pygit2"
+name = "pygit2"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pygit2"]
+
+[defaults]
+note = "Python bindings library for libgit2; no standalone GUI"

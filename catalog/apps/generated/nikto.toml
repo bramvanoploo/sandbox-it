@@ -1,0 +1,11 @@
+id = "nikto"
+name = "nikto"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nikto"]
+
+[defaults]
+note = "Scans remote web servers; only target hosts you are authorized to test."

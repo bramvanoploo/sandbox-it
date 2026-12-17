@@ -1,0 +1,11 @@
+id = "font-nata-sans"
+name = "font-nata-sans"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-nata-sans"]
+
+[defaults]
+note = "Font cask; installs Nata Sans typeface files"

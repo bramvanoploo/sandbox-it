@@ -1,0 +1,8 @@
+id = "fabric-ai"
+name = "fabric-ai"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fabric-ai"]

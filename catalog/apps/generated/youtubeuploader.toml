@@ -1,0 +1,11 @@
+id = "youtubeuploader"
+name = "youtubeuploader"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["youtubeuploader"]
+
+[defaults]
+extra_allowed_domains = ["youtube.com", "googleapis.com"]

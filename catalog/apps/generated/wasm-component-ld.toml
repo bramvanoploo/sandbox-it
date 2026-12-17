@@ -1,0 +1,11 @@
+id = "wasm-component-ld"
+name = "wasm-component-ld"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wasm-component-ld"]
+
+[defaults]
+note = "Links Wasm modules into components"

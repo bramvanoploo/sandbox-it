@@ -1,0 +1,11 @@
+id = "pegtl"
+name = "pegtl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pegtl"]
+
+[defaults]
+note = "Header-only C++ PEG library; no standalone binary"

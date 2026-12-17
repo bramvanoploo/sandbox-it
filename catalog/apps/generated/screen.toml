@@ -1,0 +1,8 @@
+id = "screen"
+name = "screen"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["screen"]

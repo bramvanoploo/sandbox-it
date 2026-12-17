@@ -1,0 +1,11 @@
+id = "catlight"
+name = "catlight"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["catlight"]
+
+[defaults]
+note = "Developer action center"

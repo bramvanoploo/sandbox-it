@@ -1,0 +1,11 @@
+id = "libtecla"
+name = "libtecla"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libtecla"]
+
+[defaults]
+note = "Line-editing library for CLI programs"

@@ -1,0 +1,11 @@
+id = "fsevent-watch"
+name = "fsevent_watch"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fsevent_watch"]
+
+[defaults]
+note = "macOS-only FSEvents client"

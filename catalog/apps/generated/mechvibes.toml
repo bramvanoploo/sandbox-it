@@ -1,0 +1,8 @@
+id = "mechvibes"
+name = "mechvibes"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mechvibes"]

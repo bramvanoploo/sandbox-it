@@ -1,0 +1,11 @@
+id = "aravis"
+name = "aravis"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aravis"]
+
+[defaults]
+note = "GenICam camera vision library plus viewer tools"

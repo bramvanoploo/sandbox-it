@@ -1,0 +1,12 @@
+id = "io-github-tdesktop-x64-tdesktop"
+name = "TDesktop"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.tdesktop_x64.TDesktop"]
+
+[defaults]
+extra_allowed_domains = ["telegram.org", "t.me"]
+note = "Telegram desktop client; needs Telegram server access."

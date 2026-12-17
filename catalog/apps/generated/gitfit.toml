@@ -1,0 +1,11 @@
+id = "gitfit"
+name = "gitfit"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gitfit"]
+
+[defaults]
+note = "Menu-bar micro-workout timer app"

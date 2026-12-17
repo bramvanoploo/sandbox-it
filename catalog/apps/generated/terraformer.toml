@@ -1,0 +1,11 @@
+id = "terraformer"
+name = "terraformer"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["terraformer"]
+
+[defaults]
+note = "Imports live infrastructure; requires cloud provider credentials."

@@ -1,0 +1,11 @@
+id = "localtunnel"
+name = "localtunnel"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["localtunnel"]
+
+[defaults]
+note = "Exposes local ports via public tunnel; needs outbound network."

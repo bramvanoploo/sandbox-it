@@ -1,0 +1,8 @@
+id = "com-transmissionbt-transmission-qt"
+name = "Transmission (Qt)"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.transmissionbt.Transmission-qt"]

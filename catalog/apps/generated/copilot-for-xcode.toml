@@ -1,0 +1,8 @@
+id = "copilot-for-xcode"
+name = "copilot-for-xcode"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["copilot-for-xcode"]

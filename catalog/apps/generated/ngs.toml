@@ -1,0 +1,11 @@
+id = "ngs"
+name = "ngs"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ngs"]
+
+[defaults]
+note = "Ops scripting language with interactive shell"

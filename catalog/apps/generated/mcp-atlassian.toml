@@ -1,0 +1,12 @@
+id = "mcp-atlassian"
+name = "mcp-atlassian"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mcp-atlassian"]
+
+[defaults]
+note = "MCP server; requires Atlassian API credentials"
+extra_allowed_domains = ["api.atlassian.com"]

@@ -1,0 +1,11 @@
+id = "termbg"
+name = "termbg"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["termbg"]
+
+[defaults]
+note = "Library crate, no standalone executable"

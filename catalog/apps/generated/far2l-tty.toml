@@ -1,0 +1,11 @@
+id = "far2l-tty"
+name = "far2l-tty"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["far2l-tty"]
+
+[defaults]
+note = "Terminal file manager (FAR Manager port)"

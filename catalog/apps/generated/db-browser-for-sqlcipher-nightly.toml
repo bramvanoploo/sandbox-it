@@ -1,0 +1,8 @@
+id = "db-browser-for-sqlcipher-nightly"
+name = "db-browser-for-sqlcipher@nightly"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["db-browser-for-sqlcipher@nightly"]

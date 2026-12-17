@@ -1,0 +1,11 @@
+id = "ggml"
+name = "ggml"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ggml"]
+
+[defaults]
+note = "ML tensor library; no standalone GUI/CLI app"

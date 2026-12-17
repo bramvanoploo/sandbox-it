@@ -1,0 +1,12 @@
+id = "org-spyder-ide-spyder"
+name = "Spyder"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.spyder_ide.spyder"]
+
+[defaults]
+working_dir = "/app"
+note = "Python IDE; needs write access to project dirs"

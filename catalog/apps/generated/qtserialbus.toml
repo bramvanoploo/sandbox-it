@@ -1,0 +1,11 @@
+id = "qtserialbus"
+name = "qtserialbus"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qtserialbus"]
+
+[defaults]
+note = "Qt serial bus library"

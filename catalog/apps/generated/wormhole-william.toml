@@ -1,0 +1,11 @@
+id = "wormhole-william"
+name = "wormhole-william"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wormhole-william"]
+
+[defaults]
+note = "Encrypted P2P file transfer; needs outbound network."

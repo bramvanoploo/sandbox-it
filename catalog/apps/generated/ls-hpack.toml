@@ -1,0 +1,8 @@
+id = "ls-hpack"
+name = "ls-hpack"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ls-hpack"]

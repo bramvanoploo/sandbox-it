@@ -1,0 +1,11 @@
+id = "com-vesc-project-vesctool"
+name = "VescTool"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.vesc_project.VescTool"]
+
+[defaults]
+note = "Motor controller config tool; may need serial/USB access"

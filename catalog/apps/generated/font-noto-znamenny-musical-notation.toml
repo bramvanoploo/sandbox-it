@@ -1,0 +1,12 @@
+id = "font-noto-znamenny-musical-notation"
+name = "font-noto-znamenny-musical-notation"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-znamenny-musical-notation"]
+
+[defaults]
+extra_allow_write = ["/Library/Fonts", "~/Library/Fonts"]
+note = "Font package; no executable, installs font files only."

@@ -1,0 +1,11 @@
+id = "font-bacasime-antique"
+name = "font-bacasime-antique"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-bacasime-antique"]
+
+[defaults]
+note = "Font files only; no executable"

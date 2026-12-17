@@ -1,0 +1,11 @@
+id = "locust"
+name = "locust"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["locust"]
+
+[defaults]
+note = "Load-testing tool; headless mode plus optional web UI on port 8089."

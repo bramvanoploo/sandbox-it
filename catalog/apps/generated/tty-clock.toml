@@ -1,0 +1,11 @@
+id = "tty-clock"
+name = "tty-clock"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["tty-clock"]
+
+[defaults]
+note = "Terminal clock; requires a TTY."

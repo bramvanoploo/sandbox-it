@@ -1,0 +1,11 @@
+id = "libxext"
+name = "libxext"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxext"]
+
+[defaults]
+note = "X11 extension library; no standalone executable"

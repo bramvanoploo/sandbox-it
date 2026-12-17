@@ -1,0 +1,12 @@
+id = "smap"
+name = "smap"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["smap"]
+
+[defaults]
+extra_allowed_domains = ["api.shodan.io"]
+note = "Requires SHODAN_API_KEY"

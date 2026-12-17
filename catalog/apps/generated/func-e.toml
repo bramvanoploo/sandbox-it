@@ -1,0 +1,11 @@
+id = "func-e"
+name = "func-e"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["func-e"]
+
+[defaults]
+note = "Downloads/manages Envoy proxy binaries; CLI wrapper"

@@ -1,0 +1,11 @@
+id = "transmission"
+name = "transmission"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["transmission"]
+
+[defaults]
+note = "BitTorrent client; needs download dir write and peer network access"

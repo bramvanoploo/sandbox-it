@@ -1,0 +1,11 @@
+id = "kondo"
+name = "kondo"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kondo"]
+
+[defaults]
+note = "Deletes build/cache artifacts; restrict to project directories."

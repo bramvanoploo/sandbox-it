@@ -1,0 +1,11 @@
+id = "typewritten"
+name = "typewritten"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["typewritten"]
+
+[defaults]
+note = "zsh prompt theme, loaded from shell config."

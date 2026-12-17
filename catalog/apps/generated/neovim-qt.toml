@@ -1,0 +1,11 @@
+id = "neovim-qt"
+name = "neovim-qt"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["neovim-qt"]
+
+[defaults]
+note = "Qt GUI frontend; expects neovim on PATH"

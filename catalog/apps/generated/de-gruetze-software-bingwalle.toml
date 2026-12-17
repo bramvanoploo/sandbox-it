@@ -1,0 +1,12 @@
+id = "de-gruetze-software-bingwalle"
+name = "BingWallE"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.gruetze_software.BingWallE"]
+
+[defaults]
+extra_allowed_domains = ["www.bing.com", "bing.com"]
+note = "Downloads Bing/Spotlight wallpaper images."

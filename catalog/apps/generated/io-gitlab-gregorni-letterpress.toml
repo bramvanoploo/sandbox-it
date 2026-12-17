@@ -1,0 +1,11 @@
+id = "io-gitlab-gregorni-letterpress"
+name = "Letterpress"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gitlab.gregorni.Letterpress"]
+
+[defaults]
+note = "ASCII art generator"

@@ -1,0 +1,11 @@
+id = "org-kde-arianna"
+name = "Arianna"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.arianna"]
+
+[defaults]
+note = "Ebook reader"

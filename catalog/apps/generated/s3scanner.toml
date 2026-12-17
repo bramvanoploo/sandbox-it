@@ -1,0 +1,8 @@
+id = "s3scanner"
+name = "s3scanner"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["s3scanner"]

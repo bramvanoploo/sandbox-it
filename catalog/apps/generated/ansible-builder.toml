@@ -1,0 +1,11 @@
+id = "ansible-builder"
+name = "ansible-builder"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ansible-builder"]
+
+[defaults]
+extra_allowed_domains = ["registry.npmjs.org", "pypi.org"]

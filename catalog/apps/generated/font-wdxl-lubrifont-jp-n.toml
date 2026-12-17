@@ -1,0 +1,11 @@
+id = "font-wdxl-lubrifont-jp-n"
+name = "font-wdxl-lubrifont-jp-n"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-wdxl-lubrifont-jp-n"]
+
+[defaults]
+note = "Font cask: installs typeface files"

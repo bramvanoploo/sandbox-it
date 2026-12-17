@@ -1,0 +1,11 @@
+id = "urdfdom"
+name = "urdfdom"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["urdfdom"]
+
+[defaults]
+note = "C++ library, no runnable binary"

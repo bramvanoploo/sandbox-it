@@ -1,0 +1,11 @@
+id = "font-lxgw-wenkai-gb"
+name = "font-lxgw-wenkai-gb"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-lxgw-wenkai-gb"]
+
+[defaults]
+note = "Font cask: WenKai with mainland glyph forms"

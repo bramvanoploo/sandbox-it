@@ -1,0 +1,11 @@
+id = "blink1"
+name = "blink1"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["blink1"]
+
+[defaults]
+note = "Controls USB blink(1) light; needs device access"

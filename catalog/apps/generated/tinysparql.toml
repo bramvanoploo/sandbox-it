@@ -1,0 +1,8 @@
+id = "tinysparql"
+name = "tinysparql"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tinysparql"]

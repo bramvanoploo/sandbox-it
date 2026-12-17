@@ -1,0 +1,11 @@
+id = "font-young-serif"
+name = "font-young-serif"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-young-serif"]
+
+[defaults]
+note = "Font package; no executable"

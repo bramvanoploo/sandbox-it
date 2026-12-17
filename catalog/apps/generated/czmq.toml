@@ -1,0 +1,11 @@
+id = "czmq"
+name = "czmq"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["czmq"]
+
+[defaults]
+note = "Library/binding package; no standalone entrypoint"

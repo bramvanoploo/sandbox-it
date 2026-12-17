@@ -1,0 +1,11 @@
+id = "libxv"
+name = "libxv"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxv"]
+
+[defaults]
+note = "X.Org X Video extension library"

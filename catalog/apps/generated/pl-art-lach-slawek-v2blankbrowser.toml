@@ -1,0 +1,8 @@
+id = "pl-art-lach-slawek-v2blankbrowser"
+name = "V2BlankBrowser"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["pl.art.lach.slawek.V2BlankBrowser"]

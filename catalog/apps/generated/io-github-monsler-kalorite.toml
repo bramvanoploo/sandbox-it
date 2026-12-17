@@ -1,0 +1,11 @@
+id = "io-github-monsler-kalorite"
+name = "Kalorite"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.monsler.Kalorite"]
+
+[defaults]
+note = "Lightweight local audio player."

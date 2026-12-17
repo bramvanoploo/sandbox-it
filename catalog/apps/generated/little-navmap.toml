@@ -1,0 +1,11 @@
+id = "little-navmap"
+name = "little-navmap"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["little-navmap"]
+
+[defaults]
+note = "Flight planning and airport info"

@@ -1,0 +1,8 @@
+id = "com-axantum-xecrets-ez"
+name = "Xecrets Ez"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.axantum.xecrets.ez"]

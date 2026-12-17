@@ -1,0 +1,8 @@
+id = "net-mullvad-mullvadbrowser"
+name = "Mullvad Browser"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.mullvad.MullvadBrowser"]

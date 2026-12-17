@@ -1,0 +1,8 @@
+id = "terax"
+name = "terax"
+category = "ai-agent"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["terax"]

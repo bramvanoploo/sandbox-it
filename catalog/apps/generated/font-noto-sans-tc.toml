@@ -1,0 +1,11 @@
+id = "font-noto-sans-tc"
+name = "font-noto-sans-tc"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-tc"]
+
+[defaults]
+note = "Font package; no executable to sandbox"

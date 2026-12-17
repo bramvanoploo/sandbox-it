@@ -1,0 +1,11 @@
+id = "font-warnes"
+name = "font-warnes"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-warnes"]
+
+[defaults]
+note = "Font cask: installs typeface files"

@@ -1,0 +1,11 @@
+id = "microsoft-remote-help"
+name = "microsoft-remote-help"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["microsoft-remote-help"]
+
+[defaults]
+note = "Remote screen-sharing/assistance tool; needs screen capture and network access"

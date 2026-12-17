@@ -1,0 +1,11 @@
+id = "chawan"
+name = "chawan"
+category = "web-browser"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["chawan"]
+
+[defaults]
+note = "TUI browser with JS/CSS support"

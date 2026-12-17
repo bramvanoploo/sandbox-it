@@ -1,0 +1,11 @@
+id = "mlx"
+name = "mlx"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mlx"]
+
+[defaults]
+note = "Apple silicon ML array framework; library plus CLI utilities."

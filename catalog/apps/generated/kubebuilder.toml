@@ -1,0 +1,11 @@
+id = "kubebuilder"
+name = "kubebuilder"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kubebuilder"]
+
+[defaults]
+note = "SDK/CLI for building Kubernetes APIs with CRDs."

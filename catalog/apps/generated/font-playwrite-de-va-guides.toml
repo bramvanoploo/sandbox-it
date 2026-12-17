@@ -1,0 +1,8 @@
+id = "font-playwrite-de-va-guides"
+name = "font-playwrite-de-va-guides"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-de-va-guides"]

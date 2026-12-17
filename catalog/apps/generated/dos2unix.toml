@@ -1,0 +1,8 @@
+id = "dos2unix"
+name = "dos2unix"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dos2unix"]

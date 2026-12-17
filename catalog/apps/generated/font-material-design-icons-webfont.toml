@@ -1,0 +1,12 @@
+id = "font-material-design-icons-webfont"
+name = "font-material-design-icons-webfont"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-material-design-icons-webfont"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Icon webfont cask; installs font files only, no executable."

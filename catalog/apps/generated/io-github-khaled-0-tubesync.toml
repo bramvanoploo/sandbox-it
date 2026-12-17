@@ -1,0 +1,12 @@
+id = "io-github-khaled-0-tubesync"
+name = "Syncara"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.khaled_0.TubeSync"]
+
+[defaults]
+note = "Runs as sync service with web UI"
+extra_allowed_domains = ["youtube.com", "yt-dlp.github.io"]

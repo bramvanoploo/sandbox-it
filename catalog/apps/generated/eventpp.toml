@@ -1,0 +1,11 @@
+id = "eventpp"
+name = "eventpp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["eventpp"]
+
+[defaults]
+note = "Header-only C++ library; no executable to run"

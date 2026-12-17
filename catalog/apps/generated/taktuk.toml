@@ -1,0 +1,11 @@
+id = "taktuk"
+name = "taktuk"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["taktuk"]
+
+[defaults]
+note = "Fan-out command execution to remote nodes over SSH"

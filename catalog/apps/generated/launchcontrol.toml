@@ -1,0 +1,11 @@
+id = "launchcontrol"
+name = "launchcontrol"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["launchcontrol"]
+
+[defaults]
+note = "Manages launchd system and user services"

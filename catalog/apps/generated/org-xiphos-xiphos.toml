@@ -1,0 +1,8 @@
+id = "org-xiphos-xiphos"
+name = "Xiphos"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.xiphos.Xiphos"]

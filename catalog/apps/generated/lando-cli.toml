@@ -1,0 +1,11 @@
+id = "lando-cli"
+name = "lando-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lando-cli"]
+
+[defaults]
+note = "Dev environment launcher; requires Docker socket"

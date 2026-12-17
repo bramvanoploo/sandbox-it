@@ -1,0 +1,11 @@
+id = "tomlplusplus"
+name = "tomlplusplus"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tomlplusplus"]
+
+[defaults]
+note = "Header-only C++ TOML library; no interactive binary."

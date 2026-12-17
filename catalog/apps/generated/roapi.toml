@@ -1,0 +1,11 @@
+id = "roapi"
+name = "roapi"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["roapi"]
+
+[defaults]
+note = "Serves REST APIs from static datasets over HTTP"

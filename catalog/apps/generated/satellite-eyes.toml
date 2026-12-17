@@ -1,0 +1,11 @@
+id = "satellite-eyes"
+name = "satellite-eyes"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["satellite-eyes"]
+
+[defaults]
+extra_allow_write = ["~/Pictures"]

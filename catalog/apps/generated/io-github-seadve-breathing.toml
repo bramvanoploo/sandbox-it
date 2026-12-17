@@ -1,0 +1,11 @@
+id = "io-github-seadve-breathing"
+name = "Breathing"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.seadve.Breathing"]
+
+[defaults]
+note = "Meditation/breathing timer app"

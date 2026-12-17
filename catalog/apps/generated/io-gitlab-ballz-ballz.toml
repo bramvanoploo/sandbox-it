@@ -1,0 +1,8 @@
+id = "io-gitlab-ballz-ballz"
+name = "B.A.L.L.Z."
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gitlab.ballz.Ballz"]

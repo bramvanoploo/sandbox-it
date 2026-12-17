@@ -1,0 +1,11 @@
+id = "fheroes2"
+name = "fheroes2"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["fheroes2"]
+
+[defaults]
+note = "Game engine recreation; requires original game assets"

@@ -1,0 +1,11 @@
+id = "docbook"
+name = "docbook"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["docbook"]
+
+[defaults]
+note = "DocBook DTD/schema package, no interactive UI"

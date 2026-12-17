@@ -1,0 +1,8 @@
+id = "safe-exam-browser"
+name = "safe-exam-browser"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["safe-exam-browser"]

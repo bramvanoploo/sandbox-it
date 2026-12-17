@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-breeze-dark"
+name = "Breeze-Dark"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Breeze-Dark"]
+
+[defaults]
+note = "GTK theme package; no executable app, appearance files only."

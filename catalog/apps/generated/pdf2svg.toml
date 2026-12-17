@@ -1,0 +1,8 @@
+id = "pdf2svg"
+name = "pdf2svg"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pdf2svg"]

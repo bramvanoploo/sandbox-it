@@ -1,0 +1,11 @@
+id = "glasskube"
+name = "glasskube"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["glasskube"]
+
+[defaults]
+note = "Kubernetes package manager"

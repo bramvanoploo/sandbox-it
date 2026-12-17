@@ -1,0 +1,12 @@
+id = "font-montserrat-subrayada"
+name = "font-montserrat-subrayada"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-montserrat-subrayada"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs typeface files only."

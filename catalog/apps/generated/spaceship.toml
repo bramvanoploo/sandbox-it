@@ -1,0 +1,11 @@
+id = "spaceship"
+name = "spaceship"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["spaceship"]
+
+[defaults]
+note = "Zsh prompt theme; requires zsh shell integration."

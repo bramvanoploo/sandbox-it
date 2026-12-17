@@ -1,0 +1,11 @@
+id = "tenable-nessus-agent"
+name = "tenable-nessus-agent"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tenable-nessus-agent"]
+
+[defaults]
+note = "Runs as a system service reporting to Nessus manager"

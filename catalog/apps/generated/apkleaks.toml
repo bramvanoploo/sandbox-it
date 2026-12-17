@@ -1,0 +1,8 @@
+id = "apkleaks"
+name = "apkleaks"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["apkleaks"]

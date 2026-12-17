@@ -1,0 +1,8 @@
+id = "astrometry-net"
+name = "astrometry-net"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["astrometry-net"]

@@ -1,0 +1,11 @@
+id = "font-mohave"
+name = "font-mohave"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-mohave"]
+
+[defaults]
+note = "Font-only cask; no executable binary."

@@ -1,0 +1,12 @@
+id = "ruby-build"
+name = "ruby-build"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ruby-build"]
+
+[defaults]
+extra_allow_write = ["~/.rubies"]
+note = "builds Ruby versions into ~/.rubies"

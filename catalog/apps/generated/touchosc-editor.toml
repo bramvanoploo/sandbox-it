@@ -1,0 +1,8 @@
+id = "touchosc-editor"
+name = "touchosc-editor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["touchosc-editor"]

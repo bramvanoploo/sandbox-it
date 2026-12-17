@@ -1,0 +1,11 @@
+id = "ridibooks"
+name = "ridibooks"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ridibooks"]
+
+[defaults]
+note = "Ebook reader; needs network for library sync"

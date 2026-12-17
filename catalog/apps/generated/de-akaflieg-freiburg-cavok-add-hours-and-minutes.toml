@@ -1,0 +1,8 @@
+id = "de-akaflieg-freiburg-cavok-add-hours-and-minutes"
+name = "Add Times"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.akaflieg_freiburg.cavok.add_hours_and_minutes"]

@@ -1,0 +1,11 @@
+id = "dcled"
+name = "dcled"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dcled"]
+
+[defaults]
+note = "Kernel driver/daemon for USB message board hardware"

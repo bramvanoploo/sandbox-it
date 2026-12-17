@@ -1,0 +1,11 @@
+id = "zlib-rs"
+name = "zlib-rs"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zlib-rs"]
+
+[defaults]
+note = "Rust zlib implementation, C API only"

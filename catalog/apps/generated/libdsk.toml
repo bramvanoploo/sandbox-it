@@ -1,0 +1,11 @@
+id = "libdsk"
+name = "libdsk"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libdsk"]
+
+[defaults]
+note = "Disk/disc-image access library; no GUI."

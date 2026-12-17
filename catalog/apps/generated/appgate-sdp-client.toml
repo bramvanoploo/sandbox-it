@@ -1,0 +1,11 @@
+id = "appgate-sdp-client"
+name = "appgate-sdp-client"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["appgate-sdp-client"]
+
+[defaults]
+note = "Runs a persistent VPN/SDP tunnel; needs network access."

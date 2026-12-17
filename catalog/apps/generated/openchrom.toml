@@ -1,0 +1,11 @@
+id = "openchrom"
+name = "openchrom"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["openchrom"]
+
+[defaults]
+note = "Analytical chemistry data analysis"

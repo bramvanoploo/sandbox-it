@@ -1,0 +1,8 @@
+id = "flyenv"
+name = "flyenv"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["flyenv"]

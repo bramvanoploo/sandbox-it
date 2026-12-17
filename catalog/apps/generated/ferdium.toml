@@ -1,0 +1,8 @@
+id = "ferdium"
+name = "ferdium"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ferdium"]

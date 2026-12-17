@@ -1,0 +1,8 @@
+id = "org-naev-naev"
+name = "Naev"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.naev.Naev"]

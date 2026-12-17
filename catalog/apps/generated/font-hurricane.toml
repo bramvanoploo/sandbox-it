@@ -1,0 +1,11 @@
+id = "font-hurricane"
+name = "font-hurricane"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-hurricane"]
+
+[defaults]
+note = "Font files only; no executable UI"

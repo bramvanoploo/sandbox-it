@@ -1,0 +1,11 @@
+id = "se-principia-web-principia"
+name = "Principia"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["se.principia_web.principia"]
+
+[defaults]
+note = "Physics-based sandbox building game"

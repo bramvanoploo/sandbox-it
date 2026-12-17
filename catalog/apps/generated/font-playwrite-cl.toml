@@ -1,0 +1,11 @@
+id = "font-playwrite-cl"
+name = "font-playwrite-cl"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-cl"]
+
+[defaults]
+note = "Font cask: installs handwriting font files, no executable"

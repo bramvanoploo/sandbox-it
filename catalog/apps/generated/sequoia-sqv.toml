@@ -1,0 +1,8 @@
+id = "sequoia-sqv"
+name = "sequoia-sqv"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sequoia-sqv"]

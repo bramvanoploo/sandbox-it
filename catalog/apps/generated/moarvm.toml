@@ -1,0 +1,11 @@
+id = "moarvm"
+name = "moarvm"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["moarvm"]
+
+[defaults]
+note = "VM runtime for Rakudo (Perl 6)"

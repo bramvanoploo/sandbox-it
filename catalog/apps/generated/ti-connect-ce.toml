@@ -1,0 +1,11 @@
+id = "ti-connect-ce"
+name = "ti-connect-ce"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ti-connect-ce"]
+
+[defaults]
+note = "Transfers data to/from TI-84 calculators; may need USB/serial access."

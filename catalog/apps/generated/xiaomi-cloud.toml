@@ -1,0 +1,11 @@
+id = "xiaomi-cloud"
+name = "xiaomi-cloud"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["xiaomi-cloud"]
+
+[defaults]
+note = "Runs a sync agent for photos/contacts/devices"

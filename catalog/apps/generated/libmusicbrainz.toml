@@ -1,0 +1,11 @@
+id = "libmusicbrainz"
+name = "libmusicbrainz"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmusicbrainz"]
+
+[defaults]
+note = "MusicBrainz metadata client library for audio tools."

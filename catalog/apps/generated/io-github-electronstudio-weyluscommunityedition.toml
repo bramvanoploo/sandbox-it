@@ -1,0 +1,11 @@
+id = "io-github-electronstudio-weyluscommunityedition"
+name = "Weylus Community Edition"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.electronstudio.WeylusCommunityEdition"]
+
+[defaults]
+note = "Tablet as pen display/touch input"

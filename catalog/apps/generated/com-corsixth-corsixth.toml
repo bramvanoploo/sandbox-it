@@ -1,0 +1,11 @@
+id = "com-corsixth-corsixth"
+name = "CorsixTH"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.corsixth.corsixth"]
+
+[defaults]
+note = "Requires original Theme Hospital data files"

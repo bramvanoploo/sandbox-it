@@ -1,0 +1,8 @@
+id = "latex2html"
+name = "latex2html"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["latex2html"]

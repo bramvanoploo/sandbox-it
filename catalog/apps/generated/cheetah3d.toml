@@ -1,0 +1,11 @@
+id = "cheetah3d"
+name = "cheetah3d"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cheetah3d"]
+
+[defaults]
+note = "3D modelling, rendering and animation"

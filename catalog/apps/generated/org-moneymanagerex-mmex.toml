@@ -1,0 +1,8 @@
+id = "org-moneymanagerex-mmex"
+name = "MMEX Money Manager"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.moneymanagerex.MMEX"]

@@ -1,0 +1,11 @@
+id = "verovio"
+name = "verovio"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["verovio"]
+
+[defaults]
+note = "MEI music notation engraving CLI"

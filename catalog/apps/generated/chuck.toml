@@ -1,0 +1,8 @@
+id = "chuck"
+name = "chuck"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["chuck"]

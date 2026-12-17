@@ -1,0 +1,11 @@
+id = "font-sirivennela"
+name = "font-sirivennela"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-sirivennela"]
+
+[defaults]
+note = "Font cask; installs typeface files into the system font directory."

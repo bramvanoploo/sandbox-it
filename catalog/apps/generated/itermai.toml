@@ -1,0 +1,11 @@
+id = "itermai"
+name = "itermai"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["itermai"]
+
+[defaults]
+note = "iTerm2 script enabling generative AI features"

@@ -1,0 +1,11 @@
+id = "libcerf"
+name = "libcerf"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libcerf"]
+
+[defaults]
+note = "Numeric error-function library; no executable"

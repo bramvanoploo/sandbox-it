@@ -1,0 +1,8 @@
+id = "com-github-vikdevelop-photopea-app"
+name = "Photocrea"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.vikdevelop.photopea_app"]

@@ -1,0 +1,11 @@
+id = "fennel-ls"
+name = "fennel-ls"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fennel-ls"]
+
+[defaults]
+note = "LSP server for Fennel; runs over stdio."

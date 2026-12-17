@@ -1,0 +1,8 @@
+id = "scrub-utility"
+name = "scrub-utility"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["scrub-utility"]

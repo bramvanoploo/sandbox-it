@@ -1,0 +1,11 @@
+id = "deepline"
+name = "deepline"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["deepline"]
+
+[defaults]
+note = "Talks to Deepline service for enrichment"

@@ -1,0 +1,11 @@
+id = "garage"
+name = "garage"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["garage"]
+
+[defaults]
+note = "S3-compatible distributed object store daemon"

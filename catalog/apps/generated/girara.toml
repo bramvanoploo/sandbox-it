@@ -1,0 +1,11 @@
+id = "girara"
+name = "girara"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["girara"]
+
+[defaults]
+note = "Shared library for zathura"

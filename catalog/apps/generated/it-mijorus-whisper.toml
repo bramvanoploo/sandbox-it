@@ -1,0 +1,11 @@
+id = "it-mijorus-whisper"
+name = "Whisper"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["it.mijorus.whisper"]
+
+[defaults]
+note = "Microphone monitor/recorder"

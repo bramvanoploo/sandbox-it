@@ -1,0 +1,8 @@
+id = "tree-sitter-go"
+name = "tree-sitter-go"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tree-sitter-go"]

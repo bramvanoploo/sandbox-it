@@ -1,0 +1,11 @@
+id = "sdl2-ttf"
+name = "sdl2_ttf"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sdl2_ttf"]
+
+[defaults]
+note = "SDL2 TrueType font library"

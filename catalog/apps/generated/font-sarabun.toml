@@ -1,0 +1,11 @@
+id = "font-sarabun"
+name = "font-sarabun"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-sarabun"]
+
+[defaults]
+note = "Font cask: Thai/Latin typeface files"

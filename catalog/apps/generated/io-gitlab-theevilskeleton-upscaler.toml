@@ -1,0 +1,8 @@
+id = "io-gitlab-theevilskeleton-upscaler"
+name = "Upscaler"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gitlab.theevilskeleton.Upscaler"]

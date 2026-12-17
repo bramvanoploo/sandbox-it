@@ -1,0 +1,8 @@
+id = "amp"
+name = "amp"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["amp"]

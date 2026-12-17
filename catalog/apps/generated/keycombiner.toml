@@ -1,0 +1,8 @@
+id = "keycombiner"
+name = "keycombiner"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["keycombiner"]

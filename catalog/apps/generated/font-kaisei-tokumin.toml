@@ -1,0 +1,12 @@
+id = "font-kaisei-tokumin"
+name = "font-kaisei-tokumin"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-kaisei-tokumin"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts", "/Library/Fonts"]
+note = "Font files installed to user/system font directories."

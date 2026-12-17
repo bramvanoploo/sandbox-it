@@ -1,0 +1,8 @@
+id = "ats2-postiats"
+name = "ats2-postiats"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ats2-postiats"]

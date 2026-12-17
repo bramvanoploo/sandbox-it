@@ -1,0 +1,8 @@
+id = "urlscan"
+name = "urlscan"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["urlscan"]

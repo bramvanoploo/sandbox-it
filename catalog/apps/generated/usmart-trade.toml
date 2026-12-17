@@ -1,0 +1,8 @@
+id = "usmart-trade"
+name = "usmart-trade"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["usmart-trade"]

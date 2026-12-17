@@ -1,0 +1,11 @@
+id = "it-mijorus-collector"
+name = "Collector"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["it.mijorus.collector"]
+
+[defaults]
+note = "Drag-and-drop file collection helper"

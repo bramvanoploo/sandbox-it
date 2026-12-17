@@ -1,0 +1,11 @@
+id = "semeru-jdk-open-25"
+name = "semeru-jdk-open@25"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["semeru-jdk-open@25"]
+
+[defaults]
+note = "JDK 25 with OpenJ9 JVM; provides java/javac binaries"

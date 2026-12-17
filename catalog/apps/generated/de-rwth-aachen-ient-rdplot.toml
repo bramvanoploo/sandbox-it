@@ -1,0 +1,11 @@
+id = "de-rwth-aachen-ient-rdplot"
+name = "RDPlot"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.rwth_aachen.ient.RDPlot"]
+
+[defaults]
+note = "Qt plotting tool for scientific data"

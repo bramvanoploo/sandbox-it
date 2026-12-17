@@ -1,0 +1,11 @@
+id = "autorestic"
+name = "autorestic"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["autorestic"]
+
+[defaults]
+note = "restic backup wrapper; needs repo config and backend credentials"

@@ -1,0 +1,11 @@
+id = "pocl"
+name = "pocl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pocl"]
+
+[defaults]
+note = "OpenCL CPU runtime library; no GUI."

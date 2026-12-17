@@ -1,0 +1,12 @@
+id = "font-anaheim"
+name = "font-anaheim"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-anaheim"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Variable typeface installed into user font directory."

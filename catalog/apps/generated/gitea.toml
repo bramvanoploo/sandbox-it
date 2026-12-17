@@ -1,0 +1,12 @@
+id = "gitea"
+name = "gitea"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gitea"]
+
+[defaults]
+extra_allow_write = ["./data", "./log"]
+note = "Self-hosted git server; needs writable custom conf/data dirs"

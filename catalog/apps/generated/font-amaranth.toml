@@ -1,0 +1,12 @@
+id = "font-amaranth"
+name = "font-amaranth"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-amaranth"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Typeface installed into user font directory."

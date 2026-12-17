@@ -1,0 +1,11 @@
+id = "libpostal"
+name = "libpostal"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libpostal"]
+
+[defaults]
+note = "Shared library for street address parsing"

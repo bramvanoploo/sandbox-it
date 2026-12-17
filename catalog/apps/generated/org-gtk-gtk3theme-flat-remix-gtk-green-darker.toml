@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-flat-remix-gtk-green-darker"
+name = "Flat-Remix-GTK-Green-Darker"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Flat-Remix-GTK-Green-Darker"]
+
+[defaults]
+note = "GTK theme extension, not a standalone app"

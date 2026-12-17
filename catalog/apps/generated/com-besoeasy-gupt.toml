@@ -1,0 +1,11 @@
+id = "com-besoeasy-gupt"
+name = "GUPT"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.besoeasy.gupt"]
+
+[defaults]
+note = "Encrypted chat, passwords, notes and bookmarks over Nostr relays"

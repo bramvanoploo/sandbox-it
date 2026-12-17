@@ -1,0 +1,11 @@
+id = "libspiro"
+name = "libspiro"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libspiro"]
+
+[defaults]
+note = "Curve-drawing math library; no standalone GUI."

@@ -1,0 +1,11 @@
+id = "net-sourceforge-scidavis"
+name = "SciDAVis"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sourceforge.scidavis"]
+
+[defaults]
+note = "Scientific plotting/data analysis"

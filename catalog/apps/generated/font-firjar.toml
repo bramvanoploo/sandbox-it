@@ -1,0 +1,8 @@
+id = "font-firjar"
+name = "font-firjar"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-firjar"]

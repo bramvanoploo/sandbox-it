@@ -1,0 +1,11 @@
+id = "libdill"
+name = "libdill"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libdill"]
+
+[defaults]
+note = "C concurrency library; no GUI"

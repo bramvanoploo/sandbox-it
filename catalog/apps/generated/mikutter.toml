@@ -1,0 +1,8 @@
+id = "mikutter"
+name = "mikutter"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mikutter"]

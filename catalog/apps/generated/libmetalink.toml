@@ -1,0 +1,11 @@
+id = "libmetalink"
+name = "libmetalink"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmetalink"]
+
+[defaults]
+note = "Metalink XML parsing library; no standalone executable."

@@ -1,0 +1,11 @@
+id = "sdl2-compat"
+name = "sdl2-compat"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sdl2-compat"]
+
+[defaults]
+note = "SDL2 compat library, not a standalone app"

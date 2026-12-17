@@ -1,0 +1,8 @@
+id = "disk-expert"
+name = "disk-expert"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["disk-expert"]

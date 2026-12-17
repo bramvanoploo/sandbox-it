@@ -1,0 +1,11 @@
+id = "libformfactor"
+name = "libformfactor"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libformfactor"]
+
+[defaults]
+note = "C++ scattering form factor library; no executable."

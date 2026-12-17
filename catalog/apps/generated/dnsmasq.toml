@@ -1,0 +1,11 @@
+id = "dnsmasq"
+name = "dnsmasq"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dnsmasq"]
+
+[defaults]
+note = "DNS forwarder/DHCP daemon; needs write to /run and /var/lib"

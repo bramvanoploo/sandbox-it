@@ -1,0 +1,8 @@
+id = "bedtools"
+name = "bedtools"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bedtools"]

@@ -1,0 +1,11 @@
+id = "gitfinder"
+name = "gitfinder"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gitfinder"]
+
+[defaults]
+note = "Git client with Finder integration"

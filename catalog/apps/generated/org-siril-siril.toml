@@ -1,0 +1,8 @@
+id = "org-siril-siril"
+name = "Siril"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.siril.Siril"]

@@ -1,0 +1,11 @@
+id = "sophus"
+name = "sophus"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sophus"]
+
+[defaults]
+note = "C++ header-only Lie groups library, no executable"

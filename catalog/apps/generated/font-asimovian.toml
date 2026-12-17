@@ -1,0 +1,11 @@
+id = "font-asimovian"
+name = "font-asimovian"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-asimovian"]
+
+[defaults]
+note = "Font files only; no executable"

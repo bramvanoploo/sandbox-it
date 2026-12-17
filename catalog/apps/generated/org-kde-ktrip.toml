@@ -1,0 +1,11 @@
+id = "org-kde-ktrip"
+name = "KTrip"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.ktrip"]
+
+[defaults]
+note = "Public transport trip planner"

@@ -1,0 +1,11 @@
+id = "freesasa"
+name = "freesasa"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["freesasa"]
+
+[defaults]
+note = "Computes solvent accessible surface area from structure files."

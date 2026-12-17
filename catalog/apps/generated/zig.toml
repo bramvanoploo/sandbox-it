@@ -1,0 +1,12 @@
+id = "zig"
+name = "zig"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zig"]
+
+[defaults]
+note = "Zig compiler/toolchain; caches builds in ~/.cache/zig."
+extra_allow_write = ["~/.cache/zig"]

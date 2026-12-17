@@ -1,0 +1,11 @@
+id = "font-noto-sans-tai-viet"
+name = "font-noto-sans-tai-viet"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-tai-viet"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable"

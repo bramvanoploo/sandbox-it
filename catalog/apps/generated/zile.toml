@@ -1,0 +1,8 @@
+id = "zile"
+name = "zile"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["zile"]

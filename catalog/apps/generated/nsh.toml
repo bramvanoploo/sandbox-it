@@ -1,0 +1,8 @@
+id = "nsh"
+name = "nsh"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nsh"]

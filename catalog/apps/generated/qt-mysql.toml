@@ -1,0 +1,11 @@
+id = "qt-mysql"
+name = "qt-mysql"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qt-mysql"]
+
+[defaults]
+note = "Qt SQL driver plugin library, not a standalone app"

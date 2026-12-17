@@ -1,0 +1,8 @@
+id = "de-thejackimonster-elevenseconds"
+name = "11 Seconds Demo"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.thejackimonster.ElevenSeconds"]

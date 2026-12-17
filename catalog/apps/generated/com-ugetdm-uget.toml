@@ -1,0 +1,8 @@
+id = "com-ugetdm-uget"
+name = "uGet"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.ugetdm.uGet"]

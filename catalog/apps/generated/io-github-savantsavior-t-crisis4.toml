@@ -1,0 +1,11 @@
+id = "io-github-savantsavior-t-crisis4"
+name = "T-Crisis 4 110% A.I. Turbo Remix"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.savantsavior.t-crisis4"]
+
+[defaults]
+note = "Local multiplayer puzzle game; no network needed."

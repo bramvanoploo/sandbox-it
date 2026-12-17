@@ -1,0 +1,11 @@
+id = "alluxio"
+name = "alluxio"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["alluxio"]
+
+[defaults]
+note = "Distributed storage daemon; needs cache dirs and object store credentials"

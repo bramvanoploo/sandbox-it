@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-matcha-dark-pueril"
+name = "Matcha-dark-pueril GTK theme"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Matcha-dark-pueril"]
+
+[defaults]
+note = "GTK theme package only; no executable to sandbox"

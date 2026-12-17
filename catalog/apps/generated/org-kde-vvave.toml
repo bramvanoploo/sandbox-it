@@ -1,0 +1,11 @@
+id = "org-kde-vvave"
+name = "Vvave"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.vvave"]
+
+[defaults]
+note = "Music player, not an audio editor"

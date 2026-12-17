@@ -1,0 +1,11 @@
+id = "io-github-tntwise-real-video-enhancer"
+name = "REAL Video Enhancer"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.tntwise.REAL-Video-Enhancer"]
+
+[defaults]
+note = "AI video upscaling/enhancement; heavy GPU use."

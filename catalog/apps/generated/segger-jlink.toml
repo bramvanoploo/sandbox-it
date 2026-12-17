@@ -1,0 +1,11 @@
+id = "segger-jlink"
+name = "segger-jlink"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["segger-jlink"]
+
+[defaults]
+note = "J-Link probe drivers and docs"

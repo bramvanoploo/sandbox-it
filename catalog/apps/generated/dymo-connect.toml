@@ -1,0 +1,8 @@
+id = "dymo-connect"
+name = "dymo-connect"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dymo-connect"]

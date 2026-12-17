@@ -1,0 +1,11 @@
+id = "io-github-martinrotter-rssguardlite"
+name = "RSS Guard Lite"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.martinrotter.rssguardlite"]
+
+[defaults]
+note = "Feed reader without embedded browser; needs outbound network"

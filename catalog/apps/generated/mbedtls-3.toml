@@ -1,0 +1,11 @@
+id = "mbedtls-3"
+name = "mbedtls@3"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mbedtls@3"]
+
+[defaults]
+note = "Crypto/TLS library v3; build artifacts only"

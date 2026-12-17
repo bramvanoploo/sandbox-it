@@ -1,0 +1,11 @@
+id = "font-noto-sans-pau-cin-hau"
+name = "font-noto-sans-pau-cin-hau"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-pau-cin-hau"]
+
+[defaults]
+note = "Font-only cask; installs typeface files, no app binary."

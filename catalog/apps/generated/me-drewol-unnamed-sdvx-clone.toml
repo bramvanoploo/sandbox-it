@@ -1,0 +1,8 @@
+id = "me-drewol-unnamed-sdvx-clone"
+name = "Unnamed SDVX Clone"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["me.drewol.Unnamed-SDVX-Clone"]

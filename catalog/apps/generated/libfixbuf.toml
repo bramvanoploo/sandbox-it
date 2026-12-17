@@ -1,0 +1,11 @@
+id = "libfixbuf"
+name = "libfixbuf"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libfixbuf"]
+
+[defaults]
+note = "IPFIX protocol C library for flow exporters."

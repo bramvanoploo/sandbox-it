@@ -1,0 +1,11 @@
+id = "whistle"
+name = "whistle"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["whistle"]
+
+[defaults]
+note = "Local debugging proxy daemon with web UI"

@@ -1,0 +1,11 @@
+id = "shapelib"
+name = "shapelib"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["shapelib"]
+
+[defaults]
+note = "Shapefile read/write library; no GUI"

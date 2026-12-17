@@ -1,0 +1,12 @@
+id = "io-github-archisman-panigrahi-quickbib"
+name = "QuickBib"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.archisman_panigrahi.QuickBib"]
+
+[defaults]
+note = "DOI to BibTeX lookup helper"
+extra_allowed_domains = ["doi.org", "dx.doi.org", "crossref.org"]

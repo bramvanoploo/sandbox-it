@@ -1,0 +1,11 @@
+id = "spicetify-cli"
+name = "spicetify-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["spicetify-cli"]
+
+[defaults]
+extra_allow_write = ["~/.config/spicetify"]

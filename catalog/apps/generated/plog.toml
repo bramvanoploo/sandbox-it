@@ -1,0 +1,11 @@
+id = "plog"
+name = "plog"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["plog"]
+
+[defaults]
+note = "Header-only C++ logging library; no interactive app"

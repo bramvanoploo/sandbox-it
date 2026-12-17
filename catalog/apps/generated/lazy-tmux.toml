@@ -1,0 +1,8 @@
+id = "lazy-tmux"
+name = "lazy-tmux"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lazy-tmux"]

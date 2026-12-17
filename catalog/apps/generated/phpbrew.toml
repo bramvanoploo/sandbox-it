@@ -1,0 +1,12 @@
+id = "phpbrew"
+name = "phpbrew"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["phpbrew"]
+
+[defaults]
+working_dir = "~/.phpbrew"
+note = "Manages multiple PHP builds in HOME"

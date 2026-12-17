@@ -1,0 +1,8 @@
+id = "com-ghostery-browser"
+name = "browser"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.ghostery.browser"]

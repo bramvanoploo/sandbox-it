@@ -1,0 +1,8 @@
+id = "gitslave"
+name = "gitslave"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gitslave"]

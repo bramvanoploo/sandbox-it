@@ -1,0 +1,8 @@
+id = "aerc"
+name = "aerc"
+category = "productivity-chat"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["aerc"]

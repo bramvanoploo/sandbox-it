@@ -1,0 +1,11 @@
+id = "x-cmd"
+name = "x-cmd"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["x-cmd"]
+
+[defaults]
+note = "Bootstraps and runs many third-party CLI tools; needs network access."

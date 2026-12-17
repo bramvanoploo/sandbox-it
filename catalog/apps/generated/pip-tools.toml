@@ -1,0 +1,11 @@
+id = "pip-tools"
+name = "pip-tools"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pip-tools"]
+
+[defaults]
+extra_allowed_domains = ["pypi.org"]

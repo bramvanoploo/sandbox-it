@@ -1,0 +1,11 @@
+id = "com-ktechpit-formatfactory"
+name = "FormatFactory"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.ktechpit.formatfactory"]
+
+[defaults]
+note = "Batch media converter; needs read/write on media folders"

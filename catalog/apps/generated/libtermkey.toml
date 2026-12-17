@@ -1,0 +1,11 @@
+id = "libtermkey"
+name = "libtermkey"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libtermkey"]
+
+[defaults]
+note = "Terminal key-input library"

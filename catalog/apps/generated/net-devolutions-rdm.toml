@@ -1,0 +1,8 @@
+id = "net-devolutions-rdm"
+name = "Remote Desktop Manager"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.devolutions.RDM"]

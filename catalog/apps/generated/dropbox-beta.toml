@@ -1,0 +1,13 @@
+id = "dropbox-beta"
+name = "dropbox@beta"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dropbox@beta"]
+
+[defaults]
+extra_allow_write = ["~/Dropbox"]
+extra_allowed_domains = ["dropbox.com", "dl.dropbox.com", "dl-doc.dropbox.com"]
+note = "Sync client; needs Dropbox dirs and API domains."

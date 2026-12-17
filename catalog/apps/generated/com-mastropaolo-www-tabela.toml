@@ -1,0 +1,8 @@
+id = "com-mastropaolo-www-tabela"
+name = "Tabëla"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.mastropaolo.www.tabela"]

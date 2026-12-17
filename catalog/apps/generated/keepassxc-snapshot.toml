@@ -1,0 +1,8 @@
+id = "keepassxc-snapshot"
+name = "keepassxc@snapshot"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["keepassxc@snapshot"]

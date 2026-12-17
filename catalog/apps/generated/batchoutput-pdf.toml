@@ -1,0 +1,8 @@
+id = "batchoutput-pdf"
+name = "batchoutput-pdf"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["batchoutput-pdf"]

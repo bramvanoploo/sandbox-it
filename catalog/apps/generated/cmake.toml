@@ -1,0 +1,12 @@
+id = "cmake"
+name = "cmake"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cmake"]
+
+[defaults]
+working_dir = "/tmp"
+note = "Builds in-source; run from a writable build directory."

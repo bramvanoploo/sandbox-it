@@ -1,0 +1,11 @@
+id = "electronmail"
+name = "electronmail"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["electronmail"]
+
+[defaults]
+extra_allowed_domains = ["proton.me", "protonmail.com", "protonmail.ch"]

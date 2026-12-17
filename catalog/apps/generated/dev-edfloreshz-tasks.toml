@@ -1,0 +1,8 @@
+id = "dev-edfloreshz-tasks"
+name = "Tasks"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.edfloreshz.Tasks"]

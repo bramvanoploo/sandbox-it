@@ -1,0 +1,11 @@
+id = "org-freedesktop-sdk-extension-node10"
+name = "Node.js SDK extension"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.node10"]
+
+[defaults]
+note = "SDK extension providing node/npm; not a standalone app"

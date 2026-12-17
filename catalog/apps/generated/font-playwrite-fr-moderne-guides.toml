@@ -1,0 +1,11 @@
+id = "font-playwrite-fr-moderne-guides"
+name = "font-playwrite-fr-moderne-guides"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-fr-moderne-guides"]
+
+[defaults]
+note = "Font cask: French modern handwriting font with guides."

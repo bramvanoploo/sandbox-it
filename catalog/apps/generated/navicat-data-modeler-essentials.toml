@@ -1,0 +1,8 @@
+id = "navicat-data-modeler-essentials"
+name = "navicat-data-modeler-essentials"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["navicat-data-modeler-essentials"]

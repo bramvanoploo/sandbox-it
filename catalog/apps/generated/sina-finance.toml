@@ -1,0 +1,8 @@
+id = "sina-finance"
+name = "sina-finance"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sina-finance"]

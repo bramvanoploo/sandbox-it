@@ -1,0 +1,11 @@
+id = "nx"
+name = "nx"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nx"]
+
+[defaults]
+note = "Build system"

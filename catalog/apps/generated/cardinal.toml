@@ -1,0 +1,11 @@
+id = "cardinal"
+name = "cardinal"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cardinal"]
+
+[defaults]
+note = "VST plugin; host DAW required."

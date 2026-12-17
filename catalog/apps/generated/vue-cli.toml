@@ -1,0 +1,11 @@
+id = "vue-cli"
+name = "vue-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vue-cli"]
+
+[defaults]
+note = "Vue.js scaffolding/build CLI"

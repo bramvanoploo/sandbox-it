@@ -1,0 +1,11 @@
+id = "libnice-gstreamer"
+name = "libnice-gstreamer"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libnice-gstreamer"]
+
+[defaults]
+note = "GStreamer plugin for libnice, loaded by GStreamer"

@@ -1,0 +1,11 @@
+id = "nickel"
+name = "nickel"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nickel"]
+
+[defaults]
+note = "Config language with REPL and evaluator CLI"

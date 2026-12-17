@@ -1,0 +1,11 @@
+id = "hz"
+name = "hz"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hz"]
+
+[defaults]
+note = "Go HTTP framework with codegen CLI."

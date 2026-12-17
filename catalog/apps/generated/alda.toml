@@ -1,0 +1,11 @@
+id = "alda"
+name = "alda"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["alda"]
+
+[defaults]
+note = "Live coding music language; needs audio output"

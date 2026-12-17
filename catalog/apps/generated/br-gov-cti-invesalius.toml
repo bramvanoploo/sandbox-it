@@ -1,0 +1,11 @@
+id = "br-gov-cti-invesalius"
+name = "InVesalius"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["br.gov.cti.invesalius"]
+
+[defaults]
+note = "3D medical imaging reconstruction"

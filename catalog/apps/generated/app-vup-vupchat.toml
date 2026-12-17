@@ -1,0 +1,11 @@
+id = "app-vup-vupchat"
+name = "Vup Chat"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.vup.VupChat"]
+
+[defaults]
+note = "Bluesky client; needs network access to Bluesky API"

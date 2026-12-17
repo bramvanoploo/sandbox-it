@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-plugins-swh"
+name = "SWH"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.swh"]
+
+[defaults]
+note = "LADSPA/LV2 plugin bundle loaded by host apps"

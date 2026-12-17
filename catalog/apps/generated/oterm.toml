@@ -1,0 +1,11 @@
+id = "oterm"
+name = "oterm"
+category = "productivity-chat"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["oterm"]
+
+[defaults]
+note = "Terminal chat client for Ollama; needs local Ollama endpoint access"

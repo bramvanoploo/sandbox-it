@@ -1,0 +1,8 @@
+id = "stability-matrix"
+name = "stability-matrix"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["stability-matrix"]

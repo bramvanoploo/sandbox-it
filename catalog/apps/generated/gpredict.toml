@@ -1,0 +1,11 @@
+id = "gpredict"
+name = "gpredict"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gpredict"]
+
+[defaults]
+note = "Real-time satellite tracking/prediction GUI"

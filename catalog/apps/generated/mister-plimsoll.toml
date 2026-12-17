@@ -1,0 +1,8 @@
+id = "mister-plimsoll"
+name = "mister-plimsoll"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mister-plimsoll"]

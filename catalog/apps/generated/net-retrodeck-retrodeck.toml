@@ -1,0 +1,11 @@
+id = "net-retrodeck-retrodeck"
+name = "RetroDECK"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.retrodeck.retrodeck"]
+
+[defaults]
+note = "Retro gaming front-end bundling emulators; needs write access to its games/ROMs and saves dirs."

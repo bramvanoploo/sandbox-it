@@ -1,0 +1,11 @@
+id = "io-mango3d-lycheeslicer"
+name = "Lychee Slicer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.mango3d.LycheeSlicer"]
+
+[defaults]
+note = "3D printing slicer; needs GPU/OpenGL support."

@@ -1,0 +1,11 @@
+id = "010-editor"
+name = "010-editor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["010-editor"]
+
+[defaults]
+note = "Plain text editor"

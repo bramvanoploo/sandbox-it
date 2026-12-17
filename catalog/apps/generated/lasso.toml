@@ -1,0 +1,11 @@
+id = "lasso"
+name = "lasso"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lasso"]
+
+[defaults]
+note = "Library for Liberty Alliance/SAML protocols"

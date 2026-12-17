@@ -1,0 +1,12 @@
+id = "org-kde-kwrite"
+name = "KWrite"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.kwrite"]
+
+[defaults]
+extra_allow_write = ["~/"]
+note = "Plain text editor"

@@ -1,0 +1,12 @@
+id = "ipsw"
+name = "ipsw"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ipsw"]
+
+[defaults]
+extra_allowed_domains = ["api.ipsw.me", "downloads.ipsw.me", "updates.cdn-apple.com"]
+note = "Fetches firmware/OTA data and large downloads."

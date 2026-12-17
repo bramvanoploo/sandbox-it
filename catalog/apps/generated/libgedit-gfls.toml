@@ -1,0 +1,11 @@
+id = "libgedit-gfls"
+name = "libgedit-gfls"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libgedit-gfls"]
+
+[defaults]
+note = "Gedit file loading/saving library, not a standalone app"

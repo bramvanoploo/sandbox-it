@@ -1,0 +1,11 @@
+id = "libfreenect"
+name = "libfreenect"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libfreenect"]
+
+[defaults]
+note = "Kinect driver/library; no GUI app."

@@ -1,0 +1,12 @@
+id = "font-spinnaker"
+name = "font-spinnaker"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-spinnaker"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask: installs typeface files only, no executable"

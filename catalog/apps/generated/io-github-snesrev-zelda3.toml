@@ -1,0 +1,8 @@
+id = "io-github-snesrev-zelda3"
+name = "zelda3"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.snesrev.Zelda3"]

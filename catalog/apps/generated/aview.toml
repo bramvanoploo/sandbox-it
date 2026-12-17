@@ -1,0 +1,11 @@
+id = "aview"
+name = "aview"
+category = "desktop-utility"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["aview"]
+
+[defaults]
+note = "ASCII image viewer in terminal"

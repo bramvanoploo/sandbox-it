@@ -1,0 +1,11 @@
+id = "font-yuji-syuku"
+name = "font-yuji-syuku"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-yuji-syuku"]
+
+[defaults]
+note = "Font cask; Japanese/Latin typeface installed into the system font directory."

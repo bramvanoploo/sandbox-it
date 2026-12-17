@@ -1,0 +1,12 @@
+id = "dbxcli"
+name = "dbxcli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dbxcli"]
+
+[defaults]
+extra_allowed_domains = ["api.dropboxapi.com", "content.dropboxapi.com", "notify.dropbox.com", "www.dropbox.com"]
+note = "Requires Dropbox OAuth token and network access."

@@ -1,0 +1,8 @@
+id = "opera"
+name = "opera"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["opera"]

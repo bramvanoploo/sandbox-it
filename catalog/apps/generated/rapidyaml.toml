@@ -1,0 +1,11 @@
+id = "rapidyaml"
+name = "rapidyaml"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rapidyaml"]
+
+[defaults]
+note = "C++ YAML library; no runnable binary"

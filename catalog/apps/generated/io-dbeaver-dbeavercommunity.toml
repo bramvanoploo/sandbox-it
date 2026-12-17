@@ -1,0 +1,8 @@
+id = "io-dbeaver-dbeavercommunity"
+name = "DBeaver Community"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.dbeaver.DBeaverCommunity"]

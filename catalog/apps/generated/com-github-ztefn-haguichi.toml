@@ -1,0 +1,11 @@
+id = "com-github-ztefn-haguichi"
+name = "Haguichi"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.ztefn.haguichi"]
+
+[defaults]
+note = "Hamachi network manager"

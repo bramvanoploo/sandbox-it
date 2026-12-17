@@ -1,0 +1,11 @@
+id = "release-it"
+name = "release-it"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["release-it"]
+
+[defaults]
+note = "Node/npm package; needs registry and git remote access"

@@ -1,0 +1,11 @@
+id = "emacs-dracula"
+name = "emacs-dracula"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["emacs-dracula"]
+
+[defaults]
+note = "Color theme package only, no executable"

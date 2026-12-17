@@ -1,0 +1,8 @@
+id = "camo-studio"
+name = "camo-studio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["camo-studio"]

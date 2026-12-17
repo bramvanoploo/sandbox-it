@@ -1,0 +1,11 @@
+id = "lftp"
+name = "lftp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lftp"]
+
+[defaults]
+note = "FTP/SFTP client; interactive shell mode available"

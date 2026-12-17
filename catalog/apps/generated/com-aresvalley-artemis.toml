@@ -1,0 +1,8 @@
+id = "com-aresvalley-artemis"
+name = "Artemis"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.aresvalley.artemis"]

@@ -1,0 +1,11 @@
+id = "humanbound"
+name = "humanbound"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["humanbound"]
+
+[defaults]
+note = "Adversarial security testing CLI/SDK for AI agents"

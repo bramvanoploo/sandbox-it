@@ -1,0 +1,8 @@
+id = "static-web-apps-cli"
+name = "static-web-apps-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["static-web-apps-cli"]

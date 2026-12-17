@@ -1,0 +1,11 @@
+id = "zshdb"
+name = "zshdb"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zshdb"]
+
+[defaults]
+note = "Debugger driven from the zsh prompt."

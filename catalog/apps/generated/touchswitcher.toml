@@ -1,0 +1,8 @@
+id = "touchswitcher"
+name = "touchswitcher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["touchswitcher"]

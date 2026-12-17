@@ -1,0 +1,11 @@
+id = "libpcap"
+name = "libpcap"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libpcap"]
+
+[defaults]
+note = "Packet capture library; needs root/capture privileges."

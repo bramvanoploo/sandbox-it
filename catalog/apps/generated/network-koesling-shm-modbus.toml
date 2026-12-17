@@ -1,0 +1,11 @@
+id = "network-koesling-shm-modbus"
+name = "shm-modbus"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["network.koesling.shm-modbus"]
+
+[defaults]
+note = "Modbus shared-memory bridge; runs as a service, no GUI."

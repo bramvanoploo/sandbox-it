@@ -1,0 +1,8 @@
+id = "iconjar"
+name = "iconjar"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["iconjar"]

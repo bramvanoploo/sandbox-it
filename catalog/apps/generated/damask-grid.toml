@@ -1,0 +1,8 @@
+id = "damask-grid"
+name = "damask-grid"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["damask-grid"]

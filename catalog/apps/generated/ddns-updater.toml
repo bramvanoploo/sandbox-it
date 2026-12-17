@@ -1,0 +1,11 @@
+id = "ddns-updater"
+name = "ddns-updater"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ddns-updater"]
+
+[defaults]
+note = "Long-running updater configured via config file/env"

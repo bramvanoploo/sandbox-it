@@ -1,0 +1,11 @@
+id = "font-galdeano"
+name = "font-galdeano"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-galdeano"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable."

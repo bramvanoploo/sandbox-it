@@ -1,0 +1,11 @@
+id = "font-monaspace-frozen"
+name = "font-monaspace-frozen"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-monaspace-frozen"]
+
+[defaults]
+note = "Font cask: Monaspace variants with OpenType features enabled by default; font files only."

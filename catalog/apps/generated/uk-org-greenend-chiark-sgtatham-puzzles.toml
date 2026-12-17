@@ -1,0 +1,8 @@
+id = "uk-org-greenend-chiark-sgtatham-puzzles"
+name = "Simon Tatham's Portable Puzzle Collection"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["uk.org.greenend.chiark.sgtatham.puzzles"]

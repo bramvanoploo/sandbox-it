@@ -1,0 +1,11 @@
+id = "fluxcd"
+name = "fluxcd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fluxcd"]
+
+[defaults]
+note = "Kubernetes GitOps controller/daemon"

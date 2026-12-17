@@ -1,0 +1,11 @@
+id = "leetgo"
+name = "leetgo"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["leetgo"]
+
+[defaults]
+extra_allowed_domains = ["leetcode.com"]

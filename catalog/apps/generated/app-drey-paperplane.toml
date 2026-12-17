@@ -1,0 +1,11 @@
+id = "app-drey-paperplane"
+name = "PaperPlane"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.drey.PaperPlane"]
+
+[defaults]
+note = "No summary provided; believed mail client"

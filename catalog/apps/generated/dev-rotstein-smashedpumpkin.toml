@@ -1,0 +1,8 @@
+id = "dev-rotstein-smashedpumpkin"
+name = "Smashed Pumpkin"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.rotstein.SmashedPumpkin"]

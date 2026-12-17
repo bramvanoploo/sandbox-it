@@ -1,0 +1,11 @@
+id = "font-sarpanch"
+name = "font-sarpanch"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-sarpanch"]
+
+[defaults]
+note = "Font cask: Devanagari/Latin typeface files"

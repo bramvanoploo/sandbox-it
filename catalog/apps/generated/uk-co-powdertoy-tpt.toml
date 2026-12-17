@@ -1,0 +1,8 @@
+id = "uk-co-powdertoy-tpt"
+name = "The Powder Toy"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["uk.co.powdertoy.tpt"]

@@ -1,0 +1,12 @@
+id = "distill-cli"
+name = "distill-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["distill-cli"]
+
+[defaults]
+extra_allowed_domains = ["amazonaws.com"]
+note = "Requires AWS credentials for Transcribe/Bedrock"

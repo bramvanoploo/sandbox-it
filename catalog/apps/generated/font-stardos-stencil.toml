@@ -1,0 +1,12 @@
+id = "font-stardos-stencil"
+name = "font-stardos-stencil"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-stardos-stencil"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs typeface files only."

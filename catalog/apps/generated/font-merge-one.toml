@@ -1,0 +1,12 @@
+id = "font-merge-one"
+name = "font-merge-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-merge-one"]
+
+[defaults]
+extra_allow_write = ["/Library/Fonts", "~/Library/Fonts"]
+note = "Font cask; sans serif typeface"

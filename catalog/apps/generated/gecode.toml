@@ -1,0 +1,11 @@
+id = "gecode"
+name = "gecode"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gecode"]
+
+[defaults]
+note = "Constraint programming library/toolkit"

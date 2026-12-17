@@ -1,0 +1,11 @@
+id = "font-ghanachocolate"
+name = "font-ghanachocolate"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-ghanachocolate"]
+
+[defaults]
+note = "Font cask: installs typeface files, no runnable app"

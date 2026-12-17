@@ -1,0 +1,11 @@
+id = "org-freedesktop-sdk-extension-openjdk11"
+name = "OpenJDK 11 SDK Extension"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.openjdk11"]
+
+[defaults]
+note = "OpenJDK 11 runtime extension providing java/javac"

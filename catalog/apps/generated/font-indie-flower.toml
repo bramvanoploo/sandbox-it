@@ -1,0 +1,12 @@
+id = "font-indie-flower"
+name = "font-indie-flower"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-indie-flower"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs font files into ~/Library/Fonts."

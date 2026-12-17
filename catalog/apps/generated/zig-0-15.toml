@@ -1,0 +1,12 @@
+id = "zig-0-15"
+name = "zig@0.15"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zig@0.15"]
+
+[defaults]
+note = "Pinned Zig 0.15 toolchain."
+extra_allow_write = ["~/.cache/zig"]

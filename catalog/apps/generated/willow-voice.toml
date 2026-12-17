@@ -1,0 +1,8 @@
+id = "willow-voice"
+name = "willow-voice"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["willow-voice"]

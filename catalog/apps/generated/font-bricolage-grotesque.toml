@@ -1,0 +1,11 @@
+id = "font-bricolage-grotesque"
+name = "font-bricolage-grotesque"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-bricolage-grotesque"]
+
+[defaults]
+note = "Variable font cask; typeface files only"

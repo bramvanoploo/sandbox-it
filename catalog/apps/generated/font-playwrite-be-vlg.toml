@@ -1,0 +1,11 @@
+id = "font-playwrite-be-vlg"
+name = "font-playwrite-be-vlg"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-be-vlg"]
+
+[defaults]
+note = "Font package (Flanders handwriting model); no executable"

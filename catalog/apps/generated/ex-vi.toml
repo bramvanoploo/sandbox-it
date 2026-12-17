@@ -1,0 +1,8 @@
+id = "ex-vi"
+name = "ex-vi"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["ex-vi"]

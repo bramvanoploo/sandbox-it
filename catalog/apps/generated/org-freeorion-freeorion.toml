@@ -1,0 +1,11 @@
+id = "org-freeorion-freeorion"
+name = "FreeOrion"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freeorion.FreeOrion"]
+
+[defaults]
+note = "Turn-based strategy game; GUI app"

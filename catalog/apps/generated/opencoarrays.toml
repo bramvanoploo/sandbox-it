@@ -1,0 +1,11 @@
+id = "opencoarrays"
+name = "opencoarrays"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["opencoarrays"]
+
+[defaults]
+note = "Fortran coarray ABI/API plus compiler wrapper."

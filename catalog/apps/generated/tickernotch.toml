@@ -1,0 +1,11 @@
+id = "tickernotch"
+name = "tickernotch"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tickernotch"]
+
+[defaults]
+note = "Menu bar widget; needs network access for tickers, news and weather."

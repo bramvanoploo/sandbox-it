@@ -1,0 +1,11 @@
+id = "hyphy"
+name = "hyphy"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hyphy"]
+
+[defaults]
+note = "Phylogenetic hypothesis testing CLI."

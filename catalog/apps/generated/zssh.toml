@@ -1,0 +1,11 @@
+id = "zssh"
+name = "zssh"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zssh"]
+
+[defaults]
+note = "Interactive SSH session; needs network and SSH keys."

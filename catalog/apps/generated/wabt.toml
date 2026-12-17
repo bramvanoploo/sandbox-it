@@ -1,0 +1,11 @@
+id = "wabt"
+name = "wabt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wabt"]
+
+[defaults]
+note = "WebAssembly binary toolchain (asminst/wasm2c/wasm-objdump)"

@@ -1,0 +1,12 @@
+id = "font-unifrakturcook"
+name = "font-unifrakturcook"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-unifrakturcook"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; blackletter typeface, files only."

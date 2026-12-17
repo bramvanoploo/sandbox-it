@@ -1,0 +1,11 @@
+id = "io-github-brunofin-cohesion"
+name = "Cohesion"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.brunofin.Cohesion"]
+
+[defaults]
+extra_allowed_domains = ["notion.so", "notion.com", "notion.site"]

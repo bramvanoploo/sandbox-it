@@ -1,0 +1,11 @@
+id = "io-github-gen2brain-cbconvert"
+name = "CBconvert"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.gen2brain.cbconvert"]
+
+[defaults]
+note = "Converts comic archives to CBZ/CBR/PDF"

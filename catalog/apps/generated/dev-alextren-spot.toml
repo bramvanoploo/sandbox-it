@@ -1,0 +1,12 @@
+id = "dev-alextren-spot"
+name = "Spot"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.alextren.Spot"]
+
+[defaults]
+note = "Spotify streaming client"
+extra_allowed_domains = ["spotify.com", "scdn.co", "soundcloud.com"]

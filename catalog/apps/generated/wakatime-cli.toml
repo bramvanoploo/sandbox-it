@@ -1,0 +1,12 @@
+id = "wakatime-cli"
+name = "wakatime-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wakatime-cli"]
+
+[defaults]
+extra_allowed_domains = ["api.wakatime.com"]
+note = "Requires WakaTime API key"

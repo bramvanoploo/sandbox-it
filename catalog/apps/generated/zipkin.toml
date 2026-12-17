@@ -1,0 +1,8 @@
+id = "zipkin"
+name = "zipkin"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zipkin"]

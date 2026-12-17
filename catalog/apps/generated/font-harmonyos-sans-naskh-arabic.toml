@@ -1,0 +1,8 @@
+id = "font-harmonyos-sans-naskh-arabic"
+name = "font-harmonyos-sans-naskh-arabic"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-harmonyos-sans-naskh-arabic"]

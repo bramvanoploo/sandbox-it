@@ -1,0 +1,11 @@
+id = "sblim-sfcc"
+name = "sblim-sfcc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sblim-sfcc"]
+
+[defaults]
+note = "CIMC client library/CLI for system manageability"

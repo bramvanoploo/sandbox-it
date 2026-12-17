@@ -1,0 +1,11 @@
+id = "curlcpp"
+name = "curlcpp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["curlcpp"]
+
+[defaults]
+note = "C++ wrapper library, no standalone binary"

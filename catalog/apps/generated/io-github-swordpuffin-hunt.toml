@@ -1,0 +1,11 @@
+id = "io-github-swordpuffin-hunt"
+name = "Hunt"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.swordpuffin.hunt"]
+
+[defaults]
+note = "Word-finding utility"

@@ -1,0 +1,8 @@
+id = "terminalimageviewer"
+name = "terminalimageviewer"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["terminalimageviewer"]

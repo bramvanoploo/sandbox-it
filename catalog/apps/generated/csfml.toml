@@ -1,0 +1,11 @@
+id = "csfml"
+name = "csfml"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["csfml"]
+
+[defaults]
+note = "C bindings library; no standalone binary"

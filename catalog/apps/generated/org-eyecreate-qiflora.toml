@@ -1,0 +1,8 @@
+id = "org-eyecreate-qiflora"
+name = "QiFlora"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.eyecreate.qiflora"]

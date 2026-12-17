@@ -1,0 +1,11 @@
+id = "one-k8ie-identities"
+name = "Identities"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["one.k8ie.Identities"]
+
+[defaults]
+note = "Password/credential manager."

@@ -1,0 +1,11 @@
+id = "br-gov-fazenda-receita-irpf2022"
+name = "IRPF 2022"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["br.gov.fazenda.receita.irpf2022"]
+
+[defaults]
+note = "Brazilian tax filing app, tax year 2021"

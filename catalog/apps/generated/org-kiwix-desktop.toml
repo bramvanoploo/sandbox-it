@@ -1,0 +1,11 @@
+id = "org-kiwix-desktop"
+name = "Kiwix"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kiwix.desktop"]
+
+[defaults]
+note = "Reads local ZIM archives; offline by design."

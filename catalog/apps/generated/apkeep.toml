@@ -1,0 +1,11 @@
+id = "apkeep"
+name = "apkeep"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["apkeep"]
+
+[defaults]
+note = "Downloads APKs from remote sources; needs network access."

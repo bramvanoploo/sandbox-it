@@ -1,0 +1,8 @@
+id = "page-codeberg-maerchenfeeimgarten-antibillard"
+name = "AntiBillard"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.maerchenfeeimgarten.AntiBillard"]

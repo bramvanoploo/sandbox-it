@@ -1,0 +1,8 @@
+id = "treehouse"
+name = "treehouse"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["treehouse"]

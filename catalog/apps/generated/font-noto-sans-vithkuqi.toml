@@ -1,0 +1,11 @@
+id = "font-noto-sans-vithkuqi"
+name = "font-noto-sans-vithkuqi"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-vithkuqi"]
+
+[defaults]
+note = "Font files only; no executable"

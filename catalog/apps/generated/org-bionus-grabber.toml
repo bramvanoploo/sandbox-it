@@ -1,0 +1,11 @@
+id = "org-bionus-grabber"
+name = "Grabber"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.bionus.Grabber"]
+
+[defaults]
+note = "Imageboard/booru downloader; needs outbound network access"

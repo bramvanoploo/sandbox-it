@@ -1,0 +1,8 @@
+id = "ndi-tools"
+name = "ndi-tools"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ndi-tools"]

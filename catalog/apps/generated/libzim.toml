@@ -1,0 +1,11 @@
+id = "libzim"
+name = "libzim"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libzim"]
+
+[defaults]
+note = "ZIM file format library; no standalone app"

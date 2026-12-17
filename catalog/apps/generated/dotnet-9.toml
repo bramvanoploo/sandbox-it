@@ -1,0 +1,8 @@
+id = "dotnet-9"
+name = "dotnet@9"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dotnet@9"]

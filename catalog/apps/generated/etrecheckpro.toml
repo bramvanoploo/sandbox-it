@@ -1,0 +1,11 @@
+id = "etrecheckpro"
+name = "etrecheckpro"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["etrecheckpro"]
+
+[defaults]
+note = "System diagnostics/repair tool; some fixes require elevated privileges."

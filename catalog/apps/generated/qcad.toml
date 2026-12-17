@@ -1,0 +1,8 @@
+id = "qcad"
+name = "qcad"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qcad"]

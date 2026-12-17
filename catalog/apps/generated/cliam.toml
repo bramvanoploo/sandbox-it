@@ -1,0 +1,11 @@
+id = "cliam"
+name = "cliam"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cliam"]
+
+[defaults]
+note = "Enumerates cloud IAM permissions; requires cloud credentials."

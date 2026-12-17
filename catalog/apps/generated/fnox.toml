@@ -1,0 +1,11 @@
+id = "fnox"
+name = "fnox"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fnox"]
+
+[defaults]
+note = "Secret manager; may shell out to keychain/password stores"

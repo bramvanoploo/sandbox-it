@@ -1,0 +1,12 @@
+id = "font-maple-mono-nl-cn"
+name = "font-maple-mono-nl-cn"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-maple-mono-nl-cn"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Ligature-free coding font with CJK glyphs; installs into ~/Library/Fonts"

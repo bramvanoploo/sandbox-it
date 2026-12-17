@@ -1,0 +1,11 @@
+id = "font-chivo"
+name = "font-chivo"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-chivo"]
+
+[defaults]
+note = "Font cask; variable-weight typeface installed to system fonts"

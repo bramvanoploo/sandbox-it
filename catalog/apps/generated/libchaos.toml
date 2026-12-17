@@ -1,0 +1,11 @@
+id = "libchaos"
+name = "libchaos"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libchaos"]
+
+[defaults]
+note = "Randomization/hashing/statistics library"

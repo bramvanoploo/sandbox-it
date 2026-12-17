@@ -1,0 +1,11 @@
+id = "io-github-daniacosta-dev-auroramediaplayer"
+name = "Aurora Media Player"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.daniacosta_dev.AuroraMediaPlayer"]
+
+[defaults]
+note = "Plays local and online music/video"

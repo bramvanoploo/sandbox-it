@@ -1,0 +1,11 @@
+id = "castr"
+name = "castr"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["castr"]
+
+[defaults]
+note = "Client for Castr live streaming platform"

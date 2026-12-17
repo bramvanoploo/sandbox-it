@@ -1,0 +1,8 @@
+id = "launch-socket-server"
+name = "launch_socket_server"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["launch_socket_server"]

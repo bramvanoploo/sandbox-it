@@ -1,0 +1,11 @@
+id = "swctl"
+name = "swctl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["swctl"]
+
+[defaults]
+note = "Apache SkyWalking CLI; needs access to SkyWalking endpoint."

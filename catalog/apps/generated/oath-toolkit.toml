@@ -1,0 +1,8 @@
+id = "oath-toolkit"
+name = "oath-toolkit"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["oath-toolkit"]

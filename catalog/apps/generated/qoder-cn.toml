@@ -1,0 +1,8 @@
+id = "qoder-cn"
+name = "qoder-cn"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qoder-cn"]

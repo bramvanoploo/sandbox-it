@@ -1,0 +1,12 @@
+id = "gphotos-uploader-cli"
+name = "gphotos-uploader-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gphotos-uploader-cli"]
+
+[defaults]
+extra_allowed_domains = ["photos.googleapis.com", "accounts.google.com"]
+note = "Mass uploads media folders to Google Photos"

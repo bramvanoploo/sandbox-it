@@ -1,0 +1,12 @@
+id = "lnav"
+name = "lnav"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["lnav"]
+
+[defaults]
+extra_allow_write = ["~/.lnav"]
+note = "Curses log viewer/analyser"

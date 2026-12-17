@@ -1,0 +1,11 @@
+id = "metaproxy"
+name = "metaproxy"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["metaproxy"]
+
+[defaults]
+note = "Z39.50 proxy/router daemon; needs network access to target Z39.50 servers."

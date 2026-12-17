@@ -1,0 +1,11 @@
+id = "cargo-chef"
+name = "cargo-chef"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cargo-chef"]
+
+[defaults]
+note = "Optimizes Docker layer caching for Rust builds; requires Docker."

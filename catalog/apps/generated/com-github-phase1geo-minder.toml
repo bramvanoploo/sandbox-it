@@ -1,0 +1,8 @@
+id = "com-github-phase1geo-minder"
+name = "Minder"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.phase1geo.minder"]

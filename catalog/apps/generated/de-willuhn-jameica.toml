@@ -1,0 +1,11 @@
+id = "de-willuhn-jameica"
+name = "Jameica"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.willuhn.Jameica"]
+
+[defaults]
+note = "Java plugin platform (host for finance plugins)"

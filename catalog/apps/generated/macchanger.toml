@@ -1,0 +1,11 @@
+id = "macchanger"
+name = "macchanger"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["macchanger"]
+
+[defaults]
+note = "Requires sudo to change interface MAC address"

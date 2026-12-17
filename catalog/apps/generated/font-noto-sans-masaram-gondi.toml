@@ -1,0 +1,11 @@
+id = "font-noto-sans-masaram-gondi"
+name = "font-noto-sans-masaram-gondi"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-masaram-gondi"]
+
+[defaults]
+note = "Font cask; no executable, installed system-wide"

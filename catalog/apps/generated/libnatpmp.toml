@@ -1,0 +1,11 @@
+id = "libnatpmp"
+name = "libnatpmp"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libnatpmp"]
+
+[defaults]
+note = "NAT-PMP C library; ships natpmpc CLI"

@@ -1,0 +1,11 @@
+id = "vulkan-headers"
+name = "vulkan-headers"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vulkan-headers"]
+
+[defaults]
+note = "Header files and API registry only"

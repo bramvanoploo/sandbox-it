@@ -1,0 +1,11 @@
+id = "font-ricty-diminished"
+name = "font-ricty-diminished"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-ricty-diminished"]
+
+[defaults]
+note = "Font files only; installs to ~/Library/Fonts"

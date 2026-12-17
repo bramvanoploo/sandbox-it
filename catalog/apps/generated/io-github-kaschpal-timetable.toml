@@ -1,0 +1,11 @@
+id = "io-github-kaschpal-timetable"
+name = "Timetable"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.kaschpal.timetable"]
+
+[defaults]
+note = "Class timetable/planner"

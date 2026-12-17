@@ -1,0 +1,11 @@
+id = "geogram"
+name = "geogram"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["geogram"]
+
+[defaults]
+note = "Geometric algorithms library; no standalone executable."

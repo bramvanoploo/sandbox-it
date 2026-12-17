@@ -1,0 +1,8 @@
+id = "crc32c"
+name = "crc32c"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["crc32c"]

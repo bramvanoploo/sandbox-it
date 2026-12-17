@@ -1,0 +1,11 @@
+id = "net-sourceforge-efaxgtk"
+name = "Efax-gtk"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sourceforge.efaxgtk"]
+
+[defaults]
+note = "Needs faxmodem config and serial/modem device access"

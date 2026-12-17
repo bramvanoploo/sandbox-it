@@ -1,0 +1,8 @@
+id = "codes-merritt-nyrna"
+name = "Nyrna"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["codes.merritt.Nyrna"]

@@ -1,0 +1,11 @@
+id = "font-georgia"
+name = "font-georgia"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-georgia"]
+
+[defaults]
+note = "Font package (serif); no executable, installed into system font directory"

@@ -1,0 +1,11 @@
+id = "uk-co-mrbenshef-boop-gtk"
+name = "Boop-GTK"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["uk.co.mrbenshef.Boop-GTK"]
+
+[defaults]
+note = "GTK snippet/command launcher"

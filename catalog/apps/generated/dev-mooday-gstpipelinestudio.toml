@@ -1,0 +1,8 @@
+id = "dev-mooday-gstpipelinestudio"
+name = "GstPipelineStudio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.mooday.GstPipelineStudio"]

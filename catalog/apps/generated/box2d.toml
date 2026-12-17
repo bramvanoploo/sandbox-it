@@ -1,0 +1,11 @@
+id = "box2d"
+name = "box2d"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["box2d"]
+
+[defaults]
+note = "C++ physics library; no standalone GUI"

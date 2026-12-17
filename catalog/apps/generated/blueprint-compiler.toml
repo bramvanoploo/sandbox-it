@@ -1,0 +1,8 @@
+id = "blueprint-compiler"
+name = "blueprint-compiler"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["blueprint-compiler"]

@@ -1,0 +1,8 @@
+id = "google-analytics-opt-out"
+name = "google-analytics-opt-out"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["google-analytics-opt-out"]

@@ -1,0 +1,11 @@
+id = "mlx-c"
+name = "mlx-c"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mlx-c"]
+
+[defaults]
+note = "C API library for MLX."

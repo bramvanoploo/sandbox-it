@@ -1,0 +1,11 @@
+id = "manim"
+name = "manim"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["manim"]
+
+[defaults]
+note = "Renders math animations; output written to media directory"

@@ -1,0 +1,8 @@
+id = "font-fjalla-one"
+name = "font-fjalla-one"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-fjalla-one"]

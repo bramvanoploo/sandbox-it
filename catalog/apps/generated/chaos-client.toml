@@ -1,0 +1,8 @@
+id = "chaos-client"
+name = "chaos-client"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["chaos-client"]

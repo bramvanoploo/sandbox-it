@@ -1,0 +1,11 @@
+id = "io-github-nest-desktop-nest-desktop"
+name = "NEST Desktop"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.nest_desktop.nest-desktop"]
+
+[defaults]
+note = "GUI for NEST spiking network simulations"

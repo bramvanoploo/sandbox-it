@@ -1,0 +1,8 @@
+id = "lsusb-laniksj"
+name = "lsusb-laniksj"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lsusb-laniksj"]

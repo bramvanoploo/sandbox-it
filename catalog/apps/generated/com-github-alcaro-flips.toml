@@ -1,0 +1,11 @@
+id = "com-github-alcaro-flips"
+name = "Flips"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.Alcaro.Flips"]
+
+[defaults]
+note = "Small GUI patcher for IPS/BPS files"

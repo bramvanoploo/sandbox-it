@@ -1,0 +1,8 @@
+id = "org-librecad-librecad"
+name = "LibreCAD"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.librecad.librecad"]

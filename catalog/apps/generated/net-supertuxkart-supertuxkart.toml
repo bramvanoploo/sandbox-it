@@ -1,0 +1,11 @@
+id = "net-supertuxkart-supertuxkart"
+name = "SuperTuxKart"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.supertuxkart.SuperTuxKart"]
+
+[defaults]
+note = "3D kart racing game; needs GPU/OpenGL and network for online races."

@@ -1,0 +1,8 @@
+id = "dsda-doom"
+name = "dsda-doom"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dsda-doom"]

@@ -1,0 +1,11 @@
+id = "in-p1x-tanksoffreedom"
+name = "Tanks of Freedom"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["in.p1x.TanksOfFreedom"]
+
+[defaults]
+note = "Turn-based strategy game."

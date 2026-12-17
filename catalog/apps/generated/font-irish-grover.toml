@@ -1,0 +1,11 @@
+id = "font-irish-grover"
+name = "font-irish-grover"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-irish-grover"]
+
+[defaults]
+note = "Font cask: display typeface by Sideshow; no executable."

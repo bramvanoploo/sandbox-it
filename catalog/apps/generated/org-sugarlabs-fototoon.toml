@@ -1,0 +1,11 @@
+id = "org-sugarlabs-fototoon"
+name = "FotoToon"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.sugarlabs.FotoToon"]
+
+[defaults]
+note = "Comic creation from photos"

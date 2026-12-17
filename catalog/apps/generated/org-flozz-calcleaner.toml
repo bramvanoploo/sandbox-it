@@ -1,0 +1,11 @@
+id = "org-flozz-calcleaner"
+name = "CalCleaner"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.flozz.calcleaner"]
+
+[defaults]
+note = "Purges old CalDAV calendar events"

@@ -1,0 +1,11 @@
+id = "elixir"
+name = "elixir"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["elixir"]
+
+[defaults]
+note = "Language runtime plus iex/mix tooling"

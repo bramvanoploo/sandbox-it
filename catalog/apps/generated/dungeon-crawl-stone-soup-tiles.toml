@@ -1,0 +1,8 @@
+id = "dungeon-crawl-stone-soup-tiles"
+name = "dungeon-crawl-stone-soup-tiles"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dungeon-crawl-stone-soup-tiles"]

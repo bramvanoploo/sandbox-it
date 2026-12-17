@@ -1,0 +1,11 @@
+id = "yt-music"
+name = "yt-music"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["yt-music"]
+
+[defaults]
+extra_allowed_domains = ["music.youtube.com"]

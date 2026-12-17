@@ -1,0 +1,12 @@
+id = "gcloud-cli"
+name = "gcloud-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gcloud-cli"]
+
+[defaults]
+extra_allowed_domains = ["googleapis.com"]
+note = "CLI for Google Cloud APIs"

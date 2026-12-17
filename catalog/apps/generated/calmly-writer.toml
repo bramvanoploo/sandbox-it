@@ -1,0 +1,8 @@
+id = "calmly-writer"
+name = "calmly-writer"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["calmly-writer"]

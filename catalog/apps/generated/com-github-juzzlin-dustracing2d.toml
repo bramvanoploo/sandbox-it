@@ -1,0 +1,8 @@
+id = "com-github-juzzlin-dustracing2d"
+name = "Dust Racing 2D"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.juzzlin.DustRacing2D"]

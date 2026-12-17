@@ -1,0 +1,12 @@
+id = "com-discordapp-discordcanary"
+name = "DiscordCanary"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.discordapp.DiscordCanary"]
+
+[defaults]
+extra_allowed_domains = ["discord.com", "discordapp.com", "discord.gg", "discordmedia.com"]
+note = "Pre-release Discord client; needs network access."

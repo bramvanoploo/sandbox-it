@@ -1,0 +1,8 @@
+id = "com-adobe-flash-player-projector"
+name = "Adobe Flash Player"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.adobe.Flash-Player-Projector"]

@@ -1,0 +1,12 @@
+id = "font-racing-sans-one"
+name = "font-racing-sans-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-racing-sans-one"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts", "/Library/Fonts"]
+note = "Font cask; installs typeface files only, no executable."

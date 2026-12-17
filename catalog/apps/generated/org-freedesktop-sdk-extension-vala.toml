@@ -1,0 +1,11 @@
+id = "org-freedesktop-sdk-extension-vala"
+name = "Vala Sdk extension"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.vala"]
+
+[defaults]
+note = "SDK extension providing Vala compiler toolchain, not a standalone app"

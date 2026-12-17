@@ -1,0 +1,11 @@
+id = "awesun"
+name = "awesun"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["awesun"]
+
+[defaults]
+note = "Remote desktop control; needs outbound network to peer/relay hosts."

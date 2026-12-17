@@ -1,0 +1,11 @@
+id = "libvncserver"
+name = "libvncserver"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libvncserver"]
+
+[defaults]
+note = "VNC server/client libraries; includes vncserver/vncviewer binaries."

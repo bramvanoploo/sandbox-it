@@ -1,0 +1,12 @@
+id = "wasm-pack"
+name = "wasm-pack"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wasm-pack"]
+
+[defaults]
+extra_allow_write = ["~/.cargo", "~/.cache"]
+note = "Rust->wasm build tool; needs cargo registry and cache writes."

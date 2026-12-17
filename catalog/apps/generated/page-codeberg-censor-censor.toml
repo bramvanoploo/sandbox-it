@@ -1,0 +1,11 @@
+id = "page-codeberg-censor-censor"
+name = "Censor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.censor.Censor"]
+
+[defaults]
+note = "PDF redaction tool"

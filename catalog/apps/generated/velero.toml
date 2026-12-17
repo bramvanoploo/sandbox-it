@@ -1,0 +1,11 @@
+id = "velero"
+name = "velero"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["velero"]
+
+[defaults]
+note = "Kubernetes backup/restore CLI"

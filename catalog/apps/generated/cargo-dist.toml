@@ -1,0 +1,8 @@
+id = "cargo-dist"
+name = "cargo-dist"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cargo-dist"]

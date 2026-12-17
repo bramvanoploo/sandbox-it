@@ -1,0 +1,11 @@
+id = "jasper"
+name = "jasper"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jasper"]
+
+[defaults]
+note = "Image library; CLI usage limited"

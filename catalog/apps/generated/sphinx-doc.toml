@@ -1,0 +1,12 @@
+id = "sphinx-doc"
+name = "sphinx-doc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sphinx-doc"]
+
+[defaults]
+extra_allow_write = ["/tmp"]
+note = "Builds HTML docs from rst sources."

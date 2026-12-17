@@ -1,0 +1,11 @@
+id = "bvi"
+name = "bvi"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["bvi"]
+
+[defaults]
+note = "Terminal hex editor"

@@ -1,0 +1,8 @@
+id = "keyboard-cleaner"
+name = "keyboard-cleaner"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["keyboard-cleaner"]

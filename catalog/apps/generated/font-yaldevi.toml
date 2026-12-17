@@ -1,0 +1,11 @@
+id = "font-yaldevi"
+name = "font-yaldevi"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-yaldevi"]
+
+[defaults]
+note = "Font cask; Sinhala/Latin typeface files only."

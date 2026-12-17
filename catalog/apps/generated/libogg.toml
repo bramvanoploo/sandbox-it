@@ -1,0 +1,11 @@
+id = "libogg"
+name = "libogg"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libogg"]
+
+[defaults]
+note = "Ogg bitstream library used by audio codecs; dependency, no user interface"

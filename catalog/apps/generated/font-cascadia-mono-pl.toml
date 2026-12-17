@@ -1,0 +1,8 @@
+id = "font-cascadia-mono-pl"
+name = "font-cascadia-mono-pl"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-cascadia-mono-pl"]

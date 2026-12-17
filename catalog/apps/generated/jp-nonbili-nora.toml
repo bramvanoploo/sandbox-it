@@ -1,0 +1,11 @@
+id = "jp-nonbili-nora"
+name = "Nora"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["jp.nonbili.nora"]
+
+[defaults]
+note = "Social media client; requires network access"

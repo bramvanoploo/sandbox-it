@@ -1,0 +1,11 @@
+id = "dhex"
+name = "dhex"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["dhex"]
+
+[defaults]
+note = "ncurses hex editor with diff mode"

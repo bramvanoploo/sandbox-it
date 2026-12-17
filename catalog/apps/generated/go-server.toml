@@ -1,0 +1,11 @@
+id = "go-server"
+name = "go-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["go-server"]
+
+[defaults]
+note = "Runs as a daemon; web UI served locally on port 8080."

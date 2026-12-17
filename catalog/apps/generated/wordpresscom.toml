@@ -1,0 +1,8 @@
+id = "wordpresscom"
+name = "wordpresscom"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["wordpresscom"]

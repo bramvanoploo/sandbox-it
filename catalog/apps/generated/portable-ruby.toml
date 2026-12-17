@@ -1,0 +1,11 @@
+id = "portable-ruby"
+name = "portable-ruby"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["portable-ruby"]
+
+[defaults]
+note = "ruby interpreter for scripts"

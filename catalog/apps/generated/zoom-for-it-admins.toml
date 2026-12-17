@@ -1,0 +1,8 @@
+id = "zoom-for-it-admins"
+name = "zoom-for-it-admins"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["zoom-for-it-admins"]

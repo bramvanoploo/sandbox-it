@@ -1,0 +1,11 @@
+id = "font-ponomar"
+name = "font-ponomar"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-ponomar"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]

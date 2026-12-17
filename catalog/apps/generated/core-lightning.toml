@@ -1,0 +1,11 @@
+id = "core-lightning"
+name = "core-lightning"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["core-lightning"]
+
+[defaults]
+note = "Long-running Lightning Network node daemon."

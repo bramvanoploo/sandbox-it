@@ -1,0 +1,11 @@
+id = "canfigger"
+name = "canfigger"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["canfigger"]
+
+[defaults]
+note = "Parser library only"

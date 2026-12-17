@@ -1,0 +1,8 @@
+id = "me-fouquet-stencil"
+name = "Stencil"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["me.fouquet.Stencil"]

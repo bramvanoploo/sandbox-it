@@ -1,0 +1,11 @@
+id = "font-alumni-sans-collegiate-one-sc"
+name = "font-alumni-sans-collegiate-one-sc"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-alumni-sans-collegiate-one-sc"]
+
+[defaults]
+note = "Font cask: installs typeface files only, no executable"

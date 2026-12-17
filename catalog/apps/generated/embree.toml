@@ -1,0 +1,11 @@
+id = "embree"
+name = "embree"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["embree"]
+
+[defaults]
+note = "Ray tracing kernel library, no standalone binary"

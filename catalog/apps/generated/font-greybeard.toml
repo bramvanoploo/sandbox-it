@@ -1,0 +1,12 @@
+id = "font-greybeard"
+name = "font-greybeard"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-greybeard"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; monospaced programming font installed for GUI apps."

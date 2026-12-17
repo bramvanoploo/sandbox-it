@@ -1,0 +1,8 @@
+id = "kyma-cli"
+name = "kyma-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kyma-cli"]

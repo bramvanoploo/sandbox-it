@@ -1,0 +1,8 @@
+id = "org-luanti-luanti"
+name = "Luanti"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.luanti.luanti"]

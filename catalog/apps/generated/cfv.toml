@@ -1,0 +1,8 @@
+id = "cfv"
+name = "cfv"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cfv"]

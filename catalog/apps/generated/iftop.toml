@@ -1,0 +1,11 @@
+id = "iftop"
+name = "iftop"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["iftop"]
+
+[defaults]
+note = "Curses display; needs root or CAP_NET_RAW for capture."

@@ -1,0 +1,11 @@
+id = "font-gidole"
+name = "font-gidole"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-gidole"]
+
+[defaults]
+note = "Font cask: installs typeface files, no runnable app"

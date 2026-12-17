@@ -1,0 +1,11 @@
+id = "turbo-boost-switcher"
+name = "turbo-boost-switcher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["turbo-boost-switcher"]
+
+[defaults]
+note = "Menu bar toggle for Intel Turbo Boost"

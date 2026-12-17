@@ -1,0 +1,8 @@
+id = "i386-elf-gdb"
+name = "i386-elf-gdb"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["i386-elf-gdb"]

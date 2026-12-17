@@ -1,0 +1,12 @@
+id = "ipatool"
+name = "ipatool"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ipatool"]
+
+[defaults]
+extra_allowed_domains = ["apple.com"]
+note = "Authenticates with Apple ID and downloads from App Store endpoints."

@@ -1,0 +1,11 @@
+id = "font-waiting-for-the-sunrise"
+name = "font-waiting-for-the-sunrise"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-waiting-for-the-sunrise"]
+
+[defaults]
+note = "Font cask: installs typeface files"

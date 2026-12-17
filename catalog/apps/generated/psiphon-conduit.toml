@@ -1,0 +1,11 @@
+id = "psiphon-conduit"
+name = "psiphon-conduit"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["psiphon-conduit"]
+
+[defaults]
+note = "Network proxy/circumvention tool; may need broad outbound access."

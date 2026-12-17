@@ -1,0 +1,11 @@
+id = "osquery"
+name = "osquery"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["osquery"]
+
+[defaults]
+note = "Interactive SQL shell over OS tables"

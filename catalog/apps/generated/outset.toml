@@ -1,0 +1,8 @@
+id = "outset"
+name = "outset"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["outset"]

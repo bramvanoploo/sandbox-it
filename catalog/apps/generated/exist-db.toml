@@ -1,0 +1,8 @@
+id = "exist-db"
+name = "exist-db"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["exist-db"]

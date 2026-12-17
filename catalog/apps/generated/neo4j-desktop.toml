@@ -1,0 +1,8 @@
+id = "neo4j-desktop"
+name = "neo4j-desktop"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["neo4j-desktop"]

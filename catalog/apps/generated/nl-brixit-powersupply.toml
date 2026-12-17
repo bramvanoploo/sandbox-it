@@ -1,0 +1,11 @@
+id = "nl-brixit-powersupply"
+name = "Powersupply"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["nl.brixit.powersupply"]
+
+[defaults]
+note = "Power subsystem debugger; reads system power state"

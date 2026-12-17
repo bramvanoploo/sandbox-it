@@ -1,0 +1,11 @@
+id = "unity-webgl-support-for-editor"
+name = "unity-webgl-support-for-editor"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["unity-webgl-support-for-editor"]
+
+[defaults]
+note = "Editor build-target module installed alongside Unity"

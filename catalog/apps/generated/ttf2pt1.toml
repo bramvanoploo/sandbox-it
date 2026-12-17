@@ -1,0 +1,11 @@
+id = "ttf2pt1"
+name = "ttf2pt1"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ttf2pt1"]
+
+[defaults]
+note = "Font format converter; no network access needed."

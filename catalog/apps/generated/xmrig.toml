@@ -1,0 +1,11 @@
+id = "xmrig"
+name = "xmrig"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xmrig"]
+
+[defaults]
+note = "Long-running CPU miner; no network allowlist needed unless pool access required."

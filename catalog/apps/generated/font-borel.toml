@@ -1,0 +1,11 @@
+id = "font-borel"
+name = "font-borel"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-borel"]
+
+[defaults]
+note = "Font files only, no executable"

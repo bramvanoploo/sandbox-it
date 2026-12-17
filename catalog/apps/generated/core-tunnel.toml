@@ -1,0 +1,8 @@
+id = "core-tunnel"
+name = "core-tunnel"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["core-tunnel"]

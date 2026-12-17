@@ -1,0 +1,12 @@
+id = "fb-client"
+name = "fb-client"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fb-client"]
+
+[defaults]
+extra_allowed_domains = ["paste.xinu.at"]
+note = "Shell script pasting to paste.xinu.at"

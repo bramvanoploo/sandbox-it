@@ -1,0 +1,8 @@
+id = "genext2fs"
+name = "genext2fs"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["genext2fs"]

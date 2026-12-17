@@ -1,0 +1,12 @@
+id = "font-nanum-pen-script"
+name = "font-nanum-pen-script"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-nanum-pen-script"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs typeface files only"

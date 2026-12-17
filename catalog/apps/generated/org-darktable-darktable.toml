@@ -1,0 +1,12 @@
+id = "org-darktable-darktable"
+name = "darktable"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.darktable.Darktable"]
+
+[defaults]
+extra_allow_write = ["/app/user-library"]
+note = "Needs write access to photo library directory."

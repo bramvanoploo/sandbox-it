@@ -1,0 +1,11 @@
+id = "dupseek"
+name = "dupseek"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["dupseek"]
+
+[defaults]
+note = "Interactive duplicate file finder/remover."

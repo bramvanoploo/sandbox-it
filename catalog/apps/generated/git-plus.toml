@@ -1,0 +1,11 @@
+id = "git-plus"
+name = "git-plus"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-plus"]
+
+[defaults]
+note = "Collection of git helper subcommands"

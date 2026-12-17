@@ -1,0 +1,11 @@
+id = "nl-lostboys-rollemup"
+name = "Roll 'm Up"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["nl.lostboys.rollemup"]
+
+[defaults]
+note = "Pinball game"

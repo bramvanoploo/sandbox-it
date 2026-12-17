@@ -1,0 +1,12 @@
+id = "font-aldrich"
+name = "font-aldrich"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-aldrich"]
+
+[defaults]
+extra_allow_write = ["/Library/Fonts", "~/Library/Fonts"]
+note = "Font cask: installs typeface files only"

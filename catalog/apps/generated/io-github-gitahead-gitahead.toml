@@ -1,0 +1,11 @@
+id = "io-github-gitahead-gitahead"
+name = "GitAhead"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.gitahead.GitAhead"]
+
+[defaults]
+note = "Git GUI client; needs repo dir and remote git hosts"

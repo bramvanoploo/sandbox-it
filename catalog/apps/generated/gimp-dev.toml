@@ -1,0 +1,11 @@
+id = "gimp-dev"
+name = "gimp@dev"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gimp@dev"]
+
+[defaults]
+note = "Development build of GIMP"

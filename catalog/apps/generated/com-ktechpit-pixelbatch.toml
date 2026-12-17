@@ -1,0 +1,11 @@
+id = "com-ktechpit-pixelbatch"
+name = "PixelBatch"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.ktechpit.pixelbatch"]
+
+[defaults]
+note = "Batch image optimization"

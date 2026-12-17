@@ -1,0 +1,8 @@
+id = "jabra-direct"
+name = "jabra-direct"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["jabra-direct"]

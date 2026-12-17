@@ -1,0 +1,11 @@
+id = "oracle-data-modeler"
+name = "oracle-data-modeler"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["oracle-data-modeler"]
+
+[defaults]
+note = "Graphical data modelling tool"

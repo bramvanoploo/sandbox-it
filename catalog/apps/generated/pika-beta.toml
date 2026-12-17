@@ -1,0 +1,8 @@
+id = "pika-beta"
+name = "pika@beta"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pika@beta"]

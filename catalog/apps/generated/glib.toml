@@ -1,0 +1,11 @@
+id = "glib"
+name = "glib"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["glib"]
+
+[defaults]
+note = "Core C utility library"

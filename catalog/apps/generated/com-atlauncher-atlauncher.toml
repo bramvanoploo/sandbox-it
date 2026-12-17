@@ -1,0 +1,12 @@
+id = "com-atlauncher-atlauncher"
+name = "ATLauncher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.atlauncher.ATLauncher"]
+
+[defaults]
+extra_allowed_domains = ["api.atlauncher.com", "piston-meta.mojang.com", "launchermeta.mojang.com", "authserver.mojang.com"]
+note = "Downloads modpacks and game files"

@@ -1,0 +1,11 @@
+id = "libgrape-lite"
+name = "libgrape-lite"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libgrape-lite"]
+
+[defaults]
+note = "C++ parallel graph processing library; no standalone binary"

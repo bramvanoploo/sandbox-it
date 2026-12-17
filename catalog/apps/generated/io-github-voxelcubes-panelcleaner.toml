@@ -1,0 +1,8 @@
+id = "io-github-voxelcubes-panelcleaner"
+name = "Panel Cleaner"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.voxelcubes.panelcleaner"]

@@ -1,0 +1,8 @@
+id = "subnetcalc"
+name = "subnetcalc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["subnetcalc"]

@@ -1,0 +1,11 @@
+id = "cookie"
+name = "cookie"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cookie"]
+
+[defaults]
+note = "Browser extension for blocking tracking/profiling."

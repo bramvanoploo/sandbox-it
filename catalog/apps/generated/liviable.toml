@@ -1,0 +1,11 @@
+id = "liviable"
+name = "liviable"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["liviable"]
+
+[defaults]
+note = "Manages Linux VMs on Apple silicon"

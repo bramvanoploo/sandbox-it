@@ -1,0 +1,11 @@
+id = "font-noto-serif-gujarati"
+name = "font-noto-serif-gujarati"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-serif-gujarati"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable UI"

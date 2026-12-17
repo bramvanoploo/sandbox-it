@@ -1,0 +1,11 @@
+id = "libmsquic"
+name = "libmsquic"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmsquic"]
+
+[defaults]
+note = "QUIC protocol library; no UI."

@@ -1,0 +1,11 @@
+id = "wgpu-native"
+name = "wgpu-native"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wgpu-native"]
+
+[defaults]
+note = "Native WebGPU library build; no user-facing UI"

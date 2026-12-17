@@ -1,0 +1,11 @@
+id = "io-github-bothlab-syntalos"
+name = "syntalos"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.bothlab.syntalos"]
+
+[defaults]
+note = "No summary provided; classified as GUI desktop app."

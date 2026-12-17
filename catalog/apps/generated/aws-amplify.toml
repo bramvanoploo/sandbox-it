@@ -1,0 +1,12 @@
+id = "aws-amplify"
+name = "aws-amplify"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aws-amplify"]
+
+[defaults]
+extra_allowed_domains = ["amplify.amazonaws.com", "aws.amazon.com"]
+note = "Requires AWS credentials"

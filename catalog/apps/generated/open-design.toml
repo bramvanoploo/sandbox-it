@@ -1,0 +1,8 @@
+id = "open-design"
+name = "open-design"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["open-design"]

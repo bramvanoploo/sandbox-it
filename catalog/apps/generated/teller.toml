@@ -1,0 +1,11 @@
+id = "teller"
+name = "teller"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["teller"]
+
+[defaults]
+note = "Secrets management; may need credential store access"

@@ -1,0 +1,11 @@
+id = "font-noto-sans-cherokee"
+name = "font-noto-sans-cherokee"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-cherokee"]
+
+[defaults]
+note = "Font-only cask; installs typeface files, no executable."

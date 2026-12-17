@@ -1,0 +1,12 @@
+id = "mullvad-vpn-beta"
+name = "mullvad-vpn@beta"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mullvad-vpn@beta"]
+
+[defaults]
+extra_allowed_domains = ["mullvad.net"]
+note = "Beta channel VPN client"

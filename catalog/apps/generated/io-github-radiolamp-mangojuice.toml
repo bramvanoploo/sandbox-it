@@ -1,0 +1,11 @@
+id = "io-github-radiolamp-mangojuice"
+name = "Mango Juice"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.radiolamp.mangojuice"]
+
+[defaults]
+note = "Customizable performance overlay"

@@ -1,0 +1,12 @@
+id = "org-gnome-soundjuicer"
+name = "Sound Juicer"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.SoundJuicer"]
+
+[defaults]
+extra_allow_write = ["~/Music"]
+note = "CD ripper/encoder"

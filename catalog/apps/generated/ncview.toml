@@ -1,0 +1,11 @@
+id = "ncview"
+name = "ncview"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ncview"]
+
+[defaults]
+note = "X11 viewer for netCDF files"

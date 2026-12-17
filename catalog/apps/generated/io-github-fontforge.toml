@@ -1,0 +1,11 @@
+id = "io-github-fontforge"
+name = "Fontforge"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.Fontforge"]
+
+[defaults]
+note = "Font editor; writes font files to user font dirs."

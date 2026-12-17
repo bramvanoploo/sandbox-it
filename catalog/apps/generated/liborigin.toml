@@ -1,0 +1,11 @@
+id = "liborigin"
+name = "liborigin"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["liborigin"]
+
+[defaults]
+note = "File-format reading library, no executable entrypoint"

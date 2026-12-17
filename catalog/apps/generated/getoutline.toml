@@ -1,0 +1,11 @@
+id = "getoutline"
+name = "getoutline"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["getoutline"]
+
+[defaults]
+note = "Knowledge management / note-taking workspace"

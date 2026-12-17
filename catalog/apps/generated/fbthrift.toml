@@ -1,0 +1,11 @@
+id = "fbthrift"
+name = "fbthrift"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fbthrift"]
+
+[defaults]
+note = "Thrift compiler plus C++ server runtime"

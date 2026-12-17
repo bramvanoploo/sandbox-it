@@ -1,0 +1,11 @@
+id = "partio"
+name = "partio"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["partio"]
+
+[defaults]
+note = "Particle library with bundled CLI tools"

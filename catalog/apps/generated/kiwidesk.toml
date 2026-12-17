@@ -1,0 +1,8 @@
+id = "kiwidesk"
+name = "kiwidesk"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["kiwidesk"]

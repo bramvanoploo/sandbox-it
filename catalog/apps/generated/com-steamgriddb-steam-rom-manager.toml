@@ -1,0 +1,12 @@
+id = "com-steamgriddb-steam-rom-manager"
+name = "Steam ROM Manager"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.steamgriddb.steam-rom-manager"]
+
+[defaults]
+extra_allow_write = ["~/.config/steam-rom-manager"]
+extra_allowed_domains = ["steamgriddb.com"]

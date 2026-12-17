@@ -1,0 +1,8 @@
+id = "pypy3-11"
+name = "pypy3.11"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pypy3.11"]

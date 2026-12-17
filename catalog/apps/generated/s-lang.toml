@@ -1,0 +1,11 @@
+id = "s-lang"
+name = "s-lang"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["s-lang"]
+
+[defaults]
+note = "SLang library/runtime, no GUI"

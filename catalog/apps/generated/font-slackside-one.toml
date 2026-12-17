@@ -1,0 +1,11 @@
+id = "font-slackside-one"
+name = "font-slackside-one"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-slackside-one"]
+
+[defaults]
+note = "Font cask; installs font files only, no executable"

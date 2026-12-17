@@ -1,0 +1,11 @@
+id = "git-if"
+name = "git-if"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-if"]
+
+[defaults]
+note = "Glulx interactive-fiction interpreter"

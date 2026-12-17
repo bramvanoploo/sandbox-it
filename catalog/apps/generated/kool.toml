@@ -1,0 +1,8 @@
+id = "kool"
+name = "kool"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kool"]

@@ -1,0 +1,8 @@
+id = "org-zdoom-uzdoom"
+name = "UZDoom"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.zdoom.UZDoom"]

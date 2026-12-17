@@ -1,0 +1,11 @@
+id = "org-videolan-vlc-plugin-bdj"
+name = "Bluray Java menus (BDJ) plugin for VLC"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.videolan.VLC.Plugin.bdj"]
+
+[defaults]
+note = "VLC plugin only; no standalone entry point"

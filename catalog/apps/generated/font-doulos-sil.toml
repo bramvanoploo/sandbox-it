@@ -1,0 +1,8 @@
+id = "font-doulos-sil"
+name = "font-doulos-sil"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-doulos-sil"]

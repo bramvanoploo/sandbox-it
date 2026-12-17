@@ -1,0 +1,11 @@
+id = "sratom"
+name = "sratom"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sratom"]
+
+[defaults]
+note = "LV2/RDF serialization library; no standalone executable"

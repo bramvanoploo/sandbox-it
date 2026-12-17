@@ -1,0 +1,11 @@
+id = "libngspice"
+name = "libngspice"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libngspice"]
+
+[defaults]
+note = "SPICE simulator shared library, no bundled GUI"

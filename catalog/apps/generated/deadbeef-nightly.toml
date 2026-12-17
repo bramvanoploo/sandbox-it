@@ -1,0 +1,11 @@
+id = "deadbeef-nightly"
+name = "deadbeef@nightly"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["deadbeef@nightly"]
+
+[defaults]
+note = "Modular audio player"

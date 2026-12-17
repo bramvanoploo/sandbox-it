@@ -1,0 +1,8 @@
+id = "dvdauthor"
+name = "dvdauthor"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dvdauthor"]

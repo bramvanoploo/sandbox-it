@@ -1,0 +1,11 @@
+id = "libpqxx"
+name = "libpqxx"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libpqxx"]
+
+[defaults]
+note = "C++ PostgreSQL connector library."

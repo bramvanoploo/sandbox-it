@@ -1,0 +1,8 @@
+id = "trzsz-go"
+name = "trzsz-go"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["trzsz-go"]

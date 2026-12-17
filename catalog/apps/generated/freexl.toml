@@ -1,0 +1,11 @@
+id = "freexl"
+name = "freexl"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["freexl"]
+
+[defaults]
+note = "XLS parsing library, no GUI"

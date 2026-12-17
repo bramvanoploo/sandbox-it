@@ -1,0 +1,11 @@
+id = "kafkactl"
+name = "kafkactl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kafkactl"]
+
+[defaults]
+note = "Kafka management CLI; needs broker access."

@@ -1,0 +1,11 @@
+id = "com-github-matfantinel-reminduck"
+name = "reminduck"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.matfantinel.reminduck"]
+
+[defaults]
+note = "Reminder/notification helper"

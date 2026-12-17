@@ -1,0 +1,11 @@
+id = "libmaa"
+name = "libmaa"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmaa"]
+
+[defaults]
+note = "Data-structure library only; no executable"

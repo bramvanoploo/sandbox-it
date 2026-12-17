@@ -1,0 +1,8 @@
+id = "duplicate-annihilator-for-photos"
+name = "duplicate-annihilator-for-photos"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["duplicate-annihilator-for-photos"]

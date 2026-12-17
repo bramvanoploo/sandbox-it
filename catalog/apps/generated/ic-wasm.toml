@@ -1,0 +1,8 @@
+id = "ic-wasm"
+name = "ic-wasm"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ic-wasm"]

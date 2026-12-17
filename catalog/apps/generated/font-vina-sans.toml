@@ -1,0 +1,11 @@
+id = "font-vina-sans"
+name = "font-vina-sans"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-vina-sans"]
+
+[defaults]
+note = "Font cask; typeface files only"

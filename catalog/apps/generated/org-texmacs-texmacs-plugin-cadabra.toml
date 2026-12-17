@@ -1,0 +1,11 @@
+id = "org-texmacs-texmacs-plugin-cadabra"
+name = "Cadabra2"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.texmacs.TeXmacs.Plugin.cadabra"]
+
+[defaults]
+note = "GNU TeXmacs plugin, not a standalone app."

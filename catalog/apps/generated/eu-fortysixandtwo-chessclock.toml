@@ -1,0 +1,8 @@
+id = "eu-fortysixandtwo-chessclock"
+name = "Chess Clock"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["eu.fortysixandtwo.chessclock"]

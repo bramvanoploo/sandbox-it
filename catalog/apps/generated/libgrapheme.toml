@@ -1,0 +1,11 @@
+id = "libgrapheme"
+name = "libgrapheme"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libgrapheme"]
+
+[defaults]
+note = "Unicode string library; no standalone executable"

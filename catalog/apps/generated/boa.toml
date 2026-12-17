@@ -1,0 +1,8 @@
+id = "boa"
+name = "boa"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["boa"]

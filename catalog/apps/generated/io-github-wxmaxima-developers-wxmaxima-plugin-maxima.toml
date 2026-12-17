@@ -1,0 +1,11 @@
+id = "io-github-wxmaxima-developers-wxmaxima-plugin-maxima"
+name = "Maxima"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.wxmaxima_developers.wxMaxima.Plugin.maxima"]
+
+[defaults]
+note = "Maxima CAS plugin for wxMaxima"

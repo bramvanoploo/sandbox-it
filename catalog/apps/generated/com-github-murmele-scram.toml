@@ -1,0 +1,11 @@
+id = "com-github-murmele-scram"
+name = "Scram"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.Murmele.scram"]
+
+[defaults]
+note = "Monte Carlo probabilistic risk analysis; also ships a GUI front-end"

@@ -1,0 +1,12 @@
+id = "me-spaceinbox-actioneer"
+name = "Actioneer"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["me.spaceinbox.actioneer"]
+
+[defaults]
+extra_allowed_domains = ["api.github.com", "github.com"]
+note = "GitHub Actions run monitor"

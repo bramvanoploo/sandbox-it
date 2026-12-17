@@ -1,0 +1,12 @@
+id = "fm-cancel-ripcord"
+name = "Ripcord"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["fm.cancel.Ripcord"]
+
+[defaults]
+extra_allowed_domains = ["discord.com", "slack.com"]
+note = "Slack/Discord desktop chat client"

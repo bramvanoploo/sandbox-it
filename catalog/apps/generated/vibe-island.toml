@@ -1,0 +1,8 @@
+id = "vibe-island"
+name = "vibe-island"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vibe-island"]

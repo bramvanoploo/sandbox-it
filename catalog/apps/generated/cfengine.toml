@@ -1,0 +1,11 @@
+id = "cfengine"
+name = "cfengine"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cfengine"]
+
+[defaults]
+note = "Runs as config-management agent/daemon"

@@ -1,0 +1,11 @@
+id = "pyenv-pip-migrate"
+name = "pyenv-pip-migrate"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pyenv-pip-migrate"]
+
+[defaults]
+note = "pyenv plugin to migrate pip packages between versions"

@@ -1,0 +1,11 @@
+id = "qtserialport"
+name = "qtserialport"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qtserialport"]
+
+[defaults]
+note = "Qt serial port library"

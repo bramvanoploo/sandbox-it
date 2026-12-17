@@ -1,0 +1,11 @@
+id = "martin"
+name = "martin"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["martin"]
+
+[defaults]
+note = "Runs a tile server daemon"

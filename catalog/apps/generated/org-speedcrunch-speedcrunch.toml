@@ -1,0 +1,8 @@
+id = "org-speedcrunch-speedcrunch"
+name = "SpeedCrunch"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.speedcrunch.SpeedCrunch"]

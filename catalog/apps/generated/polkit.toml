@@ -1,0 +1,11 @@
+id = "polkit"
+name = "polkit"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["polkit"]
+
+[defaults]
+note = "Authorization daemon (polkitd) over D-Bus"

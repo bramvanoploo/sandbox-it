@@ -1,0 +1,11 @@
+id = "sleepwatcher"
+name = "sleepwatcher"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sleepwatcher"]
+
+[defaults]
+note = "macOS-only daemon; hooks sleep/wake events."

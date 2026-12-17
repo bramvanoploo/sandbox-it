@@ -1,0 +1,13 @@
+id = "tmpreaper"
+name = "tmpreaper"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tmpreaper"]
+
+[defaults]
+working_dir = "/tmp"
+extra_allow_write = ["/tmp"]
+note = "Deletes files older than a threshold; restrict to /tmp."

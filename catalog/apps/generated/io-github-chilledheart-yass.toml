@@ -1,0 +1,11 @@
+id = "io-github-chilledheart-yass"
+name = "YASS"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.chilledheart.yass"]
+
+[defaults]
+note = "Forward proxy daemon; needs outbound network access."

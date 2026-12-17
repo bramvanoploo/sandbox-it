@@ -1,0 +1,8 @@
+id = "org-hydrogenmusic-hydrogen"
+name = "Hydrogen"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.hydrogenmusic.Hydrogen"]

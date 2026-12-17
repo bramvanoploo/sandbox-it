@@ -1,0 +1,11 @@
+id = "fst"
+name = "fst"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fst"]
+
+[defaults]
+note = "Finite state transducer library, no GUI"

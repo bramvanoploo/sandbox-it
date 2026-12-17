@@ -1,0 +1,11 @@
+id = "space-oolite-oolite"
+name = "Oolite"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["space.oolite.Oolite"]
+
+[defaults]
+note = "Space opera game"

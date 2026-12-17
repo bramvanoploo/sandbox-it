@@ -1,0 +1,8 @@
+id = "macmd-viewer"
+name = "macmd-viewer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["macmd-viewer"]

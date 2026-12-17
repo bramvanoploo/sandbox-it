@@ -1,0 +1,11 @@
+id = "atlantis"
+name = "atlantis"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["atlantis"]
+
+[defaults]
+extra_allowed_domains = ["github.com", "api.github.com", "gitlab.com"]

@@ -1,0 +1,8 @@
+id = "org-kde-artikulate"
+name = "Artikulate"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.artikulate"]

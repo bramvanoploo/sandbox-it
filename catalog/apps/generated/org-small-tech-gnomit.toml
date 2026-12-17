@@ -1,0 +1,8 @@
+id = "org-small-tech-gnomit"
+name = "Gnomit"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.small_tech.Gnomit"]

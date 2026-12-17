@@ -1,0 +1,8 @@
+id = "ircii"
+name = "ircii"
+category = "productivity-chat"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["ircii"]

@@ -1,0 +1,11 @@
+id = "odo"
+name = "odo"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["odo"]
+
+[defaults]
+note = "Atomic command-line odometer."

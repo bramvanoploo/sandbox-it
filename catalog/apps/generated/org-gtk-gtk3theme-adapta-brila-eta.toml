@@ -1,0 +1,8 @@
+id = "org-gtk-gtk3theme-adapta-brila-eta"
+name = "Adapta-Brila-Eta Gtk+ theme"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Adapta-Brila-Eta"]

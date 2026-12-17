@@ -1,0 +1,8 @@
+id = "me-ppvan-psequel"
+name = "psequel"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["me.ppvan.psequel"]

@@ -1,0 +1,11 @@
+id = "in-suyogtandel-picoforge"
+name = "PicoForge"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["in.suyogtandel.picoforge"]
+
+[defaults]
+note = "Configures security keys (FIDO/OTP)"

@@ -1,0 +1,11 @@
+id = "qingg"
+name = "qingg"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qingg"]
+
+[defaults]
+note = "Wubi input method; runs as an input-method server"

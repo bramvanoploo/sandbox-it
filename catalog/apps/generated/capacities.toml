@@ -1,0 +1,8 @@
+id = "capacities"
+name = "capacities"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["capacities"]

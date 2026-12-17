@@ -1,0 +1,8 @@
+id = "vk-calls"
+name = "vk-calls"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vk-calls"]

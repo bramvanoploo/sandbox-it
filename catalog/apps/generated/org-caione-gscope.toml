@@ -1,0 +1,8 @@
+id = "org-caione-gscope"
+name = "gScope"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.caione.GScope"]

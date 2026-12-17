@@ -1,0 +1,11 @@
+id = "font-kosugi"
+name = "font-kosugi"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-kosugi"]
+
+[defaults]
+note = "Font cask; Japanese/Latin grotesque typeface files"

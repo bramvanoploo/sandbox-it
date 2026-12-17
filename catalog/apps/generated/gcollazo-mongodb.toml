@@ -1,0 +1,11 @@
+id = "gcollazo-mongodb"
+name = "gcollazo-mongodb"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gcollazo-mongodb"]
+
+[defaults]
+note = "MongoDB database server wrapper"

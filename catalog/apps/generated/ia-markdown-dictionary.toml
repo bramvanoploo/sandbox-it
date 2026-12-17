@@ -1,0 +1,8 @@
+id = "ia-markdown-dictionary"
+name = "ia-markdown-dictionary"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ia-markdown-dictionary"]

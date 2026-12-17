@@ -1,0 +1,11 @@
+id = "rbenv-bundle-exec"
+name = "rbenv-bundle-exec"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rbenv-bundle-exec"]
+
+[defaults]
+note = "rbenv plugin integrating bundler exec"

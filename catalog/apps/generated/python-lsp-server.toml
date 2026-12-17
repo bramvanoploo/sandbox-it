@@ -1,0 +1,11 @@
+id = "python-lsp-server"
+name = "python-lsp-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["python-lsp-server"]
+
+[defaults]
+note = "LSP server process; launched by editors over stdio."

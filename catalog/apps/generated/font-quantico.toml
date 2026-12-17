@@ -1,0 +1,11 @@
+id = "font-quantico"
+name = "font-quantico"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-quantico"]
+
+[defaults]
+note = "Font cask; installs typeface files into the system font directory."

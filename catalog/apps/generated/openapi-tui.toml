@@ -1,0 +1,8 @@
+id = "openapi-tui"
+name = "openapi-tui"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["openapi-tui"]

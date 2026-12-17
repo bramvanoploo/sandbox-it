@@ -1,0 +1,8 @@
+id = "im-pidgin-pidgin"
+name = "Pidgin"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["im.pidgin.Pidgin"]

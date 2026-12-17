@@ -1,0 +1,12 @@
+id = "parallel-disk-usage"
+name = "parallel-disk-usage"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["parallel-disk-usage"]
+
+[defaults]
+working_dir = "/"
+note = "Read-only disk usage scan; needs broad read access"

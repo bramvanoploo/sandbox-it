@@ -1,0 +1,11 @@
+id = "page-codeberg-petsoi-pully"
+name = "Pully"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.petsoi.pully"]
+
+[defaults]
+note = "Single-line puzzle game"

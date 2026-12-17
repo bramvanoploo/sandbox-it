@@ -1,0 +1,11 @@
+id = "io-github-dgsasha-remembrance"
+name = "Reminders"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.dgsasha.Remembrance"]
+
+[defaults]
+note = "Reminder/notification app"

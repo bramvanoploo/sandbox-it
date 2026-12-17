@@ -1,0 +1,11 @@
+id = "android-cli"
+name = "android-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["android-cli"]
+
+[defaults]
+note = "CLI wrapper for Android development with AI agent integration"

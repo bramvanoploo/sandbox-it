@@ -1,0 +1,11 @@
+id = "nogon"
+name = "nogon"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nogon"]
+
+[defaults]
+note = "Local server indexing browser history"

@@ -1,0 +1,11 @@
+id = "snipaste"
+name = "snipaste"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["snipaste"]
+
+[defaults]
+note = "Screenshot snip and pin"

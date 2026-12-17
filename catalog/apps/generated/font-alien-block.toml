@@ -1,0 +1,11 @@
+id = "font-alien-block"
+name = "font-alien-block"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-alien-block"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable app."

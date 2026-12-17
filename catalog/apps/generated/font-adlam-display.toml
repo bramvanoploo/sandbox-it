@@ -1,0 +1,11 @@
+id = "font-adlam-display"
+name = "font-adlam-display"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-adlam-display"]
+
+[defaults]
+note = "Font cask; Adlam/Latin display typeface, no executable"

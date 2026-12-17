@@ -1,0 +1,11 @@
+id = "gspell"
+name = "gspell"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gspell"]
+
+[defaults]
+note = "Spellchecking library for GTK apps; no standalone GUI."

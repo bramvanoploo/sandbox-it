@@ -1,0 +1,11 @@
+id = "kubectx"
+name = "kubectx"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kubectx"]
+
+[defaults]
+note = "Switches kubectl contexts; reads/writes ~/.kube/config"

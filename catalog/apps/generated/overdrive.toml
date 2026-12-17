@@ -1,0 +1,11 @@
+id = "overdrive"
+name = "overdrive"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["overdrive"]
+
+[defaults]
+extra_allowed_domains = ["overdrive.com"]

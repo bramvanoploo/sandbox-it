@@ -1,0 +1,11 @@
+id = "cern-ndiff"
+name = "cern-ndiff"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cern-ndiff"]
+
+[defaults]
+note = "Numerical diff tool."

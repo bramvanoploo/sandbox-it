@@ -1,0 +1,11 @@
+id = "org-kde-dragonplayer"
+name = "Dragon Player"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.dragonplayer"]
+
+[defaults]
+note = "Video playback, not editing"

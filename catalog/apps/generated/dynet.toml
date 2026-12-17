@@ -1,0 +1,11 @@
+id = "dynet"
+name = "dynet"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dynet"]
+
+[defaults]
+note = "Neural network toolkit library, no interactive UI"

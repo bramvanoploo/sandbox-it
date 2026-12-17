@@ -1,0 +1,11 @@
+id = "sratoolkit"
+name = "sratoolkit"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sratoolkit"]
+
+[defaults]
+note = "SRA download/convert utilities; network access to NCBI may be needed."

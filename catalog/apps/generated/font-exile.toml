@@ -1,0 +1,11 @@
+id = "font-exile"
+name = "font-exile"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-exile"]
+
+[defaults]
+note = "Typeface files only; no executable app."

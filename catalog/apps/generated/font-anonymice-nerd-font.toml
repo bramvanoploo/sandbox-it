@@ -1,0 +1,8 @@
+id = "font-anonymice-nerd-font"
+name = "font-anonymice-nerd-font"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-anonymice-nerd-font"]

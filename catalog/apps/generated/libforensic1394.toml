@@ -1,0 +1,11 @@
+id = "libforensic1394"
+name = "libforensic1394"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libforensic1394"]
+
+[defaults]
+note = "FireWire memory-forensics library; no executable."

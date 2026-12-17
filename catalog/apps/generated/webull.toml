@@ -1,0 +1,11 @@
+id = "webull"
+name = "webull"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["webull"]
+
+[defaults]
+note = "Brokerage desktop client"

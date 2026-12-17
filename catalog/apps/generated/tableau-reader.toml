@@ -1,0 +1,11 @@
+id = "tableau-reader"
+name = "tableau-reader"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tableau-reader"]
+
+[defaults]
+note = "Read-only Tableau workbook viewer"

@@ -1,0 +1,11 @@
+id = "firebird-emu"
+name = "firebird-emu"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["firebird-emu"]
+
+[defaults]
+note = "TI-Nspire calculator emulator"

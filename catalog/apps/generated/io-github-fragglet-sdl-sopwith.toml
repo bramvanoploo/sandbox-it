@@ -1,0 +1,11 @@
+id = "io-github-fragglet-sdl-sopwith"
+name = "Sopwith"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.fragglet.sdl_sopwith"]
+
+[defaults]
+note = "SDL game; no game category available"

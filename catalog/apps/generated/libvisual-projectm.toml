@@ -1,0 +1,11 @@
+id = "libvisual-projectm"
+name = "libvisual-projectm"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libvisual-projectm"]
+
+[defaults]
+note = "projectM visualization plugin for Libvisual."

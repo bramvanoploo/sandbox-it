@@ -1,0 +1,11 @@
+id = "pencil"
+name = "pencil"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pencil"]
+
+[defaults]
+note = "GUI prototyping/design tool"

@@ -1,0 +1,12 @@
+id = "com-yacreader-yacreader"
+name = "YACReader"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.yacreader.YACReader"]
+
+[defaults]
+extra_allow_write = ["~/.config/YACReader", "~/Comics"]
+note = "Comic reader; needs access to local library folder"

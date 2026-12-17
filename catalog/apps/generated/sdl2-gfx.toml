@@ -1,0 +1,11 @@
+id = "sdl2-gfx"
+name = "sdl2_gfx"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sdl2_gfx"]
+
+[defaults]
+note = "SDL2 drawing-primitives library"

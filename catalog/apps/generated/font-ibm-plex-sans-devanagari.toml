@@ -1,0 +1,11 @@
+id = "font-ibm-plex-sans-devanagari"
+name = "font-ibm-plex-sans-devanagari"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-ibm-plex-sans-devanagari"]
+
+[defaults]
+note = "IBM Plex Sans Devanagari typeface installed to ~/Library/Fonts"

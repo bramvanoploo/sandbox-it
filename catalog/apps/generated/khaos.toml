@@ -1,0 +1,11 @@
+id = "khaos"
+name = "khaos"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["khaos"]
+
+[defaults]
+note = "Generates load against Kafka brokers; needs network access to the cluster."

@@ -1,0 +1,8 @@
+id = "euler-py"
+name = "euler-py"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["euler-py"]

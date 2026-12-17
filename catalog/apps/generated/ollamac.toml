@@ -1,0 +1,11 @@
+id = "ollamac"
+name = "ollamac"
+category = "ai-agent"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["ollamac"]
+
+[defaults]
+note = "Terminal client talking to a local Ollama server"

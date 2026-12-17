@@ -1,0 +1,8 @@
+id = "fujifilm-x-raw-studio"
+name = "fujifilm-x-raw-studio"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["fujifilm-x-raw-studio"]

@@ -1,0 +1,8 @@
+id = "oscar64"
+name = "oscar64"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["oscar64"]

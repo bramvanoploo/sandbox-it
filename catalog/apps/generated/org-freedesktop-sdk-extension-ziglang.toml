@@ -1,0 +1,11 @@
+id = "org-freedesktop-sdk-extension-ziglang"
+name = "Zig SDK Extension"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.ziglang"]
+
+[defaults]
+note = "Zig compiler toolchain for building."

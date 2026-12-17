@@ -1,0 +1,11 @@
+id = "pass-import"
+name = "pass-import"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pass-import"]
+
+[defaults]
+extra_allow_write = ["~/.password-store"]

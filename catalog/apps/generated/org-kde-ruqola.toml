@@ -1,0 +1,11 @@
+id = "org-kde-ruqola"
+name = "Ruqola"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.ruqola"]
+
+[defaults]
+note = "Rocket.Chat client; server URL user-configured"

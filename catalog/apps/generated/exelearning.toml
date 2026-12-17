@@ -1,0 +1,8 @@
+id = "exelearning"
+name = "exelearning"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["exelearning"]

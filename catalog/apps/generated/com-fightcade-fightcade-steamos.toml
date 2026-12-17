@@ -1,0 +1,11 @@
+id = "com-fightcade-fightcade-steamos"
+name = "Fightcade SteamOS Addon"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.fightcade.Fightcade.Steamos"]
+
+[defaults]
+note = "SteamOS/Fightcade QoL tweaks; needs access to emulator config dirs"

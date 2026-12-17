@@ -1,0 +1,11 @@
+id = "font-pompiere"
+name = "font-pompiere"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-pompiere"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]

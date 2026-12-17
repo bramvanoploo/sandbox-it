@@ -1,0 +1,11 @@
+id = "chat-moin-moin"
+name = "Moin"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["chat.moin.moin"]
+
+[defaults]
+note = "Voice and screen sharing meetings"

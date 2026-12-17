@@ -1,0 +1,11 @@
+id = "org-citra-emu-citra"
+name = "citra"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.citra_emu.citra"]
+
+[defaults]
+note = "Nintendo 3DS emulator"

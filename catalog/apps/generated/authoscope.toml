@@ -1,0 +1,8 @@
+id = "authoscope"
+name = "authoscope"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["authoscope"]

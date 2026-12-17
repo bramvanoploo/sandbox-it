@@ -1,0 +1,8 @@
+id = "cargo-insta"
+name = "cargo-insta"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cargo-insta"]

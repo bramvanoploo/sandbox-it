@@ -1,0 +1,11 @@
+id = "com-github-nrittsti-ntag"
+name = "NTag (audio file tag editor)"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.nrittsti.NTag"]
+
+[defaults]
+note = "Graphical audio metadata/tag editor"

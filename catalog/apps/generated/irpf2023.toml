@@ -1,0 +1,8 @@
+id = "irpf2023"
+name = "irpf2023"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["irpf2023"]

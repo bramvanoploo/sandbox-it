@@ -1,0 +1,11 @@
+id = "qt5compat"
+name = "qt5compat"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qt5compat"]
+
+[defaults]
+note = "Qt 5 compatibility module library"

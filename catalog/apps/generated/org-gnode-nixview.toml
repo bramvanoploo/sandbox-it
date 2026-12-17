@@ -1,0 +1,11 @@
+id = "org-gnode-nixview"
+name = "NixView"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnode.NixView"]
+
+[defaults]
+note = "Small GUI viewer for Nix data files"

@@ -1,0 +1,11 @@
+id = "nixpacks"
+name = "nixpacks"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nixpacks"]
+
+[defaults]
+note = "Builds container images from source; needs Docker daemon access."

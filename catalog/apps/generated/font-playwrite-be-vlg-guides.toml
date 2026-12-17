@@ -1,0 +1,11 @@
+id = "font-playwrite-be-vlg-guides"
+name = "font-playwrite-be-vlg-guides"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-be-vlg-guides"]
+
+[defaults]
+note = "Font package with writing guides; no executable"

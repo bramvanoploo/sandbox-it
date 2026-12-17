@@ -1,0 +1,8 @@
+id = "uade"
+name = "uade"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["uade"]

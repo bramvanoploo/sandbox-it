@@ -1,0 +1,11 @@
+id = "org-kde-optiimage"
+name = "OptiImage"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.optiimage"]
+
+[defaults]
+note = "Batch image compression"

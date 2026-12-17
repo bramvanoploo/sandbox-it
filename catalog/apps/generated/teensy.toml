@@ -1,0 +1,11 @@
+id = "teensy"
+name = "teensy"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["teensy"]
+
+[defaults]
+note = "Firmware flashing helper"

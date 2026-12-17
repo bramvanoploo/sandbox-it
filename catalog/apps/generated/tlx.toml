@@ -1,0 +1,11 @@
+id = "tlx"
+name = "tlx"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tlx"]
+
+[defaults]
+note = "Header-only C++ library; no runnable binary"

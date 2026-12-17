@@ -1,0 +1,11 @@
+id = "net-filebot-filebot"
+name = "FileBot"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.filebot.FileBot"]
+
+[defaults]
+note = "Batch media file renaming"

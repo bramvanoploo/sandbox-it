@@ -1,0 +1,11 @@
+id = "libdvdcss"
+name = "libdvdcss"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libdvdcss"]
+
+[defaults]
+note = "DVD decryption access library used by media players."

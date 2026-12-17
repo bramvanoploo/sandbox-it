@@ -1,0 +1,8 @@
+id = "kern"
+name = "kern"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["kern"]

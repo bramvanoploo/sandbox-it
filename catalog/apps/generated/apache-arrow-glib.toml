@@ -1,0 +1,11 @@
+id = "apache-arrow-glib"
+name = "apache-arrow-glib"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["apache-arrow-glib"]
+
+[defaults]
+note = "GLib bindings for Arrow; library only"

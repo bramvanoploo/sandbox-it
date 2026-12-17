@@ -1,0 +1,12 @@
+id = "font-copse"
+name = "font-copse"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-copse"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font files only; no executable"

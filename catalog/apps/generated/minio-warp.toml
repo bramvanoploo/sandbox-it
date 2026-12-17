@@ -1,0 +1,8 @@
+id = "minio-warp"
+name = "minio-warp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["minio-warp"]

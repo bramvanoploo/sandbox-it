@@ -1,0 +1,8 @@
+id = "org-jacktrip-jacktrip"
+name = "JackTrip"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.jacktrip.JackTrip"]

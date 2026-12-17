@@ -1,0 +1,11 @@
+id = "jerryscript"
+name = "jerryscript"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jerryscript"]
+
+[defaults]
+note = "lightweight JS engine with jerry shell"

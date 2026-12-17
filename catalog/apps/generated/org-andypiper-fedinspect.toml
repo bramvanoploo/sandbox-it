@@ -1,0 +1,11 @@
+id = "org-andypiper-fedinspect"
+name = "Fedinspect"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.andypiper.Fedinspect"]
+
+[defaults]
+note = "Inspects Fediverse server software and stats"

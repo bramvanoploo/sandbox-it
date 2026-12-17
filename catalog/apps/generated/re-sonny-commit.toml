@@ -1,0 +1,11 @@
+id = "re-sonny-commit"
+name = "Commit"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["re.sonny.Commit"]
+
+[defaults]
+note = "Commit message editor helper"

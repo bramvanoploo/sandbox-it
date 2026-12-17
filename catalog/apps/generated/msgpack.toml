@@ -1,0 +1,11 @@
+id = "msgpack"
+name = "msgpack"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["msgpack"]
+
+[defaults]
+note = "C library only; no standalone binary"

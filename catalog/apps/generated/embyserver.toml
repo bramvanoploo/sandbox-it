@@ -1,0 +1,11 @@
+id = "embyserver"
+name = "embyserver"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["embyserver"]
+
+[defaults]
+note = "Runs as a media server daemon with web UI"

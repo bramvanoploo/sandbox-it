@@ -1,0 +1,8 @@
+id = "gcc-10"
+name = "gcc@10"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gcc@10"]

@@ -1,0 +1,8 @@
+id = "pro-saladin-eeman"
+name = "Eeman"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["pro.saladin.Eeman"]

@@ -1,0 +1,11 @@
+id = "net-sourceforge-projectm"
+name = "projectM"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sourceforge.projectM"]
+
+[defaults]
+note = "3D audio-reactive music visualizer"

@@ -1,0 +1,8 @@
+id = "boxy-suite"
+name = "boxy-suite"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["boxy-suite"]

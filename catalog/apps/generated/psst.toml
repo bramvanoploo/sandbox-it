@@ -1,0 +1,12 @@
+id = "psst"
+name = "psst"
+category = "audio-production"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["psst"]
+
+[defaults]
+note = "TUI Spotify client; requires Spotify account credentials."
+extra_allowed_domains = ["spotify.com", "scdn.co"]

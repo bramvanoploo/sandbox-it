@@ -1,0 +1,11 @@
+id = "sshs"
+name = "sshs"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["sshs"]
+
+[defaults]
+note = "Terminal UI SSH client"

@@ -1,0 +1,8 @@
+id = "google-chat"
+name = "google-chat"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["google-chat"]

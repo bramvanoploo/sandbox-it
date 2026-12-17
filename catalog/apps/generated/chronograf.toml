@@ -1,0 +1,11 @@
+id = "chronograf"
+name = "chronograf"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["chronograf"]
+
+[defaults]
+note = "Web UI server for the TICK stack; needs InfluxDB"

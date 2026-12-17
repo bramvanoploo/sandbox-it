@@ -1,0 +1,11 @@
+id = "libtins"
+name = "libtins"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libtins"]
+
+[defaults]
+note = "C++ packet sniffing/crafting library; no GUI"

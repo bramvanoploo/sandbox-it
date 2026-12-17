@@ -1,0 +1,11 @@
+id = "font-mr-de-haviland"
+name = "font-mr-de-haviland"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-mr-de-haviland"]
+
+[defaults]
+note = "Font cask: installs typeface files only, no executable."

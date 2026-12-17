@@ -1,0 +1,8 @@
+id = "io-github-java-decompiler-jd-gui"
+name = "JD-GUI"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.java_decompiler.jd-gui"]

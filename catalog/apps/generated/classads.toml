@@ -1,0 +1,11 @@
+id = "classads"
+name = "classads"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["classads"]
+
+[defaults]
+note = "HTCondor ClassAd tooling; runs alongside condor master/submit daemons."

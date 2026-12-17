@@ -1,0 +1,8 @@
+id = "diversion-app"
+name = "diversion-app"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["diversion-app"]

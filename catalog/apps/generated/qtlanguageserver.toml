@@ -1,0 +1,11 @@
+id = "qtlanguageserver"
+name = "qtlanguageserver"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qtlanguageserver"]
+
+[defaults]
+note = "Qt LSP/JSON-RPC library; runs as a language server process, not a standalone app."

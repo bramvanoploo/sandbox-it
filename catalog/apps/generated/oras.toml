@@ -1,0 +1,11 @@
+id = "oras"
+name = "oras"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["oras"]
+
+[defaults]
+note = "Push/pull OCI artifacts to registries"

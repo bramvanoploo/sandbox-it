@@ -1,0 +1,11 @@
+id = "org-mfek-mfekglif"
+name = "MFEKglif"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.mfek.MFEKglif"]
+
+[defaults]
+note = "Font glyph editor (MFEK project)"

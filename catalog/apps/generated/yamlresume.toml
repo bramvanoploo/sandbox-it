@@ -1,0 +1,8 @@
+id = "yamlresume"
+name = "yamlresume"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["yamlresume"]

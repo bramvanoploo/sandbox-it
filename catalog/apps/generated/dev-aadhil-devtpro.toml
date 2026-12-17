@@ -1,0 +1,11 @@
+id = "dev-aadhil-devtpro"
+name = "DevT Pro"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.aadhil.devtpro"]
+
+[defaults]
+note = "Offline JSON/dev utilities"

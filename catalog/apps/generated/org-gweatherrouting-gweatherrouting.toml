@@ -1,0 +1,8 @@
+id = "org-gweatherrouting-gweatherrouting"
+name = "GWeatherRouting"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gweatherrouting.gweatherrouting"]

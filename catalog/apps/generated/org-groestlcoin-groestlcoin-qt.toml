@@ -1,0 +1,11 @@
+id = "org-groestlcoin-groestlcoin-qt"
+name = "Groestlcoin Core"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.groestlcoin.groestlcoin-qt"]
+
+[defaults]
+extra_allow_write = ["~/.groestlcoin"]

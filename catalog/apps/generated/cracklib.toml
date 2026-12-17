@@ -1,0 +1,11 @@
+id = "cracklib"
+name = "cracklib"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cracklib"]
+
+[defaults]
+note = "Password-strength checking library; no interactive UI."

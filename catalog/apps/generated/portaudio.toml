@@ -1,0 +1,11 @@
+id = "portaudio"
+name = "portaudio"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["portaudio"]
+
+[defaults]
+note = "Audio I/O library, no GUI"

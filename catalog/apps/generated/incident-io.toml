@@ -1,0 +1,8 @@
+id = "incident-io"
+name = "incident-io"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["incident-io"]

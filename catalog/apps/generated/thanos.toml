@@ -1,0 +1,12 @@
+id = "thanos"
+name = "thanos"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["thanos"]
+
+[defaults]
+note = "Long-running Prometheus sidecar/daemon"
+extra_allow_write = ["/var/lib/thanos"]

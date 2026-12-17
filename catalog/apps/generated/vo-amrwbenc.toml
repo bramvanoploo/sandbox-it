@@ -1,0 +1,11 @@
+id = "vo-amrwbenc"
+name = "vo-amrwbenc"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vo-amrwbenc"]
+
+[defaults]
+note = "Encoder library only; no standalone executable"

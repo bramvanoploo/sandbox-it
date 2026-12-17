@@ -1,0 +1,11 @@
+id = "zeromq"
+name = "zeromq"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zeromq"]
+
+[defaults]
+note = "Messaging library; no standalone app binary"

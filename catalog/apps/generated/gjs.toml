@@ -1,0 +1,11 @@
+id = "gjs"
+name = "gjs"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gjs"]
+
+[defaults]
+note = "JavaScript interpreter/bindings for GNOME"

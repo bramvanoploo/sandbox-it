@@ -1,0 +1,11 @@
+id = "font-libertinus-keyboard"
+name = "font-libertinus-keyboard"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-libertinus-keyboard"]
+
+[defaults]
+note = "Font cask: symbol font for drawing keyboard key labels."

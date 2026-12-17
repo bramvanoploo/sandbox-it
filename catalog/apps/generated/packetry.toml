@@ -1,0 +1,11 @@
+id = "packetry"
+name = "packetry"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["packetry"]
+
+[defaults]
+note = "GUI USB 2.0 protocol analyzer for Cynthion hardware"

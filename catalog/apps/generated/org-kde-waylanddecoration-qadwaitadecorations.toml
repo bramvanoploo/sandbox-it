@@ -1,0 +1,11 @@
+id = "org-kde-waylanddecoration-qadwaitadecorations"
+name = "QAdwaitaDecorations"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.WaylandDecoration.QAdwaitaDecorations"]
+
+[defaults]
+note = "Qt client-side decoration plugin, not a standalone app."

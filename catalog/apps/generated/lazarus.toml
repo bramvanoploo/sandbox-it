@@ -1,0 +1,11 @@
+id = "lazarus"
+name = "lazarus"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["lazarus"]
+
+[defaults]
+note = "RAD IDE; needs write access to project dirs"

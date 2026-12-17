@@ -1,0 +1,11 @@
+id = "com-github-amikha1lov-recapp"
+name = "RecApp"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.amikha1lov.RecApp"]
+
+[defaults]
+note = "Screen recorder; needs access to display/session bus."

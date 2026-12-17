@@ -1,0 +1,11 @@
+id = "com-github-sdv43-whaler"
+name = "Whaler"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.sdv43.whaler"]
+
+[defaults]
+note = "GUI front-end for Docker containers"

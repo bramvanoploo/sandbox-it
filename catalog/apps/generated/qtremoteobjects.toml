@@ -1,0 +1,11 @@
+id = "qtremoteobjects"
+name = "qtremoteobjects"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qtremoteobjects"]
+
+[defaults]
+note = "Qt IPC library; no standalone app"

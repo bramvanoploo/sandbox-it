@@ -1,0 +1,8 @@
+id = "sqlpro-for-sqlite"
+name = "sqlpro-for-sqlite"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sqlpro-for-sqlite"]

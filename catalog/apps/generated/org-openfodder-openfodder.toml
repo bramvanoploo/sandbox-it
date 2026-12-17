@@ -1,0 +1,11 @@
+id = "org-openfodder-openfodder"
+name = "OpenFodder"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.openfodder.OpenFodder"]
+
+[defaults]
+note = "Retro game (Cannon Fodder port); no game category available"

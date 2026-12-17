@@ -1,0 +1,11 @@
+id = "org-bitbucket-mystery-keeper-vapoursyntheditor-plugin-ffms2"
+name = "FFMS2 Plugin"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.bitbucket.mystery_keeper.VapourSynthEditor.Plugin.FFMS2"]
+
+[defaults]
+note = "VapourSynth source plugin, not a standalone app"

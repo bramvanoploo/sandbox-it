@@ -1,0 +1,11 @@
+id = "slashem"
+name = "slashem"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["slashem"]
+
+[defaults]
+note = "Terminal roguelike game."

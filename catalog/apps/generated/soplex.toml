@@ -1,0 +1,11 @@
+id = "soplex"
+name = "soplex"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["soplex"]
+
+[defaults]
+note = "Linear programming solver CLI"

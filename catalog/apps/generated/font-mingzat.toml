@@ -1,0 +1,12 @@
+id = "font-mingzat"
+name = "font-mingzat"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-mingzat"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Typeface cask; installs font files only."

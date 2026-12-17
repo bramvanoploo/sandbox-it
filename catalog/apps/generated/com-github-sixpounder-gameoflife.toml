@@ -1,0 +1,8 @@
+id = "com-github-sixpounder-gameoflife"
+name = "Game of Life"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.sixpounder.GameOfLife"]

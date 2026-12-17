@@ -1,0 +1,11 @@
+id = "amical"
+name = "amical"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["amical"]
+
+[defaults]
+note = "Dictation requires microphone and accessibility permissions."

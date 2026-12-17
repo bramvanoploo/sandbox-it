@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-lv2plugins-gxplugins"
+name = "GxPlugins"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Lv2Plugins.GxPlugins"]
+
+[defaults]
+note = "LV2 guitar amp/effects plugins; loaded by a DAW host"

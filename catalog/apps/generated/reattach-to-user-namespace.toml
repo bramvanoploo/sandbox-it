@@ -1,0 +1,11 @@
+id = "reattach-to-user-namespace"
+name = "reattach-to-user-namespace"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["reattach-to-user-namespace"]
+
+[defaults]
+note = "Wrapper used by tmux to reattach to the macOS user namespace."

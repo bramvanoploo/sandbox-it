@@ -1,0 +1,11 @@
+id = "gonhanh"
+name = "gonhanh"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gonhanh"]
+
+[defaults]
+note = "Input method engine daemon; interacts via system IME framework"

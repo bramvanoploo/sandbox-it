@@ -1,0 +1,8 @@
+id = "com-gigitux-gtkwhats"
+name = "gtkwhats"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.gigitux.gtkwhats"]

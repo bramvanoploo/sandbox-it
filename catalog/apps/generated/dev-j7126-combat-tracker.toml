@@ -1,0 +1,8 @@
+id = "dev-j7126-combat-tracker"
+name = "Combat Tracker"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.j7126.combat_tracker"]

@@ -1,0 +1,11 @@
+id = "com-valvesoftware-steam-utility-thcrap-steam-proton-wrapper"
+name = "thcrap-steam-proton-wrapper"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.valvesoftware.Steam.Utility.thcrap_steam_proton_wrapper"]
+
+[defaults]
+note = "Wrapper script launching Touhou patcher under Steam/Proton."

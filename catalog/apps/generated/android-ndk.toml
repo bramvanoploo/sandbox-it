@@ -1,0 +1,8 @@
+id = "android-ndk"
+name = "android-ndk"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["android-ndk"]

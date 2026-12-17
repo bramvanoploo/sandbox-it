@@ -1,0 +1,11 @@
+id = "org-svxlink-qtel"
+name = "Qtel"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.svxlink.Qtel"]
+
+[defaults]
+note = "EchoLink voice client; needs network access"

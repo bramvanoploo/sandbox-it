@@ -1,0 +1,11 @@
+id = "physfs"
+name = "physfs"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["physfs"]
+
+[defaults]
+note = "Archive-access library, no standalone binary"

@@ -1,0 +1,11 @@
+id = "wezterm-nightly"
+name = "wezterm@nightly"
+category = "cli-tool"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["wezterm@nightly"]
+
+[defaults]
+note = "Nightly terminal emulator build"

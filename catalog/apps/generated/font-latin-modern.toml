@@ -1,0 +1,11 @@
+id = "font-latin-modern"
+name = "font-latin-modern"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-latin-modern"]
+
+[defaults]
+note = "Font cask; TeX-oriented Latin Modern text typefaces."

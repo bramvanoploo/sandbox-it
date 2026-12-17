@@ -1,0 +1,11 @@
+id = "pure-ftpd"
+name = "pure-ftpd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pure-ftpd"]
+
+[defaults]
+note = "FTP daemon; needs config and data dir"

@@ -1,0 +1,11 @@
+id = "jupp"
+name = "jupp"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["jupp"]
+
+[defaults]
+note = "Terminal screen editor for programmers"

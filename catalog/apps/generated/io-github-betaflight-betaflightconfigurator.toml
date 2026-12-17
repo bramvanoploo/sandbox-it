@@ -1,0 +1,11 @@
+id = "io-github-betaflight-betaflightconfigurator"
+name = "Betaflight Configurator"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.betaflight.BetaflightConfigurator"]
+
+[defaults]
+note = "Talks to flight controller over USB/serial; needs device access."

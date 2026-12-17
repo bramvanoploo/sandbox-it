@@ -1,0 +1,11 @@
+id = "com-github-gradienceteam-gradience"
+name = "Gradience"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.GradienceTeam.Gradience"]
+
+[defaults]
+note = "GTK theme/color customizer; writes to user config."

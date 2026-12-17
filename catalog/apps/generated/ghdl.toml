@@ -1,0 +1,11 @@
+id = "ghdl"
+name = "ghdl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ghdl"]
+
+[defaults]
+note = "VHDL simulator; compile and run designs from the command line"

@@ -1,0 +1,11 @@
+id = "angband-app"
+name = "angband-app"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["angband-app"]
+
+[defaults]
+note = "Game; no catalog category fits"

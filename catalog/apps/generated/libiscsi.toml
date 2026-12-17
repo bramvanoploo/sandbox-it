@@ -1,0 +1,11 @@
+id = "libiscsi"
+name = "libiscsi"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libiscsi"]
+
+[defaults]
+note = "Includes iscsi-ls/iscsi-inq utilities"

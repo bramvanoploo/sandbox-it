@@ -1,0 +1,11 @@
+id = "pwnat"
+name = "pwnat"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pwnat"]
+
+[defaults]
+note = "Long-running NAT traversal proxy daemon"

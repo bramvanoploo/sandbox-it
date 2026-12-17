@@ -1,0 +1,11 @@
+id = "font-noto-sans-tangsa"
+name = "font-noto-sans-tangsa"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-tangsa"]
+
+[defaults]
+note = "Font package; no executable to sandbox"

@@ -1,0 +1,8 @@
+id = "rustywind"
+name = "rustywind"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rustywind"]

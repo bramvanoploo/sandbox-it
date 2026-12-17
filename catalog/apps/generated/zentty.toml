@@ -1,0 +1,8 @@
+id = "zentty"
+name = "zentty"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["zentty"]

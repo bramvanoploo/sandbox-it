@@ -1,0 +1,11 @@
+id = "font-noto-serif-nyiakeng-puachue-hmong"
+name = "font-noto-serif-nyiakeng-puachue-hmong"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-serif-nyiakeng-puachue-hmong"]
+
+[defaults]
+note = "Font package; no executable, installs typeface files"

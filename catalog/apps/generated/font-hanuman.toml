@@ -1,0 +1,11 @@
+id = "font-hanuman"
+name = "font-hanuman"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-hanuman"]
+
+[defaults]
+note = "Font package; no runtime interface."

@@ -1,0 +1,8 @@
+id = "tales-of-majeyal"
+name = "tales-of-majeyal"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tales-of-majeyal"]

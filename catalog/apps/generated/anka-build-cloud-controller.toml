@@ -1,0 +1,11 @@
+id = "anka-build-cloud-controller"
+name = "anka-build-cloud-controller"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["anka-build-cloud-controller"]
+
+[defaults]
+note = "VM orchestration controller with GUI and API"

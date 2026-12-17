@@ -1,0 +1,8 @@
+id = "com-qzandronum-q-zandronum"
+name = "Q-Zandronum"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.qzandronum.Q-Zandronum"]

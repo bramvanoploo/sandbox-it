@@ -1,0 +1,8 @@
+id = "motrix-beta"
+name = "motrix@beta"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["motrix@beta"]

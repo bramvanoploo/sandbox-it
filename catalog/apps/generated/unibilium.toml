@@ -1,0 +1,11 @@
+id = "unibilium"
+name = "unibilium"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["unibilium"]
+
+[defaults]
+note = "Terminfo library only; no executable entrypoint"

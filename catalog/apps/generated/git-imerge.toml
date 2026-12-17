@@ -1,0 +1,8 @@
+id = "git-imerge"
+name = "git-imerge"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-imerge"]

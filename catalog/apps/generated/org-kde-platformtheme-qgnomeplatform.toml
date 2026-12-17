@@ -1,0 +1,11 @@
+id = "org-kde-platformtheme-qgnomeplatform"
+name = "QGnomePlatform"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.PlatformTheme.QGnomePlatform"]
+
+[defaults]
+note = "Qt platform theme plugin exposing GNOME settings; not a standalone app."

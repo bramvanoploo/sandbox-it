@@ -1,0 +1,11 @@
+id = "dartsim"
+name = "dartsim"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dartsim"]
+
+[defaults]
+note = "Robotics simulation toolkit; includes CLI utilities and GUI viewers."

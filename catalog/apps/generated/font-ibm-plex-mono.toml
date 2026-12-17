@@ -1,0 +1,11 @@
+id = "font-ibm-plex-mono"
+name = "font-ibm-plex-mono"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-ibm-plex-mono"]
+
+[defaults]
+note = "Font files only; no executable UI"

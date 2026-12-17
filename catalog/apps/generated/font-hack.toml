@@ -1,0 +1,12 @@
+id = "font-hack"
+name = "font-hack"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-hack"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Monospaced coding font; files only, no executable."

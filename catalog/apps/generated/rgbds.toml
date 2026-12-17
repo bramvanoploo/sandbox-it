@@ -1,0 +1,11 @@
+id = "rgbds"
+name = "rgbds"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rgbds"]
+
+[defaults]
+note = "GameBoy assembler/linker toolchain (rgbasm, rgblink, rgbfix)"

@@ -1,0 +1,11 @@
+id = "forgejo-runner"
+name = "forgejo-runner"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["forgejo-runner"]
+
+[defaults]
+note = "Runs CI jobs as a long-lived worker"

@@ -1,0 +1,11 @@
+id = "eclipse-installer"
+name = "eclipse-installer"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["eclipse-installer"]
+
+[defaults]
+note = "Installer/updater for Eclipse packages"

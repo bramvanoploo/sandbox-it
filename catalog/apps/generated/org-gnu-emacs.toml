@@ -1,0 +1,8 @@
+id = "org-gnu-emacs"
+name = "GNU Emacs"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnu.emacs"]

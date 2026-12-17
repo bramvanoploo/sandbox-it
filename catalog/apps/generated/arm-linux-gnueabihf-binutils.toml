@@ -1,0 +1,8 @@
+id = "arm-linux-gnueabihf-binutils"
+name = "arm-linux-gnueabihf-binutils"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["arm-linux-gnueabihf-binutils"]

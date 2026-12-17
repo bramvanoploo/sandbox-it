@@ -1,0 +1,11 @@
+id = "displaycal"
+name = "displaycal"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["displaycal"]
+
+[defaults]
+note = "Bundles ArgyllCMS; calibration writes display profiles"

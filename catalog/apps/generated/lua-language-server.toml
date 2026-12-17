@@ -1,0 +1,11 @@
+id = "lua-language-server"
+name = "lua-language-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lua-language-server"]
+
+[defaults]
+note = "LSP server process started by an editor."

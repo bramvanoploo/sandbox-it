@@ -1,0 +1,11 @@
+id = "io-github-johnfactotum-runemaster"
+name = "Runemaster"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.johnfactotum.Runemaster"]
+
+[defaults]
+note = "Unicode/runic character helper"

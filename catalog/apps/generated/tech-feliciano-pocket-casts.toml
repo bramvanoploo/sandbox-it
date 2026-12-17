@@ -1,0 +1,11 @@
+id = "tech-feliciano-pocket-casts"
+name = "Pocket Casts"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["tech.feliciano.pocket-casts"]
+
+[defaults]
+note = "Podcast player"

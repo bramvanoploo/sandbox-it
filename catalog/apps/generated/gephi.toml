@@ -1,0 +1,11 @@
+id = "gephi"
+name = "gephi"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gephi"]
+
+[defaults]
+note = "Graph/network visualization and analysis desktop app"

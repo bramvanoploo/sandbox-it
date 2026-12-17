@@ -1,0 +1,12 @@
+id = "font-stix-two-math"
+name = "font-stix-two-math"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-stix-two-math"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; OpenType math font files only."

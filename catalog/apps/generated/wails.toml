@@ -1,0 +1,11 @@
+id = "wails"
+name = "wails"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wails"]
+
+[defaults]
+note = "Scaffolds and builds Go desktop GUI apps"

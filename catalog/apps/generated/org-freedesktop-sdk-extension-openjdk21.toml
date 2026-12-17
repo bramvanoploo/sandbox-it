@@ -1,0 +1,11 @@
+id = "org-freedesktop-sdk-extension-openjdk21"
+name = "OpenJDK 21 SDK Extension"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.openjdk21"]
+
+[defaults]
+note = "Provides java/javac command-line tools"

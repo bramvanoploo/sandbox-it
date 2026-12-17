@@ -1,0 +1,11 @@
+id = "libxvmc"
+name = "libxvmc"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxvmc"]
+
+[defaults]
+note = "X.Org X-Video Motion Compensation library"

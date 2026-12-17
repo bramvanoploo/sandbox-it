@@ -1,0 +1,11 @@
+id = "lifelines"
+name = "lifelines"
+category = "desktop-utility"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["lifelines"]
+
+[defaults]
+note = "Text-mode genealogy record manager"

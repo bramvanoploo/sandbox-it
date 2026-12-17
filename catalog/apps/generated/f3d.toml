@@ -1,0 +1,11 @@
+id = "f3d"
+name = "f3d"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["f3d"]
+
+[defaults]
+note = "OpenGL 3D mesh viewer"

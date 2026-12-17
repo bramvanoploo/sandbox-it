@@ -1,0 +1,8 @@
+id = "vibemeter"
+name = "vibemeter"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vibemeter"]

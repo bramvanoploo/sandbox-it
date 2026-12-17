@@ -1,0 +1,11 @@
+id = "font-inconsolata-lgc"
+name = "font-inconsolata-lgc"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-inconsolata-lgc"]
+
+[defaults]
+note = "Font cask; monospaced typeface"

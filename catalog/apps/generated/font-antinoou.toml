@@ -1,0 +1,11 @@
+id = "font-antinoou"
+name = "font-antinoou"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-antinoou"]
+
+[defaults]
+note = "Font cask; installs font files only, no runtime."

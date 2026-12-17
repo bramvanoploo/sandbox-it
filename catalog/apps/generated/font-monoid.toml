@@ -1,0 +1,11 @@
+id = "font-monoid"
+name = "font-monoid"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-monoid"]
+
+[defaults]
+note = "Font cask; installs typeface files into system font directories."

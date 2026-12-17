@@ -1,0 +1,11 @@
+id = "com-bitstower-markets"
+name = "Markets"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.bitstower.Markets"]
+
+[defaults]
+note = "Stock market ticker"

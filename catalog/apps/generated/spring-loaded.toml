@@ -1,0 +1,11 @@
+id = "spring-loaded"
+name = "spring-loaded"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["spring-loaded"]
+
+[defaults]
+note = "JVM agent jar loaded via -javaagent, not standalone."

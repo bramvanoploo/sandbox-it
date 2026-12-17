@@ -1,0 +1,11 @@
+id = "manuskript"
+name = "manuskript"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["manuskript"]
+
+[defaults]
+note = "Writing tool"

@@ -1,0 +1,11 @@
+id = "openfpgaloader"
+name = "openfpgaloader"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openfpgaloader"]
+
+[defaults]
+note = "Programs FPGA devices over USB/JTAG; needs hardware access"

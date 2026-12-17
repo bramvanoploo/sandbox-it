@@ -1,0 +1,11 @@
+id = "libosip"
+name = "libosip"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libosip"]
+
+[defaults]
+note = "SIP/eXosip2 stack library, no standalone app"

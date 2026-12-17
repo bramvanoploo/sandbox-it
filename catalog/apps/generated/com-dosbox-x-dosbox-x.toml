@@ -1,0 +1,11 @@
+id = "com-dosbox-x-dosbox-x"
+name = "DOSBox-X"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.dosbox_x.DOSBox-X"]
+
+[defaults]
+note = "x86/DOS emulator with GUI front end"

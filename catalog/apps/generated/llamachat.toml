@@ -1,0 +1,8 @@
+id = "llamachat"
+name = "llamachat"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["llamachat"]

@@ -1,0 +1,8 @@
+id = "stm32flash"
+name = "stm32flash"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["stm32flash"]

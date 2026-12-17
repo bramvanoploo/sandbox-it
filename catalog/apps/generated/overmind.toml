@@ -1,0 +1,11 @@
+id = "overmind"
+name = "overmind"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["overmind"]
+
+[defaults]
+note = "Long-running process supervisor for Procfile apps."

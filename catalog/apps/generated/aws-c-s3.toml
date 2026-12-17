@@ -1,0 +1,11 @@
+id = "aws-c-s3"
+name = "aws-c-s3"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aws-c-s3"]
+
+[defaults]
+note = "C99 library dependency, no executable"

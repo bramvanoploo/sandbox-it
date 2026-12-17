@@ -1,0 +1,8 @@
+id = "geogebra-5"
+name = "geogebra@5"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["geogebra@5"]

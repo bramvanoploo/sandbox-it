@@ -1,0 +1,8 @@
+id = "vile"
+name = "vile"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["vile"]

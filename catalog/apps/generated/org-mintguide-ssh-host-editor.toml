@@ -1,0 +1,11 @@
+id = "org-mintguide-ssh-host-editor"
+name = "SSH Host Editor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.mintguide.ssh-host-editor"]
+
+[defaults]
+extra_allow_write = ["~/.ssh/config"]

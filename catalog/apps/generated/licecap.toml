@@ -1,0 +1,11 @@
+id = "licecap"
+name = "licecap"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["licecap"]
+
+[defaults]
+note = "Animated GIF screen capture"

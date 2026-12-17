@@ -1,0 +1,11 @@
+id = "diary"
+name = "diary"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["diary"]
+
+[defaults]
+note = "Text-based journaling; keep entries in a writable dir"

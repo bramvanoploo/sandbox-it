@@ -1,0 +1,11 @@
+id = "vulkan-validationlayers"
+name = "vulkan-validationlayers"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vulkan-validationlayers"]
+
+[defaults]
+note = "API validation layers loaded at runtime"

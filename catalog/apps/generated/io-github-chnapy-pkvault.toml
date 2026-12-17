@@ -1,0 +1,8 @@
+id = "io-github-chnapy-pkvault"
+name = "PKVault"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.chnapy.pkvault"]

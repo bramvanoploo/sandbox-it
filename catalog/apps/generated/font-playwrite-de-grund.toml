@@ -1,0 +1,11 @@
+id = "font-playwrite-de-grund"
+name = "font-playwrite-de-grund"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-de-grund"]
+
+[defaults]
+note = "Font cask: Grundschrift font files, no executable"

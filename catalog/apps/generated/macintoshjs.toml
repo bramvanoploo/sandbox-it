@@ -1,0 +1,11 @@
+id = "macintoshjs"
+name = "macintoshjs"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["macintoshjs"]
+
+[defaults]
+note = "Electron-based System 8 emulator"

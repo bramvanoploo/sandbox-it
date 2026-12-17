@@ -1,0 +1,11 @@
+id = "clone-hero"
+name = "clone-hero"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["clone-hero"]
+
+[defaults]
+note = "Game; no network or write access needed"

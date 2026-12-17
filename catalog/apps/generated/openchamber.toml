@@ -1,0 +1,11 @@
+id = "openchamber"
+name = "openchamber"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["openchamber"]
+
+[defaults]
+note = "Frontend for OpenCode agent"

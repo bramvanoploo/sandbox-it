@@ -1,0 +1,11 @@
+id = "howard-hinnant-date"
+name = "howard-hinnant-date"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["howard-hinnant-date"]
+
+[defaults]
+note = "Header-only C++ library, no executable"

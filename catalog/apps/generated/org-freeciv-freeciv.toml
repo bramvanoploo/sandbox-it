@@ -1,0 +1,11 @@
+id = "org-freeciv-freeciv"
+name = "Freeciv"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freeciv.Freeciv"]
+
+[defaults]
+note = "Strategy game client; no dedicated game category"

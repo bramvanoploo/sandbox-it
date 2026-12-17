@@ -1,0 +1,12 @@
+id = "font-the-nautigal"
+name = "font-the-nautigal"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-the-nautigal"]
+
+[defaults]
+working_dir = "~/Library/Fonts"
+note = "Font files installed to ~/Library/Fonts; no executable."

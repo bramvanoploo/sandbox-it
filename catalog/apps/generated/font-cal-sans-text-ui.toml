@@ -1,0 +1,11 @@
+id = "font-cal-sans-text-ui"
+name = "font-cal-sans-text-ui"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-cal-sans-text-ui"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no app binary."

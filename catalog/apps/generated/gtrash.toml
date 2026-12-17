@@ -1,0 +1,12 @@
+id = "gtrash"
+name = "gtrash"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gtrash"]
+
+[defaults]
+extra_allow_write = ["~/.local/share/Trash"]
+note = "Trash CLI replacing rm; needs write access to trash dirs"

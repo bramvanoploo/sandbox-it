@@ -1,0 +1,12 @@
+id = "chatty"
+name = "chatty"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["chatty"]
+
+[defaults]
+extra_allowed_domains = ["twitch.tv"]
+note = "Twitch chat client"

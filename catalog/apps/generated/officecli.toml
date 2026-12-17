@@ -1,0 +1,11 @@
+id = "officecli"
+name = "officecli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["officecli"]
+
+[defaults]
+note = "Reads and edits .docx/.xlsx/.pptx files."

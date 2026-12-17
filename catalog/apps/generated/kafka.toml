@@ -1,0 +1,11 @@
+id = "kafka"
+name = "kafka"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kafka"]
+
+[defaults]
+note = "Runs the Kafka broker daemon; requires JVM and a writable data dir."

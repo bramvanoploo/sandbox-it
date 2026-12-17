@@ -1,0 +1,12 @@
+id = "font-leland"
+name = "font-leland"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-leland"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Music notation font for score engraving"

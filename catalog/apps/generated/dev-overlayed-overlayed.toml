@@ -1,0 +1,11 @@
+id = "dev-overlayed-overlayed"
+name = "Overlayed"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.overlayed.Overlayed"]
+
+[defaults]
+note = "Discord overlay"

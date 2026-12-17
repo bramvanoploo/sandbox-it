@@ -1,0 +1,8 @@
+id = "org-blackcoin-blackcoin-more"
+name = "Blackcoin More"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.blackcoin.blackcoin-more"]

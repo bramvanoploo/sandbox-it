@@ -1,0 +1,8 @@
+id = "io-gitlab-lekernelpanic-sound-probe"
+name = "Sound Probe"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gitlab.lekernelpanic.sound-probe"]

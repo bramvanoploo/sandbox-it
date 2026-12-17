@@ -1,0 +1,11 @@
+id = "rust-analyzer"
+name = "rust-analyzer"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rust-analyzer"]
+
+[defaults]
+note = "LSP server for editors; needs write to cargo registry/cache"

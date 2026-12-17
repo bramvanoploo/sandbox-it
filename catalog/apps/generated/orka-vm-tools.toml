@@ -1,0 +1,8 @@
+id = "orka-vm-tools"
+name = "orka-vm-tools"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["orka-vm-tools"]

@@ -1,0 +1,11 @@
+id = "snowflake-odbc"
+name = "snowflake-odbc"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["snowflake-odbc"]
+
+[defaults]
+note = "ODBC driver library, no GUI"

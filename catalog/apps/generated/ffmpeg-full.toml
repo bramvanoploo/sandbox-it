@@ -1,0 +1,11 @@
+id = "ffmpeg-full"
+name = "ffmpeg-full"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ffmpeg-full"]
+
+[defaults]
+note = "Full codec build"

@@ -1,0 +1,8 @@
+id = "tofu"
+name = "tofu"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tofu"]

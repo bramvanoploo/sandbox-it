@@ -1,0 +1,12 @@
+id = "zigup"
+name = "zigup"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zigup"]
+
+[defaults]
+note = "Downloads and manages Zig compiler versions."
+extra_allowed_domains = ["ziglang.org"]

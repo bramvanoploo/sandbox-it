@@ -1,0 +1,11 @@
+id = "clens"
+name = "clens"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["clens"]
+
+[defaults]
+note = "Portability library, no user interface"

@@ -1,0 +1,11 @@
+id = "forgecode"
+name = "forgecode"
+category = "ai-agent"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["forgecode"]
+
+[defaults]
+note = "AI-assisted terminal coding agent"

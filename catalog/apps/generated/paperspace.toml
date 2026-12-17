@@ -1,0 +1,8 @@
+id = "paperspace"
+name = "paperspace"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["paperspace"]

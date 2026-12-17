@@ -1,0 +1,11 @@
+id = "wine-stable"
+name = "wine-stable"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["wine-stable"]
+
+[defaults]
+note = "Runs Windows binaries via compatibility layer; needs write access to its own prefix."

@@ -1,0 +1,11 @@
+id = "mcp-grafana"
+name = "mcp-grafana"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mcp-grafana"]
+
+[defaults]
+note = "MCP stdio server; Grafana URL/token configured via env"

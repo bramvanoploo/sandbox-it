@@ -1,0 +1,11 @@
+id = "direnv"
+name = "direnv"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["direnv"]
+
+[defaults]
+note = "Requires shell hook and allowlist for .envrc loading."

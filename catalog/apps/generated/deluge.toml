@@ -1,0 +1,11 @@
+id = "deluge"
+name = "deluge"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["deluge"]
+
+[defaults]
+note = "BitTorrent client with optional daemon"

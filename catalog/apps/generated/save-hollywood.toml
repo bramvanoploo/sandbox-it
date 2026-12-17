@@ -1,0 +1,11 @@
+id = "save-hollywood"
+name = "save-hollywood"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["save-hollywood"]
+
+[defaults]
+extra_allow_write = ["~/Movies"]

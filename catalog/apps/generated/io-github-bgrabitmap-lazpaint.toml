@@ -1,0 +1,11 @@
+id = "io-github-bgrabitmap-lazpaint"
+name = "LazPaint"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.bgrabitmap.LazPaint"]
+
+[defaults]
+note = "Raster image editor"

@@ -1,0 +1,11 @@
+id = "beszel"
+name = "beszel"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["beszel"]
+
+[defaults]
+note = "Runs a hub web dashboard; needs a listening port and persistent data dir."

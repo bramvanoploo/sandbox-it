@@ -1,0 +1,12 @@
+id = "pass-git-helper"
+name = "pass-git-helper"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pass-git-helper"]
+
+[defaults]
+extra_allow_write = ["~/.password-store"]
+note = "Git credential helper"

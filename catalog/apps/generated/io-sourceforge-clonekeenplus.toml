@@ -1,0 +1,11 @@
+id = "io-sourceforge-clonekeenplus"
+name = "Commander Genius"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.sourceforge.clonekeenplus"]
+
+[defaults]
+note = "Commander Keen game engine; needs game data files"

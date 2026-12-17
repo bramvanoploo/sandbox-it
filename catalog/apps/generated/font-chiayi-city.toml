@@ -1,0 +1,12 @@
+id = "font-chiayi-city"
+name = "font-chiayi-city"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-chiayi-city"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts", "/Library/Fonts"]
+note = "Font files only; no executable or GUI."

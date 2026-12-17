@@ -1,0 +1,8 @@
+id = "since"
+name = "since"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["since"]

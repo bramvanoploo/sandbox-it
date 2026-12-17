@@ -1,0 +1,8 @@
+id = "sqlpro-for-mysql"
+name = "sqlpro-for-mysql"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sqlpro-for-mysql"]

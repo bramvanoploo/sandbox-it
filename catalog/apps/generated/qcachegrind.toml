@@ -1,0 +1,11 @@
+id = "qcachegrind"
+name = "qcachegrind"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qcachegrind"]
+
+[defaults]
+note = "Qt GUI for profiling data"

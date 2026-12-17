@@ -1,0 +1,11 @@
+id = "font-noto-serif-ahom"
+name = "font-noto-serif-ahom"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-serif-ahom"]
+
+[defaults]
+note = "Font cask: Noto Serif typeface files, no executable"

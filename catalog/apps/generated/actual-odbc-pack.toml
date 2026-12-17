@@ -1,0 +1,11 @@
+id = "actual-odbc-pack"
+name = "actual-odbc-pack"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["actual-odbc-pack"]
+
+[defaults]
+note = "ODBC driver pack for Actual budget"

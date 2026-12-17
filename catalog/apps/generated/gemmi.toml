@@ -1,0 +1,8 @@
+id = "gemmi"
+name = "gemmi"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gemmi"]

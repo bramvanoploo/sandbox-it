@@ -1,0 +1,8 @@
+id = "mujs"
+name = "mujs"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mujs"]

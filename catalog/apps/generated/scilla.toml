@@ -1,0 +1,11 @@
+id = "scilla"
+name = "scilla"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["scilla"]
+
+[defaults]
+note = "Network enumeration/scanning tool"

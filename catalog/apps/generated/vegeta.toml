@@ -1,0 +1,11 @@
+id = "vegeta"
+name = "vegeta"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vegeta"]
+
+[defaults]
+note = "HTTP load testing; needs network access to targets"

@@ -1,0 +1,11 @@
+id = "org-opencpn-opencpn"
+name = "OpenCPN"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.opencpn.OpenCPN"]
+
+[defaults]
+note = "Chartplotter; needs read access to chart directory and GPS/serial devices"

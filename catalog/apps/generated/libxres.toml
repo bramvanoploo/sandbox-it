@@ -1,0 +1,11 @@
+id = "libxres"
+name = "libxres"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxres"]
+
+[defaults]
+note = "X.Org X-Resource extension client library; no standalone app"

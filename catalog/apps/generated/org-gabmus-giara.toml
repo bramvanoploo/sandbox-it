@@ -1,0 +1,12 @@
+id = "org-gabmus-giara"
+name = "giara"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gabmus.giara"]
+
+[defaults]
+extra_allowed_domains = ["libre.fm", "last.fm"]
+note = "GTK scrobbler for Libre.fm/Last.fm"

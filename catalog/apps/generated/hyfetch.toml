@@ -1,0 +1,11 @@
+id = "hyfetch"
+name = "hyfetch"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hyfetch"]
+
+[defaults]
+note = "Terminal system-info fetcher script."

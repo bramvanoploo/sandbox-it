@@ -1,0 +1,11 @@
+id = "org-nextcloud-nextcloud"
+name = "Nextcloud"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.nextcloud.Nextcloud"]
+
+[defaults]
+note = "File sync client; runs as tray/background sync daemon"

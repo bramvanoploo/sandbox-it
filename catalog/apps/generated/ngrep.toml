@@ -1,0 +1,11 @@
+id = "ngrep"
+name = "ngrep"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ngrep"]
+
+[defaults]
+note = "Packet capture/grep; needs raw socket access"

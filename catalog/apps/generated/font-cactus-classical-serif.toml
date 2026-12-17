@@ -1,0 +1,11 @@
+id = "font-cactus-classical-serif"
+name = "font-cactus-classical-serif"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-cactus-classical-serif"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no app binary."

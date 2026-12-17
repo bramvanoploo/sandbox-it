@@ -1,0 +1,11 @@
+id = "glib-networking"
+name = "glib-networking"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["glib-networking"]
+
+[defaults]
+note = "Network/TLS modules for glib"

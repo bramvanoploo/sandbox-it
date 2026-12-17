@@ -1,0 +1,8 @@
+id = "pdf-diff"
+name = "pdf-diff"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pdf-diff"]

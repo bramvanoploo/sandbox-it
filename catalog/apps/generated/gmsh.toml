@@ -1,0 +1,11 @@
+id = "gmsh"
+name = "gmsh"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gmsh"]
+
+[defaults]
+note = "Also ships an optional GUI; CLI/mesh scripting is the primary use."

@@ -1,0 +1,11 @@
+id = "zizmor"
+name = "zizmor"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zizmor"]
+
+[defaults]
+note = "Audits GitHub Actions workflows for security issues"

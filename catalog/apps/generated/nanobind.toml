@@ -1,0 +1,11 @@
+id = "nanobind"
+name = "nanobind"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nanobind"]
+
+[defaults]
+note = "Build-time C++/Python binding library"

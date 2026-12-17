@@ -1,0 +1,11 @@
+id = "hickory-dns"
+name = "hickory-dns"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hickory-dns"]
+
+[defaults]
+note = "DNS client/server/resolver daemon"

@@ -1,0 +1,11 @@
+id = "sleepytoken"
+name = "sleepytoken"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sleepytoken"]
+
+[defaults]
+note = "Scheduler for overnight AI agent runs."

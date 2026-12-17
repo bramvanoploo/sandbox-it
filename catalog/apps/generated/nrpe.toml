@@ -1,0 +1,11 @@
+id = "nrpe"
+name = "nrpe"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nrpe"]
+
+[defaults]
+note = "Daemon; needs nrpe.conf and plugin allow list"

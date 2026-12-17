@@ -1,0 +1,11 @@
+id = "qtsvg"
+name = "qtsvg"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qtsvg"]
+
+[defaults]
+note = "Qt SVG rendering library"

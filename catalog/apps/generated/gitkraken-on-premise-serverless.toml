@@ -1,0 +1,11 @@
+id = "gitkraken-on-premise-serverless"
+name = "gitkraken-on-premise-serverless"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gitkraken-on-premise-serverless"]
+
+[defaults]
+note = "GitKraken client variant for on-premise/serverless setups"

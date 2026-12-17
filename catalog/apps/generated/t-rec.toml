@@ -1,0 +1,11 @@
+id = "t-rec"
+name = "t-rec"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["t-rec"]
+
+[defaults]
+note = "Terminal recorder producing animated GIFs"

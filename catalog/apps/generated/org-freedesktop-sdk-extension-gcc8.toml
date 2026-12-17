@@ -1,0 +1,11 @@
+id = "org-freedesktop-sdk-extension-gcc8"
+name = "gcc8"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.gcc8"]
+
+[defaults]
+note = "Freedesktop SDK runtime extension providing gcc 8; no GUI."

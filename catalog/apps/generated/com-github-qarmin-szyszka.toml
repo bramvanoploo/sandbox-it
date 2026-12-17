@@ -1,0 +1,11 @@
+id = "com-github-qarmin-szyszka"
+name = "Szyszka"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.qarmin.szyszka"]
+
+[defaults]
+note = "Bulk file renamer; grant write access to target directories"

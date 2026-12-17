@@ -1,0 +1,11 @@
+id = "cafeobj"
+name = "cafeobj"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["cafeobj"]
+
+[defaults]
+note = "Interactive algebraic spec REPL"

@@ -1,0 +1,11 @@
+id = "git-quick-stats"
+name = "git-quick-stats"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-quick-stats"]
+
+[defaults]
+note = "Read-only git statistics; run inside a repo"

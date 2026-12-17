@@ -1,0 +1,11 @@
+id = "genometools"
+name = "genometools"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["genometools"]
+
+[defaults]
+note = "Genome analysis suite invoked via the `gt` command-line tool."

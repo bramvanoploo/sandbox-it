@@ -1,0 +1,11 @@
+id = "h2o"
+name = "h2o"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["h2o"]
+
+[defaults]
+note = "HTTP/1.x and HTTP/2 server daemon"

@@ -1,0 +1,11 @@
+id = "rclone-ui"
+name = "rclone-ui"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["rclone-ui"]
+
+[defaults]
+note = "Front-end for rclone; requires rclone config"

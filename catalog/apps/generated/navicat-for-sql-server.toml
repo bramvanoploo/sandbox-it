@@ -1,0 +1,8 @@
+id = "navicat-for-sql-server"
+name = "navicat-for-sql-server"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["navicat-for-sql-server"]

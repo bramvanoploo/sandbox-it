@@ -1,0 +1,8 @@
+id = "i686-elf-gcc"
+name = "i686-elf-gcc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["i686-elf-gcc"]

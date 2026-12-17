@@ -1,0 +1,11 @@
+id = "ttl"
+name = "ttl"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["ttl"]
+
+[defaults]
+note = "Needs outbound network for traceroute/ASN-geo lookups."

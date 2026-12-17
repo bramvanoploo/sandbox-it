@@ -1,0 +1,11 @@
+id = "com-obsproject-studio-plugin-obsvkcapture"
+name = "OBS VkCapture"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.obsproject.Studio.Plugin.OBSVkCapture"]
+
+[defaults]
+note = "OBS Studio plugin, not standalone"

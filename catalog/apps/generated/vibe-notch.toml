@@ -1,0 +1,8 @@
+id = "vibe-notch"
+name = "vibe-notch"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vibe-notch"]

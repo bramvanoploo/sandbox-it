@@ -1,0 +1,11 @@
+id = "org-freedesktop-sdk-extension-swift6"
+name = "Swift 6"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.swift6"]
+
+[defaults]
+note = "SDK extension providing swift/swiftc toolchain; not a standalone app."

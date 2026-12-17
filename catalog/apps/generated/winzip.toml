@@ -1,0 +1,8 @@
+id = "winzip"
+name = "winzip"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["winzip"]

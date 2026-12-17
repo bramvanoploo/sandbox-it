@@ -1,0 +1,11 @@
+id = "net-froemling-bombsquad"
+name = "BombSquad"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.froemling.bombsquad"]
+
+[defaults]
+note = "Multiplayer minigame; may need LAN/UDP ports for multiplayer."

@@ -1,0 +1,11 @@
+id = "app-xmcl-voxelum"
+name = "X Minecraft Launcher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.xmcl.voxelum"]
+
+[defaults]
+note = "Game launcher; needs writable instance/modpack directories"

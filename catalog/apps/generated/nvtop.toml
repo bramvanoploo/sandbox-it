@@ -1,0 +1,11 @@
+id = "nvtop"
+name = "nvtop"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["nvtop"]
+
+[defaults]
+note = "Interactive GPU/process monitor"

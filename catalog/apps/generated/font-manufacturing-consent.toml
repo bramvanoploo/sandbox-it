@@ -1,0 +1,12 @@
+id = "font-manufacturing-consent"
+name = "font-manufacturing-consent"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-manufacturing-consent"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs typeface into ~/Library/Fonts"

@@ -1,0 +1,8 @@
+id = "ghc-9-4"
+name = "ghc@9.4"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ghc@9.4"]

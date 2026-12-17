@@ -1,0 +1,11 @@
+id = "cmake-docs"
+name = "cmake-docs"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cmake-docs"]
+
+[defaults]
+note = "Documentation package only; no executable"

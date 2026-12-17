@@ -1,0 +1,8 @@
+id = "steam-plus-plus"
+name = "steam-plus-plus"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["steam-plus-plus"]

@@ -1,0 +1,11 @@
+id = "org-freedesktop-sdk-extension-freepascal"
+name = "Free Pascal Compiler and Lazarus"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.freepascal"]
+
+[defaults]
+note = "SDK extension providing FPC/Lazarus toolchain; invoked from terminal or IDE."

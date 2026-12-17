@@ -1,0 +1,11 @@
+id = "libpcl"
+name = "libpcl"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libpcl"]
+
+[defaults]
+note = "Coroutine library; no standalone app."

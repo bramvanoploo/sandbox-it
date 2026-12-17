@@ -1,0 +1,11 @@
+id = "cxxopts"
+name = "cxxopts"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cxxopts"]
+
+[defaults]
+note = "Header-only option parser library"

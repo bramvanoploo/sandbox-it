@@ -1,0 +1,11 @@
+id = "ldapvi"
+name = "ldapvi"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["ldapvi"]
+
+[defaults]
+note = "Launches an external editor (vim) for LDAP edits"

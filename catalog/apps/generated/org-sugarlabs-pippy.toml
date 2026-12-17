@@ -1,0 +1,8 @@
+id = "org-sugarlabs-pippy"
+name = "Pippy"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.sugarlabs.Pippy"]

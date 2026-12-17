@@ -1,0 +1,11 @@
+id = "scape"
+name = "scape"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["scape"]
+
+[defaults]
+extra_allowed_domains = ["imap.gmail.com", "smtp.gmail.com", "outlook.office365.com", "api.anthropic.com", "api.openai.com"]

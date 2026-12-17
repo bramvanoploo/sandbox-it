@@ -1,0 +1,11 @@
+id = "tolaria"
+name = "tolaria"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tolaria"]
+
+[defaults]
+note = "Markdown knowledgebase/notes manager"

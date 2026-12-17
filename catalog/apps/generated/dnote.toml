@@ -1,0 +1,11 @@
+id = "dnote"
+name = "dnote"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dnote"]
+
+[defaults]
+note = "Local notebook; keep notes in a writable directory"

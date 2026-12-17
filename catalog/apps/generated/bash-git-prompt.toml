@@ -1,0 +1,8 @@
+id = "bash-git-prompt"
+name = "bash-git-prompt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bash-git-prompt"]

@@ -1,0 +1,11 @@
+id = "mm-common"
+name = "mm-common"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mm-common"]
+
+[defaults]
+note = "Build-time helper utilities for GTK/GNOME C++ bindings."

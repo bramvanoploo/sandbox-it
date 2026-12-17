@@ -1,0 +1,11 @@
+id = "page-wisha-platen"
+name = "Platen"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.wisha.platen"]
+
+[defaults]
+note = "Equation editor for slides/documents"

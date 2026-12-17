@@ -1,0 +1,11 @@
+id = "logcli"
+name = "logcli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["logcli"]
+
+[defaults]
+note = "Queries a remote Loki server; needs network access to Loki endpoint"

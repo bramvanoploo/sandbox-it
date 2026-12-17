@@ -1,0 +1,8 @@
+id = "com-serial-studio-serial-studio"
+name = "Serial Studio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.serial_studio.Serial-Studio"]

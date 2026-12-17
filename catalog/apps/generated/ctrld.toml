@@ -1,0 +1,12 @@
+id = "ctrld"
+name = "ctrld"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ctrld"]
+
+[defaults]
+note = "Runs as DNS proxy daemon"
+extra_allow_write = ["/var/run"]

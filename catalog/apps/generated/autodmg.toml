@@ -1,0 +1,12 @@
+id = "autodmg"
+name = "autodmg"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["autodmg"]
+
+[defaults]
+extra_allow_write = ["/Applications", "/tmp"]
+note = "Builds DMG system images; needs write to /Applications."

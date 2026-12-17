@@ -1,0 +1,11 @@
+id = "sonic"
+name = "sonic"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sonic"]
+
+[defaults]
+note = "Schema-less search backend daemon"

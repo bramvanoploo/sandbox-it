@@ -1,0 +1,11 @@
+id = "tmux-mem-cpu-load"
+name = "tmux-mem-cpu-load"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tmux-mem-cpu-load"]
+
+[defaults]
+note = "Emits CPU/RAM/load string for tmux status bar."

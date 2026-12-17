@@ -1,0 +1,8 @@
+id = "bbftp-client"
+name = "bbftp-client"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bbftp-client"]

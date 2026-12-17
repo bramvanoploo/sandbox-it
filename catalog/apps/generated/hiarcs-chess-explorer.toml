@@ -1,0 +1,8 @@
+id = "hiarcs-chess-explorer"
+name = "hiarcs-chess-explorer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["hiarcs-chess-explorer"]

@@ -1,0 +1,11 @@
+id = "font-big-shoulders-text-sc"
+name = "font-big-shoulders-text-sc"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-big-shoulders-text-sc"]
+
+[defaults]
+note = "Font family installed to system font directory"

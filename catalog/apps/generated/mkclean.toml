@@ -1,0 +1,8 @@
+id = "mkclean"
+name = "mkclean"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mkclean"]

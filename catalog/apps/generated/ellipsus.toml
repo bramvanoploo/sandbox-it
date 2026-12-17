@@ -1,0 +1,11 @@
+id = "ellipsus"
+name = "ellipsus"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ellipsus"]
+
+[defaults]
+note = "Collaborative writing tool"

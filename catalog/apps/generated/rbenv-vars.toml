@@ -1,0 +1,11 @@
+id = "rbenv-vars"
+name = "rbenv-vars"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rbenv-vars"]
+
+[defaults]
+note = "rbenv plugin for per-project env vars"

@@ -1,0 +1,11 @@
+id = "ace-studio"
+name = "ace-studio"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ace-studio"]
+
+[defaults]
+note = "AI singing voice synthesis"

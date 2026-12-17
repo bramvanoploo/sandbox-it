@@ -1,0 +1,11 @@
+id = "qtshadertools"
+name = "qtshadertools"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qtshadertools"]
+
+[defaults]
+note = "Provides qsb shader compilation tool"

@@ -1,0 +1,11 @@
+id = "spotbugs"
+name = "spotbugs"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["spotbugs"]
+
+[defaults]
+note = "Java static analysis; also ships an optional GUI."

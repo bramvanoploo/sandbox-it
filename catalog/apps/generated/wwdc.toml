@@ -1,0 +1,11 @@
+id = "wwdc"
+name = "wwdc"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["wwdc"]
+
+[defaults]
+note = "Viewer for WWDC livestreams and session videos"

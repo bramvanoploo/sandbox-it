@@ -1,0 +1,11 @@
+id = "dev-eden-emu-eden"
+name = "Eden"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.eden_emu.eden"]
+
+[defaults]
+note = "Switch emulator; requires user-supplied firmware and prod keys."

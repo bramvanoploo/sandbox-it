@@ -1,0 +1,8 @@
+id = "io-jor-cromagrally"
+name = "Cro-Mag Rally"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.jor.cromagrally"]

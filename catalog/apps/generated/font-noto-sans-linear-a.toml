@@ -1,0 +1,11 @@
+id = "font-noto-sans-linear-a"
+name = "font-noto-sans-linear-a"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-linear-a"]
+
+[defaults]
+note = "Font package; no executable, installs typeface files"

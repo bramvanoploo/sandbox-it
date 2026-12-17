@@ -1,0 +1,11 @@
+id = "com-vscodium-codium"
+name = "VSCodium"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.vscodium.codium"]
+
+[defaults]
+note = "Telemetry-free VS Code build; code editor"

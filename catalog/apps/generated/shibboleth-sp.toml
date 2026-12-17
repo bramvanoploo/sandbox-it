@@ -1,0 +1,11 @@
+id = "shibboleth-sp"
+name = "shibboleth-sp"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["shibboleth-sp"]
+
+[defaults]
+note = "Runs as SP daemon; needs config dir and network access for IdP metadata."

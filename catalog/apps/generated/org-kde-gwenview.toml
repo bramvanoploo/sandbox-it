@@ -1,0 +1,11 @@
+id = "org-kde-gwenview"
+name = "Gwenview"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.gwenview"]
+
+[defaults]
+extra_allow_write = ["~/.config/gwenview"]

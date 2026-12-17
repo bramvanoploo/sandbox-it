@@ -1,0 +1,11 @@
+id = "apng2gif"
+name = "apng2gif"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["apng2gif"]
+
+[defaults]
+note = "APNG to animated GIF conversion"

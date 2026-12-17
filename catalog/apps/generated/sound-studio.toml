@@ -1,0 +1,11 @@
+id = "sound-studio"
+name = "sound-studio"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sound-studio"]
+
+[defaults]
+note = "Audio recorder and editor"

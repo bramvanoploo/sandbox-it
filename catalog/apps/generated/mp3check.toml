@@ -1,0 +1,8 @@
+id = "mp3check"
+name = "mp3check"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mp3check"]

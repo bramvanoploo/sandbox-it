@@ -1,0 +1,8 @@
+id = "buildapp"
+name = "buildapp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["buildapp"]

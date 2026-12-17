@@ -1,0 +1,8 @@
+id = "approf"
+name = "approf"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["approf"]

@@ -1,0 +1,8 @@
+id = "bruno-cli"
+name = "bruno-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bruno-cli"]

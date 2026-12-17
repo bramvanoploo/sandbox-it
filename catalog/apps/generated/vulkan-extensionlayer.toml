@@ -1,0 +1,11 @@
+id = "vulkan-extensionlayer"
+name = "vulkan-extensionlayer"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vulkan-extensionlayer"]
+
+[defaults]
+note = "Shared library loaded by Vulkan apps"

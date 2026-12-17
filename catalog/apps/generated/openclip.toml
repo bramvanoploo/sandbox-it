@@ -1,0 +1,11 @@
+id = "openclip"
+name = "openclip"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["openclip"]
+
+[defaults]
+note = "Text selection quick actions"

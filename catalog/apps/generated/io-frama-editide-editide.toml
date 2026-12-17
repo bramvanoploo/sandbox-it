@@ -1,0 +1,8 @@
+id = "io-frama-editide-editide"
+name = "EdiTidE"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.frama.editide.editide"]

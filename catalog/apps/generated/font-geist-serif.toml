@@ -1,0 +1,11 @@
+id = "font-geist-serif"
+name = "font-geist-serif"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-geist-serif"]
+
+[defaults]
+note = "Font cask: installs font files system-wide; no executable."

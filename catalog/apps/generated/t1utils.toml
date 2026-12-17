@@ -1,0 +1,11 @@
+id = "t1utils"
+name = "t1utils"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["t1utils"]
+
+[defaults]
+note = "Command-line Type 1 font utilities"

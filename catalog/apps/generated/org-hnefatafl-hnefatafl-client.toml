@@ -1,0 +1,8 @@
+id = "org-hnefatafl-hnefatafl-client"
+name = "Hnefatafl"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.hnefatafl.hnefatafl_client"]

@@ -1,0 +1,11 @@
+id = "qxmpp"
+name = "qxmpp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qxmpp"]
+
+[defaults]
+note = "C++ XMPP client/server library, no GUI"

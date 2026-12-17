@@ -1,0 +1,11 @@
+id = "libiodbc"
+name = "libiodbc"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libiodbc"]
+
+[defaults]
+note = "ODBC driver manager library"

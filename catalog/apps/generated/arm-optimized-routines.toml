@@ -1,0 +1,11 @@
+id = "arm-optimized-routines"
+name = "arm-optimized-routines"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["arm-optimized-routines"]
+
+[defaults]
+note = "Library only; no standalone executable"

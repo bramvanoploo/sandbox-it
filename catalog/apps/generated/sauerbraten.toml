@@ -1,0 +1,11 @@
+id = "sauerbraten"
+name = "sauerbraten"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sauerbraten"]
+
+[defaults]
+note = "FPS game; needs network for multiplayer"

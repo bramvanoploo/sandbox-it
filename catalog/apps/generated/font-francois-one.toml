@@ -1,0 +1,12 @@
+id = "font-francois-one"
+name = "font-francois-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-francois-one"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Typeface installed to user font directory"

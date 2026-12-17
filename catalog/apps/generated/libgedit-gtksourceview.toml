@@ -1,0 +1,11 @@
+id = "libgedit-gtksourceview"
+name = "libgedit-gtksourceview"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libgedit-gtksourceview"]
+
+[defaults]
+note = "Shared library (text editor widget), no standalone app"

@@ -1,0 +1,11 @@
+id = "font-playwrite-au-qld-guides"
+name = "font-playwrite-au-qld-guides"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-au-qld-guides"]
+
+[defaults]
+note = "Font package (Queensland handwriting font with guides), no executable"

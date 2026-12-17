@@ -1,0 +1,11 @@
+id = "org-libvips-nip4"
+name = "nip4"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.libvips.nip4"]
+
+[defaults]
+note = "Spreadsheet-style libvips image processing GUI"

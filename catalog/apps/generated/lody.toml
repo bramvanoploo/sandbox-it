@@ -1,0 +1,11 @@
+id = "lody"
+name = "lody"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["lody"]
+
+[defaults]
+note = "Syncs coding agent sessions between desktop and mobile"

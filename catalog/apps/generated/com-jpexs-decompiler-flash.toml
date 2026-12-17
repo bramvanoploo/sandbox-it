@@ -1,0 +1,11 @@
+id = "com-jpexs-decompiler-flash"
+name = "JPEXS Free Flash Decompiler"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.jpexs.decompiler.flash"]
+
+[defaults]
+note = "SWF decompiler/editor"

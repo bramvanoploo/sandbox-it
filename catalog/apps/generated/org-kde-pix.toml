@@ -1,0 +1,11 @@
+id = "org-kde-pix"
+name = "Pix"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.pix"]
+
+[defaults]
+note = "KDE image gallery viewer"

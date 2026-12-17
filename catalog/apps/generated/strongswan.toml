@@ -1,0 +1,11 @@
+id = "strongswan"
+name = "strongswan"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["strongswan"]
+
+[defaults]
+note = "IPsec VPN daemon (charon); needs privileged network config."

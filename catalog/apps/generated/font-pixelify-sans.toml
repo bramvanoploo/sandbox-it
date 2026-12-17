@@ -1,0 +1,8 @@
+id = "font-pixelify-sans"
+name = "font-pixelify-sans"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-pixelify-sans"]

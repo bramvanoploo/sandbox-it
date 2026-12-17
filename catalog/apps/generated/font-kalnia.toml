@@ -1,0 +1,11 @@
+id = "font-kalnia"
+name = "font-kalnia"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-kalnia"]
+
+[defaults]
+note = "Font package; no runtime needed"

@@ -1,0 +1,8 @@
+id = "page-codeberg-qwel-egui-picross"
+name = "egui picross"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.Qwel.egui_picross"]

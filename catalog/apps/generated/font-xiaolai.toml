@@ -1,0 +1,11 @@
+id = "font-xiaolai"
+name = "font-xiaolai"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-xiaolai"]
+
+[defaults]
+note = "Font cask; Chinese handwriting typeface files only."

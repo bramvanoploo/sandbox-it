@@ -1,0 +1,11 @@
+id = "chronoagent"
+name = "chronoagent"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["chronoagent"]
+
+[defaults]
+note = "Companion agent daemon for ChronoSync remote sharing"

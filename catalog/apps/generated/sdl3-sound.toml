@@ -1,0 +1,11 @@
+id = "sdl3-sound"
+name = "sdl3_sound"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sdl3_sound"]
+
+[defaults]
+note = "SDL sound decoding library; no standalone binary"

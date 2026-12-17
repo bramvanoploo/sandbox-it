@@ -1,0 +1,8 @@
+id = "com-github-iortcw-iortcw"
+name = "IO Return to Castle Wolfenstein"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.iortcw.iortcw"]

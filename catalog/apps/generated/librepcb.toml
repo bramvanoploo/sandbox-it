@@ -1,0 +1,11 @@
+id = "librepcb"
+name = "librepcb"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["librepcb"]
+
+[defaults]
+note = "EDA/PCB design tool"

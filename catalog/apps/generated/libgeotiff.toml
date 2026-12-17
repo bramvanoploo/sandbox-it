@@ -1,0 +1,11 @@
+id = "libgeotiff"
+name = "libgeotiff"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libgeotiff"]
+
+[defaults]
+note = "GeoTIFF library plus command-line utilities"

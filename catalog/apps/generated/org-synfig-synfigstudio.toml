@@ -1,0 +1,11 @@
+id = "org-synfig-synfigstudio"
+name = "Synfig Studio"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.synfig.SynfigStudio"]
+
+[defaults]
+note = "2D animation studio"

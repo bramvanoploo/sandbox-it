@@ -1,0 +1,8 @@
+id = "clash-verge-rev"
+name = "clash-verge-rev"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["clash-verge-rev"]

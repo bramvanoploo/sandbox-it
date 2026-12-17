@@ -1,0 +1,11 @@
+id = "font-pyeojin-gothic"
+name = "font-pyeojin-gothic"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-pyeojin-gothic"]
+
+[defaults]
+note = "Font cask; installs typeface files into the system font directory."

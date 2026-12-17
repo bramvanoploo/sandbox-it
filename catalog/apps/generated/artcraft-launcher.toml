@@ -1,0 +1,11 @@
+id = "artcraft-launcher"
+name = "artcraft-launcher"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["artcraft-launcher"]
+
+[defaults]
+note = "Installer/updater for Craft App Suite"

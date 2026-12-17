@@ -1,0 +1,12 @@
+id = "org-kde-audiotube"
+name = "AudioTube"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.audiotube"]
+
+[defaults]
+extra_allowed_domains = ["youtube.com", "googlevideo.com", "ytimg.com"]
+note = "YouTube Music streaming client"

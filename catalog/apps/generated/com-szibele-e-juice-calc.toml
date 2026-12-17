@@ -1,0 +1,8 @@
+id = "com-szibele-e-juice-calc"
+name = "E-Juice-Calc"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.szibele.e-juice-calc"]

@@ -1,0 +1,8 @@
+id = "vcam"
+name = "vcam"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vcam"]

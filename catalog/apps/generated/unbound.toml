@@ -1,0 +1,11 @@
+id = "unbound"
+name = "unbound"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["unbound"]
+
+[defaults]
+note = "DNS daemon; needs outbound network access"

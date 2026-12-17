@@ -1,0 +1,11 @@
+id = "gnutls"
+name = "gnutls"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gnutls"]
+
+[defaults]
+note = "TLS library with gnutls-cli/certtool helpers."

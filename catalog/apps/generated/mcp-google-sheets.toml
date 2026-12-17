@@ -1,0 +1,12 @@
+id = "mcp-google-sheets"
+name = "mcp-google-sheets"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mcp-google-sheets"]
+
+[defaults]
+extra_allowed_domains = ["googleapis.com", "accounts.google.com"]
+note = "MCP stdio server; needs Google OAuth credentials"

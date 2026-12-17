@@ -1,0 +1,11 @@
+id = "io-github-freedoom-phase-1"
+name = "Freedoom-Phase-1"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.Freedoom-Phase-1"]
+
+[defaults]
+note = "Free Doom IWAD data pack; needs a source port engine to run"

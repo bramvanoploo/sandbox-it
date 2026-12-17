@@ -1,0 +1,8 @@
+id = "spawn-fcgi"
+name = "spawn-fcgi"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["spawn-fcgi"]

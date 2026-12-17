@@ -1,0 +1,11 @@
+id = "raze"
+name = "raze"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["raze"]
+
+[defaults]
+note = "Doom source port; needs game WAD files"

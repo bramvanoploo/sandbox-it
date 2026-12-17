@@ -1,0 +1,11 @@
+id = "font-macondo-swash-caps"
+name = "font-macondo-swash-caps"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-macondo-swash-caps"]
+
+[defaults]
+note = "Font files only; no executable."

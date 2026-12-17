@@ -1,0 +1,11 @@
+id = "font-noto-sans-old-permic"
+name = "font-noto-sans-old-permic"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-old-permic"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable."

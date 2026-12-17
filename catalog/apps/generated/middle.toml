@@ -1,0 +1,11 @@
+id = "middle"
+name = "middle"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["middle"]
+
+[defaults]
+note = "Runs in background to remap trackpad/mouse input"

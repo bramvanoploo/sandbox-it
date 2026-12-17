@@ -1,0 +1,12 @@
+id = "com-ranfdev-lobjur"
+name = "Lobjur"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.ranfdev.Lobjur"]
+
+[defaults]
+extra_allowed_domains = ["lobste.rs", "news.ycombinator.com"]
+note = "News/link reader client"

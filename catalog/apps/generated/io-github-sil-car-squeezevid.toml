@@ -1,0 +1,8 @@
+id = "io-github-sil-car-squeezevid"
+name = "Squeeze Vid"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.sil_car.SqueezeVid"]

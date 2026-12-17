@@ -1,0 +1,8 @@
+id = "org-subsurface-divelog-subsurface"
+name = "Subsurface"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.subsurface_divelog.Subsurface"]

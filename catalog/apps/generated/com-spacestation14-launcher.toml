@@ -1,0 +1,11 @@
+id = "com-spacestation14-launcher"
+name = "Space Station 14"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.spacestation14.Launcher"]
+
+[defaults]
+note = "Multiplayer game client; needs network for server connections."

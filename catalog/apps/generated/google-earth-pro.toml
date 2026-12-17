@@ -1,0 +1,8 @@
+id = "google-earth-pro"
+name = "google-earth-pro"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["google-earth-pro"]

@@ -1,0 +1,11 @@
+id = "allureofthestars"
+name = "allureofthestars"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["allureofthestars"]
+
+[defaults]
+note = "SDL game; no catalog category fits well"

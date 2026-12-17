@@ -1,0 +1,11 @@
+id = "rnnoise"
+name = "rnnoise"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["rnnoise"]
+
+[defaults]
+note = "Noise suppression plugin; requires a host DAW"

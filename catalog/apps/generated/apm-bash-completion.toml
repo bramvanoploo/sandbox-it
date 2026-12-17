@@ -1,0 +1,11 @@
+id = "apm-bash-completion"
+name = "apm-bash-completion"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["apm-bash-completion"]
+
+[defaults]
+note = "Shell completion scripts only, no standalone binary"

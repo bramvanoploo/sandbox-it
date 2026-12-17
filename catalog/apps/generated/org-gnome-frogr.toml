@@ -1,0 +1,11 @@
+id = "org-gnome-frogr"
+name = "frogr"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.frogr"]
+
+[defaults]
+note = "Flickr photo uploader"

@@ -1,0 +1,11 @@
+id = "font-sf-armenian"
+name = "font-sf-armenian"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-sf-armenian"]
+
+[defaults]
+note = "Font cask; installs font files only, no executable."

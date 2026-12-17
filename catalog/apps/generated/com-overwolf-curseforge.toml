@@ -1,0 +1,12 @@
+id = "com-overwolf-curseforge"
+name = "CurseForge"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.overwolf.curseforge"]
+
+[defaults]
+extra_allowed_domains = ["curseforge.com"]
+note = "Mod manager, needs network"

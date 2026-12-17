@@ -1,0 +1,11 @@
+id = "retroshare"
+name = "retroshare"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["retroshare"]
+
+[defaults]
+note = "P2P chat; needs broad outbound connectivity"

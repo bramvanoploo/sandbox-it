@@ -1,0 +1,11 @@
+id = "safe-chain"
+name = "safe-chain"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["safe-chain"]
+
+[defaults]
+note = "Wraps npm/yarn/pnpm/pip/uv; needs write access to package caches and lockfiles."

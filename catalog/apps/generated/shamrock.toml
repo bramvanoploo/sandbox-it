@@ -1,0 +1,11 @@
+id = "shamrock"
+name = "shamrock"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["shamrock"]
+
+[defaults]
+note = "SYCL library for astrophysical hydrodynamics; no GUI"

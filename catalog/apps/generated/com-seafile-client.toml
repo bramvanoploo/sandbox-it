@@ -1,0 +1,11 @@
+id = "com-seafile-client"
+name = "Seafile Client"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.seafile.Client"]
+
+[defaults]
+note = "Continuous file sync client with tray UI"

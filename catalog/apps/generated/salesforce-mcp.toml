@@ -1,0 +1,11 @@
+id = "salesforce-mcp"
+name = "salesforce-mcp"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["salesforce-mcp"]
+
+[defaults]
+note = "MCP server process; needs Salesforce credentials and OAuth domains."

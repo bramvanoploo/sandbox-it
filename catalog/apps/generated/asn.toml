@@ -1,0 +1,11 @@
+id = "asn"
+name = "asn"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["asn"]
+
+[defaults]
+note = "Lookup CLI with optional HTTP server mode"

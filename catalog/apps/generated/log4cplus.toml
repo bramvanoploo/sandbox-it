@@ -1,0 +1,11 @@
+id = "log4cplus"
+name = "log4cplus"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["log4cplus"]
+
+[defaults]
+note = "C++ logging library; no standalone executable."

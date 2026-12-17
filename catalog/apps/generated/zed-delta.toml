@@ -1,0 +1,8 @@
+id = "zed-delta"
+name = "zed-delta"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["zed-delta"]

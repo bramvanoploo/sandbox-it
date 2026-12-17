@@ -1,0 +1,8 @@
+id = "yandex-music-unofficial"
+name = "yandex-music-unofficial"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["yandex-music-unofficial"]

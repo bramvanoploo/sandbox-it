@@ -1,0 +1,11 @@
+id = "feedgnuplot"
+name = "feedgnuplot"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["feedgnuplot"]
+
+[defaults]
+note = "Plots data streams; may need gnuplot available."

@@ -1,0 +1,11 @@
+id = "freesurfer"
+name = "freesurfer"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["freesurfer"]
+
+[defaults]
+note = "Brain MRI processing suite; large scientific toolchain"

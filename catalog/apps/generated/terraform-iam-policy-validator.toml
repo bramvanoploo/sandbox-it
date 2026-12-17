@@ -1,0 +1,8 @@
+id = "terraform-iam-policy-validator"
+name = "terraform-iam-policy-validator"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["terraform-iam-policy-validator"]

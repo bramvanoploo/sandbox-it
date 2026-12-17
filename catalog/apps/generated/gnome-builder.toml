@@ -1,0 +1,11 @@
+id = "gnome-builder"
+name = "gnome-builder"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gnome-builder"]
+
+[defaults]
+note = "GUI IDE; needs write access to project directories."

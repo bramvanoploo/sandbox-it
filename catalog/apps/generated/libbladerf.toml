@@ -1,0 +1,11 @@
+id = "libbladerf"
+name = "libbladerf"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libbladerf"]
+
+[defaults]
+note = "SDR source library for GNU Radio; no binary."

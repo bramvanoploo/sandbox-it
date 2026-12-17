@@ -1,0 +1,8 @@
+id = "squiid"
+name = "squiid"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["squiid"]

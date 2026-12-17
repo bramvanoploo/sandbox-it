@@ -1,0 +1,11 @@
+id = "cspice"
+name = "cspice"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cspice"]
+
+[defaults]
+note = "CSPICE geometry toolkit; needs data files for ephemerides"

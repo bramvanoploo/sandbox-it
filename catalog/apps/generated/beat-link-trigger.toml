@@ -1,0 +1,8 @@
+id = "beat-link-trigger"
+name = "beat-link-trigger"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["beat-link-trigger"]

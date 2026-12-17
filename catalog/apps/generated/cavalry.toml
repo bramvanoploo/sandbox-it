@@ -1,0 +1,11 @@
+id = "cavalry"
+name = "cavalry"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cavalry"]
+
+[defaults]
+note = "Procedural 2D motion design and animation"

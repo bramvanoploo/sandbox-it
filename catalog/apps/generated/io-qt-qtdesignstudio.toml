@@ -1,0 +1,11 @@
+id = "io-qt-qtdesignstudio"
+name = "Qt Design Studio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.qt.qtdesignstudio"]
+
+[defaults]
+note = "Qt/QML UI design IDE; needs write access to project dirs."

@@ -1,0 +1,11 @@
+id = "dk-gqrx-gqrx"
+name = "Gqrx"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dk.gqrx.gqrx"]
+
+[defaults]
+note = "SDR receiver; needs USB access to the RTL device."

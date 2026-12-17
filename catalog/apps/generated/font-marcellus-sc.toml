@@ -1,0 +1,11 @@
+id = "font-marcellus-sc"
+name = "font-marcellus-sc"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-marcellus-sc"]
+
+[defaults]
+note = "Serif font files installed to system font directory"

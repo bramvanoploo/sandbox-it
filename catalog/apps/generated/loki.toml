@@ -1,0 +1,11 @@
+id = "loki"
+name = "loki"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["loki"]
+
+[defaults]
+note = "Log aggregation daemon; needs writable data directory"

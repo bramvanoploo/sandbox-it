@@ -1,0 +1,12 @@
+id = "clion"
+name = "clion"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["clion"]
+
+[defaults]
+extra_allow_write = ["~/Library/Application Support/JetBrains", "~/Library/Caches/JetBrains", "~/Library/Logs/JetBrains"]
+note = "JetBrains C/C++ IDE"

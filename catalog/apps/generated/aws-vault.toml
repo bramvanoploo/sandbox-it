@@ -1,0 +1,11 @@
+id = "aws-vault"
+name = "aws-vault"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aws-vault"]
+
+[defaults]
+note = "Stores AWS credentials, injects env vars"

@@ -1,0 +1,11 @@
+id = "ilya-birman-typography-layout"
+name = "ilya-birman-typography-layout"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ilya-birman-typography-layout"]
+
+[defaults]
+note = "Installs a system keyboard layout."

@@ -1,0 +1,11 @@
+id = "font-risque"
+name = "font-risque"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-risque"]
+
+[defaults]
+note = "Font files only; installs to ~/Library/Fonts"

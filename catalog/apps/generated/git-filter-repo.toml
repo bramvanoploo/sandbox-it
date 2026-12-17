@@ -1,0 +1,11 @@
+id = "git-filter-repo"
+name = "git-filter-repo"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-filter-repo"]
+
+[defaults]
+note = "Rewrites repo history; destructive, use on a clone"

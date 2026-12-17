@@ -1,0 +1,8 @@
+id = "affinity-designer"
+name = "affinity-designer"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["affinity-designer"]

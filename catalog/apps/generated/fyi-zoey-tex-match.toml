@@ -1,0 +1,8 @@
+id = "fyi-zoey-tex-match"
+name = "TeX Match"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["fyi.zoey.TeX-Match"]

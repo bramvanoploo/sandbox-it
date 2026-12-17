@@ -1,0 +1,11 @@
+id = "enpass"
+name = "enpass"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["enpass"]
+
+[defaults]
+note = "Credential/password vault"

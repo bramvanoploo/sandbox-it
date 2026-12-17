@@ -1,0 +1,8 @@
+id = "mpg123"
+name = "mpg123"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mpg123"]

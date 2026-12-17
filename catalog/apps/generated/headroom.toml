@@ -1,0 +1,11 @@
+id = "headroom"
+name = "headroom"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["headroom"]
+
+[defaults]
+note = "Token-reduction wrapper for Claude Code/Codex"

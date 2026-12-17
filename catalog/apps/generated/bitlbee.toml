@@ -1,0 +1,11 @@
+id = "bitlbee"
+name = "bitlbee"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bitlbee"]
+
+[defaults]
+note = "Runs as a persistent chat gateway daemon; needs network access and a config dir."

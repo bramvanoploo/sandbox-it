@@ -1,0 +1,11 @@
+id = "font-fontdiner-swanky"
+name = "font-fontdiner-swanky"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-fontdiner-swanky"]
+
+[defaults]
+note = "Font cask; installs font files into the system font directory."

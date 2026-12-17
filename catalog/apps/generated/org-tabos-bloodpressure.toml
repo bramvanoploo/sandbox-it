@@ -1,0 +1,11 @@
+id = "org-tabos-bloodpressure"
+name = "Blood Pressure"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.tabos.bloodpressure"]
+
+[defaults]
+note = "Health log and analysis app"

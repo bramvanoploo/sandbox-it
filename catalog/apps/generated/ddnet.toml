@@ -1,0 +1,11 @@
+id = "ddnet"
+name = "ddnet"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ddnet"]
+
+[defaults]
+note = "Cooperative online game (Teeworlds-based)"

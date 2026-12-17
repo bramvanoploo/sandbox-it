@@ -1,0 +1,12 @@
+id = "pianobar"
+name = "pianobar"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pianobar"]
+
+[defaults]
+extra_allowed_domains = ["pandora.com"]
+note = "Pandora radio client"

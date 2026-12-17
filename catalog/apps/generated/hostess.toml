@@ -1,0 +1,12 @@
+id = "hostess"
+name = "hostess"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hostess"]
+
+[defaults]
+extra_allow_write = ["/etc/hosts"]
+note = "Rewrites /etc/hosts"

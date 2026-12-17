@@ -1,0 +1,8 @@
+id = "io-github-nikelaz-ctldash"
+name = "CTL Dash"
+category = "system-utility"
+app_type = "tui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.nikelaz.CTLDash"]

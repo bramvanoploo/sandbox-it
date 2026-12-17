@@ -1,0 +1,8 @@
+id = "telnet"
+name = "telnet"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["telnet"]

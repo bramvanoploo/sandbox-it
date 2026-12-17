@@ -1,0 +1,11 @@
+id = "font-hanamin"
+name = "font-hanamin"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-hanamin"]
+
+[defaults]
+note = "Font package; no runtime interface."

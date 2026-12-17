@@ -1,0 +1,11 @@
+id = "tofu-ls"
+name = "tofu-ls"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tofu-ls"]
+
+[defaults]
+note = "Language server; spawned by editors over stdio"

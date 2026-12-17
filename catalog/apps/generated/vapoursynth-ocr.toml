@@ -1,0 +1,11 @@
+id = "vapoursynth-ocr"
+name = "vapoursynth-ocr"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vapoursynth-ocr"]
+
+[defaults]
+note = "VapourSynth plugin; needs Tesseract"

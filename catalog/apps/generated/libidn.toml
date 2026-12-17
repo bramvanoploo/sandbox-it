@@ -1,0 +1,11 @@
+id = "libidn"
+name = "libidn"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libidn"]
+
+[defaults]
+note = "IDN library; dependency only"

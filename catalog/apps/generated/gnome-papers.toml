@@ -1,0 +1,8 @@
+id = "gnome-papers"
+name = "gnome-papers"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gnome-papers"]

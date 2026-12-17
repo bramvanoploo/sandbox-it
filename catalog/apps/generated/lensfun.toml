@@ -1,0 +1,12 @@
+id = "lensfun"
+name = "lensfun"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lensfun"]
+
+[defaults]
+extra_allowed_domains = ["lensfun.info"]
+note = "Library; ships lensfun-update-data CLI"

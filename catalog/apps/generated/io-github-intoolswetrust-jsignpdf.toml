@@ -1,0 +1,8 @@
+id = "io-github-intoolswetrust-jsignpdf"
+name = "JSignPdf"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.intoolswetrust.JSignPdf"]

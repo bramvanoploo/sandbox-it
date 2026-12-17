@@ -1,0 +1,8 @@
+id = "fossil"
+name = "fossil"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fossil"]

@@ -1,0 +1,11 @@
+id = "org-pulseaudio-pavucontrol"
+name = "Volume Control"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.pulseaudio.pavucontrol"]
+
+[defaults]
+note = "PulseAudio/PipeWire volume control GUI"

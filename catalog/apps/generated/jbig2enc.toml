@@ -1,0 +1,8 @@
+id = "jbig2enc"
+name = "jbig2enc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jbig2enc"]

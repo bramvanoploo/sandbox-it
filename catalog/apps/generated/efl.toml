@@ -1,0 +1,11 @@
+id = "efl"
+name = "efl"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["efl"]
+
+[defaults]
+note = "GUI toolkit library; no standalone executable"

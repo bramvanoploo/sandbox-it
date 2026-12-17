@@ -1,0 +1,11 @@
+id = "libagg"
+name = "libagg"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libagg"]
+
+[defaults]
+note = "2D graphics library dependency only."

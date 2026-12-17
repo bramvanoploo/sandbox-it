@@ -1,0 +1,11 @@
+id = "dns2tcp"
+name = "dns2tcp"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dns2tcp"]
+
+[defaults]
+note = "Runs client/server tunnel; needs outbound DNS"

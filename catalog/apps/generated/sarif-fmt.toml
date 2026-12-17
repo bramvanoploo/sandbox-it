@@ -1,0 +1,8 @@
+id = "sarif-fmt"
+name = "sarif-fmt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sarif-fmt"]

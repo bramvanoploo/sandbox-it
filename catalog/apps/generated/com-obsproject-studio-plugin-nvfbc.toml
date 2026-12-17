@@ -1,0 +1,11 @@
+id = "com-obsproject-studio-plugin-nvfbc"
+name = "NVFBC"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.obsproject.Studio.Plugin.NVFBC"]
+
+[defaults]
+note = "OBS Studio plugin; requires host OBS installation."

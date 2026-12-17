@@ -1,0 +1,11 @@
+id = "libxslt"
+name = "libxslt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxslt"]
+
+[defaults]
+note = "XSLT library; ships xsltproc CLI"

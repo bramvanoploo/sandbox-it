@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-jade-1-blue"
+name = "Jade-1-Blue Gtk Theme"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Jade-1-Blue"]
+
+[defaults]
+note = "GTK3 theme extension, no executable"

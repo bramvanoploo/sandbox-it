@@ -1,0 +1,11 @@
+id = "net-fhannenheim-musicfetch"
+name = "Musicfetch"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.fhannenheim.musicfetch"]
+
+[defaults]
+note = "Downloads and tags music files"

@@ -1,0 +1,11 @@
+id = "pcl"
+name = "pcl"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pcl"]
+
+[defaults]
+note = "Point cloud/image library; no standalone executable."

@@ -1,0 +1,11 @@
+id = "mecab-jumandic"
+name = "mecab-jumandic"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mecab-jumandic"]
+
+[defaults]
+note = "Japanese dictionary data for MeCab"

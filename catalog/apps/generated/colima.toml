@@ -1,0 +1,11 @@
+id = "colima"
+name = "colima"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["colima"]
+
+[defaults]
+note = "Starts a Lima VM in the background to host container runtime."

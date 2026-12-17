@@ -1,0 +1,11 @@
+id = "docker-buildx"
+name = "docker-buildx"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["docker-buildx"]
+
+[defaults]
+note = "Docker CLI plugin for BuildKit builds"

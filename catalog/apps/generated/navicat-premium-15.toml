@@ -1,0 +1,11 @@
+id = "navicat-premium-15"
+name = "navicat-premium@15"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["navicat-premium@15"]
+
+[defaults]
+note = "Pinned to Navicat Premium 15"

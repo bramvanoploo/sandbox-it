@@ -1,0 +1,11 @@
+id = "io-github-lawstorant-boxflat"
+name = "Boxflat"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.lawstorant.boxflat"]
+
+[defaults]
+note = "Moza Racing wheel/base config tool"

@@ -1,0 +1,11 @@
+id = "info-cemu-cemu"
+name = "Cemu"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["info.cemu.Cemu"]
+
+[defaults]
+note = "Wii U emulator"

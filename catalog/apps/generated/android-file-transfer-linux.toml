@@ -1,0 +1,8 @@
+id = "android-file-transfer-linux"
+name = "android-file-transfer-linux"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["android-file-transfer-linux"]

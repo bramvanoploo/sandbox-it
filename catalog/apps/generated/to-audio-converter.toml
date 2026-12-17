@@ -1,0 +1,8 @@
+id = "to-audio-converter"
+name = "to-audio-converter"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["to-audio-converter"]

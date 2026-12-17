@@ -1,0 +1,11 @@
+id = "fs-uae"
+name = "fs-uae"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["fs-uae"]
+
+[defaults]
+note = "Amiga emulator; requires ROM/kickstart files"

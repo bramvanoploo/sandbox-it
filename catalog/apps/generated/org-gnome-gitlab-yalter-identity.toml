@@ -1,0 +1,11 @@
+id = "org-gnome-gitlab-yalter-identity"
+name = "Identity"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.gitlab.YaLTeR.Identity"]
+
+[defaults]
+note = "Compares images and videos."

@@ -1,0 +1,11 @@
+id = "dev-levz-tinyimagefinder"
+name = "Tiny Image Finder"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.levz.TinyImageFinder"]
+
+[defaults]
+note = "Image search with preview"

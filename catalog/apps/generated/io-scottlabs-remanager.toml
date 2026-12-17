@@ -1,0 +1,8 @@
+id = "io-scottlabs-remanager"
+name = "reManager"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.scottlabs.reManager"]

@@ -1,0 +1,11 @@
+id = "com-gitlab-jakobdev-jdminecraftlauncher"
+name = "jdMinecraftLauncher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.gitlab.JakobDev.jdMinecraftLauncher"]
+
+[defaults]
+note = "Game launcher; needs network access for account/auth and downloads."

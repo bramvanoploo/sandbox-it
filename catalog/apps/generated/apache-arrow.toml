@@ -1,0 +1,11 @@
+id = "apache-arrow"
+name = "apache-arrow"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["apache-arrow"]
+
+[defaults]
+note = "In-memory columnar library, not a standalone app"

@@ -1,0 +1,8 @@
+id = "cabal-install"
+name = "cabal-install"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cabal-install"]

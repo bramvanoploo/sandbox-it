@@ -1,0 +1,11 @@
+id = "gtk-mac-integration"
+name = "gtk-mac-integration"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gtk-mac-integration"]
+
+[defaults]
+note = "Library only, no standalone binary"

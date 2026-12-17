@@ -1,0 +1,11 @@
+id = "gucharmap"
+name = "gucharmap"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gucharmap"]
+
+[defaults]
+note = "GNOME Character Map GUI for browsing Unicode"

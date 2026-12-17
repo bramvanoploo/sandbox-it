@@ -1,0 +1,11 @@
+id = "ttyd"
+name = "ttyd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ttyd"]
+
+[defaults]
+note = "Runs an HTTP terminal server; bind to localhost and front with a proxy."

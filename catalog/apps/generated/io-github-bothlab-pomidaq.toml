@@ -1,0 +1,11 @@
+id = "io-github-bothlab-pomidaq"
+name = "PoMiDAQ"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.bothlab.pomidaq"]
+
+[defaults]
+note = "Microscope video capture and viewing"

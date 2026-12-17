@@ -1,0 +1,11 @@
+id = "fr-sgued-bodev"
+name = "Bodev"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["fr.sgued.bodev"]
+
+[defaults]
+note = "Developer toolbox GUI (converters, encoders, hash tools)."

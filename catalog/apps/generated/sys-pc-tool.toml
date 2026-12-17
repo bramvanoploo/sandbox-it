@@ -1,0 +1,8 @@
+id = "sys-pc-tool"
+name = "sys-pc-tool"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sys-pc-tool"]

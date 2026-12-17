@@ -1,0 +1,8 @@
+id = "moe-launcher-the-honkers-railway-launcher"
+name = "The Honkers Railway Launcher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["moe.launcher.the-honkers-railway-launcher"]

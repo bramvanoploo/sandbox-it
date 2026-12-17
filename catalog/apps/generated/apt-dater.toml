@@ -1,0 +1,8 @@
+id = "apt-dater"
+name = "apt-dater"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["apt-dater"]

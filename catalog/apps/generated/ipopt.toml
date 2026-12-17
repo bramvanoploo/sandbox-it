@@ -1,0 +1,11 @@
+id = "ipopt"
+name = "ipopt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ipopt"]
+
+[defaults]
+note = "Runs as Ipopt executable or library; reads .nl/.mod problem files."

@@ -1,0 +1,8 @@
+id = "rom-tools"
+name = "rom-tools"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rom-tools"]

@@ -1,0 +1,11 @@
+id = "enjoyable"
+name = "enjoyable"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["enjoyable"]
+
+[defaults]
+note = "Maps gamepad/joystick to mouse and keyboard input"

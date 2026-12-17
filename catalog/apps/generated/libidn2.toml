@@ -1,0 +1,11 @@
+id = "libidn2"
+name = "libidn2"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libidn2"]
+
+[defaults]
+note = "IDNA2008/Punycode library; dependency only"

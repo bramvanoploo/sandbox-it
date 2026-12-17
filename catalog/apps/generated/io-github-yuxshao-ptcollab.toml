@@ -1,0 +1,11 @@
+id = "io-github-yuxshao-ptcollab"
+name = "pxtone collab"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.yuxshao.ptcollab"]
+
+[defaults]
+note = "Multiplayer sequencer; needs network for sessions"

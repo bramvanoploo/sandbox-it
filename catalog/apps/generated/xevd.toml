@@ -1,0 +1,11 @@
+id = "xevd"
+name = "xevd"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xevd"]
+
+[defaults]
+note = "MPEG-5 EVC decoder CLI"

@@ -1,0 +1,11 @@
+id = "org-gnome-design-vectorslicer"
+name = "Vector Slicer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.design.VectorSlicer"]
+
+[defaults]
+note = "SVG to multi-page PDF export helper."

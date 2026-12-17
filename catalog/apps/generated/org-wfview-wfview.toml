@@ -1,0 +1,11 @@
+id = "org-wfview-wfview"
+name = "wfview"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.wfview.wfview"]
+
+[defaults]
+note = "Radio transceiver control interface"

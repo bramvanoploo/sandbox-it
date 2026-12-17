@@ -1,0 +1,11 @@
+id = "typical"
+name = "typical"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["typical"]
+
+[defaults]
+note = "Haskell library for algebraic data type interchange; no standalone executable"

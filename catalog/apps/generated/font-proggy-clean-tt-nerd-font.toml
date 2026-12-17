@@ -1,0 +1,8 @@
+id = "font-proggy-clean-tt-nerd-font"
+name = "font-proggy-clean-tt-nerd-font"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-proggy-clean-tt-nerd-font"]

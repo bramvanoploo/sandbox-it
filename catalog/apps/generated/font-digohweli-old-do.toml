@@ -1,0 +1,11 @@
+id = "font-digohweli-old-do"
+name = "font-digohweli-old-do"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-digohweli-old-do"]
+
+[defaults]
+note = "Font files only; no executable."

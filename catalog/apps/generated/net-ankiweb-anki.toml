@@ -1,0 +1,11 @@
+id = "net-ankiweb-anki"
+name = "Anki"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.ankiweb.Anki"]
+
+[defaults]
+note = "Flashcard study app; syncs over network"

@@ -1,0 +1,8 @@
+id = "macos-term-size"
+name = "macos-term-size"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["macos-term-size"]

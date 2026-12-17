@@ -1,0 +1,8 @@
+id = "paperback"
+name = "paperback"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["paperback"]

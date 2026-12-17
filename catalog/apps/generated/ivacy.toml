@@ -1,0 +1,11 @@
+id = "ivacy"
+name = "ivacy"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ivacy"]
+
+[defaults]
+note = "VPN client"

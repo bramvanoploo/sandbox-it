@@ -1,0 +1,8 @@
+id = "code-composer-studio"
+name = "code-composer-studio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["code-composer-studio"]

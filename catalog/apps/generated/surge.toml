@@ -1,0 +1,11 @@
+id = "surge"
+name = "surge"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["surge"]
+
+[defaults]
+note = "Proxy/VPN toolbox; requires elevated network configuration."

@@ -1,0 +1,11 @@
+id = "odt2txt"
+name = "odt2txt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["odt2txt"]
+
+[defaults]
+note = "Converts OpenDocument files to plain text."

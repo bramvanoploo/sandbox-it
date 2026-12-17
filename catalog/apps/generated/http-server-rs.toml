@@ -1,0 +1,11 @@
+id = "http-server-rs"
+name = "http-server-rs"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["http-server-rs"]
+
+[defaults]
+note = "Static file server; bind to localhost"

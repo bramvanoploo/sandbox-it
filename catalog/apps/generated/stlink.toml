@@ -1,0 +1,8 @@
+id = "stlink"
+name = "stlink"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["stlink"]

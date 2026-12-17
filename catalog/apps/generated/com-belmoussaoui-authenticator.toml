@@ -1,0 +1,8 @@
+id = "com-belmoussaoui-authenticator"
+name = "Authenticator"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.belmoussaoui.Authenticator"]

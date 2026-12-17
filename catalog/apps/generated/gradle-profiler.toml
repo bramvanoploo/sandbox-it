@@ -1,0 +1,12 @@
+id = "gradle-profiler"
+name = "gradle-profiler"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gradle-profiler"]
+
+[defaults]
+extra_allow_write = ["~/.gradle"]
+note = "Runs Gradle builds and writes profiling output."

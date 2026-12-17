@@ -1,0 +1,8 @@
+id = "glyr"
+name = "glyr"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["glyr"]

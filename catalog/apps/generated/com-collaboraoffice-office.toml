@@ -1,0 +1,8 @@
+id = "com-collaboraoffice-office"
+name = "Collabora Office"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.collaboraoffice.Office"]

@@ -1,0 +1,12 @@
+id = "sceptre"
+name = "sceptre"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sceptre"]
+
+[defaults]
+extra_allowed_domains = ["*.amazonaws.com"]
+note = "CloudFormation stack management for AWS"

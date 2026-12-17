@@ -1,0 +1,8 @@
+id = "com-cassidyjames-butler"
+name = "Butler"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.cassidyjames.butler"]

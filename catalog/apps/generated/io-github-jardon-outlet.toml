@@ -1,0 +1,11 @@
+id = "io-github-jardon-outlet"
+name = "Outlet"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.jardon.Outlet"]
+
+[defaults]
+note = "Flatpak app management client; needs system Flatpak access"

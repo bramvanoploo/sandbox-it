@@ -1,0 +1,8 @@
+id = "kindle-comic-converter"
+name = "kindle-comic-converter"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["kindle-comic-converter"]

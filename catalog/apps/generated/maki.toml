@@ -1,0 +1,8 @@
+id = "maki"
+name = "maki"
+category = "ai-agent"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["maki"]

@@ -1,0 +1,11 @@
+id = "net-shadps4-shadps4"
+name = "shadPS4"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.shadps4.shadPS4"]
+
+[defaults]
+note = "Requires user-supplied PS4 firmware/keys; GPU-dependent."

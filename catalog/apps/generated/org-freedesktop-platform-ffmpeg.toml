@@ -1,0 +1,8 @@
+id = "org-freedesktop-platform-ffmpeg"
+name = "ffmpeg"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Platform.ffmpeg"]

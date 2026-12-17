@@ -1,0 +1,11 @@
+id = "libucl"
+name = "libucl"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libucl"]
+
+[defaults]
+note = "Config parsing library only"

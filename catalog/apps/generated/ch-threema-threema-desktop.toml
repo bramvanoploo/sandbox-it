@@ -1,0 +1,8 @@
+id = "ch-threema-threema-desktop"
+name = "Threema Beta"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ch.threema.threema-desktop"]

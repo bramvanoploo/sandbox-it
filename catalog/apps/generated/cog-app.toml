@@ -1,0 +1,8 @@
+id = "cog-app"
+name = "cog-app"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cog-app"]

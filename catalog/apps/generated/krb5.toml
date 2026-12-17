@@ -1,0 +1,11 @@
+id = "krb5"
+name = "krb5"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["krb5"]
+
+[defaults]
+note = "Kerberos auth utilities and KDC/admin daemons"

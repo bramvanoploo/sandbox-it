@@ -1,0 +1,8 @@
+id = "spitfire-audio"
+name = "spitfire-audio"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["spitfire-audio"]

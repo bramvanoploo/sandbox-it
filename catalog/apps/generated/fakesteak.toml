@@ -1,0 +1,8 @@
+id = "fakesteak"
+name = "fakesteak"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fakesteak"]

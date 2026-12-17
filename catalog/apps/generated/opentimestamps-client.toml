@@ -1,0 +1,8 @@
+id = "opentimestamps-client"
+name = "opentimestamps-client"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["opentimestamps-client"]

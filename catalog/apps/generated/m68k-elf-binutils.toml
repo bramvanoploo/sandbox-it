@@ -1,0 +1,8 @@
+id = "m68k-elf-binutils"
+name = "m68k-elf-binutils"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["m68k-elf-binutils"]

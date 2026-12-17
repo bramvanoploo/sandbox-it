@@ -1,0 +1,11 @@
+id = "net-sourceforge-audmes-audmes"
+name = "audmes"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.sourceforge.audmes.audmes"]
+
+[defaults]
+note = "Audio measurement/analysis tool"

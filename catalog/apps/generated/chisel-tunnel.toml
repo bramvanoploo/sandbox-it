@@ -1,0 +1,11 @@
+id = "chisel-tunnel"
+name = "chisel-tunnel"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["chisel-tunnel"]
+
+[defaults]
+note = "TCP/UDP tunnel over HTTP; outbound network access required"

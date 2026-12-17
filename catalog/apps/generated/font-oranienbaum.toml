@@ -1,0 +1,11 @@
+id = "font-oranienbaum"
+name = "font-oranienbaum"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-oranienbaum"]
+
+[defaults]
+note = "Font cask: installs font files only, no executable."

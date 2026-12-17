@@ -1,0 +1,8 @@
+id = "cronboard"
+name = "cronboard"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["cronboard"]

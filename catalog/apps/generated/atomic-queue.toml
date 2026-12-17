@@ -1,0 +1,11 @@
+id = "atomic-queue"
+name = "atomic_queue"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["atomic_queue"]
+
+[defaults]
+note = "Header-only C++ library; no standalone executable"

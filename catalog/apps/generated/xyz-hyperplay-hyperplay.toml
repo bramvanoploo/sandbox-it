@@ -1,0 +1,11 @@
+id = "xyz-hyperplay-hyperplay"
+name = "HyperPlay"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["xyz.hyperplay.HyperPlay"]
+
+[defaults]
+note = "Game launcher for Windows/Linux titles"

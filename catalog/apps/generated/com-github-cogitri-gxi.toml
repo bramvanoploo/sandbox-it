@@ -1,0 +1,11 @@
+id = "com-github-cogitri-gxi"
+name = "gxi"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.Cogitri.gxi"]
+
+[defaults]
+note = "GTK front-end for git repositories"

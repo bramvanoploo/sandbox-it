@@ -1,0 +1,11 @@
+id = "sqlcipher"
+name = "sqlcipher"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sqlcipher"]
+
+[defaults]
+note = "Encrypted SQLite shell; database files are write targets."

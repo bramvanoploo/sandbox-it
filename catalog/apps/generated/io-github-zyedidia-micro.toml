@@ -1,0 +1,11 @@
+id = "io-github-zyedidia-micro"
+name = "Micro Text Editor"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.zyedidia.micro"]
+
+[defaults]
+note = "Terminal text editor; needs write access to project dirs"

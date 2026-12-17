@@ -1,0 +1,11 @@
+id = "mysql-8-0"
+name = "mysql@8.0"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mysql@8.0"]
+
+[defaults]
+note = "Versioned MySQL server daemon"

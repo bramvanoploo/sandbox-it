@@ -1,0 +1,11 @@
+id = "font-archivo-narrow"
+name = "font-archivo-narrow"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-archivo-narrow"]
+
+[defaults]
+note = "Variable font package; no executable"

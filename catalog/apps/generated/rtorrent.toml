@@ -1,0 +1,12 @@
+id = "rtorrent"
+name = "rtorrent"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["rtorrent"]
+
+[defaults]
+extra_allow_write = ["~/Downloads"]
+note = "ncurses BitTorrent client; writes .torrent files and downloads"

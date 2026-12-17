@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-plugins-gxplugins"
+name = "GxPlugins"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.GxPlugins"]
+
+[defaults]
+note = "LV2 effects plugin bundle; loaded by an LV2 host"

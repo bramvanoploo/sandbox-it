@@ -1,0 +1,11 @@
+id = "app-drey-haystack"
+name = "Haystack"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.drey.Haystack"]
+
+[defaults]
+note = "Editor for OpenQA needle files"

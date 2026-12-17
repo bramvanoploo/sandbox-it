@@ -1,0 +1,8 @@
+id = "command-tab-plus"
+name = "command-tab-plus"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["command-tab-plus"]

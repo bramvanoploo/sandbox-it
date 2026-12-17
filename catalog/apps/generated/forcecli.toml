@@ -1,0 +1,12 @@
+id = "forcecli"
+name = "forcecli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["forcecli"]
+
+[defaults]
+extra_allowed_domains = ["force.com", "salesforce.com"]
+note = "Needs credentials/token config."

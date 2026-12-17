@@ -1,0 +1,8 @@
+id = "keeper-commander"
+name = "keeper-commander"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["keeper-commander"]

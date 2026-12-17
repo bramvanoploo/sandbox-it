@@ -1,0 +1,11 @@
+id = "font-im-fell-great-primer"
+name = "font-im-fell-great-primer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-im-fell-great-primer"]
+
+[defaults]
+note = "Font package installed to ~/Library/Fonts; no executable."

@@ -1,0 +1,8 @@
+id = "io-github-labsquare-cutepeaks"
+name = "CutePeaks"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.labsquare.CutePeaks"]

@@ -1,0 +1,11 @@
+id = "dynamips"
+name = "dynamips"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dynamips"]
+
+[defaults]
+note = "Cisco router emulator, run from terminal"

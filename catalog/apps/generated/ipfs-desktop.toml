@@ -1,0 +1,11 @@
+id = "ipfs-desktop"
+name = "ipfs-desktop"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ipfs-desktop"]
+
+[defaults]
+note = "Menu bar front-end for the IPFS daemon; needs peer network access"

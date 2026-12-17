@@ -1,0 +1,11 @@
+id = "ltex-ls"
+name = "ltex-ls"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ltex-ls"]
+
+[defaults]
+note = "LanguageTool LSP server"

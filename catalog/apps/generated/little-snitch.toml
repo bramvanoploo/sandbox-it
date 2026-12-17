@@ -1,0 +1,11 @@
+id = "little-snitch"
+name = "little-snitch"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["little-snitch"]
+
+[defaults]
+note = "Host-based application firewall"

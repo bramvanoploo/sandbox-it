@@ -1,0 +1,8 @@
+id = "org-sugarlabs-colordeducto"
+name = "ColorDeducto"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.sugarlabs.ColorDeducto"]

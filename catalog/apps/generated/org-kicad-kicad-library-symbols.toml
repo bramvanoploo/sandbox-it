@@ -1,0 +1,11 @@
+id = "org-kicad-kicad-library-symbols"
+name = "Symbols"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kicad.KiCad.Library.Symbols"]
+
+[defaults]
+note = "KiCad symbol library browser; companion to KiCad."

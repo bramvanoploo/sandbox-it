@@ -1,0 +1,11 @@
+id = "chainhook"
+name = "chainhook"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["chainhook"]
+
+[defaults]
+note = "Long-running indexing daemon; needs network access to Stacks/Bitcoin RPC nodes."

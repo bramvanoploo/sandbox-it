@@ -1,0 +1,8 @@
+id = "io-github-denzilferreira-asteroid-shooter"
+name = "Asteroid Shooter"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.denzilferreira.asteroid_shooter"]

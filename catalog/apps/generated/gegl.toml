@@ -1,0 +1,11 @@
+id = "gegl"
+name = "gegl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gegl"]
+
+[defaults]
+note = "Image processing library/framework"

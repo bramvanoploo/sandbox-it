@@ -1,0 +1,11 @@
+id = "postgresql-hll"
+name = "postgresql-hll"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["postgresql-hll"]
+
+[defaults]
+note = "PostgreSQL extension; requires a running postgres instance."

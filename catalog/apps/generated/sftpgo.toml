@@ -1,0 +1,11 @@
+id = "sftpgo"
+name = "sftpgo"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sftpgo"]
+
+[defaults]
+note = "Runs as daemon serving SFTP/FTP/WebDAV"

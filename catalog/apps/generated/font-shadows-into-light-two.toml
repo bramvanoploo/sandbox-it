@@ -1,0 +1,12 @@
+id = "font-shadows-into-light-two"
+name = "font-shadows-into-light-two"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-shadows-into-light-two"]
+
+[defaults]
+extra_allow_write = ["/Library/Fonts", "~/Library/Fonts"]
+note = "Font cask; installs typeface files only"

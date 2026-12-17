@@ -1,0 +1,8 @@
+id = "page-codeberg-sesivany-meshy"
+name = "Meshy"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.sesivany.Meshy"]

@@ -1,0 +1,11 @@
+id = "com-chatterino-chatterino"
+name = "Chatterino"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.chatterino.chatterino"]
+
+[defaults]
+extra_allowed_domains = ["chatterino.com", "twitch.tv", "badges.twitch.tv", "static-cdn.jtvnw.net", "open.figment.com", "api.chatterino.com"]

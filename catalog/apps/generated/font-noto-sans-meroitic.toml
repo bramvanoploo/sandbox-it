@@ -1,0 +1,11 @@
+id = "font-noto-sans-meroitic"
+name = "font-noto-sans-meroitic"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-meroitic"]
+
+[defaults]
+note = "Font cask; no executable, installed system-wide"

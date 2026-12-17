@@ -1,0 +1,11 @@
+id = "io-github-openhv-openhv"
+name = "OpenHV"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.openhv.OpenHV"]
+
+[defaults]
+note = "game"

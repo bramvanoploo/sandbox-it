@@ -1,0 +1,12 @@
+id = "ocaml-4"
+name = "ocaml@4"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ocaml@4"]
+
+[defaults]
+working_dir = "/tmp"
+note = "Compiler/REPL (ocaml, ocamltop)"

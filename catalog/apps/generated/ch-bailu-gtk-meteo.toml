@@ -1,0 +1,8 @@
+id = "ch-bailu-gtk-meteo"
+name = "GTK Meteo"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ch.bailu.gtk_meteo"]

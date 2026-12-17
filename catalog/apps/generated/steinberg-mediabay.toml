@@ -1,0 +1,8 @@
+id = "steinberg-mediabay"
+name = "steinberg-mediabay"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["steinberg-mediabay"]

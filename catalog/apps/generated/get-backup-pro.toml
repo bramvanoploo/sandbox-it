@@ -1,0 +1,11 @@
+id = "get-backup-pro"
+name = "get-backup-pro"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["get-backup-pro"]
+
+[defaults]
+note = "Backup and folder sync; needs read on sources and write on backup destination"

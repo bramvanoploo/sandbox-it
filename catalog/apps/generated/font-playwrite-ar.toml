@@ -1,0 +1,11 @@
+id = "font-playwrite-ar"
+name = "font-playwrite-ar"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-ar"]
+
+[defaults]
+note = "Font-only cask; no executable"

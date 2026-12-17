@@ -1,0 +1,11 @@
+id = "font-montagu-slab"
+name = "font-montagu-slab"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-montagu-slab"]
+
+[defaults]
+note = "Font-only cask; variable slab serif, no executable."

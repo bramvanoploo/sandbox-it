@@ -1,0 +1,8 @@
+id = "table-tool"
+name = "table-tool"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["table-tool"]

@@ -1,0 +1,11 @@
+id = "iodine"
+name = "iodine"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["iodine"]
+
+[defaults]
+note = "Requires root and /dev/net/tun; runs as DNS tunnel daemon."

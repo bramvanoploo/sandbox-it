@@ -1,0 +1,11 @@
+id = "adns"
+name = "adns"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["adns"]
+
+[defaults]
+note = "Resolver library and DNS query utilities; needs network access."

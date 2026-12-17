@@ -1,0 +1,12 @@
+id = "sparrow"
+name = "sparrow"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sparrow"]
+
+[defaults]
+extra_allowed_domains = ["blockstream.info", "mempool.space", "api.bitcoinaverage.com"]
+note = "Wallet app; may need node/electrum connectivity"

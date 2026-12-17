@@ -1,0 +1,11 @@
+id = "org-xnec2c-xnec2c"
+name = "xnec2c"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.xnec2c.Xnec2c"]
+
+[defaults]
+note = "NEC2 antenna modeling GUI"

@@ -1,0 +1,11 @@
+id = "freeshow-beta"
+name = "freeshow@beta"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["freeshow@beta"]
+
+[defaults]
+note = "Presentation/slide deck software"

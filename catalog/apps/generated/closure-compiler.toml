@@ -1,0 +1,8 @@
+id = "closure-compiler"
+name = "closure-compiler"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["closure-compiler"]

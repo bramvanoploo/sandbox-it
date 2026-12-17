@@ -1,0 +1,8 @@
+id = "org-simondalvai-pocket-broomball"
+name = "Pocket Broomball"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.simondalvai.pocket-broomball"]

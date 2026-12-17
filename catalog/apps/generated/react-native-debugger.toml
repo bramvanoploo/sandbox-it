@@ -1,0 +1,8 @@
+id = "react-native-debugger"
+name = "react-native-debugger"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["react-native-debugger"]

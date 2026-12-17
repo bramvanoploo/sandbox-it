@@ -1,0 +1,8 @@
+id = "dcp-o-matic-disk-writer"
+name = "dcp-o-matic-disk-writer"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dcp-o-matic-disk-writer"]

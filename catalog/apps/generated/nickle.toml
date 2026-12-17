@@ -1,0 +1,11 @@
+id = "nickle"
+name = "nickle"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nickle"]
+
+[defaults]
+note = "Desk calculator language with interactive REPL"

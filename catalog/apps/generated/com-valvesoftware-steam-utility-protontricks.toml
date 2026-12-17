@@ -1,0 +1,8 @@
+id = "com-valvesoftware-steam-utility-protontricks"
+name = "protontricks"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.valvesoftware.Steam.Utility.protontricks"]

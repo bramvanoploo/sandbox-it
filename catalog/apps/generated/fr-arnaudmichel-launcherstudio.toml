@@ -1,0 +1,8 @@
+id = "fr-arnaudmichel-launcherstudio"
+name = "Launcher Studio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["fr.arnaudmichel.launcherstudio"]

@@ -1,0 +1,12 @@
+id = "checkpwn"
+name = "checkpwn"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["checkpwn"]
+
+[defaults]
+extra_allowed_domains = ["haveibeenpwned.com", "api.pwnedpasswords.com"]
+note = "Queries Have I Been Pwned API."

@@ -1,0 +1,11 @@
+id = "taskflow"
+name = "taskflow"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["taskflow"]
+
+[defaults]
+note = "Header-only C++ task-parallel library; no standalone binary"

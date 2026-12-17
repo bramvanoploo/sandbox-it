@@ -1,0 +1,11 @@
+id = "aya"
+name = "aya"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["aya"]
+
+[defaults]
+note = "ADB GUI; communicates with devices over USB/TCP 5037."

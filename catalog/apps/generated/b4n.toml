@@ -1,0 +1,8 @@
+id = "b4n"
+name = "b4n"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["b4n"]

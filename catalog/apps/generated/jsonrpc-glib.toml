@@ -1,0 +1,11 @@
+id = "jsonrpc-glib"
+name = "jsonrpc-glib"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jsonrpc-glib"]
+
+[defaults]
+note = "GNOME library, no executable entrypoint"

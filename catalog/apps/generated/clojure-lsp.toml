@@ -1,0 +1,11 @@
+id = "clojure-lsp"
+name = "clojure-lsp"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["clojure-lsp"]
+
+[defaults]
+note = "Language server; runs over stdio for editors"

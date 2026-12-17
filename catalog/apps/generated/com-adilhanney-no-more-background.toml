@@ -1,0 +1,8 @@
+id = "com-adilhanney-no-more-background"
+name = "No More Background"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.adilhanney.no_more_background"]

@@ -1,0 +1,11 @@
+id = "libmxml"
+name = "libmxml"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmxml"]
+
+[defaults]
+note = "Mini-XML parsing library; no UI."

@@ -1,0 +1,11 @@
+id = "font-alike"
+name = "font-alike"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-alike"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable app."

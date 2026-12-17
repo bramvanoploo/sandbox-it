@@ -1,0 +1,11 @@
+id = "geph"
+name = "geph"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["geph"]
+
+[defaults]
+note = "Censorship-circumvention proxy client; routes traffic through geph4 network"

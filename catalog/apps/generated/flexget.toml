@@ -1,0 +1,12 @@
+id = "flexget"
+name = "flexget"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["flexget"]
+
+[defaults]
+extra_allow_write = ["~/.config/flexget", "~/.local/share/flexget"]
+note = "Automation daemon/CLI; needs writable config and database dir."

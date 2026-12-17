@@ -1,0 +1,11 @@
+id = "gdal"
+name = "gdal"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gdal"]
+
+[defaults]
+note = "Geospatial library plus command-line utilities (gdal_translate, ogr2ogr)"

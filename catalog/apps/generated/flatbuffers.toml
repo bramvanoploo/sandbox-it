@@ -1,0 +1,11 @@
+id = "flatbuffers"
+name = "flatbuffers"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["flatbuffers"]
+
+[defaults]
+note = "Serialization library; ships compiler binary"

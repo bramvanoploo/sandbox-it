@@ -1,0 +1,11 @@
+id = "alembic"
+name = "alembic"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["alembic"]
+
+[defaults]
+note = "Library-only VFX interchange framework; no interactive entrypoint"

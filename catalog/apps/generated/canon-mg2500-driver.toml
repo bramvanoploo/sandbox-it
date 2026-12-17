@@ -1,0 +1,8 @@
+id = "canon-mg2500-driver"
+name = "canon-mg2500-driver"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["canon-mg2500-driver"]

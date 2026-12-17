@@ -1,0 +1,11 @@
+id = "diskonaut"
+name = "diskonaut"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["diskonaut"]
+
+[defaults]
+note = "Terminal disk usage navigator."

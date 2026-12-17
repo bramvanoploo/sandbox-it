@@ -1,0 +1,8 @@
+id = "com-vscodium-codium-insiders"
+name = "VSCodium - Insiders"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.vscodium.codium-insiders"]

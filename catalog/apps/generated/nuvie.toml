@@ -1,0 +1,11 @@
+id = "nuvie"
+name = "nuvie"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["nuvie"]
+
+[defaults]
+note = "Requires original Ultima VI game data files."

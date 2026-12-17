@@ -1,0 +1,11 @@
+id = "rbenv-aliases"
+name = "rbenv-aliases"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rbenv-aliases"]
+
+[defaults]
+note = "rbenv plugin for version aliases"

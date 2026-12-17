@@ -1,0 +1,11 @@
+id = "io-stoplight-studio"
+name = "Stoplight Studio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.stoplight.studio"]
+
+[defaults]
+note = "API design studio GUI"

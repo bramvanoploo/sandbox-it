@@ -1,0 +1,11 @@
+id = "libtorrent-rakshasa"
+name = "libtorrent-rakshasa"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libtorrent-rakshasa"]
+
+[defaults]
+note = "BitTorrent library; no GUI"

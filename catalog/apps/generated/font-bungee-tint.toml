@@ -1,0 +1,11 @@
+id = "font-bungee-tint"
+name = "font-bungee-tint"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-bungee-tint"]
+
+[defaults]
+note = "Font files installed to system font directory"

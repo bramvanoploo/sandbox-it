@@ -1,0 +1,11 @@
+id = "druid"
+name = "druid"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["druid"]
+
+[defaults]
+note = "Distributed data store daemon"

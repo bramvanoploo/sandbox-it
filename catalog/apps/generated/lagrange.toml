@@ -1,0 +1,11 @@
+id = "lagrange"
+name = "lagrange"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["lagrange"]
+
+[defaults]
+note = "Gemini/gopher client, not standard HTTP browsing"

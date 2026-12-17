@@ -1,0 +1,11 @@
+id = "org-sauerbraten-sauerbraten"
+name = "Sauerbraten"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.sauerbraten.Sauerbraten"]
+
+[defaults]
+note = "Arena shooter game"

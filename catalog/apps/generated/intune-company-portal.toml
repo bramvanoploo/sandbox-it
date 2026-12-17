@@ -1,0 +1,8 @@
+id = "intune-company-portal"
+name = "intune-company-portal"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["intune-company-portal"]

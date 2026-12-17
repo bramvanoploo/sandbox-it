@@ -1,0 +1,11 @@
+id = "reflex"
+name = "reflex"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["reflex"]
+
+[defaults]
+note = "Watches files and reruns a command on change"

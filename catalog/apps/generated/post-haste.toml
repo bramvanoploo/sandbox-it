@@ -1,0 +1,8 @@
+id = "post-haste"
+name = "post-haste"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["post-haste"]

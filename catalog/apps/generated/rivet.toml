@@ -1,0 +1,8 @@
+id = "rivet"
+name = "rivet"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["rivet"]

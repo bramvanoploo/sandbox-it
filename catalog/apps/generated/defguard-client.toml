@@ -1,0 +1,11 @@
+id = "defguard-client"
+name = "defguard-client"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["defguard-client"]
+
+[defaults]
+note = "WireGuard VPN client GUI"

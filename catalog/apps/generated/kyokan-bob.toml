@@ -1,0 +1,8 @@
+id = "kyokan-bob"
+name = "kyokan-bob"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["kyokan-bob"]

@@ -1,0 +1,11 @@
+id = "distcc"
+name = "distcc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["distcc"]
+
+[defaults]
+note = "Client CLI; distccd daemon available for remote hosts"

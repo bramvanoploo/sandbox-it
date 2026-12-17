@@ -1,0 +1,11 @@
+id = "xidel"
+name = "xidel"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xidel"]
+
+[defaults]
+note = "XPath/XQuery/JSONiq interpreter"

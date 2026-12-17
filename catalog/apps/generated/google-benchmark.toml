@@ -1,0 +1,11 @@
+id = "google-benchmark"
+name = "google-benchmark"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["google-benchmark"]
+
+[defaults]
+note = "C++ microbenchmark library, not an app"

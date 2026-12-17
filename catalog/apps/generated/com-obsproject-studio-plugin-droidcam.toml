@@ -1,0 +1,8 @@
+id = "com-obsproject-studio-plugin-droidcam"
+name = "DroidCam"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.obsproject.Studio.Plugin.DroidCam"]

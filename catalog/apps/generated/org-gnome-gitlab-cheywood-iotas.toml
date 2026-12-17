@@ -1,0 +1,8 @@
+id = "org-gnome-gitlab-cheywood-iotas"
+name = "Iotas"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.gitlab.cheywood.Iotas"]

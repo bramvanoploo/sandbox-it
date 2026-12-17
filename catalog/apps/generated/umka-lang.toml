@@ -1,0 +1,8 @@
+id = "umka-lang"
+name = "umka-lang"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["umka-lang"]

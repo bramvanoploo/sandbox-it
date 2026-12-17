@@ -1,0 +1,11 @@
+id = "io-github-fsobolev-cavalier"
+name = "Cavalier"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.fsobolev.Cavalier"]
+
+[defaults]
+note = "Purpose unclear from summary; treated as small GUI helper."

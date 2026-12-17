@@ -1,0 +1,11 @@
+id = "mdzk"
+name = "mdzk"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mdzk"]
+
+[defaults]
+note = "Plain-text Zettelkasten notes built with mdBook"

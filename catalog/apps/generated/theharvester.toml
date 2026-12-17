@@ -1,0 +1,12 @@
+id = "theharvester"
+name = "theharvester"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["theharvester"]
+
+[defaults]
+note = "OSINT recon; network access to public sources"
+extra_allowed_domains = ["api.google.com", "dnsdumpster.com", "api.hackertarget.com"]

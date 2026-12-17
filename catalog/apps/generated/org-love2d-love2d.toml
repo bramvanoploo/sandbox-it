@@ -1,0 +1,11 @@
+id = "org-love2d-love2d"
+name = "LÖVE"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.love2d.love2d"]
+
+[defaults]
+note = "2D game framework; games launched via `love <path>`."

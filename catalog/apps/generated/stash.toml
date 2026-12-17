@@ -1,0 +1,11 @@
+id = "stash"
+name = "stash"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["stash"]
+
+[defaults]
+note = "Clash-based local proxy service"

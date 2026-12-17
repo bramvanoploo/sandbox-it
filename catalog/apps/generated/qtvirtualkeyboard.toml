@@ -1,0 +1,11 @@
+id = "qtvirtualkeyboard"
+name = "qtvirtualkeyboard"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qtvirtualkeyboard"]
+
+[defaults]
+note = "Qt input framework/keyboard plugin library, not a standalone app."

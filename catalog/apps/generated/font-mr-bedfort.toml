@@ -1,0 +1,11 @@
+id = "font-mr-bedfort"
+name = "font-mr-bedfort"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-mr-bedfort"]
+
+[defaults]
+note = "Font cask: installs typeface files only, no executable."

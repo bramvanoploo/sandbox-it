@@ -1,0 +1,11 @@
+id = "libmodbus"
+name = "libmodbus"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmodbus"]
+
+[defaults]
+note = "Shared Modbus protocol library; no executable"

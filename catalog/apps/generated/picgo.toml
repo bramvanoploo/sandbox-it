@@ -1,0 +1,11 @@
+id = "picgo"
+name = "picgo"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["picgo"]
+
+[defaults]
+note = "Uploads images to configured image hosts"

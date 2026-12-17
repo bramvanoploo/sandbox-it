@@ -1,0 +1,11 @@
+id = "tencent-meeting"
+name = "tencent-meeting"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tencent-meeting"]
+
+[defaults]
+note = "Video conferencing client"

@@ -1,0 +1,11 @@
+id = "seal"
+name = "seal"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["seal"]
+
+[defaults]
+note = "homomorphic encryption library; no standalone binary"

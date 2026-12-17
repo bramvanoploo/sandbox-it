@@ -1,0 +1,11 @@
+id = "font-lxgw-neozhisong"
+name = "font-lxgw-neozhisong"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-lxgw-neozhisong"]
+
+[defaults]
+note = "Font cask: Chinese serif derived from IPAmj Mincho"

@@ -1,0 +1,8 @@
+id = "terraform-local"
+name = "terraform-local"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["terraform-local"]

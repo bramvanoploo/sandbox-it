@@ -1,0 +1,11 @@
+id = "libuecc"
+name = "libuecc"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libuecc"]
+
+[defaults]
+note = "ECC crypto library, no UI"

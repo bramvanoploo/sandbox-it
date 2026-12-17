@@ -1,0 +1,11 @@
+id = "libansilove"
+name = "libansilove"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libansilove"]
+
+[defaults]
+note = "ANSI-to-PNG conversion library; ships optional CLI helper."

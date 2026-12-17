@@ -1,0 +1,11 @@
+id = "iproute2mac"
+name = "iproute2mac"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["iproute2mac"]
+
+[defaults]
+note = "macOS wrappers around ifconfig/route/netstat."

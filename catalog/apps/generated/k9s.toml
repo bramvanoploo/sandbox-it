@@ -1,0 +1,11 @@
+id = "k9s"
+name = "k9s"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["k9s"]
+
+[defaults]
+note = "Terminal UI for managing Kubernetes clusters."

@@ -1,0 +1,8 @@
+id = "action-docs"
+name = "action-docs"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["action-docs"]

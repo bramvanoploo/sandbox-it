@@ -1,0 +1,11 @@
+id = "kando"
+name = "kando"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["kando"]
+
+[defaults]
+note = "Pie menu launcher overlay"

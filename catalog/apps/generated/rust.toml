@@ -1,0 +1,11 @@
+id = "rust"
+name = "rust"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rust"]
+
+[defaults]
+note = "Toolchain: rustc/cargo; needs write access to working_dir and ~/.cargo"

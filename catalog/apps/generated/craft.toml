@@ -1,0 +1,8 @@
+id = "craft"
+name = "craft"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["craft"]

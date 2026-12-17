@@ -1,0 +1,11 @@
+id = "font-kedebideri"
+name = "font-kedebideri"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-kedebideri"]
+
+[defaults]
+note = "Font package (SIL humanist sans); no executable"

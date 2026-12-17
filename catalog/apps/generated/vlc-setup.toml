@@ -1,0 +1,11 @@
+id = "vlc-setup"
+name = "vlc-setup"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vlc-setup"]
+
+[defaults]
+note = "Companion setup helper for VLC Remote"

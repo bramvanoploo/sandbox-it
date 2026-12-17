@@ -1,0 +1,8 @@
+id = "de-desy-constellation"
+name = "Constellation"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.desy.constellation"]

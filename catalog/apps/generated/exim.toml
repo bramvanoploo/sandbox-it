@@ -1,0 +1,11 @@
+id = "exim"
+name = "exim"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["exim"]
+
+[defaults]
+note = "SMTP daemon; needs mail spool/queue write access"

@@ -1,0 +1,11 @@
+id = "meta"
+name = "meta"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["meta"]
+
+[defaults]
+note = "Audio file tag/metadata editor"

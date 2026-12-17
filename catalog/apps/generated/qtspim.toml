@@ -1,0 +1,8 @@
+id = "qtspim"
+name = "qtspim"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qtspim"]

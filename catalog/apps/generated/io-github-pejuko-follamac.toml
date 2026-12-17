@@ -1,0 +1,12 @@
+id = "io-github-pejuko-follamac"
+name = "Follamac"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.pejuko.follamac"]
+
+[defaults]
+extra_allowed_domains = ["localhost", "127.0.0.1"]
+note = "GUI client for local Ollama server"

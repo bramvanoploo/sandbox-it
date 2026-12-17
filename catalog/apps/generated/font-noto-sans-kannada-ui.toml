@@ -1,0 +1,8 @@
+id = "font-noto-sans-kannada-ui"
+name = "font-noto-sans-kannada-ui"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-kannada-ui"]

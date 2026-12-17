@@ -1,0 +1,11 @@
+id = "tcpflow"
+name = "tcpflow"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tcpflow"]
+
+[defaults]
+note = "Needs raw socket capture privileges"

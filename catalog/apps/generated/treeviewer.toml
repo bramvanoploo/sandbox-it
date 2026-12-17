@@ -1,0 +1,8 @@
+id = "treeviewer"
+name = "treeviewer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["treeviewer"]

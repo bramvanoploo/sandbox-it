@@ -1,0 +1,11 @@
+id = "gnirehtet"
+name = "gnirehtet"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gnirehtet"]
+
+[defaults]
+note = "Runs a local relay process; requires adb access to a device."

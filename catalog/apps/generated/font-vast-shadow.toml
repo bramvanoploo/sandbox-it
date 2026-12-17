@@ -1,0 +1,11 @@
+id = "font-vast-shadow"
+name = "font-vast-shadow"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-vast-shadow"]
+
+[defaults]
+note = "Font cask; installs typeface files system-wide."

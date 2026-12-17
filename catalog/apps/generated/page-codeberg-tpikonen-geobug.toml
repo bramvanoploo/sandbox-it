@@ -1,0 +1,11 @@
+id = "page-codeberg-tpikonen-geobug"
+name = "Geobug"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.tpikonen.geobug"]
+
+[defaults]
+note = "Writes GPX tracks to user-chosen directory"

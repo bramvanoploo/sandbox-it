@@ -1,0 +1,11 @@
+id = "io-github-kaii-lb-hgui"
+name = "Time Warp"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.kaii_lb.hgui"]
+
+[defaults]
+note = "Hijri/Gregorian date converter."

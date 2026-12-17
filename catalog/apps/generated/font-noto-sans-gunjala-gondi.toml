@@ -1,0 +1,11 @@
+id = "font-noto-sans-gunjala-gondi"
+name = "font-noto-sans-gunjala-gondi"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-gunjala-gondi"]
+
+[defaults]
+note = "Font files only; no executable, installed to system font dir."

@@ -1,0 +1,8 @@
+id = "io-github-luandevcodes-crimson"
+name = "Crimson"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.luandevcodes.Crimson"]

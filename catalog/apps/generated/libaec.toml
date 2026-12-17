@@ -1,0 +1,11 @@
+id = "libaec"
+name = "libaec"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libaec"]
+
+[defaults]
+note = "Compression library dependency only."

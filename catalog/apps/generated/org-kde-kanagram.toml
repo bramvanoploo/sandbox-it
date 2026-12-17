@@ -1,0 +1,11 @@
+id = "org-kde-kanagram"
+name = "Kanagram"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.kanagram"]
+
+[defaults]
+note = "Letter order word game"

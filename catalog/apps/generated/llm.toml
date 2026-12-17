@@ -1,0 +1,12 @@
+id = "llm"
+name = "llm"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["llm"]
+
+[defaults]
+extra_allowed_domains = ["api.openai.com", "api.anthropic.com", "api.cohere.com", "generativelanguage.googleapis.com"]
+note = "CLI front-end for LLM providers; needs outbound API access."

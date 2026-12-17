@@ -1,0 +1,11 @@
+id = "diamond"
+name = "diamond"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["diamond"]
+
+[defaults]
+note = "Local BLAST-compatible sequence aligner; needs reference databases"

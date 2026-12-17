@@ -1,0 +1,11 @@
+id = "gammaray"
+name = "gammaray"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gammaray"]
+
+[defaults]
+note = "Runtime inspector for Qt applications"

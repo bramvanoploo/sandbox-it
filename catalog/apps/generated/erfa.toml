@@ -1,0 +1,11 @@
+id = "erfa"
+name = "erfa"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["erfa"]
+
+[defaults]
+note = "Astronomy routines library, not a standalone app"

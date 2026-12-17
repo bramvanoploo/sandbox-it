@@ -1,0 +1,11 @@
+id = "kubefirst"
+name = "kubefirst"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kubefirst"]
+
+[defaults]
+note = "GitOps platform CLI; provisions cloud infrastructure"

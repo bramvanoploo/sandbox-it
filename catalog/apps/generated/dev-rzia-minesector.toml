@@ -1,0 +1,11 @@
+id = "dev-rzia-minesector"
+name = "MineSector"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.rzia.minesector"]
+
+[defaults]
+note = "Minesweeper-style game"

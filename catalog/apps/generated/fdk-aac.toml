@@ -1,0 +1,11 @@
+id = "fdk-aac"
+name = "fdk-aac"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fdk-aac"]
+
+[defaults]
+note = "Shared AAC library, no standalone executable"

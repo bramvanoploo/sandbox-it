@@ -1,0 +1,11 @@
+id = "xeyes"
+name = "xeyes"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["xeyes"]
+
+[defaults]
+note = "X11 demo window following the mouse"

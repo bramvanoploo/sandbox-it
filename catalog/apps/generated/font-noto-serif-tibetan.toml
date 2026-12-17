@@ -1,0 +1,11 @@
+id = "font-noto-serif-tibetan"
+name = "font-noto-serif-tibetan"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-serif-tibetan"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable"

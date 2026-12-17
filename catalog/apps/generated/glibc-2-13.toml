@@ -1,0 +1,11 @@
+id = "glibc-2-13"
+name = "glibc@2.13"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["glibc@2.13"]
+
+[defaults]
+note = "Versioned GNU C Library runtime"

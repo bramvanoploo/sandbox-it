@@ -1,0 +1,11 @@
+id = "eufymake-studio"
+name = "eufymake-studio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["eufymake-studio"]
+
+[defaults]
+note = "3D printer slicer"

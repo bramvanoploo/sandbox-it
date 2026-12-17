@@ -1,0 +1,8 @@
+id = "br-gov-fazenda-receita-irpf2026"
+name = "IRPF 2026"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["br.gov.fazenda.receita.irpf2026"]

@@ -1,0 +1,11 @@
+id = "io-gitlab-adhami3310-converter"
+name = "Switcheroo"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gitlab.adhami3310.Converter"]
+
+[defaults]
+note = "Image conversion/manipulation GUI"

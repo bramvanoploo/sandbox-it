@@ -1,0 +1,8 @@
+id = "eslint-d"
+name = "eslint_d"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["eslint_d"]

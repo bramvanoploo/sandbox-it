@@ -1,0 +1,11 @@
+id = "mac-cleanup-go"
+name = "mac-cleanup-go"
+category = "desktop-utility"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["mac-cleanup-go"]
+
+[defaults]
+note = "Deletes user caches/logs; needs write access to ~/Library"

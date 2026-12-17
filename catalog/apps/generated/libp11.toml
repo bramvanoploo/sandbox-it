@@ -1,0 +1,11 @@
+id = "libp11"
+name = "libp11"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libp11"]
+
+[defaults]
+note = "PKCS#11 smartcard wrapper library"

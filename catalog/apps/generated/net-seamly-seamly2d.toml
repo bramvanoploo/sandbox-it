@@ -1,0 +1,11 @@
+id = "net-seamly-seamly2d"
+name = "seamly2d"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.seamly.seamly2d"]
+
+[defaults]
+note = "Sewing pattern drafting CAD"

@@ -1,0 +1,11 @@
+id = "ipget"
+name = "ipget"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ipget"]
+
+[defaults]
+note = "Fetches IPFS content; needs outbound access to IPFS gateways."

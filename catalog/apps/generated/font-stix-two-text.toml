@@ -1,0 +1,12 @@
+id = "font-stix-two-text"
+name = "font-stix-two-text"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-stix-two-text"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; serif text font files only."

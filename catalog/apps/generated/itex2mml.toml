@@ -1,0 +1,8 @@
+id = "itex2mml"
+name = "itex2mml"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["itex2mml"]

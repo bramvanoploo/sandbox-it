@@ -1,0 +1,11 @@
+id = "io-github-wivrn-wivrn"
+name = "WiVRn server"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.wivrn.wivrn"]
+
+[defaults]
+note = "VR streaming server; needs local network access to headset"

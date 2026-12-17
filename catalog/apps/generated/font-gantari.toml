@@ -1,0 +1,11 @@
+id = "font-gantari"
+name = "font-gantari"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-gantari"]
+
+[defaults]
+note = "Font cask; variable-weight typeface files only, no executable."

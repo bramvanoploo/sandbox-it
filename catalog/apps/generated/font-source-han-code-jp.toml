@@ -1,0 +1,11 @@
+id = "font-source-han-code-jp"
+name = "font-source-han-code-jp"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-source-han-code-jp"]
+
+[defaults]
+note = "CJK monospaced font installed to system font directory"

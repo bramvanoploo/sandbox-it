@@ -1,0 +1,11 @@
+id = "fjira"
+name = "fjira"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fjira"]
+
+[defaults]
+note = "Fuzzy Jira CLI client"

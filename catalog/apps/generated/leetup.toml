@@ -1,0 +1,11 @@
+id = "leetup"
+name = "leetup"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["leetup"]
+
+[defaults]
+extra_allowed_domains = ["leetcode.com"]

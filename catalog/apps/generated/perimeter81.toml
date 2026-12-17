@@ -1,0 +1,8 @@
+id = "perimeter81"
+name = "perimeter81"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["perimeter81"]

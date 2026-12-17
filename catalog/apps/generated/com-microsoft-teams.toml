@@ -1,0 +1,11 @@
+id = "com-microsoft-teams"
+name = "Teams"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.microsoft.Teams"]
+
+[defaults]
+extra_allowed_domains = ["teams.microsoft.com", "login.microsoftonline.com", "statics.teams.cdn.office.net"]

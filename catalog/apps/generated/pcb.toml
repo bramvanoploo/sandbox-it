@@ -1,0 +1,8 @@
+id = "pcb"
+name = "pcb"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pcb"]

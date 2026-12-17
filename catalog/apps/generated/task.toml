@@ -1,0 +1,11 @@
+id = "task"
+name = "task"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["task"]
+
+[defaults]
+extra_allow_write = ["~/.task"]

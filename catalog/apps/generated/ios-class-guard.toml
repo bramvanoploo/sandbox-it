@@ -1,0 +1,8 @@
+id = "ios-class-guard"
+name = "ios-class-guard"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ios-class-guard"]

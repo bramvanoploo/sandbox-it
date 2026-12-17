@@ -1,0 +1,11 @@
+id = "iputils"
+name = "iputils"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["iputils"]
+
+[defaults]
+note = "ping/tracepath/arping; may need raw socket privileges."

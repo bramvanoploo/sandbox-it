@@ -1,0 +1,8 @@
+id = "com-georgefb-haruna"
+name = "haruna"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.georgefb.haruna"]

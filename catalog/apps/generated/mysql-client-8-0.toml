@@ -1,0 +1,11 @@
+id = "mysql-client-8-0"
+name = "mysql-client@8.0"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mysql-client@8.0"]
+
+[defaults]
+note = "Versioned MySQL client"

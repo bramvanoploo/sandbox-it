@@ -1,0 +1,11 @@
+id = "imagej"
+name = "imagej"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["imagej"]
+
+[defaults]
+note = "Java-based scientific image processing."

@@ -1,0 +1,8 @@
+id = "online-athn-browser-gnome"
+name = "gnome"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["online.athn.browser.gnome"]

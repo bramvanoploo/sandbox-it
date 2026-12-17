@@ -1,0 +1,11 @@
+id = "font-lily-script-one"
+name = "font-lily-script-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-lily-script-one"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable"

@@ -1,0 +1,11 @@
+id = "corsixth"
+name = "corsixth"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["corsixth"]
+
+[defaults]
+note = "Open-source game (Theme Hospital clone); GUI app."

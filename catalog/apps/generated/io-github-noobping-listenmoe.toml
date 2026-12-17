@@ -1,0 +1,11 @@
+id = "io-github-noobping-listenmoe"
+name = "Listen Moe"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.noobping.listenmoe"]
+
+[defaults]
+note = "Streams J-POP/K-POP internet radio"

@@ -1,0 +1,11 @@
+id = "srt"
+name = "srt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["srt"]
+
+[defaults]
+note = "Library plus srt-file-transmit/srt-live-transmit tools; needs UDP/TCP network."

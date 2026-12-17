@@ -1,0 +1,11 @@
+id = "font-share-tech-mono"
+name = "font-share-tech-mono"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-share-tech-mono"]
+
+[defaults]
+note = "Font cask; monospaced typeface files"

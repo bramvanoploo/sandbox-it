@@ -1,0 +1,11 @@
+id = "com-github-kalibari-audok"
+name = "Audok"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.kalibari.audok"]
+
+[defaults]
+note = "Music player; needs read access to music library"

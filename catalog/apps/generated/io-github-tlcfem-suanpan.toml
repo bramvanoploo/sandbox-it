@@ -1,0 +1,11 @@
+id = "io-github-tlcfem-suanpan"
+name = "suanPan"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.tlcfem.suanPan"]
+
+[defaults]
+note = "Parallel FEA solver framework"

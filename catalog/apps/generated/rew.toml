@@ -1,0 +1,11 @@
+id = "rew"
+name = "rew"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["rew"]
+
+[defaults]
+note = "Audio capture/analysis; needs mic access"

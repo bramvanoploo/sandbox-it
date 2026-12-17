@@ -1,0 +1,8 @@
+id = "org-squeakland-etoys"
+name = "Etoys"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.squeakland.Etoys"]

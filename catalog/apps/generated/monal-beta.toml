@@ -1,0 +1,8 @@
+id = "monal-beta"
+name = "monal@beta"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["monal@beta"]

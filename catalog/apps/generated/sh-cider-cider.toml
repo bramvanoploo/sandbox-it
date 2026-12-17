@@ -1,0 +1,11 @@
+id = "sh-cider-cider"
+name = "Cider"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["sh.cider.Cider"]
+
+[defaults]
+note = "Apple Music desktop client"

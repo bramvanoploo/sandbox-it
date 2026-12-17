@@ -1,0 +1,11 @@
+id = "nats-server"
+name = "nats-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nats-server"]
+
+[defaults]
+note = "Messaging daemon; runs as a service"

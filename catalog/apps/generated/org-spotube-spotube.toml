@@ -1,0 +1,12 @@
+id = "org-spotube-spotube"
+name = "Spotube"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.spotube.spotube"]
+
+[defaults]
+extra_allowed_domains = ["spotify.com", "spotifycdn.net", "scdn.co", "320kb.eu"]
+note = "Streams via Spotify accounts/API and third-party metadata provider."

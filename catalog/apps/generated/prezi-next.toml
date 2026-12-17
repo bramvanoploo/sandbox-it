@@ -1,0 +1,8 @@
+id = "prezi-next"
+name = "prezi-next"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["prezi-next"]

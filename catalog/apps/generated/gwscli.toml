@@ -1,0 +1,11 @@
+id = "gwscli"
+name = "gwscli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gwscli"]
+
+[defaults]
+extra_allowed_domains = ["googleapis.com", "accounts.google.com"]

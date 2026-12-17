@@ -1,0 +1,11 @@
+id = "libjodycode"
+name = "libjodycode"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libjodycode"]
+
+[defaults]
+note = "Shared internal code library"

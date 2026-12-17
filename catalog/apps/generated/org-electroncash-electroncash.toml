@@ -1,0 +1,11 @@
+id = "org-electroncash-electroncash"
+name = "Electron Cash"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.electroncash.ElectronCash"]
+
+[defaults]
+note = "Bitcoin Cash wallet; handles keys, network access required"

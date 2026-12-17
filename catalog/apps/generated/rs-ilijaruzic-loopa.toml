@@ -1,0 +1,11 @@
+id = "rs-ilijaruzic-loopa"
+name = "Loopa"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["rs.ilijaruzic.loopa"]
+
+[defaults]
+note = "Educational physics/science exploration app"

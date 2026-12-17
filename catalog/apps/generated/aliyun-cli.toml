@@ -1,0 +1,12 @@
+id = "aliyun-cli"
+name = "aliyun-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aliyun-cli"]
+
+[defaults]
+extra_allowed_domains = ["aliyuncs.com"]
+note = "Calls Alibaba Cloud APIs"

@@ -1,0 +1,11 @@
+id = "spim"
+name = "spim"
+category = "cli-tool"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["spim"]
+
+[defaults]
+note = "MIPS32 simulator with GUI and terminal modes"

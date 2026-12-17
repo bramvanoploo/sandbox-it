@@ -1,0 +1,8 @@
+id = "com-pojtinger-felicitas-multiplex"
+name = "Multiplex"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.pojtinger.felicitas.Multiplex"]

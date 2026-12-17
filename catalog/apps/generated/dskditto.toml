@@ -1,0 +1,8 @@
+id = "dskditto"
+name = "dskditto"
+category = "desktop-utility"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["dskditto"]

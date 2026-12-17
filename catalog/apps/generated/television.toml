@@ -1,0 +1,11 @@
+id = "television"
+name = "television"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["television"]
+
+[defaults]
+note = "Interactive fuzzy finder; reads from stdin/pipes"

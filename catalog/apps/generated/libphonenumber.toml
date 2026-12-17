@@ -1,0 +1,11 @@
+id = "libphonenumber"
+name = "libphonenumber"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libphonenumber"]
+
+[defaults]
+note = "Phone number parsing library; no standalone app."

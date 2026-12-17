@@ -1,0 +1,11 @@
+id = "gwenhywfar"
+name = "gwenhywfar"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gwenhywfar"]
+
+[defaults]
+note = "Utility library for aqbanking; no standalone executable"

@@ -1,0 +1,8 @@
+id = "godot-3"
+name = "godot@3"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["godot@3"]

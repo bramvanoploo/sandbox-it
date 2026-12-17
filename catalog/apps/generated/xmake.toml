@@ -1,0 +1,11 @@
+id = "xmake"
+name = "xmake"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xmake"]
+
+[defaults]
+note = "Lua-based build tool invoked from the terminal"

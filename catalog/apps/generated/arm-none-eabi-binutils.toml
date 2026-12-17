@@ -1,0 +1,8 @@
+id = "arm-none-eabi-binutils"
+name = "arm-none-eabi-binutils"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["arm-none-eabi-binutils"]

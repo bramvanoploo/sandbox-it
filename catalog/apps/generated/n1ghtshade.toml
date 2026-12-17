@@ -1,0 +1,8 @@
+id = "n1ghtshade"
+name = "n1ghtshade"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["n1ghtshade"]

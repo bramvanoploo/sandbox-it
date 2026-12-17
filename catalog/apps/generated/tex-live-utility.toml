@@ -1,0 +1,8 @@
+id = "tex-live-utility"
+name = "tex-live-utility"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tex-live-utility"]

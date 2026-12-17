@@ -1,0 +1,8 @@
+id = "ecodms-client"
+name = "ecodms-client"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ecodms-client"]

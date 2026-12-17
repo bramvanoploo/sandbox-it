@@ -1,0 +1,11 @@
+id = "ipapatch"
+name = "ipapatch"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ipapatch"]
+
+[defaults]
+note = "Modifies IPA bundles in place; needs write access to the IPA directory."

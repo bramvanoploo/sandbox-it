@@ -1,0 +1,11 @@
+id = "pcsx2"
+name = "pcsx2"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pcsx2"]
+
+[defaults]
+note = "PS2 emulator; requires user-supplied BIOS and game files"

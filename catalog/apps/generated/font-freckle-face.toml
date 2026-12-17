@@ -1,0 +1,12 @@
+id = "font-freckle-face"
+name = "font-freckle-face"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-freckle-face"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Display typeface installed to user font directory"

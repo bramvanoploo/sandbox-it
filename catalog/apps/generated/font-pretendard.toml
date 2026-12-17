@@ -1,0 +1,8 @@
+id = "font-pretendard"
+name = "font-pretendard"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-pretendard"]

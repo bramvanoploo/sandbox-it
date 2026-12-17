@@ -1,0 +1,11 @@
+id = "font-eczar"
+name = "font-eczar"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-eczar"]
+
+[defaults]
+note = "Font cask; installs typeface files, no GUI"

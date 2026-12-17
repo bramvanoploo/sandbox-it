@@ -1,0 +1,8 @@
+id = "org-sqlitebrowser-sqlitebrowser"
+name = "DB Browser for SQLite"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.sqlitebrowser.sqlitebrowser"]

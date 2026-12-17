@@ -1,0 +1,8 @@
+id = "trec-eval"
+name = "trec_eval"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["trec_eval"]

@@ -1,0 +1,8 @@
+id = "io-gitlab-guillermop-counters"
+name = "Counters"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gitlab.guillermop.Counters"]

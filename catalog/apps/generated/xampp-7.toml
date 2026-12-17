@@ -1,0 +1,11 @@
+id = "xampp-7"
+name = "xampp@7"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["xampp@7"]
+
+[defaults]
+note = "Legacy PHP 7 variant of the XAMPP stack"

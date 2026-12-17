@@ -1,0 +1,8 @@
+id = "spirv-llvm-translator"
+name = "spirv-llvm-translator"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["spirv-llvm-translator"]

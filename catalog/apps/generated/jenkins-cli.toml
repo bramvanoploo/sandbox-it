@@ -1,0 +1,11 @@
+id = "jenkins-cli"
+name = "jenkins-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jenkins-cli"]
+
+[defaults]
+note = "talks to a local Jenkins instance"

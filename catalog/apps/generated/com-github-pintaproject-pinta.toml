@@ -1,0 +1,8 @@
+id = "com-github-pintaproject-pinta"
+name = "Pinta"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.PintaProject.Pinta"]

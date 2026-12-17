@@ -1,0 +1,11 @@
+id = "watchman"
+name = "watchman"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["watchman"]
+
+[defaults]
+note = "Runs as a persistent file-watching daemon with a CLI client"

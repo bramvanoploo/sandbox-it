@@ -1,0 +1,8 @@
+id = "p7zip"
+name = "p7zip"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["p7zip"]

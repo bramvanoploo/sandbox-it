@@ -1,0 +1,11 @@
+id = "flightgear"
+name = "flightgear"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["flightgear"]
+
+[defaults]
+note = "Flight simulator."

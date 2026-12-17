@@ -1,0 +1,11 @@
+id = "cx-modal-reflection"
+name = "Reflection"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["cx.modal.Reflection"]
+
+[defaults]
+note = "No summary provided; purpose unverified"

@@ -1,0 +1,8 @@
+id = "gateway-go"
+name = "gateway-go"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gateway-go"]

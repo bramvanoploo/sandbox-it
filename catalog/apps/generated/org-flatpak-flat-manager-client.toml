@@ -1,0 +1,8 @@
+id = "org-flatpak-flat-manager-client"
+name = "flat-manager-client"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.flatpak.flat-manager-client"]

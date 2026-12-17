@@ -1,0 +1,11 @@
+id = "ssllabs-scan"
+name = "ssllabs-scan"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ssllabs-scan"]
+
+[defaults]
+extra_allowed_domains = ["api.ssllabs.com"]

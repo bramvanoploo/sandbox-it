@@ -1,0 +1,11 @@
+id = "libice"
+name = "libice"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libice"]
+
+[defaults]
+note = "X.Org Inter-Client Exchange support library"

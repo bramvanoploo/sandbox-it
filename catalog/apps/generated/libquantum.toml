@@ -1,0 +1,11 @@
+id = "libquantum"
+name = "libquantum"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libquantum"]
+
+[defaults]
+note = "Quantum simulation C library; no standalone UI"

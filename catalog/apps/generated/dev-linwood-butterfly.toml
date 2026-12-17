@@ -1,0 +1,8 @@
+id = "dev-linwood-butterfly"
+name = "Linwood Butterfly"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.linwood.butterfly"]

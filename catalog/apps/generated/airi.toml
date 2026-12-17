@@ -1,0 +1,8 @@
+id = "airi"
+name = "airi"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["airi"]

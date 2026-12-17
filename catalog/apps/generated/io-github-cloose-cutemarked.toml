@@ -1,0 +1,11 @@
+id = "io-github-cloose-cutemarked"
+name = "CuteMarkEd"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.cloose.CuteMarkEd"]
+
+[defaults]
+note = "Markdown editor with live preview"

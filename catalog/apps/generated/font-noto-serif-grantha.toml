@@ -1,0 +1,11 @@
+id = "font-noto-serif-grantha"
+name = "font-noto-serif-grantha"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-serif-grantha"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable UI"

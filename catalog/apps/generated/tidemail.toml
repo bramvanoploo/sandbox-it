@@ -1,0 +1,12 @@
+id = "tidemail"
+name = "tidemail"
+category = "productivity-chat"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["tidemail"]
+
+[defaults]
+extra_allowed_domains = ["imap.gmail.com", "smtp.gmail.com", "graph.microsoft.com", "login.microsoftonline.com"]
+note = "OAuth-based mail access"

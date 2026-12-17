@@ -1,0 +1,11 @@
+id = "specter"
+name = "specter"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["specter"]
+
+[defaults]
+note = "Requires Bitcoin Core daemon and hardware wallet access"

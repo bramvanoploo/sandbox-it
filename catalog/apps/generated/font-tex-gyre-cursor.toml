@@ -1,0 +1,11 @@
+id = "font-tex-gyre-cursor"
+name = "font-tex-gyre-cursor"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tex-gyre-cursor"]
+
+[defaults]
+note = "Monospaced font files; no runnable app"

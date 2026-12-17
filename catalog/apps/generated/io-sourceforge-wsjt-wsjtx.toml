@@ -1,0 +1,11 @@
+id = "io-sourceforge-wsjt-wsjtx"
+name = "wsjtx"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.sourceforge.wsjt.wsjtx"]
+
+[defaults]
+note = "Amateur radio digital mode operator"

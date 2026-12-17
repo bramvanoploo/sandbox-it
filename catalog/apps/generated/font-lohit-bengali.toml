@@ -1,0 +1,11 @@
+id = "font-lohit-bengali"
+name = "font-lohit-bengali"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-lohit-bengali"]
+
+[defaults]
+note = "Font cask; installs typeface files into the system font directory."

@@ -1,0 +1,11 @@
+id = "dvc"
+name = "dvc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dvc"]
+
+[defaults]
+note = "Data science version control; may need cache and remote access."

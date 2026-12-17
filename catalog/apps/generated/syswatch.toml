@@ -1,0 +1,11 @@
+id = "syswatch"
+name = "syswatch"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["syswatch"]
+
+[defaults]
+note = "Terminal system diagnostics TUI"

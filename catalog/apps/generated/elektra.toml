@@ -1,0 +1,11 @@
+id = "elektra"
+name = "elektra"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["elektra"]
+
+[defaults]
+note = "Config key database access via kdb tools"

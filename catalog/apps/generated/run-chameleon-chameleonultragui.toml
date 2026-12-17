@@ -1,0 +1,11 @@
+id = "run-chameleon-chameleonultragui"
+name = "Chameleon Ultra GUI"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["run.chameleon.chameleonultragui"]
+
+[defaults]
+note = "Talks to Chameleon Ultra hardware over USB/serial."

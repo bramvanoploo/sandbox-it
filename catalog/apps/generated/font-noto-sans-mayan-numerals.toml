@@ -1,0 +1,11 @@
+id = "font-noto-sans-mayan-numerals"
+name = "font-noto-sans-mayan-numerals"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-mayan-numerals"]
+
+[defaults]
+note = "Font cask; no executable, installed system-wide"

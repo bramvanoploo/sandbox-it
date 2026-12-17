@@ -1,0 +1,11 @@
+id = "font-linden-hill"
+name = "font-linden-hill"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-linden-hill"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable"

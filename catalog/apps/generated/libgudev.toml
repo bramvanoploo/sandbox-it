@@ -1,0 +1,11 @@
+id = "libgudev"
+name = "libgudev"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libgudev"]
+
+[defaults]
+note = "GObject bindings for libudev"

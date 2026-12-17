@@ -1,0 +1,8 @@
+id = "kubecontext"
+name = "kubecontext"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["kubecontext"]

@@ -1,0 +1,11 @@
+id = "io-github-endless-sky-endless-sky-plugins-endless-sky-high-dpi"
+name = "Endless Sky High DPI"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.endless_sky.endless_sky.plugins.endless_sky_high_dpi"]
+
+[defaults]
+note = "High-DPI graphics pack for Endless Sky; not a standalone app"

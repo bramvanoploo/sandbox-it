@@ -1,0 +1,11 @@
+id = "com-github-vladimiry-electronmail"
+name = "ElectronMail"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.vladimiry.ElectronMail"]
+
+[defaults]
+note = "Unofficial ProtonMail desktop client"

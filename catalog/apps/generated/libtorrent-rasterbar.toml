@@ -1,0 +1,11 @@
+id = "libtorrent-rasterbar"
+name = "libtorrent-rasterbar"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libtorrent-rasterbar"]
+
+[defaults]
+note = "BitTorrent library with Python bindings; no GUI"

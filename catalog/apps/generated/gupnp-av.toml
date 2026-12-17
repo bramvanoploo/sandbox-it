@@ -1,0 +1,11 @@
+id = "gupnp-av"
+name = "gupnp-av"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gupnp-av"]
+
+[defaults]
+note = "UPnP A/V library; no standalone executable"

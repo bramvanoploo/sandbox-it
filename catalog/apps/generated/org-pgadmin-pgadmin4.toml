@@ -1,0 +1,11 @@
+id = "org-pgadmin-pgadmin4"
+name = "pgAdmin 4"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.pgadmin.pgadmin4"]
+
+[defaults]
+note = "PostgreSQL admin GUI; needs server connection"

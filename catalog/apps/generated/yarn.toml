@@ -1,0 +1,13 @@
+id = "yarn"
+name = "yarn"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["yarn"]
+
+[defaults]
+extra_allowed_domains = ["registry.yarnpkg.com", "registry.npmjs.org", "yarnpkg.com"]
+extra_allow_write = ["~/.cache/yarn", "~/.yarn", "~/.node-gyp"]
+note = "Needs network access to package registry"

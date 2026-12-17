@@ -1,0 +1,11 @@
+id = "livebook"
+name = "livebook"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["livebook"]
+
+[defaults]
+note = "Runs local notebook server with web UI"

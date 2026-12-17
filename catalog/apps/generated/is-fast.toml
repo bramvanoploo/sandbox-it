@@ -1,0 +1,11 @@
+id = "is-fast"
+name = "is-fast"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["is-fast"]
+
+[defaults]
+note = "Speed test; needs outbound network"

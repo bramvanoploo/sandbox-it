@@ -1,0 +1,11 @@
+id = "frpc"
+name = "frpc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["frpc"]
+
+[defaults]
+note = "Reverse proxy client; needs frps server and config file"

@@ -1,0 +1,11 @@
+id = "iso-codes"
+name = "iso-codes"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["iso-codes"]
+
+[defaults]
+note = "ISO standard data lists, no executable"

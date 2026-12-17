@@ -1,0 +1,12 @@
+id = "lgogdownloader"
+name = "lgogdownloader"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lgogdownloader"]
+
+[defaults]
+extra_allowed_domains = ["gog.com", "gog-statics.com", "gog-1.gog-statics.com"]
+note = "Downloads GOG installers; requires login credentials"

@@ -1,0 +1,11 @@
+id = "inetutils"
+name = "inetutils"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["inetutils"]
+
+[defaults]
+note = "Collection of network CLI utilities (ftp, telnet, hostname, etc.)"

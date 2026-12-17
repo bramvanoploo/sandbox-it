@@ -1,0 +1,8 @@
+id = "hsd"
+name = "hsd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hsd"]

@@ -1,0 +1,11 @@
+id = "snippety"
+name = "snippety"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["snippety"]
+
+[defaults]
+note = "Snippet manager and text expander"

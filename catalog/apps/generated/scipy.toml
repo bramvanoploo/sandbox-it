@@ -1,0 +1,11 @@
+id = "scipy"
+name = "scipy"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["scipy"]
+
+[defaults]
+note = "Python numerical library; no standalone GUI"

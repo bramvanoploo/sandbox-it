@@ -1,0 +1,8 @@
+id = "nl-andreasknoben-laser"
+name = "Laser"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["nl.andreasknoben.Laser"]

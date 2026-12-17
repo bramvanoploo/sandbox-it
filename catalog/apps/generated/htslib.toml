@@ -1,0 +1,11 @@
+id = "htslib"
+name = "htslib"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["htslib"]
+
+[defaults]
+note = "C library for sequencing formats; no standalone executable"

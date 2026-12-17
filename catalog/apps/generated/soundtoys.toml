@@ -1,0 +1,8 @@
+id = "soundtoys"
+name = "soundtoys"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["soundtoys"]

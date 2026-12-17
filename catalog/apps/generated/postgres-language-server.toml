@@ -1,0 +1,11 @@
+id = "postgres-language-server"
+name = "postgres-language-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["postgres-language-server"]
+
+[defaults]
+note = "LSP server; needs a reachable Postgres connection."

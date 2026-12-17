@@ -1,0 +1,11 @@
+id = "libvisual-plugins"
+name = "libvisual-plugins"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libvisual-plugins"]
+
+[defaults]
+note = "Audio visualization plugin library; no standalone GUI."

@@ -1,0 +1,11 @@
+id = "elasticmq"
+name = "elasticmq"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["elasticmq"]
+
+[defaults]
+note = "SQS-compatible in-memory queue server"

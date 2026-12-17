@@ -1,0 +1,11 @@
+id = "token-monitor"
+name = "token-monitor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["token-monitor"]
+
+[defaults]
+note = "Menu-bar usage/cost monitor for AI coding tools"

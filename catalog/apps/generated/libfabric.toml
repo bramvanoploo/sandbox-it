@@ -1,0 +1,11 @@
+id = "libfabric"
+name = "libfabric"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libfabric"]
+
+[defaults]
+note = "High-performance networking library; no standalone app."

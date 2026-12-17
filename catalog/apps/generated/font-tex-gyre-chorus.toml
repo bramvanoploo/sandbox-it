@@ -1,0 +1,11 @@
+id = "font-tex-gyre-chorus"
+name = "font-tex-gyre-chorus"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tex-gyre-chorus"]
+
+[defaults]
+note = "Font-only cask; installs typeface files, no runnable app"

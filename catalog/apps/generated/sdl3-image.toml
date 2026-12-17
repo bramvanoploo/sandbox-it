@@ -1,0 +1,11 @@
+id = "sdl3-image"
+name = "sdl3_image"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sdl3_image"]
+
+[defaults]
+note = "SDL library; no standalone binary"

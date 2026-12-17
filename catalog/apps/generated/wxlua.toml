@@ -1,0 +1,11 @@
+id = "wxlua"
+name = "wxlua"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["wxlua"]
+
+[defaults]
+note = "Lua bindings library for wxWidgets."

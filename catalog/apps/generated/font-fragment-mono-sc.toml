@@ -1,0 +1,12 @@
+id = "font-fragment-mono-sc"
+name = "font-fragment-mono-sc"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-fragment-mono-sc"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Monospaced coding typeface installed to user font directory"

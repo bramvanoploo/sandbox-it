@@ -1,0 +1,11 @@
+id = "erlang-language-platform"
+name = "erlang-language-platform"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["erlang-language-platform"]
+
+[defaults]
+note = "Erlang LSP server spawned by editors"

@@ -1,0 +1,11 @@
+id = "font-lxgw-simzhisong"
+name = "font-lxgw-simzhisong"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-lxgw-simzhisong"]
+
+[defaults]
+note = "Font cask: Chinese serif with SimSun-compatible widths"

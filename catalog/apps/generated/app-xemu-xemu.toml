@@ -1,0 +1,11 @@
+id = "app-xemu-xemu"
+name = "xemu"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.xemu.xemu"]
+
+[defaults]
+note = "Original Xbox emulator"

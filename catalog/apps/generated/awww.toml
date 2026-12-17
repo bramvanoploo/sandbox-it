@@ -1,0 +1,11 @@
+id = "awww"
+name = "awww"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["awww"]
+
+[defaults]
+note = "Sets Wayland wallpaper; needs a Wayland session."

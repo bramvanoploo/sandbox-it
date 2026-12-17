@@ -1,0 +1,11 @@
+id = "font-georama"
+name = "font-georama"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-georama"]
+
+[defaults]
+note = "Font package (variable humanist sans); no executable, installed into system font directory"

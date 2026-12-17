@@ -1,0 +1,11 @@
+id = "pango"
+name = "pango"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pango"]
+
+[defaults]
+note = "Shared text-layout library, no end-user executable."

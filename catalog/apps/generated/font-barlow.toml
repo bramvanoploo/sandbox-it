@@ -1,0 +1,11 @@
+id = "font-barlow"
+name = "font-barlow"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-barlow"]
+
+[defaults]
+note = "Font cask (rounded sans typeface); no executable, files install to system font dir."

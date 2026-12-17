@@ -1,0 +1,11 @@
+id = "font-hind"
+name = "font-hind"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-hind"]
+
+[defaults]
+note = "Font package; no executable, installs typeface files."

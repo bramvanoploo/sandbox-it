@@ -1,0 +1,11 @@
+id = "font-ysabeau-infant"
+name = "font-ysabeau-infant"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-ysabeau-infant"]
+
+[defaults]
+note = "Font cask; installs typeface files into the system font directory."

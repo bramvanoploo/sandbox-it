@@ -1,0 +1,11 @@
+id = "tfcmt"
+name = "tfcmt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tfcmt"]
+
+[defaults]
+note = "Posts terraform results to a remote notifier; needs outbound network."

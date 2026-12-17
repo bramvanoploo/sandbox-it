@@ -1,0 +1,11 @@
+id = "de-lernsoftware-filius-filius"
+name = "Filius"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.lernsoftware_filius.Filius"]
+
+[defaults]
+note = "Educational network simulator"

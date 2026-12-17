@@ -1,0 +1,11 @@
+id = "font-monoton"
+name = "font-monoton"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-monoton"]
+
+[defaults]
+note = "Font-only cask; display typeface, no executable."

@@ -1,0 +1,11 @@
+id = "com-bambulab-bambustudio"
+name = "Bambu Studio"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.bambulab.BambuStudio"]
+
+[defaults]
+note = "3D printer slicer; may need USB/serial access for printers"

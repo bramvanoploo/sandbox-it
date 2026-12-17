@@ -1,0 +1,11 @@
+id = "qtnetworkauth"
+name = "qtnetworkauth"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qtnetworkauth"]
+
+[defaults]
+note = "Qt library module for OAuth-based network authorization."

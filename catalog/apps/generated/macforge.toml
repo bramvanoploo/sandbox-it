@@ -1,0 +1,11 @@
+id = "macforge"
+name = "macforge"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["macforge"]
+
+[defaults]
+note = "Plugin/theme store with plugin injection into other apps"

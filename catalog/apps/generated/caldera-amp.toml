@@ -1,0 +1,11 @@
+id = "caldera-amp"
+name = "caldera-amp"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["caldera-amp"]
+
+[defaults]
+note = "Headless player for Plex music servers"

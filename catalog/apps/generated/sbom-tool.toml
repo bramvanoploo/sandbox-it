@@ -1,0 +1,8 @@
+id = "sbom-tool"
+name = "sbom-tool"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sbom-tool"]

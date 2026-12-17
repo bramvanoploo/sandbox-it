@@ -1,0 +1,8 @@
+id = "nordic-nrf-command-line-tools"
+name = "nordic-nrf-command-line-tools"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nordic-nrf-command-line-tools"]

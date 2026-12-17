@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-plugins-gmsynth"
+name = "GM Synth"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.gmsynth"]
+
+[defaults]
+note = "General MIDI LV2 plugin"

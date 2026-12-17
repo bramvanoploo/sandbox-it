@@ -1,0 +1,11 @@
+id = "qt-5"
+name = "qt@5"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qt@5"]
+
+[defaults]
+note = "Qt 5 is a GUI framework/library installed via formula; no standalone app to launch."

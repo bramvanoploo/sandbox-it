@@ -1,0 +1,8 @@
+id = "mupen64plus"
+name = "mupen64plus"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mupen64plus"]

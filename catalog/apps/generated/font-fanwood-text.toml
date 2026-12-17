@@ -1,0 +1,11 @@
+id = "font-fanwood-text"
+name = "font-fanwood-text"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-fanwood-text"]
+
+[defaults]
+note = "Serif typeface installed to system font directory"

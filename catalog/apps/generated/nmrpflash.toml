@@ -1,0 +1,11 @@
+id = "nmrpflash"
+name = "nmrpflash"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nmrpflash"]
+
+[defaults]
+note = "Requires raw layer-2 network access to unbrick Netgear devices."

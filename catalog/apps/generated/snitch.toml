@@ -1,0 +1,8 @@
+id = "snitch"
+name = "snitch"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["snitch"]

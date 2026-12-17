@@ -1,0 +1,11 @@
+id = "org-ioquake3-ioquake3"
+name = "ioquake3"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.ioquake3.ioquake3"]
+
+[defaults]
+note = "Requires user-supplied Quake 3 game data (pak files)"

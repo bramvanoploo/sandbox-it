@@ -1,0 +1,11 @@
+id = "tlrc"
+name = "tlrc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tlrc"]
+
+[defaults]
+note = "Fetches tldr pages over network"

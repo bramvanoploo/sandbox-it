@@ -1,0 +1,8 @@
+id = "de-rwth-aachen-ient-yuview"
+name = "YUView"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.rwth_aachen.ient.YUView"]

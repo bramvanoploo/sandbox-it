@@ -1,0 +1,8 @@
+id = "strands-agents-sops"
+name = "strands-agents-sops"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["strands-agents-sops"]

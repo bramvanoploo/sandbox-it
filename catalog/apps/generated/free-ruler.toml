@@ -1,0 +1,8 @@
+id = "free-ruler"
+name = "free-ruler"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["free-ruler"]

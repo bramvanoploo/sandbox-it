@@ -1,0 +1,11 @@
+id = "terrahub"
+name = "terrahub"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["terrahub"]
+
+[defaults]
+note = "Orchestrates terraform runs; requires terraform binary."

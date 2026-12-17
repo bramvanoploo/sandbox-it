@@ -1,0 +1,8 @@
+id = "mediahuman-audio-converter"
+name = "mediahuman-audio-converter"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mediahuman-audio-converter"]

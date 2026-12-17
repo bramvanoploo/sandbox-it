@@ -1,0 +1,8 @@
+id = "io-github-dman95-sasm"
+name = "SASM"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.dman95.SASM"]

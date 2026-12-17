@@ -1,0 +1,11 @@
+id = "font-khmer"
+name = "font-khmer"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-khmer"]
+
+[defaults]
+note = "Font package (Khmer); no executable"

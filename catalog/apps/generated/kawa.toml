@@ -1,0 +1,8 @@
+id = "kawa"
+name = "kawa"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kawa"]

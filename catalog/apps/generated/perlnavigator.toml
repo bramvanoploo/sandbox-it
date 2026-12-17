@@ -1,0 +1,11 @@
+id = "perlnavigator"
+name = "perlnavigator"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["perlnavigator"]
+
+[defaults]
+note = "LSP server for Perl; launched by editors over stdio."

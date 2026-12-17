@@ -1,0 +1,8 @@
+id = "tag-app"
+name = "tag-app"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tag-app"]

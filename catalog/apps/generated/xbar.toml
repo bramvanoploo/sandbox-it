@@ -1,0 +1,11 @@
+id = "xbar"
+name = "xbar"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["xbar"]
+
+[defaults]
+note = "Menu bar app; runs user-supplied scripts"

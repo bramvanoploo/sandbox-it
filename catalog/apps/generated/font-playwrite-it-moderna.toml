@@ -1,0 +1,12 @@
+id = "font-playwrite-it-moderna"
+name = "font-playwrite-it-moderna"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-it-moderna"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font package; no executable, installs handwriting font files."

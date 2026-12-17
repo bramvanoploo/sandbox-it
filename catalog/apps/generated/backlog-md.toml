@@ -1,0 +1,8 @@
+id = "backlog-md"
+name = "backlog-md"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["backlog-md"]

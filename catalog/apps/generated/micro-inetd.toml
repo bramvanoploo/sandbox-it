@@ -1,0 +1,8 @@
+id = "micro-inetd"
+name = "micro_inetd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["micro_inetd"]

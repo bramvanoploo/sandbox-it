@@ -1,0 +1,11 @@
+id = "indicators"
+name = "indicators"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["indicators"]
+
+[defaults]
+note = "Header-only C++ library, no standalone GUI"

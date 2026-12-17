@@ -1,0 +1,8 @@
+id = "ansible-cmdb"
+name = "ansible-cmdb"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ansible-cmdb"]

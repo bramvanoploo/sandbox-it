@@ -1,0 +1,8 @@
+id = "tab-finder"
+name = "tab-finder"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tab-finder"]

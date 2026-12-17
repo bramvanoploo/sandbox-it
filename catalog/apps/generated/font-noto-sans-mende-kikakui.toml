@@ -1,0 +1,11 @@
+id = "font-noto-sans-mende-kikakui"
+name = "font-noto-sans-mende-kikakui"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-mende-kikakui"]
+
+[defaults]
+note = "Font cask; no executable, installed system-wide"

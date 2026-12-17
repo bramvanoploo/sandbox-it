@@ -1,0 +1,8 @@
+id = "help2man"
+name = "help2man"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["help2man"]

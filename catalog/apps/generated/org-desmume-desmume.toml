@@ -1,0 +1,11 @@
+id = "org-desmume-desmume"
+name = "DeSmuME"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.desmume.DeSmuME"]
+
+[defaults]
+note = "Nintendo DS emulator; needs user-supplied ROMs and firmware."

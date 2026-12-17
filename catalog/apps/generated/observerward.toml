@@ -1,0 +1,11 @@
+id = "observerward"
+name = "observerward"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["observerward"]
+
+[defaults]
+note = "Fingerprinting tool; requires network access to target hosts."

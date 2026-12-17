@@ -1,0 +1,8 @@
+id = "dadroit-json-viewer"
+name = "dadroit-json-viewer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dadroit-json-viewer"]

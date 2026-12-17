@@ -1,0 +1,11 @@
+id = "org-kde-ark"
+name = "Ark"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.ark"]
+
+[defaults]
+note = "GUI front-end for archive creation/extraction"

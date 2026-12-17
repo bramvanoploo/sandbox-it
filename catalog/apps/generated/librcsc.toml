@@ -1,0 +1,11 @@
+id = "librcsc"
+name = "librcsc"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["librcsc"]
+
+[defaults]
+note = "RoboCup Soccer Simulator library; no standalone UI"

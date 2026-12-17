@@ -1,0 +1,11 @@
+id = "com-obsproject-studio-plugin-streamdeckobsstudiolinuxplugin"
+name = "Stream Deck OBSStudio Linux Plugin"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.obsproject.Studio.Plugin.StreamDeckOBSStudioLinuxPlugin"]
+
+[defaults]
+note = "OBS plugin loaded by OBS Studio, not a standalone app"

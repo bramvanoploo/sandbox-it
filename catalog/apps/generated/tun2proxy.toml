@@ -1,0 +1,11 @@
+id = "tun2proxy"
+name = "tun2proxy"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tun2proxy"]
+
+[defaults]
+note = "Creates TUN interface and forwards traffic to SOCKS/HTTP proxy"

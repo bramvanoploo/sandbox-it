@@ -1,0 +1,11 @@
+id = "yattee"
+name = "yattee"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["yattee"]
+
+[defaults]
+note = "Privacy-friendly YouTube frontend"

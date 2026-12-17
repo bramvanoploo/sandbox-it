@@ -1,0 +1,11 @@
+id = "dbus-glib"
+name = "dbus-glib"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dbus-glib"]
+
+[defaults]
+note = "Library bindings only; no standalone executable."

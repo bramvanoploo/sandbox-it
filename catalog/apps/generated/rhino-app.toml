@@ -1,0 +1,11 @@
+id = "rhino-app"
+name = "rhino-app"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["rhino-app"]
+
+[defaults]
+note = "3D CAD/modeling app; heavy GPU use"

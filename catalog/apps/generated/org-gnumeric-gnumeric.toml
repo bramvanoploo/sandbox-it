@@ -1,0 +1,11 @@
+id = "org-gnumeric-gnumeric"
+name = "The Gnumeric Spreadsheet"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnumeric.Gnumeric"]
+
+[defaults]
+note = "Spreadsheet productivity app"

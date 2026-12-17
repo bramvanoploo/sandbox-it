@@ -1,0 +1,12 @@
+id = "aliyunpan"
+name = "aliyunpan"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aliyunpan"]
+
+[defaults]
+extra_allowed_domains = ["aliyuncs.com"]
+note = "Needs network access to Alibaba drive API; stores config/token in ~/.aliyunpan"

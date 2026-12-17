@@ -1,0 +1,8 @@
+id = "popclip"
+name = "popclip"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["popclip"]

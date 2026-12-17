@@ -1,0 +1,11 @@
+id = "menu-kando-kando"
+name = "Kando"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["menu.kando.Kando"]
+
+[defaults]
+note = "Command palette / launcher overlay."

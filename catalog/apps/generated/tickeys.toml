@@ -1,0 +1,11 @@
+id = "tickeys"
+name = "tickeys"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tickeys"]
+
+[defaults]
+note = "Plays key sounds; needs audio output and input monitoring."

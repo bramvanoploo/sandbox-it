@@ -1,0 +1,11 @@
+id = "sqlite"
+name = "sqlite"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sqlite"]
+
+[defaults]
+note = "Reads/writes SQLite database files."

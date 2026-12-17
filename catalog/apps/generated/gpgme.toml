@@ -1,0 +1,11 @@
+id = "gpgme"
+name = "gpgme"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gpgme"]
+
+[defaults]
+note = "Library only; no runnable app"

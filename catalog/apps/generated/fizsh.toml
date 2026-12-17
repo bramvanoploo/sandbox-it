@@ -1,0 +1,11 @@
+id = "fizsh"
+name = "fizsh"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fizsh"]
+
+[defaults]
+note = "fish-like frontend for zsh"

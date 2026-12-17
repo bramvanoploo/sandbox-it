@@ -1,0 +1,11 @@
+id = "mullvad-vpn"
+name = "mullvad-vpn"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mullvad-vpn"]
+
+[defaults]
+extra_allowed_domains = ["mullvad.net"]

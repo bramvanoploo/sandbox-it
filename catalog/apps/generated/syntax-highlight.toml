@@ -1,0 +1,11 @@
+id = "syntax-highlight"
+name = "syntax-highlight"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["syntax-highlight"]
+
+[defaults]
+note = "QuickLook extension"

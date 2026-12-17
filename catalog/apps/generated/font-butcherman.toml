@@ -1,0 +1,11 @@
+id = "font-butcherman"
+name = "font-butcherman"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-butcherman"]
+
+[defaults]
+note = "Font files installed to system font directory"

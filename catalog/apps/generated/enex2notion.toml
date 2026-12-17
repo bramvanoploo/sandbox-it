@@ -1,0 +1,12 @@
+id = "enex2notion"
+name = "enex2notion"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["enex2notion"]
+
+[defaults]
+extra_allowed_domains = ["notion.com", "notion.so"]
+note = "Imports ENEX notes into Notion via API"

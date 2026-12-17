@@ -1,0 +1,11 @@
+id = "app-shizumu-shizumu"
+name = "Shizumu"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.shizumu.Shizumu"]
+
+[defaults]
+note = "Private writing/notes app; keep data in its own config dir."

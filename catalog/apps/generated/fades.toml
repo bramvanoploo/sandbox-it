@@ -1,0 +1,11 @@
+id = "fades"
+name = "fades"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fades"]
+
+[defaults]
+note = "Wraps python scripts in auto-managed virtualenvs"

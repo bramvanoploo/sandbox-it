@@ -1,0 +1,11 @@
+id = "imposm3"
+name = "imposm3"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["imposm3"]
+
+[defaults]
+note = "Imports OSM data into PostgreSQL/PostGIS"

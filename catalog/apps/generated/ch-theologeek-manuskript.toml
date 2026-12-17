@@ -1,0 +1,11 @@
+id = "ch-theologeek-manuskript"
+name = "Manuskript"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ch.theologeek.Manuskript"]
+
+[defaults]
+note = "Writing/plotting tool for manuscripts"

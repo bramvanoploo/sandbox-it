@@ -1,0 +1,8 @@
+id = "wondershare-uniconverter"
+name = "wondershare-uniconverter"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["wondershare-uniconverter"]

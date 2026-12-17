@@ -1,0 +1,11 @@
+id = "dzr"
+name = "dzr"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dzr"]
+
+[defaults]
+note = "Deezer streaming player for terminal"

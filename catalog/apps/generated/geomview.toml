@@ -1,0 +1,11 @@
+id = "geomview"
+name = "geomview"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["geomview"]
+
+[defaults]
+note = "Interactive 3D geometry viewer with OpenGL window."

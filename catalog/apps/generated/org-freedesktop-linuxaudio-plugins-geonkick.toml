@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-plugins-geonkick"
+name = "Geonkick"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.Geonkick"]
+
+[defaults]
+note = "Drum synth LV2/VST3 plugin"

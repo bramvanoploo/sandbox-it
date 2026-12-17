@@ -1,0 +1,8 @@
+id = "io-github-yshurik-ynotbit"
+name = "ynotbit"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.yshurik.ynotbit"]

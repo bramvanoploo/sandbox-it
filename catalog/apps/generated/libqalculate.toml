@@ -1,0 +1,11 @@
+id = "libqalculate"
+name = "libqalculate"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libqalculate"]
+
+[defaults]
+note = "Shared math evaluation library; no standalone UI"

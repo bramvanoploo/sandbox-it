@@ -1,0 +1,11 @@
+id = "assimp-5"
+name = "assimp@5"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["assimp@5"]
+
+[defaults]
+note = "Versioned library package, no interactive entry point."

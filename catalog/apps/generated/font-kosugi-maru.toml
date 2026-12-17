@@ -1,0 +1,11 @@
+id = "font-kosugi-maru"
+name = "font-kosugi-maru"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-kosugi-maru"]
+
+[defaults]
+note = "Font cask; Japanese/Latin rounded typeface files"

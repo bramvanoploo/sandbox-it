@@ -1,0 +1,11 @@
+id = "zebra"
+name = "zebra"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zebra"]
+
+[defaults]
+note = "Document management server daemon"

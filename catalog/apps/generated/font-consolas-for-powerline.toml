@@ -1,0 +1,11 @@
+id = "font-consolas-for-powerline"
+name = "font-consolas-for-powerline"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-consolas-for-powerline"]
+
+[defaults]
+note = "Patched Consolas with Powerline glyphs; font-only cask."

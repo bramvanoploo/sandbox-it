@@ -1,0 +1,12 @@
+id = "com-github-fontmatrix-fontmatrix"
+name = "Fontmatrix"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.fontmatrix.Fontmatrix"]
+
+[defaults]
+extra_allow_write = ["/app/fonts"]
+note = "Font library organizer"

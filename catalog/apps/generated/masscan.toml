@@ -1,0 +1,11 @@
+id = "masscan"
+name = "masscan"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["masscan"]
+
+[defaults]
+note = "Network port scanner; requires outbound network access"

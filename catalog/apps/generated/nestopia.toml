@@ -1,0 +1,8 @@
+id = "nestopia"
+name = "nestopia"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["nestopia"]

@@ -1,0 +1,11 @@
+id = "lm4tools"
+name = "lm4tools"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lm4tools"]
+
+[defaults]
+note = "TI Stellaris/LM4 flashing and debug utilities"

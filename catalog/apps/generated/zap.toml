@@ -1,0 +1,11 @@
+id = "zap"
+name = "zap"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["zap"]
+
+[defaults]
+note = "OWASP ZAP web app security scanner"

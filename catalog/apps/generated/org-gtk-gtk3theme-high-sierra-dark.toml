@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-high-sierra-dark"
+name = "High Sierra GTK Theme"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.High-Sierra-Dark"]
+
+[defaults]
+note = "GTK3 theme extension, not standalone"

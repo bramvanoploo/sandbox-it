@@ -1,0 +1,11 @@
+id = "weftcut"
+name = "weftcut"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["weftcut"]
+
+[defaults]
+note = "Video editor driven via MCP client"

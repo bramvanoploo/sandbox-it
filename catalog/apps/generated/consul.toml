@@ -1,0 +1,11 @@
+id = "consul"
+name = "consul"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["consul"]
+
+[defaults]
+note = "Runs as a long-lived agent daemon; needs write access to its data dir."

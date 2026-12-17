@@ -1,0 +1,12 @@
+id = "newsraft"
+name = "newsraft"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["newsraft"]
+
+[defaults]
+extra_allow_write = ["~/.config/newsraft"]
+note = "Terminal feed reader; config in ~/.config/newsraft"

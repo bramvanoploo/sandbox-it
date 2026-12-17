@@ -1,0 +1,11 @@
+id = "lsyncd"
+name = "lsyncd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lsyncd"]
+
+[defaults]
+note = "Continuous rsync daemon; needs write access to sync targets"

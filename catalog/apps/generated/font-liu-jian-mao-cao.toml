@@ -1,0 +1,11 @@
+id = "font-liu-jian-mao-cao"
+name = "font-liu-jian-mao-cao"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-liu-jian-mao-cao"]
+
+[defaults]
+note = "Font cask; installs typeface files into the system font directory."

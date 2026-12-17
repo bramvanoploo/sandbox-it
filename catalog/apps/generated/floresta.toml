@@ -1,0 +1,8 @@
+id = "floresta"
+name = "floresta"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["floresta"]

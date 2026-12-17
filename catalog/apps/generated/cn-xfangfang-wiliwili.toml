@@ -1,0 +1,12 @@
+id = "cn-xfangfang-wiliwili"
+name = "wiliwili"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["cn.xfangfang.wiliwili"]
+
+[defaults]
+extra_allowed_domains = ["bilibili.com", "api.bilibili.com", "biligame.com", "hdslb.com"]
+note = "Bilibili video client; needs network access to Bilibili CDN/API"

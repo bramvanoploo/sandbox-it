@@ -1,0 +1,12 @@
+id = "airtable-mcp-server"
+name = "airtable-mcp-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["airtable-mcp-server"]
+
+[defaults]
+extra_allowed_domains = ["api.airtable.com"]
+note = "MCP stdio server; needs Airtable REST API access"

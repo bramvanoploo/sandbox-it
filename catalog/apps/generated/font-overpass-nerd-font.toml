@@ -1,0 +1,11 @@
+id = "font-overpass-nerd-font"
+name = "font-overpass-nerd-font"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-overpass-nerd-font"]
+
+[defaults]
+note = "Patched font with Nerd Fonts icons for terminals"

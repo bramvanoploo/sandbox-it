@@ -1,0 +1,11 @@
+id = "font-mada"
+name = "font-mada"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-mada"]
+
+[defaults]
+note = "Font files only; no executable."

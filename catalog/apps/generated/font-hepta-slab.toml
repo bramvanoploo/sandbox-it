@@ -1,0 +1,12 @@
+id = "font-hepta-slab"
+name = "font-hepta-slab"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-hepta-slab"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font files installed to user font directory"

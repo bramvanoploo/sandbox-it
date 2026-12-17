@@ -1,0 +1,11 @@
+id = "io-jor-nanosaur"
+name = "Nanosaur"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.jor.nanosaur"]
+
+[defaults]
+note = "Retro 3D game"

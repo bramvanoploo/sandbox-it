@@ -1,0 +1,11 @@
+id = "font-fauna-one"
+name = "font-fauna-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-fauna-one"]
+
+[defaults]
+note = "Font cask; installs typeface files into system font directory"

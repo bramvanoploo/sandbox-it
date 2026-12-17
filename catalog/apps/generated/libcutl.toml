@@ -1,0 +1,11 @@
+id = "libcutl"
+name = "libcutl"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libcutl"]
+
+[defaults]
+note = "C++ utility library only; no executable."

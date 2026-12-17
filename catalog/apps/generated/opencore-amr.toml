@@ -1,0 +1,11 @@
+id = "opencore-amr"
+name = "opencore-amr"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["opencore-amr"]
+
+[defaults]
+note = "AMR/NBC audio codec library; no standalone binary."

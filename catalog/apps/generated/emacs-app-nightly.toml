@@ -1,0 +1,8 @@
+id = "emacs-app-nightly"
+name = "emacs-app@nightly"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["emacs-app@nightly"]

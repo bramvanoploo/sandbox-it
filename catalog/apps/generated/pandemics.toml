@@ -1,0 +1,8 @@
+id = "pandemics"
+name = "pandemics"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pandemics"]

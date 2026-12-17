@@ -1,0 +1,11 @@
+id = "enttec-emu"
+name = "enttec-emu"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["enttec-emu"]
+
+[defaults]
+note = "DMX lighting device configuration"

@@ -1,0 +1,11 @@
+id = "org-gnome-crosswords-puzzlesets-gnome"
+name = "GNOME Crosswords Extra Puzzles"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.Crosswords.PuzzleSets.gnome"]
+
+[defaults]
+note = "Puzzle data pack for GNOME Crosswords"

@@ -1,0 +1,11 @@
+id = "kubectl-radar"
+name = "kubectl-radar"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kubectl-radar"]
+
+[defaults]
+note = "kubectl plugin that serves a local Kubernetes UI plus MCP server"

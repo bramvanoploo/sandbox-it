@@ -1,0 +1,11 @@
+id = "font-bad-script"
+name = "font-bad-script"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-bad-script"]
+
+[defaults]
+note = "Font files only; no executable"

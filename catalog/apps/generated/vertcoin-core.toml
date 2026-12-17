@@ -1,0 +1,8 @@
+id = "vertcoin-core"
+name = "vertcoin-core"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vertcoin-core"]

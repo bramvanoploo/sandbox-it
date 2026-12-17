@@ -1,0 +1,11 @@
+id = "fliqlo"
+name = "fliqlo"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["fliqlo"]
+
+[defaults]
+note = "Flip clock screensaver."

@@ -1,0 +1,11 @@
+id = "tenere"
+name = "tenere"
+category = "ai-agent"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["tenere"]
+
+[defaults]
+note = "Requires LLM API key or local model endpoint."

@@ -1,0 +1,11 @@
+id = "hdf5-mpi"
+name = "hdf5-mpi"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hdf5-mpi"]
+
+[defaults]
+note = "MPI-enabled HDF5 build; requires MPI runtime."

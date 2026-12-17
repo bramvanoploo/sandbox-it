@@ -1,0 +1,8 @@
+id = "sntop"
+name = "sntop"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["sntop"]

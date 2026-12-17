@@ -1,0 +1,11 @@
+id = "com-djoffe-gnukem"
+name = "Dave Gnukem"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.djoffe.gnukem"]
+
+[defaults]
+note = "2D platform game"

@@ -1,0 +1,8 @@
+id = "x3270"
+name = "x3270"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["x3270"]

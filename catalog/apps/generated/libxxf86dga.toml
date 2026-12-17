@@ -1,0 +1,11 @@
+id = "libxxf86dga"
+name = "libxxf86dga"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxxf86dga"]
+
+[defaults]
+note = "X11 DGA extension library; no standalone app"

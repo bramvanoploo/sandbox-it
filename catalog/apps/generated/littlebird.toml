@@ -1,0 +1,11 @@
+id = "littlebird"
+name = "littlebird"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["littlebird"]
+
+[defaults]
+note = "AI assistant for meeting capture"

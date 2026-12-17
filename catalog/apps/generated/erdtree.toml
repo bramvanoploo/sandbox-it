@@ -1,0 +1,11 @@
+id = "erdtree"
+name = "erdtree"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["erdtree"]
+
+[defaults]
+note = "Disk usage analyzer; needs read access to scanned dirs"

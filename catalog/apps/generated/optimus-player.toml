@@ -1,0 +1,11 @@
+id = "optimus-player"
+name = "optimus-player"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["optimus-player"]
+
+[defaults]
+note = "Media player for video/audio playback"

@@ -1,0 +1,11 @@
+id = "k6"
+name = "k6"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["k6"]
+
+[defaults]
+note = "Load testing tool; needs outbound network access."

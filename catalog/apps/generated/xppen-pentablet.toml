@@ -1,0 +1,11 @@
+id = "xppen-pentablet"
+name = "xppen-pentablet"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["xppen-pentablet"]
+
+[defaults]
+note = "Tablet driver; requires kernel/system extension approval."

@@ -1,0 +1,11 @@
+id = "mktxp"
+name = "mktxp"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mktxp"]
+
+[defaults]
+note = "Runs as a Prometheus exporter daemon; needs network access to Mikrotik devices."

@@ -1,0 +1,11 @@
+id = "org-gtaf-quran"
+name = "Al Quran (Tafsir & By Word)"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtaf.quran"]
+
+[defaults]
+note = "Quran reading, tafsir and audio playback app"

@@ -1,0 +1,11 @@
+id = "zulu-8"
+name = "zulu@8"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zulu@8"]
+
+[defaults]
+note = "OpenJDK 8 distribution; provides java/javac CLI"

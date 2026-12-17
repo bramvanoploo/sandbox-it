@@ -1,0 +1,8 @@
+id = "go-agent"
+name = "go-agent"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["go-agent"]

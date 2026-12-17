@@ -1,0 +1,8 @@
+id = "git-lfs"
+name = "git-lfs"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-lfs"]

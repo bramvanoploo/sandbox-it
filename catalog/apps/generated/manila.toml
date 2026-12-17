@@ -1,0 +1,11 @@
+id = "manila"
+name = "manila"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["manila"]
+
+[defaults]
+note = "Finder extension for folder colours"

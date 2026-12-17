@@ -1,0 +1,11 @@
+id = "ibex"
+name = "ibex"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ibex"]
+
+[defaults]
+note = "C++ constraint-solving library; no standalone binary"

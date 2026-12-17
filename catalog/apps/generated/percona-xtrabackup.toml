@@ -1,0 +1,11 @@
+id = "percona-xtrabackup"
+name = "percona-xtrabackup"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["percona-xtrabackup"]
+
+[defaults]
+note = "Hot backup CLI for InnoDB/XtraDB; needs write access to backup target dir."

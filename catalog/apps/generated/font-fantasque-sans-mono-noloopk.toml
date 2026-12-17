@@ -1,0 +1,11 @@
+id = "font-fantasque-sans-mono-noloopk"
+name = "font-fantasque-sans-mono-noloopk"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-fantasque-sans-mono-noloopk"]
+
+[defaults]
+note = "Loopless-k coding typeface installed to system font directory"

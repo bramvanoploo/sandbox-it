@@ -1,0 +1,12 @@
+id = "bandcamp-dl"
+name = "bandcamp-dl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bandcamp-dl"]
+
+[defaults]
+extra_allowed_domains = ["bandcamp.com"]
+note = "Downloads albums from Bandcamp"

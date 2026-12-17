@@ -1,0 +1,8 @@
+id = "net-launchpad-gmult"
+name = "gmult"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.launchpad.gmult"]

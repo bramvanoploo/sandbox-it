@@ -1,0 +1,12 @@
+id = "hf"
+name = "hf"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hf"]
+
+[defaults]
+extra_allowed_domains = ["huggingface.co"]
+note = "Hugging Face hub client"

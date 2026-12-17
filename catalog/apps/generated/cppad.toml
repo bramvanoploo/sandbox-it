@@ -1,0 +1,11 @@
+id = "cppad"
+name = "cppad"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cppad"]
+
+[defaults]
+note = "Header-only C++ AD library; no standalone binary"

@@ -1,0 +1,11 @@
+id = "sdns"
+name = "sdns"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sdns"]
+
+[defaults]
+note = "DNS resolver daemon; needs network access"

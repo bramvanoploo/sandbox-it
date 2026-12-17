@@ -1,0 +1,11 @@
+id = "libxpresent"
+name = "libxpresent"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxpresent"]
+
+[defaults]
+note = "X Present extension library"

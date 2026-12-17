@@ -1,0 +1,11 @@
+id = "m-cli"
+name = "m-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["m-cli"]
+
+[defaults]
+note = "macOS system settings helper; some commands require admin privileges"

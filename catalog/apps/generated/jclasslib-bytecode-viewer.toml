@@ -1,0 +1,8 @@
+id = "jclasslib-bytecode-viewer"
+name = "jclasslib-bytecode-viewer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["jclasslib-bytecode-viewer"]

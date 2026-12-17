@@ -1,0 +1,11 @@
+id = "phpantom-lsp"
+name = "phpantom-lsp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["phpantom-lsp"]
+
+[defaults]
+note = "LSP server over stdio, launched by editors"

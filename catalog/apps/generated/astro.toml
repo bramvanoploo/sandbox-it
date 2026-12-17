@@ -1,0 +1,11 @@
+id = "astro"
+name = "astro"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["astro"]
+
+[defaults]
+note = "Astronomer CLI; runs Airflow DAGs locally."

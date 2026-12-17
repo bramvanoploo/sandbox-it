@@ -1,0 +1,8 @@
+id = "org-tryton-tryton-82"
+name = "Tryton 8.2"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.tryton.Tryton-82"]

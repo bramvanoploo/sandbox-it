@@ -1,0 +1,11 @@
+id = "font-nexon-lv2-gothic"
+name = "font-nexon-lv2-gothic"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-nexon-lv2-gothic"]
+
+[defaults]
+note = "Font package; no executable app"

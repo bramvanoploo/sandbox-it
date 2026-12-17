@@ -1,0 +1,11 @@
+id = "cargo-bloat"
+name = "cargo-bloat"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cargo-bloat"]
+
+[defaults]
+note = "Static analysis of existing executables; no network needed."

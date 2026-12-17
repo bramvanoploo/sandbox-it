@@ -1,0 +1,8 @@
+id = "nosqlbooster-for-mongodb"
+name = "nosqlbooster-for-mongodb"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["nosqlbooster-for-mongodb"]

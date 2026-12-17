@@ -1,0 +1,12 @@
+id = "org-deluge-torrent-deluge"
+name = "Deluge"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.deluge_torrent.deluge"]
+
+[defaults]
+extra_allow_write = ["~/Downloads"]
+note = "BitTorrent client"

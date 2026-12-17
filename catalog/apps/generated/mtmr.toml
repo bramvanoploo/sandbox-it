@@ -1,0 +1,8 @@
+id = "mtmr"
+name = "mtmr"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mtmr"]

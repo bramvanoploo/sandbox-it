@@ -1,0 +1,11 @@
+id = "codux"
+name = "codux"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["codux"]
+
+[defaults]
+note = "GUI React component styling IDE"

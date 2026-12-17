@@ -1,0 +1,12 @@
+id = "rna-star"
+name = "rna-star"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rna-star"]
+
+[defaults]
+extra_allow_write = ["/tmp"]
+note = "RNA-seq aligner; needs genome index"

@@ -1,0 +1,11 @@
+id = "localstack"
+name = "localstack"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["localstack"]
+
+[defaults]
+note = "Local AWS service emulator, runs as long-lived daemon"

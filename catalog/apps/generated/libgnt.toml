@@ -1,0 +1,11 @@
+id = "libgnt"
+name = "libgnt"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libgnt"]
+
+[defaults]
+note = "NCurses toolkit library for building TUIs; no standalone binary"

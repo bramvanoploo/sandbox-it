@@ -1,0 +1,8 @@
+id = "mad"
+name = "mad"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mad"]

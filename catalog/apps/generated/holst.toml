@@ -1,0 +1,8 @@
+id = "holst"
+name = "holst"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["holst"]

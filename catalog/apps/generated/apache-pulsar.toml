@@ -1,0 +1,11 @@
+id = "apache-pulsar"
+name = "apache-pulsar"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["apache-pulsar"]
+
+[defaults]
+note = "Broker/bookie daemons; pulsar-admin CLI."

@@ -1,0 +1,11 @@
+id = "pugixml"
+name = "pugixml"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pugixml"]
+
+[defaults]
+note = "Header-only C++ library; no runnable binary"

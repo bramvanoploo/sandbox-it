@@ -1,0 +1,8 @@
+id = "ultimate"
+name = "ultimate"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ultimate"]

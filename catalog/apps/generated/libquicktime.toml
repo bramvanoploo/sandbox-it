@@ -1,0 +1,11 @@
+id = "libquicktime"
+name = "libquicktime"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libquicktime"]
+
+[defaults]
+note = "QuickTime read/write library; no standalone UI"

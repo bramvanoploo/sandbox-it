@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-plugins-dpf-plugins"
+name = "DPF-Plugins"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.DPF-Plugins"]
+
+[defaults]
+note = "LADSPA/DSSI/LV2/CLAP/VST/VST3 plugin bundle; host DAW needs read access to plugin dirs"

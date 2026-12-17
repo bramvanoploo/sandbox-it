@@ -1,0 +1,11 @@
+id = "org-munadi-munadi"
+name = "Munadi"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.munadi.Munadi"]
+
+[defaults]
+note = "Athan prayer-time notifier"

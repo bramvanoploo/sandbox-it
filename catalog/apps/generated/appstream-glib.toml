@@ -1,0 +1,8 @@
+id = "appstream-glib"
+name = "appstream-glib"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["appstream-glib"]

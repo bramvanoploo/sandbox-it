@@ -1,0 +1,8 @@
+id = "codeql"
+name = "codeql"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["codeql"]

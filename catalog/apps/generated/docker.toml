@@ -1,0 +1,11 @@
+id = "docker"
+name = "docker"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["docker"]
+
+[defaults]
+note = "docker CLI plus dockerd daemon; needs docker socket access"

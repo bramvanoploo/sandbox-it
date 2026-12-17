@@ -1,0 +1,11 @@
+id = "cubelib"
+name = "cubelib"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cubelib"]
+
+[defaults]
+note = "Library for exploring HPC performance reports"

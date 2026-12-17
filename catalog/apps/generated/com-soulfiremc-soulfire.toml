@@ -1,0 +1,11 @@
+id = "com-soulfiremc-soulfire"
+name = "SoulFire"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.soulfiremc.soulfire"]
+
+[defaults]
+note = "Automated Minecraft client bots; needs network access to game servers."

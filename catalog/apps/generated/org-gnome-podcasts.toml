@@ -1,0 +1,11 @@
+id = "org-gnome-podcasts"
+name = "Podcasts"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.Podcasts"]
+
+[defaults]
+note = "Podcast playback/download client"

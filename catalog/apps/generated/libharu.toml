@@ -1,0 +1,11 @@
+id = "libharu"
+name = "libharu"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libharu"]
+
+[defaults]
+note = "PDF generation library"

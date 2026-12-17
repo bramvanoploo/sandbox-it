@@ -1,0 +1,11 @@
+id = "hercules"
+name = "hercules"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hercules"]
+
+[defaults]
+note = "Mainframe emulator driven from the command line"

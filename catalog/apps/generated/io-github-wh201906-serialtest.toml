@@ -1,0 +1,11 @@
+id = "io-github-wh201906-serialtest"
+name = "SerialTest"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.wh201906.serialtest"]
+
+[defaults]
+note = "Needs access to serial/Bluetooth/TCP/UDP devices"

@@ -1,0 +1,11 @@
+id = "git-revise"
+name = "git-revise"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-revise"]
+
+[defaults]
+note = "Rewrites history in-memory; run inside a repo"

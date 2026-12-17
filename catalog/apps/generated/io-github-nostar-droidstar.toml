@@ -1,0 +1,11 @@
+id = "io-github-nostar-droidstar"
+name = "DroidStar"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.nostar.DroidStar"]
+
+[defaults]
+note = "Digital voice (HAM) client; needs network access to reflectors."

@@ -1,0 +1,11 @@
+id = "font-murecho"
+name = "font-murecho"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-murecho"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable"

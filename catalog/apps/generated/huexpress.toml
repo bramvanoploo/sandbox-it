@@ -1,0 +1,11 @@
+id = "huexpress"
+name = "huexpress"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["huexpress"]
+
+[defaults]
+note = "PC Engine emulator"

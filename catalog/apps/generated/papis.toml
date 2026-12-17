@@ -1,0 +1,13 @@
+id = "papis"
+name = "papis"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["papis"]
+
+[defaults]
+working_dir = "~/Documents"
+extra_allow_write = ["~/.config/papis", "~/.local/share/papis"]
+note = "Manages document/bibliography metadata files"

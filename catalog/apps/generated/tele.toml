@@ -1,0 +1,11 @@
+id = "tele"
+name = "tele"
+category = "productivity-chat"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["tele"]
+
+[defaults]
+note = "Keyboard-first Telegram client; needs Telegram API access"

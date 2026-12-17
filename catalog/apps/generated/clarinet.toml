@@ -1,0 +1,8 @@
+id = "clarinet"
+name = "clarinet"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["clarinet"]

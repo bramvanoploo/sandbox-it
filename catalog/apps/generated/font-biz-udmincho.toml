@@ -1,0 +1,11 @@
+id = "font-biz-udmincho"
+name = "font-biz-udmincho"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-biz-udmincho"]
+
+[defaults]
+note = "Font-only cask; no executable"

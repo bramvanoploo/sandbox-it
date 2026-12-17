@@ -1,0 +1,11 @@
+id = "simde"
+name = "simde"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["simde"]
+
+[defaults]
+note = "Header-only SIMD intrinsics library; no executable."

@@ -1,0 +1,11 @@
+id = "io-github-openglad-openglad"
+name = "OpenGlad"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.openglad.openglad"]
+
+[defaults]
+note = "Action RPG game; needs network for multiplayer"

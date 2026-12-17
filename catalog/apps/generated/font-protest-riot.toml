@@ -1,0 +1,8 @@
+id = "font-protest-riot"
+name = "font-protest-riot"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-protest-riot"]

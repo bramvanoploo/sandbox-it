@@ -1,0 +1,11 @@
+id = "libsais"
+name = "libsais"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libsais"]
+
+[defaults]
+note = "Suffix array / LCP / BWT construction library"

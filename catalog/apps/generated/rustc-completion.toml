@@ -1,0 +1,11 @@
+id = "rustc-completion"
+name = "rustc-completion"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rustc-completion"]
+
+[defaults]
+note = "Shell completion script only; sourced by bash, not executed"

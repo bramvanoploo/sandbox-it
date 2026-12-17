@@ -1,0 +1,11 @@
+id = "woxi"
+name = "woxi"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["woxi"]
+
+[defaults]
+note = "REPL interpreter for a Wolfram Language subset."

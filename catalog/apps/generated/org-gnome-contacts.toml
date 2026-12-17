@@ -1,0 +1,11 @@
+id = "org-gnome-contacts"
+name = "Contacts"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.Contacts"]
+
+[defaults]
+note = "Contact/personal information manager"

@@ -1,0 +1,8 @@
+id = "io-github-mimbrero-whatsappdesktop"
+name = "WhatsAppDesktop"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.mimbrero.WhatsAppDesktop"]

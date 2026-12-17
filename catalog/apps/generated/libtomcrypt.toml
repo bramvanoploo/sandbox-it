@@ -1,0 +1,11 @@
+id = "libtomcrypt"
+name = "libtomcrypt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libtomcrypt"]
+
+[defaults]
+note = "Crypto toolkit library; no GUI"

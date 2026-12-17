@@ -1,0 +1,11 @@
+id = "com-github-jmlich-geotagging"
+name = "Geotagging"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.jmlich.geotagging"]
+
+[defaults]
+note = "Geo-syncs photo metadata; needs write access to photo directories."

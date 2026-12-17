@@ -1,0 +1,11 @@
+id = "spark"
+name = "spark"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["spark"]
+
+[defaults]
+note = "Renders sparklines in terminal output."

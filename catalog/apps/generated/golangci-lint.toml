@@ -1,0 +1,11 @@
+id = "golangci-lint"
+name = "golangci-lint"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["golangci-lint"]
+
+[defaults]
+note = "Linter runner; may need module cache access."

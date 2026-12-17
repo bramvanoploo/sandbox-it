@@ -1,0 +1,11 @@
+id = "font-damion"
+name = "font-damion"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-damion"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable."

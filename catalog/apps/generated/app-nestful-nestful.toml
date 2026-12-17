@@ -1,0 +1,8 @@
+id = "app-nestful-nestful"
+name = "Nestful"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.nestful.Nestful"]

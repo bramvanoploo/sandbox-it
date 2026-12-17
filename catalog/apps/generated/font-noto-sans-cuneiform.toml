@@ -1,0 +1,12 @@
+id = "font-noto-sans-cuneiform"
+name = "font-noto-sans-cuneiform"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-cuneiform"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font package (Cuneiform)"

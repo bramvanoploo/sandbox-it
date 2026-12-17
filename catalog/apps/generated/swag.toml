@@ -1,0 +1,11 @@
+id = "swag"
+name = "swag"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["swag"]
+
+[defaults]
+note = "Generates Swagger 2.0 docs from Go annotations."

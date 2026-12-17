@@ -1,0 +1,8 @@
+id = "orcaslicer-nightly"
+name = "orcaslicer@nightly"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["orcaslicer@nightly"]

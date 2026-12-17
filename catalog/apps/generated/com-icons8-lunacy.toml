@@ -1,0 +1,11 @@
+id = "com-icons8-lunacy"
+name = "Lunacy"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.icons8.Lunacy"]
+
+[defaults]
+note = "Vector UI/UX graphic design tool"

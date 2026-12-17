@@ -1,0 +1,11 @@
+id = "font-playwrite-sk"
+name = "font-playwrite-sk"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-sk"]
+
+[defaults]
+note = "Font files only; no runnable executable."

@@ -1,0 +1,11 @@
+id = "ffsend"
+name = "ffsend"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ffsend"]
+
+[defaults]
+note = "Firefox Send service is discontinued; client may not function"

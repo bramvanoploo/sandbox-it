@@ -1,0 +1,11 @@
+id = "solidity"
+name = "solidity"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["solidity"]
+
+[defaults]
+note = "solc compiler CLI"

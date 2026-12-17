@@ -1,0 +1,11 @@
+id = "gitkraken-cli"
+name = "gitkraken-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gitkraken-cli"]
+
+[defaults]
+extra_allowed_domains = ["gitkraken.com", "api.gitkraken.dev"]

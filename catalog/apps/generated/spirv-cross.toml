@@ -1,0 +1,8 @@
+id = "spirv-cross"
+name = "spirv-cross"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["spirv-cross"]

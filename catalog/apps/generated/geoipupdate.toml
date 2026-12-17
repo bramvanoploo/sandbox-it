@@ -1,0 +1,11 @@
+id = "geoipupdate"
+name = "geoipupdate"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["geoipupdate"]
+
+[defaults]
+note = "One-shot updater normally run from cron/systemd timer; needs GeoIP.conf credentials."

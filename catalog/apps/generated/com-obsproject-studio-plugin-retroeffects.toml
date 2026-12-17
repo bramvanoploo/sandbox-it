@@ -1,0 +1,11 @@
+id = "com-obsproject-studio-plugin-retroeffects"
+name = "Retro Effects"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.obsproject.Studio.Plugin.RetroEffects"]
+
+[defaults]
+note = "OBS Studio plugin, not standalone"

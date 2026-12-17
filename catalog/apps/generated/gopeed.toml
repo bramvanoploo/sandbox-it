@@ -1,0 +1,12 @@
+id = "gopeed"
+name = "gopeed"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gopeed"]
+
+[defaults]
+extra_allow_write = ["~/Downloads"]
+note = "Download manager; also ships a headless/CLI mode"

@@ -1,0 +1,11 @@
+id = "com-github-corna-vivado"
+name = "Xilinx Vivado Design Suite"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.corna.Vivado"]
+
+[defaults]
+note = "Large FPGA design suite; heavy install and long build times"

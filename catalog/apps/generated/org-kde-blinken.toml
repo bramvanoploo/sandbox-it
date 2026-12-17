@@ -1,0 +1,11 @@
+id = "org-kde-blinken"
+name = "Blinken"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.blinken"]
+
+[defaults]
+note = "KDE memory game"

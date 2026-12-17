@@ -1,0 +1,11 @@
+id = "org-gnome-gitlab-somas-apostrophe"
+name = "Apostrophe"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.gitlab.somas.Apostrophe"]
+
+[defaults]
+note = "Markdown editor"

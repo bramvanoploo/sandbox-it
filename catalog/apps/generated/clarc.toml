@@ -1,0 +1,8 @@
+id = "clarc"
+name = "clarc"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["clarc"]

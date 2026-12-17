@@ -1,0 +1,13 @@
+id = "autopkgr"
+name = "autopkgr"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["autopkgr"]
+
+[defaults]
+extra_allow_write = ["/usr/local", "/opt/homebrew", "/Library/AutoPkg"]
+extra_allowed_domains = ["github.com", "raw.githubusercontent.com"]
+note = "Installs and configures AutoPkg recipe repos."

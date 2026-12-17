@@ -1,0 +1,11 @@
+id = "librespot"
+name = "librespot"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["librespot"]
+
+[defaults]
+note = "Spotify Connect client; runs as a headless audio endpoint"

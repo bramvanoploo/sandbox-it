@@ -1,0 +1,11 @@
+id = "chronycontrol"
+name = "chronycontrol"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["chronycontrol"]
+
+[defaults]
+note = "Installs and configures chronyd"

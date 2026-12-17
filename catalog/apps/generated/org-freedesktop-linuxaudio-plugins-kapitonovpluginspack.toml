@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-plugins-kapitonovpluginspack"
+name = "KapitonovPluginsPack"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.KapitonovPluginsPack"]
+
+[defaults]
+note = "Guitar amp LADSPA/LV2/VST3 plugins; loaded by a DAW host"

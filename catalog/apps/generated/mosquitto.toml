@@ -1,0 +1,11 @@
+id = "mosquitto"
+name = "mosquitto"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mosquitto"]
+
+[defaults]
+note = "MQTT broker daemon; run mosquitto -c with a config file"

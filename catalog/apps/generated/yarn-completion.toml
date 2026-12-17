@@ -1,0 +1,11 @@
+id = "yarn-completion"
+name = "yarn-completion"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["yarn-completion"]
+
+[defaults]
+note = "Shell completion script for yarn"

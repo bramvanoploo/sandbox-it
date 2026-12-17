@@ -1,0 +1,12 @@
+id = "font-average-sans"
+name = "font-average-sans"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-average-sans"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font files installed to user font directory; no executable."

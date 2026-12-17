@@ -1,0 +1,11 @@
+id = "cromwell"
+name = "cromwell"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cromwell"]
+
+[defaults]
+note = "Runs as a long-lived WDL workflow server"

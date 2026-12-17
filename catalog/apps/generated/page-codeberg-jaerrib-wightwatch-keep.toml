@@ -1,0 +1,8 @@
+id = "page-codeberg-jaerrib-wightwatch-keep"
+name = "Wightwatch Keep"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.jaerrib.wightwatch_keep"]

@@ -1,0 +1,11 @@
+id = "git-delta"
+name = "git-delta"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-delta"]
+
+[defaults]
+note = "Syntax-highlighting pager for git/diff output"

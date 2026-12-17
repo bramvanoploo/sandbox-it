@@ -1,0 +1,11 @@
+id = "chat-simplex-simplex"
+name = "SimpleX Chat"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["chat.simplex.simplex"]
+
+[defaults]
+note = "Encrypted peer-to-peer messenger."

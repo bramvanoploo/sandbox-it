@@ -1,0 +1,8 @@
+id = "rm-improved"
+name = "rm-improved"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rm-improved"]

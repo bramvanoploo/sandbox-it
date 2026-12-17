@@ -1,0 +1,11 @@
+id = "nuxeo"
+name = "nuxeo"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nuxeo"]
+
+[defaults]
+note = "Java-based content management server."

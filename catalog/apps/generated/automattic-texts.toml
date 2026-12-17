@@ -1,0 +1,12 @@
+id = "automattic-texts"
+name = "automattic-texts"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["automattic-texts"]
+
+[defaults]
+extra_allowed_domains = ["api.texts.com", "texts.com"]
+note = "Messaging client for Texts.com."

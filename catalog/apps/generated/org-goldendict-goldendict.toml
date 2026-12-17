@@ -1,0 +1,8 @@
+id = "org-goldendict-goldendict"
+name = "GoldenDict"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.goldendict.GoldenDict"]

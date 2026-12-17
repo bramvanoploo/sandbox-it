@@ -1,0 +1,11 @@
+id = "mdds"
+name = "mdds"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mdds"]
+
+[defaults]
+note = "C++ library; no user-facing executable"

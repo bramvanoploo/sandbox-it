@@ -1,0 +1,11 @@
+id = "kaf"
+name = "kaf"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kaf"]
+
+[defaults]
+note = "Kafka CLI; needs access to broker endpoints."

@@ -1,0 +1,8 @@
+id = "lw-scanner"
+name = "lw-scanner"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lw-scanner"]

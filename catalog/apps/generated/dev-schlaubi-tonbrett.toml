@@ -1,0 +1,11 @@
+id = "dev-schlaubi-tonbrett"
+name = "Tonbrett"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.schlaubi.Tonbrett"]
+
+[defaults]
+note = "Soundboard companion app for a Discord bot."

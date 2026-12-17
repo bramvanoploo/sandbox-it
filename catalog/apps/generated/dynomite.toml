@@ -1,0 +1,11 @@
+id = "dynomite"
+name = "dynomite"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dynomite"]
+
+[defaults]
+note = "Long-running Dynamo-compatible storage service daemon"

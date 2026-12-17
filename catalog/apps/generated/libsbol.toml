@@ -1,0 +1,11 @@
+id = "libsbol"
+name = "libsbol"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libsbol"]
+
+[defaults]
+note = "SBOL read/write library; no interactive interface."

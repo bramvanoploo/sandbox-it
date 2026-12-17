@@ -1,0 +1,8 @@
+id = "gtkmm4"
+name = "gtkmm4"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gtkmm4"]

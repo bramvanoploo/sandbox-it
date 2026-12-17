@@ -1,0 +1,11 @@
+id = "font-darker-grotesque"
+name = "font-darker-grotesque"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-darker-grotesque"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable."

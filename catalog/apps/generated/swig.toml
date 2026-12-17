@@ -1,0 +1,8 @@
+id = "swig"
+name = "swig"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["swig"]

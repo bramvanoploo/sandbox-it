@@ -1,0 +1,11 @@
+id = "openmotif"
+name = "openmotif"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["openmotif"]
+
+[defaults]
+note = "GUI widget toolkit library, not a standalone app"

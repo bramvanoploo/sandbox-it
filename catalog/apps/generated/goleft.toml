@@ -1,0 +1,11 @@
+id = "goleft"
+name = "goleft"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["goleft"]
+
+[defaults]
+note = "Bioinformatics CLI for BAM/CRAM coverage QC."

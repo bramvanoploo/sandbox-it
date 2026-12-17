@@ -1,0 +1,8 @@
+id = "cz-ondrejkolin-barcoder"
+name = "Barcoder"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["cz.ondrejkolin.Barcoder"]

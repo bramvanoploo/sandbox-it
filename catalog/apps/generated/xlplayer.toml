@@ -1,0 +1,8 @@
+id = "xlplayer"
+name = "xlplayer"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["xlplayer"]

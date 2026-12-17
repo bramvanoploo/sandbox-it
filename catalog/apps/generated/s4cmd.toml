@@ -1,0 +1,8 @@
+id = "s4cmd"
+name = "s4cmd"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["s4cmd"]

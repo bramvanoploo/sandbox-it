@@ -1,0 +1,8 @@
+id = "org-kde-kbreakout"
+name = "KBreakOut"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.kbreakout"]

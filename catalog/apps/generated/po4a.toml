@@ -1,0 +1,11 @@
+id = "po4a"
+name = "po4a"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["po4a"]
+
+[defaults]
+note = "Documentation translation toolchain; operates on source trees."

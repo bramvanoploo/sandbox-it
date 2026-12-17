@@ -1,0 +1,8 @@
+id = "blu-ray-player"
+name = "blu-ray-player"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["blu-ray-player"]

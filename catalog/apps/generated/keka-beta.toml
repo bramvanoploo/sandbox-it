@@ -1,0 +1,8 @@
+id = "keka-beta"
+name = "keka@beta"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["keka@beta"]

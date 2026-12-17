@@ -1,0 +1,11 @@
+id = "org-pdfstitcher-pdfstitcher"
+name = "PDF Stitcher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.pdfstitcher.pdfstitcher"]
+
+[defaults]
+note = "PDF sewing pattern tiling tool."

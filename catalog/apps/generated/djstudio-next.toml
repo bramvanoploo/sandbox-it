@@ -1,0 +1,11 @@
+id = "djstudio-next"
+name = "djstudio@next"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["djstudio@next"]
+
+[defaults]
+note = "Pre-release build of DJ Studio"

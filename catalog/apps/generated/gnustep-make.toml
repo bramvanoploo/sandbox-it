@@ -1,0 +1,11 @@
+id = "gnustep-make"
+name = "gnustep-make"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gnustep-make"]
+
+[defaults]
+note = "Build-system makefiles for GNUstep projects."

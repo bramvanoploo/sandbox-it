@@ -1,0 +1,11 @@
+id = "jsawk"
+name = "jsawk"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jsawk"]
+
+[defaults]
+note = "JSON filtering from stdin/pipes"

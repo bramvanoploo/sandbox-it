@@ -1,0 +1,12 @@
+id = "bili-downloader"
+name = "bili-downloader"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bili-downloader"]
+
+[defaults]
+extra_allowed_domains = ["bilibili.com"]
+note = "Downloads media from BiliBili"

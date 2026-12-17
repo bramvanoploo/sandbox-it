@@ -1,0 +1,11 @@
+id = "org-sparkleshare-sparkleshare"
+name = "SparkleShare"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.sparkleshare.SparkleShare"]
+
+[defaults]
+note = "Git-based file sync daemon with tray UI"

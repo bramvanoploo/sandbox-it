@@ -1,0 +1,11 @@
+id = "loginputmac"
+name = "loginputmac"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["loginputmac"]
+
+[defaults]
+note = "Input method; needs system input-source registration"

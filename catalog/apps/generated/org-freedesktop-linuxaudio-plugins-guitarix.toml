@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-plugins-guitarix"
+name = "Guitarix LV2"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.Guitarix"]
+
+[defaults]
+note = "LV2 plugin bundle; loaded by a DAW/host, no standalone UI"

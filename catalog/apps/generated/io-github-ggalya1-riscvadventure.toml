@@ -1,0 +1,8 @@
+id = "io-github-ggalya1-riscvadventure"
+name = "RISC-V Adventure"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.GGalya1.RiscvAdventure"]

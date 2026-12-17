@@ -1,0 +1,8 @@
+id = "org-stellarium-stellarium"
+name = "Stellarium"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.stellarium.Stellarium"]

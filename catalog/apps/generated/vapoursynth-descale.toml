@@ -1,0 +1,11 @@
+id = "vapoursynth-descale"
+name = "vapoursynth-descale"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vapoursynth-descale"]
+
+[defaults]
+note = "VapourSynth plugin"

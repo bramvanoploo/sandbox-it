@@ -1,0 +1,11 @@
+id = "sekey"
+name = "sekey"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sekey"]
+
+[defaults]
+note = "Touch ID / Secure Enclave SSH agent"

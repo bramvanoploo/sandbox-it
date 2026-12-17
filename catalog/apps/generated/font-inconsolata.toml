@@ -1,0 +1,11 @@
+id = "font-inconsolata"
+name = "font-inconsolata"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-inconsolata"]
+
+[defaults]
+note = "Font cask; monospaced typeface"

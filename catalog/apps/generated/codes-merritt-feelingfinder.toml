@@ -1,0 +1,11 @@
+id = "codes-merritt-feelingfinder"
+name = "Feeling Finder"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["codes.merritt.FeelingFinder"]
+
+[defaults]
+note = "Emoji picker"

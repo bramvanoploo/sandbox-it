@@ -1,0 +1,11 @@
+id = "io-itch-domestique-baston-kindergarten-massaker"
+name = "Kindergarten Massaker"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.itch.domestique_baston.kindergarten_massaker"]
+
+[defaults]
+note = "Game"

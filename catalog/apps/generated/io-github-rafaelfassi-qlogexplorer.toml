@@ -1,0 +1,11 @@
+id = "io-github-rafaelfassi-qlogexplorer"
+name = "QLogExplorer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.rafaelfassi.QLogExplorer"]
+
+[defaults]
+note = "Log file viewer"

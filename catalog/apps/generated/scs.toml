@@ -1,0 +1,8 @@
+id = "scs"
+name = "scs"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["scs"]

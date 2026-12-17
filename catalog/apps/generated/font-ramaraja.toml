@@ -1,0 +1,11 @@
+id = "font-ramaraja"
+name = "font-ramaraja"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-ramaraja"]
+
+[defaults]
+note = "Font files only; no GUI, installed to system font directory"

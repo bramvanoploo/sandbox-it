@@ -1,0 +1,8 @@
+id = "qgis-ltr"
+name = "qgis@ltr"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qgis@ltr"]

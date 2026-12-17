@@ -1,0 +1,11 @@
+id = "io-github-verticalsync-sunroof"
+name = "sunroof"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.verticalsync.sunroof"]
+
+[defaults]
+note = "No summary provided; assumed small GUI helper."

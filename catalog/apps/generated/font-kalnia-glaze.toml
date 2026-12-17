@@ -1,0 +1,11 @@
+id = "font-kalnia-glaze"
+name = "font-kalnia-glaze"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-kalnia-glaze"]
+
+[defaults]
+note = "Font package; no runtime needed"

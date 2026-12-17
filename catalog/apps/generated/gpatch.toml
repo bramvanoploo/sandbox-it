@@ -1,0 +1,8 @@
+id = "gpatch"
+name = "gpatch"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gpatch"]

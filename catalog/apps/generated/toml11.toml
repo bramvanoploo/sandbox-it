@@ -1,0 +1,11 @@
+id = "toml11"
+name = "toml11"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["toml11"]
+
+[defaults]
+note = "Header-only C++ library; no interactive binary."

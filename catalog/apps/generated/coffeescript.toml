@@ -1,0 +1,8 @@
+id = "coffeescript"
+name = "coffeescript"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["coffeescript"]

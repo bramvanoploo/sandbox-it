@@ -1,0 +1,11 @@
+id = "opencat"
+name = "opencat"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["opencat"]
+
+[defaults]
+note = "Native AI chat client"

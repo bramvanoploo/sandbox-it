@@ -1,0 +1,8 @@
+id = "io-github-alexkdeveloper-zodiac"
+name = "zodiac"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.alexkdeveloper.zodiac"]

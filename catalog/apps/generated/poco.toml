@@ -1,0 +1,11 @@
+id = "poco"
+name = "poco"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["poco"]
+
+[defaults]
+note = "C++ library collection; build-time dependency only."

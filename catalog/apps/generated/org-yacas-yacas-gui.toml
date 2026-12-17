@@ -1,0 +1,11 @@
+id = "org-yacas-yacas-gui"
+name = "Yancas"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.yacas.yacas-gui"]
+
+[defaults]
+note = "Computer algebra system, graphical front-end"

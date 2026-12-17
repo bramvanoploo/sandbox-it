@@ -1,0 +1,8 @@
+id = "budget-tracker"
+name = "budget-tracker"
+category = "desktop-utility"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["budget-tracker"]

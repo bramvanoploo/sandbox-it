@@ -1,0 +1,8 @@
+id = "zero-install"
+name = "zero-install"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zero-install"]

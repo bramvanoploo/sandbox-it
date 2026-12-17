@@ -1,0 +1,11 @@
+id = "io-gitlab-luiggircardoso-draft"
+name = "Draft"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gitlab.luiggircardoso.Draft"]
+
+[defaults]
+note = "Simple notes/snippet scratchpad"

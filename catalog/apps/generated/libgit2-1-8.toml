@@ -1,0 +1,11 @@
+id = "libgit2-1-8"
+name = "libgit2@1.8"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libgit2@1.8"]
+
+[defaults]
+note = "Shared C library (Git core methods), not a runnable app"

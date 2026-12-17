@@ -1,0 +1,11 @@
+id = "io-github-spacingbat3-webcord"
+name = "WebCord"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.spacingbat3.webcord"]
+
+[defaults]
+extra_allowed_domains = ["discord.com"]

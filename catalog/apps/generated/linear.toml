@@ -1,0 +1,11 @@
+id = "linear"
+name = "linear"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["linear"]
+
+[defaults]
+note = "Issue tracking / project management collaboration"

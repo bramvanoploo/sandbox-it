@@ -1,0 +1,12 @@
+id = "com-mastermindzh-tidal-hifi"
+name = "TIDAL Hi-Fi"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.mastermindzh.tidal-hifi"]
+
+[defaults]
+extra_allowed_domains = ["tidal.com", "szpd-cdn.tidal.com", "musixmatch.com"]
+note = "Web wrapper for listen.tidal.com with Hi-Fi output"

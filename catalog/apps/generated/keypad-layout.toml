@@ -1,0 +1,8 @@
+id = "keypad-layout"
+name = "keypad-layout"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["keypad-layout"]

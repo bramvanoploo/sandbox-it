@@ -1,0 +1,11 @@
+id = "font-im-writing-nerd-font"
+name = "font-im-writing-nerd-font"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-im-writing-nerd-font"]
+
+[defaults]
+note = "Patched writing typeface with Nerd Font icons; font files only."

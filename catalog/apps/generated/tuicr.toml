@@ -1,0 +1,12 @@
+id = "tuicr"
+name = "tuicr"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["tuicr"]
+
+[defaults]
+extra_allowed_domains = ["github.com", "api.github.com"]
+note = "Reviews pull requests via GitHub API"

@@ -1,0 +1,11 @@
+id = "http-load"
+name = "http_load"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["http_load"]
+
+[defaults]
+note = "Parallel HTTP load tester; needs outbound network access to target hosts."

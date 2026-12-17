@@ -1,0 +1,12 @@
+id = "awscli-1"
+name = "awscli@1"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["awscli@1"]
+
+[defaults]
+extra_allowed_domains = ["*.amazonaws.com"]
+note = "Talks to AWS APIs; needs credentials in env/config."

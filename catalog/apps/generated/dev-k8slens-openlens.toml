@@ -1,0 +1,11 @@
+id = "dev-k8slens-openlens"
+name = "Open Lens"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.k8slens.OpenLens"]
+
+[defaults]
+note = "Kubernetes IDE; needs access to cluster configs/kubeconfig"

@@ -1,0 +1,11 @@
+id = "freeze"
+name = "freeze"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["freeze"]
+
+[defaults]
+note = "Amazon Glacier transfer client"

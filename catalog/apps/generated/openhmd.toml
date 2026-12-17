@@ -1,0 +1,11 @@
+id = "openhmd"
+name = "openhmd"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openhmd"]
+
+[defaults]
+note = "Library/drivers for VR headsets; requires device access"

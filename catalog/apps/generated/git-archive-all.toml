@@ -1,0 +1,8 @@
+id = "git-archive-all"
+name = "git-archive-all"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-archive-all"]

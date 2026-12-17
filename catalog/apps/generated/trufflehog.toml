@@ -1,0 +1,12 @@
+id = "trufflehog"
+name = "trufflehog"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["trufflehog"]
+
+[defaults]
+extra_allowed_domains = ["github.com", "api.github.com"]
+note = "Verifies found credentials against remote APIs"

@@ -1,0 +1,12 @@
+id = "src"
+name = "src"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["src"]
+
+[defaults]
+working_dir = "~/src"
+note = "RCS-style revision control with modern UI."

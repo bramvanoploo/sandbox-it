@@ -1,0 +1,11 @@
+id = "firecamp"
+name = "firecamp"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["firecamp"]
+
+[defaults]
+note = "API development client"

@@ -1,0 +1,11 @@
+id = "font-train-one"
+name = "font-train-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-train-one"]
+
+[defaults]
+note = "Font package (Japanese/Latin inline typeface)"

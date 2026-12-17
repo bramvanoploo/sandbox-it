@@ -1,0 +1,11 @@
+id = "wassette"
+name = "wassette"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wassette"]
+
+[defaults]
+note = "Runs WASM components behind an MCP server for agent tool use."

@@ -1,0 +1,11 @@
+id = "com-gitlab-murmele-udplogger"
+name = "UDPLogger"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.gitlab.Murmele.UDPLogger"]
+
+[defaults]
+note = "UDP capture/logging with plot visualization"

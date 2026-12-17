@@ -1,0 +1,8 @@
+id = "i2util"
+name = "i2util"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["i2util"]

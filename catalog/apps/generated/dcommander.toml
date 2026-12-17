@@ -1,0 +1,8 @@
+id = "dcommander"
+name = "dcommander"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dcommander"]

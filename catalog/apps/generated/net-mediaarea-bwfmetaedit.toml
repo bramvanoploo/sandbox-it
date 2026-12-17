@@ -1,0 +1,11 @@
+id = "net-mediaarea-bwfmetaedit"
+name = "BWF MetaEdit"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.mediaarea.BWFMetaEdit"]
+
+[defaults]
+note = "BWF/WAV metadata editor and validator."

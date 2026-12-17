@@ -1,0 +1,11 @@
+id = "lmfit"
+name = "lmfit"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lmfit"]
+
+[defaults]
+note = "C library for least-squares fitting, no interactive UI"

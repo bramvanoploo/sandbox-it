@@ -1,0 +1,11 @@
+id = "font-nats"
+name = "font-nats"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-nats"]
+
+[defaults]
+note = "Font cask; installs Nats Telugu typeface files"

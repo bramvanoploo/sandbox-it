@@ -1,0 +1,11 @@
+id = "softube-central"
+name = "softube-central"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["softube-central"]
+
+[defaults]
+note = "Installer and license manager for Softube audio plugins"

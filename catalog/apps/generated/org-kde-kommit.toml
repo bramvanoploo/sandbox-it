@@ -1,0 +1,11 @@
+id = "org-kde-kommit"
+name = "Kommit"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.kommit"]
+
+[defaults]
+note = "Git GUI; needs access to local repos and remote git hosts."

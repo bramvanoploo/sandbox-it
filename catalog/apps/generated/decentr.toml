@@ -1,0 +1,11 @@
+id = "decentr"
+name = "decentr"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["decentr"]
+
+[defaults]
+note = "Web3 blockchain/metaverse browser"

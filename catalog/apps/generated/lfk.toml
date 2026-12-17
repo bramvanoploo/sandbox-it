@@ -1,0 +1,11 @@
+id = "lfk"
+name = "lfk"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["lfk"]
+
+[defaults]
+note = "Kubernetes TUI client; needs kubeconfig access"

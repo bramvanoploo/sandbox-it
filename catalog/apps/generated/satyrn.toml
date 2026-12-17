@@ -1,0 +1,11 @@
+id = "satyrn"
+name = "satyrn"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["satyrn"]
+
+[defaults]
+note = "Native Jupyter notebook client"

@@ -1,0 +1,11 @@
+id = "fcgi"
+name = "fcgi"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fcgi"]
+
+[defaults]
+note = "FastCGI protocol library"

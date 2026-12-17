@@ -1,0 +1,11 @@
+id = "axure-rp"
+name = "axure-rp"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["axure-rp"]
+
+[defaults]
+note = "UI/UX prototyping and wireframing tool."

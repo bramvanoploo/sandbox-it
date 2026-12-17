@@ -1,0 +1,8 @@
+id = "radio-k0swe-kel-agent"
+name = "kel-agent"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["radio.k0swe.Kel_Agent"]

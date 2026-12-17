@@ -1,0 +1,11 @@
+id = "gg-minion-minion"
+name = "Minion"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["gg.minion.Minion"]
+
+[defaults]
+note = "Addon manager for ESO/WoW; needs write access to game addon dirs"

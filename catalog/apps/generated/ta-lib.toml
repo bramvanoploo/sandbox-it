@@ -1,0 +1,11 @@
+id = "ta-lib"
+name = "ta-lib"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ta-lib"]
+
+[defaults]
+note = "Technical analysis library for market data"

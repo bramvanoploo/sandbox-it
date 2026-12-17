@@ -1,0 +1,11 @@
+id = "tr-gov-adalet-eimza-tray"
+name = "Adalet E-İmza"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["tr.gov.adalet.eimza-tray"]
+
+[defaults]
+note = "Tray helper for UYAP e-signature"

@@ -1,0 +1,8 @@
+id = "org-gramps-project-gramps"
+name = "Gramps"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gramps_project.Gramps"]

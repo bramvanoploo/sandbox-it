@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-pocillo-slim"
+name = "Pocillo slim Gtk Theme"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Pocillo-slim"]
+
+[defaults]
+note = "GTK theme extension only; no executable entrypoint."

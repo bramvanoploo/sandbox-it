@@ -1,0 +1,8 @@
+id = "sv2v"
+name = "sv2v"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sv2v"]

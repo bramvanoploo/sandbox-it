@@ -1,0 +1,8 @@
+id = "ike-scan"
+name = "ike-scan"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ike-scan"]

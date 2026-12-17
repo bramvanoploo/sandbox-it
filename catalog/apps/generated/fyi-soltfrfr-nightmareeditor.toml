@@ -1,0 +1,11 @@
+id = "fyi-soltfrfr-nightmareeditor"
+name = "Nightmare Editor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["fyi.soltfrfr.NightmareEditor"]
+
+[defaults]
+note = "Game file/mod editor"

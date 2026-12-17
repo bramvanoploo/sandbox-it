@@ -1,0 +1,11 @@
+id = "org-fontforge-fontforge"
+name = "FontForge"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.fontforge.FontForge"]
+
+[defaults]
+note = "Outline font editor; ships a Python/CLI scripting interface"

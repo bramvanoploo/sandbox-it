@@ -1,0 +1,11 @@
+id = "netcdf-cxx"
+name = "netcdf-cxx"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["netcdf-cxx"]
+
+[defaults]
+note = "C++ library bindings for NetCDF"

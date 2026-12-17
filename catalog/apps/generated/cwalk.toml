@@ -1,0 +1,11 @@
+id = "cwalk"
+name = "cwalk"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cwalk"]
+
+[defaults]
+note = "Header-only C/C++ path library; no runtime binary"

@@ -1,0 +1,11 @@
+id = "net-newpipe-newpipe"
+name = "NewPipe (unofficial port)"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.newpipe.NewPipe"]
+
+[defaults]
+note = "Unofficial YouTube frontend; streams online video"

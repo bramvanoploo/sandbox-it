@@ -1,0 +1,11 @@
+id = "h2"
+name = "h2"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["h2"]
+
+[defaults]
+note = "Java SQL database server; run via java -jar"

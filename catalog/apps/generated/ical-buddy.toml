@@ -1,0 +1,8 @@
+id = "ical-buddy"
+name = "ical-buddy"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ical-buddy"]

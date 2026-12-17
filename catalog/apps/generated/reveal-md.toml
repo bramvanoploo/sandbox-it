@@ -1,0 +1,11 @@
+id = "reveal-md"
+name = "reveal-md"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["reveal-md"]
+
+[defaults]
+note = "Serves reveal.js presentations from Markdown locally"

@@ -1,0 +1,11 @@
+id = "ruby-completion"
+name = "ruby-completion"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ruby-completion"]
+
+[defaults]
+note = "bash completion script for ruby"

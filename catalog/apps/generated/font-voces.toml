@@ -1,0 +1,11 @@
+id = "font-voces"
+name = "font-voces"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-voces"]
+
+[defaults]
+note = "Font cask; typeface files only"

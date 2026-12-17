@@ -1,0 +1,11 @@
+id = "monero"
+name = "monero"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["monero"]
+
+[defaults]
+note = "Runs monerod daemon plus wallet CLI/miner"

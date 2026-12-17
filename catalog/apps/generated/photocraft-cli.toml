@@ -1,0 +1,8 @@
+id = "photocraft-cli"
+name = "photocraft-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["photocraft-cli"]

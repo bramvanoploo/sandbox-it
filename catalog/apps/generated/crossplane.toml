@@ -1,0 +1,11 @@
+id = "crossplane"
+name = "crossplane"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["crossplane"]
+
+[defaults]
+note = "Kubernetes control-plane controller; needs cluster access"

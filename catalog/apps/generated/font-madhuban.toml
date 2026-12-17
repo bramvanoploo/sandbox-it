@@ -1,0 +1,11 @@
+id = "font-madhuban"
+name = "font-madhuban"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-madhuban"]
+
+[defaults]
+note = "Font files only; no executable."

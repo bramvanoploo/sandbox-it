@@ -1,0 +1,11 @@
+id = "tmuxai"
+name = "tmuxai"
+category = "ai-agent"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["tmuxai"]
+
+[defaults]
+note = "AI terminal assistant; requires model API credentials."

@@ -1,0 +1,11 @@
+id = "clickhouse-sql-parser"
+name = "clickhouse-sql-parser"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["clickhouse-sql-parser"]
+
+[defaults]
+note = "Go library for parsing ClickHouse SQL; no executable."

@@ -1,0 +1,11 @@
+id = "font-noto-sans-ol-chiki"
+name = "font-noto-sans-ol-chiki"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-ol-chiki"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable."

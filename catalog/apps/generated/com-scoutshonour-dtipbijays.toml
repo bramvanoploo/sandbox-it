@@ -1,0 +1,11 @@
+id = "com-scoutshonour-dtipbijays"
+name = "don't take it personally, babe, it just ain't your story"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.scoutshonour.dtipbijays"]
+
+[defaults]
+note = "Narrative game; no dedicated category"

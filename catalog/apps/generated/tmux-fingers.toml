@@ -1,0 +1,11 @@
+id = "tmux-fingers"
+name = "tmux-fingers"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["tmux-fingers"]
+
+[defaults]
+note = "tmux plugin adding vimium-style hint copy/paste."

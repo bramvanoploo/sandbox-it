@@ -1,0 +1,11 @@
+id = "libirecovery"
+name = "libirecovery"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libirecovery"]
+
+[defaults]
+note = "irecovery CLI talks to iBoot/iBSS over USB"

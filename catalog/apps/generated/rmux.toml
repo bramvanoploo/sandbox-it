@@ -1,0 +1,11 @@
+id = "rmux"
+name = "rmux"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rmux"]
+
+[defaults]
+note = "Terminal multiplexer with daemon runtime"

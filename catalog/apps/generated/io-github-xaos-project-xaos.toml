@@ -1,0 +1,8 @@
+id = "io-github-xaos-project-xaos"
+name = "XaoS"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.xaos_project.XaoS"]

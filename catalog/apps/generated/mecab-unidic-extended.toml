@@ -1,0 +1,11 @@
+id = "mecab-unidic-extended"
+name = "mecab-unidic-extended"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mecab-unidic-extended"]
+
+[defaults]
+note = "Extended UniDic dictionary data for MeCab"

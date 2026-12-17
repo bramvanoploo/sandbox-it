@@ -1,0 +1,8 @@
+id = "clang-include-graph"
+name = "clang-include-graph"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["clang-include-graph"]

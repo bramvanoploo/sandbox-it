@@ -1,0 +1,11 @@
+id = "qtlottie"
+name = "qtlottie"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qtlottie"]
+
+[defaults]
+note = "Qt library module for rendering Lottie/Bodymovin animations."

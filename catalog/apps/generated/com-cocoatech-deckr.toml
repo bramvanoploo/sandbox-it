@@ -1,0 +1,8 @@
+id = "com-cocoatech-deckr"
+name = "deckr"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.cocoatech.deckr"]

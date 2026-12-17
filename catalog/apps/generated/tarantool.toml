@@ -1,0 +1,11 @@
+id = "tarantool"
+name = "tarantool"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tarantool"]
+
+[defaults]
+note = "Runs as a database/application server daemon"

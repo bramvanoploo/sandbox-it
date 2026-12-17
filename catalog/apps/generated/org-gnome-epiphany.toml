@@ -1,0 +1,8 @@
+id = "org-gnome-epiphany"
+name = "Web"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.Epiphany"]

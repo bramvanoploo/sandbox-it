@@ -1,0 +1,8 @@
+id = "extract-url"
+name = "extract_url"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["extract_url"]

@@ -1,0 +1,11 @@
+id = "io-github-phase1geo-textshine"
+name = "TextShine"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.phase1geo.textshine"]
+
+[defaults]
+note = "Text transformation utility"

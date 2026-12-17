@@ -1,0 +1,11 @@
+id = "webkitgtk"
+name = "webkitgtk"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["webkitgtk"]
+
+[defaults]
+note = "GTK widget/library exposing the WebKit rendering engine"

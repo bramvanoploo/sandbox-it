@@ -1,0 +1,11 @@
+id = "org-nicotine-plus-nicotine"
+name = "Nicotine+"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.nicotine_plus.Nicotine"]
+
+[defaults]
+note = "Soulseek P2P client; uses its own peer protocol plus inbound file transfers"

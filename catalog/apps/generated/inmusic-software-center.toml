@@ -1,0 +1,8 @@
+id = "inmusic-software-center"
+name = "inmusic-software-center"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["inmusic-software-center"]

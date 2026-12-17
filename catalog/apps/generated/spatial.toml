@@ -1,0 +1,8 @@
+id = "spatial"
+name = "spatial"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["spatial"]

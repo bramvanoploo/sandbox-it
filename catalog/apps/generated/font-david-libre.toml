@@ -1,0 +1,11 @@
+id = "font-david-libre"
+name = "font-david-libre"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-david-libre"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable."

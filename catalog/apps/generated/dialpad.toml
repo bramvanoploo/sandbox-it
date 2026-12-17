@@ -1,0 +1,11 @@
+id = "dialpad"
+name = "dialpad"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dialpad"]
+
+[defaults]
+extra_allowed_domains = ["dialpad.com"]

@@ -1,0 +1,12 @@
+id = "trailer"
+name = "trailer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["trailer"]
+
+[defaults]
+extra_allowed_domains = ["github.com", "api.github.com"]
+note = "GitHub PR/issue tracker GUI"

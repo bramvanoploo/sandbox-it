@@ -1,0 +1,8 @@
+id = "io-github-qalculate-qalculate-qt"
+name = "Qalculate! (Qt UI)"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.Qalculate.qalculate-qt"]

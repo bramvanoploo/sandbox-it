@@ -1,0 +1,11 @@
+id = "com-vinszent-gnometwitch"
+name = "GnomeTwitch"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.vinszent.GnomeTwitch"]
+
+[defaults]
+extra_allowed_domains = ["twitch.tv", "*.jtvncs.com"]

@@ -1,0 +1,8 @@
+id = "wordcraft-cli"
+name = "wordcraft-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wordcraft-cli"]

@@ -1,0 +1,11 @@
+id = "cafe-avery-delfin"
+name = "Delfin"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["cafe.avery.Delfin"]
+
+[defaults]
+note = "Jellyfin media streaming client."

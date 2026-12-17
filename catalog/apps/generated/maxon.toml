@@ -1,0 +1,11 @@
+id = "maxon"
+name = "maxon"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["maxon"]
+
+[defaults]
+note = "Maxon app installer/launcher; requires Maxon account and license"

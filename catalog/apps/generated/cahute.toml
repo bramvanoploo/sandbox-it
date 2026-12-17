@@ -1,0 +1,11 @@
+id = "cahute"
+name = "cahute"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cahute"]
+
+[defaults]
+note = "Casio calculator utilities/library"

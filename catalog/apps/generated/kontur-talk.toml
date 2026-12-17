@@ -1,0 +1,8 @@
+id = "kontur-talk"
+name = "kontur-talk"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["kontur-talk"]

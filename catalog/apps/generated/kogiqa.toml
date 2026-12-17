@@ -1,0 +1,11 @@
+id = "kogiqa"
+name = "kogiqa"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["kogiqa"]
+
+[defaults]
+note = "Drives UI automation from natural-language prompts"

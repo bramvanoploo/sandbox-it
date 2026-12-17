@@ -1,0 +1,11 @@
+id = "zrepl"
+name = "zrepl"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zrepl"]
+
+[defaults]
+note = "Runs as a long-lived replication daemon; needs ZFS access."

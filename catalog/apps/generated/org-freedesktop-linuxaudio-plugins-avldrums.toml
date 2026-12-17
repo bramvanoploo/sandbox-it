@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-plugins-avldrums"
+name = "AVLDrums.lv2"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.AVLDrums"]
+
+[defaults]
+note = "LV2 drumkit plugin; loaded by an LV2 host"

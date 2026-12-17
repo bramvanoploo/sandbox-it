@@ -1,0 +1,11 @@
+id = "font-aporetic"
+name = "font-aporetic"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-aporetic"]
+
+[defaults]
+note = "Monospace font variant; installs font files only."

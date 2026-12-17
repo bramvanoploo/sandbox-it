@@ -1,0 +1,11 @@
+id = "cpp-gsl"
+name = "cpp-gsl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cpp-gsl"]
+
+[defaults]
+note = "Header-only library; no executable"

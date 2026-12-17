@@ -1,0 +1,12 @@
+id = "nb"
+name = "nb"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nb"]
+
+[defaults]
+extra_allow_write = ["~/nb"]
+note = "Stores notes in a local notes directory."

@@ -1,0 +1,8 @@
+id = "bluos-controller"
+name = "bluos-controller"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bluos-controller"]

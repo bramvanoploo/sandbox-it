@@ -1,0 +1,11 @@
+id = "cliproxyapi"
+name = "cliproxyapi"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cliproxyapi"]
+
+[defaults]
+note = "Long-running API proxy server wrapping AI CLIs"

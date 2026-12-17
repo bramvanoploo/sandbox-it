@@ -1,0 +1,11 @@
+id = "cffi"
+name = "cffi"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cffi"]
+
+[defaults]
+note = "Python C FFI library, no interactive UI"

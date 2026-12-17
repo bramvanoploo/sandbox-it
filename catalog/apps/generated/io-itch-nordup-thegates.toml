@@ -1,0 +1,11 @@
+id = "io-itch-nordup-thegates"
+name = "TheGates"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.itch.nordup.TheGates"]
+
+[defaults]
+note = "Godot-based 3D internet browser."

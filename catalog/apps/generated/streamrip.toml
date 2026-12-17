@@ -1,0 +1,11 @@
+id = "streamrip"
+name = "streamrip"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["streamrip"]
+
+[defaults]
+note = "Downloads music from Qobuz/Tidal/SoundCloud/Deezer"

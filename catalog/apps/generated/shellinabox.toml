@@ -1,0 +1,12 @@
+id = "shellinabox"
+name = "shellinabox"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["shellinabox"]
+
+[defaults]
+extra_allowed_domains = ["localhost"]
+note = "Daemon serving a web terminal on a local port."

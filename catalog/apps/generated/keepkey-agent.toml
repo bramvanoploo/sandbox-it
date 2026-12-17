@@ -1,0 +1,11 @@
+id = "keepkey-agent"
+name = "keepkey-agent"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["keepkey-agent"]
+
+[defaults]
+note = "Long-running SSH/GPG agent daemon"

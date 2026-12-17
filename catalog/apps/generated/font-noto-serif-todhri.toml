@@ -1,0 +1,11 @@
+id = "font-noto-serif-todhri"
+name = "font-noto-serif-todhri"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-serif-todhri"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable"

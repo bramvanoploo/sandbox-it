@@ -1,0 +1,11 @@
+id = "pass-otp"
+name = "pass-otp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pass-otp"]
+
+[defaults]
+extra_allow_write = ["~/.password-store"]

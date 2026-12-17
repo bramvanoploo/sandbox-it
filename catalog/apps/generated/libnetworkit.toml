@@ -1,0 +1,11 @@
+id = "libnetworkit"
+name = "libnetworkit"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libnetworkit"]
+
+[defaults]
+note = "Large-scale network analysis toolkit library"

@@ -1,0 +1,11 @@
+id = "io-github-guillaumechereau-goxel"
+name = "Goxel"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.guillaumechereau.Goxel"]
+
+[defaults]
+note = "3D voxel modeling editor"

@@ -1,0 +1,11 @@
+id = "viennacl"
+name = "viennacl"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["viennacl"]
+
+[defaults]
+note = "Header-only C++ library; no standalone executable"

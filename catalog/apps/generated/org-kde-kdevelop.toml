@@ -1,0 +1,13 @@
+id = "org-kde-kdevelop"
+name = "KDevelop"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.kdevelop"]
+
+[defaults]
+working_dir = "/app"
+extra_allow_write = ["~/.local/share/KDevelop", "~/.config/kdevelop"]
+note = "IDE; needs write access to project dirs"

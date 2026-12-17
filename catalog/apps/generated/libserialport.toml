@@ -1,0 +1,11 @@
+id = "libserialport"
+name = "libserialport"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libserialport"]
+
+[defaults]
+note = "Serial port C library; no GUI, build/link only."

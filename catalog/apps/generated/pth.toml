@@ -1,0 +1,11 @@
+id = "pth"
+name = "pth"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pth"]
+
+[defaults]
+note = "Portable threads library; no user-facing binary"

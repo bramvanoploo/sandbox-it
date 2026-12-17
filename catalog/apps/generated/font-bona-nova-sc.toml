@@ -1,0 +1,8 @@
+id = "font-bona-nova-sc"
+name = "font-bona-nova-sc"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-bona-nova-sc"]

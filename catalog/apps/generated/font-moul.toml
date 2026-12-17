@@ -1,0 +1,11 @@
+id = "font-moul"
+name = "font-moul"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-moul"]
+
+[defaults]
+note = "Font cask: installs typeface files only, no executable."

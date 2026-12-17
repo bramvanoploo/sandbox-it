@@ -1,0 +1,11 @@
+id = "xtl"
+name = "xtl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xtl"]
+
+[defaults]
+note = "C++ header-only template library; no runnable binary"

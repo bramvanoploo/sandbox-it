@@ -1,0 +1,8 @@
+id = "agg"
+name = "agg"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["agg"]

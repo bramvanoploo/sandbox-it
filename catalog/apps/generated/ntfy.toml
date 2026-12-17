@@ -1,0 +1,12 @@
+id = "ntfy"
+name = "ntfy"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ntfy"]
+
+[defaults]
+extra_allowed_domains = ["ntfy.sh"]
+note = "Publisher CLI sends push notifications over HTTP"

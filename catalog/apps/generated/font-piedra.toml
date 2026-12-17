@@ -1,0 +1,11 @@
+id = "font-piedra"
+name = "font-piedra"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-piedra"]
+
+[defaults]
+note = "Font files installed to system font directory"

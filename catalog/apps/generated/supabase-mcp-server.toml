@@ -1,0 +1,11 @@
+id = "supabase-mcp-server"
+name = "supabase-mcp-server"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["supabase-mcp-server"]
+
+[defaults]
+note = "MCP server exposing Supabase tools to agents"

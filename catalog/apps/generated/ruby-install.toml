@@ -1,0 +1,12 @@
+id = "ruby-install"
+name = "ruby-install"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ruby-install"]
+
+[defaults]
+extra_allow_write = ["~/.rubies"]
+note = "installs Ruby implementations into ~/.rubies"

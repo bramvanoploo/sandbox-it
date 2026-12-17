@@ -1,0 +1,11 @@
+id = "gtk-gnutella"
+name = "gtk-gnutella"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gtk-gnutella"]
+
+[defaults]
+note = "P2P file sharing client; needs network + write access to shared/download dirs"

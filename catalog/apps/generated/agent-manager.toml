@@ -1,0 +1,11 @@
+id = "agent-manager"
+name = "agent-manager"
+category = "ai-agent"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["agent-manager"]
+
+[defaults]
+note = "Runs coding agents inside tmux sessions"

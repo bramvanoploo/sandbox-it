@@ -1,0 +1,11 @@
+id = "llamastash"
+name = "llamastash"
+category = "ai-agent"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["llamastash"]
+
+[defaults]
+note = "Terminal LLM orchestrator/proxy; local model backend"

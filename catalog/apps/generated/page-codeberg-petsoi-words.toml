@@ -1,0 +1,8 @@
+id = "page-codeberg-petsoi-words"
+name = "Words!"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.petsoi.words"]

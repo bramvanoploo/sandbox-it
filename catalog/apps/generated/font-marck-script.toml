@@ -1,0 +1,11 @@
+id = "font-marck-script"
+name = "font-marck-script"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-marck-script"]
+
+[defaults]
+note = "Script font files installed to system font directory"

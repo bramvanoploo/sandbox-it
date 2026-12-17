@@ -1,0 +1,11 @@
+id = "vc-dion-dion"
+name = "Dion"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["vc.dion.Dion"]
+
+[defaults]
+note = "Team chat and collaboration client"

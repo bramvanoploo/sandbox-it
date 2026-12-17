@@ -1,0 +1,8 @@
+id = "org-deidentifier-arx"
+name = "ARX"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.deidentifier.arx"]

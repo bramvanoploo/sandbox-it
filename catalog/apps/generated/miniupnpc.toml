@@ -1,0 +1,11 @@
+id = "miniupnpc"
+name = "miniupnpc"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["miniupnpc"]
+
+[defaults]
+note = "Includes upnpd daemon; needs network/UPnP access."

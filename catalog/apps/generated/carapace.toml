@@ -1,0 +1,11 @@
+id = "carapace"
+name = "carapace"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["carapace"]
+
+[defaults]
+note = "Shell completion framework; hooks into user shell"

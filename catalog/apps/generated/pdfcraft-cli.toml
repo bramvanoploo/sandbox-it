@@ -1,0 +1,11 @@
+id = "pdfcraft-cli"
+name = "pdfcraft-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pdfcraft-cli"]
+
+[defaults]
+note = "Headless CLI; also exposes MCP server mode"

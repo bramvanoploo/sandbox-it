@@ -1,0 +1,11 @@
+id = "awscli-local"
+name = "awscli-local"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["awscli-local"]
+
+[defaults]
+note = "Wrapper for aws CLI against LocalStack"

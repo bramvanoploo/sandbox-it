@@ -1,0 +1,8 @@
+id = "org-vergecurrency-verge-qt"
+name = "VergeCurrency"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.vergecurrency.verge-qt"]

@@ -1,0 +1,11 @@
+id = "iowow"
+name = "iowow"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["iowow"]
+
+[defaults]
+note = "C library plus embedded key/value storage engine."

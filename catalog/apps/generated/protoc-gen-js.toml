@@ -1,0 +1,11 @@
+id = "protoc-gen-js"
+name = "protoc-gen-js"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["protoc-gen-js"]
+
+[defaults]
+note = "protoc plugin; invoked by protoc, not standalone"

@@ -1,0 +1,12 @@
+id = "awslogs"
+name = "awslogs"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["awslogs"]
+
+[defaults]
+extra_allowed_domains = ["*.logs.amazonaws.com"]
+note = "Reads CloudWatch log streams."

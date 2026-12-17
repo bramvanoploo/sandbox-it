@@ -1,0 +1,11 @@
+id = "orbstack"
+name = "orbstack"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["orbstack"]
+
+[defaults]
+note = "Runs container/VM daemon in background"

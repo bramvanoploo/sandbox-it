@@ -1,0 +1,11 @@
+id = "org-kde-ksnakeduel"
+name = "KSnakeDuel"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.ksnakeduel"]
+
+[defaults]
+note = "game"

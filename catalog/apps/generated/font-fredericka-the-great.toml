@@ -1,0 +1,12 @@
+id = "font-fredericka-the-great"
+name = "font-fredericka-the-great"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-fredericka-the-great"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Display typeface installed to user font directory"

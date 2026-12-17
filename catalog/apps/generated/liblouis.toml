@@ -1,0 +1,11 @@
+id = "liblouis"
+name = "liblouis"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["liblouis"]
+
+[defaults]
+note = "Braille translation library with CLI front-ends."

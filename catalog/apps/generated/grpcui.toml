@@ -1,0 +1,11 @@
+id = "grpcui"
+name = "grpcui"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["grpcui"]
+
+[defaults]
+note = "Launches a local web UI; serves on localhost"

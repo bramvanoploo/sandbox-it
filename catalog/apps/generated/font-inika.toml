@@ -1,0 +1,12 @@
+id = "font-inika"
+name = "font-inika"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-inika"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs font files into ~/Library/Fonts."

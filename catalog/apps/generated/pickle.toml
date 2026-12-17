@@ -1,0 +1,11 @@
+id = "pickle"
+name = "pickle"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pickle"]
+
+[defaults]
+note = "PHP extension installer"

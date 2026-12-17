@@ -1,0 +1,8 @@
+id = "block-buzz"
+name = "block-buzz"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["block-buzz"]

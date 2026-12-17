@@ -1,0 +1,11 @@
+id = "gnupg-pkcs11-scd"
+name = "gnupg-pkcs11-scd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gnupg-pkcs11-scd"]
+
+[defaults]
+note = "Runs as a scdaemon-style helper for PKCS#11 tokens."

@@ -1,0 +1,11 @@
+id = "notion-mcp-server"
+name = "notion-mcp-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["notion-mcp-server"]
+
+[defaults]
+note = "MCP server; needs NOTION_TOKEN env var"

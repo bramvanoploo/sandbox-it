@@ -1,0 +1,8 @@
+id = "libecpint"
+name = "libecpint"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libecpint"]

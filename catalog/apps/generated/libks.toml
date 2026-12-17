@@ -1,0 +1,11 @@
+id = "libks"
+name = "libks"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libks"]
+
+[defaults]
+note = "Support library for SignalWire C products; no standalone UI."

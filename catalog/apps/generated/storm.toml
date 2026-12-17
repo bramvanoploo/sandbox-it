@@ -1,0 +1,11 @@
+id = "storm"
+name = "storm"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["storm"]
+
+[defaults]
+note = "Runs nimbus/supervisor/worker daemons for stream processing."

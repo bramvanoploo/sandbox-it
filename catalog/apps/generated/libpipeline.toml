@@ -1,0 +1,11 @@
+id = "libpipeline"
+name = "libpipeline"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libpipeline"]
+
+[defaults]
+note = "Shared C library for subprocess pipelines"

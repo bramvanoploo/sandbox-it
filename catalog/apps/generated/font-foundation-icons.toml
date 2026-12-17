@@ -1,0 +1,12 @@
+id = "font-foundation-icons"
+name = "font-foundation-icons"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-foundation-icons"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Webfont/icon font installed to user font directory"

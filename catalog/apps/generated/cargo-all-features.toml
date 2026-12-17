@@ -1,0 +1,8 @@
+id = "cargo-all-features"
+name = "cargo-all-features"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cargo-all-features"]

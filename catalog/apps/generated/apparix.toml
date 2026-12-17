@@ -1,0 +1,11 @@
+id = "apparix"
+name = "apparix"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["apparix"]
+
+[defaults]
+note = "Directory bookmark navigation"

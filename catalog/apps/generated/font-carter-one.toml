@@ -1,0 +1,8 @@
+id = "font-carter-one"
+name = "font-carter-one"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-carter-one"]

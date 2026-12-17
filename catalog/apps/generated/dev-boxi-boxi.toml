@@ -1,0 +1,8 @@
+id = "dev-boxi-boxi"
+name = "Boxi"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.boxi.Boxi"]

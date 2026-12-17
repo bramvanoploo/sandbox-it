@@ -1,0 +1,11 @@
+id = "aoeui"
+name = "aoeui"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["aoeui"]
+
+[defaults]
+note = "Terminal text editor; no GUI"

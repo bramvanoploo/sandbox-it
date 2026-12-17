@@ -1,0 +1,8 @@
+id = "openshot-video-editor"
+name = "openshot-video-editor"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["openshot-video-editor"]

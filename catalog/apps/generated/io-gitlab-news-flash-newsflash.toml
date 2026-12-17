@@ -1,0 +1,8 @@
+id = "io-gitlab-news-flash-newsflash"
+name = "Newsflash"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gitlab.news_flash.NewsFlash"]

@@ -1,0 +1,12 @@
+id = "gama"
+name = "gama"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["gama"]
+
+[defaults]
+extra_allowed_domains = ["github.com", "api.github.com"]
+note = "Terminal UI for GitHub Actions"

@@ -1,0 +1,12 @@
+id = "font-cormorant-garamond"
+name = "font-cormorant-garamond"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-cormorant-garamond"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font files only; no executable"

@@ -1,0 +1,8 @@
+id = "nl-emphisia-icon"
+name = "Iconic"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["nl.emphisia.icon"]

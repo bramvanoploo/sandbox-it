@@ -1,0 +1,8 @@
+id = "fr-nytuo-cosmiccomics"
+name = "Cosmic Comics"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["fr.nytuo.cosmiccomics"]

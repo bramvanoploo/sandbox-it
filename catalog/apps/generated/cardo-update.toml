@@ -1,0 +1,11 @@
+id = "cardo-update"
+name = "cardo-update"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cardo-update"]
+
+[defaults]
+note = "Firmware/update helper for motorcycle intercoms"

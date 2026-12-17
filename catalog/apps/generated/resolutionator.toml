@@ -1,0 +1,8 @@
+id = "resolutionator"
+name = "resolutionator"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["resolutionator"]

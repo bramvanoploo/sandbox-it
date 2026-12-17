@@ -1,0 +1,11 @@
+id = "libomemo-c"
+name = "libomemo-c"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libomemo-c"]
+
+[defaults]
+note = "C crypto library, no executable entrypoint"

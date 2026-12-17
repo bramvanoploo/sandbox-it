@@ -1,0 +1,11 @@
+id = "font-gupter"
+name = "font-gupter"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-gupter"]
+
+[defaults]
+note = "Font cask: installs typeface files only, no executable."

@@ -1,0 +1,8 @@
+id = "astyle"
+name = "astyle"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["astyle"]

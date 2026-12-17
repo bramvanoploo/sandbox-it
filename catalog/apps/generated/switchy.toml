@@ -1,0 +1,8 @@
+id = "switchy"
+name = "switchy"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["switchy"]

@@ -1,0 +1,8 @@
+id = "rizin"
+name = "rizin"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rizin"]

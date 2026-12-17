@@ -1,0 +1,11 @@
+id = "quadcastrgb"
+name = "quadcastrgb"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["quadcastrgb"]
+
+[defaults]
+note = "Command-line utility for HyperX QuadCast S/DuoCast RGB lighting."

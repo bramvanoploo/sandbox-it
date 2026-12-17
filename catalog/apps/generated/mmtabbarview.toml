@@ -1,0 +1,11 @@
+id = "mmtabbarview"
+name = "mmtabbarview"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mmtabbarview"]
+
+[defaults]
+note = "Cocoa view library, not a standalone app"

@@ -1,0 +1,11 @@
+id = "font-gandhi-sans"
+name = "font-gandhi-sans"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-gandhi-sans"]
+
+[defaults]
+note = "Font cask; installs typeface files only, no executable."

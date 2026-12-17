@@ -1,0 +1,11 @@
+id = "com-gooseberrydevelopment-pinepods"
+name = "Pinepods"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.gooseberrydevelopment.pinepods"]
+
+[defaults]
+note = "Self-hosted podcast management server with GUI client"

@@ -1,0 +1,11 @@
+id = "libnetfilter-conntrack"
+name = "libnetfilter_conntrack"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libnetfilter_conntrack"]
+
+[defaults]
+note = "Conntrack state table API library"

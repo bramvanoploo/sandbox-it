@@ -1,0 +1,11 @@
+id = "mini-vmac"
+name = "mini-vmac"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mini-vmac"]
+
+[defaults]
+note = "Emulator for classic Macintosh software; needs disk image write access."

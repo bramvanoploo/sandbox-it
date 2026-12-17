@@ -1,0 +1,11 @@
+id = "tabiew"
+name = "tabiew"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["tabiew"]
+
+[defaults]
+note = "TUI viewer/query tool for tabular files"

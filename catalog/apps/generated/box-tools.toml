@@ -1,0 +1,11 @@
+id = "box-tools"
+name = "box-tools"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["box-tools"]
+
+[defaults]
+note = "Browser extension for editing files in Box"

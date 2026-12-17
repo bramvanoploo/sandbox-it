@@ -1,0 +1,11 @@
+id = "dev-storyapps-starc"
+name = "Story Architect (STARC)"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dev.storyapps.starc"]
+
+[defaults]
+note = "Writing/story authoring app"

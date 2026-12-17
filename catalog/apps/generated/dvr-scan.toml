@@ -1,0 +1,8 @@
+id = "dvr-scan"
+name = "dvr-scan"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dvr-scan"]

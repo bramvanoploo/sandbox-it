@@ -1,0 +1,11 @@
+id = "arcbox"
+name = "arcbox"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["arcbox"]
+
+[defaults]
+note = "Container/VM and agent sandbox runtime"

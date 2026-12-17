@@ -1,0 +1,8 @@
+id = "jnv"
+name = "jnv"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["jnv"]

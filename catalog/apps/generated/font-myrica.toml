@@ -1,0 +1,11 @@
+id = "font-myrica"
+name = "font-myrica"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-myrica"]
+
+[defaults]
+note = "Monospaced font package; no executable"

@@ -1,0 +1,11 @@
+id = "libxkbcommon"
+name = "libxkbcommon"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxkbcommon"]
+
+[defaults]
+note = "Keyboard handling library; no standalone executable"

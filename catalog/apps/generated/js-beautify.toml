@@ -1,0 +1,11 @@
+id = "js-beautify"
+name = "js-beautify"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["js-beautify"]
+
+[defaults]
+note = "Formats JS/CSS/HTML; also usable as a library"

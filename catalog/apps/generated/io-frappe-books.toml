@@ -1,0 +1,8 @@
+id = "io-frappe-books"
+name = "Frappe Books"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.frappe.books"]

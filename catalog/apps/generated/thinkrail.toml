@@ -1,0 +1,8 @@
+id = "thinkrail"
+name = "thinkrail"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["thinkrail"]

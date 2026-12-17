@@ -1,0 +1,11 @@
+id = "libdivecomputer"
+name = "libdivecomputer"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libdivecomputer"]
+
+[defaults]
+note = "Library plus dive-computer CLI tools"

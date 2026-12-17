@@ -1,0 +1,8 @@
+id = "bitwise"
+name = "bitwise"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["bitwise"]

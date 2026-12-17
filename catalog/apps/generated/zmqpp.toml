@@ -1,0 +1,11 @@
+id = "zmqpp"
+name = "zmqpp"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zmqpp"]
+
+[defaults]
+note = "C++ header library for zeromq, no runnable binary"

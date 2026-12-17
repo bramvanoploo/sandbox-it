@@ -1,0 +1,11 @@
+id = "obs-beta"
+name = "obs@beta"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["obs@beta"]
+
+[defaults]
+note = "Beta build of OBS Studio"

@@ -1,0 +1,11 @@
+id = "land-arcana-tarotcanvas"
+name = "Tarot Canvas"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["land.arcana.TarotCanvas"]
+
+[defaults]
+note = "Tarot deck browsing/arranging tool"

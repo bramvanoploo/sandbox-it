@@ -1,0 +1,8 @@
+id = "cdlabelgen"
+name = "cdlabelgen"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cdlabelgen"]

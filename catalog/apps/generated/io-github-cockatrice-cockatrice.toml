@@ -1,0 +1,11 @@
+id = "io-github-cockatrice-cockatrice"
+name = "Cockatrice"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.Cockatrice.cockatrice"]
+
+[defaults]
+note = "Networked card game client; needs server access"

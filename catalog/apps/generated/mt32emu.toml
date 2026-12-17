@@ -1,0 +1,8 @@
+id = "mt32emu"
+name = "mt32emu"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mt32emu"]

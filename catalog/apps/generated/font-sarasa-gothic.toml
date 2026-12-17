@@ -1,0 +1,11 @@
+id = "font-sarasa-gothic"
+name = "font-sarasa-gothic"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-sarasa-gothic"]
+
+[defaults]
+note = "Font cask: CJK and coding typeface files"

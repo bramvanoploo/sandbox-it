@@ -1,0 +1,8 @@
+id = "com-revolutionarygamesstudio-thrivelauncher"
+name = "Thrive"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.revolutionarygamesstudio.ThriveLauncher"]

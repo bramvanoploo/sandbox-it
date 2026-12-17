@@ -1,0 +1,8 @@
+id = "duo-desktop"
+name = "duo-desktop"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["duo-desktop"]

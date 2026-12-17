@@ -1,0 +1,11 @@
+id = "ant-contrib"
+name = "ant-contrib"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ant-contrib"]
+
+[defaults]
+note = "Library of Ant tasks, not a standalone executable"

@@ -1,0 +1,11 @@
+id = "gflags"
+name = "gflags"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gflags"]
+
+[defaults]
+note = "C++ command-line flags library"

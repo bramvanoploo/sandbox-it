@@ -1,0 +1,12 @@
+id = "cn-lceda-lcedapro"
+name = "LCEDA Pro"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["cn.lceda.LCEDAPro"]
+
+[defaults]
+extra_allowed_domains = ["lceda.cn", "lceda.com"]
+note = "Online PCB design tool; needs network access"

@@ -1,0 +1,8 @@
+id = "mendeley-reference-manager"
+name = "mendeley-reference-manager"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mendeley-reference-manager"]

@@ -1,0 +1,11 @@
+id = "percol"
+name = "percol"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["percol"]
+
+[defaults]
+note = "Interactive grep-style selector in the terminal"

@@ -1,0 +1,11 @@
+id = "exult"
+name = "exult"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["exult"]
+
+[defaults]
+note = "Ultima VII recreation game; needs audio/display"

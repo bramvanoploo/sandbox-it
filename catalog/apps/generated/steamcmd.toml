@@ -1,0 +1,11 @@
+id = "steamcmd"
+name = "steamcmd"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["steamcmd"]
+
+[defaults]
+note = "Downloads/updates game files; needs write access to its SteamCMD install dir."

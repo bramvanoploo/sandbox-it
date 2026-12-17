@@ -1,0 +1,11 @@
+id = "org-kde-isoimagewriter"
+name = "ISO Image Writer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.isoimagewriter"]
+
+[defaults]
+note = "Writes ISO images to USB media"

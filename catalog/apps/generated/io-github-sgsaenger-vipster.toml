@@ -1,0 +1,11 @@
+id = "io-github-sgsaenger-vipster"
+name = "Vipster"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.sgsaenger.vipster"]
+
+[defaults]
+note = "Molecular structure file viewer/editor."

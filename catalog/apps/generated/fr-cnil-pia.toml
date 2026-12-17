@@ -1,0 +1,11 @@
+id = "fr-cnil-pia"
+name = "PIA"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["fr.cnil.PIA"]
+
+[defaults]
+note = "GDPR impact assessment form tool"

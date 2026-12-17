@@ -1,0 +1,11 @@
+id = "com-albiononline-albiononline"
+name = "Albion Online"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.albiononline.AlbionOnline"]
+
+[defaults]
+note = "Online MMORPG client; needs network access"

@@ -1,0 +1,11 @@
+id = "libshumate"
+name = "libshumate"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["libshumate"]
+
+[defaults]
+note = "GTK map widget toolkit library."

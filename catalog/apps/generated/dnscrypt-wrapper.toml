@@ -1,0 +1,8 @@
+id = "dnscrypt-wrapper"
+name = "dnscrypt-wrapper"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dnscrypt-wrapper"]

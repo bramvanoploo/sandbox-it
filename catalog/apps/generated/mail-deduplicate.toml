@@ -1,0 +1,8 @@
+id = "mail-deduplicate"
+name = "mail-deduplicate"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mail-deduplicate"]

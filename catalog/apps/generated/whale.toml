@@ -1,0 +1,11 @@
+id = "whale"
+name = "whale"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["whale"]
+
+[defaults]
+note = "Unofficial Trello client"

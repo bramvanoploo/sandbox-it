@@ -1,0 +1,11 @@
+id = "ch-tlaun-tl"
+name = "Legacy Launcher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ch.tlaun.TL"]
+
+[defaults]
+note = "Minecraft launcher; needs network and write access to game data dir."

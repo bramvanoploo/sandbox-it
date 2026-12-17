@@ -1,0 +1,8 @@
+id = "calcservice"
+name = "calcservice"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["calcservice"]

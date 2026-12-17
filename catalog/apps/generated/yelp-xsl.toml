@@ -1,0 +1,11 @@
+id = "yelp-xsl"
+name = "yelp-xsl"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["yelp-xsl"]
+
+[defaults]
+note = "XSL stylesheet collection used by yelp-tools"

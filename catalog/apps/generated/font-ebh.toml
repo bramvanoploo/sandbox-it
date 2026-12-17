@@ -1,0 +1,11 @@
+id = "font-ebh"
+name = "font-ebh"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-ebh"]
+
+[defaults]
+note = "Font cask; installs typeface files, no GUI"

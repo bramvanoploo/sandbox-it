@@ -1,0 +1,11 @@
+id = "pop"
+name = "pop"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pop"]
+
+[defaults]
+note = "Sends mail via SMTP; needs outbound network and credentials."

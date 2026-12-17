@@ -1,0 +1,11 @@
+id = "alipay-key-tool"
+name = "alipay-key-tool"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["alipay-key-tool"]
+
+[defaults]
+note = "Generates Alipay security key pairs"

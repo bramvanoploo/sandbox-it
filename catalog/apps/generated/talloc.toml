@@ -1,0 +1,11 @@
+id = "talloc"
+name = "talloc"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["talloc"]
+
+[defaults]
+note = "C library (hierarchical refcounted memory pool); no standalone executable"

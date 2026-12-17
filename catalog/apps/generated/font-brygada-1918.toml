@@ -1,0 +1,11 @@
+id = "font-brygada-1918"
+name = "font-brygada-1918"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-brygada-1918"]
+
+[defaults]
+note = "Font cask; typeface files only, no executable"

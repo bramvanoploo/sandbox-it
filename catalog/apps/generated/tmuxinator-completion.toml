@@ -1,0 +1,11 @@
+id = "tmuxinator-completion"
+name = "tmuxinator-completion"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tmuxinator-completion"]
+
+[defaults]
+note = "Shell completion snippets only; no standalone binary."

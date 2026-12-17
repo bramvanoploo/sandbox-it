@@ -1,0 +1,12 @@
+id = "font-grenze-gotisch"
+name = "font-grenze-gotisch"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-grenze-gotisch"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs typeface files for GUI apps."

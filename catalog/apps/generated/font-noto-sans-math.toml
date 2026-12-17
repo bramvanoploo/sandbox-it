@@ -1,0 +1,11 @@
+id = "font-noto-sans-math"
+name = "font-noto-sans-math"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-math"]
+
+[defaults]
+note = "Font cask; no executable, installed system-wide"

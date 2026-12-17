@@ -1,0 +1,12 @@
+id = "visual-studio-code"
+name = "visual-studio-code"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["visual-studio-code"]
+
+[defaults]
+extra_allow_write = ["~/.vscode", "~/Library/Application Support/Code"]
+note = "Also ships a `code` CLI launcher"

@@ -1,0 +1,11 @@
+id = "max-messages"
+name = "max-messages"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["max-messages"]
+
+[defaults]
+note = "Read-only archive/browser for Messages conversations"

@@ -1,0 +1,12 @@
+id = "font-texturina"
+name = "font-texturina"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-texturina"]
+
+[defaults]
+working_dir = "~/Library/Fonts"
+note = "Variable font installed to ~/Library/Fonts; no executable."

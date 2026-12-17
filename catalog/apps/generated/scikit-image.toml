@@ -1,0 +1,11 @@
+id = "scikit-image"
+name = "scikit-image"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["scikit-image"]
+
+[defaults]
+note = "Python image processing library"

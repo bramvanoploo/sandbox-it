@@ -1,0 +1,8 @@
+id = "org-cubocore-coreshot"
+name = "CoreShot"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.cubocore.CoreShot"]

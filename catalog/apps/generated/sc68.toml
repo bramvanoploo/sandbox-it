@@ -1,0 +1,11 @@
+id = "sc68"
+name = "sc68"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sc68"]
+
+[defaults]
+note = "Plays Atari ST/Amiga module formats."

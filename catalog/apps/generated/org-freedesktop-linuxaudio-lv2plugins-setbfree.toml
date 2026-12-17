@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-lv2plugins-setbfree"
+name = "setBfree"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Lv2Plugins.setBfree"]
+
+[defaults]
+note = "LV2 Hammond organ emulation plugin; loaded by a DAW host"

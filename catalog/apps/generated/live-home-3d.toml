@@ -1,0 +1,11 @@
+id = "live-home-3d"
+name = "live-home-3d"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["live-home-3d"]
+
+[defaults]
+note = "3D floorplan design and rendering"

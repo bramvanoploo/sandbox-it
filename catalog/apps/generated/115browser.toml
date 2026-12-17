@@ -1,0 +1,8 @@
+id = "115browser"
+name = "115browser"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["115browser"]

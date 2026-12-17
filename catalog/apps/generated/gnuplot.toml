@@ -1,0 +1,11 @@
+id = "gnuplot"
+name = "gnuplot"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gnuplot"]
+
+[defaults]
+note = "Interactive plotting; write output files to an allowed directory."

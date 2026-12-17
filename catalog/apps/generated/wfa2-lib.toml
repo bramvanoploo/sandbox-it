@@ -1,0 +1,11 @@
+id = "wfa2-lib"
+name = "wfa2-lib"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wfa2-lib"]
+
+[defaults]
+note = "Library package; no standalone executable"

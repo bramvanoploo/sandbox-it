@@ -1,0 +1,11 @@
+id = "io-github-kingorgg-luna"
+name = "Luna"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.kingorgg.Luna"]
+
+[defaults]
+note = "Period and pregnancy tracker"

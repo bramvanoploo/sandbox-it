@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-lv2plugins-sosynthlv2"
+name = "SoSynthLV2"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Lv2Plugins.SoSynthLV2"]
+
+[defaults]
+note = "LV2 plugin set; requires an LV2 host"

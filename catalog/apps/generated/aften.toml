@@ -1,0 +1,8 @@
+id = "aften"
+name = "aften"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aften"]

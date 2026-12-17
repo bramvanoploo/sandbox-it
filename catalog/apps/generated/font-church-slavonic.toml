@@ -1,0 +1,11 @@
+id = "font-church-slavonic"
+name = "font-church-slavonic"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-church-slavonic"]
+
+[defaults]
+note = "Font cask; OpenType font collection installed to system fonts"

@@ -1,0 +1,11 @@
+id = "font-pliant"
+name = "font-pliant"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-pliant"]
+
+[defaults]
+note = "Font files installed system-wide; no executable"

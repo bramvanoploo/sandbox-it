@@ -1,0 +1,11 @@
+id = "com-fafarunner-fafarunner"
+name = "FaFa Runner"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.fafarunner.FaFaRunner"]
+
+[defaults]
+note = "Game; no dedicated category available"

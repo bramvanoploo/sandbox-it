@@ -1,0 +1,8 @@
+id = "gcc-aarch64-embedded"
+name = "gcc-aarch64-embedded"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gcc-aarch64-embedded"]

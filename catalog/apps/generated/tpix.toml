@@ -1,0 +1,8 @@
+id = "tpix"
+name = "tpix"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["tpix"]

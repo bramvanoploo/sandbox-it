@@ -1,0 +1,11 @@
+id = "qlswift"
+name = "qlswift"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["qlswift"]
+
+[defaults]
+note = "Quick Look generator plugin for Swift source files"

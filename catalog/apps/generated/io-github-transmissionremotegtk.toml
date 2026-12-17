@@ -1,0 +1,11 @@
+id = "io-github-transmissionremotegtk"
+name = "Transmission Remote"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.TransmissionRemoteGtk"]
+
+[defaults]
+note = "Remote GUI for Transmission daemon; needs transmission-remote-cli and daemon host."

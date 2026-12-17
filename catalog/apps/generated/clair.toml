@@ -1,0 +1,11 @@
+id = "clair"
+name = "clair"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["clair"]
+
+[defaults]
+note = "Runs as a service exposing a REST API; needs write access to its vulnerability database directory."

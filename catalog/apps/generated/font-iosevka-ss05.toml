@@ -1,0 +1,11 @@
+id = "font-iosevka-ss05"
+name = "font-iosevka-ss05"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-iosevka-ss05"]
+
+[defaults]
+note = "Monospaced coding font (Fira Mono letterforms); no runtime needs."

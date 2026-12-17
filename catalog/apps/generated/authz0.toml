@@ -1,0 +1,8 @@
+id = "authz0"
+name = "authz0"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["authz0"]

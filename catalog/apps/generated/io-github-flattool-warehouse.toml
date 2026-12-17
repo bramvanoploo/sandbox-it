@@ -1,0 +1,8 @@
+id = "io-github-flattool-warehouse"
+name = "Warehouse"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.flattool.Warehouse"]

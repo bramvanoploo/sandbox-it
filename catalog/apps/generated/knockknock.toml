@@ -1,0 +1,11 @@
+id = "knockknock"
+name = "knockknock"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["knockknock"]
+
+[defaults]
+note = "Reads system persistence locations"

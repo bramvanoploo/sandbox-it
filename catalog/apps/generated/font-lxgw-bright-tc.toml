@@ -1,0 +1,11 @@
+id = "font-lxgw-bright-tc"
+name = "font-lxgw-bright-tc"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-lxgw-bright-tc"]
+
+[defaults]
+note = "Font cask: Ysabeau/LXGW WenKai hybrid, Traditional Chinese glyphs"

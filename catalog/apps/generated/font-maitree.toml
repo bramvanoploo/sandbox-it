@@ -1,0 +1,11 @@
+id = "font-maitree"
+name = "font-maitree"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-maitree"]
+
+[defaults]
+note = "Font files only; no executable."

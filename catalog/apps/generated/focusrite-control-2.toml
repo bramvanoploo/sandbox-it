@@ -1,0 +1,8 @@
+id = "focusrite-control-2"
+name = "focusrite-control-2"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["focusrite-control-2"]

@@ -1,0 +1,8 @@
+id = "notmuch-mutt"
+name = "notmuch-mutt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["notmuch-mutt"]

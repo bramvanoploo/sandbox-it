@@ -1,0 +1,8 @@
+id = "elemental"
+name = "elemental"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["elemental"]

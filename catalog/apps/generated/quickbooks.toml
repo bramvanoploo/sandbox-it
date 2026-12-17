@@ -1,0 +1,11 @@
+id = "quickbooks"
+name = "quickbooks"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["quickbooks"]
+
+[defaults]
+note = "Accounting software"

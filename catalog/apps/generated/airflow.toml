@@ -1,0 +1,8 @@
+id = "airflow"
+name = "airflow"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["airflow"]

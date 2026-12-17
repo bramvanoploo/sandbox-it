@@ -1,0 +1,11 @@
+id = "rider"
+name = "rider"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["rider"]
+
+[defaults]
+note = ".NET IDE; needs write access to project dirs and SDK caches"

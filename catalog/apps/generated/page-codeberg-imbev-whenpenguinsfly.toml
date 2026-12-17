@@ -1,0 +1,8 @@
+id = "page-codeberg-imbev-whenpenguinsfly"
+name = "When Penguins Fly"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["page.codeberg.imbev.WhenPenguinsFly"]

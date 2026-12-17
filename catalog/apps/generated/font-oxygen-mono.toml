@@ -1,0 +1,8 @@
+id = "font-oxygen-mono"
+name = "font-oxygen-mono"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-oxygen-mono"]

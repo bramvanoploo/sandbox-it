@@ -1,0 +1,11 @@
+id = "picsart-ai-playground"
+name = "picsart-ai-playground"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["picsart-ai-playground"]
+
+[defaults]
+note = "AI image/video/audio generation workspace"

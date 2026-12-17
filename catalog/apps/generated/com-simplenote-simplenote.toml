@@ -1,0 +1,12 @@
+id = "com-simplenote-simplenote"
+name = "Simplenote"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.simplenote.Simplenote"]
+
+[defaults]
+extra_allowed_domains = ["app.simplenote.com"]
+note = "Syncs notes over the network."

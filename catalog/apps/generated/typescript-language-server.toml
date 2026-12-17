@@ -1,0 +1,11 @@
+id = "typescript-language-server"
+name = "typescript-language-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["typescript-language-server"]
+
+[defaults]
+note = "LSP daemon started by editors over stdio."

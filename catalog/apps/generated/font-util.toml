@@ -1,0 +1,11 @@
+id = "font-util"
+name = "font-util"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-util"]
+
+[defaults]
+note = "Creates/installs X.Org font packages"

@@ -1,0 +1,11 @@
+id = "font-covered-by-your-grace"
+name = "font-covered-by-your-grace"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-covered-by-your-grace"]
+
+[defaults]
+note = "Font cask; no executable, installs typeface files"

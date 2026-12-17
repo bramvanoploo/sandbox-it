@@ -1,0 +1,11 @@
+id = "io-github-ethanscharlie-albumripper"
+name = "Album Ripper"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.Ethanscharlie.albumripper"]
+
+[defaults]
+extra_allowed_domains = ["music.youtube.com", "youtube.com"]

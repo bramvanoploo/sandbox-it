@@ -1,0 +1,11 @@
+id = "stackql"
+name = "stackql"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["stackql"]
+
+[defaults]
+note = "Queries cloud APIs over HTTPS"

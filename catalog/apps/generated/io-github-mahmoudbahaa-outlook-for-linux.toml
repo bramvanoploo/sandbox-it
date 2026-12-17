@@ -1,0 +1,11 @@
+id = "io-github-mahmoudbahaa-outlook-for-linux"
+name = "outlook_for_linux"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.mahmoudbahaa.outlook_for_linux"]
+
+[defaults]
+note = "Outlook mail client for Linux"

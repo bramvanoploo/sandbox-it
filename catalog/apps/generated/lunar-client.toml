@@ -1,0 +1,8 @@
+id = "lunar-client"
+name = "lunar-client"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["lunar-client"]

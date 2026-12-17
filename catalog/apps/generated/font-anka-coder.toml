@@ -1,0 +1,11 @@
+id = "font-anka-coder"
+name = "font-anka-coder"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-anka-coder"]
+
+[defaults]
+note = "Monospaced coding font cask; no executable UI"

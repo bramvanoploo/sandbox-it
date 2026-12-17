@@ -1,0 +1,11 @@
+id = "vitess"
+name = "vitess"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vitess"]
+
+[defaults]
+note = "Runs as MySQL-compatible server daemon"

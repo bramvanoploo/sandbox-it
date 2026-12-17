@@ -1,0 +1,8 @@
+id = "com-scoutshonour-digital"
+name = "Digital: A Love Story"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.scoutshonour.Digital"]

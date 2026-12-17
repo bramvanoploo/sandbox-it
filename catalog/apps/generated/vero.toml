@@ -1,0 +1,11 @@
+id = "vero"
+name = "vero"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vero"]
+
+[defaults]
+note = "Social feed client"

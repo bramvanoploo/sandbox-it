@@ -1,0 +1,11 @@
+id = "cyctl"
+name = "cyctl"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["cyctl"]
+
+[defaults]
+note = "Bubbletea TUI; needs kubeconfig access"

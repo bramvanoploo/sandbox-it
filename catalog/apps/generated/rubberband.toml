@@ -1,0 +1,11 @@
+id = "rubberband"
+name = "rubberband"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rubberband"]
+
+[defaults]
+note = "audio time-stretch/pitch-shift CLI"

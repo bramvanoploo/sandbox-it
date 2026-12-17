@@ -1,0 +1,8 @@
+id = "assinador-serpro"
+name = "assinador-serpro"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["assinador-serpro"]

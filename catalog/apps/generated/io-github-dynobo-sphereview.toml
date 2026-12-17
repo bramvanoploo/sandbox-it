@@ -1,0 +1,8 @@
+id = "io-github-dynobo-sphereview"
+name = "SphereView"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.dynobo.sphereview"]

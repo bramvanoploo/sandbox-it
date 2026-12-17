@@ -1,0 +1,8 @@
+id = "julia-app"
+name = "julia-app"
+category = "cli-tool"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["julia-app"]

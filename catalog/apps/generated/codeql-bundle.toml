@@ -1,0 +1,11 @@
+id = "codeql-bundle"
+name = "codeql-bundle"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["codeql-bundle"]
+
+[defaults]
+note = "Includes precompiled standard query packs; large download."

@@ -1,0 +1,11 @@
+id = "packetproxy"
+name = "packetproxy"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["packetproxy"]
+
+[defaults]
+note = "Runs a local Java proxy; needs loopback listen port."

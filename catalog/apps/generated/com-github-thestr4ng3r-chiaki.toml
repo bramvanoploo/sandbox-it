@@ -1,0 +1,11 @@
+id = "com-github-thestr4ng3r-chiaki"
+name = "Chiaki"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.thestr4ng3r.Chiaki"]
+
+[defaults]
+note = "PS4 remote play client; needs network access to console"

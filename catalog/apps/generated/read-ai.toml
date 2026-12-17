@@ -1,0 +1,11 @@
+id = "read-ai"
+name = "read-ai"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["read-ai"]
+
+[defaults]
+note = "Records, transcribes and summarizes meetings"

@@ -1,0 +1,8 @@
+id = "io-github-db-mobile-resonance"
+name = "Resonance"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.db_mobile.resonance"]

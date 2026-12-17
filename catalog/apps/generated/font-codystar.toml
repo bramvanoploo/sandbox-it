@@ -1,0 +1,11 @@
+id = "font-codystar"
+name = "font-codystar"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-codystar"]
+
+[defaults]
+note = "Font cask: installs font files only, no executable."

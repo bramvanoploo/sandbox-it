@@ -1,0 +1,8 @@
+id = "com-tic80-tic-80"
+name = "TIC-80"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.tic80.TIC_80"]

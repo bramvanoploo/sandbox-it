@@ -1,0 +1,12 @@
+id = "font-winky-rough"
+name = "font-winky-rough"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-winky-rough"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts", "/Library/Fonts"]
+note = "Variable font cask; installs typeface files only."

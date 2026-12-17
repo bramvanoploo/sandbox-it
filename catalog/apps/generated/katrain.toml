@@ -1,0 +1,8 @@
+id = "katrain"
+name = "katrain"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["katrain"]

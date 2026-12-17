@@ -1,0 +1,12 @@
+id = "mailcatcher"
+name = "mailcatcher"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mailcatcher"]
+
+[defaults]
+note = "SMTP daemon serving a local web inbox UI"
+extra_allow_write = ["/tmp"]

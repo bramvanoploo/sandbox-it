@@ -1,0 +1,11 @@
+id = "libtar"
+name = "libtar"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libtar"]
+
+[defaults]
+note = "C library for tar archives; no GUI"

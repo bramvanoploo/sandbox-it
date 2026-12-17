@@ -1,0 +1,8 @@
+id = "io-github-faugus-faugus-launcher"
+name = "Faugus"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.Faugus.faugus-launcher"]

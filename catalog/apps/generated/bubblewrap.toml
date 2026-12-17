@@ -1,0 +1,8 @@
+id = "bubblewrap"
+name = "bubblewrap"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bubblewrap"]

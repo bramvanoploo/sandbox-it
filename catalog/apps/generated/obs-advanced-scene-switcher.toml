@@ -1,0 +1,11 @@
+id = "obs-advanced-scene-switcher"
+name = "obs-advanced-scene-switcher"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["obs-advanced-scene-switcher"]
+
+[defaults]
+note = "OBS Studio plugin for automated scene switching"

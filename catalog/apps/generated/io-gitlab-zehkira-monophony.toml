@@ -1,0 +1,11 @@
+id = "io-gitlab-zehkira-monophony"
+name = "Monophony"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gitlab.zehkira.Monophony"]
+
+[defaults]
+note = "Music streaming player"

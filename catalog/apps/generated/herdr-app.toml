@@ -1,0 +1,8 @@
+id = "herdr-app"
+name = "herdr-app"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["herdr-app"]

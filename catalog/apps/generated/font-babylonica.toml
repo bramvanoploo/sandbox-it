@@ -1,0 +1,11 @@
+id = "font-babylonica"
+name = "font-babylonica"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-babylonica"]
+
+[defaults]
+note = "Font files only; no executable"

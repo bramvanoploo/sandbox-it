@@ -1,0 +1,11 @@
+id = "font-cooper-hewitt"
+name = "font-cooper-hewitt"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-cooper-hewitt"]
+
+[defaults]
+note = "Font-only cask; installs typeface files, no executable."

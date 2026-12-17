@@ -1,0 +1,11 @@
+id = "shortest"
+name = "shortest"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["shortest"]
+
+[defaults]
+note = "LLM-driven E2E test runner; needs model API credentials."

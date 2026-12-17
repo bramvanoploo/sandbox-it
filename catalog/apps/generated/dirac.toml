@@ -1,0 +1,11 @@
+id = "dirac"
+name = "dirac"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dirac"]
+
+[defaults]
+note = "Command-line video codec encoder/decoder."

@@ -1,0 +1,11 @@
+id = "com-js8call-js8call"
+name = "JS8Call"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.js8call.JS8Call"]
+
+[defaults]
+note = "Amateur radio weak-signal messaging; needs radio interface (audio/serial) access"

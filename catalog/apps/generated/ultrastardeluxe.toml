@@ -1,0 +1,11 @@
+id = "ultrastardeluxe"
+name = "ultrastardeluxe"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ultrastardeluxe"]
+
+[defaults]
+note = "Karaoke singing game; no dedicated game category"

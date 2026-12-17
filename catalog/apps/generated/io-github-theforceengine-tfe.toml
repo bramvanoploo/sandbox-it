@@ -1,0 +1,11 @@
+id = "io-github-theforceengine-tfe"
+name = "The Force Engine"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.theforceengine.tfe"]
+
+[defaults]
+note = "Game port; no dedicated category available"

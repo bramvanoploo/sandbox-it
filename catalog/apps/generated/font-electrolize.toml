@@ -1,0 +1,12 @@
+id = "font-electrolize"
+name = "font-electrolize"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-electrolize"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font-only cask; installs typeface files, no executable app."

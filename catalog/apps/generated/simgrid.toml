@@ -1,0 +1,11 @@
+id = "simgrid"
+name = "simgrid"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["simgrid"]
+
+[defaults]
+note = "Distributed-system simulation framework with CLI tools."

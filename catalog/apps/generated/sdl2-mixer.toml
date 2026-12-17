@@ -1,0 +1,11 @@
+id = "sdl2-mixer"
+name = "sdl2_mixer"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sdl2_mixer"]
+
+[defaults]
+note = "SDL2 audio mixer library"

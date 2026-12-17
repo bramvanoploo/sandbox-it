@@ -1,0 +1,11 @@
+id = "org-gnucash-gnucash"
+name = "GnuCash"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnucash.GnuCash"]
+
+[defaults]
+note = "Personal finance/accounting"

@@ -1,0 +1,11 @@
+id = "libgccjit"
+name = "libgccjit"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libgccjit"]
+
+[defaults]
+note = "JIT compilation library, no UI"

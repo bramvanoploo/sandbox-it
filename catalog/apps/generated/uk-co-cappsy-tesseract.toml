@@ -1,0 +1,8 @@
+id = "uk-co-cappsy-tesseract"
+name = "Tesseract"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["uk.co.cappsy.Tesseract"]

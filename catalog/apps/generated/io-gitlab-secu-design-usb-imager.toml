@@ -1,0 +1,8 @@
+id = "io-gitlab-secu-design-usb-imager"
+name = "USB Imager"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gitlab.secu_design.usb-imager"]

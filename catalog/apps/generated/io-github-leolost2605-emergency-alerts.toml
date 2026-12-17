@@ -1,0 +1,11 @@
+id = "io-github-leolost2605-emergency-alerts"
+name = "Emergency Alerts"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.leolost2605.emergency-alerts"]
+
+[defaults]
+note = "Displays emergency alert notifications"

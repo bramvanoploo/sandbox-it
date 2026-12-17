@@ -1,0 +1,8 @@
+id = "receipts-space"
+name = "receipts-space"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["receipts-space"]

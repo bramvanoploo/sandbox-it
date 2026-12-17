@@ -1,0 +1,8 @@
+id = "alex313031-thorium"
+name = "alex313031-thorium"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["alex313031-thorium"]

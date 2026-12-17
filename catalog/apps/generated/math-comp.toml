@@ -1,0 +1,11 @@
+id = "math-comp"
+name = "math-comp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["math-comp"]
+
+[defaults]
+note = "Coq proof library; used via coqtop."

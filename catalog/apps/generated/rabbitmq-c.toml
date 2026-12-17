@@ -1,0 +1,11 @@
+id = "rabbitmq-c"
+name = "rabbitmq-c"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rabbitmq-c"]
+
+[defaults]
+note = "C AMQP client library, no GUI"

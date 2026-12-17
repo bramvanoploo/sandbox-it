@@ -1,0 +1,11 @@
+id = "dz6"
+name = "dz6"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["dz6"]
+
+[defaults]
+note = "Vim-style hex editor in terminal"

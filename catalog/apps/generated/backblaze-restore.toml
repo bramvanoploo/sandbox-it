@@ -1,0 +1,11 @@
+id = "backblaze-restore"
+name = "backblaze-restore"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["backblaze-restore"]
+
+[defaults]
+note = "Restore client for Backblaze backups"

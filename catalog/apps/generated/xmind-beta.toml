@@ -1,0 +1,11 @@
+id = "xmind-beta"
+name = "xmind@beta"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["xmind@beta"]
+
+[defaults]
+note = "Beta build of XMind"

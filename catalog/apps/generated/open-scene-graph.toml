@@ -1,0 +1,11 @@
+id = "open-scene-graph"
+name = "open-scene-graph"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["open-scene-graph"]
+
+[defaults]
+note = "3D rendering toolkit library"

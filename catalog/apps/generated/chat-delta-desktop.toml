@@ -1,0 +1,11 @@
+id = "chat-delta-desktop"
+name = "Delta Chat"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["chat.delta.desktop"]
+
+[defaults]
+extra_allowed_domains = ["delta.chat", "delta.coop"]

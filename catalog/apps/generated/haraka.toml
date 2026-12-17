@@ -1,0 +1,11 @@
+id = "haraka"
+name = "haraka"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["haraka"]
+
+[defaults]
+note = "SMTP daemon; binds port 25, needs config dir"

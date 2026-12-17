@@ -1,0 +1,8 @@
+id = "io-github-weclaw1-scoretracker"
+name = "Score Tracker"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.weclaw1.ScoreTracker"]

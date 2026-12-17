@@ -1,0 +1,11 @@
+id = "toolreleases"
+name = "toolreleases"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["toolreleases"]
+
+[defaults]
+note = "Notifies on new Apple tool/beta releases"

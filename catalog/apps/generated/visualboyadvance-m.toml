@@ -1,0 +1,11 @@
+id = "visualboyadvance-m"
+name = "visualboyadvance-m"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["visualboyadvance-m"]
+
+[defaults]
+note = "GBA emulator; needs ROM files"

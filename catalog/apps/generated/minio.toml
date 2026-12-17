@@ -1,0 +1,11 @@
+id = "minio"
+name = "minio"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["minio"]
+
+[defaults]
+note = "S3-compatible object storage server; listens on 9000 by default"

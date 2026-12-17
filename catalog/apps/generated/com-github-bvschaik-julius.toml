@@ -1,0 +1,11 @@
+id = "com-github-bvschaik-julius"
+name = "Julius"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.bvschaik.julius"]
+
+[defaults]
+note = "Open-source Caesar III reimplementation (game)"

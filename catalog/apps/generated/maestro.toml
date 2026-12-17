@@ -1,0 +1,8 @@
+id = "maestro"
+name = "maestro"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["maestro"]

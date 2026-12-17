@@ -1,0 +1,11 @@
+id = "sofa-server"
+name = "sofa-server"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sofa-server"]
+
+[defaults]
+note = "Runs as a background remote-control agent"

@@ -1,0 +1,11 @@
+id = "font-alexandria"
+name = "font-alexandria"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-alexandria"]
+
+[defaults]
+note = "Font cask; Arabic/Latin typeface files only."

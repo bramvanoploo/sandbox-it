@@ -1,0 +1,11 @@
+id = "org-kde-minuet"
+name = "Minuet"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.minuet"]
+
+[defaults]
+note = "Music theory education and sight-singing trainer"

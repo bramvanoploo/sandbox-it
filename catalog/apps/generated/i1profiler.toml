@@ -1,0 +1,8 @@
+id = "i1profiler"
+name = "i1profiler"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["i1profiler"]

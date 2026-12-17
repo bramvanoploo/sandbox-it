@@ -1,0 +1,11 @@
+id = "font-srisakdi"
+name = "font-srisakdi"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-srisakdi"]
+
+[defaults]
+note = "Font cask; Thai/Latin typeface files only."

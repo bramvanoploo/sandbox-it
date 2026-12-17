@@ -1,0 +1,11 @@
+id = "log4c"
+name = "log4c"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["log4c"]
+
+[defaults]
+note = "C logging library; no standalone executable."

@@ -1,0 +1,11 @@
+id = "font-noto-sans-bengali-ui"
+name = "font-noto-sans-bengali-ui"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-bengali-ui"]
+
+[defaults]
+note = "UI-optimized font package; typeface files only"

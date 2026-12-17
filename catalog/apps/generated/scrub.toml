@@ -1,0 +1,11 @@
+id = "scrub"
+name = "scrub"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["scrub"]
+
+[defaults]
+note = "Destructive: overwrites data on target media"

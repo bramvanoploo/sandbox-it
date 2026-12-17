@@ -1,0 +1,8 @@
+id = "foxit-pdf-editor"
+name = "foxit-pdf-editor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["foxit-pdf-editor"]

@@ -1,0 +1,12 @@
+id = "cherrytree"
+name = "cherrytree"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["cherrytree"]
+
+[defaults]
+extra_allow_write = ["~/.config/cherrytree", "~/.local/share/cherrytree"]
+note = "Hierarchical note taking"

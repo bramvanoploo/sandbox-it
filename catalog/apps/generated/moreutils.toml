@@ -1,0 +1,11 @@
+id = "moreutils"
+name = "moreutils"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["moreutils"]
+
+[defaults]
+note = "Collection of small Unix command-line utilities"

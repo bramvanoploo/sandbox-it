@@ -1,0 +1,11 @@
+id = "retroactive"
+name = "retroactive"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["retroactive"]
+
+[defaults]
+note = "Runs Apple apps on incompatible OS versions"

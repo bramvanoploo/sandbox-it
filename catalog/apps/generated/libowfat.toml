@@ -1,0 +1,11 @@
+id = "libowfat"
+name = "libowfat"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libowfat"]
+
+[defaults]
+note = "Low-level C utility library (libdjb reimplementation)"

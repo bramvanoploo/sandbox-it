@@ -1,0 +1,11 @@
+id = "font-anek-odia"
+name = "font-anek-odia"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-anek-odia"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable UI"

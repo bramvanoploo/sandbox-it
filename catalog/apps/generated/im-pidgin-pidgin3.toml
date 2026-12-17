@@ -1,0 +1,11 @@
+id = "im-pidgin-pidgin3"
+name = "Pidgin3"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["im.pidgin.Pidgin3"]
+
+[defaults]
+note = "Multi-protocol chat client"

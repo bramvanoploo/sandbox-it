@@ -1,0 +1,8 @@
+id = "slicer-preview"
+name = "slicer@preview"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["slicer@preview"]

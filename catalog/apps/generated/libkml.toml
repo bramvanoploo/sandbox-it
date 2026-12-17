@@ -1,0 +1,11 @@
+id = "libkml"
+name = "libkml"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libkml"]
+
+[defaults]
+note = "KML parse/generate library; no executable."

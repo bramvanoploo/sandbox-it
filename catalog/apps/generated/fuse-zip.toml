@@ -1,0 +1,11 @@
+id = "fuse-zip"
+name = "fuse-zip"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fuse-zip"]
+
+[defaults]
+note = "FUSE mount helper; needs /dev/fuse access"

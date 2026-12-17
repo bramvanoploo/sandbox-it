@@ -1,0 +1,11 @@
+id = "io-github-cortex-command-community-cortex-command-community-project"
+name = "Cortex Command Community Project"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.cortex_command_community.Cortex-Command-Community-Project"]
+
+[defaults]
+note = "Game (2D shooter/RTS)"

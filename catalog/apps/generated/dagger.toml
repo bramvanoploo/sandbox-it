@@ -1,0 +1,8 @@
+id = "dagger"
+name = "dagger"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dagger"]

@@ -1,0 +1,8 @@
+id = "nef"
+name = "nef"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nef"]

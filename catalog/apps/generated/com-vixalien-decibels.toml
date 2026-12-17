@@ -1,0 +1,8 @@
+id = "com-vixalien-decibels"
+name = "decibels"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.vixalien.decibels"]

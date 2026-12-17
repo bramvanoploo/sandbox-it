@@ -1,0 +1,11 @@
+id = "ptpwebcam"
+name = "ptpwebcam"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ptpwebcam"]
+
+[defaults]
+note = "Requires a connected DSLR via USB/PTP."

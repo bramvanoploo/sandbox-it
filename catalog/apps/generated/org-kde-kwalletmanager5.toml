@@ -1,0 +1,11 @@
+id = "org-kde-kwalletmanager5"
+name = "KWalletManager"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.kwalletmanager5"]
+
+[defaults]
+note = "Manages KDE Wallet keyring"

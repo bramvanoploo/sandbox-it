@@ -1,0 +1,11 @@
+id = "trainerroad"
+name = "trainerroad"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["trainerroad"]
+
+[defaults]
+note = "Cycling training plans/workouts GUI app"

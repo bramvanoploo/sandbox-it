@@ -1,0 +1,8 @@
+id = "objc-codegenutils"
+name = "objc-codegenutils"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["objc-codegenutils"]

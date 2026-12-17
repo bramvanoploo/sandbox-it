@@ -1,0 +1,12 @@
+id = "pulseaudio"
+name = "pulseaudio"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pulseaudio"]
+
+[defaults]
+extra_allow_write = ["/tmp/pulse-*"]
+note = "Sound daemon; needs audio socket access"

@@ -1,0 +1,11 @@
+id = "libgedit-tepl"
+name = "libgedit-tepl"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libgedit-tepl"]
+
+[defaults]
+note = "Shared library for Gedit text editor product line"

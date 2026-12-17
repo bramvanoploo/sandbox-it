@@ -1,0 +1,11 @@
+id = "gg-guilded-guilded"
+name = "Guilded"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["gg.guilded.Guilded"]
+
+[defaults]
+extra_allowed_domains = ["guilded.tv"]

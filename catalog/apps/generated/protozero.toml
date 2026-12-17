@@ -1,0 +1,11 @@
+id = "protozero"
+name = "protozero"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["protozero"]
+
+[defaults]
+note = "C++ header library; no standalone executable"

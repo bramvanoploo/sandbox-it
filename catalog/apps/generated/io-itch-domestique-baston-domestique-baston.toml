@@ -1,0 +1,11 @@
+id = "io-itch-domestique-baston-domestique-baston"
+name = "Domestique Baston"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.itch.domestique_baston.domestique_baston"]
+
+[defaults]
+note = "1v1 fighting game"

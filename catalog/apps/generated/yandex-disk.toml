@@ -1,0 +1,8 @@
+id = "yandex-disk"
+name = "yandex-disk"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["yandex-disk"]

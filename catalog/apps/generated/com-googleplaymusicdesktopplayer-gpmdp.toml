@@ -1,0 +1,12 @@
+id = "com-googleplaymusicdesktopplayer-gpmdp"
+name = "GPMDP"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.googleplaymusicdesktopplayer.GPMDP"]
+
+[defaults]
+extra_allowed_domains = ["music.google.com", "play.google.com"]
+note = "Streams music from Google Play; needs network access."

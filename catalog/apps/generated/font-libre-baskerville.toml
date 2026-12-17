@@ -1,0 +1,11 @@
+id = "font-libre-baskerville"
+name = "font-libre-baskerville"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-libre-baskerville"]
+
+[defaults]
+note = "Font cask: Libre Baskerville variable serif typeface"

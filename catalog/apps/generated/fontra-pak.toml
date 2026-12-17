@@ -1,0 +1,11 @@
+id = "fontra-pak"
+name = "fontra-pak"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["fontra-pak"]
+
+[defaults]
+note = "Browser-based font editor; local server plus browser UI"

@@ -1,0 +1,12 @@
+id = "fake-gcs-server"
+name = "fake-gcs-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fake-gcs-server"]
+
+[defaults]
+extra_allowed_domains = ["localhost"]
+note = "Local GCS emulator listening on a local port"

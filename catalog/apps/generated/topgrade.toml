@@ -1,0 +1,11 @@
+id = "topgrade"
+name = "topgrade"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["topgrade"]
+
+[defaults]
+note = "Runs system package upgrades; broad write access may be required."

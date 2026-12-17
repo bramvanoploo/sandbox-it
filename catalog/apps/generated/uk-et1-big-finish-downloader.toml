@@ -1,0 +1,12 @@
+id = "uk-et1-big-finish-downloader"
+name = "big-finish-downloader"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["uk.et1.big-finish-downloader"]
+
+[defaults]
+note = "GUI download manager for BigFinish streams"
+extra_allowed_domains = ["bigfinish.com"]

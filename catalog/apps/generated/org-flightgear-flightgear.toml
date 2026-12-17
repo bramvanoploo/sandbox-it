@@ -1,0 +1,11 @@
+id = "org-flightgear-flightgear"
+name = "FlightGear"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.flightgear.FlightGear"]
+
+[defaults]
+note = "Flight simulator; large scenery downloads"

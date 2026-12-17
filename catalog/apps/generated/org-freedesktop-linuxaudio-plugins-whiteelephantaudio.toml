@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-plugins-whiteelephantaudio"
+name = "WhiteElephantAudio"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.WhiteElephantAudio"]
+
+[defaults]
+note = "VST3 plugin bundle; loads inside a host DAW"

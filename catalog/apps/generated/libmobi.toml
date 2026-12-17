@@ -1,0 +1,11 @@
+id = "libmobi"
+name = "libmobi"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmobi"]
+
+[defaults]
+note = "Shared library for Kindle MOBI parsing; no executable"

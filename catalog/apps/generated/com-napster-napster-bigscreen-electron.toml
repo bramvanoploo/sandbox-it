@@ -1,0 +1,11 @@
+id = "com-napster-napster-bigscreen-electron"
+name = "Napster"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.napster.napster-bigscreen-electron"]
+
+[defaults]
+note = "Electron client for the Napster music streaming service."

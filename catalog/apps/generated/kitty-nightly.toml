@@ -1,0 +1,8 @@
+id = "kitty-nightly"
+name = "kitty@nightly"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["kitty@nightly"]

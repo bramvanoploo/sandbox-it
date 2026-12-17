@@ -1,0 +1,8 @@
+id = "io-github-amarz45-comicpress"
+name = "Comicpress"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.amarz45.Comicpress"]

@@ -1,0 +1,11 @@
+id = "opus"
+name = "opus"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["opus"]
+
+[defaults]
+note = "Opus codec library; no standalone GUI"

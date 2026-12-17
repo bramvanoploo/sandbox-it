@@ -1,0 +1,11 @@
+id = "fmt"
+name = "fmt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fmt"]
+
+[defaults]
+note = "C++ formatting library; ships fmt CLI"

@@ -1,0 +1,8 @@
+id = "org-fritzing-fritzing"
+name = "Fritzing"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.fritzing.Fritzing"]

@@ -1,0 +1,11 @@
+id = "font-mochiy-pop-one"
+name = "font-mochiy-pop-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-mochiy-pop-one"]
+
+[defaults]
+note = "Font-only cask; no executable binary."

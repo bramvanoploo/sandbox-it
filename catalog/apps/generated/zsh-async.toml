@@ -1,0 +1,11 @@
+id = "zsh-async"
+name = "zsh-async"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zsh-async"]
+
+[defaults]
+note = "Zsh plugin library for async task execution"

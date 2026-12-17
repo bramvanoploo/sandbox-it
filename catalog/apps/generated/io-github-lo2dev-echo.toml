@@ -1,0 +1,11 @@
+id = "io-github-lo2dev-echo"
+name = "Echo"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.lo2dev.Echo"]
+
+[defaults]
+note = "Network ping utility."

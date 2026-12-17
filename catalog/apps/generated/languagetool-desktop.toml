@@ -1,0 +1,11 @@
+id = "languagetool-desktop"
+name = "languagetool-desktop"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["languagetool-desktop"]
+
+[defaults]
+note = "System-wide grammar and style checking"

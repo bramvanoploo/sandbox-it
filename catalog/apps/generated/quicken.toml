@@ -1,0 +1,11 @@
+id = "quicken"
+name = "quicken"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["quicken"]
+
+[defaults]
+note = "Personal finance manager"

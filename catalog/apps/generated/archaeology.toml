@@ -1,0 +1,11 @@
+id = "archaeology"
+name = "archaeology"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["archaeology"]
+
+[defaults]
+note = "Binary file inspection tool"

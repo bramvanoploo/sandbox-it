@@ -1,0 +1,11 @@
+id = "chdig"
+name = "chdig"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["chdig"]
+
+[defaults]
+note = "TUI client for ClickHouse"

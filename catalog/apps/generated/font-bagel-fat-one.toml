@@ -1,0 +1,11 @@
+id = "font-bagel-fat-one"
+name = "font-bagel-fat-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-bagel-fat-one"]
+
+[defaults]
+note = "Font files only; no executable"

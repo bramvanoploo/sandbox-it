@@ -1,0 +1,11 @@
+id = "trackerzapper"
+name = "trackerzapper"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["trackerzapper"]
+
+[defaults]
+note = "Menubar link-tracking cleaner"

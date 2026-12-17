@@ -1,0 +1,11 @@
+id = "sickchill"
+name = "sickchill"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["sickchill"]
+
+[defaults]
+note = "Daemon with local web UI for TV show library management"

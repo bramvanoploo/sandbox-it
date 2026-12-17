@@ -1,0 +1,8 @@
+id = "scummvm-tools"
+name = "scummvm-tools"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["scummvm-tools"]

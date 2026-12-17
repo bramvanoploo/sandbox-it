@@ -1,0 +1,12 @@
+id = "font-sedgwick-ave"
+name = "font-sedgwick-ave"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-sedgwick-ave"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs typeface files only."

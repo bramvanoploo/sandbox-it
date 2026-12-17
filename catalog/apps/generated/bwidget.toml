@@ -1,0 +1,11 @@
+id = "bwidget"
+name = "bwidget"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["bwidget"]
+
+[defaults]
+note = "Tcl/Tk widget library; no standalone binary"

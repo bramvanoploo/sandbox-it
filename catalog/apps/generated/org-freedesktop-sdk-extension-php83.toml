@@ -1,0 +1,8 @@
+id = "org-freedesktop-sdk-extension-php83"
+name = "PHP 8.3"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.php83"]

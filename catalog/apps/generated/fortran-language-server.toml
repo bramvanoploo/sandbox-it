@@ -1,0 +1,8 @@
+id = "fortran-language-server"
+name = "fortran-language-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fortran-language-server"]

@@ -1,0 +1,12 @@
+id = "hf-mcp-server"
+name = "hf-mcp-server"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hf-mcp-server"]
+
+[defaults]
+extra_allowed_domains = ["huggingface.co"]
+note = "MCP server for Hugging Face; needs network access to HF API"

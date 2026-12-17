@@ -1,0 +1,11 @@
+id = "io-github-cboxdoerfer-fsearch"
+name = "FSearch"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.cboxdoerfer.FSearch"]
+
+[defaults]
+extra_allow_write = ["/tmp"]

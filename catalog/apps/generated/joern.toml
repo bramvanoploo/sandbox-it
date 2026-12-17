@@ -1,0 +1,11 @@
+id = "joern"
+name = "joern"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["joern"]
+
+[defaults]
+note = "Scripting/REPL entry points; optional local CPG web viewer"

@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-plugins-wolfshaper"
+name = "WolfShaper"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.WolfShaper"]
+
+[defaults]
+note = "LV2/VST/VST3/CLAP audio plugin; loaded by a host DAW, not standalone."

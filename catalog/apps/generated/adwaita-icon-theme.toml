@@ -1,0 +1,11 @@
+id = "adwaita-icon-theme"
+name = "adwaita-icon-theme"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["adwaita-icon-theme"]
+
+[defaults]
+note = "Icon theme data package; no executable, installs files under share/icons"

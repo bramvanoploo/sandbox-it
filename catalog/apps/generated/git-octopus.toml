@@ -1,0 +1,8 @@
+id = "git-octopus"
+name = "git-octopus"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-octopus"]

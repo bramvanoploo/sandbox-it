@@ -1,0 +1,11 @@
+id = "distroav"
+name = "distroav"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["distroav"]
+
+[defaults]
+note = "NDI source plugin for OBS Studio"

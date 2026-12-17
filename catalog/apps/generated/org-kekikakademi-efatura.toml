@@ -1,0 +1,11 @@
+id = "org-kekikakademi-efatura"
+name = "eFatura"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kekikakademi.eFatura"]
+
+[defaults]
+note = "E-invoice inquiry GUI client"

@@ -1,0 +1,11 @@
+id = "tfocus"
+name = "tfocus"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tfocus"]
+
+[defaults]
+note = "Selects resources for targeted terraform plan/apply."

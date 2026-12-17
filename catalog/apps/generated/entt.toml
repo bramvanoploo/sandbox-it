@@ -1,0 +1,11 @@
+id = "entt"
+name = "entt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["entt"]
+
+[defaults]
+note = "Header-only C++ ECS library; no executable entrypoint"

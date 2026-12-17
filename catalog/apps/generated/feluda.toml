@@ -1,0 +1,8 @@
+id = "feluda"
+name = "feluda"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["feluda"]

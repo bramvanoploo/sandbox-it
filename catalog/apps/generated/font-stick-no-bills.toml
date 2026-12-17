@@ -1,0 +1,12 @@
+id = "font-stick-no-bills"
+name = "font-stick-no-bills"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-stick-no-bills"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs variable font files only."

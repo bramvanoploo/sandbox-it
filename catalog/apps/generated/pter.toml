@@ -1,0 +1,11 @@
+id = "pter"
+name = "pter"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pter"]
+
+[defaults]
+note = "todo.txt manager with console and GUI frontends"

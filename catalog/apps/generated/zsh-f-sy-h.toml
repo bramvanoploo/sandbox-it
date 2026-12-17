@@ -1,0 +1,11 @@
+id = "zsh-f-sy-h"
+name = "zsh-f-sy-h"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zsh-f-sy-h"]
+
+[defaults]
+note = "Zsh syntax highlighting plugin"

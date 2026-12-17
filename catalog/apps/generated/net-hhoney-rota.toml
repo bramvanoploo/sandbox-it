@@ -1,0 +1,11 @@
+id = "net-hhoney-rota"
+name = "ROTA Bend Gravity"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.hhoney.rota"]
+
+[defaults]
+note = "2D action game."

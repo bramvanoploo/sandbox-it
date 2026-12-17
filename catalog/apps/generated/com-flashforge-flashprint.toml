@@ -1,0 +1,11 @@
+id = "com-flashforge-flashprint"
+name = "FlashPrint"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.flashforge.FlashPrint"]
+
+[defaults]
+note = "3D printer slicer GUI"

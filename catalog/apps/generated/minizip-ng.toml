@@ -1,0 +1,11 @@
+id = "minizip-ng"
+name = "minizip-ng"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["minizip-ng"]
+
+[defaults]
+note = "Library only; ships zip/zipdetails CLI helpers."

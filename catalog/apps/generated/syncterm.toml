@@ -1,0 +1,11 @@
+id = "syncterm"
+name = "syncterm"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["syncterm"]
+
+[defaults]
+note = "BBS/ANSI terminal emulator"

@@ -1,0 +1,11 @@
+id = "font-noto-sans-marchen"
+name = "font-noto-sans-marchen"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-marchen"]
+
+[defaults]
+note = "Font cask; no executable, installed system-wide"

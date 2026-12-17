@@ -1,0 +1,8 @@
+id = "db-browser-for-sqlite-nightly"
+name = "db-browser-for-sqlite@nightly"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["db-browser-for-sqlite@nightly"]

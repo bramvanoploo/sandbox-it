@@ -1,0 +1,8 @@
+id = "dart-sass"
+name = "dart-sass"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dart-sass"]

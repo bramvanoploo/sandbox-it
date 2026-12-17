@@ -1,0 +1,11 @@
+id = "markdown-preview"
+name = "markdown-preview"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["markdown-preview"]
+
+[defaults]
+note = "Bundles a Quick Look extension"

@@ -1,0 +1,11 @@
+id = "tablepro"
+name = "tablepro"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tablepro"]
+
+[defaults]
+note = "Multi-database GUI client"

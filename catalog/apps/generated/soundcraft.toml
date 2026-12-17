@@ -1,0 +1,8 @@
+id = "soundcraft"
+name = "soundcraft"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["soundcraft"]

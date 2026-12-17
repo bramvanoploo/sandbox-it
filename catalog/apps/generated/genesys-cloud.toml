@@ -1,0 +1,8 @@
+id = "genesys-cloud"
+name = "genesys-cloud"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["genesys-cloud"]

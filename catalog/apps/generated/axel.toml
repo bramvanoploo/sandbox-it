@@ -1,0 +1,11 @@
+id = "axel"
+name = "axel"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["axel"]
+
+[defaults]
+note = "Multi-connection HTTP/FTP downloader."

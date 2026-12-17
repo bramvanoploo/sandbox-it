@@ -1,0 +1,8 @@
+id = "org-freedesktop-sdk-extension-llvm20"
+name = "LLVM 20"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.llvm20"]

@@ -1,0 +1,11 @@
+id = "libxmlsec1"
+name = "libxmlsec1"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxmlsec1"]
+
+[defaults]
+note = "Shared XML security library, no standalone executable"

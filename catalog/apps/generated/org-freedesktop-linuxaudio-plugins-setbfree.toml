@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-plugins-setbfree"
+name = "setBfree"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.setBfree"]
+
+[defaults]
+note = "LV2 tonewheel organ plugin; loaded by an LV2 host"

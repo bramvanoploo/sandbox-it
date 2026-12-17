@@ -1,0 +1,11 @@
+id = "arc"
+name = "arc"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["arc"]
+
+[defaults]
+note = "Chromium-based browser"

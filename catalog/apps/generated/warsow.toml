@@ -1,0 +1,8 @@
+id = "warsow"
+name = "warsow"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["warsow"]

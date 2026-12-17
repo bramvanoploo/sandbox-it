@@ -1,0 +1,11 @@
+id = "flowpipe"
+name = "flowpipe"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["flowpipe"]
+
+[defaults]
+note = "Cloud workflow scripting engine, CLI-driven"

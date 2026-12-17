@@ -1,0 +1,11 @@
+id = "snes9x"
+name = "snes9x"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["snes9x"]
+
+[defaults]
+note = "SNES emulator"

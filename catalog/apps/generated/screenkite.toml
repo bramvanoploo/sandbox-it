@@ -1,0 +1,8 @@
+id = "screenkite"
+name = "screenkite"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["screenkite"]

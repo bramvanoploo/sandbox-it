@@ -1,0 +1,8 @@
+id = "org-kde-komodo"
+name = "KomoDo"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.komodo"]

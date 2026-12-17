@@ -1,0 +1,11 @@
+id = "font-yarndings-20"
+name = "font-yarndings-20"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-yarndings-20"]
+
+[defaults]
+note = "Symbol font cask; knitting pattern glyphs, no executable."

@@ -1,0 +1,11 @@
+id = "me-kozec-syncthingtk"
+name = "Syncthing GTK"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["me.kozec.syncthingtk"]
+
+[defaults]
+note = "Tray GUI front-end for the Syncthing daemon"

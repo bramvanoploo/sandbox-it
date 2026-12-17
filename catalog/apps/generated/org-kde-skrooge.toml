@@ -1,0 +1,11 @@
+id = "org-kde-skrooge"
+name = "Skrooge"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.skrooge"]
+
+[defaults]
+note = "Personal single-entry bookkeeping app"

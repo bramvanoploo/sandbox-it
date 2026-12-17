@@ -1,0 +1,8 @@
+id = "dcp-o-matic-batch-converter"
+name = "dcp-o-matic-batch-converter"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["dcp-o-matic-batch-converter"]

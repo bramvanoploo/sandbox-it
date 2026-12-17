@@ -1,0 +1,11 @@
+id = "font-ibarra-real-nova"
+name = "font-ibarra-real-nova"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-ibarra-real-nova"]
+
+[defaults]
+note = "Font files only; no executable UI"

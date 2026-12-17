@@ -1,0 +1,11 @@
+id = "net-krafting-pedantik-lang-english"
+name = "PedantiK English Language Pack"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.krafting.PedantiK.Lang.English"]
+
+[defaults]
+note = "Language pack for PedantiK; not a standalone app."

@@ -1,0 +1,11 @@
+id = "msolve"
+name = "msolve"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["msolve"]
+
+[defaults]
+note = "Library only; no standalone binary"

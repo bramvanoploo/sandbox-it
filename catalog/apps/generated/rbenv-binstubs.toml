@@ -1,0 +1,11 @@
+id = "rbenv-binstubs"
+name = "rbenv-binstubs"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rbenv-binstubs"]
+
+[defaults]
+note = "rbenv plugin for bundler binstubs"

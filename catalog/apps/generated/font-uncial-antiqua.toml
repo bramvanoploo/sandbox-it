@@ -1,0 +1,12 @@
+id = "font-uncial-antiqua"
+name = "font-uncial-antiqua"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-uncial-antiqua"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; installs typeface files only, no executable."

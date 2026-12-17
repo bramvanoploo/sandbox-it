@@ -1,0 +1,11 @@
+id = "font-ipaexfont"
+name = "font-ipaexfont"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-ipaexfont"]
+
+[defaults]
+note = "Font cask: IPAEX Japanese Gothic/Mincho fonts; no executable."

@@ -1,0 +1,8 @@
+id = "io-github-tralph3-steam-metadata-editor"
+name = "Steam_Metadata_Editor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.tralph3.Steam_Metadata_Editor"]

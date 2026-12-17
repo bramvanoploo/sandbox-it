@@ -1,0 +1,11 @@
+id = "org-freedesktop-sdk-extension-golang"
+name = "Go programming language Sdk extension"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.Sdk.Extension.golang"]
+
+[defaults]
+note = "Go compiler and toolchain (go, gofmt, etc.)"

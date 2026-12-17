@@ -1,0 +1,13 @@
+id = "org-zim-wiki-zim"
+name = "Zim"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.zim_wiki.Zim"]
+
+[defaults]
+note = "Local desktop wiki; keep notes dir writable"
+working_dir = "/app/data"
+extra_allow_write = ["/app/data"]

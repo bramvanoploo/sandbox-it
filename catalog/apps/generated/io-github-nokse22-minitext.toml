@@ -1,0 +1,11 @@
+id = "io-github-nokse22-minitext"
+name = "Mini Text"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.nokse22.minitext"]
+
+[defaults]
+note = "Ephemeral scratch pad"

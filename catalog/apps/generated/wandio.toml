@@ -1,0 +1,11 @@
+id = "wandio"
+name = "wandio"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wandio"]
+
+[defaults]
+note = "Archive I/O library with CLI helpers"

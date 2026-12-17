@@ -1,0 +1,11 @@
+id = "io-trustable-stpadocumentationtool"
+name = "Stpa-documentation-tool"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.trustable.stpadocumentationtool"]
+
+[defaults]
+note = "STPA safety analysis and documentation tool"

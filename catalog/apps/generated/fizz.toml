@@ -1,0 +1,11 @@
+id = "fizz"
+name = "fizz"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fizz"]
+
+[defaults]
+note = "C++14 TLS 1.3 library"

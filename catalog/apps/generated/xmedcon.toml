@@ -1,0 +1,11 @@
+id = "xmedcon"
+name = "xmedcon"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["xmedcon"]
+
+[defaults]
+note = "Medical image conversion toolkit with GUI and CLI front-ends"

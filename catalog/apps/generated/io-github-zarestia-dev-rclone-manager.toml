@@ -1,0 +1,8 @@
+id = "io-github-zarestia-dev-rclone-manager"
+name = "RClone Manager"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.zarestia_dev.rclone-manager"]

@@ -1,0 +1,8 @@
+id = "govc"
+name = "govc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["govc"]

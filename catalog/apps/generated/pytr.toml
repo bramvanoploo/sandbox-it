@@ -1,0 +1,11 @@
+id = "pytr"
+name = "pytr"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pytr"]
+
+[defaults]
+note = "Terminal client for TradeRepublic; requires network access and credentials."

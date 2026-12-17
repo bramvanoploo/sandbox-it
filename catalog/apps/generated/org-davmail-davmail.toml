@@ -1,0 +1,12 @@
+id = "org-davmail-davmail"
+name = "DavMail"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.davmail.DavMail"]
+
+[defaults]
+note = "Runs as Exchange/Office365 gateway daemon."
+extra_allow_write = ["~/.davmail"]

@@ -1,0 +1,11 @@
+id = "iceberg"
+name = "iceberg"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["iceberg"]
+
+[defaults]
+note = "Packaging tool; classification uncertain"

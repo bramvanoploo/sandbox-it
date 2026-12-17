@@ -1,0 +1,11 @@
+id = "xdg-ninja"
+name = "xdg-ninja"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xdg-ninja"]
+
+[defaults]
+note = "Read-only audit of $HOME; no writes needed"

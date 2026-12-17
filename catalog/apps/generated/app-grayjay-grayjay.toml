@@ -1,0 +1,11 @@
+id = "app-grayjay-grayjay"
+name = "Grayjay"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.grayjay.Grayjay"]
+
+[defaults]
+note = "Aggregates online media platforms; needs broad network access."

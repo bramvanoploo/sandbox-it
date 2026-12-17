@@ -1,0 +1,11 @@
+id = "zvbi"
+name = "zvbi"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zvbi"]
+
+[defaults]
+note = "VBI decoding library; no standalone GUI"

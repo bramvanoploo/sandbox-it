@@ -1,0 +1,8 @@
+id = "cp2k"
+name = "cp2k"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cp2k"]

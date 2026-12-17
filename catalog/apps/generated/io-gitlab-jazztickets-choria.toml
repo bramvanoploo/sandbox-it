@@ -1,0 +1,8 @@
+id = "io-gitlab-jazztickets-choria"
+name = "choria"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gitlab.jazztickets.choria"]

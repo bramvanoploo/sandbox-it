@@ -1,0 +1,8 @@
+id = "texi2html"
+name = "texi2html"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["texi2html"]

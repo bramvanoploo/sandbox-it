@@ -1,0 +1,8 @@
+id = "git-grab"
+name = "git-grab"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-grab"]

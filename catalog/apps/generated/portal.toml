@@ -1,0 +1,11 @@
+id = "portal"
+name = "portal"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["portal"]
+
+[defaults]
+note = "Command-line file transfer utility"

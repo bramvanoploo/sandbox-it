@@ -1,0 +1,11 @@
+id = "lpeg"
+name = "lpeg"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lpeg"]
+
+[defaults]
+note = "Lua parsing library; no standalone binary"

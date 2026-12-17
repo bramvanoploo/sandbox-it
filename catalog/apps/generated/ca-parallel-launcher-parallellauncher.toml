@@ -1,0 +1,8 @@
+id = "ca-parallel-launcher-parallellauncher"
+name = "Parallel Launcher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ca.parallel_launcher.ParallelLauncher"]

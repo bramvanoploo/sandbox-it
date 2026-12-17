@@ -1,0 +1,11 @@
+id = "vcs"
+name = "vcs"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vcs"]
+
+[defaults]
+note = "Generates video contact sheets via ffmpeg; needs input/output video paths."

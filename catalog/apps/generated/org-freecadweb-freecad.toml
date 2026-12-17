@@ -1,0 +1,8 @@
+id = "org-freecadweb-freecad"
+name = "FreeCAD"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freecadweb.FreeCAD"]

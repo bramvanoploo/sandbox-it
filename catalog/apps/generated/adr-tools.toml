@@ -1,0 +1,8 @@
+id = "adr-tools"
+name = "adr-tools"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["adr-tools"]

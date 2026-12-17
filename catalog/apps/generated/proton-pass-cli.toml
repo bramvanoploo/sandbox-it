@@ -1,0 +1,11 @@
+id = "proton-pass-cli"
+name = "proton-pass-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["proton-pass-cli"]
+
+[defaults]
+note = "needs Proton Pass credentials/2FA on first login"

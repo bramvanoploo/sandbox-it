@@ -1,0 +1,11 @@
+id = "org-atheme-audacious"
+name = "Audacious"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.atheme.audacious"]
+
+[defaults]
+note = "Lightweight music player"

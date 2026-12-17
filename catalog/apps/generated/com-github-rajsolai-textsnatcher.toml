@@ -1,0 +1,11 @@
+id = "com-github-rajsolai-textsnatcher"
+name = "TextSnatcher"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.rajsolai.textsnatcher"]
+
+[defaults]
+note = "OCR clipboard helper; needs screen capture access"

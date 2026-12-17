@@ -1,0 +1,8 @@
+id = "com-pojtinger-felicitas-sessions"
+name = "Sessions"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.pojtinger.felicitas.Sessions"]

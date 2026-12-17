@@ -1,0 +1,11 @@
+id = "font-noto-serif-dives-akuru"
+name = "font-noto-serif-dives-akuru"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-serif-dives-akuru"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable UI"

@@ -1,0 +1,11 @@
+id = "angular-cli"
+name = "angular-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["angular-cli"]
+
+[defaults]
+extra_allowed_domains = ["registry.npmjs.org", "nodejs.org"]

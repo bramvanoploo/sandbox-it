@@ -1,0 +1,11 @@
+id = "freedink"
+name = "freedink"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["freedink"]
+
+[defaults]
+note = "Portable Dink Smallwood game engine; needs game data files."

@@ -1,0 +1,11 @@
+id = "no-ip-duc"
+name = "no-ip-duc"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["no-ip-duc"]
+
+[defaults]
+note = "Runs continuously to sync dynamic DNS updates"

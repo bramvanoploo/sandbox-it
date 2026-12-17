@@ -1,0 +1,8 @@
+id = "com-xiaoyaocz-simple-live"
+name = "Simple Live"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.xiaoyaocz.simple_live"]

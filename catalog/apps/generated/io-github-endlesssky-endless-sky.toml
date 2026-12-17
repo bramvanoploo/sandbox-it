@@ -1,0 +1,11 @@
+id = "io-github-endlesssky-endless-sky"
+name = "endless-sky"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.EndlessSky.endless-sky"]
+
+[defaults]
+note = "Space exploration game; needs save/config write access"

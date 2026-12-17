@@ -1,0 +1,11 @@
+id = "io-github-alyraffauf-switchyard"
+name = "Switchyard"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.alyraffauf.Switchyard"]
+
+[defaults]
+note = "Launches browsers by rules; needs browser binaries"

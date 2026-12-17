@@ -1,0 +1,8 @@
+id = "com-hamrick-vuescan"
+name = "VueScan"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.hamrick.VueScan"]

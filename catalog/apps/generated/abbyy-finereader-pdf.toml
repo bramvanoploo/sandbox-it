@@ -1,0 +1,8 @@
+id = "abbyy-finereader-pdf"
+name = "abbyy-finereader-pdf"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["abbyy-finereader-pdf"]

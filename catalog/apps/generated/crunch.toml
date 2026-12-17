@@ -1,0 +1,11 @@
+id = "crunch"
+name = "crunch"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["crunch"]
+
+[defaults]
+note = "Generates large wordlists; heavy CPU/disk use"

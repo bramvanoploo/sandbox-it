@@ -1,0 +1,11 @@
+id = "font-alegreya-sans-sc"
+name = "font-alegreya-sans-sc"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-alegreya-sans-sc"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable app."

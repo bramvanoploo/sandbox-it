@@ -1,0 +1,11 @@
+id = "font-noto-sans-cjk"
+name = "font-noto-sans-cjk"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-cjk"]
+
+[defaults]
+note = "Font-only cask; large CJK typeface, no executable."

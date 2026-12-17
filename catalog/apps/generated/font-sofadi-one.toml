@@ -1,0 +1,11 @@
+id = "font-sofadi-one"
+name = "font-sofadi-one"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-sofadi-one"]
+
+[defaults]
+note = "Font cask; installs typeface files into the system font directory."

@@ -1,0 +1,8 @@
+id = "vocaster-hub"
+name = "vocaster-hub"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vocaster-hub"]

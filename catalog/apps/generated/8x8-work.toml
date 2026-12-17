@@ -1,0 +1,8 @@
+id = "8x8-work"
+name = "8x8-work"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["8x8-work"]

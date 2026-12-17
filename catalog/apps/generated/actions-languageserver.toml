@@ -1,0 +1,11 @@
+id = "actions-languageserver"
+name = "actions-languageserver"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["actions-languageserver"]
+
+[defaults]
+note = "LSP server; communicate over stdio"

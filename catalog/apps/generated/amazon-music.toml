@@ -1,0 +1,11 @@
+id = "amazon-music"
+name = "amazon-music"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["amazon-music"]
+
+[defaults]
+note = "Streaming client, not a production tool."

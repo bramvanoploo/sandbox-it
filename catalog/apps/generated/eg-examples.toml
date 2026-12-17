@@ -1,0 +1,11 @@
+id = "eg-examples"
+name = "eg-examples"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["eg-examples"]
+
+[defaults]
+note = "Example command-line snippets, not a runnable app"

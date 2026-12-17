@@ -1,0 +1,11 @@
+id = "gitsign"
+name = "gitsign"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gitsign"]
+
+[defaults]
+note = "Keyless signing via Sigstore; needs network access to Fulcio/Rekor."

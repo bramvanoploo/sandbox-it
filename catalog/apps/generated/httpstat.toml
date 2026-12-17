@@ -1,0 +1,8 @@
+id = "httpstat"
+name = "httpstat"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["httpstat"]

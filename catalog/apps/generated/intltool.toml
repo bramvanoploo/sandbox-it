@@ -1,0 +1,8 @@
+id = "intltool"
+name = "intltool"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["intltool"]

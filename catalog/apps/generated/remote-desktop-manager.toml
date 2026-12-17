@@ -1,0 +1,8 @@
+id = "remote-desktop-manager"
+name = "remote-desktop-manager"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["remote-desktop-manager"]

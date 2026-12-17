@@ -1,0 +1,8 @@
+id = "org-libsdl-maelstrom"
+name = "Maelstrom"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.libsdl.Maelstrom"]

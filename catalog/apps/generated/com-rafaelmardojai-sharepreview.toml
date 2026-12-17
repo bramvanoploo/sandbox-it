@@ -1,0 +1,8 @@
+id = "com-rafaelmardojai-sharepreview"
+name = "Share Preview"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.rafaelmardojai.SharePreview"]

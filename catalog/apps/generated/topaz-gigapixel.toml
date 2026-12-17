@@ -1,0 +1,11 @@
+id = "topaz-gigapixel"
+name = "topaz-gigapixel"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["topaz-gigapixel"]
+
+[defaults]
+note = "AI image upscaling"

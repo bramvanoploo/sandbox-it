@@ -1,0 +1,11 @@
+id = "io-github-hexchat-plugin-perl"
+name = "Perl Plugin"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.Hexchat.Plugin.Perl"]
+
+[defaults]
+note = "HexChat plugin, not a standalone app"

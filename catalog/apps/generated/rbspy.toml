@@ -1,0 +1,11 @@
+id = "rbspy"
+name = "rbspy"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rbspy"]
+
+[defaults]
+note = "Sampling profiler for Ruby processes"

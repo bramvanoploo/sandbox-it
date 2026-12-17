@@ -1,0 +1,8 @@
+id = "unraid-usb-creator"
+name = "unraid-usb-creator"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["unraid-usb-creator"]

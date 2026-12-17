@@ -1,0 +1,11 @@
+id = "faudio"
+name = "faudio"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["faudio"]
+
+[defaults]
+note = "XAudio reimplementation library; no standalone binary"

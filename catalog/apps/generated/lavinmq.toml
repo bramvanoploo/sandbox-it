@@ -1,0 +1,11 @@
+id = "lavinmq"
+name = "lavinmq"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lavinmq"]
+
+[defaults]
+note = "AMQP 0-9-1 (5672) / MQTT broker daemon"

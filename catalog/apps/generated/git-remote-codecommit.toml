@@ -1,0 +1,12 @@
+id = "git-remote-codecommit"
+name = "git-remote-codecommit"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-remote-codecommit"]
+
+[defaults]
+extra_allowed_domains = ["codecommit.amazonaws.com"]
+note = "Git remote helper for AWS CodeCommit; needs AWS credentials"

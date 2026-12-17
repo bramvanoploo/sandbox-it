@@ -1,0 +1,8 @@
+id = "volt-app"
+name = "volt-app"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["volt-app"]

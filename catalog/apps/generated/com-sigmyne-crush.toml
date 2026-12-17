@@ -1,0 +1,11 @@
+id = "com-sigmyne-crush"
+name = "CRUSH"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.sigmyne.crush"]
+
+[defaults]
+note = "Astronomical imaging/data reduction GUI"

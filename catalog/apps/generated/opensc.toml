@@ -1,0 +1,11 @@
+id = "opensc"
+name = "opensc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["opensc"]
+
+[defaults]
+note = "Smart card tools (pkcs11-tool, etc.) plus libraries"

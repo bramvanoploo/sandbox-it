@@ -1,0 +1,11 @@
+id = "with-readline"
+name = "with-readline"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["with-readline"]
+
+[defaults]
+note = "Wrapper adding readline to arbitrary programs"

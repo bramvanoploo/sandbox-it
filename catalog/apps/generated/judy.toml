@@ -1,0 +1,11 @@
+id = "judy"
+name = "judy"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["judy"]
+
+[defaults]
+note = "C library only; no executable"

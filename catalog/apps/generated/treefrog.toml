@@ -1,0 +1,11 @@
+id = "treefrog"
+name = "treefrog"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["treefrog"]
+
+[defaults]
+note = "C++ MVC web framework; CLI scaffolding only"

@@ -1,0 +1,11 @@
+id = "es-gob-afirma"
+name = "Autofirma"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["es.gob.afirma"]
+
+[defaults]
+note = "GUI electronic signature tool; needs write access to its config/keystore dir."

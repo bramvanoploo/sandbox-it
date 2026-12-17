@@ -1,0 +1,11 @@
+id = "tw-ddnet-ddnet"
+name = "DDNet"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["tw.ddnet.ddnet"]
+
+[defaults]
+note = "Online co-op game; needs outbound network to DDNet servers."

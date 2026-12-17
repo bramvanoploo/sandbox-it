@@ -1,0 +1,11 @@
+id = "kubefwd"
+name = "kubefwd"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kubefwd"]
+
+[defaults]
+note = "Bulk port-forward; needs cluster access and local ports"

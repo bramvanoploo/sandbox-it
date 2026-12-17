@@ -1,0 +1,11 @@
+id = "font-lisu-bosa"
+name = "font-lisu-bosa"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-lisu-bosa"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable"

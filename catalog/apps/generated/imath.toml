@@ -1,0 +1,11 @@
+id = "imath"
+name = "imath"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["imath"]
+
+[defaults]
+note = "Math library only; no executable"

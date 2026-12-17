@@ -1,0 +1,8 @@
+id = "teleport-connect"
+name = "teleport-connect"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["teleport-connect"]

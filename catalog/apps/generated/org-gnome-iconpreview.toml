@@ -1,0 +1,11 @@
+id = "org-gnome-iconpreview"
+name = "IconPreview"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.IconPreview"]
+
+[defaults]
+note = "GNOME Shell extension for icon previews in file dialogs; not a standalone app."

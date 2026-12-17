@@ -1,0 +1,11 @@
+id = "keyd"
+name = "keyd"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["keyd"]
+
+[defaults]
+note = "Runs as a system daemon; needs root and access to input devices."

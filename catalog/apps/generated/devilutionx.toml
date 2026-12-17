@@ -1,0 +1,11 @@
+id = "devilutionx"
+name = "devilutionx"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["devilutionx"]
+
+[defaults]
+note = "Game; no closer category available"

@@ -1,0 +1,8 @@
+id = "shichizip-zs"
+name = "shichizip-zs"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["shichizip-zs"]

@@ -1,0 +1,11 @@
+id = "obs-backgroundremoval"
+name = "obs-backgroundremoval"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["obs-backgroundremoval"]
+
+[defaults]
+note = "OBS plugin; requires OBS Studio installed"

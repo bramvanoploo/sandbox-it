@@ -1,0 +1,11 @@
+id = "io-github-myst6re-makoureactor"
+name = "Makou Reactor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.myst6re.makoureactor"]
+
+[defaults]
+note = "Field editor for Final Fantasy VII"

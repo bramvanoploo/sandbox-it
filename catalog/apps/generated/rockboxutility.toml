@@ -1,0 +1,11 @@
+id = "rockboxutility"
+name = "rockboxutility"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["rockboxutility"]
+
+[defaults]
+note = "Flashes Rockbox firmware to a mounted player device"

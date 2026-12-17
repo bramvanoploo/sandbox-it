@@ -1,0 +1,11 @@
+id = "io-gitlab-libregames-jumpnbump"
+name = "Jump 'n Bump"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gitlab.LibreGames.jumpnbump"]
+
+[defaults]
+note = "Multiplayer game; no game category available"

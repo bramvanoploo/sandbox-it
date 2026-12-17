@@ -1,0 +1,11 @@
+id = "libhubbub"
+name = "libhubbub"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libhubbub"]
+
+[defaults]
+note = "HTML parsing library, no user interface"

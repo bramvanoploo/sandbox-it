@@ -1,0 +1,8 @@
+id = "org-apache-netbeans"
+name = "Apache NetBeans"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.apache.netbeans"]

@@ -1,0 +1,8 @@
+id = "appgrid"
+name = "appgrid"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["appgrid"]

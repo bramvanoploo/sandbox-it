@@ -1,0 +1,8 @@
+id = "rpm2cpio"
+name = "rpm2cpio"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rpm2cpio"]

@@ -1,0 +1,11 @@
+id = "aquaskk"
+name = "aquaskk"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["aquaskk"]
+
+[defaults]
+note = "Japanese input method (IME)"

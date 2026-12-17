@@ -1,0 +1,11 @@
+id = "org-bitbucket-mystery-keeper-vapoursyntheditor"
+name = "VapourSynth Editor"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.bitbucket.mystery_keeper.VapourSynthEditor"]
+
+[defaults]
+note = "GUI editor for VapourSynth video processing scripts"

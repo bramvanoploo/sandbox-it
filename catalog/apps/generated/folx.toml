@@ -1,0 +1,11 @@
+id = "folx"
+name = "folx"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["folx"]
+
+[defaults]
+note = "Download manager with built-in torrent client"

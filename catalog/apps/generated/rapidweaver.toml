@@ -1,0 +1,8 @@
+id = "rapidweaver"
+name = "rapidweaver"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["rapidweaver"]

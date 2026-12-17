@@ -1,0 +1,8 @@
+id = "mp3gain"
+name = "mp3gain"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mp3gain"]

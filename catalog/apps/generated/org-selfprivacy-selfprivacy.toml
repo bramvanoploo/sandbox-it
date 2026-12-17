@@ -1,0 +1,11 @@
+id = "org-selfprivacy-selfprivacy"
+name = "SelfPrivacy"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.selfprivacy.selfprivacy"]
+
+[defaults]
+note = "GUI manager that installs and runs self-hosted services"

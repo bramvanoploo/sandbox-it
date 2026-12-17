@@ -1,0 +1,11 @@
+id = "libnpupnp"
+name = "libnpupnp"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libnpupnp"]
+
+[defaults]
+note = "C++ UPnP library, no standalone UI"

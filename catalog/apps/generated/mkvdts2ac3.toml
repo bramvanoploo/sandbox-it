@@ -1,0 +1,8 @@
+id = "mkvdts2ac3"
+name = "mkvdts2ac3"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mkvdts2ac3"]

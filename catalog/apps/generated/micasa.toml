@@ -1,0 +1,8 @@
+id = "micasa"
+name = "micasa"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["micasa"]

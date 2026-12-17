@@ -1,0 +1,11 @@
+id = "libdv"
+name = "libdv"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libdv"]
+
+[defaults]
+note = "DV codec library used by video tools."

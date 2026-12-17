@@ -1,0 +1,8 @@
+id = "b2sum"
+name = "b2sum"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["b2sum"]

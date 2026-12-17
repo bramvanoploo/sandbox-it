@@ -1,0 +1,8 @@
+id = "nrg2iso"
+name = "nrg2iso"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nrg2iso"]

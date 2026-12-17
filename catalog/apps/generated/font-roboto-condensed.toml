@@ -1,0 +1,11 @@
+id = "font-roboto-condensed"
+name = "font-roboto-condensed"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-roboto-condensed"]
+
+[defaults]
+note = "Font files only; installs to ~/Library/Fonts"

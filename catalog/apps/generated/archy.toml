@@ -1,0 +1,8 @@
+id = "archy"
+name = "archy"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["archy"]

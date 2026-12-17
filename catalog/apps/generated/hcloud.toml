@@ -1,0 +1,12 @@
+id = "hcloud"
+name = "hcloud"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hcloud"]
+
+[defaults]
+extra_allowed_domains = ["api.hetzner.cloud"]
+note = "Talks to Hetzner Cloud API; needs API token."

@@ -1,0 +1,8 @@
+id = "com-github-emmanueltouzery-cigale"
+name = "Cigale"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.github.emmanueltouzery.cigale"]

@@ -1,0 +1,8 @@
+id = "io-github-mike632t-x11-calc"
+name = "RPN Calculator"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.mike632t.x11-calc"]

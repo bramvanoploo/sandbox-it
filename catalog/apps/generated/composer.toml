@@ -1,0 +1,12 @@
+id = "composer"
+name = "composer"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["composer"]
+
+[defaults]
+extra_allowed_domains = ["packagist.org", "repo.packagist.org", "github.com", "api.github.com"]
+note = "Downloads PHP dependencies from package repositories"

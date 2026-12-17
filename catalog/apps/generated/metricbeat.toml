@@ -1,0 +1,11 @@
+id = "metricbeat"
+name = "metricbeat"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["metricbeat"]
+
+[defaults]
+note = "Runs as a daemon shipping metrics to Elasticsearch/Logstash."

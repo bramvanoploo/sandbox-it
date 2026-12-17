@@ -1,0 +1,11 @@
+id = "openj9"
+name = "openj9"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openj9"]
+
+[defaults]
+note = "JVM runtime, invoked as java -vm"

@@ -1,0 +1,8 @@
+id = "com-leinardi-gst"
+name = "GtkStressTesting"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.leinardi.gst"]

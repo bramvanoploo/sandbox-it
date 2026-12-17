@@ -1,0 +1,11 @@
+id = "batik"
+name = "batik"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["batik"]
+
+[defaults]
+note = "SVG transcoder/rasterizer CLI; needs JVM"

@@ -1,0 +1,11 @@
+id = "pipewire"
+name = "pipewire"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pipewire"]
+
+[defaults]
+note = "Multimedia server daemon; runs persistently in background"

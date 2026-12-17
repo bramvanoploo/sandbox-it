@@ -1,0 +1,11 @@
+id = "gdown"
+name = "gdown"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gdown"]
+
+[defaults]
+extra_allowed_domains = ["drive.google.com"]

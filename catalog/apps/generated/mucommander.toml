@@ -1,0 +1,11 @@
+id = "mucommander"
+name = "mucommander"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mucommander"]
+
+[defaults]
+note = "Dual-pane file manager"

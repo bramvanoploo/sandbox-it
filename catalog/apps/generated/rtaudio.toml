@@ -1,0 +1,11 @@
+id = "rtaudio"
+name = "rtaudio"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rtaudio"]
+
+[defaults]
+note = "Library only; no standalone executable."

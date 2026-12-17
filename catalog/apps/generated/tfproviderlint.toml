@@ -1,0 +1,11 @@
+id = "tfproviderlint"
+name = "tfproviderlint"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tfproviderlint"]
+
+[defaults]
+note = "Static lint tool for Terraform providers."

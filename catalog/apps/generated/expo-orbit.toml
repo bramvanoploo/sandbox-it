@@ -1,0 +1,8 @@
+id = "expo-orbit"
+name = "expo-orbit"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["expo-orbit"]

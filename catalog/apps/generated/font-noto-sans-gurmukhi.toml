@@ -1,0 +1,11 @@
+id = "font-noto-sans-gurmukhi"
+name = "font-noto-sans-gurmukhi"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-gurmukhi"]
+
+[defaults]
+note = "Font files only; no executable, installed to system font dir."

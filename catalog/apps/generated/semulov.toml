@@ -1,0 +1,11 @@
+id = "semulov"
+name = "semulov"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["semulov"]
+
+[defaults]
+note = "Menubar volume mount/unmount helper"

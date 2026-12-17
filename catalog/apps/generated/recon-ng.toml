@@ -1,0 +1,12 @@
+id = "recon-ng"
+name = "recon-ng"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["recon-ng"]
+
+[defaults]
+extra_allowed_domains = ["github.com", "pypi.org"]
+note = "Recon framework; outbound scanning against target hosts."

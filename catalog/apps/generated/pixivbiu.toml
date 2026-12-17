@@ -1,0 +1,12 @@
+id = "pixivbiu"
+name = "pixivbiu"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["pixivbiu"]
+
+[defaults]
+extra_allowed_domains = ["pixiv.net"]
+note = "Pixiv image client; needs network access to pixiv.net"

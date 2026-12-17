@@ -1,0 +1,11 @@
+id = "font-ia-writer-mono"
+name = "font-ia-writer-mono"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-ia-writer-mono"]
+
+[defaults]
+note = "Font files only; no executable UI"

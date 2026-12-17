@@ -1,0 +1,8 @@
+id = "dcraw"
+name = "dcraw"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dcraw"]

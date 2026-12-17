@@ -1,0 +1,12 @@
+id = "font-coral-pixels"
+name = "font-coral-pixels"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-coral-pixels"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font files only; no executable"

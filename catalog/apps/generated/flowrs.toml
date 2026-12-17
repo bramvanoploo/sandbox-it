@@ -1,0 +1,11 @@
+id = "flowrs"
+name = "flowrs"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["flowrs"]
+
+[defaults]
+note = "TUI client for Apache Airflow"

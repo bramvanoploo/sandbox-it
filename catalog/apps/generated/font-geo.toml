@@ -1,0 +1,11 @@
+id = "font-geo"
+name = "font-geo"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-geo"]
+
+[defaults]
+note = "Font package (geometric sans); no executable, installed into system font directory"

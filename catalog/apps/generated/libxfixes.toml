@@ -1,0 +1,11 @@
+id = "libxfixes"
+name = "libxfixes"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxfixes"]
+
+[defaults]
+note = "X11 XFIXES extension library; no standalone executable"

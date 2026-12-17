@@ -1,0 +1,11 @@
+id = "lol-html"
+name = "lol-html"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lol-html"]
+
+[defaults]
+note = "Streaming HTML parser library; no standalone interactive UI"

@@ -1,0 +1,11 @@
+id = "font-sancreek"
+name = "font-sancreek"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-sancreek"]
+
+[defaults]
+note = "Font cask; installs typeface files into system font directories."

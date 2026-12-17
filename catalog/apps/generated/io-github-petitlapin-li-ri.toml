@@ -1,0 +1,8 @@
+id = "io-github-petitlapin-li-ri"
+name = "Li-Ri"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.petitlapin.Li-ri"]

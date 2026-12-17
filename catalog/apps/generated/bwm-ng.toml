@@ -1,0 +1,8 @@
+id = "bwm-ng"
+name = "bwm-ng"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["bwm-ng"]

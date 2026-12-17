@@ -1,0 +1,11 @@
+id = "io-itch-drwhut-tabletopclub"
+name = "TabletopClub"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.itch.drwhut.TabletopClub"]
+
+[defaults]
+note = "Tabletop game client"

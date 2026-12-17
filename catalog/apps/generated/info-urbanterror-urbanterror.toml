@@ -1,0 +1,8 @@
+id = "info-urbanterror-urbanterror"
+name = "Urban Terror"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["info.urbanterror.UrbanTerror"]

@@ -1,0 +1,8 @@
+id = "cargo-deny"
+name = "cargo-deny"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cargo-deny"]

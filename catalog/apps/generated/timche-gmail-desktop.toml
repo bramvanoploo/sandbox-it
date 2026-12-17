@@ -1,0 +1,12 @@
+id = "timche-gmail-desktop"
+name = "timche-gmail-desktop"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["timche-gmail-desktop"]
+
+[defaults]
+extra_allowed_domains = ["mail.google.com"]
+note = "Wrapper around Gmail web UI"

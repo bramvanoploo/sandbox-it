@@ -1,0 +1,11 @@
+id = "autossh"
+name = "autossh"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["autossh"]
+
+[defaults]
+note = "wraps ssh; requires SSH keys/host access"

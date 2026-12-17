@@ -1,0 +1,8 @@
+id = "ares-emulator"
+name = "ares-emulator"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ares-emulator"]

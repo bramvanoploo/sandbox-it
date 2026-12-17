@@ -1,0 +1,11 @@
+id = "sdl2-image"
+name = "sdl2_image"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sdl2_image"]
+
+[defaults]
+note = "SDL2 image-loading library"

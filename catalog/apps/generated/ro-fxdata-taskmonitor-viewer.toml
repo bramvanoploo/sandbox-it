@@ -1,0 +1,11 @@
+id = "ro-fxdata-taskmonitor-viewer"
+name = "TkmViewer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ro.fxdata.taskmonitor.viewer"]
+
+[defaults]
+note = "GUI viewer for TaskMonitor data."

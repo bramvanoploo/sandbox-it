@@ -1,0 +1,11 @@
+id = "kubectl-ai"
+name = "kubectl-ai"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kubectl-ai"]
+
+[defaults]
+note = "LLM-backed kubectl assistant; needs API key and cluster access"

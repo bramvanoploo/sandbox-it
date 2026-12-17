@@ -1,0 +1,8 @@
+id = "font-playwrite-dk-loopet"
+name = "font-playwrite-dk-loopet"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-dk-loopet"]

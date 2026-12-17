@@ -1,0 +1,11 @@
+id = "font-noto-sans-linear-b"
+name = "font-noto-sans-linear-b"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-linear-b"]
+
+[defaults]
+note = "Font package; no executable, installs typeface files"

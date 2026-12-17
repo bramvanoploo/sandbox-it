@@ -1,0 +1,11 @@
+id = "libzen"
+name = "libzen"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libzen"]
+
+[defaults]
+note = "Support library for libmediainfo; no standalone app"

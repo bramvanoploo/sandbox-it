@@ -1,0 +1,11 @@
+id = "silk"
+name = "silk"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["silk"]
+
+[defaults]
+note = "Traffic analysis suite; may need raw packet capture privileges."

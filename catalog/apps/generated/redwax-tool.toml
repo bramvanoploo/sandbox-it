@@ -1,0 +1,8 @@
+id = "redwax-tool"
+name = "redwax-tool"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["redwax-tool"]

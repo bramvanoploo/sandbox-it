@@ -1,0 +1,11 @@
+id = "org-gnome-crosswords-puzzlesets-nienteperniente"
+name = "Niente per niente Crosswords"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.Crosswords.PuzzleSets.nienteperniente"]
+
+[defaults]
+note = "Puzzle set data for GNOME Crosswords"

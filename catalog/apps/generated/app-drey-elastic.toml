@@ -1,0 +1,11 @@
+id = "app-drey-elastic"
+name = "Elastic"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.drey.Elastic"]
+
+[defaults]
+note = "Spring animation design tool."

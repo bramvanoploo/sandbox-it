@@ -1,0 +1,8 @@
+id = "free42-binary"
+name = "free42-binary"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["free42-binary"]

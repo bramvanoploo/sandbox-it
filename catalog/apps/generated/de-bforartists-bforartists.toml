@@ -1,0 +1,8 @@
+id = "de-bforartists-bforartists"
+name = "Bforartists"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.bforartists.Bforartists"]

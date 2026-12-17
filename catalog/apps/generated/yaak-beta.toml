@@ -1,0 +1,8 @@
+id = "yaak-beta"
+name = "yaak@beta"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["yaak@beta"]

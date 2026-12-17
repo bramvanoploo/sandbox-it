@@ -1,0 +1,11 @@
+id = "wwwoffle"
+name = "wwwoffle"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["wwwoffle"]
+
+[defaults]
+note = "Caching proxy daemon for intermittent connections."

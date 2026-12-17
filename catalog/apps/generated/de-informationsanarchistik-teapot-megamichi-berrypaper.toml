@@ -1,0 +1,11 @@
+id = "de-informationsanarchistik-teapot-megamichi-berrypaper"
+name = "BerryPaper"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.informationsanarchistik.teapot.megamichi.berrypaper"]
+
+[defaults]
+note = "Downloads Raspberry Pi magazine issues"

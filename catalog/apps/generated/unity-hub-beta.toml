@@ -1,0 +1,11 @@
+id = "unity-hub-beta"
+name = "unity-hub@beta"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["unity-hub@beta"]
+
+[defaults]
+note = "Beta channel of Unity Hub"

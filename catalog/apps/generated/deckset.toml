@@ -1,0 +1,11 @@
+id = "deckset"
+name = "deckset"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["deckset"]
+
+[defaults]
+note = "Generates presentations from Markdown"

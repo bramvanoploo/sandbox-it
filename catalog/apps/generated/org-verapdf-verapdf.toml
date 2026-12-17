@@ -1,0 +1,11 @@
+id = "org-verapdf-verapdf"
+name = "veraPDF"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.verapdf.veraPDF"]
+
+[defaults]
+note = "PDF/A validation GUI; also usable headless for batch checks."

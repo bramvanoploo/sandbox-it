@@ -1,0 +1,11 @@
+id = "joyce"
+name = "joyce"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["joyce"]
+
+[defaults]
+note = "Amstrad PCW emulator"

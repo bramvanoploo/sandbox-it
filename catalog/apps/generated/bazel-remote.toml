@@ -1,0 +1,11 @@
+id = "bazel-remote"
+name = "bazel-remote"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["bazel-remote"]
+
+[defaults]
+note = "Runs as a long-lived remote cache daemon"

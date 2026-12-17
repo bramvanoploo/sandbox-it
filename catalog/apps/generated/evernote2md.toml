@@ -1,0 +1,8 @@
+id = "evernote2md"
+name = "evernote2md"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["evernote2md"]

@@ -1,0 +1,8 @@
+id = "updf"
+name = "updf"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["updf"]

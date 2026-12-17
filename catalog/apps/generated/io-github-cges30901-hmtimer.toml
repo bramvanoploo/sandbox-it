@@ -1,0 +1,11 @@
+id = "io-github-cges30901-hmtimer"
+name = "hmtimer"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.cges30901.hmtimer"]
+
+[defaults]
+note = "Timer utility; no upstream summary provided"

@@ -1,0 +1,11 @@
+id = "font-imperial-script"
+name = "font-imperial-script"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-imperial-script"]
+
+[defaults]
+note = "Font cask; installs typeface files"

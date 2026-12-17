@@ -1,0 +1,11 @@
+id = "sui"
+name = "sui"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sui"]
+
+[defaults]
+note = "Move smart contract platform: node, validator and CLI binaries"

@@ -1,0 +1,11 @@
+id = "typefully"
+name = "typefully"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["typefully"]
+
+[defaults]
+extra_allowed_domains = ["typefully.com"]

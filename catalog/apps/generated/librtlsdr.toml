@@ -1,0 +1,11 @@
+id = "librtlsdr"
+name = "librtlsdr"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["librtlsdr"]
+
+[defaults]
+note = "RTL DVB-T SDR driver library"

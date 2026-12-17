@@ -1,0 +1,8 @@
+id = "de-berny23-virtual-surround-manager"
+name = "Virtual Surround"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.berny23.virtual_surround_manager"]

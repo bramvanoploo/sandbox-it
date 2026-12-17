@@ -1,0 +1,11 @@
+id = "xkeyboard-config"
+name = "xkeyboard-config"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xkeyboard-config"]
+
+[defaults]
+note = "Keyboard configuration data files for X"

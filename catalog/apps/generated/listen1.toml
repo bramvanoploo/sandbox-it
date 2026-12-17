@@ -1,0 +1,11 @@
+id = "listen1"
+name = "listen1"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["listen1"]
+
+[defaults]
+note = "Music player aggregating online sources"

@@ -1,0 +1,11 @@
+id = "nuclei"
+name = "nuclei"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nuclei"]
+
+[defaults]
+note = "Scans user-specified targets; templates fetched from GitHub"

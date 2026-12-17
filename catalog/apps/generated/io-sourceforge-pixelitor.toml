@@ -1,0 +1,11 @@
+id = "io-sourceforge-pixelitor"
+name = "Pixelitor"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.sourceforge.Pixelitor"]
+
+[defaults]
+note = "raster image editor"

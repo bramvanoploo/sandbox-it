@@ -1,0 +1,11 @@
+id = "drydock"
+name = "drydock"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["drydock"]
+
+[defaults]
+note = "Web dashboard service for Git repo fleets"

@@ -1,0 +1,11 @@
+id = "org-gtk-gtk3theme-catppuccin-mocha-peach"
+name = "Catppuccin-Mocha-Peach"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gtk.Gtk3theme.Catppuccin-Mocha-Peach"]
+
+[defaults]
+note = "GTK3 theme extension only, no executable."

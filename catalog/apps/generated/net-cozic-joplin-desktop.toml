@@ -1,0 +1,12 @@
+id = "net-cozic-joplin-desktop"
+name = "Joplin"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.cozic.joplin_desktop"]
+
+[defaults]
+extra_allow_write = ["~/.config/joplin"]
+note = "Syncs notes over network"

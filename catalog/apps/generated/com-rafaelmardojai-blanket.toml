@@ -1,0 +1,11 @@
+id = "com-rafaelmardojai-blanket"
+name = "Blanket"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.rafaelmardojai.Blanket"]
+
+[defaults]
+note = "Plays looping ambient soundscapes"

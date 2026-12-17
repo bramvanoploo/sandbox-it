@@ -1,0 +1,11 @@
+id = "virtuoso"
+name = "virtuoso"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["virtuoso"]
+
+[defaults]
+note = "Database server daemon listening on SQL/HTTP ports."

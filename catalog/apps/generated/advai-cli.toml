@@ -1,0 +1,8 @@
+id = "advai-cli"
+name = "advai-cli"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["advai-cli"]

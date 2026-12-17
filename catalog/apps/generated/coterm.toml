@@ -1,0 +1,8 @@
+id = "coterm"
+name = "coterm"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["coterm"]

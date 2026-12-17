@@ -1,0 +1,11 @@
+id = "mac-robber"
+name = "mac-robber"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mac-robber"]
+
+[defaults]
+note = "Reads file metadata; may require elevated privileges"

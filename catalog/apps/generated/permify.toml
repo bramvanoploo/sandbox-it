@@ -1,0 +1,11 @@
+id = "permify"
+name = "permify"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["permify"]
+
+[defaults]
+note = "Runs as an authorization policy server daemon"

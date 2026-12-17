@@ -1,0 +1,11 @@
+id = "cz-cvut-edu-comparch-qtrvsim"
+name = "RISC-V CPU simulator"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["cz.cvut.edu.comparch.qtrvsim"]
+
+[defaults]
+note = "Educational RISC-V CPU simulator"

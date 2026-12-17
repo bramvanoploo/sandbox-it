@@ -1,0 +1,11 @@
+id = "ifopt"
+name = "ifopt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ifopt"]
+
+[defaults]
+note = "Header-only C++ library; no standalone executable."

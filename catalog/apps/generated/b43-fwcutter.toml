@@ -1,0 +1,8 @@
+id = "b43-fwcutter"
+name = "b43-fwcutter"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["b43-fwcutter"]

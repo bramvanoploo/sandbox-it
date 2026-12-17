@@ -1,0 +1,8 @@
+id = "org-damask-multiphysics-damask-grid"
+name = "DAMASK grid"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.damask_multiphysics.DAMASK_grid"]

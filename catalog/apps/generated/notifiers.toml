@@ -1,0 +1,8 @@
+id = "notifiers"
+name = "notifiers"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["notifiers"]

@@ -1,0 +1,8 @@
+id = "dmg2img"
+name = "dmg2img"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dmg2img"]

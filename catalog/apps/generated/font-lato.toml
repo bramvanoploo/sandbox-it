@@ -1,0 +1,11 @@
+id = "font-lato"
+name = "font-lato"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-lato"]
+
+[defaults]
+note = "Font cask; humanist sans serif typeface files."

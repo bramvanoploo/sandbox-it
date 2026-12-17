@@ -1,0 +1,11 @@
+id = "rtags"
+name = "rtags"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rtags"]
+
+[defaults]
+note = "Uses rdm index daemon and rc client."

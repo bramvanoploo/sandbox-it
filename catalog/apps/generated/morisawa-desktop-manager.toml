@@ -1,0 +1,8 @@
+id = "morisawa-desktop-manager"
+name = "morisawa-desktop-manager"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["morisawa-desktop-manager"]

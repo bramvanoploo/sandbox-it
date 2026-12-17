@@ -1,0 +1,11 @@
+id = "papeer"
+name = "papeer"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["papeer"]
+
+[defaults]
+note = "Fetches sites and converts to EPUB/Markdown."

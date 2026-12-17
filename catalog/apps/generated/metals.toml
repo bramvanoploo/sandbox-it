@@ -1,0 +1,11 @@
+id = "metals"
+name = "metals"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["metals"]
+
+[defaults]
+note = "LSP server for Scala, speaks stdio"

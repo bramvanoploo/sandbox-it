@@ -1,0 +1,11 @@
+id = "calibrite-profiler"
+name = "calibrite-profiler"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["calibrite-profiler"]
+
+[defaults]
+note = "Needs display calibration privileges and hardware profiler attached."

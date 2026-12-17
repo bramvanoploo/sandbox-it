@@ -1,0 +1,11 @@
+id = "font-noto-serif-devanagari"
+name = "font-noto-serif-devanagari"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-serif-devanagari"]
+
+[defaults]
+note = "Font cask; installs typeface files, no executable UI"

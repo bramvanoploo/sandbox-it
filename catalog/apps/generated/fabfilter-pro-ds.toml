@@ -1,0 +1,8 @@
+id = "fabfilter-pro-ds"
+name = "fabfilter-pro-ds"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["fabfilter-pro-ds"]

@@ -1,0 +1,11 @@
+id = "tika"
+name = "tika"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["tika"]
+
+[defaults]
+note = "tika-cli; can also run a server mode"

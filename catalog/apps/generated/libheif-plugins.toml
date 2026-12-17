@@ -1,0 +1,11 @@
+id = "libheif-plugins"
+name = "libheif-plugins"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libheif-plugins"]
+
+[defaults]
+note = "Additional HEIF codec plugins for libheif"

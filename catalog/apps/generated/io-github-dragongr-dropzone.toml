@@ -1,0 +1,8 @@
+id = "io-github-dragongr-dropzone"
+name = "Dropzone"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.dragonGR.Dropzone"]

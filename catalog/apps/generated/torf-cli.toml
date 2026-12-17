@@ -1,0 +1,8 @@
+id = "torf-cli"
+name = "torf-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["torf-cli"]

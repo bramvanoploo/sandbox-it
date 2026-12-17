@@ -1,0 +1,8 @@
+id = "rtf2latex2e"
+name = "rtf2latex2e"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rtf2latex2e"]

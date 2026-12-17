@@ -1,0 +1,8 @@
+id = "tk-turtlico-turtlico"
+name = "Turtlico"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["tk.turtlico.Turtlico"]

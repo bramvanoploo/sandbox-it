@@ -1,0 +1,11 @@
+id = "libxi"
+name = "libxi"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxi"]
+
+[defaults]
+note = "X Input Extension library; no standalone executable"

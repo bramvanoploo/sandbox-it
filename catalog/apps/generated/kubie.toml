@@ -1,0 +1,11 @@
+id = "kubie"
+name = "kubie"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kubie"]
+
+[defaults]
+note = "Shell wrapper; needs shell integration"

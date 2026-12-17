@@ -1,0 +1,11 @@
+id = "busted"
+name = "busted"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["busted"]
+
+[defaults]
+note = "Lua test runner"

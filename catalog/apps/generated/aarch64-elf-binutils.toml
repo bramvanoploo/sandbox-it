@@ -1,0 +1,8 @@
+id = "aarch64-elf-binutils"
+name = "aarch64-elf-binutils"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["aarch64-elf-binutils"]

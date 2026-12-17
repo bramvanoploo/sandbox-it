@@ -1,0 +1,11 @@
+id = "thaw-beta"
+name = "thaw@beta"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["thaw@beta"]
+
+[defaults]
+note = "Beta build of Thaw"

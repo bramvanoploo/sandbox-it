@@ -1,0 +1,11 @@
+id = "ezstream"
+name = "ezstream"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ezstream"]
+
+[defaults]
+note = "CLI source client; Icecast host/port supplied per run, no fixed domains needed."

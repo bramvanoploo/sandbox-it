@@ -1,0 +1,8 @@
+id = "com-unfolding-machines-pum-lite"
+name = "PUM Lite"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.unfolding_machines.pum_lite"]

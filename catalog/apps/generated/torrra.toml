@@ -1,0 +1,8 @@
+id = "torrra"
+name = "torrra"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["torrra"]

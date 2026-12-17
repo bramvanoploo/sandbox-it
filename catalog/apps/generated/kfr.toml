@@ -1,0 +1,11 @@
+id = "kfr"
+name = "kfr"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kfr"]
+
+[defaults]
+note = "C++ DSP library for audio work; no GUI."

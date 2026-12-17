@@ -1,0 +1,11 @@
+id = "apache-flink"
+name = "apache-flink"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["apache-flink"]
+
+[defaults]
+note = "JobManager/TaskManager daemons; web UI on 8081"

@@ -1,0 +1,11 @@
+id = "form"
+name = "form"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["form"]
+
+[defaults]
+note = "Symbolic algebra manipulation system"

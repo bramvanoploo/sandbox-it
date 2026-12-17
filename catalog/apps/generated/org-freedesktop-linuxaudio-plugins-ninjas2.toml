@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-plugins-ninjas2"
+name = "Ninjas2"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.Ninjas2"]
+
+[defaults]
+note = "LV2/VST plugin bundle; loaded by a DAW host"

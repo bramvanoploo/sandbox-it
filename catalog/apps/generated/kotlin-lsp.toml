@@ -1,0 +1,11 @@
+id = "kotlin-lsp"
+name = "kotlin-lsp"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["kotlin-lsp"]
+
+[defaults]
+note = "Language server launched by editors over stdio"

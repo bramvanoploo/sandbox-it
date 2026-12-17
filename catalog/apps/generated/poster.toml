@@ -1,0 +1,11 @@
+id = "poster"
+name = "poster"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["poster"]
+
+[defaults]
+note = "Requires PostScript toolchain (gs, psnup)."

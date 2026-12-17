@@ -1,0 +1,11 @@
+id = "font-poltawski-nowy"
+name = "font-poltawski-nowy"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-poltawski-nowy"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]

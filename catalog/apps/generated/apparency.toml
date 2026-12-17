@@ -1,0 +1,8 @@
+id = "apparency"
+name = "apparency"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["apparency"]

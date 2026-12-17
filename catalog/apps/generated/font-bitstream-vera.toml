@@ -1,0 +1,11 @@
+id = "font-bitstream-vera"
+name = "font-bitstream-vera"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-bitstream-vera"]
+
+[defaults]
+note = "Font-only cask; no executable"

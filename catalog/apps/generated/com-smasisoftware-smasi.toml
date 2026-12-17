@@ -1,0 +1,11 @@
+id = "com-smasisoftware-smasi"
+name = "smasi"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.smasisoftware.smasi"]
+
+[defaults]
+note = "Local wiki/knowledge base"

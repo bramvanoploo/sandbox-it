@@ -1,0 +1,11 @@
+id = "font-opendyslexic-nerd-font"
+name = "font-opendyslexic-nerd-font"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-opendyslexic-nerd-font"]
+
+[defaults]
+note = "Patched font with icon glyphs; font files only."

@@ -1,0 +1,11 @@
+id = "virtualpg"
+name = "virtualpg"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["virtualpg"]
+
+[defaults]
+note = "Loadable SQLite/SpatiaLite extension library, not a standalone app."

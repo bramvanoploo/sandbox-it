@@ -1,0 +1,11 @@
+id = "libantlr3c"
+name = "libantlr3c"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libantlr3c"]
+
+[defaults]
+note = "Parser library dependency only."

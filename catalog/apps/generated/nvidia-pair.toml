@@ -1,0 +1,11 @@
+id = "nvidia-pair"
+name = "nvidia-pair"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["nvidia-pair"]
+
+[defaults]
+note = "Local inference router daemon for paired machines"

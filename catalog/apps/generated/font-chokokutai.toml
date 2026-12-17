@@ -1,0 +1,11 @@
+id = "font-chokokutai"
+name = "font-chokokutai"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-chokokutai"]
+
+[defaults]
+note = "Font cask; installs typeface files into system font directory"

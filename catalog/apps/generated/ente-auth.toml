@@ -1,0 +1,11 @@
+id = "ente-auth"
+name = "ente-auth"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ente-auth"]
+
+[defaults]
+note = "2FA authenticator"

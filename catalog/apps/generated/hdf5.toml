@@ -1,0 +1,11 @@
+id = "hdf5"
+name = "hdf5"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["hdf5"]
+
+[defaults]
+note = "Library plus h5* command-line utilities."

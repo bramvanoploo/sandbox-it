@@ -1,0 +1,11 @@
+id = "zeroclaw"
+name = "zeroclaw"
+category = "ai-agent"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["zeroclaw"]
+
+[defaults]
+note = "Autonomous agent runtime"

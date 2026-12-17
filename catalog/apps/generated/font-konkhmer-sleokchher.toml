@@ -1,0 +1,11 @@
+id = "font-konkhmer-sleokchher"
+name = "font-konkhmer-sleokchher"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-konkhmer-sleokchher"]
+
+[defaults]
+note = "Font cask; Khmer/Latin display typeface files"

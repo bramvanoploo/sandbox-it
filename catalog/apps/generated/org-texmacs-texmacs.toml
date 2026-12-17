@@ -1,0 +1,8 @@
+id = "org-texmacs-texmacs"
+name = "TeXmacs"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.texmacs.TeXmacs"]

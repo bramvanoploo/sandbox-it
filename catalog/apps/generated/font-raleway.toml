@@ -1,0 +1,11 @@
+id = "font-raleway"
+name = "font-raleway"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-raleway"]
+
+[defaults]
+note = "Font files only; no GUI, installed to system font directory"

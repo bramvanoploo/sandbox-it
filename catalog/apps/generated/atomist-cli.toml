@@ -1,0 +1,11 @@
+id = "atomist-cli"
+name = "atomist-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["atomist-cli"]
+
+[defaults]
+extra_allowed_domains = ["atomist.io"]

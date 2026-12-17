@@ -1,0 +1,12 @@
+id = "font-la-belle-aurore"
+name = "font-la-belle-aurore"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-la-belle-aurore"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask: installs typeface files only, no executable."

@@ -1,0 +1,12 @@
+id = "font-chewy"
+name = "font-chewy"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["font-chewy"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts", "/Library/Fonts"]
+note = "Font files only; no executable or GUI."

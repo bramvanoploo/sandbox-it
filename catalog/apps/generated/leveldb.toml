@@ -1,0 +1,11 @@
+id = "leveldb"
+name = "leveldb"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["leveldb"]
+
+[defaults]
+note = "C library, no standalone executable"

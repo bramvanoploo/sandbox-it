@@ -1,0 +1,11 @@
+id = "me-proton-mail"
+name = "Proton Mail"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["me.proton.Mail"]
+
+[defaults]
+note = "Email client."

@@ -1,0 +1,11 @@
+id = "veclibfort"
+name = "veclibfort"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["veclibfort"]
+
+[defaults]
+note = "Fortran compatibility library for vecLib"

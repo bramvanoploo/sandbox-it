@@ -1,0 +1,11 @@
+id = "fop"
+name = "fop"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fop"]
+
+[defaults]
+note = "XSL-FO to PDF/PS conversion."

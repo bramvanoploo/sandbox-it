@@ -1,0 +1,11 @@
+id = "hammerspoon"
+name = "hammerspoon"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["hammerspoon"]
+
+[defaults]
+note = "Lua-driven automation daemon with menu bar console"

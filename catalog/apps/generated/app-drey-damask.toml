@@ -1,0 +1,11 @@
+id = "app-drey-damask"
+name = "Damask"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.drey.Damask"]
+
+[defaults]
+note = "Downloads wallpapers from the web and sets them"

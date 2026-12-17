@@ -1,0 +1,11 @@
+id = "font-conakry"
+name = "font-conakry"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-conakry"]
+
+[defaults]
+note = "Font-only cask; installs N'Ko typeface files, no executable."

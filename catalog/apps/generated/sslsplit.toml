@@ -1,0 +1,11 @@
+id = "sslsplit"
+name = "sslsplit"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sslsplit"]
+
+[defaults]
+note = "MITM SSL/TLS proxy for traffic inspection"

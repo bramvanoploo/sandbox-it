@@ -1,0 +1,8 @@
+id = "ffmpeg-8"
+name = "ffmpeg@8"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ffmpeg@8"]

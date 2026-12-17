@@ -1,0 +1,11 @@
+id = "maven-completion"
+name = "maven-completion"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["maven-completion"]
+
+[defaults]
+note = "Shell completion script for maven; requires maven installed"

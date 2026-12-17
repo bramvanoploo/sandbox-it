@@ -1,0 +1,8 @@
+id = "mkcue"
+name = "mkcue"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mkcue"]

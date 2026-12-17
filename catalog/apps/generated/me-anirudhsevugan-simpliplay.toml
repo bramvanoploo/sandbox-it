@@ -1,0 +1,8 @@
+id = "me-anirudhsevugan-simpliplay"
+name = "SimpliPlay"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["me.anirudhsevugan.SimpliPlay"]

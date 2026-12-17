@@ -1,0 +1,8 @@
+id = "openlogi"
+name = "openlogi"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["openlogi"]

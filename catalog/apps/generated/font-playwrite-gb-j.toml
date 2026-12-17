@@ -1,0 +1,11 @@
+id = "font-playwrite-gb-j"
+name = "font-playwrite-gb-j"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-gb-j"]
+
+[defaults]
+note = "Font cask: English joined handwriting font files."

@@ -1,0 +1,12 @@
+id = "font-buenard"
+name = "font-buenard"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-buenard"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts", "/Library/Fonts"]
+note = "Font cask; variable-weight typeface files only."

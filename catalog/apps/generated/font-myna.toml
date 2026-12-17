@@ -1,0 +1,11 @@
+id = "font-myna"
+name = "font-myna"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-myna"]
+
+[defaults]
+note = "Monospaced font package; no executable"

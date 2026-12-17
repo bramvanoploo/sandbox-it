@@ -1,0 +1,11 @@
+id = "libnfs"
+name = "libnfs"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libnfs"]
+
+[defaults]
+note = "C client library for NFS"

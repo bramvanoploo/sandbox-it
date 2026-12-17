@@ -1,0 +1,11 @@
+id = "io-wasabiwallet-wasabiwallet"
+name = "Wasabi Wallet"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.wasabiwallet.WasabiWallet"]
+
+[defaults]
+note = "Bitcoin wallet GUI; requires outbound network to Bitcoin peers"

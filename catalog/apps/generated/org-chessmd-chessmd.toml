@@ -1,0 +1,8 @@
+id = "org-chessmd-chessmd"
+name = "ChessMD"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.chessmd.chessmd"]

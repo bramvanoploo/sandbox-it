@@ -1,0 +1,8 @@
+id = "to-us-scrollprotocol-profectus"
+name = "Profectus"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["to.us.scrollprotocol.Profectus"]

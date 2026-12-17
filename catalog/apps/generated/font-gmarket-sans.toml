@@ -1,0 +1,12 @@
+id = "font-gmarket-sans"
+name = "font-gmarket-sans"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-gmarket-sans"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask; Korean/Latin typeface files for GUI apps."

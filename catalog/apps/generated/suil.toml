@@ -1,0 +1,11 @@
+id = "suil"
+name = "suil"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["suil"]
+
+[defaults]
+note = "Library for LV2 plugin UIs; no standalone app"

@@ -1,0 +1,11 @@
+id = "net-agalwood-motrix"
+name = "Motrix"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["net.agalwood.Motrix"]
+
+[defaults]
+note = "Download manager; needs arbitrary outbound network"

@@ -1,0 +1,11 @@
+id = "libgee"
+name = "libgee"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libgee"]
+
+[defaults]
+note = "GObject-based collection library, no GUI"

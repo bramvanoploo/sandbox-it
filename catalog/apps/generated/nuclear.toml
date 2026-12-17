@@ -1,0 +1,8 @@
+id = "nuclear"
+name = "nuclear"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["nuclear"]

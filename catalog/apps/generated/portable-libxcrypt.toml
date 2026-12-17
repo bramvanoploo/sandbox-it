@@ -1,0 +1,11 @@
+id = "portable-libxcrypt"
+name = "portable-libxcrypt"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["portable-libxcrypt"]
+
+[defaults]
+note = "Shared hashing library, no GUI"

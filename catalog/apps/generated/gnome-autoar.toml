@@ -1,0 +1,11 @@
+id = "gnome-autoar"
+name = "gnome-autoar"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gnome-autoar"]
+
+[defaults]
+note = "Shared archive library; no standalone user-facing binary."

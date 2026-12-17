@@ -1,0 +1,8 @@
+id = "aria2d"
+name = "aria2d"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["aria2d"]

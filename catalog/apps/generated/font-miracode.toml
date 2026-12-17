@@ -1,0 +1,12 @@
+id = "font-miracode"
+name = "font-miracode"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-miracode"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Monospace programming typeface cask."

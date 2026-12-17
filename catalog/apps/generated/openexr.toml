@@ -1,0 +1,11 @@
+id = "openexr"
+name = "openexr"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["openexr"]
+
+[defaults]
+note = "HDR image format library"

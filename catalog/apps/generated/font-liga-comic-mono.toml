@@ -1,0 +1,12 @@
+id = "font-liga-comic-mono"
+name = "font-liga-comic-mono"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-liga-comic-mono"]
+
+[defaults]
+note = "Monospaced ligature typeface installed to ~/Library/Fonts"
+extra_allow_write = ["~/Library/Fonts"]

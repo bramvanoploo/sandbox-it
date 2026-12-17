@@ -1,0 +1,11 @@
+id = "kubesess"
+name = "kubesess"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["kubesess"]
+
+[defaults]
+note = "Terminal UI for switching kube contexts"

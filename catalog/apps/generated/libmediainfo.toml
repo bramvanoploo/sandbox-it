@@ -1,0 +1,11 @@
+id = "libmediainfo"
+name = "libmediainfo"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libmediainfo"]
+
+[defaults]
+note = "Media info shared library used by media tooling."

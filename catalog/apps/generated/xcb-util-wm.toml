@@ -1,0 +1,11 @@
+id = "xcb-util-wm"
+name = "xcb-util-wm"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xcb-util-wm"]
+
+[defaults]
+note = "EWMH/ICCCM window-manager helper library"

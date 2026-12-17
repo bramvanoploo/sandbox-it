@@ -1,0 +1,11 @@
+id = "temurin-8"
+name = "temurin@8"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["temurin@8"]
+
+[defaults]
+note = "JDK 8 toolchain (javac/java)"

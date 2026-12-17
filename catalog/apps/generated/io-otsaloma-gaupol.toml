@@ -1,0 +1,11 @@
+id = "io-otsaloma-gaupol"
+name = "Gaupol"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.otsaloma.gaupol"]
+
+[defaults]
+note = "Subtitle editor for video files"

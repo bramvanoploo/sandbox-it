@@ -1,0 +1,12 @@
+id = "shell2http"
+name = "shell2http"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["shell2http"]
+
+[defaults]
+note = "Runs as HTTP server daemon"
+extra_allow_write = ["/tmp"]

@@ -1,0 +1,11 @@
+id = "font-noto-sans-tifinagh"
+name = "font-noto-sans-tifinagh"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-tifinagh"]
+
+[defaults]
+note = "Font files only; no executable"

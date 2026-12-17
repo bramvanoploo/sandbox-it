@@ -1,0 +1,11 @@
+id = "apophenia"
+name = "apophenia"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["apophenia"]
+
+[defaults]
+note = "C statistical library; headers/shared lib only, no executable"

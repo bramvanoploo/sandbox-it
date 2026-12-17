@@ -1,0 +1,11 @@
+id = "certsync"
+name = "certsync"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["certsync"]
+
+[defaults]
+note = "Offensive AD tooling; handle with care"

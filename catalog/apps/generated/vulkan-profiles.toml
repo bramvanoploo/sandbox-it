@@ -1,0 +1,11 @@
+id = "vulkan-profiles"
+name = "vulkan-profiles"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vulkan-profiles"]
+
+[defaults]
+note = "Profile generation/validation tools"

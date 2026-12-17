@@ -1,0 +1,8 @@
+id = "blink1control"
+name = "blink1control"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["blink1control"]

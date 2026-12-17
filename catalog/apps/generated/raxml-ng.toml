@@ -1,0 +1,8 @@
+id = "raxml-ng"
+name = "raxml-ng"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["raxml-ng"]

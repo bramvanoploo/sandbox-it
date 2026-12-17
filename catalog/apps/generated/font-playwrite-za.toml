@@ -1,0 +1,11 @@
+id = "font-playwrite-za"
+name = "font-playwrite-za"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-za"]
+
+[defaults]
+note = "Font files installed system-wide; no executable"

@@ -1,0 +1,11 @@
+id = "io-github-bavarder-bavarder"
+name = "Bavarder"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.Bavarder.Bavarder"]
+
+[defaults]
+note = "AI chat client"

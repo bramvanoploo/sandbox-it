@@ -1,0 +1,11 @@
+id = "codeexpander"
+name = "codeexpander"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["codeexpander"]
+
+[defaults]
+note = "Text expansion, screenshot annotation, clipboard manager."

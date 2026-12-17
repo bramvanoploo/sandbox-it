@@ -1,0 +1,11 @@
+id = "pyqt-5"
+name = "pyqt@5"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pyqt@5"]
+
+[defaults]
+note = "Qt5 bindings library; no standalone binary"

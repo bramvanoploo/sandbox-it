@@ -1,0 +1,11 @@
+id = "libshout"
+name = "libshout"
+category = "audio-production"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libshout"]
+
+[defaults]
+note = "Icecast source client library for streaming audio."

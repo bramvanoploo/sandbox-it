@@ -1,0 +1,8 @@
+id = "org-gabmus-gnome-feeds"
+name = "gnome-feeds"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gabmus.gnome-feeds"]

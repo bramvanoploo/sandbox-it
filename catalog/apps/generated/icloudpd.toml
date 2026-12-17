@@ -1,0 +1,11 @@
+id = "icloudpd"
+name = "icloudpd"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["icloudpd"]
+
+[defaults]
+note = "Downloads photos from iCloud; needs credential cache and photo library write access."

@@ -1,0 +1,11 @@
+id = "archivemount"
+name = "archivemount"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["archivemount"]
+
+[defaults]
+note = "FUSE-based mount; needs /dev/fuse access"

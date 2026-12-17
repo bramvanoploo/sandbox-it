@@ -1,0 +1,12 @@
+id = "onedrive-cli"
+name = "onedrive-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["onedrive-cli"]
+
+[defaults]
+extra_allow_write = ["~/.config/onedrive", "~/.local/share/onedrive", "~/.cache/onedrive"]
+note = "Needs OneDrive config/sync dirs writable"

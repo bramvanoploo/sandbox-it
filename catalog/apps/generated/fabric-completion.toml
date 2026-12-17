@@ -1,0 +1,11 @@
+id = "fabric-completion"
+name = "fabric-completion"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fabric-completion"]
+
+[defaults]
+note = "Shell completion scripts only; no standalone binary"

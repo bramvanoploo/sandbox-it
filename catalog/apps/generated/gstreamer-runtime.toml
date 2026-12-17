@@ -1,0 +1,11 @@
+id = "gstreamer-runtime"
+name = "gstreamer-runtime"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gstreamer-runtime"]
+
+[defaults]
+note = "GStreamer runtime libraries only."

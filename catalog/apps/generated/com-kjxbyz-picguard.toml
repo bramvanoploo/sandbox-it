@@ -1,0 +1,8 @@
+id = "com-kjxbyz-picguard"
+name = "PicGuard"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.kjxbyz.PicGuard"]

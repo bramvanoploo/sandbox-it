@@ -1,0 +1,11 @@
+id = "swtpm"
+name = "swtpm"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["swtpm"]
+
+[defaults]
+note = "Runs as a TPM emulator daemon; needs a writable state dir."

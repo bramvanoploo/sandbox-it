@@ -1,0 +1,11 @@
+id = "org-asc-hq-asc"
+name = "Advanced Strategic Command"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.asc_hq.ASC"]
+
+[defaults]
+note = "Turn-based strategy game; no game category available"

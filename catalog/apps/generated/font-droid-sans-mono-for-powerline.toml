@@ -1,0 +1,11 @@
+id = "font-droid-sans-mono-for-powerline"
+name = "font-droid-sans-mono-for-powerline"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-droid-sans-mono-for-powerline"]
+
+[defaults]
+note = "Patched monospace font for Powerline prompts; no executable app."

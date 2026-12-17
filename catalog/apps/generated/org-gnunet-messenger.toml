@@ -1,0 +1,11 @@
+id = "org-gnunet-messenger"
+name = "GNUnet Messenger"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnunet.Messenger"]
+
+[defaults]
+note = "Uses GNUnet mesh, not standard domains"

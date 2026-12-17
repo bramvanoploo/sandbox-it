@@ -1,0 +1,11 @@
+id = "edbrowse"
+name = "edbrowse"
+category = "web-browser"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["edbrowse"]
+
+[defaults]
+note = "Terminal browser; needs outbound network"

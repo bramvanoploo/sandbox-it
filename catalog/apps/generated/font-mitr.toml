@@ -1,0 +1,11 @@
+id = "font-mitr"
+name = "font-mitr"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-mitr"]
+
+[defaults]
+note = "Font-only cask; no executable binary."

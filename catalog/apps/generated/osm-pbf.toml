@@ -1,0 +1,8 @@
+id = "osm-pbf"
+name = "osm-pbf"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["osm-pbf"]

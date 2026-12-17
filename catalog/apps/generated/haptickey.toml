@@ -1,0 +1,8 @@
+id = "haptickey"
+name = "haptickey"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["haptickey"]

@@ -1,0 +1,11 @@
+id = "font-finlandica-headline"
+name = "font-finlandica-headline"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-finlandica-headline"]
+
+[defaults]
+note = "Font cask; installs typeface files only"

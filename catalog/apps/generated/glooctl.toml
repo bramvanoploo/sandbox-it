@@ -1,0 +1,11 @@
+id = "glooctl"
+name = "glooctl"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["glooctl"]
+
+[defaults]
+note = "Runs an Envoy-based API gateway process; needs network access."

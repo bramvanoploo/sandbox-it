@@ -1,0 +1,8 @@
+id = "changes"
+name = "changes"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["changes"]

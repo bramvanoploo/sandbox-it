@@ -1,0 +1,12 @@
+id = "telegram-a"
+name = "telegram-a"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["telegram-a"]
+
+[defaults]
+note = "Web-based Telegram client wrapper"
+extra_allowed_domains = ["web.telegram.org"]

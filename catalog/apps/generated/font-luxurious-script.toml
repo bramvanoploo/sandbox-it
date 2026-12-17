@@ -1,0 +1,11 @@
+id = "font-luxurious-script"
+name = "font-luxurious-script"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-luxurious-script"]
+
+[defaults]
+note = "Font cask: installs typeface files only, no executable"

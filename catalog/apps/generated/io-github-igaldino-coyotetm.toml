@@ -1,0 +1,11 @@
+id = "io-github-igaldino-coyotetm"
+name = "CoyoteTM"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.igaldino.CoyoteTM"]
+
+[defaults]
+note = "Task/todo manager GUI"

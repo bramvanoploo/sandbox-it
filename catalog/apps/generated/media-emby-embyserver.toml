@@ -1,0 +1,11 @@
+id = "media-emby-embyserver"
+name = "Emby Server"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["media.emby.EmbyServer"]
+
+[defaults]
+note = "Media server with web UI on local port"

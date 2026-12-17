@@ -1,0 +1,8 @@
+id = "jpeginfo"
+name = "jpeginfo"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jpeginfo"]

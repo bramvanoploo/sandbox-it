@@ -1,0 +1,11 @@
+id = "font-asul"
+name = "font-asul"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-asul"]
+
+[defaults]
+note = "Font files only; no executable"

@@ -1,0 +1,8 @@
+id = "org-gnome-evolution"
+name = "Evolution"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.Evolution"]

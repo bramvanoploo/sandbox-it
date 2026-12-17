@@ -1,0 +1,11 @@
+id = "go-1-22"
+name = "go@1.22"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["go@1.22"]
+
+[defaults]
+note = "Versioned Go toolchain (1.22)"

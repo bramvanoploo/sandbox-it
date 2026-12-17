@@ -1,0 +1,12 @@
+id = "valkey"
+name = "valkey"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["valkey"]
+
+[defaults]
+note = "Key/value server daemon"
+extra_allow_write = ["/usr/local/var/valkey"]

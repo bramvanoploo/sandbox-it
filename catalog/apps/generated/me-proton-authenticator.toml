@@ -1,0 +1,8 @@
+id = "me-proton-authenticator"
+name = "Proton Authenticator"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["me.proton.Authenticator"]

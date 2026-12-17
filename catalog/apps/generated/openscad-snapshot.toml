@@ -1,0 +1,11 @@
+id = "openscad-snapshot"
+name = "openscad@snapshot"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["openscad@snapshot"]
+
+[defaults]
+note = "Snapshot build of OpenSCAD"

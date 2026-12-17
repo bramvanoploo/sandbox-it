@@ -1,0 +1,8 @@
+id = "sqlite3-to-mysql"
+name = "sqlite3-to-mysql"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sqlite3-to-mysql"]

@@ -1,0 +1,12 @@
+id = "stripe-cli"
+name = "stripe-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["stripe-cli"]
+
+[defaults]
+extra_allowed_domains = ["api.stripe.com"]
+note = "Requires Stripe API key"

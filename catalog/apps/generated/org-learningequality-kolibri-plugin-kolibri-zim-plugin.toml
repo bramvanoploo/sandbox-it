@@ -1,0 +1,11 @@
+id = "org-learningequality-kolibri-plugin-kolibri-zim-plugin"
+name = "Zim Plugin"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.learningequality.Kolibri.Plugin.kolibri-zim-plugin"]
+
+[defaults]
+note = "Kolibri plugin for viewing Zim packages."

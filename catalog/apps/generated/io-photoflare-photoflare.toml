@@ -1,0 +1,11 @@
+id = "io-photoflare-photoflare"
+name = "Photoflare"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.photoflare.photoflare"]
+
+[defaults]
+note = "Image editor; closest creative-media category"

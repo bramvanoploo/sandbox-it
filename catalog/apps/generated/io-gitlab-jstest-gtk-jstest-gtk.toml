@@ -1,0 +1,8 @@
+id = "io-gitlab-jstest-gtk-jstest-gtk"
+name = "jstest_gtk"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gitlab.jstest_gtk.jstest_gtk"]

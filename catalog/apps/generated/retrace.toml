@@ -1,0 +1,11 @@
+id = "retrace"
+name = "retrace"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["retrace"]
+
+[defaults]
+note = "Local-first screen recording plus searchable index"

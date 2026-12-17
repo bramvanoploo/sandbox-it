@@ -1,0 +1,8 @@
+id = "io"
+name = "io"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["io"]

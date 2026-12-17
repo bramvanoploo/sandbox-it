@@ -1,0 +1,11 @@
+id = "font-kolker-brush"
+name = "font-kolker-brush"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-kolker-brush"]
+
+[defaults]
+note = "Font cask; brush script typeface files"

@@ -1,0 +1,12 @@
+id = "io-ente-photos"
+name = "Ente Photos"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.ente.photos"]
+
+[defaults]
+extra_allowed_domains = ["ente.io"]
+note = "Syncs photos with Ente cloud."

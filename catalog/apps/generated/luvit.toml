@@ -1,0 +1,8 @@
+id = "luvit"
+name = "luvit"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["luvit"]

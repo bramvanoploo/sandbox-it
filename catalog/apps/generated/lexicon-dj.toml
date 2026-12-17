@@ -1,0 +1,8 @@
+id = "lexicon-dj"
+name = "lexicon-dj"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["lexicon-dj"]

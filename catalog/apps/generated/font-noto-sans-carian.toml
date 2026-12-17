@@ -1,0 +1,11 @@
+id = "font-noto-sans-carian"
+name = "font-noto-sans-carian"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-noto-sans-carian"]
+
+[defaults]
+note = "Font-only cask; installs typeface files, no executable."

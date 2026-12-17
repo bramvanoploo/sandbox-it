@@ -1,0 +1,11 @@
+id = "wxmaxima"
+name = "wxmaxima"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["wxmaxima"]
+
+[defaults]
+note = "GUI front-end for the Maxima CAS."

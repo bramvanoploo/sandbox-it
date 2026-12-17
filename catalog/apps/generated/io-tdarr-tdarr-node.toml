@@ -1,0 +1,11 @@
+id = "io-tdarr-tdarr-node"
+name = "Tdarr Node"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.tdarr.Tdarr_Node"]
+
+[defaults]
+note = "Headless processing node; needs network access to Tdarr server and read/write on media library."

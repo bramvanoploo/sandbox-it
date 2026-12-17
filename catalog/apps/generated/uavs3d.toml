@@ -1,0 +1,8 @@
+id = "uavs3d"
+name = "uavs3d"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["uavs3d"]

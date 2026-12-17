@@ -1,0 +1,11 @@
+id = "boom"
+name = "boom"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["boom"]
+
+[defaults]
+note = "Real-time audio effect processor"

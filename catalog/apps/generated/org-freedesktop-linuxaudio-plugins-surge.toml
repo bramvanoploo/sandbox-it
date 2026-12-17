@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-plugins-surge"
+name = "Surge Synthesizer"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.Surge"]
+
+[defaults]
+note = "LV2/VST3 synth plugin for a DAW host"

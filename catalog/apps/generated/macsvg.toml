@@ -1,0 +1,8 @@
+id = "macsvg"
+name = "macsvg"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["macsvg"]

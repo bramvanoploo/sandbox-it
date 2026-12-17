@@ -1,0 +1,11 @@
+id = "fiona"
+name = "fiona"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["fiona"]
+
+[defaults]
+note = "Python library for geographic data; no GUI"

@@ -1,0 +1,11 @@
+id = "cassandra-reaper"
+name = "cassandra-reaper"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cassandra-reaper"]
+
+[defaults]
+note = "Long-running management service for Cassandra clusters."

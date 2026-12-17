@@ -1,0 +1,11 @@
+id = "com-retrodev-blastem"
+name = "Blastem"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.retrodev.blastem"]
+
+[defaults]
+note = "Sega Genesis emulator; needs ROM directory access"

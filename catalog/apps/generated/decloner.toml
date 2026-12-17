@@ -1,0 +1,11 @@
+id = "decloner"
+name = "decloner"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["decloner"]
+
+[defaults]
+note = "Duplicate file finder"

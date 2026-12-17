@@ -1,0 +1,11 @@
+id = "sqlpage"
+name = "sqlpage"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["sqlpage"]
+
+[defaults]
+note = "Runs an HTTP server for SQL-driven webapps"

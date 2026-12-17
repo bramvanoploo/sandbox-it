@@ -1,0 +1,12 @@
+id = "uk-co-ibboard-cawbird"
+name = "cawbird"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["uk.co.ibboard.cawbird"]
+
+[defaults]
+extra_allowed_domains = ["twitter.com", "api.twitter.com", "pbs.twimg.com"]
+note = "Twitter client; needs network access"

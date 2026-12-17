@@ -1,0 +1,11 @@
+id = "reproc"
+name = "reproc"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["reproc"]
+
+[defaults]
+note = "C/C++ process library; no standalone binary"

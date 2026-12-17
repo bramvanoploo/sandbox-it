@@ -1,0 +1,11 @@
+id = "pocketbase"
+name = "pocketbase"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pocketbase"]
+
+[defaults]
+note = "Single-binary backend server; writes pb_data and pb_hooks locally."

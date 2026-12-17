@@ -1,0 +1,12 @@
+id = "font-playwrite-it-moderna-guides"
+name = "font-playwrite-it-moderna-guides"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-playwrite-it-moderna-guides"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font package with guide lines; no executable."

@@ -1,0 +1,8 @@
+id = "mplabx-ide"
+name = "mplabx-ide"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mplabx-ide"]

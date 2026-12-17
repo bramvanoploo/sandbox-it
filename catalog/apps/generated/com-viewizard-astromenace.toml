@@ -1,0 +1,11 @@
+id = "com-viewizard-astromenace"
+name = "AstroMenace"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.viewizard.AstroMenace"]
+
+[defaults]
+note = "3D space shooter game."

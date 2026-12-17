@@ -1,0 +1,11 @@
+id = "font-sankofa-display"
+name = "font-sankofa-display"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-sankofa-display"]
+
+[defaults]
+note = "Font cask; installs typeface files into system font directories."

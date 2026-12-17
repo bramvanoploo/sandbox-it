@@ -1,0 +1,11 @@
+id = "io-github-garglk-gargoyle"
+name = "Gargoyle"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.garglk.Gargoyle"]
+
+[defaults]
+note = "Interactive fiction player (Glk)"

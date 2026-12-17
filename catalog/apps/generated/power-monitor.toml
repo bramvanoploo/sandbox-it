@@ -1,0 +1,8 @@
+id = "power-monitor"
+name = "power-monitor"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["power-monitor"]

@@ -1,0 +1,8 @@
+id = "io-github-pd-l2ork-pd-l2ork"
+name = "Pd-L2Ork"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.pd_l2ork.Pd_L2Ork"]

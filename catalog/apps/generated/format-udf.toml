@@ -1,0 +1,8 @@
+id = "format-udf"
+name = "format-udf"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["format-udf"]

@@ -1,0 +1,8 @@
+id = "app-crankboy-crankboy-manager"
+name = "CrankBoy Manager"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["app.crankboy.crankboy-manager"]

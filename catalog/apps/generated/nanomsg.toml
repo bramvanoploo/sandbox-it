@@ -1,0 +1,11 @@
+id = "nanomsg"
+name = "nanomsg"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["nanomsg"]
+
+[defaults]
+note = "C socket library; no executable, used as build dependency"

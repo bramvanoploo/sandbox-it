@@ -1,0 +1,8 @@
+id = "vimr"
+name = "vimr"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["vimr"]

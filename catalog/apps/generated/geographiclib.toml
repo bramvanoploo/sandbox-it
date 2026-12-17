@@ -1,0 +1,11 @@
+id = "geographiclib"
+name = "geographiclib"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["geographiclib"]
+
+[defaults]
+note = "C++ geodesy library; no standalone executable."

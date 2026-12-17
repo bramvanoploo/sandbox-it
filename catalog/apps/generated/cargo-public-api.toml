@@ -1,0 +1,12 @@
+id = "cargo-public-api"
+name = "cargo-public-api"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cargo-public-api"]
+
+[defaults]
+extra_allow_write = ["~/.cargo"]
+note = "Builds crate docs to diff public API."

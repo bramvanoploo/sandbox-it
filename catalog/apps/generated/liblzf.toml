@@ -1,0 +1,11 @@
+id = "liblzf"
+name = "liblzf"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["liblzf"]
+
+[defaults]
+note = "Compression library only; no executable"

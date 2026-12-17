@@ -1,0 +1,11 @@
+id = "io-github-mpc-qt-mpc-qt"
+name = "MPC-QT"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.mpc_qt.mpc-qt"]
+
+[defaults]
+note = "Video player (libmpv frontend)"

@@ -1,0 +1,12 @@
+id = "moe-sable-client"
+name = "Sable"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["moe.sable.client"]
+
+[defaults]
+extra_allowed_domains = ["matrix.org"]
+note = "Matrix client; needs homeserver connectivity."

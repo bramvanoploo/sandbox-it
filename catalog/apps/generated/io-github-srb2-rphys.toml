@@ -1,0 +1,11 @@
+id = "io-github-srb2-rphys"
+name = "SRB2 Reveries"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.srb2.rphys"]
+
+[defaults]
+note = "Mod for Sonic Robo Blast 2; requires SRB2 installed"

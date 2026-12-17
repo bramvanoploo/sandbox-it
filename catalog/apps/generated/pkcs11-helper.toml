@@ -1,0 +1,11 @@
+id = "pkcs11-helper"
+name = "pkcs11-helper"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pkcs11-helper"]
+
+[defaults]
+note = "PKCS#11 helper library"

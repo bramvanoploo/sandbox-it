@@ -1,0 +1,11 @@
+id = "jpeg"
+name = "jpeg"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["jpeg"]
+
+[defaults]
+note = "Library package, no standalone app"

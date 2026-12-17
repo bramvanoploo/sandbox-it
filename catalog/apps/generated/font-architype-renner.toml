@@ -1,0 +1,11 @@
+id = "font-architype-renner"
+name = "font-architype-renner"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-architype-renner"]
+
+[defaults]
+note = "Font package; no executable, installed into system font directory"

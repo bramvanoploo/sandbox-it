@@ -1,0 +1,11 @@
+id = "com-voxdsp-tuxocide"
+name = "Tuxocide"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.voxdsp.Tuxocide"]
+
+[defaults]
+note = "3D FPS game."

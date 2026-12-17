@@ -1,0 +1,8 @@
+id = "rocks-poopjournal-librelinkupdesktop"
+name = "LibreLinkUpDesktop"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["rocks.poopjournal.librelinkupdesktop"]

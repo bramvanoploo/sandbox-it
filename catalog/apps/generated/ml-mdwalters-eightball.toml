@@ -1,0 +1,8 @@
+id = "ml-mdwalters-eightball"
+name = "EightBall"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ml.mdwalters.EightBall"]

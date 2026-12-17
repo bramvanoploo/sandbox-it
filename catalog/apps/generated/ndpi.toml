@@ -1,0 +1,11 @@
+id = "ndpi"
+name = "ndpi"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ndpi"]
+
+[defaults]
+note = "Deep packet inspection library, no standalone app"

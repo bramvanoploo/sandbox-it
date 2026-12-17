@@ -1,0 +1,11 @@
+id = "cppcms"
+name = "cppcms"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cppcms"]
+
+[defaults]
+note = "Web framework library; includes cppcms build tool"

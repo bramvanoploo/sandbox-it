@@ -1,0 +1,11 @@
+id = "io-github-aggalex-wineglass"
+name = "Wineglass"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.aggalex.Wineglass"]
+
+[defaults]
+note = "Front-end for managing Wine prefixes"

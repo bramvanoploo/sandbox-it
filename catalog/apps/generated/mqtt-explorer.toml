@@ -1,0 +1,8 @@
+id = "mqtt-explorer"
+name = "mqtt-explorer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mqtt-explorer"]

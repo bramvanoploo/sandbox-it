@@ -1,0 +1,11 @@
+id = "libayatana-appindicator"
+name = "libayatana-appindicator"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libayatana-appindicator"]
+
+[defaults]
+note = "Shared library for application indicators."

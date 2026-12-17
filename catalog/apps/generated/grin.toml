@@ -1,0 +1,11 @@
+id = "grin"
+name = "grin"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["grin"]
+
+[defaults]
+note = "Runs as a long-lived P2P node/daemon; needs inbound/outbound network access."

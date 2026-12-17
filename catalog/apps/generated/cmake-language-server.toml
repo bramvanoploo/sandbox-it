@@ -1,0 +1,11 @@
+id = "cmake-language-server"
+name = "cmake-language-server"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cmake-language-server"]
+
+[defaults]
+note = "LSP server over stdio"

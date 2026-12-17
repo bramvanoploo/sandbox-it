@@ -1,0 +1,8 @@
+id = "slimerjs"
+name = "slimerjs"
+category = "web-browser"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["slimerjs"]

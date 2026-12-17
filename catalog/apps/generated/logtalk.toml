@@ -1,0 +1,11 @@
+id = "logtalk"
+name = "logtalk"
+category = "cli-tool"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["logtalk"]
+
+[defaults]
+note = "Interactive REPL for the LogTalk language"

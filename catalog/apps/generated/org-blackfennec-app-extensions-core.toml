@@ -1,0 +1,11 @@
+id = "org-blackfennec-app-extensions-core"
+name = "Core"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.blackfennec.app.extensions.core"]
+
+[defaults]
+note = "Extension library component, not standalone app"

@@ -1,0 +1,11 @@
+id = "tgui"
+name = "tgui"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tgui"]
+
+[defaults]
+note = "GUI library for SFML; no standalone binary"

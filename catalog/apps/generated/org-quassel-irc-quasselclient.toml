@@ -1,0 +1,8 @@
+id = "org-quassel-irc-quasselclient"
+name = "Quassel Client"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.quassel_irc.QuasselClient"]

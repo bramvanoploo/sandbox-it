@@ -1,0 +1,11 @@
+id = "org-meshtastic-meshtasticdesktop"
+name = "Meshtastic Desktop"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.meshtastic.MeshtasticDesktop"]
+
+[defaults]
+note = "Communicates with Meshtastic radios over USB/serial; may need device access."

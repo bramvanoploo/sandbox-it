@@ -1,0 +1,12 @@
+id = "googleworkspace-cli"
+name = "googleworkspace-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["googleworkspace-cli"]
+
+[defaults]
+extra_allowed_domains = ["accounts.google.com", "www.googleapis.com"]
+note = "OAuth flow needs browser auth; token cache under config dir"

@@ -1,0 +1,11 @@
+id = "qtwebchannel"
+name = "qtwebchannel"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["qtwebchannel"]
+
+[defaults]
+note = "Qt/JS bridging library; no GUI or CLI entrypoint."

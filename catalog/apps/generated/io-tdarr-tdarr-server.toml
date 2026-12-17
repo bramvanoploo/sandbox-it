@@ -1,0 +1,11 @@
+id = "io-tdarr-tdarr-server"
+name = "Tdarr Server"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.tdarr.Tdarr_Server"]
+
+[defaults]
+note = "Runs as a daemon exposing a web UI"

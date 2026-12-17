@@ -1,0 +1,8 @@
+id = "mumu-x"
+name = "mumu-x"
+category = "ai-agent"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["mumu-x"]

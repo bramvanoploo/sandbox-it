@@ -1,0 +1,8 @@
+id = "ng-log"
+name = "ng-log"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ng-log"]

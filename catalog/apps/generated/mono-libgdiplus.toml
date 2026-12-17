@@ -1,0 +1,11 @@
+id = "mono-libgdiplus"
+name = "mono-libgdiplus"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mono-libgdiplus"]
+
+[defaults]
+note = "GDI+ compatibility shared library for Mono; no standalone binary"

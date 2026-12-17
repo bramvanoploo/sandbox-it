@@ -1,0 +1,12 @@
+id = "rekor-cli"
+name = "rekor-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rekor-cli"]
+
+[defaults]
+extra_allowed_domains = ["rekor.sigstore.dev"]
+note = "Talks to a Rekor transparency log over HTTPS"

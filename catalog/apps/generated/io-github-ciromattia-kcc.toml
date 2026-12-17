@@ -1,0 +1,11 @@
+id = "io-github-ciromattia-kcc"
+name = "KCC"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.ciromattia.kcc"]
+
+[defaults]
+note = "comic/ebook format converter"

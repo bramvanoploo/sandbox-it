@@ -1,0 +1,12 @@
+id = "font-envy-code-r"
+name = "font-envy-code-r"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-envy-code-r"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Monospaced coding font; installs into user font directory."

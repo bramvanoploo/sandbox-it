@@ -1,0 +1,11 @@
+id = "ziggy"
+name = "ziggy"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ziggy"]
+
+[defaults]
+note = "Ziggy data serialization language CLI."

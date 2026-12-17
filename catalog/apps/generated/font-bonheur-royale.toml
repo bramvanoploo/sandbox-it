@@ -1,0 +1,11 @@
+id = "font-bonheur-royale"
+name = "font-bonheur-royale"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-bonheur-royale"]
+
+[defaults]
+note = "Font files only, no executable"

@@ -1,0 +1,12 @@
+id = "font-webdings"
+name = "font-webdings"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-webdings"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts", "/Library/Fonts"]
+note = "Dingbat font cask; no executable component."

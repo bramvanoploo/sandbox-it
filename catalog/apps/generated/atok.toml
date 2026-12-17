@@ -1,0 +1,11 @@
+id = "atok"
+name = "atok"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["atok"]
+
+[defaults]
+note = "IME requires system-level input source registration"

@@ -1,0 +1,11 @@
+id = "libxcomposite"
+name = "libxcomposite"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["libxcomposite"]
+
+[defaults]
+note = "X Composite extension library; no standalone app."

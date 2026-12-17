@@ -1,0 +1,11 @@
+id = "sa-sy-bluerecorder"
+name = "Blue Recorder"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["sa.sy.bluerecorder"]
+
+[defaults]
+note = "Screen recorder; needs Wayland/Xorg portal access"

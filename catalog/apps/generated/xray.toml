@@ -1,0 +1,8 @@
+id = "xray"
+name = "xray"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["xray"]

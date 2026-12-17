@@ -1,0 +1,11 @@
+id = "libxspf"
+name = "libxspf"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libxspf"]
+
+[defaults]
+note = "C++ XSPF playlist read/write library"

@@ -1,0 +1,11 @@
+id = "gh-ost"
+name = "gh-ost"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gh-ost"]
+
+[defaults]
+note = "Runs as a migration daemon against a live MySQL instance"

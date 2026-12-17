@@ -1,0 +1,11 @@
+id = "at-ssh-mitm-server"
+name = "SSH-MITM"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["at.ssh_mitm.server"]
+
+[defaults]
+note = "SSH MITM auditing tool; requires host key/credential setup"

@@ -1,0 +1,11 @@
+id = "codexbar"
+name = "codexbar"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["codexbar"]
+
+[defaults]
+note = "Menu bar usage/limits tracker."

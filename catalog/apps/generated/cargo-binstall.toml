@@ -1,0 +1,13 @@
+id = "cargo-binstall"
+name = "cargo-binstall"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cargo-binstall"]
+
+[defaults]
+extra_allow_write = ["~/.cargo/bin", "~/.cargo/registry"]
+extra_allowed_domains = ["github.com", "api.github.com", "objects.githubusercontent.com", "crates.io", "static.crates.io"]
+note = "Downloads prebuilt binaries into ~/.cargo/bin."

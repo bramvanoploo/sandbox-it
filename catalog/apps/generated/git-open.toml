@@ -1,0 +1,11 @@
+id = "git-open"
+name = "git-open"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["git-open"]
+
+[defaults]
+note = "Launches GitHub pages in the system browser"

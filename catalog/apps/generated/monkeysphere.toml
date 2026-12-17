@@ -1,0 +1,12 @@
+id = "monkeysphere"
+name = "monkeysphere"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["monkeysphere"]
+
+[defaults]
+extra_allow_write = ["~/.monkeysphere"]
+note = "OpenPGP web-of-trust SSH key validation"

@@ -1,0 +1,8 @@
+id = "vc4asm"
+name = "vc4asm"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["vc4asm"]

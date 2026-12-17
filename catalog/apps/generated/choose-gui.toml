@@ -1,0 +1,11 @@
+id = "choose-gui"
+name = "choose-gui"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["choose-gui"]
+
+[defaults]
+note = "Reads stdin, writes stdout; GUI fallback optional"

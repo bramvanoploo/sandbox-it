@@ -1,0 +1,12 @@
+id = "ldcli"
+name = "ldcli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["ldcli"]
+
+[defaults]
+extra_allowed_domains = ["api.launchdarkly.com"]
+note = "Talks to LaunchDarkly API"

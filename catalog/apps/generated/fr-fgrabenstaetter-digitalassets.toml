@@ -1,0 +1,8 @@
+id = "fr-fgrabenstaetter-digitalassets"
+name = "Digital Assets"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["fr.fgrabenstaetter.DigitalAssets"]

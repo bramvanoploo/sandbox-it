@@ -1,0 +1,11 @@
+id = "ping-island"
+name = "ping-island"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["ping-island"]
+
+[defaults]
+note = "Menu bar monitor for coding agent sessions"

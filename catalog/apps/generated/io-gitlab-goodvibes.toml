@@ -1,0 +1,11 @@
+id = "io-gitlab-goodvibes"
+name = "Goodvibes"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.gitlab.Goodvibes"]
+
+[defaults]
+note = "Internet radio player; no audio editing"

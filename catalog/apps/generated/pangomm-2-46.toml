@@ -1,0 +1,11 @@
+id = "pangomm-2-46"
+name = "pangomm@2.46"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pangomm@2.46"]
+
+[defaults]
+note = "Versioned C++ bindings library for Pango."

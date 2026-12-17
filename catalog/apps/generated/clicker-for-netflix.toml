@@ -1,0 +1,12 @@
+id = "clicker-for-netflix"
+name = "clicker-for-netflix"
+category = "web-browser"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["clicker-for-netflix"]
+
+[defaults]
+extra_allowed_domains = ["netflix.com", "nflxvideo.net", "nflximg.net"]
+note = "Wrapper app for Netflix streaming"

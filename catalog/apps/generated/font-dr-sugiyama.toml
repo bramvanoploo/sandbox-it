@@ -1,0 +1,8 @@
+id = "font-dr-sugiyama"
+name = "font-dr-sugiyama"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-dr-sugiyama"]

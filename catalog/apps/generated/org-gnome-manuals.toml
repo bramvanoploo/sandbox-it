@@ -1,0 +1,8 @@
+id = "org-gnome-manuals"
+name = "Manuals"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.gnome.Manuals"]

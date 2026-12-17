@@ -1,0 +1,11 @@
+id = "blis"
+name = "blis"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["blis"]
+
+[defaults]
+note = "Build-time library; no interactive binary"

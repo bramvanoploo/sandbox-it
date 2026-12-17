@@ -1,0 +1,11 @@
+id = "lutgen"
+name = "lutgen"
+category = "video-creative"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lutgen"]
+
+[defaults]
+note = "Generates/applies color LUTs for grading workflows"

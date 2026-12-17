@@ -1,0 +1,11 @@
+id = "io-github-efogdev-mpris-timer"
+name = "Play Timer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.efogdev.mpris-timer"]
+
+[defaults]
+note = "Small GTK timer helper"

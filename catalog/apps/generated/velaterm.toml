@@ -1,0 +1,11 @@
+id = "velaterm"
+name = "velaterm"
+category = "ai-agent"
+app_type = "tui"
+tier = "generated"
+
+[match]
+binaries = ["velaterm"]
+
+[defaults]
+note = "Terminal multiplexer for AI coding agents"

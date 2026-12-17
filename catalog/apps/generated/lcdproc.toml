@@ -1,0 +1,11 @@
+id = "lcdproc"
+name = "lcdproc"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["lcdproc"]
+
+[defaults]
+note = "Long-running daemon; clients (lcdproc/lcdexec) are separate."

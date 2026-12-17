@@ -1,0 +1,8 @@
+id = "dog-unix-cantata-cantata"
+name = "Cantata"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["dog.unix.cantata.Cantata"]

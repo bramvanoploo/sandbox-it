@@ -1,0 +1,11 @@
+id = "font-montez"
+name = "font-montez"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-montez"]
+
+[defaults]
+note = "Font-only cask; script typeface, no executable."

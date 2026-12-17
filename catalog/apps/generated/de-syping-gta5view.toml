@@ -1,0 +1,8 @@
+id = "de-syping-gta5view"
+name = "gta5view"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["de.syping.gta5view"]

@@ -1,0 +1,11 @@
+id = "org-kicad-kicad-library-templates"
+name = "Templates"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kicad.KiCad.Library.Templates"]
+
+[defaults]
+note = "KiCad library template data package; no standalone app"

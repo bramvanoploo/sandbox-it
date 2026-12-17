@@ -1,0 +1,8 @@
+id = "tentacle-sync-studio"
+name = "tentacle-sync-studio"
+category = "video-creative"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tentacle-sync-studio"]

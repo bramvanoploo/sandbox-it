@@ -1,0 +1,8 @@
+id = "trino"
+name = "trino"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["trino"]

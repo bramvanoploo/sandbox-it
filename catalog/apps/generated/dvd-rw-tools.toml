@@ -1,0 +1,8 @@
+id = "dvd-rw-tools"
+name = "dvd+rw-tools"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["dvd+rw-tools"]

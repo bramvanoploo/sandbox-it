@@ -1,0 +1,8 @@
+id = "tunetag"
+name = "tunetag"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["tunetag"]

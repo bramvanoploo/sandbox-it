@@ -1,0 +1,12 @@
+id = "skate"
+name = "skate"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["skate"]
+
+[defaults]
+extra_allow_write = ["~/.config/skate"]
+note = "Persists key-value store to config dir"

@@ -1,0 +1,11 @@
+id = "pyenv-ccache"
+name = "pyenv-ccache"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["pyenv-ccache"]
+
+[defaults]
+note = "pyenv plugin using ccache for faster builds"

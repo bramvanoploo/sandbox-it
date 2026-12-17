@@ -1,0 +1,11 @@
+id = "mariadb-11-4"
+name = "mariadb@11.4"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["mariadb@11.4"]
+
+[defaults]
+note = "MySQL-compatible database server daemon"

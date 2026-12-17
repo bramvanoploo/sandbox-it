@@ -1,0 +1,11 @@
+id = "gogcli"
+name = "gogcli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["gogcli"]
+
+[defaults]
+extra_allowed_domains = ["accounts.google.com", "www.googleapis.com", "oauth2.googleapis.com"]

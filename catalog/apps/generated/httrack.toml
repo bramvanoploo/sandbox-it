@@ -1,0 +1,11 @@
+id = "httrack"
+name = "httrack"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["httrack"]
+
+[defaults]
+note = "Offline site copier; CLI with optional interactive mode"

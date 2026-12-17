@@ -1,0 +1,11 @@
+id = "understand"
+name = "understand"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["understand"]
+
+[defaults]
+note = "Code visualization/exploration tool"

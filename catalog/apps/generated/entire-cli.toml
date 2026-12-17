@@ -1,0 +1,11 @@
+id = "entire-cli"
+name = "entire-cli"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["entire-cli"]
+
+[defaults]
+note = "CLI helper that captures AI agent sessions into git"

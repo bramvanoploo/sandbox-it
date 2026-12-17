@@ -1,0 +1,12 @@
+id = "font-tiny5-duo"
+name = "font-tiny5-duo"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-tiny5-duo"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts", "/Library/Fonts"]
+note = "Font cask; bold pixel typeface files only"

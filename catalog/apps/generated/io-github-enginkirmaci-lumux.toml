@@ -1,0 +1,11 @@
+id = "io-github-enginkirmaci-lumux"
+name = "Lumux"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.enginkirmaci.lumux"]
+
+[defaults]
+note = "Philips Hue sync; needs LAN access to Hue bridge"

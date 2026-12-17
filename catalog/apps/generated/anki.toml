@@ -1,0 +1,11 @@
+id = "anki"
+name = "anki"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["anki"]
+
+[defaults]
+note = "Spaced-repetition flashcard study app"

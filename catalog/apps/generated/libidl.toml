@@ -1,0 +1,11 @@
+id = "libidl"
+name = "libidl"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libidl"]
+
+[defaults]
+note = "CORBA IDL parsing library; dependency only"

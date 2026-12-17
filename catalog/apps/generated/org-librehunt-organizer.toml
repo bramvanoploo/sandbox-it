@@ -1,0 +1,12 @@
+id = "org-librehunt-organizer"
+name = "Organizer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.librehunt.Organizer"]
+
+[defaults]
+extra_allow_write = ["~/Documents", "~/Downloads"]
+note = "Moves/renames user files into folders"

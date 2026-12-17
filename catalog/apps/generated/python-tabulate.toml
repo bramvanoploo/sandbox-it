@@ -1,0 +1,11 @@
+id = "python-tabulate"
+name = "python-tabulate"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["python-tabulate"]
+
+[defaults]
+note = "Table formatting library."

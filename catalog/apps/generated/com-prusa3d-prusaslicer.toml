@@ -1,0 +1,11 @@
+id = "com-prusa3d-prusaslicer"
+name = "PrusaSlicer"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["com.prusa3d.PrusaSlicer"]
+
+[defaults]
+note = "3D print slicer; writes G-code output files"

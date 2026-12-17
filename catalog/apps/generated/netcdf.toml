@@ -1,0 +1,11 @@
+id = "netcdf"
+name = "netcdf"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["netcdf"]
+
+[defaults]
+note = "C library and data format; no GUI"

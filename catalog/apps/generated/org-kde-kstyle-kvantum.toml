@@ -1,0 +1,8 @@
+id = "org-kde-kstyle-kvantum"
+name = "Kvantum theme engine"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.kde.KStyle.Kvantum"]

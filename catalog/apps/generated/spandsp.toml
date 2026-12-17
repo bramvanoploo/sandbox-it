@@ -1,0 +1,11 @@
+id = "spandsp"
+name = "spandsp"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["spandsp"]
+
+[defaults]
+note = "DSP library for telephony; no standalone executable."

@@ -1,0 +1,12 @@
+id = "gitbucket"
+name = "gitbucket"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["gitbucket"]
+
+[defaults]
+extra_allow_write = ["./data"]
+note = "Scala web server; needs writable home/data dir"

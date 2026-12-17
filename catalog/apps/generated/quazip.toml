@@ -1,0 +1,11 @@
+id = "quazip"
+name = "quazip"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["quazip"]
+
+[defaults]
+note = "C++ ZIP library, no standalone UI"

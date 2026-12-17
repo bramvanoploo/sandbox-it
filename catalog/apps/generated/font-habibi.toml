@@ -1,0 +1,12 @@
+id = "font-habibi"
+name = "font-habibi"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-habibi"]
+
+[defaults]
+extra_allow_write = ["~/Library/Fonts"]
+note = "Font cask: installs font files only, no executable."

@@ -1,0 +1,11 @@
+id = "font-bonbon"
+name = "font-bonbon"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-bonbon"]
+
+[defaults]
+note = "Font files only, no executable"

@@ -1,0 +1,8 @@
+id = "ro-go-hmlendea-dl-desktop"
+name = "DL: language lessons"
+category = "productivity-chat"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["ro.go.hmlendea.DL-Desktop"]

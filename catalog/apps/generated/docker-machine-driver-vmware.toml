@@ -1,0 +1,11 @@
+id = "docker-machine-driver-vmware"
+name = "docker-machine-driver-vmware"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["docker-machine-driver-vmware"]
+
+[defaults]
+note = "docker-machine plugin binary; invoked by docker-machine."

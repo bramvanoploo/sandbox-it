@@ -1,0 +1,11 @@
+id = "rush"
+name = "rush"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["rush"]
+
+[defaults]
+note = "Restricted shell; restricts filesystem/network access"

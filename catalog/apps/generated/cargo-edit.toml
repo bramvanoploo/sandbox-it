@@ -1,0 +1,8 @@
+id = "cargo-edit"
+name = "cargo-edit"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["cargo-edit"]

@@ -1,0 +1,11 @@
+id = "io-github-accessory-minus-games-client"
+name = "minus_games_client"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["io.github.accessory.minus_games_client"]
+
+[defaults]
+note = "Game client"

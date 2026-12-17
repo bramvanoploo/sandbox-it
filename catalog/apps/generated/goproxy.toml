@@ -1,0 +1,12 @@
+id = "goproxy"
+name = "goproxy"
+category = "background-service"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["goproxy"]
+
+[defaults]
+extra_allowed_domains = ["proxy.golang.org"]
+note = "Caches Go modules locally"

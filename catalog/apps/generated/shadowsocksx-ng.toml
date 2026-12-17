@@ -1,0 +1,11 @@
+id = "shadowsocksx-ng"
+name = "shadowsocksx-ng"
+category = "background-service"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["shadowsocksx-ng"]
+
+[defaults]
+note = "Local SOCKS/HTTP tunnel proxy"

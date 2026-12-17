@@ -1,0 +1,8 @@
+id = "snapmaker-orca"
+name = "snapmaker-orca"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["snapmaker-orca"]

@@ -1,0 +1,11 @@
+id = "org-freedesktop-linuxaudio-plugins-guitarixvst"
+name = "Guitarix VST3"
+category = "audio-production"
+app_type = "gui"
+tier = "generated"
+
+[match]
+flatpak_ids = ["org.freedesktop.LinuxAudio.Plugins.guitarixvst"]
+
+[defaults]
+note = "VST3 plugin loaded by DAW hosts"

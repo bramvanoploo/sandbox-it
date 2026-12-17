@@ -1,0 +1,11 @@
+id = "font-dream-han-sans"
+name = "font-dream-han-sans"
+category = "system-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["font-dream-han-sans"]
+
+[defaults]
+note = "Font package (CJK sans family); no executable app."

@@ -1,0 +1,8 @@
+id = "havn"
+name = "havn"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["havn"]

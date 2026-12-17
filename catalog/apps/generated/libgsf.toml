@@ -1,0 +1,11 @@
+id = "libgsf"
+name = "libgsf"
+category = "system-utility"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["libgsf"]
+
+[defaults]
+note = "I/O abstraction library for structured file formats"

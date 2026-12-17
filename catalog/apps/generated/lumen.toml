@@ -1,0 +1,8 @@
+id = "lumen"
+name = "lumen"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["lumen"]

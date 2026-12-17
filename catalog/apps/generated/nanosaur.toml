@@ -1,0 +1,11 @@
+id = "nanosaur"
+name = "nanosaur"
+category = "desktop-utility"
+app_type = "gui"
+tier = "generated"
+
+[match]
+binaries = ["nanosaur"]
+
+[defaults]
+note = "Retro 3D shooter game"

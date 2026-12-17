@@ -1,0 +1,11 @@
+id = "epubcheck"
+name = "epubcheck"
+category = "cli-tool"
+app_type = "cli"
+tier = "generated"
+
+[match]
+binaries = ["epubcheck"]
+
+[defaults]
+note = "Java-based EPUB validator"
