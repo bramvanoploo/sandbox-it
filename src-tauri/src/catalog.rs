@@ -20,20 +20,32 @@ pub struct CatalogPresetOverride {
     pub summary: String,
 }
 
-#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct CatalogDefaults {
-    #[serde(default)]
     pub chromium_proxy_hint: Option<bool>,
-    #[serde(default)]
     pub working_dir: Option<String>,
-    #[serde(default)]
     pub extra_allow_write: Vec<String>,
-    #[serde(default)]
     pub extra_allowed_domains: Vec<String>,
-    #[serde(default)]
     pub note: Option<String>,
-    #[serde(default)]
     pub extra_capabilities: Option<CapabilitiesConfig>,
+}
+
+/// payload_json stores authoring keys as snake_case; the JS boundary sees camelCase.
+#[derive(Debug, Deserialize)]
+struct CatalogPayloadDefaults {
+    #[serde(default)]
+    chromium_proxy_hint: Option<bool>,
+    #[serde(default)]
+    working_dir: Option<String>,
+    #[serde(default)]
+    extra_allow_write: Vec<String>,
+    #[serde(default)]
+    extra_allowed_domains: Vec<String>,
+    #[serde(default)]
+    note: Option<String>,
+    #[serde(default)]
+    extra_capabilities: Option<CapabilitiesConfig>,
 }
 
 #[derive(Debug, Clone, Serialize)]

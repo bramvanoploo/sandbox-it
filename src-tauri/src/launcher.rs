@@ -251,6 +251,9 @@ mod tests {
                     parameters: vec![],
                     working_dir: None,
                     chromium_proxy_hint: false,
+                    extra_allow_write: vec![],
+                    extra_allowed_domains: vec![],
+                    extra_capabilities: None,
                 },
                 None,
             )

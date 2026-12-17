@@ -27,6 +27,13 @@ pub struct CreateProfileInput {
     pub working_dir: Option<String>,
     #[serde(default)]
     pub chromium_proxy_hint: bool,
+    /// Catalog deltas merged on top of the preset config (see docs/CATALOG_HANDOFF.md §5).
+    #[serde(default)]
+    pub extra_allow_write: Vec<String>,
+    #[serde(default)]
+    pub extra_allowed_domains: Vec<String>,
+    #[serde(default)]
+    pub extra_capabilities: Option<super::schema::CapabilitiesConfig>,
 }
 
 #[derive(Debug, Clone)]
@@ -222,12 +229,31 @@ impl ProfileStore {
             .map(|w| w.trim().to_string())
             .filter(|w| !w.is_empty());
 
-        let sandbox = build_preset_sandbox(
+        let mut sandbox = build_preset_sandbox(
             input.category,
             &input.preset_id,
             input.app_type,
             working_dir.as_deref(),
         )?;
+
+        // Catalog deltas: additive only (mirror of scripts/build-catalog.ts applyDeltas).
+        for path in &input.extra_allow_write {
+            super::presets::push_unique(&mut sandbox.filesystem.allow_write, path);
+        }
+        for domain in &input.extra_allowed_domains {
+            super::presets::push_unique(&mut sandbox.network.allowed_domains, domain);
+        }
+        if let Some(extra) = input.extra_capabilities {
+            let caps = sandbox.capabilities.get_or_insert_with(Default::default);
+            caps.display |= extra.display;
+            caps.gpu |= extra.gpu;
+            caps.audio_playback |= extra.audio_playback;
+            caps.audio_capture |= extra.audio_capture;
+            caps.video_capture |= extra.video_capture;
+            caps.desktop_portals |= extra.desktop_portals;
+            caps.clipboard |= extra.clipboard;
+            caps.pty |= extra.pty;
+        }
 
         let mut profile = AppProfile {
             schema_version: 1,
@@ -365,6 +391,9 @@ mod tests {
             }],
             working_dir: Some("~/Music".to_string()),
             chromium_proxy_hint: false,
+            extra_allow_write: vec![],
+            extra_allowed_domains: vec![],
+            extra_capabilities: None,
         }
     }
 
@@ -500,5 +529,92 @@ mod tests {
         assert_eq!(first.id, "opencode");
         assert_eq!(second.id, "opencode-2");
         assert_eq!(third.id, "opencode-3");
+    }
+
+    #[test]
+    fn test_catalog_deltas_merge_onto_preset_config() {
+        let tmp = TempStoreDir::new("deltas");
+        let store = tmp.store();
+
+        let mut input = make_input("Antigravity");
+        input.category = AppCategory::AiAgent;
+        input.preset_id = "project-only".to_string();
+        input.app_type = AppType::Tui;
+        input.working_dir = Some("~/Projects".to_string());
+        input.extra_allow_write = vec!["~/.config/Antigravity".to_string()];
+        input.extra_allowed_domains = vec!["generativelanguage.googleapis.com:443".to_string()];
+        input.extra_capabilities = Some(crate::profiles::schema::CapabilitiesConfig {
+            audio_capture: true,
+            ..Default::default()
+        });
+
+        let profile = store.create_from_preset(input, None).expect("create with deltas");
+        assert!(
+            profile
+                .sandbox
+                .filesystem
+                .allow_write
+                .iter()
+                .any(|p| p == "~/.config/Antigravity"),
+            "extra_allow_write must be merged"
+        );
+        assert!(
+            profile
+                .sandbox
+                .network
+                .allowed_domains
+                .iter()
+                .any(|d| d == "generativelanguage.googleapis.com:443"),
+            "extra_allowed_domains must be merged"
+        );
+        let caps = profile.sandbox.capabilities.expect("capabilities present");
+        assert!(caps.audio_capture, "extra capability must be OR-ed in");
+        assert!(caps.pty, "preset capability must survive the merge");
+        assert!(
+            profile.sandbox.filesystem.deny_read.iter().any(|p| p == "~/.ssh"),
+            "baseline deny list must survive the merge"
+        );
+    }
+
+    #[test]
+    fn test_merged_delta_config_passes_srt_sidecar_zod_check() {
+        let triple = env!("TAURI_ENV_TARGET_TRIPLE");
+        let manifest_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+        let sidecar = manifest_dir.join("binaries").join(format!("srt-sidecar-{triple}"));
+        let is_real_binary = fs::metadata(&sidecar).map(|m| m.len() > 1024).unwrap_or(false);
+        assert!(
+            is_real_binary,
+            "compiled srt-sidecar expected at {} (run ./scripts/build-sidecar.sh)",
+            sidecar.display()
+        );
+
+        let tmp = TempStoreDir::new("sidecar-deltas");
+        let store = tmp.store();
+
+        let mut input = make_input("Antigravity");
+        input.category = AppCategory::AiAgent;
+        input.preset_id = "project-only".to_string();
+        input.app_type = AppType::Tui;
+        input.working_dir = Some("~/Projects".to_string());
+        input.extra_allow_write = vec!["~/.config/Antigravity".to_string()];
+        input.extra_allowed_domains = vec!["generativelanguage.googleapis.com:443".to_string()];
+        input.extra_capabilities = Some(crate::profiles::schema::CapabilitiesConfig {
+            audio_capture: true,
+            ..Default::default()
+        });
+
+        store.create_from_preset(input, None).expect("create with deltas");
+        let runtime_path = store.runtime_dir.join("antigravity.sandbox.json");
+        let output = std::process::Command::new(&sidecar)
+            .arg("--check-env")
+            .arg("--settings")
+            .arg(&runtime_path)
+            .output()
+            .expect("srt-sidecar should execute");
+        assert!(
+            output.status.success(),
+            "srt-sidecar rejected merged delta config: {}",
+            String::from_utf8_lossy(&output.stderr)
+        );
     }
 }

@@ -52,7 +52,7 @@ fn preset(
     }
 }
 
-fn push_unique(list: &mut Vec<String>, item: &str) {
+pub(crate) fn push_unique(list: &mut Vec<String>, item: &str) {
     let trimmed = item.trim();
     if !trimmed.is_empty() && !list.iter().any(|existing| existing == trimmed) {
         list.push(trimmed.to_string());

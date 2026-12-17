@@ -128,4 +128,7 @@ export interface CreateProfileInput {
   parameters: CommandParameter[];
   workingDir?: string | null;
   chromiumProxyHint?: boolean;
+  extraAllowWrite?: string[];
+  extraAllowedDomains?: string[];
+  extraCapabilities?: Partial<CapabilitiesConfig>;
 }
