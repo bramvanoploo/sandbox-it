@@ -1,0 +1,10 @@
+id = "okular"
+name = "Okular"
+category = "desktop-utility"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["org.kde.okular"]
+flatpak_ids = ["org.kde.okular"]
+binaries = ["okular"]

@@ -1,0 +1,8 @@
+id = "ripgrep"
+name = "ripgrep"
+category = "cli-tool"
+app_type = "cli"
+tier = "curated"
+
+[match]
+binaries = ["rg"]

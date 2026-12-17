@@ -1,0 +1,11 @@
+id = "firefox"
+name = "Firefox"
+category = "web-browser"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["firefox"]
+flatpak_ids = ["org.mozilla.firefox"]
+bundle_ids = ["org.mozilla.firefox"]
+binaries = ["firefox"]

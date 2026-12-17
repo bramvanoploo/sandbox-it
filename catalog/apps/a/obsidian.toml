@@ -1,0 +1,13 @@
+id = "obsidian"
+name = "Obsidian"
+category = "productivity-chat"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["obsidian"]
+flatpak_ids = ["md.obsidian.Obsidian"]
+binaries = ["obsidian"]
+
+[defaults]
+note = "Vault folder is writable; no network unless connected-app preset is chosen."

@@ -1,0 +1,10 @@
+id = "obs"
+name = "OBS Studio"
+category = "video-creative"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["com.obsproject.Studio"]
+flatpak_ids = ["com.obsproject.Studio"]
+binaries = ["obs"]

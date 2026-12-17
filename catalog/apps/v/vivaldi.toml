@@ -1,0 +1,14 @@
+id = "vivaldi"
+name = "Vivaldi"
+category = "web-browser"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["vivaldi"]
+flatpak_ids = ["com.vivaldi.Vivaldi"]
+bundle_ids = ["com.vivaldi.Vivaldi"]
+binaries = ["vivaldi"]
+
+[defaults]
+chromium_proxy_hint = true

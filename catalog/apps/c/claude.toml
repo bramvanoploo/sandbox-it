@@ -1,0 +1,11 @@
+id = "claude"
+name = "Claude Code"
+category = "ai-agent"
+app_type = "tui"
+tier = "curated"
+
+[match]
+binaries = ["claude"]
+
+[defaults]
+working_dir = "~/Projects"

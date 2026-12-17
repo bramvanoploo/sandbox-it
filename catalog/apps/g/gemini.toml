@@ -1,0 +1,11 @@
+id = "gemini"
+name = "Gemini CLI"
+category = "ai-agent"
+app_type = "tui"
+tier = "curated"
+
+[match]
+binaries = ["gemini"]
+
+[defaults]
+working_dir = "~/Projects"

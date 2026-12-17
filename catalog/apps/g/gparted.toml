@@ -1,0 +1,12 @@
+id = "gparted"
+name = "GParted"
+category = "system-utility"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["gparted"]
+binaries = ["gparted"]
+
+[defaults]
+note = "Partitioning touches privileged host services; run as read-only inspector."

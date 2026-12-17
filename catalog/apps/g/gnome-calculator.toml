@@ -1,0 +1,9 @@
+id = "gnome-calculator"
+name = "GNOME Calculator"
+category = "desktop-utility"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["org.gnome.Calculator"]
+binaries = ["gnome-calculator"]

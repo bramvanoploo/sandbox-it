@@ -1,0 +1,11 @@
+id = "codex"
+name = "Codex CLI"
+category = "ai-agent"
+app_type = "tui"
+tier = "curated"
+
+[match]
+binaries = ["codex"]
+
+[defaults]
+working_dir = "~/Projects"

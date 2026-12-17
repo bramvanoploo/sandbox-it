@@ -1,0 +1,10 @@
+id = "kdenlive"
+name = "Kdenlive"
+category = "video-creative"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["org.kde.kdenlive"]
+flatpak_ids = ["org.kde.kdenlive"]
+binaries = ["kdenlive"]

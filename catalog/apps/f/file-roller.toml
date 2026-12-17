@@ -1,0 +1,9 @@
+id = "file-roller"
+name = "File Roller"
+category = "desktop-utility"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["org.gnome.FileRoller"]
+binaries = ["file-roller"]

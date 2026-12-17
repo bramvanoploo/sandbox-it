@@ -1,0 +1,9 @@
+id = "baobab"
+name = "Disk Usage Analyzer"
+category = "system-utility"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["org.gnome.baobab"]
+binaries = ["baobab"]

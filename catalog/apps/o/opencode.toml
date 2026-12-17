@@ -1,0 +1,11 @@
+id = "opencode"
+name = "OpenCode"
+category = "ai-agent"
+app_type = "tui"
+tier = "curated"
+
+[match]
+binaries = ["opencode"]
+
+[defaults]
+working_dir = "~/Projects"

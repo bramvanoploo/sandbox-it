@@ -1,0 +1,8 @@
+id = "htop"
+name = "htop"
+category = "cli-tool"
+app_type = "tui"
+tier = "curated"
+
+[match]
+binaries = ["htop"]

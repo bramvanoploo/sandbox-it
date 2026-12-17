@@ -1,0 +1,9 @@
+id = "element"
+name = "Element"
+category = "productivity-chat"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["Element"]
+binaries = ["element"]

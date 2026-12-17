@@ -1,0 +1,10 @@
+id = "signal"
+name = "Signal"
+category = "productivity-chat"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["signal"]
+flatpak_ids = ["org.signal.Signal"]
+binaries = ["signal-desktop"]

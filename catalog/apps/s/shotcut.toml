@@ -1,0 +1,10 @@
+id = "shotcut"
+name = "Shotcut"
+category = "video-creative"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["shotcut"]
+flatpak_ids = ["org.shotcut.Shotcut"]
+binaries = ["shotcut"]

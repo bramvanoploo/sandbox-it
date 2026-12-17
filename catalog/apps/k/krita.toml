@@ -1,0 +1,10 @@
+id = "krita"
+name = "Krita"
+category = "video-creative"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["org.kde.krita"]
+flatpak_ids = ["org.kde.krita"]
+binaries = ["krita"]

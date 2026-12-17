@@ -1,0 +1,13 @@
+id = "edge"
+name = "Microsoft Edge"
+category = "web-browser"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["microsoft-edge"]
+bundle_ids = ["com.microsoft.edgemac"]
+binaries = ["microsoft-edge"]
+
+[defaults]
+chromium_proxy_hint = true

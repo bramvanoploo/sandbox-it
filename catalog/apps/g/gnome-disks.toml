@@ -1,0 +1,12 @@
+id = "gnome-disks"
+name = "Disks"
+category = "system-utility"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["org.gnome.DiskUtility"]
+binaries = ["gnome-disks"]
+
+[defaults]
+note = "Low-level disk tools talk to privileged host services; prefer read-only-inspector."

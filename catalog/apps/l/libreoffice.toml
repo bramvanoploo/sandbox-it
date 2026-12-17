@@ -1,0 +1,10 @@
+id = "libreoffice"
+name = "LibreOffice"
+category = "productivity-chat"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["libreoffice-writer"]
+flatpak_ids = ["org.libreoffice.LibreOffice"]
+binaries = ["libreoffice", "soffice"]

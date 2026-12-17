@@ -1,0 +1,11 @@
+id = "inkscape"
+name = "Inkscape"
+category = "video-creative"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["org.inkscape.Inkscape"]
+flatpak_ids = ["org.inkscape.Inkscape"]
+bundle_ids = ["org.inkscape.Inkscape"]
+binaries = ["inkscape"]

@@ -1,0 +1,11 @@
+id = "helix"
+name = "Helix"
+category = "ai-agent"
+app_type = "tui"
+tier = "curated"
+
+[match]
+binaries = ["hx"]
+
+[defaults]
+working_dir = "~/Projects"

@@ -1,0 +1,10 @@
+id = "discord"
+name = "Discord"
+category = "productivity-chat"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["discord"]
+flatpak_ids = ["com.discord.Discord"]
+binaries = ["discord"]

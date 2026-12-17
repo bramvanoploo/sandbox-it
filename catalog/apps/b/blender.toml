@@ -1,0 +1,10 @@
+id = "blender"
+name = "Blender"
+category = "video-creative"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["blender"]
+flatpak_ids = ["org.blender.Blender"]
+binaries = ["blender"]

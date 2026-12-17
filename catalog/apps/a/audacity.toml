@@ -1,0 +1,11 @@
+id = "audacity"
+name = "Audacity"
+category = "audio-production"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["audacity"]
+flatpak_ids = ["org.audacityteam.Audacity"]
+bundle_ids = ["org.audacityteam.Audacity"]
+binaries = ["audacity"]

@@ -1,0 +1,17 @@
+id = "antigravity"
+name = "Antigravity"
+category = "ai-agent"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["antigravity"]
+bundle_ids = ["com.google.antigravity"]
+binaries = ["antigravity"]
+
+[defaults]
+chromium_proxy_hint = true
+working_dir = "~/Projects"
+extra_allow_write = ["~/.config/Antigravity"]
+extra_allowed_domains = ["generativelanguage.googleapis.com:443"]
+note = "Protects SSH & cloud keys while keeping workspace edits and AI APIs working."

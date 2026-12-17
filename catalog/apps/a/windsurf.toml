@@ -1,0 +1,13 @@
+id = "windsurf"
+name = "Windsurf"
+category = "ai-agent"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["windsurf"]
+binaries = ["windsurf"]
+
+[defaults]
+chromium_proxy_hint = true
+working_dir = "~/Projects"

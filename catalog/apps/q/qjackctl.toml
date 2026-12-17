@@ -1,0 +1,9 @@
+id = "qjackctl"
+name = "QjackCTL"
+category = "audio-production"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["qjackctl"]
+binaries = ["qjackctl"]

@@ -1,0 +1,13 @@
+id = "google-chrome"
+name = "Google Chrome"
+category = "web-browser"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["google-chrome"]
+bundle_ids = ["com.google.Chrome"]
+binaries = ["google-chrome"]
+
+[defaults]
+chromium_proxy_hint = true

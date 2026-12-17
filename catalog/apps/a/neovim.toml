@@ -1,0 +1,11 @@
+id = "neovim"
+name = "Neovim"
+category = "ai-agent"
+app_type = "tui"
+tier = "curated"
+
+[match]
+binaries = ["nv"]
+
+[defaults]
+working_dir = "~/Projects"

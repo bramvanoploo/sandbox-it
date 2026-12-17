@@ -1,0 +1,10 @@
+id = "telegram"
+name = "Telegram"
+category = "productivity-chat"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["telegramdesktop"]
+flatpak_ids = ["org.telegram.desktop"]
+binaries = ["telegram-desktop"]

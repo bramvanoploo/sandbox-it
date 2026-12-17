@@ -1,0 +1,10 @@
+id = "handbrake"
+name = "HandBrake"
+category = "video-creative"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["HandBrake"]
+flatpak_ids = ["fr.handbrake.HandBrake"]
+binaries = ["HandBrake"]

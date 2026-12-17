@@ -1,0 +1,8 @@
+id = "jq"
+name = "jq"
+category = "cli-tool"
+app_type = "cli"
+tier = "curated"
+
+[match]
+binaries = ["jq"]

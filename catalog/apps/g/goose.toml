@@ -1,0 +1,11 @@
+id = "goose"
+name = "Goose"
+category = "ai-agent"
+app_type = "tui"
+tier = "curated"
+
+[match]
+binaries = ["goose"]
+
+[defaults]
+working_dir = "~/Projects"

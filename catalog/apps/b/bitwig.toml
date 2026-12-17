@@ -1,0 +1,9 @@
+id = "bitwig"
+name = "Bitwig Studio"
+category = "audio-production"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["com.bitwig.BitwigStudio"]
+binaries = ["bitwig-studio"]

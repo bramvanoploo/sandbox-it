@@ -1,0 +1,9 @@
+id = "gnome-system-monitor"
+name = "System Monitor"
+category = "system-utility"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["org.gnome.SystemMonitor"]
+binaries = ["gnome-system-monitor"]

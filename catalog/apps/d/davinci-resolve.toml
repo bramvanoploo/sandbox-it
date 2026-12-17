@@ -1,0 +1,9 @@
+id = "davinci-resolve"
+name = "DaVinci Resolve"
+category = "video-creative"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["davinci-resolve"]
+binaries = ["resolve"]

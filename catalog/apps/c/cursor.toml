@@ -1,0 +1,13 @@
+id = "cursor"
+name = "Cursor"
+category = "ai-agent"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["cursor"]
+binaries = ["cursor"]
+
+[defaults]
+chromium_proxy_hint = true
+working_dir = "~/Projects"

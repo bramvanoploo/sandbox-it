@@ -1,0 +1,9 @@
+id = "claude-desktop"
+name = "Claude Desktop"
+category = "productivity-chat"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["Claude"]
+bundle_ids = ["com.anthropic.claude"]

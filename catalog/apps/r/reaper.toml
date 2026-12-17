@@ -1,0 +1,8 @@
+id = "reaper"
+name = "REAPER"
+category = "audio-production"
+app_type = "gui"
+tier = "curated"
+
+[match]
+binaries = ["reaper"]

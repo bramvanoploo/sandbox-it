@@ -1,0 +1,15 @@
+id = "vscode"
+name = "Visual Studio Code"
+category = "ai-agent"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["code"]
+flatpak_ids = ["com.visualstudio.code"]
+bundle_ids = ["com.microsoft.VSCode"]
+binaries = ["code"]
+
+[defaults]
+chromium_proxy_hint = true
+working_dir = "~/Projects"

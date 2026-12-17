@@ -514,7 +514,9 @@ async function main(): Promise<void> {
       errors.push(...entryErrors.map((e) => `entry #${index}: ${e}`));
       return;
     }
-    valid.push(raw as CatalogEntry);
+    // Re-parse so zod defaults (empty match lists) are applied before collision checks.
+    const parsed = entrySchema.safeParse(raw);
+    if (parsed.success) valid.push(parsed.data);
   });
 
   errors.push(...checkCollisions(valid));

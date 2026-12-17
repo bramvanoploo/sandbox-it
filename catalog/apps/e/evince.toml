@@ -1,0 +1,9 @@
+id = "evince"
+name = "Evince"
+category = "desktop-utility"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["org.gnome.Evince"]
+binaries = ["evince"]

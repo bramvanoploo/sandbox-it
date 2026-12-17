@@ -1,0 +1,11 @@
+id = "zed"
+name = "Zed"
+category = "ai-agent"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["zed"]
+flatpak_ids = ["dev.zed.Zed"]
+bundle_ids = ["dev.zed.Zed"]
+binaries = ["zed"]

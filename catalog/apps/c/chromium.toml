@@ -1,0 +1,10 @@
+id = "chromium"
+name = "Chromium"
+category = "web-browser"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["chromium", "chromium-browser"]
+flatpak_ids = ["org.chromium.Chromium"]
+binaries = ["chromium"]

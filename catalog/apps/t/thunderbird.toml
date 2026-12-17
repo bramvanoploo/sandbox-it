@@ -1,0 +1,10 @@
+id = "thunderbird"
+name = "Thunderbird"
+category = "productivity-chat"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["thunderbird"]
+flatpak_ids = ["org.mozilla.Thunderbird"]
+binaries = ["thunderbird"]

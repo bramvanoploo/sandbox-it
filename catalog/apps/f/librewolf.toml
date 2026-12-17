@@ -1,0 +1,9 @@
+id = "librewolf"
+name = "Librewolf"
+category = "web-browser"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["librewolf"]
+binaries = ["librewolf"]

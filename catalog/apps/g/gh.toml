@@ -1,0 +1,11 @@
+id = "gh"
+name = "GitHub CLI"
+category = "cli-tool"
+app_type = "cli"
+tier = "curated"
+
+[match]
+binaries = ["gh"]
+
+[defaults]
+note = "Use connected-tool preset for GitHub API access."

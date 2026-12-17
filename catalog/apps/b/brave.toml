@@ -1,0 +1,14 @@
+id = "brave"
+name = "Brave"
+category = "web-browser"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["Brave"]
+flatpak_ids = ["com.brave.Browser"]
+bundle_ids = ["com.brave.Browser"]
+binaries = ["brave"]
+
+[defaults]
+chromium_proxy_hint = true

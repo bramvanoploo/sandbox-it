@@ -1,0 +1,10 @@
+id = "slack"
+name = "Slack"
+category = "productivity-chat"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["slack"]
+flatpak_ids = ["com.slack.Slack"]
+binaries = ["slack"]

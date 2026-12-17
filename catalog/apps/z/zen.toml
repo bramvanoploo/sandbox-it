@@ -1,0 +1,13 @@
+id = "zen"
+name = "Zen Browser"
+category = "web-browser"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["zen-browser"]
+flatpak_ids = ["app.zen_browser.zen"]
+binaries = ["zen"]
+
+[defaults]
+chromium_proxy_hint = true

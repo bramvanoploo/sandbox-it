@@ -1,0 +1,8 @@
+id = "fzf"
+name = "fzf"
+category = "cli-tool"
+app_type = "tui"
+tier = "curated"
+
+[match]
+binaries = ["fzf"]

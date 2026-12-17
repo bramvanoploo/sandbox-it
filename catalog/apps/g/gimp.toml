@@ -1,0 +1,11 @@
+id = "gimp"
+name = "GIMP"
+category = "video-creative"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["gimp"]
+flatpak_ids = ["org.gimp.GIMP"]
+bundle_ids = ["org.gimp.GIMP"]
+binaries = ["gimp"]

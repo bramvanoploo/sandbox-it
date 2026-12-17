@@ -1,0 +1,8 @@
+id = "ardour"
+name = "Ardour"
+category = "audio-production"
+app_type = "gui"
+tier = "curated"
+
+[match]
+binaries = ["ardour"]

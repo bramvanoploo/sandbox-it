@@ -1,0 +1,9 @@
+id = "pavucontrol"
+name = "PulseAudio Volume Control"
+category = "system-utility"
+app_type = "gui"
+tier = "curated"
+
+[match]
+desktop_ids = ["pavucontrol"]
+binaries = ["pavucontrol"]

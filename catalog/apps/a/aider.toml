@@ -1,0 +1,11 @@
+id = "aider"
+name = "Aider"
+category = "ai-agent"
+app_type = "tui"
+tier = "curated"
+
+[match]
+binaries = ["aider"]
+
+[defaults]
+working_dir = "~/Projects"

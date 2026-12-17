@@ -1,0 +1,8 @@
+id = "ollama"
+name = "Ollama"
+category = "background-service"
+app_type = "cli"
+tier = "curated"
+
+[match]
+binaries = ["ollama"]
