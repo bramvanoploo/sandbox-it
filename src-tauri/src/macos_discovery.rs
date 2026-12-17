@@ -22,6 +22,9 @@ fn map_apple_category(raw: &str) -> Vec<String> {
     if lower.contains("productivity") || lower.contains("business") || lower.contains("social") {
         out.push("Office".to_string());
     }
+    if lower.contains("utilities") {
+        out.push("Utility".to_string());
+    }
     out
 }
 
@@ -114,6 +117,8 @@ pub fn parse_macos_app_bundle(bundle_dir: &Path) -> Option<DiscoveredApp> {
         terminal: false,
         desktop_file: bundle_dir.display().to_string(),
         categories,
+        keywords: vec![],
+        mime_types: vec![],
         comment: None,
     })
 }

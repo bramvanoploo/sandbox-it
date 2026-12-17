@@ -243,6 +243,54 @@ pub fn list_categories() -> Vec<CategoryDefinition> {
             ],
         },
         CategoryDefinition {
+            id: AppCategory::SystemUtility,
+            label: "System & Hardware Utility".to_string(),
+            description: "Disk managers, system monitors, file managers, and hardware/settings utilities.".to_string(),
+            default_app_type: AppType::Gui,
+            folder_prompt_label: "Allowed folder (optional)".to_string(),
+            default_folders: vec!["~/Documents".to_string()],
+            presets: vec![
+                preset(
+                    "read-only-inspector",
+                    "Read-Only Inspector",
+                    "View system or hardware info safely; writes only to /tmp, with no internet access.",
+                    ProtectionLevel::Strict,
+                    true,
+                ),
+                preset(
+                    "local-utility",
+                    "Local Utility",
+                    "Can edit your chosen folder and /tmp, with no internet access.",
+                    ProtectionLevel::Balanced,
+                    false,
+                ),
+            ],
+        },
+        CategoryDefinition {
+            id: AppCategory::DesktopUtility,
+            label: "General Desktop Utility".to_string(),
+            description: "Calculators, PDF/image viewers, text editors, and everyday desktop tools.".to_string(),
+            default_app_type: AppType::Gui,
+            folder_prompt_label: "Working folder".to_string(),
+            default_folders: vec!["~/Documents".to_string()],
+            presets: vec![
+                preset(
+                    "offline-app",
+                    "Offline App",
+                    "Runs offline with reads allowed and writes limited to /tmp.",
+                    ProtectionLevel::Strict,
+                    true,
+                ),
+                preset(
+                    "connected-app",
+                    "Connected App",
+                    "Can edit your chosen folder and reach the internet while hiding personal keys.",
+                    ProtectionLevel::Balanced,
+                    false,
+                ),
+            ],
+        },
+        CategoryDefinition {
             id: AppCategory::CliTool,
             label: "Command-Line Tool / Script".to_string(),
             description: "Terminal utilities and scripts without GUI, audio, camera, or GPU hardware.".to_string(),
@@ -543,6 +591,65 @@ pub fn build_preset_sandbox(
             })
         }
 
+        (AppCategory::SystemUtility, "read-only-inspector") => Ok(SandboxRuntimeConfig {
+            capabilities: Some(CapabilitiesConfig {
+                display: true,
+                gpu: true,
+                desktop_portals: true,
+                ..Default::default()
+            }),
+            network: offline_network(),
+            filesystem: base_filesystem(&[], false),
+            credentials: None,
+            seccomp: None,
+        }),
+        (AppCategory::SystemUtility, "local-utility") => {
+            let folder = resolved_folder(working_dir, "~/Documents");
+            Ok(SandboxRuntimeConfig {
+                capabilities: Some(CapabilitiesConfig {
+                    display: true,
+                    gpu: true,
+                    desktop_portals: true,
+                    clipboard: true,
+                    ..Default::default()
+                }),
+                network: offline_network(),
+                filesystem: base_filesystem(&[folder], true),
+                credentials: None,
+                seccomp: None,
+            })
+        }
+
+        (AppCategory::DesktopUtility, "offline-app") => Ok(SandboxRuntimeConfig {
+            capabilities: Some(CapabilitiesConfig {
+                display: true,
+                gpu: true,
+                desktop_portals: true,
+                clipboard: true,
+                ..Default::default()
+            }),
+            network: offline_network(),
+            filesystem: base_filesystem(&[], false),
+            credentials: None,
+            seccomp: None,
+        }),
+        (AppCategory::DesktopUtility, "connected-app") => {
+            let folder = resolved_folder(working_dir, "~/Documents");
+            Ok(SandboxRuntimeConfig {
+                capabilities: Some(CapabilitiesConfig {
+                    display: true,
+                    gpu: true,
+                    desktop_portals: true,
+                    clipboard: true,
+                    ..Default::default()
+                }),
+                network: open_internet_network(),
+                filesystem: base_filesystem(&[folder], true),
+                credentials: None,
+                seccomp: None,
+            })
+        }
+
         (AppCategory::CliTool, "offline-readonly") => Ok(SandboxRuntimeConfig {
             capabilities: Some(CapabilitiesConfig {
                 pty: true,
@@ -634,7 +741,7 @@ mod tests {
     #[test]
     fn test_all_seven_categories_have_valid_presets() {
         let categories = list_categories();
-        assert_eq!(categories.len(), 7);
+        assert_eq!(categories.len(), 9);
 
         let mut total_presets = 0;
         for cat in &categories {
@@ -656,7 +763,7 @@ mod tests {
                 total_presets += 1;
             }
         }
-        assert_eq!(total_presets, 17);
+        assert_eq!(total_presets, 21);
     }
 
     #[test]
@@ -738,6 +845,7 @@ mod tests {
             (AppCategory::VideoCreative, "streaming-cloud"),
             (AppCategory::ProductivityChat, "connected-app"),
             (AppCategory::ProductivityChat, "calls-ready"),
+            (AppCategory::DesktopUtility, "connected-app"),
             (AppCategory::CliTool, "connected-tool"),
         ];
 

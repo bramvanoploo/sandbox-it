@@ -16,6 +16,8 @@ pub enum AppCategory {
     AudioProduction,
     VideoCreative,
     ProductivityChat,
+    SystemUtility,
+    DesktopUtility,
     CliTool,
     BackgroundService,
 }

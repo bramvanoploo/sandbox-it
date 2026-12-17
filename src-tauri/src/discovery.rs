@@ -17,6 +17,8 @@ pub struct DiscoveredApp {
     pub terminal: bool,
     pub desktop_file: String,
     pub categories: Vec<String>,
+    pub keywords: Vec<String>,
+    pub mime_types: Vec<String>,
     pub comment: Option<String>,
 }
 
@@ -121,6 +123,8 @@ pub fn parse_desktop_entry(content: &str, path: &Path) -> Option<DiscoveredApp> 
     let mut hidden = false;
     let mut no_display = false;
     let mut categories: Vec<String> = Vec::new();
+    let mut keywords: Vec<String> = Vec::new();
+    let mut mime_types: Vec<String> = Vec::new();
 
     for raw_line in content.lines() {
         let line = raw_line.trim();
@@ -180,6 +184,22 @@ pub fn parse_desktop_entry(content: &str, path: &Path) -> Option<DiscoveredApp> 
                     .map(ToString::to_string)
                     .collect();
             }
+            "Keywords" if keywords.is_empty() => {
+                keywords = val
+                    .split(';')
+                    .map(str::trim)
+                    .filter(|s| !s.is_empty())
+                    .map(ToString::to_string)
+                    .collect();
+            }
+            "MimeType" => {
+                mime_types = val
+                    .split(';')
+                    .map(str::trim)
+                    .filter(|s| !s.is_empty())
+                    .map(ToString::to_string)
+                    .collect();
+            }
             _ => {}
         }
     }
@@ -208,6 +228,8 @@ pub fn parse_desktop_entry(content: &str, path: &Path) -> Option<DiscoveredApp> 
         terminal,
         desktop_file: path.display().to_string(),
         categories,
+        keywords,
+        mime_types,
         comment,
     })
 }
@@ -443,6 +465,8 @@ Exec="/opt/firefox/firefox" --class="Firefox" %u --new-window %F
 Icon=firefox
 Terminal=false
 Categories=Network;WebBrowser;
+Keywords=Internet;WWW;Browser;
+MimeType=text/html;application/xhtml+xml;
 
 [Desktop Action new-private-window]
 Name=Open a New Private Window
@@ -458,6 +482,8 @@ Exec=/opt/firefox/firefox --private-window
         assert_eq!(app.icon.as_deref(), Some("firefox"));
         assert!(!app.terminal);
         assert_eq!(app.categories, vec!["Network", "WebBrowser"]);
+        assert_eq!(app.keywords, vec!["Internet", "WWW", "Browser"]);
+        assert_eq!(app.mime_types, vec!["text/html", "application/xhtml+xml"]);
         assert_eq!(app.comment.as_deref(), Some("Browse the Web"));
     }
 
