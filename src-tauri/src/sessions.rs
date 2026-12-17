@@ -1,5 +1,5 @@
 use serde::{Deserialize, Serialize};
-use std::collections::HashMap;
+use std::collections::{HashMap, VecDeque};
 use std::fs::File;
 use std::io::{BufRead, BufReader, Write};
 use std::path::{Path, PathBuf};
@@ -17,7 +17,7 @@ use crate::activity::{
     append_rotated_jsonl, now_iso_timestamp, parse_sidecar_event, ActivityEntry, ActivityKind,
     ActivityOutcome, ActivityStore, ParsedSidecarEvent, PendingAsk,
 };
-use crate::profiles::schema::{AppCategory, AppProfile};
+use crate::profiles::schema::{AppCategory, AppProfile, NetworkConfig};
 use crate::profiles::store::ProfileStore;
 use crate::sidecar::{resolve_seccomp_path, resolve_sidecar_path};
 
@@ -114,6 +114,29 @@ pub fn expand_tilde_working_dir(raw: Option<&str>, home_dir: Option<&Path>) -> O
         return home_dir.map(|h| h.join(rest));
     }
     Some(PathBuf::from(trimmed))
+}
+
+pub fn prepare_app_data_env(profile_id: &str, cmd: &mut Command) {
+    #[cfg(target_os = "linux")]
+    {
+        if let Ok(base) = crate::paths::app_data_dir(profile_id) {
+            let dirs = [
+                ("XDG_CONFIG_HOME", base.join("config")),
+                ("XDG_DATA_HOME", base.join("data")),
+                ("XDG_STATE_HOME", base.join("state")),
+                ("XDG_CACHE_HOME", base.join("cache")),
+            ];
+            for (var, path) in dirs {
+                if std::fs::create_dir_all(&path).is_ok() {
+                    cmd.env(var, path);
+                }
+            }
+        }
+    }
+    #[cfg(not(target_os = "linux"))]
+    {
+        let _ = (profile_id, cmd);
+    }
 }
 
 pub fn build_sidecar_args(
@@ -478,7 +501,8 @@ impl SessionManager {
             cmd.args(&args)
                 .stdin(Stdio::null())
                 .stdout(Stdio::null())
-                .stderr(Stdio::null());
+                .stderr(Stdio::piped());
+            prepare_app_data_env(&profile.id, &mut cmd);
 
             if let Some(dir) = expand_tilde_working_dir(
                 profile.target.working_dir.as_deref(),
@@ -509,34 +533,107 @@ impl SessionManager {
                     libc::close(control_w);
                     #[cfg(target_os = "linux")]
                     {
-                        // Ensure srt-sidecar receives SIGTERM if sandbox-it crashes or is SIGKILLed.
+                        // Bind PDEATHSIG to the long-lived reaper thread below so
+                        // srt-sidecar is cleaned up if sandbox-it crashes or is SIGKILLed,
+                        // without firing when the spawn_blocking worker thread idles out.
                         libc::prctl(libc::PR_SET_PDEATHSIG, libc::SIGTERM);
                     }
                     Ok(())
                 });
             }
 
-            let mut child: Child = match cmd.spawn() {
-                Ok(c) => c,
-                Err(err) => {
+            let (spawn_tx, spawn_rx) = mpsc::channel::<Result<u32, String>>();
+            let (registered_tx, registered_rx) = mpsc::channel::<()>();
+            let session_id = self.allocate_session_id();
+            let app_clone = app.clone();
+            let profile_id = profile.id.clone();
+
+            // Spawn + events reader + child reaper on a dedicated long-lived thread
+            std::thread::spawn(move || {
+                let mut child: Child = match cmd.spawn() {
+                    Ok(c) => c,
+                    Err(err) => {
+                        unsafe {
+                            libc::close(events_r);
+                            libc::close(events_w);
+                            libc::close(control_r);
+                            libc::close(control_w);
+                        }
+                        let _ = spawn_tx.send(Err(format!("Failed to start srt-sidecar: {err}")));
+                        return;
+                    }
+                };
+
+                // Reaper closes child ends of pipes
+                unsafe {
+                    libc::close(events_w);
+                    libc::close(control_r);
+                }
+
+                let pid = child.id();
+                let stderr_lines = Arc::new(Mutex::new(VecDeque::<String>::with_capacity(12)));
+                let stderr_handle = child.stderr.take().map(|pipe| {
+                    let buf = Arc::clone(&stderr_lines);
+                    std::thread::spawn(move || {
+                        let reader = BufReader::new(pipe);
+                        for line in reader.lines().map_while(Result::ok) {
+                            let trimmed = line.trim();
+                            if trimmed.is_empty() {
+                                continue;
+                            }
+                            let mut guard = buf.lock().unwrap();
+                            if guard.len() >= 12 {
+                                guard.pop_front();
+                            }
+                            guard.push_back(trimmed.to_string());
+                        }
+                    })
+                });
+
+                if spawn_tx.send(Ok(pid)).is_err() || registered_rx.recv().is_err() {
                     unsafe {
                         libc::close(events_r);
-                        libc::close(events_w);
-                        libc::close(control_r);
-                        libc::close(control_w);
                     }
-                    return Err(format!("Failed to start srt-sidecar: {err}"));
+                    let _ = child.kill();
+                    let _ = child.wait();
+                    return;
                 }
+
+                let file = unsafe { File::from_raw_fd(events_r) };
+                let reader = BufReader::new(file);
+                let manager = app_clone.state::<SessionManager>();
+                for line in reader.lines().map_while(Result::ok) {
+                    manager.handle_sidecar_line(&app_clone, &profile_id, &line);
+                }
+                let exit_status = child.wait().ok();
+                if let Some(handle) = stderr_handle {
+                    let _ = handle.join();
+                }
+
+                let failed = exit_status.map(|s| !s.success()).unwrap_or(true);
+                if failed {
+                    let tail: Vec<String> = stderr_lines.lock().unwrap().iter().cloned().collect();
+                    if !tail.is_empty() {
+                        manager.record_synthetic_activity(
+                            &app_clone,
+                            &profile_id,
+                            ActivityOutcome::Info,
+                            ActivityKind::Session,
+                            "Process error output".to_string(),
+                            Some(tail.join(" | ")),
+                        );
+                    }
+                }
+
+                manager.remove_session_if_id(&app_clone, &profile_id, session_id);
+            });
+
+            let pid = match spawn_rx.recv() {
+                Ok(Ok(pid)) => pid,
+                Ok(Err(err)) => return Err(err),
+                Err(_) => return Err("Failed to start srt-sidecar: spawn thread exited".to_string()),
             };
 
-            // Parent closes child ends of pipes
-            unsafe {
-                libc::close(events_w);
-                libc::close(control_r);
-            }
-
-            let pid = child.id();
-            let session_id = self.allocate_session_id();
             let (ctrl_tx, ctrl_rx) = mpsc::channel::<String>();
 
             let summary = SessionSummary {
@@ -570,19 +667,7 @@ impl SessionManager {
                 }
             });
 
-            // Events reader + child reaper thread
-            let app_clone = app.clone();
-            let profile_id = profile.id.clone();
-            std::thread::spawn(move || {
-                let file = unsafe { File::from_raw_fd(events_r) };
-                let reader = BufReader::new(file);
-                let manager = app_clone.state::<SessionManager>();
-                for line in reader.lines().map_while(Result::ok) {
-                    manager.handle_sidecar_line(&app_clone, &profile_id, &line);
-                }
-                let _ = child.wait();
-                manager.remove_session_if_id(&app_clone, &profile_id, session_id);
-            });
+            let _ = registered_tx.send(());
 
             self.emit_sessions_and_refresh_tray(app);
             Ok(summary)
@@ -892,6 +977,20 @@ impl SessionManager {
     }
 }
 
+/// Add `target` to one domain list and remove it from the other, so the
+/// allow and deny lists stay disjoint (user rule).
+fn apply_domain_rule(network: &mut NetworkConfig, target: &str, allow: bool) {
+    let (into, out_of) = if allow {
+        (&mut network.allowed_domains, &mut network.denied_domains)
+    } else {
+        (&mut network.denied_domains, &mut network.allowed_domains)
+    };
+    if !into.iter().any(|d| d == target) {
+        into.push(target.to_string());
+    }
+    out_of.retain(|d| d != target);
+}
+
 #[tauri::command]
 pub async fn launch_app(app: AppHandle, id: String) -> Result<SessionSummary, String> {
     tauri::async_runtime::spawn_blocking(move || {
@@ -1071,6 +1170,25 @@ mod tests {
         let deny_val: serde_json::Value = serde_json::from_str(&deny).unwrap();
         assert_eq!(deny_val["allow"], false);
         assert_eq!(deny_val["reason"], "user-denied");
+    }
+
+    #[test]
+    fn test_apply_domain_rule_is_exclusive_and_dedupes() {
+        let mut net = NetworkConfig {
+            allowed_domains: vec!["evil.com".to_string()],
+            denied_domains: vec!["evil.com".to_string()],
+            ..Default::default()
+        };
+        apply_domain_rule(&mut net, "evil.com", true);
+        assert_eq!(net.allowed_domains, vec!["evil.com"]);
+        assert!(net.denied_domains.is_empty());
+        apply_domain_rule(&mut net, "evil.com", true);
+        assert_eq!(net.allowed_domains.len(), 1);
+        apply_domain_rule(&mut net, "evil.com", false);
+        assert_eq!(net.denied_domains, vec!["evil.com"]);
+        assert!(net.allowed_domains.is_empty());
+        apply_domain_rule(&mut net, "evil.com:80", true);
+        assert_eq!(net.allowed_domains, vec!["evil.com:80"]);
     }
 
     #[test]
