@@ -9,8 +9,6 @@
   import { themeStore } from '$lib/theme.svelte';
   import type { ThemeMode } from '$lib/types/sandbox';
 
-  let { isMacOS }: { isMacOS: boolean } = $props();
-
   const themeOptions: Array<{ value: ThemeMode; label: string }> = [
     { value: 'system-full', label: 'System (Full)' },
     { value: 'system-accent', label: 'System (Accent)' },
@@ -104,21 +102,19 @@
       </p>
     </div>
 
-    {#if !isMacOS}
-      <div class="flex items-center justify-between gap-3">
-        <div class="min-w-0">
-          <p class="text-xs font-medium">Start on login</p>
-          <p class="text-xs text-muted-foreground">
-            Launch Sandbox-It automatically when you sign in.
-          </p>
-        </div>
-        <Switch
-          checked={settingsStore.appSettings.start_on_login}
-          aria-label="Start on login"
-          onchange={(checked) => void settingsStore.setAppSetting('start_on_login', checked)}
-        />
+    <div class="flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <p class="text-xs font-medium">Start on login</p>
+        <p class="text-xs text-muted-foreground">
+          Launch Sandbox-It automatically when you sign in.
+        </p>
       </div>
-    {/if}
+      <Switch
+        checked={settingsStore.appSettings.start_on_login}
+        aria-label="Start on login"
+        onchange={(checked) => void settingsStore.setAppSetting('start_on_login', checked)}
+      />
+    </div>
 
     <div class="flex items-center justify-between gap-3">
       <div class="min-w-0">

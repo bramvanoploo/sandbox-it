@@ -97,7 +97,52 @@ pub fn apply_autostart(enabled: bool) -> Result<(), String> {
     }
 }
 
-#[cfg(not(target_os = "linux"))]
+pub fn render_launch_agent_plist(exe: &str) -> String {
+    format!(
+        r#"<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.sandbox-it.app</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>{exe}</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+</dict>
+</plist>
+"#
+    )
+}
+
+#[cfg(target_os = "macos")]
+pub fn apply_autostart(enabled: bool) -> Result<(), String> {
+    let file = dirs::home_dir()
+        .ok_or_else(|| "Could not determine home directory".to_string())?
+        .join("Library")
+        .join("LaunchAgents")
+        .join("com.sandbox-it.app.plist");
+    if enabled {
+        // AppImage runs from a transient mount; APPIMAGE points at the real file.
+        let exe = std::env::var_os("APPIMAGE")
+            .map(PathBuf::from)
+            .or_else(|| std::env::current_exe().ok())
+            .ok_or_else(|| "Could not determine the executable path".to_string())?;
+        std::fs::create_dir_all(file.parent().unwrap()).map_err(|e| e.to_string())?;
+        std::fs::write(&file, render_launch_agent_plist(&exe.to_string_lossy()))
+            .map_err(|e| e.to_string())
+    } else {
+        match std::fs::remove_file(&file) {
+            Ok(_) => Ok(()),
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
+            Err(e) => Err(e.to_string()),
+        }
+    }
+}
+
+#[cfg(not(any(target_os = "linux", target_os = "macos")))]
 pub fn apply_autostart(_enabled: bool) -> Result<(), String> {
     Ok(())
 }
@@ -210,6 +255,15 @@ mod tests {
         let loaded = load_settings_from(&path);
         assert_eq!(loaded.scale, 1.5);
         assert_eq!(loaded.theme_mode, "system-full");
+    }
+
+    #[test]
+    fn launch_agent_plist_launches_executable_at_load() {
+        let plist = render_launch_agent_plist("/Applications/Sandbox-It.app/Contents/MacOS/sandbox-it");
+        assert!(plist.contains("<string>com.sandbox-it.app</string>"));
+        assert!(plist.contains("/Applications/Sandbox-It.app/Contents/MacOS/sandbox-it"));
+        assert!(plist.contains("<key>RunAtLoad</key>"));
+        assert!(plist.contains("<true/>"));
     }
 
     #[test]
