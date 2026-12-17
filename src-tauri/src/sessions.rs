@@ -507,6 +507,11 @@ impl SessionManager {
                     }
                     libc::close(events_r);
                     libc::close(control_w);
+                    #[cfg(target_os = "linux")]
+                    {
+                        // Ensure srt-sidecar receives SIGTERM if sandbox-it crashes or is SIGKILLed.
+                        libc::prctl(libc::PR_SET_PDEATHSIG, libc::SIGTERM);
+                    }
                     Ok(())
                 });
             }
@@ -610,12 +615,21 @@ impl SessionManager {
             }
         }
 
-        // Wait briefly for clean exit, otherwise drop from map
+        // Wait briefly for clean exit, otherwise escalate to SIGKILL and drop from map
         for _ in 0..20 {
             if !self.sessions.lock().unwrap().contains_key(profile_id) {
                 return Ok(());
             }
             std::thread::sleep(std::time::Duration::from_millis(50));
+        }
+
+        #[cfg(unix)]
+        {
+            if pid > 0 {
+                unsafe {
+                    libc::kill(pid as libc::pid_t, libc::SIGKILL);
+                }
+            }
         }
 
         self.sessions.lock().unwrap().remove(profile_id);
@@ -625,6 +639,23 @@ impl SessionManager {
             .retain(|_, ask| ask.profile_id != profile_id);
         self.emit_sessions_and_refresh_tray(app);
         Ok(())
+    }
+
+    pub fn stop_all_gui_sessions(&self, app: &AppHandle) {
+        let gui_profile_ids: Vec<String> = {
+            let sessions = self.sessions.lock().unwrap();
+            sessions
+                .iter()
+                .filter_map(|(id, s)| match &s.control {
+                    Some(SessionControl::Bridge { .. }) => None,
+                    Some(SessionControl::Pipe(_)) | None => Some(id.clone()),
+                })
+                .collect()
+        };
+
+        for profile_id in gui_profile_ids {
+            let _ = self.stop_session(app, &profile_id);
+        }
     }
 
     pub fn restart_unprotected(

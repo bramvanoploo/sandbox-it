@@ -12,6 +12,8 @@ pub mod sidecar;
 pub mod theme;
 pub mod tray;
 
+use tauri::Manager;
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let mut builder = tauri::Builder::default();
@@ -61,6 +63,13 @@ pub fn run() {
             sessions::respond_to_ask,
             sessions::allow_blocked_domain,
         ])
-        .run(tauri::generate_context!())
-        .expect("error while running sandbox-it");
+        .build(tauri::generate_context!())
+        .expect("error while building sandbox-it")
+        .run(|app_handle, event| {
+            if let tauri::RunEvent::Exit = event {
+                app_handle
+                    .state::<sessions::SessionManager>()
+                    .stop_all_gui_sessions(app_handle);
+            }
+        });
 }

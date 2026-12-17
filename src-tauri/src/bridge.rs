@@ -259,6 +259,11 @@ fn run_with_tray_bridge(
             }
             libc::close(events_r);
             libc::close(control_w);
+            #[cfg(target_os = "linux")]
+            {
+                // Clean up srt-sidecar if the standalone `--run` wrapper dies unexpectedly.
+                libc::prctl(libc::PR_SET_PDEATHSIG, libc::SIGTERM);
+            }
             Ok(())
         });
     }
