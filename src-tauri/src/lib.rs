@@ -15,6 +15,23 @@ pub mod tray;
 
 use tauri::Manager;
 
+fn should_show_window(start_hidden: bool, tray_init_ok: bool) -> bool {
+    !start_hidden || !tray_init_ok
+}
+
+#[cfg(test)]
+mod tests {
+    use super::should_show_window;
+
+    #[test]
+    fn test_should_show_window_truth_table() {
+        assert!(should_show_window(false, true));
+        assert!(should_show_window(false, false));
+        assert!(should_show_window(true, false));
+        assert!(!should_show_window(true, true));
+    }
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let mut builder = tauri::Builder::default();
@@ -34,8 +51,25 @@ pub fn run() {
         .manage(sessions::SessionManager::default())
         .setup(|app| {
             bridge::start_daemon_socket_server(app.handle().clone());
-            if let Err(err) = tray::init_tray(app.handle()) {
+            let tray_result = tray::init_tray(app.handle());
+            if let Err(err) = &tray_result {
                 eprintln!("sandbox-it tray init warning: {err}");
+            }
+            let tray_ok = tray_result.is_ok();
+
+            if let Some(window) = app.get_webview_window("main") {
+                if should_show_window(settings::load_settings().start_hidden, tray_ok) {
+                    let _ = window.show();
+                }
+                let tray_window = window.clone();
+                window.on_window_event(move |event| {
+                    if let tauri::WindowEvent::CloseRequested { api, .. } = event {
+                        if settings::load_settings().close_to_tray {
+                            api.prevent_close();
+                            let _ = tray_window.hide();
+                        }
+                    }
+                });
             }
             Ok(())
         })
