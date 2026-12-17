@@ -1,0 +1,40 @@
+{
+  "plugins": ["@sveltejs/opencode"],
+  "mcp": {
+    "servers": {
+      "tauri-mcp": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@hypothesi/tauri-mcp-server"
+        ]
+      },
+      "shadcn": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "shadcn@latest",
+          "mcp"
+        ]
+      },
+      "playwright": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@playwright/mcp"
+        ]
+      },
+      "chrome-devtools": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "chrome-devtools-mcp"
+        ]
+      }
+    }
+  }
+}

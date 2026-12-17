@@ -18,3 +18,6 @@ src-tauri/binaries/vendor/
 # OS / Editor
 .DS_Store
 *.swp
+
+# Tailwind docs snapshot: source-available upstream license, sync per machine, never commit
+.opencode/skills/tailwind-4-docs/references/docs/
