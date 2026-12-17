@@ -4,6 +4,7 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  color-scheme: light;
   --radius: 0.5rem;
   --background: #fafafa;
   --foreground: #18181b;
@@ -27,6 +28,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --background: #0f1115;
   --foreground: #f4f4f5;
   --card: #161920;

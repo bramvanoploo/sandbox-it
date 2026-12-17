@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import { invoke } from '@tauri-apps/api/core';
   import {
+    ChevronDown,
     Palette,
     Play,
     Plus,
@@ -435,17 +436,20 @@
           <div class="flex items-center gap-1.5">
             <Palette class="size-3.5 text-muted-foreground" />
             <label class="sr-only" for="theme-mode-select">Theme mode</label>
-            <select
-              id="theme-mode-select"
-              class="h-8 rounded-md border border-input bg-card px-2 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              value={themeStore.mode}
-              onchange={(e) =>
-                themeStore.setMode((e.currentTarget as HTMLSelectElement).value as ThemeMode)}
-            >
-              {#each themeOptions as option}
-                <option value={option.value}>{option.label}</option>
-              {/each}
-            </select>
+            <div class="relative">
+              <select
+                id="theme-mode-select"
+                class="h-8 rounded-md border border-input bg-card px-2 pr-7 text-xs text-foreground appearance-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                value={themeStore.mode}
+                onchange={(e) =>
+                  themeStore.setMode((e.currentTarget as HTMLSelectElement).value as ThemeMode)}
+              >
+                {#each themeOptions as option}
+                  <option value={option.value}>{option.label}</option>
+                {/each}
+              </select>
+              <ChevronDown class="size-3.5 text-muted-foreground absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
+            </div>
           </div>
           <Button variant="outline" size="sm" onclick={runCheckEnv} disabled={envLoading}>
             <RefreshCw class="size-3.5 {envLoading ? 'animate-spin' : ''}" />
