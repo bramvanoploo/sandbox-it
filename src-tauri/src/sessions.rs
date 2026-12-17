@@ -1214,6 +1214,12 @@ mod tests {
         assert!(net.allowed_domains.is_empty());
         apply_domain_rule(&mut net, "evil.com:80", true);
         assert_eq!(net.allowed_domains, vec!["evil.com:80"]);
+        // Verbatim: host:port is a distinct rule from the bare domain.
+        apply_domain_rule(&mut net, "evil.com", true);
+        assert_eq!(
+            net.allowed_domains,
+            vec!["evil.com:80".to_string(), "evil.com".to_string()]
+        );
     }
 
     #[test]
