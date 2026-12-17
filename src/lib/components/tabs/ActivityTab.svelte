@@ -25,8 +25,7 @@
   );
   let keyword = $state('');
   let newestFirst = $state(true);
-  let allowingTarget = $state<string | null>(null);
-  let blockingTarget = $state<string | null>(null);
+  let inFlightTarget = $state<string | null>(null);
   let actionMessage = $state<string | null>(null);
 
   const linuxFilesTelemetryLimited = $derived.by(() => {
@@ -55,31 +54,22 @@
     selectedTypes = next;
   }
 
-  async function allowEntry(entry: ActivityEntry) {
+  async function applyRule(entry: ActivityEntry) {
     if (entry.kind !== 'network') return;
-    allowingTarget = entry.target;
+    inFlightTarget = entry.target;
     actionMessage = null;
     try {
-      await sessionsApi.allowBlockedDomain(profile.id, entry.target, true);
-      actionMessage = `Allowed ${entry.target} in ${profile.name}'s rules.`;
+      if (entry.outcome === 'blocked') {
+        await sessionsApi.allowBlockedDomain(profile.id, entry.target, true);
+        actionMessage = `Allowed ${entry.target} in ${profile.name}'s rules.`;
+      } else if (entry.outcome === 'allowed') {
+        await sessionsApi.denyBlockedDomain(profile.id, entry.target, true);
+        actionMessage = `Blocked ${entry.target} in ${profile.name}'s rules.`;
+      }
     } catch (err) {
       actionMessage = err instanceof Error ? err.message : String(err);
     } finally {
-      allowingTarget = null;
-    }
-  }
-
-  async function denyEntry(entry: ActivityEntry) {
-    if (entry.kind !== 'network') return;
-    blockingTarget = entry.target;
-    actionMessage = null;
-    try {
-      await sessionsApi.denyBlockedDomain(profile.id, entry.target, true);
-      actionMessage = `Blocked ${entry.target} in ${profile.name}'s rules.`;
-    } catch (err) {
-      actionMessage = err instanceof Error ? err.message : String(err);
-    } finally {
-      blockingTarget = null;
+      inFlightTarget = null;
     }
   }
 
@@ -217,27 +207,21 @@
               </p>
             </div>
 
-            {#if entry.outcome === 'blocked' && entry.kind === 'network'}
-              <div class="flex items-center gap-1.5 shrink-0">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  disabled={allowingTarget === entry.target}
-                  onclick={() => allowEntry(entry)}
-                >
+            {#if entry.kind === 'network' && (entry.outcome === 'blocked' || entry.outcome === 'allowed')}
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={inFlightTarget === entry.target}
+                onclick={() => applyRule(entry)}
+              >
+                {#if entry.outcome === 'blocked'}
                   <Check class="size-3" />
                   Allow
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  disabled={blockingTarget === entry.target}
-                  onclick={() => denyEntry(entry)}
-                >
+                {:else}
                   <Ban class="size-3" />
                   Block
-                </Button>
-              </div>
+                {/if}
+              </Button>
             {/if}
           </div>
         {/each}

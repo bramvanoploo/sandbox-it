@@ -13,9 +13,9 @@ events in Activity, next to the existing "Allow" button.
 - **Disjoint lists (user rule):** adding a domain to deny removes it from allow and
   vice versa, in both UI entry points and both Rust rule paths. Runtime precedence
   (deny checked first) stays as a safety net.
-- **Event rows:** Block button on blocked network events only (matches the screenshot);
-  clicking it persists `host:port` to `deniedDomains` and hot-swaps the live session,
-  mirroring `allow_blocked_domain`.
+- **Event rows:** one button per network row — blocked rows get Allow, allowed rows
+  get Block (a blocked row's Block button is meaningless). Both persist the `host:port`
+  target and hot-swap the live session, keeping the lists disjoint.
 - **Backend:** no schema changes — `deniedDomains` already exists in profile schema
   (Rust + TS), flows into the runtime config via `profile.sandbox.clone()` in
   `store.rs::save`, and hot-swaps via the control-fd full-config line.
@@ -37,7 +37,7 @@ events in Activity, next to the existing "Allow" button.
 - `src/lib/api/sessions.ts`: `denyBlockedDomain`.
 - `src/lib/components/tabs/PermissionsTab.svelte`: Blocked Websites list (add/remove,
   same validation as allowed; exclusivity both ways).
-- `src/lib/components/tabs/ActivityTab.svelte`: Block button on blocked network rows.
+- `src/lib/components/tabs/ActivityTab.svelte`: one button per network row (Allow on blocked, Block on allowed).
 
 ## Non-goals
 
