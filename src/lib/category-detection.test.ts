@@ -104,6 +104,55 @@ describe('suggestCategoryForApp', () => {
     ).toBe('cli-tool');
   });
 
+  it('detects Antigravity, agentic wrappers, and IDEs as ai-agent while keeping plain text editors desktop-utility', () => {
+    expect(
+      suggestCategoryForApp(
+        mkApp({
+          id: 'antigravity',
+          name: 'Antigravity',
+          command: '/usr/bin/antigravity',
+          categories: ['Development'],
+          comment: 'Antigravity - Agentic Desktop Application',
+          mimeTypes: ['x-scheme-handler/antigravity'],
+        }),
+      ),
+    ).toBe('ai-agent');
+
+    expect(
+      suggestCategoryForApp(
+        mkApp({
+          id: 'org.omarchy.agy',
+          name: 'Antigravity',
+          command: 'omarchy-agent',
+          args: ['--agent', 'agy', '--app-id=org.omarchy.agy'],
+          categories: ['Development'],
+        }),
+      ),
+    ).toBe('ai-agent');
+
+    expect(
+      suggestCategoryForApp(
+        mkApp({
+          id: 'code',
+          name: 'Visual Studio Code',
+          command: '/usr/bin/code',
+          categories: ['Utility', 'TextEditor', 'Development', 'IDE'],
+        }),
+      ),
+    ).toBe('ai-agent');
+
+    expect(
+      suggestCategoryForApp(
+        mkApp({
+          id: 'org.gnome.TextEditor',
+          name: 'Text Editor',
+          command: 'gnome-text-editor',
+          categories: ['Utility', 'TextEditor'],
+        }),
+      ),
+    ).toBe('desktop-utility');
+  });
+
   it('returns null instead of guessing wrong when metadata is ambiguous', () => {
     expect(
       suggestCategoryForApp(

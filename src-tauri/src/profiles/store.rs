@@ -222,7 +222,12 @@ impl ProfileStore {
             .map(|w| w.trim().to_string())
             .filter(|w| !w.is_empty());
 
-        let sandbox = build_preset_sandbox(input.category, &input.preset_id, working_dir.as_deref())?;
+        let sandbox = build_preset_sandbox(
+            input.category,
+            &input.preset_id,
+            input.app_type,
+            working_dir.as_deref(),
+        )?;
 
         let mut profile = AppProfile {
             schema_version: 1,
@@ -260,6 +265,7 @@ impl ProfileStore {
         let mut next_sandbox = build_preset_sandbox(
             category,
             preset_id,
+            profile.app_type,
             profile.target.working_dir.as_deref(),
         )?;
 

@@ -111,7 +111,7 @@ pub fn list_categories() -> Vec<CategoryDefinition> {
         CategoryDefinition {
             id: AppCategory::AiAgent,
             label: "AI Agent / Coding Assistant".to_string(),
-            description: "Terminal AI assistants and coding harnesses working inside a project folder.".to_string(),
+            description: "AI coding assistants, agentic apps, and IDEs working inside a project folder.".to_string(),
             default_app_type: AppType::Tui,
             folder_prompt_label: "Project / Workspace folder".to_string(),
             default_folders: vec!["~/Projects".to_string()],
@@ -355,19 +355,34 @@ fn resolved_folder<'a>(working_dir: Option<&'a str>, fallback: &'a str) -> &'a s
     }
 }
 
+fn ai_agent_capabilities(app_type: AppType) -> CapabilitiesConfig {
+    match app_type {
+        AppType::Gui => CapabilitiesConfig {
+            display: true,
+            gpu: true,
+            desktop_portals: true,
+            clipboard: true,
+            pty: true,
+            ..Default::default()
+        },
+        AppType::Tui | AppType::Cli => CapabilitiesConfig {
+            pty: true,
+            ..Default::default()
+        },
+    }
+}
+
 pub fn build_preset_sandbox(
     category: AppCategory,
     preset_id: &str,
+    app_type: AppType,
     working_dir: Option<&str>,
 ) -> Result<SandboxRuntimeConfig, String> {
     match (category, preset_id) {
         (AppCategory::AiAgent, "project-only") => {
             let folder = resolved_folder(working_dir, "~/Projects");
             Ok(SandboxRuntimeConfig {
-                capabilities: Some(CapabilitiesConfig {
-                    pty: true,
-                    ..Default::default()
-                }),
+                capabilities: Some(ai_agent_capabilities(app_type)),
                 network: allowlist_network(
                     &[
                         "api.anthropic.com:443",
@@ -384,10 +399,7 @@ pub fn build_preset_sandbox(
         (AppCategory::AiAgent, "local-offline") => {
             let folder = resolved_folder(working_dir, "~/Projects");
             Ok(SandboxRuntimeConfig {
-                capabilities: Some(CapabilitiesConfig {
-                    pty: true,
-                    ..Default::default()
-                }),
+                capabilities: Some(ai_agent_capabilities(app_type)),
                 network: allowlist_network(
                     &["localhost:11434", "127.0.0.1:1234", "localhost:8080"],
                     None,
@@ -400,10 +412,7 @@ pub fn build_preset_sandbox(
         (AppCategory::AiAgent, "full-dev") => {
             let folder = resolved_folder(working_dir, "~/Projects");
             Ok(SandboxRuntimeConfig {
-                capabilities: Some(CapabilitiesConfig {
-                    pty: true,
-                    ..Default::default()
-                }),
+                capabilities: Some(ai_agent_capabilities(app_type)),
                 network: allowlist_network(
                     &[
                         "api.anthropic.com:443",
@@ -757,8 +766,13 @@ mod tests {
                 cat.id
             );
             for preset in &cat.presets {
-                let cfg = build_preset_sandbox(cat.id, &preset.id, Some("~/CustomDir"))
-                    .expect("preset build should succeed");
+                let cfg = build_preset_sandbox(
+                    cat.id,
+                    &preset.id,
+                    cat.default_app_type,
+                    Some("~/CustomDir"),
+                )
+                .expect("preset build should succeed");
                 assert!(cfg.capabilities.is_some());
                 total_presets += 1;
             }
@@ -767,10 +781,56 @@ mod tests {
     }
 
     #[test]
+    fn test_ai_agent_capabilities_adapt_to_gui_vs_tui() {
+        for preset in all_presets_for(AppCategory::AiAgent) {
+            let gui_cfg = build_preset_sandbox(
+                AppCategory::AiAgent,
+                &preset.id,
+                AppType::Gui,
+                None,
+            )
+            .expect("gui ai-agent preset should build");
+            let gui_caps = gui_cfg.capabilities.expect("capabilities required");
+            assert!(gui_caps.display, "display must be enabled for GUI {}", preset.id);
+            assert!(gui_caps.gpu, "gpu must be enabled for GUI {}", preset.id);
+            assert!(
+                gui_caps.desktop_portals,
+                "desktop_portals must be enabled for GUI {}",
+                preset.id
+            );
+            assert!(
+                gui_caps.clipboard,
+                "clipboard must be enabled for GUI {}",
+                preset.id
+            );
+            assert!(gui_caps.pty, "pty must stay enabled for GUI {}", preset.id);
+
+            let tui_cfg = build_preset_sandbox(
+                AppCategory::AiAgent,
+                &preset.id,
+                AppType::Tui,
+                None,
+            )
+            .expect("tui ai-agent preset should build");
+            let tui_caps = tui_cfg.capabilities.expect("capabilities required");
+            assert!(tui_caps.pty);
+            assert!(!tui_caps.display);
+            assert!(!tui_caps.gpu);
+            assert!(!tui_caps.desktop_portals);
+            assert!(!tui_caps.clipboard);
+        }
+    }
+
+    #[test]
     fn test_audio_production_never_blocks_audio_hardware() {
         for preset in all_presets_for(AppCategory::AudioProduction) {
-            let cfg = build_preset_sandbox(AppCategory::AudioProduction, &preset.id, None)
-                .expect("audio preset should build");
+            let cfg = build_preset_sandbox(
+                AppCategory::AudioProduction,
+                &preset.id,
+                AppType::Gui,
+                None,
+            )
+            .expect("audio preset should build");
             let caps = cfg.capabilities.expect("capabilities required");
             assert!(
                 caps.audio_playback,
@@ -788,7 +848,7 @@ mod tests {
     #[test]
     fn test_cli_tool_disables_all_gui_and_media_hardware() {
         for preset in all_presets_for(AppCategory::CliTool) {
-            let cfg = build_preset_sandbox(AppCategory::CliTool, &preset.id, None)
+            let cfg = build_preset_sandbox(AppCategory::CliTool, &preset.id, AppType::Cli, None)
                 .expect("cli preset should build");
             let caps = cfg.capabilities.expect("capabilities required");
             assert!(caps.pty);
@@ -805,9 +865,13 @@ mod tests {
     #[test]
     fn test_background_service_disables_all_capabilities() {
         for preset in all_presets_for(AppCategory::BackgroundService) {
-            let cfg =
-                build_preset_sandbox(AppCategory::BackgroundService, &preset.id, None)
-                    .expect("service preset should build");
+            let cfg = build_preset_sandbox(
+                AppCategory::BackgroundService,
+                &preset.id,
+                AppType::Cli,
+                None,
+            )
+            .expect("service preset should build");
             let caps = cfg.capabilities.expect("capabilities required");
             assert_eq!(caps, CapabilitiesConfig::default());
         }
@@ -817,7 +881,8 @@ mod tests {
     fn test_universal_credential_guardrails_present_on_all_presets() {
         for cat in list_categories() {
             for preset in cat.presets {
-                let cfg = build_preset_sandbox(cat.id, &preset.id, None).unwrap();
+                let cfg =
+                    build_preset_sandbox(cat.id, &preset.id, cat.default_app_type, None).unwrap();
                 for path in UNIVERSAL_DENY_READ {
                     assert!(
                         cfg.filesystem.deny_read.iter().any(|p| p == path),
@@ -839,18 +904,18 @@ mod tests {
     #[test]
     fn test_open_internet_presets_use_network_disabled_true() {
         let open_internet_cases = [
-            (AppCategory::WebBrowser, "safe-browsing"),
-            (AppCategory::WebBrowser, "meetings-ready"),
-            (AppCategory::AudioProduction, "connected-studio"),
-            (AppCategory::VideoCreative, "streaming-cloud"),
-            (AppCategory::ProductivityChat, "connected-app"),
-            (AppCategory::ProductivityChat, "calls-ready"),
-            (AppCategory::DesktopUtility, "connected-app"),
-            (AppCategory::CliTool, "connected-tool"),
+            (AppCategory::WebBrowser, "safe-browsing", AppType::Gui),
+            (AppCategory::WebBrowser, "meetings-ready", AppType::Gui),
+            (AppCategory::AudioProduction, "connected-studio", AppType::Gui),
+            (AppCategory::VideoCreative, "streaming-cloud", AppType::Gui),
+            (AppCategory::ProductivityChat, "connected-app", AppType::Gui),
+            (AppCategory::ProductivityChat, "calls-ready", AppType::Gui),
+            (AppCategory::DesktopUtility, "connected-app", AppType::Gui),
+            (AppCategory::CliTool, "connected-tool", AppType::Cli),
         ];
 
-        for (cat, preset_id) in open_internet_cases {
-            let cfg = build_preset_sandbox(cat, preset_id, None).unwrap();
+        for (cat, preset_id, app_type) in open_internet_cases {
+            let cfg = build_preset_sandbox(cat, preset_id, app_type, None).unwrap();
             assert_eq!(
                 cfg.network.disabled,
                 Some(true),
@@ -861,7 +926,8 @@ mod tests {
 
         for cat in list_categories() {
             for preset in cat.presets {
-                let cfg = build_preset_sandbox(cat.id, &preset.id, None).unwrap();
+                let cfg =
+                    build_preset_sandbox(cat.id, &preset.id, cat.default_app_type, None).unwrap();
                 assert!(
                     !cfg.network
                         .allowed_domains
@@ -877,7 +943,7 @@ mod tests {
 
     #[test]
     fn test_unknown_preset_returns_error() {
-        assert!(build_preset_sandbox(AppCategory::AiAgent, "nonexistent", None).is_err());
+        assert!(build_preset_sandbox(AppCategory::AiAgent, "nonexistent", AppType::Tui, None).is_err());
     }
 
     #[test]
@@ -905,25 +971,39 @@ mod tests {
 
         for cat in list_categories() {
             for preset in cat.presets {
-                let cfg = build_preset_sandbox(cat.id, &preset.id, Some("~/Projects")).unwrap();
-                let settings_path = tmp_dir.join(format!("{}.json", preset.id));
-                let json = serde_json::to_vec(&cfg).unwrap();
-                fs::write(&settings_path, json).unwrap();
+                let app_types: Vec<AppType> = if cat.id == AppCategory::AiAgent {
+                    vec![AppType::Tui, AppType::Gui]
+                } else {
+                    vec![cat.default_app_type]
+                };
 
-                let output = Command::new(&sidecar)
-                    .arg("--check-env")
-                    .arg("--settings")
-                    .arg(&settings_path)
-                    .output()
-                    .expect("srt-sidecar should execute");
+                for app_type in app_types {
+                    let cfg = build_preset_sandbox(
+                        cat.id,
+                        &preset.id,
+                        app_type,
+                        Some("~/Projects"),
+                    )
+                    .unwrap();
+                    let settings_path = tmp_dir.join(format!("{}-{app_type:?}.json", preset.id));
+                    let json = serde_json::to_vec(&cfg).unwrap();
+                    fs::write(&settings_path, json).unwrap();
 
-                assert!(
-                    output.status.success(),
-                    "srt-sidecar rejected {:?}/{}: stderr={}",
-                    cat.id,
-                    preset.id,
-                    String::from_utf8_lossy(&output.stderr)
-                );
+                    let output = Command::new(&sidecar)
+                        .arg("--check-env")
+                        .arg("--settings")
+                        .arg(&settings_path)
+                        .output()
+                        .expect("srt-sidecar should execute");
+
+                    assert!(
+                        output.status.success(),
+                        "srt-sidecar rejected {:?}/{}/{app_type:?}: stderr={}",
+                        cat.id,
+                        preset.id,
+                        String::from_utf8_lossy(&output.stderr)
+                    );
+                }
             }
         }
 
