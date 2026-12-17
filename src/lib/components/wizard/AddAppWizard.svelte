@@ -20,6 +20,7 @@
   import ParametersEditor from '$lib/components/ParametersEditor.svelte';
   import { discoveryApi } from '$lib/api/discovery';
   import { profilesApi } from '$lib/api/profiles';
+  import { suggestCategoryForApp } from '$lib/category-detection';
   import type { DiscoveredApp } from '$lib/types/discovery';
   import type {
     AppCategory,
@@ -53,8 +54,9 @@
   let workingDir = $state('');
   let showLaunchExtras = $state(false);
 
-  let selectedCategory = $state<AppCategory>('ai-agent');
-  let selectedPresetId = $state<string>('project-only');
+  let selectedCategory = $state<AppCategory | null>(null);
+  let suggestedCategory = $state<AppCategory | null>(null);
+  let selectedPresetId = $state<string>('');
 
   let submitting = $state(false);
   let submitError = $state<string | null>(null);
@@ -71,35 +73,16 @@
   });
 
   const activeCategoryDef = $derived(
-    categories.find((c) => c.id === selectedCategory) ?? categories[0],
+    selectedCategory ? categories.find((c) => c.id === selectedCategory) ?? null : null,
   );
 
   const step1Valid = $derived(appName.trim().length > 0 && command.trim().length > 0);
+  const step2Valid = $derived(selectedCategory !== null);
 
   function basename(path: string): string {
     const clean = path.trim().replace(/\/+$/, '');
     const parts = clean.split('/');
     return parts[parts.length - 1] || clean;
-  }
-
-  function suggestCategoryForDesktopApp(app: DiscoveredApp): AppCategory {
-    const cats = app.categories.map((c) => c.toLowerCase());
-    const nameLower = app.name.toLowerCase();
-    if (cats.includes('webbrowser') || /firefox|chrom|brave|vivaldi|zen/.test(nameLower)) {
-      return 'web-browser';
-    }
-    if (cats.includes('audiovideo') || cats.includes('audio') || /audacity|ardour|reaper|bitwig/.test(nameLower)) {
-      return /obs|kdenlive|blender|shotcut|gimp/.test(nameLower)
-        ? 'video-creative'
-        : 'audio-production';
-    }
-    if (cats.includes('video') || cats.includes('graphics')) {
-      return 'video-creative';
-    }
-    if (app.terminal) {
-      return 'ai-agent';
-    }
-    return 'productivity-chat';
   }
 
   function selectInstalledApp(app: DiscoveredApp) {
@@ -110,14 +93,21 @@
     appType = app.terminal ? 'tui' : 'gui';
     parameters = app.args.map((arg) => ({ flag: arg, value: null }));
 
-    const guessedCategory = suggestCategoryForDesktopApp(app);
-    chooseCategory(guessedCategory);
+    const guess = suggestCategoryForApp(app);
+    suggestedCategory = guess;
+    if (guess) {
+      chooseCategory(guess);
+    } else {
+      selectedCategory = null;
+      selectedPresetId = '';
+    }
   }
 
   async function browseExecutable() {
     const picked = await discoveryApi.pickExecutableFile();
     if (!picked) return;
     selectedDesktopId = null;
+    suggestedCategory = null;
     command = picked;
     if (!appName.trim()) {
       appName = basename(picked);
@@ -136,9 +126,9 @@
 
   function chooseMode(nextMode: 'desktop' | 'terminal') {
     mode = nextMode;
+    suggestedCategory = null;
     if (nextMode === 'terminal' && appType === 'gui') {
       appType = 'tui';
-      chooseCategory('ai-agent');
     } else if (nextMode === 'desktop') {
       appType = 'gui';
     }
@@ -163,7 +153,7 @@
   }
 
   async function createProfile() {
-    if (!step1Valid || !activeCategoryDef) return;
+    if (!step1Valid || !selectedCategory || !activeCategoryDef) return;
     submitting = true;
     submitError = null;
     try {
@@ -193,7 +183,6 @@
   }
 
   onMount(async () => {
-    chooseCategory(selectedCategory);
     try {
       installedApps = await discoveryApi.listInstalledApps();
     } catch {
@@ -226,9 +215,11 @@
     ] as item}
       <button
         type="button"
-        disabled={item.num > 1 && !step1Valid}
+        disabled={(item.num > 1 && !step1Valid) || (item.num === 3 && !step2Valid)}
         onclick={() => {
-          if (item.num === 1 || step1Valid) step = item.num;
+          if (item.num === 1 || (item.num === 2 && step1Valid) || (item.num === 3 && step1Valid && step2Valid)) {
+            step = item.num;
+          }
         }}
         class="flex items-center gap-2 rounded-md border px-3 py-2 text-xs font-medium transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed {step ===
         item.num
@@ -466,21 +457,38 @@
           >
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-semibold">{cat.label}</span>
-              {#if selectedCategory === cat.id}
-                <Badge variant="default">Selected</Badge>
-              {/if}
+              <div class="flex items-center gap-1 shrink-0">
+                {#if suggestedCategory === cat.id}
+                  <Badge variant="success">Suggested</Badge>
+                {/if}
+                {#if selectedCategory === cat.id}
+                  <Badge variant="default">Selected</Badge>
+                {/if}
+              </div>
             </div>
             <p class="text-[11px] text-muted-foreground leading-relaxed">{cat.description}</p>
           </button>
         {/each}
       </div>
 
+      {#if selectedCategory === 'system-utility'}
+        <p class="text-[11px] text-muted-foreground rounded-md border border-border bg-muted/50 px-3 py-2">
+          Note: Low-level disk or hardware administration tools (such as Disks or GParted) talk to
+          privileged host services and may be limited to read-only inspection inside a strict
+          sandbox.
+        </p>
+      {:else if !selectedCategory}
+        <p class="text-[11px] text-muted-foreground">
+          Select the category that best describes what this application does to continue.
+        </p>
+      {/if}
+
       <div class="flex items-center justify-between">
         <Button variant="outline" size="sm" onclick={() => (step = 1)}>
           <ArrowLeft class="size-3.5" />
           Back
         </Button>
-        <Button onclick={() => (step = 3)}>
+        <Button onclick={() => (step = 3)} disabled={!step2Valid}>
           Next: Protection Level
           <ArrowRight class="size-3.5" />
         </Button>

@@ -6,6 +6,8 @@ export type AppCategory =
   | 'audio-production'
   | 'video-creative'
   | 'productivity-chat'
+  | 'system-utility'
+  | 'desktop-utility'
   | 'cli-tool'
   | 'background-service';
 

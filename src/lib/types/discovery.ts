@@ -7,5 +7,7 @@ export interface DiscoveredApp {
   terminal: boolean;
   desktopFile: string;
   categories: string[];
+  keywords: string[];
+  mimeTypes: string[];
   comment?: string | null;
 }
