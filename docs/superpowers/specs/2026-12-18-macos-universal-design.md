@@ -49,7 +49,8 @@ and Intel Macs, attached to the same release as the Linux deb/rpm/AppImage.
   `tauri_args: '--target universal-apple-darwin'`; Linux rows keep empty args.
   Pass `args: ${{ matrix.tauri_args }}` to `tauri-action`. Guard the
   Linux-apt step with `if: startsWith(matrix.runner, 'ubuntu')`; add a
-  `rustup target add x86_64-apple-darwin` step guarded to macOS.
+  `rustup target add aarch64-apple-darwin x86_64-apple-darwin` step guarded
+  to `matrix.runner == 'macos-latest'`.
 - `scripts/build-sidecar.sh`: on macOS, compile the sidecar for both darwin
   triples (`bun-darwin-x64`, `bun-darwin-arm64`), `lipo` them into
   `srt-sidecar-universal-apple-darwin`, and ad-hoc `codesign` each output
