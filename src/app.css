@@ -91,6 +91,17 @@
       sans-serif;
     font-size: 13px;
     line-height: 1.45;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* Form fields stay selectable despite the body-wide rule. */
+  input,
+  textarea,
+  select,
+  [contenteditable] {
+    -webkit-user-select: text;
+    user-select: text;
   }
 }
 
