@@ -2,6 +2,8 @@
   import { onMount } from 'svelte';
   import { invoke } from '@tauri-apps/api/core';
   import {
+    ChevronLeft,
+    ChevronRight,
     Info,
     Play,
     Plus,
@@ -50,6 +52,38 @@
     | 'prompts'
     | 'activity'
     | 'launch';
+
+  const TABS: ReadonlyArray<{ id: AppTab; label: string }> = [
+    { id: 'overview', label: 'Overview' },
+    { id: 'files', label: 'Files & folders' },
+    { id: 'network', label: 'Network' },
+    { id: 'hardware', label: 'Hardware & devices' },
+    { id: 'credentials', label: 'Credentials' },
+    { id: 'prompts', label: 'Prompts' },
+    { id: 'activity', label: 'Activity' },
+    { id: 'launch', label: 'Launch' },
+  ];
+
+  function selectTab(id: AppTab) {
+    activeTab = id;
+    if (id === 'activity' && selectedProfile) {
+      void refreshActivityFor(selectedProfile.id);
+    }
+  }
+
+  function stepTab(dir: 1 | -1) {
+    const next = TABS[TABS.findIndex((tab) => tab.id === activeTab) + dir];
+    if (next) selectTab(next.id);
+  }
+
+  let tabNav = $state<HTMLElement | null>(null);
+
+  // Keep the active tab visible when the strip overflows.
+  $effect(() => {
+    tabNav
+      ?.querySelector<HTMLElement>(`[data-tab="${activeTab}"]`)
+      ?.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' });
+  });
 
   let categories = $state<CategoryDefinition[]>([]);
   let profiles = $state<AppProfile[]>([]);
@@ -588,26 +622,27 @@
         {/if}
 
         <div class="flex items-center gap-2">
-          <nav class="flex items-center gap-1 -mb-px overflow-x-auto" aria-label="Application sections">
-            {#each [
-              { id: 'overview' as const, label: 'Overview' },
-              { id: 'files' as const, label: 'Files & folders' },
-              { id: 'network' as const, label: 'Network' },
-              { id: 'hardware' as const, label: 'Hardware & devices' },
-              { id: 'credentials' as const, label: 'Credentials' },
-              { id: 'prompts' as const, label: 'Prompts' },
-              { id: 'activity' as const, label: 'Activity' },
-              { id: 'launch' as const, label: 'Launch' },
-            ] as tab (tab.id)}
+          <Button
+            variant="ghost"
+            size="icon"
+            class="size-7 shrink-0"
+            aria-label="Previous tab"
+            disabled={activeTab === 'overview'}
+            onclick={() => stepTab(-1)}
+          >
+            <ChevronLeft class="size-4 text-muted-foreground" />
+          </Button>
+          <nav
+            bind:this={tabNav}
+            class="flex items-center gap-1 -mb-px overflow-x-auto no-scrollbar"
+            aria-label="Application sections"
+          >
+            {#each TABS as tab (tab.id)}
             <button
               type="button"
-              onclick={() => {
-                activeTab = tab.id;
-                if (tab.id === 'activity' && selectedProfile) {
-                  void refreshActivityFor(selectedProfile.id);
-                }
-              }}
-              class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium border-b-2 transition-colors cursor-pointer {activeTab ===
+              data-tab={tab.id}
+              onclick={() => selectTab(tab.id)}
+              class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium whitespace-nowrap border-b-2 transition-colors cursor-pointer {activeTab ===
               tab.id
                 ? 'border-primary text-foreground'
                 : 'border-transparent text-muted-foreground hover:text-foreground'}"
@@ -621,6 +656,16 @@
             </button>
           {/each}
           </nav>
+          <Button
+            variant="ghost"
+            size="icon"
+            class="size-7 shrink-0"
+            aria-label="Next tab"
+            disabled={activeTab === 'launch'}
+            onclick={() => stepTab(1)}
+          >
+            <ChevronRight class="size-4 text-muted-foreground" />
+          </Button>
           <div class="ml-auto flex items-center gap-1.5 shrink-0">
             <span class="text-[11px] text-muted-foreground">Expert</span>
             <Switch
