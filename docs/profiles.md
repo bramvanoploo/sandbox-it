@@ -15,6 +15,7 @@ Stored at `~/.config/sandbox-it/profiles/<id>.json`; the resolved runtime config
   "category": "web-browser",     // one of the 9 categories
   "presetId": "safe-browsing",   // active preset
   "customized": true,            // true once you edit beyond the preset
+  "expertMode": false,           // UI-only: reveals expert controls; never part of the sandbox config
   "icon": "google-chrome",
   "target": {
     "command": "/usr/bin/google-chrome-stable",
@@ -49,7 +50,9 @@ Stored at `~/.config/sandbox-it/profiles/<id>.json`; the resolved runtime config
 }
 ```
 
-`network.allowedDomains` entries accept `domain`, `*.domain`, bare `host:port`, IPv4 and IPv6 (`::1`, `[::1]`) forms, plus `allowedPorts`/`deniedPorts`. "Open internet" is expressed as `network.disabled = true`, never a `*` wildcard. `credentials` (secret hiding via per-file/env-var `deny` or `mask` modes, plus plaintext injection) is editable in the Permissions tab.
+`network.allowedDomains` entries accept `domain`, `*.domain`, bare `host:port`, IPv4 and IPv6 (`::1`, `[::1]`) forms, plus `allowedPorts`/`deniedPorts`. "Open internet" is expressed as `network.disabled = true`, never a `*` wildcard. `credentials` (secret hiding via per-file/env-var `deny` or `mask` modes, plus plaintext injection) is editable in the Credentials tab.
+
+Filesystem lists (`denyRead`, `allowRead`, `allowWrite`, `denyWrite`) accept plain strings or `{ "path": …, "literal": true }` entries (no glob expansion, no symlink resolution), editable in the Files & folders tab. Expert mode (`expertMode`, default `false`, UI-only) additionally exposes `filesystem.disabled`, `filesystem.allowGitConfig`, `network.allowLocalBinding`, `network.allowUnauthenticatedHttpProxy`, `network.allowAllUnixSockets`/`allowUnixSockets`, and `filesystem.allowDevices`; toggling it never marks the profile `customized`. The app shows eight tabs: **Overview**, **Files & folders**, **Network**, **Hardware & devices**, **Credentials**, **Prompts**, **Activity**, **Launch**.
 
 ## Categories & presets
 
