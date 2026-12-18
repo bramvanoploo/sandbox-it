@@ -1,0 +1,41 @@
+pkgname=sandbox-it
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Cross-platform desktop GUI and launcher for @bramvanoploo/sandbox-runtime"
+arch=(x86_64 aarch64)
+url="https://github.com/bramvanoploo/sandbox-it"
+license=(GPL-2.0)
+depends=(webkit2gtk-4.1 gtk3 libappindicator-gtk3 bubblewrap socat hicolor-icon-theme)
+makedepends=(rust bun pnpm)
+source=(
+  "$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
+  "sandbox-runtime-0.9.4.tar.gz::https://github.com/bramvanoploo/sandbox-runtime/archive/refs/tags/v0.9.4.tar.gz"
+)
+# shortcut: app tarball sum is SKIP until the first v$pkgver release exists; compute and fill before AUR submission
+sha256sums=('SKIP' '487c894cfd1d1054260b0e7621b11b032c18a51ceb1c7ff18394ef72fb9c93db')
+
+build() {
+  export SANDBOX_RUNTIME_DIR="$srcdir/sandbox-runtime-0.9.4"
+  cd "$srcdir/$pkgname-$pkgver"
+  pnpm install --frozen-lockfile
+  ./scripts/build-sidecar.sh
+  pnpm catalog:build
+  pnpm build
+  cd src-tauri && cargo build --release
+}
+
+package() {
+  cd "$srcdir/$pkgname-$pkgver"
+  install -Dm755 src-tauri/target/release/sandbox-it "$pkgdir/usr/bin/sandbox-it"
+  install -Dm755 "src-tauri/binaries/srt-sidecar-$(rustc -vV | awk '/^host:/{print $2}')" "$pkgdir/usr/bin/srt-sidecar"
+  local seccomp_arch
+  case "$(uname -m)" in
+    x86_64) seccomp_arch=x64 ;;
+    aarch64) seccomp_arch=arm64 ;;
+  esac
+  install -Dm755 "src-tauri/binaries/vendor/seccomp/$seccomp_arch/apply-seccomp" \
+    "$pkgdir/usr/lib/sandbox-it/binaries/vendor/seccomp/$seccomp_arch/apply-seccomp"
+  install -Dm644 src-tauri/resources/catalog.db "$pkgdir/usr/lib/sandbox-it/resources/catalog.db"
+  install -Dm644 aur/sandbox-it.desktop "$pkgdir/usr/share/applications/sandbox-it.desktop"
+  install -Dm644 src-tauri/icons/128x128.png "$pkgdir/usr/share/icons/hicolor/128x128/apps/sandbox-it.png"
+}

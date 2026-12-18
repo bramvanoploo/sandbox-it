@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Sandbox-It
+Comment=Launch applications inside sandbox profiles
+Exec=sandbox-it
+Icon=sandbox-it
+Terminal=false
+Categories=Utility;Security;
+Keywords=sandbox;security;bwrap;
