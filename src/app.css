@@ -95,21 +95,25 @@
     user-select: none;
   }
 
-  /* Form fields stay selectable despite the body-wide rule. */
+  /* Form fields and data displays stay selectable despite the body-wide rule. */
   input,
   textarea,
   select,
-  [contenteditable] {
+  [contenteditable]:not([contenteditable='false']),
+  pre,
+  code,
+  samp,
+  kbd,
+  [class*='font-mono'] {
     -webkit-user-select: text;
     user-select: text;
   }
 }
 
-/* Horizontal scroll without a visible scrollbar (tab strip). */
-.no-scrollbar {
+@utility no-scrollbar {
   scrollbar-width: none;
-}
 
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
