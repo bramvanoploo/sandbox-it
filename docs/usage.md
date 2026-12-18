@@ -11,15 +11,20 @@ The wizard adapts to what it knows:
 - **Catalog hit** → 2 steps: *Application* → *Protection*, with a "Recognized as … · Change category" banner.
 - **Catalog miss** (custom scripts, internal tools) → 3 steps: *Application* → *Category* → *Protection*, using a confidence heuristic for the category.
 
-Pick the target command (autocomplete searches installed apps and your `PATH`), a working directory, and a **protection level** preset (`strict` / `balanced` / `open`). Every preset can be fine-tuned afterwards on the Permissions tab.
+Pick the target command (autocomplete searches installed apps and your `PATH`), a working directory, and a **protection level** preset (`strict` / `balanced` / `open`). Every preset can be fine-tuned afterwards on the app's permission tabs.
 
 ## Per-app tabs
 
 - **Overview** — what the sandbox currently grants (folders, network, hardware) and the protection-level presets with "Customize details…".
-- **Permissions** — filesystem allow/deny paths (including device nodes), hardware capabilities (display, GPU, audio, camera, clipboard, PTY), network domains/wildcards and ports, and credential hiding (deny/mask files and env vars; unknown credential keys the GUI doesn't model are preserved on save).
+- **Files & folders** — allow/deny paths for reading and writing; every list accepts typed entries.
+- **Network** — allowed/denied domains and wildcards, `host:port`, IPv4/IPv6 rules, and port lists; open internet is an explicit opt-in, never a wildcard.
+- **Hardware & devices** — capabilities (display, GPU, audio, camera, clipboard, PTY).
+- **Credentials** — hide files and env vars (deny or mask); unknown credential keys the GUI doesn't model are preserved on save.
 - **Prompts** — let the sandboxed app ask for permission at runtime instead of pre-approving everything: network and filesystem prompts, per-item mute, and "always allow" lists.
 - **Activity** — live log of blocked and allowed events; one-click **allow/deny** for blocked domains, which hot-swaps into the running session without restarting it.
 - **Launch** — working directory, extra command parameters/args, and native launcher install/remove.
+
+Each profile carries an **expert mode** switch (default off) that reveals advanced controls — git-config access, device nodes, local binding, unauthenticated proxy, Unix sockets. It is UI-only: toggling it never marks the profile customized and never reaches the runtime config.
 
 ## Launching
 
@@ -29,7 +34,7 @@ Pick the target command (autocomplete searches installed apps and your `PATH`), 
 
 ## Tray & windows
 
-The system tray lists active sessions and navigates to them. Settings control start-on-login (XDG autostart on Linux, LaunchAgent on macOS — effective at next login), start-hidden, close-to-tray, UI scale, and theme (system accent / light / dark).
+The system tray lists active sessions and navigates to them. Settings control start-on-login (XDG autostart on Linux, LaunchAgent on macOS — effective at next login), start-hidden, close-to-tray, UI scale, and theme (system full/accent, light, dark).
 
 ## Diagnostics
 
