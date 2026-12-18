@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const { saveProfile } = vi.hoisted(() => ({ saveProfile: vi.fn() }));
 vi.mock('$lib/api/profiles', () => ({ profilesApi: { saveProfile } }));
 
-import { persistProfile, saveExpertMode } from './profile-edit';
+import { appendPathEntry, persistProfile, saveExpertMode } from './profile-edit';
 import type { AppProfile } from '$lib/types/profile';
 
 function sampleProfile(): AppProfile {
@@ -49,5 +49,15 @@ describe('profile edit helpers', () => {
   it('persistProfile marks the profile customized', async () => {
     const saved = await persistProfile(sampleProfile());
     expect(saved.customized).toBe(true);
+  });
+
+  it('appendPathEntry dedupes across entry forms', () => {
+    const p = sampleProfile();
+    p.sandbox.filesystem.denyRead = [{ path: '~/x', literal: true }];
+    appendPathEntry(p, 'denyRead', '~/x');
+    expect(p.sandbox.filesystem.denyRead).toHaveLength(1);
+    appendPathEntry(p, 'denyRead', '~/y');
+    expect(p.sandbox.filesystem.denyRead).toHaveLength(2);
+    expect(p.sandbox.filesystem.denyRead[1]).toBe('~/y');
   });
 });

@@ -2,11 +2,12 @@
   import { FolderPlus, Trash2 } from '@lucide/svelte';
   import Button from '$lib/components/ui/button/Button.svelte';
   import Card from '$lib/components/ui/card/Card.svelte';
+  import Input from '$lib/components/ui/input/Input.svelte';
   import Switch from '$lib/components/ui/switch/Switch.svelte';
   import { discoveryApi } from '$lib/api/discovery';
   import type { AppProfile, FilesystemPathEntry } from '$lib/types/profile';
   import { entryPath } from '$lib/utils';
-  import { cloneProfile, persistProfile } from './profile-edit';
+  import { appendPathEntry, cloneProfile, persistProfile } from './profile-edit';
 
   interface Props {
     profile: AppProfile;
@@ -39,16 +40,19 @@
     return fs[field] ?? [];
   }
 
-  async function addFolder(field: ListField, title: string) {
-    const picked = await discoveryApi.pickFolder(title);
-    if (!picked) return;
+  const typedPath = $state<Record<ListField, string>>({
+    allowWrite: '',
+    denyWrite: '',
+    denyRead: '',
+    allowRead: '',
+  });
+
+  async function addFolder(field: ListField, title: string, typed?: string) {
+    const path = typed !== undefined ? typed.trim() : await discoveryApi.pickFolder(title);
+    if (!path) return;
     const next = cloneProfile(profile);
-    const list = next.sandbox.filesystem[field] ?? [];
-    if (!list.some((entry) => entryPath(entry) === picked)) {
-      list.push(picked);
-      next.sandbox.filesystem[field] = list;
-      await persist(next);
-    }
+    appendPathEntry(next, field, path);
+    await persist(next);
   }
 
   async function removeEntry(field: ListField, entry: FilesystemPathEntry) {
@@ -119,6 +123,17 @@
           Add folder
         </Button>
       </div>
+      <div class="flex gap-2">
+        <Input bind:value={typedPath.allowWrite} placeholder="~/Downloads, ~/.config/app" />
+        <Button
+          variant="outline"
+          size="sm"
+          onclick={() => addFolder('allowWrite', 'Allow app to edit folder', typedPath.allowWrite)}
+          disabled={saving}
+        >
+          Add
+        </Button>
+      </div>
       {#if currentList('allowWrite').length === 0}
         <p class="text-xs text-muted-foreground">None — everything is read-only.</p>
       {:else}
@@ -129,7 +144,8 @@
                 <span class="text-xs font-mono truncate">{entryPath(entry)}</span>
                 {#if expertMode}
                   <Switch
-                    aria-label="Exact path (no wildcards)"
+                    aria-label="Exact match"
+                    title="Exact match: use the path as typed, no wildcards"
                     checked={typeof entry !== 'string'}
                     disabled={saving}
                     onchange={(on) => toggleLiteral('allowWrite', entry, on)}
@@ -170,6 +186,17 @@
           Add folder
         </Button>
       </div>
+      <div class="flex gap-2">
+        <Input bind:value={typedPath.denyWrite} placeholder="~/Downloads, ~/.config/app" />
+        <Button
+          variant="outline"
+          size="sm"
+          onclick={() => addFolder('denyWrite', 'Block editing in folder', typedPath.denyWrite)}
+          disabled={saving}
+        >
+          Add
+        </Button>
+      </div>
       {#if currentList('denyWrite').length === 0}
         <p class="text-xs text-muted-foreground">None.</p>
       {:else}
@@ -180,7 +207,8 @@
                 <span class="text-xs font-mono truncate">{entryPath(entry)}</span>
                 {#if expertMode}
                   <Switch
-                    aria-label="Exact path (no wildcards)"
+                    aria-label="Exact match"
+                    title="Exact match: use the path as typed, no wildcards"
                     checked={typeof entry !== 'string'}
                     disabled={saving}
                     onchange={(on) => toggleLiteral('denyWrite', entry, on)}
@@ -207,7 +235,9 @@
       <div class="flex items-center justify-between gap-2">
         <div>
           <p class="text-xs font-medium">Hidden</p>
-          <p class="text-[11px] text-muted-foreground">The app cannot see these folders at all.</p>
+          <p class="text-[11px] text-muted-foreground">
+            The app cannot see these folders at all. Wildcards (*, ?) match many paths here.
+          </p>
         </div>
         <Button
           variant="outline"
@@ -217,6 +247,17 @@
         >
           <FolderPlus class="size-3.5" />
           Add folder
+        </Button>
+      </div>
+      <div class="flex gap-2">
+        <Input bind:value={typedPath.denyRead} placeholder="~/.ssh, ~/.aws/*" />
+        <Button
+          variant="outline"
+          size="sm"
+          onclick={() => addFolder('denyRead', 'Hide folder from app', typedPath.denyRead)}
+          disabled={saving}
+        >
+          Add
         </Button>
       </div>
       {#if currentList('denyRead').length === 0}
@@ -229,7 +270,8 @@
                 <span class="text-xs font-mono truncate">{entryPath(entry)}</span>
                 {#if expertMode}
                   <Switch
-                    aria-label="Exact path (no wildcards)"
+                    aria-label="Exact match"
+                    title="Exact match: use the path as typed, no wildcards"
                     checked={typeof entry !== 'string'}
                     disabled={saving}
                     onchange={(on) => toggleLiteral('denyRead', entry, on)}
@@ -258,7 +300,7 @@
           <div>
             <p class="text-xs font-medium">Visible even if hidden</p>
             <p class="text-[11px] text-muted-foreground">
-              Lets the app see a hidden folder again.
+              Lets the app see a hidden folder again. Wildcards (*, ?) work here.
             </p>
           </div>
           <Button
@@ -271,6 +313,17 @@
             Add folder
           </Button>
         </div>
+        <div class="flex gap-2">
+          <Input bind:value={typedPath.allowRead} placeholder="~/.ssh" />
+          <Button
+            variant="outline"
+            size="sm"
+            onclick={() => addFolder('allowRead', 'Show hidden folder to app', typedPath.allowRead)}
+            disabled={saving}
+          >
+            Add
+          </Button>
+        </div>
         {#if currentList('allowRead').length === 0}
           <p class="text-xs text-muted-foreground">None.</p>
         {:else}
@@ -281,7 +334,8 @@
                   <span class="text-xs font-mono truncate">{entryPath(entry)}</span>
                   {#if expertMode}
                     <Switch
-                      aria-label="Exact path (no wildcards)"
+                      aria-label="Exact match"
+                      title="Exact match: use the path as typed, no wildcards"
                       checked={typeof entry !== 'string'}
                       disabled={saving}
                       onchange={(on) => toggleLiteral('allowRead', entry, on)}
@@ -310,6 +364,10 @@
       <div>
         <h3 class="text-sm font-semibold">Expert filesystem controls</h3>
         <p class="text-xs text-muted-foreground">Advanced switches that change the sandbox rules.</p>
+        <p class="text-[11px] text-muted-foreground mt-1">
+          Exact match off: wildcards in the path match many paths. On: this path only, exactly as
+          typed.
+        </p>
       </div>
 
       <div class="flex items-center justify-between gap-4 rounded-md border border-border bg-muted/60 px-3 py-2.5">
