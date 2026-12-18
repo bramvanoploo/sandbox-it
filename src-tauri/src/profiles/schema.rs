@@ -127,19 +127,49 @@ pub struct NetworkConfig {
     pub allow_unauthenticated_http_proxy: Option<bool>,
 }
 
+/// Runtime path entry: plain string, or `{ path, literal: true }` (no glob expansion,
+/// no symlink resolution). Untagged so both forms serialize back as authored.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(untagged)]
+pub enum FilesystemPathEntry {
+    Plain(String),
+    Literal { path: String, literal: bool },
+}
+
+impl From<String> for FilesystemPathEntry {
+    fn from(value: String) -> Self {
+        Self::Plain(value)
+    }
+}
+
+impl From<&str> for FilesystemPathEntry {
+    fn from(value: &str) -> Self {
+        Self::Plain(value.to_string())
+    }
+}
+
+pub fn entry_path(entry: &FilesystemPathEntry) -> &str {
+    match entry {
+        FilesystemPathEntry::Plain(path) => path,
+        FilesystemPathEntry::Literal { path, .. } => path,
+    }
+}
+
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct FilesystemConfig {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub disabled: Option<bool>,
     #[serde(default)]
-    pub deny_read: Vec<String>,
+    pub deny_read: Vec<FilesystemPathEntry>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub allow_read: Option<Vec<String>>,
+    pub allow_read: Option<Vec<FilesystemPathEntry>>,
     #[serde(default)]
-    pub allow_write: Vec<String>,
+    pub allow_write: Vec<FilesystemPathEntry>,
     #[serde(default)]
-    pub deny_write: Vec<String>,
+    pub deny_write: Vec<FilesystemPathEntry>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub allow_git_config: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub allow_devices: Option<Vec<String>>,
 }
@@ -151,7 +181,7 @@ pub struct SeccompConfig {
     pub apply_path: Option<String>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct SandboxRuntimeConfig {
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -175,6 +205,9 @@ pub struct AppProfile {
     pub preset_id: String,
     #[serde(default)]
     pub customized: bool,
+    /// Expert UI mode: reveals technical controls. UI-only, never part of the sandbox config.
+    #[serde(default)]
+    pub expert_mode: bool,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub icon: Option<String>,
     /// App identity (catalog id or discovered app id) for one-profile-per-app enforcement.
@@ -268,7 +301,8 @@ pub fn sync_profile_invariants(profile: &mut AppProfile) {
         .prompts
         .always_allowed_filesystem
         .retain(|entry| {
-            allow_write.iter().any(|p| p == entry) || allow_read.iter().any(|p| p == entry)
+            allow_write.iter().any(|p| entry_path(p) == entry)
+                || allow_read.iter().any(|p| entry_path(p) == entry)
         });
 }
 
@@ -285,6 +319,7 @@ mod tests {
             category: AppCategory::AiAgent,
             preset_id: "project-only".to_string(),
             customized: false,
+            expert_mode: false,
             icon: None,
             app_id: None,
             target: AppTarget {
@@ -330,9 +365,9 @@ mod tests {
                     ..Default::default()
                 },
                 filesystem: FilesystemConfig {
-                    deny_read: vec!["~/.ssh".to_string()],
-                    allow_write: vec!["~/Projects".to_string()],
-                    deny_write: vec![".env".to_string()],
+                    deny_read: vec!["~/.ssh".into()],
+                    allow_write: vec!["~/Projects".into()],
+                    deny_write: vec![".env".into()],
                     ..Default::default()
                 },
                 credentials: None,
@@ -417,5 +452,47 @@ mod tests {
         let fs = obj["filesystem"].as_object().unwrap();
         assert!(!fs.contains_key("disabled"));
         assert!(!fs.contains_key("allowRead"));
+    }
+
+    #[test]
+    fn test_expert_mode_defaults_to_false() {
+        let mut p = sample_profile();
+        p.expert_mode = true;
+        let mut json = serde_json::to_value(&p).unwrap();
+        json.as_object_mut().unwrap().remove("expertMode"); // old profile shape
+        let back: AppProfile = serde_json::from_value(json).unwrap();
+        assert!(!back.expert_mode);
+    }
+
+    #[test]
+    fn test_literal_entry_roundtrip() {
+        let mut p = sample_profile();
+        p.sandbox.filesystem.allow_write
+            .push(FilesystemPathEntry::Literal { path: "~/.ssh".into(), literal: true });
+        let json = serde_json::to_value(&p).unwrap();
+        assert_eq!(
+            json["sandbox"]["filesystem"]["allowWrite"][1],
+            serde_json::json!({"path": "~/.ssh", "literal": true})
+        );
+        assert_eq!(serde_json::from_value::<AppProfile>(json).unwrap(), p);
+    }
+
+    #[test]
+    fn test_invariants_keep_literal_write_prompts() {
+        let mut p = sample_profile();
+        p.sandbox.filesystem.allow_write
+            .push(FilesystemPathEntry::Literal { path: "~/x".into(), literal: true });
+        p.prompts.always_allowed_filesystem = vec!["~/x".into(), "/nope".into()];
+        sync_profile_invariants(&mut p);
+        assert_eq!(p.prompts.always_allowed_filesystem, vec!["~/x".to_string()]);
+    }
+
+    #[test]
+    #[cfg(target_os = "linux")]
+    fn test_app_data_write_skipped_when_disabled() {
+        let mut cfg = SandboxRuntimeConfig::default();
+        cfg.filesystem.disabled = Some(true);
+        crate::profiles::store::ensure_runtime_app_data_allow_write("p", &mut cfg);
+        assert!(cfg.filesystem.allow_write.is_empty());
     }
 }

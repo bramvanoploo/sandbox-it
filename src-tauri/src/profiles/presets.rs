@@ -1,8 +1,8 @@
 use serde::Serialize;
 
 use super::schema::{
-    AppCategory, AppType, CapabilitiesConfig, FilesystemConfig, NetworkConfig, ProtectionLevel,
-    SandboxRuntimeConfig,
+    entry_path, AppCategory, AppType, CapabilitiesConfig, FilesystemConfig, FilesystemPathEntry,
+    NetworkConfig, ProtectionLevel, SandboxRuntimeConfig,
 };
 
 #[derive(Debug, Clone, Serialize, PartialEq, Eq)]
@@ -70,10 +70,17 @@ fn base_filesystem(primary_folders: &[&str], include_primary: bool) -> Filesyste
 
     FilesystemConfig {
         disabled: None,
-        deny_read: BASELINE_DENY_READ.iter().map(|s| (*s).to_string()).collect(),
+        deny_read: BASELINE_DENY_READ
+            .iter()
+            .map(|s| FilesystemPathEntry::Plain((*s).to_string()))
+            .collect(),
         allow_read: None,
-        allow_write,
-        deny_write: BASELINE_DENY_WRITE.iter().map(|s| (*s).to_string()).collect(),
+        allow_write: allow_write.into_iter().map(FilesystemPathEntry::Plain).collect(),
+        deny_write: BASELINE_DENY_WRITE
+            .iter()
+            .map(|s| FilesystemPathEntry::Plain((*s).to_string()))
+            .collect(),
+        allow_git_config: None,
         allow_devices: None,
     }
 }
@@ -885,14 +892,14 @@ mod tests {
                     build_preset_sandbox(cat.id, &preset.id, cat.default_app_type, None).unwrap();
                 for path in UNIVERSAL_DENY_READ {
                     assert!(
-                        cfg.filesystem.deny_read.iter().any(|p| p == path),
+                        cfg.filesystem.deny_read.iter().any(|p| entry_path(p) == *path),
                         "missing {path} in denyRead for {:?}/{}",
                         cat.id,
                         preset.id
                     );
                 }
                 assert!(
-                    cfg.filesystem.deny_write.iter().any(|p| p == ".env"),
+                    cfg.filesystem.deny_write.iter().any(|p| entry_path(p) == ".env"),
                     "missing .env in denyWrite for {:?}/{}",
                     cat.id,
                     preset.id
