@@ -1,8 +1,9 @@
 <script lang="ts">
-  import { ChevronDown, Palette, RotateCcw } from '@lucide/svelte';
+  import { Palette, RotateCcw } from '@lucide/svelte';
   import Badge from '$lib/components/ui/badge/Badge.svelte';
   import Button from '$lib/components/ui/button/Button.svelte';
   import Card from '$lib/components/ui/card/Card.svelte';
+  import Select from '$lib/components/ui/select/Select.svelte';
   import Switch from '$lib/components/ui/switch/Switch.svelte';
   import { MAX_SCALE, MIN_SCALE } from '$lib/settings';
   import { settingsStore } from '$lib/settings.svelte';
@@ -73,22 +74,13 @@
       <div class="flex items-center gap-1.5 min-w-0">
         <Palette class="size-3.5 text-muted-foreground" />
         <label class="sr-only" for="theme-mode-select">Theme mode</label>
-        <div class="relative">
-          <select
-            id="theme-mode-select"
-            class="h-8 rounded-md border border-input bg-card px-2 pr-7 text-xs text-foreground appearance-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            value={themeStore.mode}
-            onchange={(e) =>
-              themeStore.setMode((e.currentTarget as HTMLSelectElement).value as ThemeMode)}
-          >
-            {#each themeOptions as option (option.value)}
-              <option value={option.value}>{option.label}</option>
-            {/each}
-          </select>
-          <ChevronDown
-            class="size-3.5 text-muted-foreground absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none"
-          />
-        </div>
+        <Select
+          id="theme-mode-select"
+          class="w-36"
+          options={themeOptions}
+          value={themeStore.mode}
+          onchange={(v) => themeStore.setMode(v as ThemeMode)}
+        />
       </div>
       <Badge variant="outline">{themeStore.sourceLabel}</Badge>
     </div>

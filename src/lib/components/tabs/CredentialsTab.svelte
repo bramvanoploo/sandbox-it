@@ -14,6 +14,11 @@
   } from '$lib/types/profile';
   import { cloneProfile, persistProfile } from './profile-edit';
 
+  const MODE_OPTIONS = [
+    { value: 'deny', label: 'Deny' },
+    { value: 'mask', label: 'Mask' },
+  ];
+
   interface Props {
     profile: AppProfile;
     onUpdated: (profile: AppProfile) => void;
@@ -104,11 +109,8 @@
             <Select
               bind:value={file.mode}
               disabled={saving}
-              class="w-auto shrink-0 bg-background"
-              options={[
-                { value: 'deny', label: 'Deny' },
-                { value: 'mask', label: 'Mask' },
-              ]}
+              class="w-auto shrink-0"
+              options={MODE_OPTIONS}
             />
             <Button
               variant="ghost"
@@ -145,11 +147,8 @@
             <Select
               bind:value={envVar.mode}
               disabled={saving}
-              class="w-auto shrink-0 bg-background"
-              options={[
-                { value: 'deny', label: 'Deny' },
-                { value: 'mask', label: 'Mask' },
-              ]}
+              class="w-auto shrink-0"
+              options={MODE_OPTIONS}
             />
             <Button
               variant="ghost"
