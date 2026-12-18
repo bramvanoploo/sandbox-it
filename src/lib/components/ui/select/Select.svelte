@@ -1,7 +1,6 @@
 <script lang="ts">
   import { Select } from 'bits-ui';
   import { ChevronDown } from '@lucide/svelte';
-  import { cn } from '$lib/utils';
 
   type Props = {
     options: { value: string; label: string }[];
@@ -9,6 +8,7 @@
     id?: string;
     disabled?: boolean;
     onchange?: (value: string) => void;
+    // class styles the wrapper (width, flex item), not the trigger.
     class?: string;
   };
 
@@ -44,14 +44,14 @@
     </Select.Trigger>
     <Select.Portal>
       <Select.Content
-        class="z-50 w-full min-w-max rounded-md border border-input bg-card py-1 shadow-md"
+        class="w-full min-w-max rounded-md border border-input bg-card py-1 shadow-md"
       >
         <Select.Viewport>
           {#each options as option (option.value)}
             <Select.Item
               value={option.value}
               label={option.label}
-              class="cursor-pointer rounded-sm px-2.5 py-1.5 text-xs text-muted-foreground outline-none select-none data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground data-[state=checked]:text-foreground"
+              class="cursor-pointer rounded-sm px-2.5 py-1.5 text-xs text-muted-foreground outline-none select-none data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground data-[selected]:text-foreground"
             >
               {option.label}
             </Select.Item>
