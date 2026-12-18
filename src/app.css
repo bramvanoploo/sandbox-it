@@ -93,3 +93,12 @@
     line-height: 1.45;
   }
 }
+
+/* Horizontal scroll without a visible scrollbar (tab strip). */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
