@@ -5,8 +5,8 @@ use std::path::{Path, PathBuf};
 
 use super::presets::build_preset_sandbox;
 use super::schema::{
-    slugify_profile_id, sync_profile_invariants, validate_profile_id, AppCategory, AppProfile,
-    AppTarget, AppType, CommandParameter, LauncherState, PromptsConfig, SeccompConfig,
+    entry_path, slugify_profile_id, sync_profile_invariants, validate_profile_id, AppCategory,
+    AppProfile, AppTarget, AppType, CommandParameter, LauncherState, PromptsConfig, SeccompConfig,
 };
 
 #[derive(Debug, Clone, Deserialize)]
@@ -96,9 +96,9 @@ pub fn ensure_runtime_app_data_allow_write(
                 .filesystem
                 .allow_write
                 .iter()
-                .any(|p| p == &path_str)
+                .any(|p| entry_path(p) == &path_str)
             {
-                runtime_cfg.filesystem.allow_write.push(path_str);
+                runtime_cfg.filesystem.allow_write.push(path_str.into());
             }
         }
     }
@@ -309,8 +309,14 @@ impl ProfileStore {
         // network isolation (the build script rejects them via the runtime schema).
         for path in &input.extra_allow_write {
             let trimmed = path.trim();
-            if !trimmed.is_empty() {
-                super::presets::push_unique(&mut sandbox.filesystem.allow_write, trimmed);
+            if !trimmed.is_empty()
+                && !sandbox
+                    .filesystem
+                    .allow_write
+                    .iter()
+                    .any(|e| entry_path(e) == trimmed)
+            {
+                sandbox.filesystem.allow_write.push(trimmed.into());
             }
         }
         for domain in &input.extra_allowed_domains {
@@ -340,6 +346,7 @@ impl ProfileStore {
             category: input.category,
             preset_id: input.preset_id,
             customized: false,
+            expert_mode: false,
             icon: input.icon.filter(|s| !s.trim().is_empty()),
             app_id: input
                 .app_id
@@ -385,8 +392,13 @@ impl ProfileStore {
                 }
             }
             for path in &profile.prompts.always_allowed_filesystem {
-                if !next_sandbox.filesystem.allow_write.contains(path) {
-                    next_sandbox.filesystem.allow_write.push(path.clone());
+                if !next_sandbox
+                    .filesystem
+                    .allow_write
+                    .iter()
+                    .any(|e| entry_path(e) == path)
+                {
+                    next_sandbox.filesystem.allow_write.push(path.clone().into());
                 }
             }
         } else {
@@ -693,7 +705,7 @@ mod tests {
                 .filesystem
                 .allow_write
                 .iter()
-                .any(|p| p == "~/.config/Antigravity"),
+                .any(|p| entry_path(p) == "~/.config/Antigravity"),
             "extra_allow_write must be merged"
         );
         assert!(
@@ -709,7 +721,12 @@ mod tests {
         assert!(caps.audio_capture, "extra capability must be OR-ed in");
         assert!(caps.pty, "preset capability must survive the merge");
         assert!(
-            profile.sandbox.filesystem.deny_read.iter().any(|p| p == "~/.ssh"),
+            profile
+                .sandbox
+                .filesystem
+                .deny_read
+                .iter()
+                .any(|p| entry_path(p) == "~/.ssh"),
             "baseline deny list must survive the merge"
         );
     }
@@ -728,7 +745,12 @@ mod tests {
 
         let profile = store.create_from_preset(input, None).expect("create with hostile deltas");
         assert!(
-            !profile.sandbox.filesystem.allow_write.iter().any(|p| p.trim().is_empty()),
+            !profile
+                .sandbox
+                .filesystem
+                .allow_write
+                .iter()
+                .any(|p| entry_path(p).trim().is_empty()),
             "blank allow-write entries must be skipped"
         );
         assert!(

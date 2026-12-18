@@ -397,6 +397,7 @@ mod tests {
             category,
             preset_id: preset_id.to_string(),
             customized,
+            expert_mode: false,
             icon: None,
             app_id: None,
             target: AppTarget {
