@@ -81,7 +81,8 @@ jobs:
           - runner: ubuntu-latest      # x86_64
             tauri_args: ''
           - runner: ubuntu-24.04-arm   # arm64; free for public repos
-            tauri_args: ''
+            # shortcut: AppImage bundling fails on arm64 runners (linuxdeploy exits without output); ship deb+rpm there, upgrade when linuxdeploy supports aarch64
+            tauri_args: '--bundles deb,rpm'
           - runner: macos-latest       # universal app+dmg; arm64 host
             tauri_args: '--target universal-apple-darwin'
     steps:
