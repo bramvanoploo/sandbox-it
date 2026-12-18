@@ -1,7 +1,7 @@
 # Permission tabs & expert mode — design
 
 Date: 2026-12-18
-Status: proposed in conversation (Bram: one tab per permissions block, curated child mode, per-profile expert toggle always visible in the tab row).
+Status: approved in conversation (Bram: one tab per permissions block, curated child mode, per-profile expert toggle always visible in the tab row; deferral of mitm/TLS and credentials advanced injection confirmed with "Agreed").
 
 ## Intent & why
 
