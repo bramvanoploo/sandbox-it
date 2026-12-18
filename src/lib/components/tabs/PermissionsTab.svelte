@@ -14,7 +14,9 @@
     CredentialEnvVarConfig,
     CredentialFileConfig,
     CredentialsConfig,
+    FilesystemPathEntry,
   } from '$lib/types/profile';
+  import { entryPath } from '$lib/utils';
 
   interface Props {
     profile: AppProfile;
@@ -124,10 +126,10 @@
     }
   }
 
-  async function removeWritableFolder(folder: string) {
+  async function removeWritableFolder(folder: FilesystemPathEntry) {
     const next = cloneProfile();
     next.sandbox.filesystem.allowWrite = next.sandbox.filesystem.allowWrite.filter(
-      (item) => item !== folder,
+      (item) => entryPath(item) !== entryPath(folder),
     );
     await persist(next);
   }

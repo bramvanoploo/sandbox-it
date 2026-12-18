@@ -64,12 +64,16 @@ export interface NetworkConfig {
   allowUnauthenticatedHttpProxy?: boolean;
 }
 
+/** Runtime path entry: plain string, or `{ path, literal: true }` (no glob expansion, no symlink resolution). */
+export type FilesystemPathEntry = string | { path: string; literal: true };
+
 export interface FilesystemConfig {
   disabled?: boolean;
-  denyRead: string[];
-  allowRead?: string[];
-  allowWrite: string[];
-  denyWrite: string[];
+  denyRead: FilesystemPathEntry[];
+  allowRead?: FilesystemPathEntry[];
+  allowWrite: FilesystemPathEntry[];
+  denyWrite: FilesystemPathEntry[];
+  allowGitConfig?: boolean;
   allowDevices?: string[];
 }
 
@@ -111,6 +115,8 @@ export interface AppProfile {
   category: AppCategory;
   presetId: string;
   customized: boolean;
+  /** Expert UI mode: reveals technical controls. UI-only, never part of the sandbox config. */
+  expertMode?: boolean;
   icon?: string | null;
   appId?: string | null;
   target: AppTarget;

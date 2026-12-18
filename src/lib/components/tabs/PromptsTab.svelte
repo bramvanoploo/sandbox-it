@@ -6,6 +6,7 @@
   import Switch from '$lib/components/ui/switch/Switch.svelte';
   import { profilesApi } from '$lib/api/profiles';
   import type { AppProfile } from '$lib/types/profile';
+  import { entryPath } from '$lib/utils';
 
   interface Props {
     profile: AppProfile;
@@ -111,7 +112,7 @@
       (d) => !netToRemove.has(d),
     );
     next.sandbox.filesystem.allowWrite = next.sandbox.filesystem.allowWrite.filter(
-      (p) => !fsToRemove.has(p),
+      (p) => !fsToRemove.has(entryPath(p)),
     );
 
     next.prompts.alwaysAllowedNetwork = [];
