@@ -13,7 +13,7 @@ The Permissions tab is a stack of four cards with shallow control: Files & Folde
 - Files & folders tab covers the full runtime filesystem model: `allowWrite` ("Can edit"), `denyWrite` ("Can't edit"), `denyRead` ("Hidden"), `allowRead` ("Visible even if hidden"), each with the existing folder picker and add/remove rows.
 - Per-profile `expertMode` toggle (default off) in the tab row, right-aligned, visible on every tab; when on, each permission tab reveals its expert section.
 - Expert mode adds the input-friendly levers: filesystem enforcement off, `allowDevices`, `allowGitConfig`, literal path entries, network local-binding / unix sockets / unauthenticated proxy.
-- Backend keeps strict validation: invalid expert input fails at save with the existing `saveError` path.
+- Validation: serde type errors (bad shapes) fail at save via the existing `saveError` path; semantic expert errors (e.g. invalid `/dev` globs) surface at launch through the session error, as today.
 
 ## Non-goals
 
