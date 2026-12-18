@@ -1,6 +1,6 @@
 pkgbase = sandbox-it
 	pkgdesc = Cross-platform desktop GUI and launcher for @bramvanoploo/sandbox-runtime
-	pkgver = 0.2.0
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://github.com/bramvanoploo/sandbox-it
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = sandbox-it
 	depends = bubblewrap
 	depends = socat
 	depends = hicolor-icon-theme
-	source = sandbox-it-0.2.0.tar.gz::https://github.com/bramvanoploo/sandbox-it/archive/refs/tags/v0.2.0.tar.gz
+	source = sandbox-it-0.2.1.tar.gz::https://github.com/bramvanoploo/sandbox-it/archive/refs/tags/v0.2.1.tar.gz
 	source = sandbox-runtime-0.9.4.tar.gz::https://github.com/bramvanoploo/sandbox-runtime/archive/refs/tags/v0.9.4.tar.gz
 	source = bramvanoploo-sandbox-runtime-0.9.4.tgz::https://registry.npmjs.org/@bramvanoploo/sandbox-runtime/-/sandbox-runtime-0.9.4.tgz
 	sha256sums = SKIP
