@@ -112,6 +112,7 @@ export interface AppProfile {
   presetId: string;
   customized: boolean;
   icon?: string | null;
+  appId?: string | null;
   target: AppTarget;
   launcher: LauncherState;
   prompts: PromptsConfig;
@@ -143,6 +144,7 @@ export interface CreateProfileInput {
   category: AppCategory;
   presetId: string;
   icon?: string | null;
+  appId?: string | null;
   command: string;
   parameters: CommandParameter[];
   workingDir?: string | null;

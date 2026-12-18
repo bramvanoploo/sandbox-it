@@ -233,6 +233,7 @@
         category: selectedCategory,
         presetId: selectedPresetId,
         icon,
+        appId: catalogHit?.id ?? selectedDesktopId ?? null,
         command: command.trim(),
         parameters,
         workingDir: workingDir.trim() || null,
