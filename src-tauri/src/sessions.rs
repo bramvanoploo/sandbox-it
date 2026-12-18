@@ -1200,6 +1200,7 @@ mod tests {
             preset_id: "project-only".to_string(),
             customized: false,
             icon: None,
+            app_id: None,
             target: AppTarget {
                 command: "/usr/bin/opencode".to_string(),
                 parameters: vec![],

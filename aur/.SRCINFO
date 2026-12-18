@@ -1,0 +1,26 @@
+pkgbase = sandbox-it
+	pkgdesc = Cross-platform desktop GUI and launcher for @bramvanoploo/sandbox-runtime
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/bramvanoploo/sandbox-it
+	arch = x86_64
+	arch = aarch64
+	license = GPL-2.0
+	makedepends = rust
+	makedepends = bun
+	makedepends = pnpm
+	makedepends = nodejs
+	depends = webkit2gtk-4.1
+	depends = gtk3
+	depends = libappindicator-gtk3
+	depends = bubblewrap
+	depends = socat
+	depends = hicolor-icon-theme
+	source = sandbox-it-0.2.0.tar.gz::https://github.com/bramvanoploo/sandbox-it/archive/refs/tags/v0.2.0.tar.gz
+	source = sandbox-runtime-0.9.4.tar.gz::https://github.com/bramvanoploo/sandbox-runtime/archive/refs/tags/v0.9.4.tar.gz
+	source = bramvanoploo-sandbox-runtime-0.9.4.tgz::https://registry.npmjs.org/@bramvanoploo/sandbox-runtime/-/sandbox-runtime-0.9.4.tgz
+	sha256sums = SKIP
+	sha256sums = 487c894cfd1d1054260b0e7621b11b032c18a51ceb1c7ff18394ef72fb9c93db
+	sha256sums = bac2fb04d614437c87492a3475fb240a60af732bb4bfdb9e4c0b24b25e7d7fcd
+
+pkgname = sandbox-it

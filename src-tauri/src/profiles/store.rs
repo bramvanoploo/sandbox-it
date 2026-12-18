@@ -20,6 +20,9 @@ pub struct CreateProfileInput {
     pub preset_id: String,
     #[serde(default)]
     pub icon: Option<String>,
+    /// App identity (catalog id or discovered app id) for one-profile-per-app enforcement.
+    #[serde(default)]
+    pub app_id: Option<String>,
     pub command: String,
     #[serde(default)]
     pub parameters: Vec<CommandParameter>,
@@ -71,6 +74,11 @@ fn atomic_write_json<T: Serialize>(path: &Path, value: &T) -> Result<(), String>
     }
 
     Ok(())
+}
+
+fn command_basename(cmd: &str) -> String {
+    let trimmed = cmd.trim().trim_end_matches('/');
+    trimmed.rsplit('/').next().unwrap_or(trimmed).to_lowercase()
 }
 
 pub fn ensure_runtime_app_data_allow_write(
@@ -235,6 +243,23 @@ impl ProfileStore {
         Ok(profile.clone())
     }
 
+    fn find_duplicate_app(
+        &self,
+        app_id: Option<&str>,
+        command: &str,
+    ) -> Result<Option<AppProfile>, String> {
+        let basename = command_basename(command);
+        for profile in self.list()? {
+            if app_id.is_some() && app_id == profile.app_id.as_deref() {
+                return Ok(Some(profile));
+            }
+            if !basename.is_empty() && command_basename(&profile.target.command) == basename {
+                return Ok(Some(profile));
+            }
+        }
+        Ok(None)
+    }
+
     pub fn create_from_preset(
         &self,
         input: CreateProfileInput,
@@ -247,6 +272,13 @@ impl ProfileStore {
         let name = input.name.trim().to_string();
         if name.is_empty() {
             return Err("Application name cannot be empty".to_string());
+        }
+
+        if let Some(existing) = self.find_duplicate_app(input.app_id.as_deref(), &command)? {
+            return Err(format!(
+                "A sandbox for \"{}\" already exists (profile \"{}\"). Edit it instead of creating a new one.",
+                existing.name, existing.id
+            ));
         }
 
         let id = match input.id {
@@ -309,6 +341,10 @@ impl ProfileStore {
             preset_id: input.preset_id,
             customized: false,
             icon: input.icon.filter(|s| !s.trim().is_empty()),
+            app_id: input
+                .app_id
+                .map(|s| s.trim().to_string())
+                .filter(|s| !s.is_empty()),
             target: AppTarget {
                 command,
                 parameters: input.parameters,
@@ -429,6 +465,7 @@ mod tests {
             category: AppCategory::AudioProduction,
             preset_id: "offline-studio".to_string(),
             icon: Some("audacity".to_string()),
+            app_id: None,
             command: "/usr/bin/audacity".to_string(),
             parameters: vec![CommandParameter {
                 flag: "--new-instance".to_string(),
@@ -476,9 +513,9 @@ mod tests {
         let tmp = TempStoreDir::new("list");
         let store = tmp.store();
 
-        store
-            .create_from_preset(make_input("Zed"), None)
-            .expect("create zed");
+        let mut zed = make_input("Zed");
+        zed.command = "/usr/bin/zed".to_string();
+        store.create_from_preset(zed, None).expect("create zed");
         store
             .create_from_preset(make_input("Audacity"), None)
             .expect("create audacity");
@@ -557,23 +594,79 @@ mod tests {
     }
 
     #[test]
-    fn test_unique_id_deduplication() {
-        let tmp = TempStoreDir::new("dedup");
+    fn test_create_rejects_duplicate_app_id() {
+        let tmp = TempStoreDir::new("dup-appid");
         let store = tmp.store();
 
-        let first = store
-            .create_from_preset(make_input("OpenCode"), None)
-            .expect("first");
-        let second = store
-            .create_from_preset(make_input("OpenCode"), None)
-            .expect("second");
-        let third = store
-            .create_from_preset(make_input("OpenCode"), None)
-            .expect("third");
+        let mut first = make_input("Firefox");
+        first.app_id = Some("firefox".to_string());
+        store.create_from_preset(first, None).expect("first");
 
-        assert_eq!(first.id, "opencode");
-        assert_eq!(second.id, "opencode-2");
-        assert_eq!(third.id, "opencode-3");
+        let mut second = make_input("Firefox Nightly");
+        second.app_id = Some("firefox".to_string());
+        second.command = "/usr/bin/firefox-nightly".to_string();
+        let err = store
+            .create_from_preset(second, None)
+            .expect_err("duplicate app_id must be rejected");
+        assert!(err.contains("already exists"));
+    }
+
+    #[test]
+    fn test_create_rejects_legacy_duplicate_by_basename_case_insensitive() {
+        let tmp = TempStoreDir::new("dup-base");
+        let store = tmp.store();
+
+        let mut legacy = make_input("Firefox");
+        legacy.command = "/usr/bin/firefox".to_string();
+        store.create_from_preset(legacy, None).expect("legacy");
+
+        let mut next = make_input("Firefox");
+        next.command = "FIREFOX".to_string();
+        let err = store
+            .create_from_preset(next, None)
+            .expect_err("basename duplicate must be rejected");
+        assert!(err.contains("already exists"));
+
+        let mut explicit = make_input("Firefox");
+        explicit.id = Some("firefox-2".to_string());
+        explicit.command = "/usr/bin/firefox".to_string();
+        assert!(
+            store.create_from_preset(explicit, None).is_err(),
+            "explicit id with a duplicate command must be rejected"
+        );
+    }
+
+    #[test]
+    fn test_create_allows_distinct_apps() {
+        let tmp = TempStoreDir::new("distinct");
+        let store = tmp.store();
+
+        let mut a = make_input("Audacity");
+        a.command = "/usr/bin/audacity".to_string();
+        a.app_id = Some("audacity".to_string());
+        store.create_from_preset(a, None).expect("first");
+
+        let mut b = make_input("Zed");
+        b.command = "/usr/bin/zed".to_string();
+        b.app_id = Some("zed".to_string());
+        store.create_from_preset(b, None).expect("second distinct app");
+    }
+
+    #[test]
+    fn test_same_slug_distinct_apps_get_suffix_not_blocked() {
+        let tmp = TempStoreDir::new("slug-suffix");
+        let store = tmp.store();
+
+        let mut a = make_input("Foo Bar");
+        a.command = "/usr/bin/foo".to_string();
+        store.create_from_preset(a, None).expect("first");
+
+        let mut b = make_input("Foo-Bar");
+        b.command = "/usr/bin/foobar".to_string();
+        let second = store
+            .create_from_preset(b, None)
+            .expect("distinct command must not be blocked");
+        assert_eq!(second.id, "foo-bar-2");
     }
 
     #[test]
@@ -650,6 +743,7 @@ mod tests {
         let store = tmp.store();
 
         let mut input = make_input("Chrome");
+        input.command = "/usr/bin/chrome".to_string();
         input.category = AppCategory::AiAgent;
         input.preset_id = "project-only".to_string();
         input.app_type = AppType::Tui;

@@ -4,7 +4,7 @@ Sandbox-It is a **Tauri v2** desktop app: a Rust backend plus a Svelte 5 / TypeS
 
 ## The sidecar
 
-`scripts/build-sidecar.sh` compiles the runtime's `src/cli.ts` with `bun build --compile` into `src-tauri/binaries/srt-sidecar-<target-triple>`, bundled by Tauri as an `externalBin`. On Linux it also copies the vendored `apply-seccomp` helper to `src-tauri/binaries/vendor/seccomp/<arch>/`, resolved relative to the sidecar binary at runtime.
+`scripts/build-sidecar.sh` compiles the runtime's `src/cli.ts` with `bun build --compile` into `src-tauri/binaries/srt-sidecar-<target-triple>`, bundled by Tauri as an `externalBin`. On macOS it compiles both darwin triples and `lipo`s them into `srt-sidecar-universal-apple-darwin` for the universal app bundle, ad-hoc signed. On Linux it also copies the vendored `apply-seccomp` helper to `src-tauri/binaries/vendor/seccomp/<arch>/`, resolved relative to the sidecar binary at runtime.
 
 The GUI talks to the sidecar over its CLI contract:
 

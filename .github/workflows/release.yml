@@ -1,0 +1,122 @@
+name: release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      SANDBOX_RUNTIME_DIR: ${{ github.workspace }}/runtime
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: bramvanoploo/sandbox-runtime
+          ref: v0.9.4
+          path: runtime
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - name: Install Linux dependencies
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+      - run: pnpm install --frozen-lockfile
+      - name: Install runtime dependencies
+        run: npm ci --no-audit --no-fund
+        working-directory: runtime
+      - name: Add vendored seccomp binaries from npm package
+        run: |
+          npm pack @bramvanoploo/sandbox-runtime@0.9.4 --pack-destination "$RUNNER_TEMP" >/dev/null
+          tar -xzf "$RUNNER_TEMP"/bramvanoploo-sandbox-runtime-0.9.4.tgz -C "$RUNNER_TEMP" package/vendor/seccomp
+          cp -r "$RUNNER_TEMP"/package/vendor/seccomp/. runtime/vendor/seccomp/
+      - name: Build sidecar
+        run: SANDBOX_RUNTIME_DIR="$GITHUB_WORKSPACE/runtime" ./scripts/build-sidecar.sh
+      - name: Frontend tests
+        run: |
+          pnpm catalog:build
+          pnpm catalog:validate
+          pnpm check
+          pnpm test
+          pnpm test:catalog
+      - name: Rust tests
+        run: cargo test
+        working-directory: src-tauri
+
+  release:
+    needs: test
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create release if missing
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --generate-notes
+
+  build:
+    needs: [test, release]
+    runs-on: ${{ matrix.runner }}
+    env:
+      SANDBOX_RUNTIME_DIR: ${{ github.workspace }}/runtime
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-latest      # x86_64
+            tauri_args: ''
+          - runner: ubuntu-24.04-arm   # arm64; free for public repos
+            tauri_args: ''
+          - runner: macos-latest       # universal app+dmg; arm64 host
+            tauri_args: '--target universal-apple-darwin'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: bramvanoploo/sandbox-runtime
+          ref: v0.9.4
+          path: runtime
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - name: Install Linux dependencies
+        if: startsWith(matrix.runner, 'ubuntu')
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+      - name: Add macOS universal targets
+        if: ${{ matrix.runner == 'macos-latest' }}
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - run: pnpm install --frozen-lockfile
+      - name: Install runtime dependencies
+        run: npm ci --no-audit --no-fund
+        working-directory: runtime
+      - name: Add vendored seccomp binaries from npm package
+        run: |
+          npm pack @bramvanoploo/sandbox-runtime@0.9.4 --pack-destination "$RUNNER_TEMP" >/dev/null
+          tar -xzf "$RUNNER_TEMP"/bramvanoploo-sandbox-runtime-0.9.4.tgz -C "$RUNNER_TEMP" package/vendor/seccomp
+          cp -r "$RUNNER_TEMP"/package/vendor/seccomp/. runtime/vendor/seccomp/
+      - name: Build sidecar
+        run: SANDBOX_RUNTIME_DIR="$GITHUB_WORKSPACE/runtime" ./scripts/build-sidecar.sh
+      - name: Build bundles and upload to release
+        uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name }}
+          args: ${{ matrix.tauri_args }}
