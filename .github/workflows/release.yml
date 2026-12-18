@@ -20,7 +20,7 @@ jobs:
           path: runtime
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 26
       - uses: pnpm/action-setup@v4
         with:
           version: 12
@@ -79,7 +79,7 @@ jobs:
           path: runtime
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 26
       - uses: pnpm/action-setup@v4
         with:
           version: 12
