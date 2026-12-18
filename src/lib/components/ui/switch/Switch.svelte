@@ -6,6 +6,7 @@
     disabled?: boolean;
     id?: string;
     'aria-label'?: string;
+    title?: string;
     class?: string;
     onchange?: (checked: boolean) => void;
   }
@@ -15,6 +16,7 @@
     disabled = false,
     id,
     'aria-label': ariaLabel,
+    title,
     class: className = '',
     onchange,
   }: Props = $props();
@@ -32,6 +34,7 @@
   role="switch"
   aria-checked={checked}
   aria-label={ariaLabel}
+  title={title}
   {disabled}
   onclick={toggle}
   class={cn(

@@ -1,5 +1,17 @@
 import { profilesApi } from '$lib/api/profiles';
 import type { AppProfile } from '$lib/types/profile';
+import { entryPath } from '$lib/utils';
+
+export type PathListField = 'allowWrite' | 'denyWrite' | 'denyRead' | 'allowRead';
+
+/** Adds `path` as a plain entry unless a matching path already exists (either entry form). */
+export function appendPathEntry(profile: AppProfile, field: PathListField, path: string): void {
+  const list = profile.sandbox.filesystem[field] ?? [];
+  if (!list.some((entry) => entryPath(entry) === path)) {
+    list.push(path);
+    profile.sandbox.filesystem[field] = list;
+  }
+}
 
 export function cloneProfile(profile: AppProfile): AppProfile {
   return JSON.parse(JSON.stringify(profile)) as AppProfile;
