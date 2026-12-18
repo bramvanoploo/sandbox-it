@@ -12,6 +12,8 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      SANDBOX_RUNTIME_DIR: ${{ github.workspace }}/runtime
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -66,6 +68,8 @@ jobs:
   build:
     needs: [test, release]
     runs-on: ${{ matrix.runner }}
+    env:
+      SANDBOX_RUNTIME_DIR: ${{ github.workspace }}/runtime
     strategy:
       fail-fast: false
       matrix:
