@@ -54,9 +54,9 @@ describe('profile edit helpers', () => {
   it('appendPathEntry dedupes across entry forms', () => {
     const p = sampleProfile();
     p.sandbox.filesystem.denyRead = [{ path: '~/x', literal: true }];
-    appendPathEntry(p, 'denyRead', '~/x');
+    expect(appendPathEntry(p, 'denyRead', '~/x')).toBe(false);
     expect(p.sandbox.filesystem.denyRead).toHaveLength(1);
-    appendPathEntry(p, 'denyRead', '~/y');
+    expect(appendPathEntry(p, 'denyRead', '~/y')).toBe(true);
     expect(p.sandbox.filesystem.denyRead).toHaveLength(2);
     expect(p.sandbox.filesystem.denyRead[1]).toBe('~/y');
   });

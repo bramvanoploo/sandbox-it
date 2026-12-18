@@ -56,7 +56,10 @@
           : await discoveryApi.pickFile(title);
     if (!path) return;
     const next = cloneProfile(profile);
-    appendPathEntry(next, field, path);
+    if (!appendPathEntry(next, field, path)) {
+      saveError = `${path} is already in this list.`;
+      return;
+    }
     await persist(next);
   }
 

@@ -4,13 +4,13 @@ import { entryPath } from '$lib/utils';
 
 export type PathListField = 'allowWrite' | 'denyWrite' | 'denyRead' | 'allowRead';
 
-/** Adds `path` as a plain entry unless a matching path already exists (either entry form). */
-export function appendPathEntry(profile: AppProfile, field: PathListField, path: string): void {
+/** Adds `path` as a plain entry unless a matching path already exists (either entry form). Returns false if it was already present. */
+export function appendPathEntry(profile: AppProfile, field: PathListField, path: string): boolean {
   const list = profile.sandbox.filesystem[field] ?? [];
-  if (!list.some((entry) => entryPath(entry) === path)) {
-    list.push(path);
-    profile.sandbox.filesystem[field] = list;
-  }
+  if (list.some((entry) => entryPath(entry) === path)) return false;
+  list.push(path);
+  profile.sandbox.filesystem[field] = list;
+  return true;
 }
 
 export function cloneProfile(profile: AppProfile): AppProfile {
