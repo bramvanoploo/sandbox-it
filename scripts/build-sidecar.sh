@@ -30,12 +30,20 @@ fi
 BINARIES_DIR="$REPO_ROOT/src-tauri/binaries"
 mkdir -p "$BINARIES_DIR"
 
-OUT_BIN="$BINARIES_DIR/srt-sidecar-${TARGET_TRIPLE}"
-echo "Building srt-sidecar for ${TARGET_TRIPLE}..."
-bun build --compile "$CLI_ENTRY" --outfile "$OUT_BIN"
-chmod +x "$OUT_BIN"
-
 OS_NAME="$(uname -s)"
+if [[ "$OS_NAME" == "Darwin" ]]; then
+  for pair in "x86_64-apple-darwin bun-darwin-x64" "aarch64-apple-darwin bun-darwin-arm64"; do
+    set -- $pair
+    echo "Building srt-sidecar for $1..."
+    bun build --compile --target="$2" "$CLI_ENTRY" --outfile "$BINARIES_DIR/srt-sidecar-$1"
+    chmod +x "$BINARIES_DIR/srt-sidecar-$1"
+  done
+else
+  OUT_BIN="$BINARIES_DIR/srt-sidecar-${TARGET_TRIPLE}"
+  echo "Building srt-sidecar for ${TARGET_TRIPLE}..."
+  bun build --compile "$CLI_ENTRY" --outfile "$OUT_BIN"
+  chmod +x "$OUT_BIN"
+fi
 if [[ "$OS_NAME" == "Linux" ]]; then
   MACHINE_ARCH="$(uname -m)"
   case "$MACHINE_ARCH" in
