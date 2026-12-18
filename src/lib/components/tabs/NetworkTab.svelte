@@ -366,7 +366,7 @@
       <div class="flex items-center justify-between gap-4 rounded-md border border-border bg-muted/60 px-3 py-2.5">
         <div class="min-w-0">
           <p class="text-xs font-medium">Allow unauthenticated proxy</p>
-          <p class="text-[11px] text-muted-foreground">
+          <p class="text-[11px] text-destructive">
             The app can send traffic through a proxy that checks no credentials.
           </p>
         </div>
