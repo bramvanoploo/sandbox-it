@@ -488,6 +488,18 @@ mod tests {
     }
 
     #[test]
+    fn test_allow_git_config_roundtrip() {
+        let mut p = sample_profile();
+        p.sandbox.filesystem.allow_git_config = Some(true);
+        let json = serde_json::to_value(&p).unwrap();
+        assert_eq!(
+            json["sandbox"]["filesystem"]["allowGitConfig"],
+            serde_json::json!(true)
+        );
+        assert_eq!(serde_json::from_value::<AppProfile>(json).unwrap(), p);
+    }
+
+    #[test]
     #[cfg(target_os = "linux")]
     fn test_app_data_write_skipped_when_disabled() {
         let mut cfg = SandboxRuntimeConfig::default();

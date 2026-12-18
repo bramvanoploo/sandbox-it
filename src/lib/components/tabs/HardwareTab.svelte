@@ -132,7 +132,7 @@
 
   <Card class="p-4 space-y-3">
     <div>
-      <h3 class="text-sm font-semibold">Hardware & Desktop</h3>
+      <h3 class="text-sm font-semibold">Hardware & devices</h3>
       <p class="text-xs text-muted-foreground">
         Device and desktop capabilities granted to this application.
       </p>
