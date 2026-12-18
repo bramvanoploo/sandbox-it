@@ -1,0 +1,346 @@
+<script lang="ts">
+  import { FolderPlus, Trash2 } from '@lucide/svelte';
+  import Button from '$lib/components/ui/button/Button.svelte';
+  import Card from '$lib/components/ui/card/Card.svelte';
+  import Switch from '$lib/components/ui/switch/Switch.svelte';
+  import { discoveryApi } from '$lib/api/discovery';
+  import type { AppProfile, FilesystemPathEntry } from '$lib/types/profile';
+  import { entryPath } from '$lib/utils';
+  import { cloneProfile, persistProfile } from './profile-edit';
+
+  interface Props {
+    profile: AppProfile;
+    expertMode: boolean;
+    onUpdated: (profile: AppProfile) => void;
+  }
+
+  let { profile, expertMode, onUpdated }: Props = $props();
+
+  let saving = $state(false);
+  let saveError = $state<string | null>(null);
+
+  const fs = $derived(profile.sandbox.filesystem);
+
+  async function persist(mutated: AppProfile) {
+    saving = true;
+    saveError = null;
+    try {
+      onUpdated(await persistProfile(mutated));
+    } catch (err) {
+      saveError = err instanceof Error ? err.message : String(err);
+    } finally {
+      saving = false;
+    }
+  }
+
+  type ListField = 'allowWrite' | 'denyWrite' | 'denyRead' | 'allowRead';
+
+  function currentList(field: ListField): FilesystemPathEntry[] {
+    return fs[field] ?? [];
+  }
+
+  async function addFolder(field: ListField, title: string) {
+    const picked = await discoveryApi.pickFolder(title);
+    if (!picked) return;
+    const next = cloneProfile(profile);
+    const list = next.sandbox.filesystem[field] ?? [];
+    if (!list.some((entry) => entryPath(entry) === picked)) {
+      list.push(picked);
+      next.sandbox.filesystem[field] = list;
+      await persist(next);
+    }
+  }
+
+  async function removeEntry(field: ListField, entry: FilesystemPathEntry) {
+    const next = cloneProfile(profile);
+    next.sandbox.filesystem[field] = currentList(field).filter(
+      (item) => entryPath(item) !== entryPath(entry),
+    );
+    await persist(next);
+  }
+
+  async function toggleLiteral(field: ListField, entry: FilesystemPathEntry, literal: boolean) {
+    const next = cloneProfile(profile);
+    const list = currentList(field);
+    const index = list.findIndex((item) => entryPath(item) === entryPath(entry));
+    if (index === -1) return;
+    list[index] = literal ? { path: entryPath(entry), literal: true } : entryPath(entry);
+    await persist(next);
+  }
+
+  async function setFilesystemDisabled(disabled: boolean) {
+    const next = cloneProfile(profile);
+    if (disabled) next.sandbox.filesystem.disabled = true;
+    else delete next.sandbox.filesystem.disabled;
+    await persist(next);
+  }
+
+  async function setAllowGitConfig(allowed: boolean) {
+    const next = cloneProfile(profile);
+    if (allowed) next.sandbox.filesystem.allowGitConfig = true;
+    else delete next.sandbox.filesystem.allowGitConfig;
+    await persist(next);
+  }
+</script>
+
+<div class="space-y-4">
+  {#if saveError}
+    <div
+      class="rounded-md border border-destructive/30 bg-destructive/10 p-2.5 text-xs text-destructive"
+    >
+      {saveError}
+    </div>
+  {/if}
+
+  <Card class="p-4 space-y-4">
+    <div>
+      <h3 class="text-sm font-semibold">Files & Folders</h3>
+      <p class="text-xs text-muted-foreground">
+        Control what this app can see and change on disk.
+      </p>
+    </div>
+
+    <!-- Can edit -->
+    <div class="space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <p class="text-xs font-medium">Can edit</p>
+          <p class="text-[11px] text-muted-foreground">
+            Folders this app can read and change. Everything else stays read-only.
+          </p>
+        </div>
+        <Button
+          variant="outline"
+          size="sm"
+          onclick={() => addFolder('allowWrite', 'Allow app to edit folder')}
+          disabled={saving}
+        >
+          <FolderPlus class="size-3.5" />
+          Add folder
+        </Button>
+      </div>
+      {#if currentList('allowWrite').length === 0}
+        <p class="text-xs text-muted-foreground">None — everything is read-only.</p>
+      {:else}
+        <div class="divide-y divide-border rounded-md border border-border bg-muted/60">
+          {#each currentList('allowWrite') as entry (entryPath(entry))}
+            <div class="flex items-center justify-between gap-2 px-3 py-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-xs font-mono truncate">{entryPath(entry)}</span>
+                {#if expertMode}
+                  <Switch
+                    aria-label="Exact path (no wildcards)"
+                    checked={typeof entry !== 'string'}
+                    disabled={saving}
+                    onchange={(on) => toggleLiteral('allowWrite', entry, on)}
+                  />
+                {/if}
+              </div>
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="Remove folder"
+                onclick={() => removeEntry('allowWrite', entry)}
+                disabled={saving}
+              >
+                <Trash2 class="size-3.5 text-muted-foreground" />
+              </Button>
+            </div>
+          {/each}
+        </div>
+      {/if}
+    </div>
+
+    <!-- Can't edit -->
+    <div class="space-y-2 border-t border-border pt-4">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <p class="text-xs font-medium">Can't edit</p>
+          <p class="text-[11px] text-muted-foreground">
+            Blocks editing, even inside folders the app can edit.
+          </p>
+        </div>
+        <Button
+          variant="outline"
+          size="sm"
+          onclick={() => addFolder('denyWrite', 'Block editing in folder')}
+          disabled={saving}
+        >
+          <FolderPlus class="size-3.5" />
+          Add folder
+        </Button>
+      </div>
+      {#if currentList('denyWrite').length === 0}
+        <p class="text-xs text-muted-foreground">None.</p>
+      {:else}
+        <div class="divide-y divide-border rounded-md border border-border bg-muted/60">
+          {#each currentList('denyWrite') as entry (entryPath(entry))}
+            <div class="flex items-center justify-between gap-2 px-3 py-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-xs font-mono truncate">{entryPath(entry)}</span>
+                {#if expertMode}
+                  <Switch
+                    aria-label="Exact path (no wildcards)"
+                    checked={typeof entry !== 'string'}
+                    disabled={saving}
+                    onchange={(on) => toggleLiteral('denyWrite', entry, on)}
+                  />
+                {/if}
+              </div>
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="Remove folder"
+                onclick={() => removeEntry('denyWrite', entry)}
+                disabled={saving}
+              >
+                <Trash2 class="size-3.5 text-muted-foreground" />
+              </Button>
+            </div>
+          {/each}
+        </div>
+      {/if}
+    </div>
+
+    <!-- Hidden -->
+    <div class="space-y-2 border-t border-border pt-4">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <p class="text-xs font-medium">Hidden</p>
+          <p class="text-[11px] text-muted-foreground">The app cannot see these folders at all.</p>
+        </div>
+        <Button
+          variant="outline"
+          size="sm"
+          onclick={() => addFolder('denyRead', 'Hide folder from app')}
+          disabled={saving}
+        >
+          <FolderPlus class="size-3.5" />
+          Add folder
+        </Button>
+      </div>
+      {#if currentList('denyRead').length === 0}
+        <p class="text-xs text-muted-foreground">Nothing is hidden.</p>
+      {:else}
+        <div class="divide-y divide-border rounded-md border border-border bg-muted/60">
+          {#each currentList('denyRead') as entry (entryPath(entry))}
+            <div class="flex items-center justify-between gap-2 px-3 py-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-xs font-mono truncate">{entryPath(entry)}</span>
+                {#if expertMode}
+                  <Switch
+                    aria-label="Exact path (no wildcards)"
+                    checked={typeof entry !== 'string'}
+                    disabled={saving}
+                    onchange={(on) => toggleLiteral('denyRead', entry, on)}
+                  />
+                {/if}
+              </div>
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="Remove folder"
+                onclick={() => removeEntry('denyRead', entry)}
+                disabled={saving}
+              >
+                <Trash2 class="size-3.5 text-muted-foreground" />
+              </Button>
+            </div>
+          {/each}
+        </div>
+      {/if}
+    </div>
+
+    <!-- Visible even if hidden -->
+    {#if currentList('denyRead').length > 0}
+      <div class="space-y-2 border-t border-border pt-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-medium">Visible even if hidden</p>
+            <p class="text-[11px] text-muted-foreground">
+              Lets the app see a hidden folder again.
+            </p>
+          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            onclick={() => addFolder('allowRead', 'Show hidden folder to app')}
+            disabled={saving}
+          >
+            <FolderPlus class="size-3.5" />
+            Add folder
+          </Button>
+        </div>
+        {#if currentList('allowRead').length === 0}
+          <p class="text-xs text-muted-foreground">None.</p>
+        {:else}
+          <div class="divide-y divide-border rounded-md border border-border bg-muted/60">
+            {#each currentList('allowRead') as entry (entryPath(entry))}
+              <div class="flex items-center justify-between gap-2 px-3 py-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="text-xs font-mono truncate">{entryPath(entry)}</span>
+                  {#if expertMode}
+                    <Switch
+                      aria-label="Exact path (no wildcards)"
+                      checked={typeof entry !== 'string'}
+                      disabled={saving}
+                      onchange={(on) => toggleLiteral('allowRead', entry, on)}
+                    />
+                  {/if}
+                </div>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Remove folder"
+                  onclick={() => removeEntry('allowRead', entry)}
+                  disabled={saving}
+                >
+                  <Trash2 class="size-3.5 text-muted-foreground" />
+                </Button>
+              </div>
+            {/each}
+          </div>
+        {/if}
+      </div>
+    {/if}
+  </Card>
+
+  {#if expertMode}
+    <Card class="p-4 space-y-3">
+      <div>
+        <h3 class="text-sm font-semibold">Expert filesystem controls</h3>
+        <p class="text-xs text-muted-foreground">Advanced switches that change the sandbox rules.</p>
+      </div>
+
+      <div class="flex items-center justify-between gap-4 rounded-md border border-border bg-muted/60 px-3 py-2.5">
+        <div class="min-w-0">
+          <p class="text-xs font-medium">No filesystem protection</p>
+          <p class="text-[11px] text-destructive">
+            Turns off all file rules — the app can read and write everything.
+          </p>
+        </div>
+        <Switch
+          aria-label="No filesystem protection"
+          checked={fs.disabled ?? false}
+          disabled={saving}
+          onchange={setFilesystemDisabled}
+        />
+      </div>
+
+      <div class="flex items-center justify-between gap-4 rounded-md border border-border bg-muted/60 px-3 py-2.5">
+        <div class="min-w-0">
+          <p class="text-xs font-medium">Allow .git/config writes</p>
+          <p class="text-[11px] text-muted-foreground">
+            The app can change .git/config even when project folders are read-only.
+          </p>
+        </div>
+        <Switch
+          aria-label="Allow .git/config writes"
+          checked={fs.allowGitConfig ?? false}
+          disabled={saving}
+          onchange={setAllowGitConfig}
+        />
+      </div>
+    </Card>
+  {/if}
+</div>
