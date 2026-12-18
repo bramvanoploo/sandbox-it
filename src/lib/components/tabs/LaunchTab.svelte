@@ -4,6 +4,7 @@
   import Button from '$lib/components/ui/button/Button.svelte';
   import Card from '$lib/components/ui/card/Card.svelte';
   import Input from '$lib/components/ui/input/Input.svelte';
+  import Select from '$lib/components/ui/select/Select.svelte';
   import Switch from '$lib/components/ui/switch/Switch.svelte';
   import ParametersEditor from '$lib/components/ParametersEditor.svelte';
   import { discoveryApi } from '$lib/api/discovery';
@@ -183,15 +184,15 @@
 
       <div class="space-y-1">
         <label for="launch-apptype" class="text-xs font-medium">Application Mode</label>
-        <select
+        <Select
           id="launch-apptype"
           bind:value={appType}
-          class="h-8 w-full rounded-md border border-input bg-card px-2.5 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          <option value="gui">Desktop Application (GUI)</option>
-          <option value="tui">Interactive Terminal (TUI)</option>
-          <option value="cli">Command-Line / Service (CLI)</option>
-        </select>
+          options={[
+            { value: 'gui', label: 'Desktop Application (GUI)' },
+            { value: 'tui', label: 'Interactive Terminal (TUI)' },
+            { value: 'cli', label: 'Command-Line / Service (CLI)' },
+          ]}
+        />
       </div>
     </div>
 
