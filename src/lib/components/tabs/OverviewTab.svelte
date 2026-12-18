@@ -14,7 +14,7 @@
     isLinux: boolean;
     isRunning: boolean;
     onUpdated: (profile: AppProfile) => void;
-    onNavigateTab: (tab: 'permissions' | 'prompts' | 'activity' | 'launch') => void;
+    onNavigateTab: (tab: 'files' | 'prompts' | 'activity' | 'launch') => void;
   }
 
   let { profile, category, isLinux, isRunning, onUpdated, onNavigateTab }: Props = $props();
@@ -139,7 +139,7 @@
             {category.label} presets — pick one to set safe permissions in one click.
           </p>
         </div>
-        <Button variant="ghost" size="sm" onclick={() => onNavigateTab('permissions')}>
+        <Button variant="ghost" size="sm" onclick={() => onNavigateTab('files')}>
           Customize details…
         </Button>
       </div>

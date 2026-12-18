@@ -45,5 +45,5 @@ export type AskDecision =
 
 export interface NavigatePayload {
   profileId: string;
-  tab: 'overview' | 'permissions' | 'prompts' | 'activity' | 'launch';
+  tab: 'overview' | 'files' | 'network' | 'hardware' | 'credentials' | 'prompts' | 'activity' | 'launch';
 }

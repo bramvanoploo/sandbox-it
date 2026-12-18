@@ -12,10 +12,10 @@
     profile: AppProfile;
     isLinux: boolean;
     onUpdated: (profile: AppProfile) => void;
-    onOpenPermissions: () => void;
+    onOpenFiles: () => void;
   }
 
-  let { profile, isLinux, onUpdated, onOpenPermissions }: Props = $props();
+  let { profile, isLinux, onUpdated, onOpenFiles }: Props = $props();
 
   let saving = $state(false);
   let saveError = $state<string | null>(null);
@@ -178,9 +178,9 @@
             <p class="text-[11px] text-muted-foreground">
               Prompts cannot be shown on Linux while Display or Audio is enabled — blocked file
               access stays enforced, but the sandbox can only block, not ask. Allow folders you need
-              under Permissions.
+              under Files & folders.
             </p>
-            <Button variant="outline" size="sm" class="mt-1.5" onclick={onOpenPermissions}>Open Permissions</Button>
+            <Button variant="outline" size="sm" class="mt-1.5" onclick={onOpenFiles}>Open Files & folders</Button>
           {:else}
             <p class="text-[11px] text-muted-foreground">
               Prompt per unique path when blocked (allowing requires restarting the app).

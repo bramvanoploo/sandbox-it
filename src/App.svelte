@@ -16,6 +16,7 @@
   import Badge from '$lib/components/ui/badge/Badge.svelte';
   import Button from '$lib/components/ui/button/Button.svelte';
   import Input from '$lib/components/ui/input/Input.svelte';
+  import Switch from '$lib/components/ui/switch/Switch.svelte';
   import HostDiagnosticsCard from '$lib/components/HostDiagnosticsCard.svelte';
   import SettingsPage from '$lib/components/SettingsPage.svelte';
   import AboutPage from '$lib/components/AboutPage.svelte';
@@ -23,8 +24,12 @@
   import AddAppWizard from '$lib/components/wizard/AddAppWizard.svelte';
   import AppIcon from '$lib/components/AppIcon.svelte';
   import OverviewTab from '$lib/components/tabs/OverviewTab.svelte';
-  import PermissionsTab from '$lib/components/tabs/PermissionsTab.svelte';
+  import FilesTab from '$lib/components/tabs/FilesTab.svelte';
+  import NetworkTab from '$lib/components/tabs/NetworkTab.svelte';
+  import HardwareTab from '$lib/components/tabs/HardwareTab.svelte';
+  import CredentialsTab from '$lib/components/tabs/CredentialsTab.svelte';
   import PromptsTab from '$lib/components/tabs/PromptsTab.svelte';
+  import { saveExpertMode } from '$lib/components/tabs/profile-edit';
   import ActivityTab from '$lib/components/tabs/ActivityTab.svelte';
   import LaunchTab from '$lib/components/tabs/LaunchTab.svelte';
   import { profilesApi } from '$lib/api/profiles';
@@ -36,7 +41,15 @@
   import type { ActivityEntry, AskDecision, PendingAsk, SessionSummary } from '$lib/types/session';
 
   type MainView = 'app' | 'wizard' | 'diagnostics' | 'settings' | 'about';
-  type AppTab = 'overview' | 'permissions' | 'prompts' | 'activity' | 'launch';
+  type AppTab =
+    | 'overview'
+    | 'files'
+    | 'network'
+    | 'hardware'
+    | 'credentials'
+    | 'prompts'
+    | 'activity'
+    | 'launch';
 
   let categories = $state<CategoryDefinition[]>([]);
   let profiles = $state<AppProfile[]>([]);
@@ -242,6 +255,15 @@
   async function handleRespondToAsk(requestId: string, decision: AskDecision) {
     await sessionsApi.respondToAsk(requestId, decision);
     pendingAsks = pendingAsks.filter((a) => a.requestId !== requestId);
+  }
+
+  async function toggleExpertMode(enabled: boolean) {
+    if (!selectedProfile) return;
+    try {
+      handleProfileUpdated(await saveExpertMode(selectedProfile, enabled));
+    } catch (err) {
+      sessionError = err instanceof Error ? err.message : String(err);
+    }
   }
 
   function handleGlobalKeydown(e: KeyboardEvent) {
@@ -565,14 +587,18 @@
           </div>
         {/if}
 
-        <nav class="flex items-center gap-1 -mb-px" aria-label="Application sections">
-          {#each [
-            { id: 'overview' as const, label: 'Overview' },
-            { id: 'permissions' as const, label: 'Permissions' },
-            { id: 'prompts' as const, label: 'Prompts' },
-            { id: 'activity' as const, label: 'Activity' },
-            { id: 'launch' as const, label: 'Launch' },
-          ] as tab}
+        <div class="flex items-center gap-2">
+          <nav class="flex items-center gap-1 -mb-px overflow-x-auto" aria-label="Application sections">
+            {#each [
+              { id: 'overview' as const, label: 'Overview' },
+              { id: 'files' as const, label: 'Files & folders' },
+              { id: 'network' as const, label: 'Network' },
+              { id: 'hardware' as const, label: 'Hardware & devices' },
+              { id: 'credentials' as const, label: 'Credentials' },
+              { id: 'prompts' as const, label: 'Prompts' },
+              { id: 'activity' as const, label: 'Activity' },
+              { id: 'launch' as const, label: 'Launch' },
+            ] as tab (tab.id)}
             <button
               type="button"
               onclick={() => {
@@ -594,7 +620,16 @@
               {/if}
             </button>
           {/each}
-        </nav>
+          </nav>
+          <div class="ml-auto flex items-center gap-1.5 shrink-0">
+            <span class="text-[11px] text-muted-foreground">Expert</span>
+            <Switch
+              aria-label="Expert mode"
+              checked={selectedProfile.expertMode ?? false}
+              onchange={toggleExpertMode}
+            />
+          </div>
+        </div>
       </header>
 
       <div class="flex-1 overflow-auto p-5">
@@ -608,14 +643,32 @@
               onUpdated={handleProfileUpdated}
               onNavigateTab={(t) => (activeTab = t)}
             />
-          {:else if activeTab === 'permissions'}
-            <PermissionsTab profile={selectedProfile} onUpdated={handleProfileUpdated} />
+          {:else if activeTab === 'files'}
+            <FilesTab
+              profile={selectedProfile}
+              expertMode={selectedProfile.expertMode ?? false}
+              onUpdated={handleProfileUpdated}
+            />
+          {:else if activeTab === 'network'}
+            <NetworkTab
+              profile={selectedProfile}
+              expertMode={selectedProfile.expertMode ?? false}
+              onUpdated={handleProfileUpdated}
+            />
+          {:else if activeTab === 'hardware'}
+            <HardwareTab
+              profile={selectedProfile}
+              expertMode={selectedProfile.expertMode ?? false}
+              onUpdated={handleProfileUpdated}
+            />
+          {:else if activeTab === 'credentials'}
+            <CredentialsTab profile={selectedProfile} onUpdated={handleProfileUpdated} />
           {:else if activeTab === 'prompts'}
             <PromptsTab
               profile={selectedProfile}
               {isLinux}
               onUpdated={handleProfileUpdated}
-              onOpenPermissions={() => (activeTab = 'permissions')}
+              onOpenFiles={() => (activeTab = 'files')}
             />
           {:else if activeTab === 'activity'}
             <ActivityTab
