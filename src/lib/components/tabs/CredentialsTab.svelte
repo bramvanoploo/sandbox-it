@@ -4,6 +4,7 @@
   import Button from '$lib/components/ui/button/Button.svelte';
   import Card from '$lib/components/ui/card/Card.svelte';
   import Input from '$lib/components/ui/input/Input.svelte';
+  import Select from '$lib/components/ui/select/Select.svelte';
   import Switch from '$lib/components/ui/switch/Switch.svelte';
   import type {
     AppProfile,
@@ -100,14 +101,15 @@
         {#each credentialFiles as file, index (index)}
           <div class="flex items-center gap-1.5">
             <Input bind:value={file.path} placeholder="~/.aws/credentials" class="font-mono" />
-            <select
+            <Select
               bind:value={file.mode}
               disabled={saving}
-              class="h-8 shrink-0 rounded-md border border-input bg-background px-2 py-1 text-xs text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
-            >
-              <option value="deny">Deny</option>
-              <option value="mask">Mask</option>
-            </select>
+              class="w-auto shrink-0 bg-background"
+              options={[
+                { value: 'deny', label: 'Deny' },
+                { value: 'mask', label: 'Mask' },
+              ]}
+            />
             <Button
               variant="ghost"
               size="icon"
@@ -140,14 +142,15 @@
         {#each credentialEnvVars as envVar, index (index)}
           <div class="flex items-center gap-1.5">
             <Input bind:value={envVar.name} placeholder="OPENAI_API_KEY" class="font-mono" />
-            <select
+            <Select
               bind:value={envVar.mode}
               disabled={saving}
-              class="h-8 shrink-0 rounded-md border border-input bg-background px-2 py-1 text-xs text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
-            >
-              <option value="deny">Deny</option>
-              <option value="mask">Mask</option>
-            </select>
+              class="w-auto shrink-0 bg-background"
+              options={[
+                { value: 'deny', label: 'Deny' },
+                { value: 'mask', label: 'Mask' },
+              ]}
+            />
             <Button
               variant="ghost"
               size="icon"
