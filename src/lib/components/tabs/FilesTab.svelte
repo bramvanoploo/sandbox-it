@@ -61,7 +61,7 @@
 
   async function toggleLiteral(field: ListField, entry: FilesystemPathEntry, literal: boolean) {
     const next = cloneProfile(profile);
-    const list = currentList(field);
+    const list = next.sandbox.filesystem[field] ?? [];
     const index = list.findIndex((item) => entryPath(item) === entryPath(entry));
     if (index === -1) return;
     list[index] = literal ? { path: entryPath(entry), literal: true } : entryPath(entry);
@@ -123,7 +123,7 @@
         <p class="text-xs text-muted-foreground">None — everything is read-only.</p>
       {:else}
         <div class="divide-y divide-border rounded-md border border-border bg-muted/60">
-          {#each currentList('allowWrite') as entry (entryPath(entry))}
+          {#each currentList('allowWrite') as entry (entryPath(entry) + (typeof entry === 'string' ? '' : '!'))}
             <div class="flex items-center justify-between gap-2 px-3 py-2">
               <div class="flex items-center gap-2 min-w-0">
                 <span class="text-xs font-mono truncate">{entryPath(entry)}</span>
@@ -174,7 +174,7 @@
         <p class="text-xs text-muted-foreground">None.</p>
       {:else}
         <div class="divide-y divide-border rounded-md border border-border bg-muted/60">
-          {#each currentList('denyWrite') as entry (entryPath(entry))}
+          {#each currentList('denyWrite') as entry (entryPath(entry) + (typeof entry === 'string' ? '' : '!'))}
             <div class="flex items-center justify-between gap-2 px-3 py-2">
               <div class="flex items-center gap-2 min-w-0">
                 <span class="text-xs font-mono truncate">{entryPath(entry)}</span>
@@ -223,7 +223,7 @@
         <p class="text-xs text-muted-foreground">Nothing is hidden.</p>
       {:else}
         <div class="divide-y divide-border rounded-md border border-border bg-muted/60">
-          {#each currentList('denyRead') as entry (entryPath(entry))}
+          {#each currentList('denyRead') as entry (entryPath(entry) + (typeof entry === 'string' ? '' : '!'))}
             <div class="flex items-center justify-between gap-2 px-3 py-2">
               <div class="flex items-center gap-2 min-w-0">
                 <span class="text-xs font-mono truncate">{entryPath(entry)}</span>
@@ -275,7 +275,7 @@
           <p class="text-xs text-muted-foreground">None.</p>
         {:else}
           <div class="divide-y divide-border rounded-md border border-border bg-muted/60">
-            {#each currentList('allowRead') as entry (entryPath(entry))}
+            {#each currentList('allowRead') as entry (entryPath(entry) + (typeof entry === 'string' ? '' : '!'))}
               <div class="flex items-center justify-between gap-2 px-3 py-2">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="text-xs font-mono truncate">{entryPath(entry)}</span>
