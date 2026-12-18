@@ -16,7 +16,7 @@ Pick the target command (autocomplete searches installed apps and your `PATH`), 
 ## Per-app tabs
 
 - **Overview** — what the sandbox currently grants (folders, network, hardware) and the protection-level presets with "Customize details…".
-- **Permissions** — filesystem allow/deny paths (including device nodes), hardware capabilities (display, GPU, audio, camera, clipboard, PTY), network domains/wildcards and ports.
+- **Permissions** — filesystem allow/deny paths (including device nodes), hardware capabilities (display, GPU, audio, camera, clipboard, PTY), network domains/wildcards and ports, and credential hiding (deny/mask files and env vars; unknown credential keys the GUI doesn't model are preserved on save).
 - **Prompts** — let the sandboxed app ask for permission at runtime instead of pre-approving everything: network and filesystem prompts, per-item mute, and "always allow" lists.
 - **Activity** — live log of blocked and allowed events; one-click **allow/deny** for blocked domains, which hot-swaps into the running session without restarting it.
 - **Launch** — working directory, extra command parameters/args, and native launcher install/remove.
@@ -29,7 +29,7 @@ Pick the target command (autocomplete searches installed apps and your `PATH`), 
 
 ## Tray & windows
 
-The system tray lists active sessions and navigates to them. Settings control start-on-login, start-hidden, close-to-tray, UI scale, and theme (system accent / light / dark).
+The system tray lists active sessions and navigates to them. Settings control start-on-login (XDG autostart on Linux, LaunchAgent on macOS — effective at next login), start-hidden, close-to-tray, UI scale, and theme (system accent / light / dark).
 
 ## Diagnostics
 

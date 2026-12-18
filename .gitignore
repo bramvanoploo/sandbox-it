@@ -25,5 +25,7 @@ catalog/classification-log.jsonl
 .DS_Store
 *.swp
 
-# Tailwind docs snapshot: source-available upstream license, sync per machine, never commit
-.opencode/skills/tailwind-4-docs/references/docs/
+# Local agent workspace and internal handoff notes — kept local, never committed
+.opencode/
+docs/HANDOFF.md
+docs/CATALOG_HANDOFF.md

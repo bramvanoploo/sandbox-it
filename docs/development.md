@@ -17,7 +17,7 @@
 | `pnpm check` | `svelte-check` type checking |
 | `pnpm test` | Vitest (frontend, `src/lib/*.test.ts`) |
 | `pnpm test:catalog` | Bun tests for catalog scripts (`scripts/`) |
-| `cd src-tauri && cargo test` | Rust unit tests (paths, settings, presets, catalog, window logic) |
+| `cd src-tauri && cargo test` | Rust unit tests (paths, settings, presets, catalog, sessions/pipe protocol, bridge, window logic) |
 
 `pnpm tauri build` runs `catalog:build && build` first (configured as `beforeBuildCommand`).
 

@@ -1,26 +1,43 @@
 # Sandbox-It
 
-Sandbox-It is a desktop app for Linux and macOS that runs any installed application — GUI, TUI, or CLI — inside a sandbox. You pick the folders, hardware, and websites an app may use; everything else is blocked, while the app itself behaves exactly as it normally would.
+Least-privilege sandboxing for every app you run — GUI, TUI, or CLI — on Linux and macOS. You choose the folders, hardware, and websites each app may use; everything else is blocked, while the app itself behaves exactly as it normally would.
 
 ![Sandbox-It main window](docs/assets/screenshot.png)
 
 ## Why
 
-AI agents, coding harnesses, browsers, and desktop tools routinely need far more access than they should have: your SSH keys, cloud credentials, the whole filesystem, the whole internet. Sandbox-It gives each app a minimal, explicit policy — the files it may write, the domains and ports it may reach, the hardware it may use — enforced by the `@bramvanoploo/sandbox-runtime` engine (bubblewrap + seccomp on Linux, sandbox-exec on macOS).
+Modern tools — especially AI coding agents and harnesses — ask for far more access than they need: your SSH keys, cloud credentials, the whole filesystem, the whole internet. A harness that reads a malicious README, follows a prompt-injected instruction, or pulls a poisoned dependency inherits *all* of that access.
+
+Sandbox-It gives each app a minimal, explicit policy — the files it may write, the domains and ports it may reach, the hardware it may use — enforced by the [`@bramvanoploo/sandbox-runtime`](../sandbox-runtime) engine (bubblewrap + seccomp on Linux, sandbox-exec on macOS). If the policy says no, the kernel says no: the app cannot work around it.
+
+**Who this is for:**
+
+- **Security-focused users** who want browser, chat, and agent apps contained without VMs or dedicated machines.
+- **Organizations** that need to protect source code and data from AI tools, contractors, and untrusted desktop software — per-app policies you can audit and reproduce.
+- **AI enthusiasts** who want to keep using agents and harnesses without handing them `~/.ssh` and the open internet.
+
+## What it protects against
+
+- Credential theft (`~/.ssh`, `~/.aws`, token files — denied or masked per app)
+- Data exfiltration (network allowlists per domain/port; "open internet" is opt-in, never a wildcard)
+- Prompt-injected file writes (per-app write allowlists; everything else read-only or denied)
+- Hardware snooping (camera, mic, display, GPU, clipboard, PTY are explicit capabilities)
+
+**What it does not:** protect a compromised kernel, replace secret management, or sandbox the GUI itself. Policies are per-app, not per-process-tree escapes — anything granted can be used by that app.
 
 ## Features
 
-- **Per-app sandbox profiles** for filesystem paths, hardware capabilities (display, GPU, audio, camera, clipboard, PTY), and network rules (domains, wildcards, IPv4/IPv6, `host:port`).
+- **Per-app sandbox profiles** — filesystem paths, hardware capabilities (display, GPU, audio, camera, clipboard, PTY), network rules (domains, wildcards, IPv4/IPv6, `host:port`), and credential hiding (deny or mask files/env vars, opt-in plaintext injection).
 - **9 app categories with ready-made presets** (AI agent, web browser, audio/video production, chat, CLI tools, services…) so protection is one click; tune every detail afterwards.
 - **App catalog with recognition** — ~21,500 known Linux/macOS apps map straight to a category and preset; unknown commands fall back to a heuristic wizard.
 - **Native launchers** — install a `.desktop` entry (Linux/WSL2) or wrapper `.app` (macOS) that runs the app sandboxed, straight from your app menu.
 - **Live sessions** — launch from the GUI, watch blocked activity in real time, allow or deny individual domains/paths on the fly, and answer permission prompts from sandboxed apps.
-- **System tray & diagnostics** — sessions at a glance, plus an environment check that reports missing sandbox dependencies and WSL/unsandboxed-kernel issues.
+- **System tray, autostart & diagnostics** — sessions at a glance, optional login start, plus an environment check that reports missing sandbox dependencies and WSL/unsandboxed-kernel issues.
 
 ## Platforms
 
 - **Linux** — all window managers and desktop environments (GNOME, KDE, Sway, Hyprland, i3, XFCE; X11, Wayland), including **WSL2/WSLg**.
-- **macOS** — native `.app` launchers.
+- **macOS** — native `.app` launchers and login-item autostart.
 - No Windows support.
 
 ## Quick start
@@ -43,8 +60,7 @@ Runtime requirements on Linux: `bwrap` and `socat` (the in-app **System & Diagno
 | [docs/profiles.md](docs/profiles.md) | Profile schema, categories, presets, and how profiles map to `SandboxRuntimeConfig` |
 | [docs/catalog.md](docs/catalog.md) | Catalog format, matching, curated vs. generated entries, build pipeline |
 | [docs/development.md](docs/development.md) | Dev setup, scripts, tests, verification commands |
-
-Deeper design history lives in [docs/HANDOFF.md](docs/HANDOFF.md) and [docs/CATALOG_HANDOFF.md](docs/CATALOG_HANDOFF.md).
+| [docs/superpowers/specs/](docs/superpowers/specs/) | Design specs for every feature, for future reviewers |
 
 ## License
 

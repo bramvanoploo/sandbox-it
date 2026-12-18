@@ -46,4 +46,4 @@ Rust `lookup_catalog_app` (src-tauri/src/catalog.rs) matches with precedence: `d
 
 `pnpm catalog:validate` runs the same checks without writing the database.
 
-Full design rationale: `docs/CATALOG_HANDOFF.md`.
+Full design rationale and per-feature specs live in [docs/superpowers/specs/](superpowers/specs/).

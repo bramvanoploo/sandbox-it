@@ -55,4 +55,4 @@ Stored at `~/.config/sandbox-it/profiles/<id>.json`; the resolved runtime config
 
 Nine categories — `ai-agent`, `web-browser`, `audio-production`, `video-creative`, `productivity-chat`, `system-utility`, `desktop-utility`, `cli-tool`, `background-service` — each with presets (21 total) defined in `src-tauri/src/profiles/presets.rs`. Presets come in `strict` / `balanced` / `open` protection levels and each category has a folder prompt label (e.g. "Downloads folder" for browsers). Every resolved preset passes the runtime's strict Zod validation before it is saved.
 
-See `docs/CATALOG_HANDOFF.md` for how catalog entries inherit from these categories and override only their deltas.
+Catalog entries inherit from these categories and override only their deltas (see [docs/catalog.md](catalog.md)).
