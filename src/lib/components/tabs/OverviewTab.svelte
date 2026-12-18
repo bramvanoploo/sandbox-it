@@ -6,6 +6,7 @@
   import { profilesApi } from '$lib/api/profiles';
   import { sessionsApi } from '$lib/api/sessions';
   import type { AppProfile, CategoryDefinition, PresetDefinition } from '$lib/types/profile';
+  import { entryPath } from '$lib/utils';
 
   interface Props {
     profile: AppProfile;
@@ -32,7 +33,9 @@
   });
 
   const filesSummary = $derived.by(() => {
-    const folders = profile.sandbox.filesystem.allowWrite.filter((p) => p !== '/tmp');
+    const folders = profile.sandbox.filesystem.allowWrite
+      .map(entryPath)
+      .filter((p) => p !== '/tmp');
     if (folders.length === 0) return 'Read-only (/tmp only)';
     if (folders.length === 1) return folders[0];
     return `${folders[0]} + ${folders.length - 1} more`;
