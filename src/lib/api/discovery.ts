@@ -30,4 +30,12 @@ export const discoveryApi = {
     });
     return typeof selected === 'string' ? selected : null;
   },
+  pickFile: async (title = 'Select file'): Promise<string | null> => {
+    const selected = await open({
+      multiple: false,
+      directory: false,
+      title,
+    });
+    return typeof selected === 'string' ? selected : null;
+  },
 };
