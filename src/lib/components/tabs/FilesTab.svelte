@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { FolderPlus, Trash2 } from '@lucide/svelte';
+  import { FilePlus, FolderPlus, Trash2 } from '@lucide/svelte';
   import Button from '$lib/components/ui/button/Button.svelte';
   import Card from '$lib/components/ui/card/Card.svelte';
   import Input from '$lib/components/ui/input/Input.svelte';
@@ -47,8 +47,13 @@
     allowRead: '',
   });
 
-  async function addFolder(field: ListField, title: string, typed?: string) {
-    const path = typed !== undefined ? typed.trim() : await discoveryApi.pickFolder(title);
+  async function addPath(field: ListField, title: string, directory: boolean, typed?: string) {
+    const path =
+      typed !== undefined
+        ? typed.trim()
+        : directory
+          ? await discoveryApi.pickFolder(title)
+          : await discoveryApi.pickFile(title);
     if (!path) return;
     const next = cloneProfile(profile);
     appendPathEntry(next, field, path);
@@ -113,22 +118,33 @@
             Folders this app can read and change. Everything else stays read-only.
           </p>
         </div>
-        <Button
-          variant="outline"
-          size="sm"
-          onclick={() => addFolder('allowWrite', 'Allow app to edit folder')}
-          disabled={saving}
-        >
-          <FolderPlus class="size-3.5" />
-          Add folder
-        </Button>
+        <div class="flex items-center gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            onclick={() => addPath('allowWrite', 'Allow app to edit folder', true)}
+            disabled={saving}
+          >
+            <FolderPlus class="size-3.5" />
+            Add folder
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onclick={() => addPath('allowWrite', 'Allow app to edit file', false)}
+            disabled={saving}
+          >
+            <FilePlus class="size-3.5" />
+            Add file
+          </Button>
+        </div>
       </div>
       <div class="flex gap-2">
         <Input bind:value={typedPath.allowWrite} placeholder="~/Downloads, ~/.config/app" />
         <Button
           variant="outline"
           size="sm"
-          onclick={() => addFolder('allowWrite', 'Allow app to edit folder', typedPath.allowWrite)}
+          onclick={() => addPath('allowWrite', 'Allow app to edit folder', true, typedPath.allowWrite)}
           disabled={saving}
         >
           Add
@@ -140,8 +156,8 @@
         <div class="divide-y divide-border rounded-md border border-border bg-muted/60">
           {#each currentList('allowWrite') as entry (entryPath(entry) + (typeof entry === 'string' ? '' : '!'))}
             <div class="flex items-center justify-between gap-2 px-3 py-2">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="text-xs font-mono truncate">{entryPath(entry)}</span>
+              <span class="text-xs font-mono truncate min-w-0">{entryPath(entry)}</span>
+              <div class="flex items-center gap-2 shrink-0">
                 {#if expertMode}
                   <Switch
                     aria-label="Exact match"
@@ -151,16 +167,16 @@
                     onchange={(on) => toggleLiteral('allowWrite', entry, on)}
                   />
                 {/if}
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Remove"
+                  onclick={() => removeEntry('allowWrite', entry)}
+                  disabled={saving}
+                >
+                  <Trash2 class="size-3.5 text-muted-foreground" />
+                </Button>
               </div>
-              <Button
-                variant="ghost"
-                size="icon"
-                aria-label="Remove folder"
-                onclick={() => removeEntry('allowWrite', entry)}
-                disabled={saving}
-              >
-                <Trash2 class="size-3.5 text-muted-foreground" />
-              </Button>
             </div>
           {/each}
         </div>
@@ -176,22 +192,33 @@
             Blocks editing, even inside folders the app can edit.
           </p>
         </div>
-        <Button
-          variant="outline"
-          size="sm"
-          onclick={() => addFolder('denyWrite', 'Block editing in folder')}
-          disabled={saving}
-        >
-          <FolderPlus class="size-3.5" />
-          Add folder
-        </Button>
+        <div class="flex items-center gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            onclick={() => addPath('denyWrite', 'Block editing in folder', true)}
+            disabled={saving}
+          >
+            <FolderPlus class="size-3.5" />
+            Add folder
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onclick={() => addPath('denyWrite', 'Block editing in file', false)}
+            disabled={saving}
+          >
+            <FilePlus class="size-3.5" />
+            Add file
+          </Button>
+        </div>
       </div>
       <div class="flex gap-2">
         <Input bind:value={typedPath.denyWrite} placeholder="~/Downloads, ~/.config/app" />
         <Button
           variant="outline"
           size="sm"
-          onclick={() => addFolder('denyWrite', 'Block editing in folder', typedPath.denyWrite)}
+          onclick={() => addPath('denyWrite', 'Block editing in folder', true, typedPath.denyWrite)}
           disabled={saving}
         >
           Add
@@ -203,8 +230,8 @@
         <div class="divide-y divide-border rounded-md border border-border bg-muted/60">
           {#each currentList('denyWrite') as entry (entryPath(entry) + (typeof entry === 'string' ? '' : '!'))}
             <div class="flex items-center justify-between gap-2 px-3 py-2">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="text-xs font-mono truncate">{entryPath(entry)}</span>
+              <span class="text-xs font-mono truncate min-w-0">{entryPath(entry)}</span>
+              <div class="flex items-center gap-2 shrink-0">
                 {#if expertMode}
                   <Switch
                     aria-label="Exact match"
@@ -214,16 +241,16 @@
                     onchange={(on) => toggleLiteral('denyWrite', entry, on)}
                   />
                 {/if}
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Remove"
+                  onclick={() => removeEntry('denyWrite', entry)}
+                  disabled={saving}
+                >
+                  <Trash2 class="size-3.5 text-muted-foreground" />
+                </Button>
               </div>
-              <Button
-                variant="ghost"
-                size="icon"
-                aria-label="Remove folder"
-                onclick={() => removeEntry('denyWrite', entry)}
-                disabled={saving}
-              >
-                <Trash2 class="size-3.5 text-muted-foreground" />
-              </Button>
             </div>
           {/each}
         </div>
@@ -239,22 +266,33 @@
             The app cannot see these folders at all. Wildcards (*, ?) match many paths here.
           </p>
         </div>
-        <Button
-          variant="outline"
-          size="sm"
-          onclick={() => addFolder('denyRead', 'Hide folder from app')}
-          disabled={saving}
-        >
-          <FolderPlus class="size-3.5" />
-          Add folder
-        </Button>
+        <div class="flex items-center gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            onclick={() => addPath('denyRead', 'Hide folder from app', true)}
+            disabled={saving}
+          >
+            <FolderPlus class="size-3.5" />
+            Add folder
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onclick={() => addPath('denyRead', 'Hide file from app', false)}
+            disabled={saving}
+          >
+            <FilePlus class="size-3.5" />
+            Add file
+          </Button>
+        </div>
       </div>
       <div class="flex gap-2">
         <Input bind:value={typedPath.denyRead} placeholder="~/.ssh, ~/.aws/*" />
         <Button
           variant="outline"
           size="sm"
-          onclick={() => addFolder('denyRead', 'Hide folder from app', typedPath.denyRead)}
+          onclick={() => addPath('denyRead', 'Hide folder from app', true, typedPath.denyRead)}
           disabled={saving}
         >
           Add
@@ -266,8 +304,8 @@
         <div class="divide-y divide-border rounded-md border border-border bg-muted/60">
           {#each currentList('denyRead') as entry (entryPath(entry) + (typeof entry === 'string' ? '' : '!'))}
             <div class="flex items-center justify-between gap-2 px-3 py-2">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="text-xs font-mono truncate">{entryPath(entry)}</span>
+              <span class="text-xs font-mono truncate min-w-0">{entryPath(entry)}</span>
+              <div class="flex items-center gap-2 shrink-0">
                 {#if expertMode}
                   <Switch
                     aria-label="Exact match"
@@ -277,16 +315,16 @@
                     onchange={(on) => toggleLiteral('denyRead', entry, on)}
                   />
                 {/if}
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Remove"
+                  onclick={() => removeEntry('denyRead', entry)}
+                  disabled={saving}
+                >
+                  <Trash2 class="size-3.5 text-muted-foreground" />
+                </Button>
               </div>
-              <Button
-                variant="ghost"
-                size="icon"
-                aria-label="Remove folder"
-                onclick={() => removeEntry('denyRead', entry)}
-                disabled={saving}
-              >
-                <Trash2 class="size-3.5 text-muted-foreground" />
-              </Button>
             </div>
           {/each}
         </div>
@@ -303,22 +341,33 @@
               Lets the app see a hidden folder again. Wildcards (*, ?) work here.
             </p>
           </div>
-          <Button
-            variant="outline"
-            size="sm"
-            onclick={() => addFolder('allowRead', 'Show hidden folder to app')}
-            disabled={saving}
-          >
-            <FolderPlus class="size-3.5" />
-            Add folder
-          </Button>
+          <div class="flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onclick={() => addPath('allowRead', 'Show hidden folder to app', true)}
+              disabled={saving}
+            >
+              <FolderPlus class="size-3.5" />
+              Add folder
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onclick={() => addPath('allowRead', 'Show hidden file to app', false)}
+              disabled={saving}
+            >
+              <FilePlus class="size-3.5" />
+              Add file
+            </Button>
+          </div>
         </div>
         <div class="flex gap-2">
           <Input bind:value={typedPath.allowRead} placeholder="~/.ssh" />
           <Button
             variant="outline"
             size="sm"
-            onclick={() => addFolder('allowRead', 'Show hidden folder to app', typedPath.allowRead)}
+            onclick={() => addPath('allowRead', 'Show hidden folder to app', true, typedPath.allowRead)}
             disabled={saving}
           >
             Add
@@ -330,8 +379,8 @@
           <div class="divide-y divide-border rounded-md border border-border bg-muted/60">
             {#each currentList('allowRead') as entry (entryPath(entry) + (typeof entry === 'string' ? '' : '!'))}
               <div class="flex items-center justify-between gap-2 px-3 py-2">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="text-xs font-mono truncate">{entryPath(entry)}</span>
+                <span class="text-xs font-mono truncate min-w-0">{entryPath(entry)}</span>
+                <div class="flex items-center gap-2 shrink-0">
                   {#if expertMode}
                     <Switch
                       aria-label="Exact match"
@@ -341,16 +390,16 @@
                       onchange={(on) => toggleLiteral('allowRead', entry, on)}
                     />
                   {/if}
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label="Remove"
+                    onclick={() => removeEntry('allowRead', entry)}
+                    disabled={saving}
+                  >
+                    <Trash2 class="size-3.5 text-muted-foreground" />
+                  </Button>
                 </div>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label="Remove folder"
-                  onclick={() => removeEntry('allowRead', entry)}
-                  disabled={saving}
-                >
-                  <Trash2 class="size-3.5 text-muted-foreground" />
-                </Button>
               </div>
             {/each}
           </div>
