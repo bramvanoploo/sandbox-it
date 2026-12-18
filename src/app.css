@@ -97,13 +97,8 @@
 
   /* Form fields and data displays stay selectable despite the body-wide rule. */
   input,
-  textarea,
-  select,
-  [contenteditable]:not([contenteditable='false']),
   pre,
   code,
-  samp,
-  kbd,
   [class*='font-mono'] {
     -webkit-user-select: text;
     user-select: text;

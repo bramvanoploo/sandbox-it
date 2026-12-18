@@ -364,7 +364,8 @@
         selectedId = nav.profileId;
         selectTab(nav.tab);
         mainView = 'app';
-        void refreshActivityFor(nav.profileId);
+        // selectTab already refreshes when navigating to Activity.
+        if (nav.tab !== 'activity') void refreshActivityFor(nav.profileId);
       })
       .then((u) => unlisteners.push(u));
 
