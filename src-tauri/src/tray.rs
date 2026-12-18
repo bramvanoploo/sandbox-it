@@ -398,6 +398,7 @@ mod tests {
             preset_id: preset_id.to_string(),
             customized,
             icon: None,
+            app_id: None,
             target: AppTarget {
                 command: "/bin/true".to_string(),
                 parameters: vec![],

@@ -177,6 +177,9 @@ pub struct AppProfile {
     pub customized: bool,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub icon: Option<String>,
+    /// App identity (catalog id or discovered app id) for one-profile-per-app enforcement.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub app_id: Option<String>,
     pub target: AppTarget,
     #[serde(default)]
     pub launcher: LauncherState,
@@ -283,6 +286,7 @@ mod tests {
             preset_id: "project-only".to_string(),
             customized: false,
             icon: None,
+            app_id: None,
             target: AppTarget {
                 command: "/usr/bin/opencode".to_string(),
                 parameters: vec![

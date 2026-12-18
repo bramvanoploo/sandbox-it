@@ -1,6 +1,6 @@
 # Profiles
 
-A profile is the per-app configuration: metadata, launcher state, prompt policy, and the sandbox policy. The sandbox policy maps **1:1** to the runtime's `SandboxRuntimeConfig` — the GUI never translates platform-specific sandbox rules itself.
+A profile is the per-app configuration: metadata, launcher state, prompt policy, and the sandbox policy. The sandbox policy maps **1:1** to the runtime's `SandboxRuntimeConfig` — the GUI never translates platform-specific sandbox rules itself. One profile per application: creation is rejected when an existing profile shares the app identity (`appId`) or command basename.
 
 Stored at `~/.config/sandbox-it/profiles/<id>.json`; the resolved runtime config for a session is written to `~/.config/sandbox-it/runtime/<id>.json` and passed to the sidecar via `--settings`.
 
