@@ -31,6 +31,7 @@ export default defineConfig({
   envPrefix: ['VITE_', 'TAURI_ENV_*'],
   test: {
     // Catalog scripts run under Bun (bun:sqlite, TOML loader), not vitest/node.
-    exclude: ['**/node_modules/**', '**/dist/**', 'scripts/**'],
+    // runtime/ is the sandbox-runtime CI checkout; its tests are Bun-only.
+    exclude: ['**/node_modules/**', '**/dist/**', 'scripts/**', 'runtime/**'],
   },
 });
