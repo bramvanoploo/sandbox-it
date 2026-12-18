@@ -60,6 +60,7 @@ Runtime requirements on Linux: `bwrap` and `socat` (the in-app **System & Diagno
 | [docs/profiles.md](docs/profiles.md) | Profile schema, categories, presets, and how profiles map to `SandboxRuntimeConfig` |
 | [docs/catalog.md](docs/catalog.md) | Catalog format, matching, curated vs. generated entries, build pipeline |
 | [docs/development.md](docs/development.md) | Dev setup, scripts, tests, verification commands |
+| [docs/aur.md](docs/aur.md) | AUR package: submission, checksums, per-release updates |
 | [docs/superpowers/specs/](docs/superpowers/specs/) | Design specs for every feature, for future reviewers |
 
 ## License

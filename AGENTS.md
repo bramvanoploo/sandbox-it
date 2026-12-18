@@ -1,7 +1,7 @@
 # Sandbox-It (Tauri v2 GUI & Launcher)
 
 Before making architectural decisions or scaffolding code, read:
-- `docs/HANDOFF.md` — architecture, sidecar protocol, profile schema, and Linux/WSL2-first / macOS-second plan.
+- `docs/architecture.md` — architecture, sidecar protocol, platform adapters; profile schema lives in `docs/profiles.md`.
 - `../sandbox-runtime/specs/sandbox-runtime-spec.md` — complete spec of the underlying `@bramvanoploo/sandbox-runtime` engine.
 
 Core constraints:

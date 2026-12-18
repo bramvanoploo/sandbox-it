@@ -11,16 +11,16 @@ AUR builds from source on the builder's machine (no prebuilt binaries), with
 
 ## One-time submission
 
-1. Wait for the first GitHub release (`v0.1.0`) to exist.
+1. Wait for the first GitHub release (`v0.2.0`) to exist.
 2. Compute the release tarball checksum:
-   `curl -sL https://github.com/bramvanoploo/sandbox-it/archive/refs/tags/v0.1.0.tar.gz | sha256sum`
+   `curl -sL https://github.com/bramvanoploo/sandbox-it/archive/refs/tags/v0.2.0.tar.gz | sha256sum`
 3. In `aur/PKGBUILD`, replace the first `sha256sums` entry (`SKIP`) with that hash.
 4. Regenerate `.SRCINFO`: `cd aur && makepkg --printsrcinfo > .SRCINFO`
 5. Clone and push:
    ```bash
    git clone ssh://aur@aur.archlinux.org/sandbox-it.git
    cp /path/to/sandbox-it/aur/PKGBUILD /path/to/sandbox-it/aur/.SRCINFO sandbox-it/
-   cd sandbox-it && git add -A && git commit -m "Initial release: v0.1.0" && git push
+   cd sandbox-it && git add -A && git commit -m "Initial release: v0.2.0" && git push
    ```
 
 ## Per-release update
