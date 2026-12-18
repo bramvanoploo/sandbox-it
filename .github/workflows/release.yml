@@ -30,6 +30,14 @@ jobs:
       - name: Install Linux dependencies
         run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
       - run: pnpm install --frozen-lockfile
+      - name: Install runtime dependencies
+        run: npm ci --no-audit --no-fund
+        working-directory: runtime
+      - name: Add vendored seccomp binaries from npm package
+        run: |
+          npm pack @bramvanoploo/sandbox-runtime@0.9.4 --pack-destination "$RUNNER_TEMP" >/dev/null
+          tar -xzf "$RUNNER_TEMP"/bramvanoploo-sandbox-runtime-0.9.4.tgz -C "$RUNNER_TEMP" package/vendor/seccomp
+          cp -r "$RUNNER_TEMP"/package/vendor/seccomp/. runtime/vendor/seccomp/
       - name: Build sidecar
         run: SANDBOX_RUNTIME_DIR="$GITHUB_WORKSPACE/runtime" ./scripts/build-sidecar.sh
       - name: Frontend tests
@@ -81,6 +89,14 @@ jobs:
       - name: Install Linux dependencies
         run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
       - run: pnpm install --frozen-lockfile
+      - name: Install runtime dependencies
+        run: npm ci --no-audit --no-fund
+        working-directory: runtime
+      - name: Add vendored seccomp binaries from npm package
+        run: |
+          npm pack @bramvanoploo/sandbox-runtime@0.9.4 --pack-destination "$RUNNER_TEMP" >/dev/null
+          tar -xzf "$RUNNER_TEMP"/bramvanoploo-sandbox-runtime-0.9.4.tgz -C "$RUNNER_TEMP" package/vendor/seccomp
+          cp -r "$RUNNER_TEMP"/package/vendor/seccomp/. runtime/vendor/seccomp/
       - name: Build sidecar
         run: SANDBOX_RUNTIME_DIR="$GITHUB_WORKSPACE/runtime" ./scripts/build-sidecar.sh
       - name: Build bundles and upload to release
