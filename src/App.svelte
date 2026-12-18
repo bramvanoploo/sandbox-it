@@ -78,17 +78,22 @@
 
   let tabNav = $state<HTMLElement | null>(null);
 
-  // Keep the active tab visible when the strip overflows, also after a resize.
+  function revealActiveTab() {
+    tabNav
+      ?.querySelector<HTMLElement>(`[data-tab="${activeTab}"]`)
+      ?.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+  }
+
+  // Keep the active tab in view when the strip overflows.
   $effect(() => {
-    const nav = tabNav;
-    if (!nav) return;
-    const revealActive = () =>
-      nav
-        .querySelector<HTMLElement>(`[data-tab="${activeTab}"]`)
-        ?.scrollIntoView({ inline: 'nearest', block: 'nearest' });
-    revealActive();
-    window.addEventListener('resize', revealActive);
-    return () => window.removeEventListener('resize', revealActive);
+    if (tabNav) revealActiveTab();
+  });
+
+  // A resize narrows the viewport without moving scrollLeft, so re-reveal.
+  $effect(() => {
+    if (!tabNav) return;
+    window.addEventListener('resize', revealActiveTab);
+    return () => window.removeEventListener('resize', revealActiveTab);
   });
 
   let categories = $state<CategoryDefinition[]>([]);
@@ -223,7 +228,7 @@
 
   function selectProfile(id: string) {
     selectedId = id;
-    activeTab = 'overview';
+    selectTab('overview');
     mainView = 'app';
     sessionError = null;
     void refreshActivityFor(id);
@@ -234,7 +239,7 @@
       a.name.toLowerCase().localeCompare(b.name.toLowerCase()),
     );
     selectedId = created.id;
-    activeTab = 'overview';
+    selectTab('overview');
     mainView = 'app';
   }
 
@@ -248,7 +253,7 @@
     const next = profiles.filter((p) => p.id !== deletedId);
     profiles = next;
     selectedId = next[0]?.id ?? null;
-    activeTab = 'overview';
+    selectTab('overview');
     mainView = 'app';
   }
 
@@ -357,7 +362,7 @@
     void sessionsApi
       .onNavigate((nav) => {
         selectedId = nav.profileId;
-        activeTab = nav.tab;
+        selectTab(nav.tab);
         mainView = 'app';
         void refreshActivityFor(nav.profileId);
       })
@@ -633,7 +638,7 @@
             size="icon"
             class="size-7 shrink-0"
             aria-label="Previous tab"
-            disabled={activeTab === 'overview'}
+            disabled={activeTab === TABS[0].id}
             onclick={() => stepTab(-1)}
           >
             <ChevronLeft class="size-4 text-muted-foreground" />
@@ -667,7 +672,7 @@
             size="icon"
             class="size-7 shrink-0"
             aria-label="Next tab"
-            disabled={activeTab === 'launch'}
+            disabled={activeTab === TABS[TABS.length - 1].id}
             onclick={() => stepTab(1)}
           >
             <ChevronRight class="size-4 text-muted-foreground" />
@@ -692,7 +697,7 @@
               {isLinux}
               isRunning={Boolean(selectedSession)}
               onUpdated={handleProfileUpdated}
-              onNavigateTab={(t) => (activeTab = t)}
+              onNavigateTab={selectTab}
             />
           {:else if activeTab === 'files'}
             <FilesTab
@@ -719,7 +724,7 @@
               profile={selectedProfile}
               {isLinux}
               onUpdated={handleProfileUpdated}
-              onOpenFiles={() => (activeTab = 'files')}
+              onOpenFiles={() => selectTab('files')}
             />
           {:else if activeTab === 'activity'}
             <ActivityTab
