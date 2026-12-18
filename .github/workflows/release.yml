@@ -93,9 +93,9 @@ jobs:
       - name: Install Linux dependencies
         if: startsWith(matrix.runner, 'ubuntu')
         run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
-      - name: Add macOS x86_64 target
-        if: ${{ !startsWith(matrix.runner, 'ubuntu') }}
-        run: rustup target add x86_64-apple-darwin
+      - name: Add macOS universal targets
+        if: ${{ matrix.runner == 'macos-latest' }}
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
       - run: pnpm install --frozen-lockfile
       - name: Install runtime dependencies
         run: npm ci --no-audit --no-fund

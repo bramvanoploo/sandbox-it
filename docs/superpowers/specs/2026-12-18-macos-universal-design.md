@@ -29,8 +29,8 @@ and Intel Macs, attached to the same release as the Linux deb/rpm/AppImage.
   and `bun-darwin-arm64` from any host. The Linux `apply-seccomp` copy in
   `build-sidecar.sh` is already guarded to Linux.
 - Tauri universal builds (`--target universal-apple-darwin`) require both
-  rustup targets (`aarch64-apple-darwin`, `x86_64-apple-darwin`) and both
-  sidecar triples under `src-tauri/binaries/`.
+  rustup targets (`aarch64-apple-darwin`, `x86_64-apple-darwin`) and a sidecar
+  named after the universal triple (`srt-sidecar-universal-apple-darwin`).
 
 ## Approaches
 
@@ -51,7 +51,12 @@ and Intel Macs, attached to the same release as the Linux deb/rpm/AppImage.
   Linux-apt step with `if: startsWith(matrix.runner, 'ubuntu')`; add a
   `rustup target add x86_64-apple-darwin` step guarded to macOS.
 - `scripts/build-sidecar.sh`: on macOS, compile the sidecar for both darwin
-  triples (`bun-darwin-x64`, `bun-darwin-arm64`) instead of only the host.
+  triples (`bun-darwin-x64`, `bun-darwin-arm64`), `lipo` them into
+  `srt-sidecar-universal-apple-darwin`, and ad-hoc `codesign` each output
+  (bun's appended payload invalidates bun's signature; arm64 refuses
+  unsigned binaries).
+- `src-tauri/tauri.macos.conf.json`: override `bundle.resources` to drop the
+  Linux-only `binaries/vendor/**/*` glob (missing dir → `GlobPathNotFound`).
 - No change to `tauri.conf.json` (`targets: "all"` yields app+dmg on macOS;
   `icon.icns` already listed).
 

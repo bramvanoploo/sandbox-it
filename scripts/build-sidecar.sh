@@ -37,7 +37,16 @@ if [[ "$OS_NAME" == "Darwin" ]]; then
     echo "Building srt-sidecar for $1..."
     bun build --compile --target="$2" "$CLI_ENTRY" --outfile "$BINARIES_DIR/srt-sidecar-$1"
     chmod +x "$BINARIES_DIR/srt-sidecar-$1"
+    codesign --force --sign - "$BINARIES_DIR/srt-sidecar-$1"
   done
+  # The bundler expects a universal sidecar named after the target triple.
+  OUT_BIN="$BINARIES_DIR/srt-sidecar-universal-apple-darwin"
+  lipo -create -output "$OUT_BIN" \
+    "$BINARIES_DIR/srt-sidecar-x86_64-apple-darwin" \
+    "$BINARIES_DIR/srt-sidecar-aarch64-apple-darwin"
+  chmod +x "$OUT_BIN"
+  # bun's appended payload invalidates its signature; arm64 refuses unsigned binaries.
+  codesign --force --sign - "$OUT_BIN"
 else
   OUT_BIN="$BINARIES_DIR/srt-sidecar-${TARGET_TRIPLE}"
   echo "Building srt-sidecar for ${TARGET_TRIPLE}..."
