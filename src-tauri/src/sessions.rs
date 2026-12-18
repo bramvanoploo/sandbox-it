@@ -86,6 +86,40 @@ impl Default for SessionManager {
     }
 }
 
+/// Drops the reserved launch placeholder on any early-return error path; the
+/// success path overwrites it with the real session, so forget the guard there.
+struct ReservationGuard<'a> {
+    sessions: &'a Arc<Mutex<HashMap<String, ActiveSession>>>,
+    profile_id: String,
+    session_id: u64,
+}
+
+impl Drop for ReservationGuard<'_> {
+    fn drop(&mut self) {
+        let mut sessions = self.sessions.lock().unwrap();
+        if sessions
+            .get(&self.profile_id)
+            .map(|s| s.session_id == self.session_id)
+            .unwrap_or(false)
+        {
+            sessions.remove(&self.profile_id);
+        }
+    }
+}
+
+fn session_summary(profile: &AppProfile, pid: u32) -> SessionSummary {
+    SessionSummary {
+        profile_id: profile.id.clone(),
+        profile_name: profile.name.clone(),
+        pid,
+        mode: SessionMode::Sandboxed,
+        preset_id: profile.preset_id.clone(),
+        started_at: now_iso_timestamp(),
+        blocked_count: 0,
+        pending_ask_count: 0,
+    }
+}
+
 pub fn format_ask_response_json(
     request_id: &str,
     allow: bool,
@@ -184,7 +218,7 @@ pub fn format_host_port(host: &str, port: u16) -> String {
 }
 
 #[cfg(unix)]
-fn create_pipe_pair() -> Result<(RawFd, RawFd), String> {
+pub fn create_pipe_pair() -> Result<(RawFd, RawFd), String> {
     let mut fds = [0 as libc::c_int; 2];
     if unsafe { libc::pipe(fds.as_mut_ptr()) } != 0 {
         return Err(format!(
@@ -193,6 +227,44 @@ fn create_pipe_pair() -> Result<(RawFd, RawFd), String> {
         ));
     }
     Ok((fds[0], fds[1]))
+}
+
+/// pre_exec body shared by the GUI and headless launch paths: events end on fd 3,
+/// control end on fd 4. Fds at or below 4 are the dups the sidecar inherits and
+/// must survive; only leftovers above 4 get closed.
+#[cfg(unix)]
+pub fn sidecar_pipe_preexec(
+    events_w: RawFd,
+    control_r: RawFd,
+    events_r: RawFd,
+    control_w: RawFd,
+) -> impl FnMut() -> std::io::Result<()> {
+    move || unsafe {
+        if libc::dup2(events_w, 3) < 0 {
+            return Err(std::io::Error::last_os_error());
+        }
+        if libc::dup2(control_r, 4) < 0 {
+            return Err(std::io::Error::last_os_error());
+        }
+        let _ = libc::fcntl(3, libc::F_SETFD, 0);
+        let _ = libc::fcntl(4, libc::F_SETFD, 0);
+        if events_w > 4 {
+            libc::close(events_w);
+        }
+        if control_r > 4 {
+            libc::close(control_r);
+        }
+        if events_r > 4 {
+            libc::close(events_r);
+        }
+        libc::close(control_w);
+        #[cfg(target_os = "linux")]
+        {
+            // Reap the sidecar if the launching wrapper dies unexpectedly.
+            libc::prctl(libc::PR_SET_PDEATHSIG, libc::SIGTERM);
+        }
+        Ok(())
+    }
 }
 
 fn prepare_command_with_target(
@@ -418,16 +490,7 @@ impl SessionManager {
         stop_signal: Sender<()>,
     ) -> u64 {
         let session_id = self.allocate_session_id();
-        let summary = SessionSummary {
-            profile_id: profile.id.clone(),
-            profile_name: profile.name.clone(),
-            pid,
-            mode: SessionMode::Sandboxed,
-            preset_id: profile.preset_id.clone(),
-            started_at: now_iso_timestamp(),
-            blocked_count: 0,
-            pending_ask_count: 0,
-        };
+        let summary = session_summary(&profile, pid);
 
         self.sessions.lock().unwrap().insert(
             profile.id.clone(),
@@ -450,16 +513,32 @@ impl SessionManager {
         app: &AppHandle,
         mut profile: AppProfile,
     ) -> Result<SessionSummary, String> {
-        let existing_pid = {
-            let sessions = self.sessions.lock().unwrap();
-            sessions.get(&profile.id).map(|s| s.summary.pid)
-        };
-        if let Some(pid) = existing_pid {
-            return Err(format!(
-                "{} is already running (PID {pid}). Stop it first.",
-                profile.name
-            ));
+        // Reserve the slot under one lock so two concurrent launches can't both
+        // pass the check and orphan the first sidecar.
+        let session_id = self.allocate_session_id();
+        {
+            let mut sessions = self.sessions.lock().unwrap();
+            if let Some(existing) = sessions.get(&profile.id) {
+                return Err(format!(
+                    "{} is already running (PID {}). Stop it first.",
+                    profile.name, existing.summary.pid
+                ));
+            }
+            sessions.insert(
+                profile.id.clone(),
+                ActiveSession {
+                    summary: session_summary(&profile, 0),
+                    control: None,
+                    runtime_profile: profile.clone(),
+                    session_id,
+                },
+            );
         }
+        let _reservation = ReservationGuard {
+            sessions: &self.sessions,
+            profile_id: profile.id.clone(),
+            session_id,
+        };
 
         // Ensure runtime .sandbox.json is fresh with resolved seccomp path
         let seccomp = resolve_seccomp_path(app);
@@ -514,37 +593,11 @@ impl SessionManager {
             }
 
             unsafe {
-                cmd.pre_exec(move || {
-                    if libc::dup2(events_w, 3) < 0 {
-                        return Err(std::io::Error::last_os_error());
-                    }
-                    if libc::dup2(control_r, 4) < 0 {
-                        return Err(std::io::Error::last_os_error());
-                    }
-                    let _ = libc::fcntl(3, libc::F_SETFD, 0);
-                    let _ = libc::fcntl(4, libc::F_SETFD, 0);
-                    if events_w > 4 {
-                        libc::close(events_w);
-                    }
-                    if control_r > 4 {
-                        libc::close(control_r);
-                    }
-                    libc::close(events_r);
-                    libc::close(control_w);
-                    #[cfg(target_os = "linux")]
-                    {
-                        // Bind PDEATHSIG to the long-lived reaper thread below so
-                        // srt-sidecar is cleaned up if sandbox-it crashes or is SIGKILLed,
-                        // without firing when the spawn_blocking worker thread idles out.
-                        libc::prctl(libc::PR_SET_PDEATHSIG, libc::SIGTERM);
-                    }
-                    Ok(())
-                });
+                cmd.pre_exec(sidecar_pipe_preexec(events_w, control_r, events_r, control_w));
             }
 
             let (spawn_tx, spawn_rx) = mpsc::channel::<Result<u32, String>>();
             let (registered_tx, registered_rx) = mpsc::channel::<()>();
-            let session_id = self.allocate_session_id();
             let app_clone = app.clone();
             let profile_id = profile.id.clone();
 
@@ -636,16 +689,7 @@ impl SessionManager {
 
             let (ctrl_tx, ctrl_rx) = mpsc::channel::<String>();
 
-            let summary = SessionSummary {
-                profile_id: profile.id.clone(),
-                profile_name: profile.name.clone(),
-                pid,
-                mode: SessionMode::Sandboxed,
-                preset_id: profile.preset_id.clone(),
-                started_at: now_iso_timestamp(),
-                blocked_count: 0,
-                pending_ask_count: 0,
-            };
+            let summary = session_summary(&profile, pid);
 
             self.sessions.lock().unwrap().insert(
                 profile.id.clone(),
@@ -656,6 +700,7 @@ impl SessionManager {
                     session_id,
                 },
             );
+            std::mem::forget(_reservation);
 
             // Control writer thread
             std::thread::spawn(move || {
@@ -1264,5 +1309,42 @@ mod tests {
         let args_standalone = build_sidecar_args(cfg, &standalone, None, None);
         assert!(!args_standalone.contains(&"--events-fd".to_string()));
         assert!(!args_standalone.contains(&"--ask-network".to_string()));
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn test_sidecar_pipe_preexec_keeps_events_and_control_channels_alive() {
+        let (events_r, events_w) = create_pipe_pair().unwrap();
+        let (control_r, control_w) = create_pipe_pair().unwrap();
+
+        let mut cmd = Command::new("sh");
+        cmd.arg("-c")
+            .arg("printf 'ping\\n' >&3; read -r line <&4; printf 'got:%s\\n' \"$line\" >&3");
+        unsafe {
+            cmd.pre_exec(sidecar_pipe_preexec(events_w, control_r, events_r, control_w));
+        }
+
+        let mut child = cmd.spawn().expect("spawn sh");
+        // Mirror the real launch path: drop the parent's copies of the child ends
+        // so the events pipe EOFs when the child exits.
+        unsafe {
+            libc::close(events_w);
+            libc::close(control_r);
+        }
+        {
+            let mut ctrl = unsafe { File::from_raw_fd(control_w) };
+            writeln!(ctrl, "pong").expect("write control line");
+        }
+        let mut ev = BufReader::new(unsafe { File::from_raw_fd(events_r) });
+        let mut lines = Vec::new();
+        loop {
+            let mut line = String::new();
+            if ev.read_line(&mut line).unwrap_or(0) == 0 {
+                break;
+            }
+            lines.push(line);
+        }
+        let _ = child.wait();
+        assert_eq!(lines, vec!["ping\n".to_string(), "got:pong\n".to_string()]);
     }
 }

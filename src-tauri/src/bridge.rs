@@ -9,7 +9,7 @@ use tauri::{AppHandle, Manager};
 #[cfg(unix)]
 use std::os::unix::fs::PermissionsExt;
 #[cfg(unix)]
-use std::os::unix::io::{FromRawFd, RawFd};
+use std::os::unix::io::FromRawFd;
 #[cfg(unix)]
 use std::os::unix::net::{UnixListener, UnixStream};
 #[cfg(unix)]
@@ -17,7 +17,8 @@ use std::os::unix::process::CommandExt;
 
 use crate::profiles::store::ProfileStore;
 use crate::sessions::{
-    build_sidecar_args, expand_tilde_working_dir, prepare_app_data_env, SessionManager,
+    build_sidecar_args, create_pipe_pair, expand_tilde_working_dir, prepare_app_data_env,
+    sidecar_pipe_preexec, SessionManager,
 };
 use crate::sidecar::resolve_sidecar_path_headless;
 
@@ -130,17 +131,6 @@ fn handle_bridge_client(app: AppHandle, stream: UnixStream) {
 }
 
 #[cfg(unix)]
-fn create_pipe_pair() -> Result<(RawFd, RawFd), String> {
-    let mut fds = [0 as libc::c_int; 2];
-    if unsafe { libc::pipe(fds.as_mut_ptr()) } != 0 {
-        return Err(format!(
-            "Failed to create pipe: {}",
-            std::io::Error::last_os_error()
-        ));
-    }
-    Ok((fds[0], fds[1]))
-}
-
 pub fn run_headless_profile(profile_id: &str) -> i32 {
     let store = match ProfileStore::from_default_paths() {
         Ok(s) => s,
@@ -258,30 +248,7 @@ fn run_with_tray_bridge(
     }
 
     unsafe {
-        cmd.pre_exec(move || {
-            if libc::dup2(events_w, 3) < 0 {
-                return Err(std::io::Error::last_os_error());
-            }
-            if libc::dup2(control_r, 4) < 0 {
-                return Err(std::io::Error::last_os_error());
-            }
-            let _ = libc::fcntl(3, libc::F_SETFD, 0);
-            let _ = libc::fcntl(4, libc::F_SETFD, 0);
-            if events_w > 4 {
-                libc::close(events_w);
-            }
-            if control_r > 4 {
-                libc::close(control_r);
-            }
-            libc::close(events_r);
-            libc::close(control_w);
-            #[cfg(target_os = "linux")]
-            {
-                // Clean up srt-sidecar if the standalone `--run` wrapper dies unexpectedly.
-                libc::prctl(libc::PR_SET_PDEATHSIG, libc::SIGTERM);
-            }
-            Ok(())
-        });
+        cmd.pre_exec(sidecar_pipe_preexec(events_w, control_r, events_r, control_w));
     }
 
     let mut child: Child = match cmd.spawn() {
@@ -356,4 +323,49 @@ fn run_with_tray_bridge(
     }
 
     child.wait().ok().and_then(|s| s.code()).unwrap_or(0)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn bridge_wire_messages_round_trip() {
+        let hello = serde_json::to_string(&BridgeClientMsg::Hello {
+            profile_id: "opencode".to_string(),
+            pid: 4242,
+        })
+        .unwrap();
+        assert_eq!(hello, r#"{"type":"hello","profileId":"opencode","pid":4242}"#);
+        assert!(matches!(
+            serde_json::from_str::<BridgeClientMsg>(&hello).unwrap(),
+            BridgeClientMsg::Hello { pid: 4242, .. }
+        ));
+
+        let event = serde_json::to_string(&BridgeClientMsg::SidecarEvent {
+            line: r#"{"type":"activity"}"#.to_string(),
+        })
+        .unwrap();
+        assert!(matches!(
+            serde_json::from_str::<BridgeClientMsg>(&event).unwrap(),
+            BridgeClientMsg::SidecarEvent { .. }
+        ));
+
+        assert_eq!(
+            serde_json::to_string(&BridgeServerMsg::Stop).unwrap(),
+            r#"{"type":"stop"}"#
+        );
+        assert_eq!(
+            serde_json::to_string(&BridgeServerMsg::ControlLine {
+                line: "x".to_string()
+            })
+            .unwrap(),
+            r#"{"type":"control_line","line":"x"}"#
+        );
+    }
+
+    #[test]
+    fn headless_run_fails_for_unknown_profile() {
+        assert_eq!(run_headless_profile("definitely-no-such-profile"), 1);
+    }
 }

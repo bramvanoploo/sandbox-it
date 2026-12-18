@@ -257,10 +257,14 @@
     if (files.length === 0 && envVars.length === 0 && !allowPlaintextInject) {
       delete next.sandbox.credentials;
     } else {
-      const credentials: CredentialsConfig = {};
+      // Keep unmodeled keys (awsPairs, sigv4, per-entry extract…) the GUI doesn't edit.
+      const credentials: CredentialsConfig = { ...(profile.sandbox.credentials ?? {}) };
       if (files.length > 0) credentials.files = files;
+      else delete credentials.files;
       if (envVars.length > 0) credentials.envVars = envVars;
+      else delete credentials.envVars;
       if (allowPlaintextInject) credentials.allowPlaintextInject = true;
+      else delete credentials.allowPlaintextInject;
       next.sandbox.credentials = credentials;
     }
     await persist(next);

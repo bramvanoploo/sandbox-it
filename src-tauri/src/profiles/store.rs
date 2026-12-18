@@ -206,6 +206,8 @@ impl ProfileStore {
         let runtime_path = self.runtime_path(&profile.id)?;
         sync_profile_invariants(profile);
 
+        // shortcut: profile and runtime writes aren't atomic as a pair; a failed
+        // runtime write leaves the stored profile newer — self-heals on next save.
         atomic_write_json(&profile_path, profile)?;
 
         let mut runtime_cfg = profile.sandbox.clone();

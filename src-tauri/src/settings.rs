@@ -97,6 +97,10 @@ pub fn apply_autostart(enabled: bool) -> Result<(), String> {
     }
 }
 
+fn xml_escape(text: &str) -> String {
+    text.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;")
+}
+
 pub fn render_launch_agent_plist(exe: &str) -> String {
     format!(
         r#"<?xml version="1.0" encoding="UTF-8"?>
@@ -107,13 +111,14 @@ pub fn render_launch_agent_plist(exe: &str) -> String {
   <string>com.sandbox-it.app</string>
   <key>ProgramArguments</key>
   <array>
-    <string>{exe}</string>
+    <string>{}</string>
   </array>
   <key>RunAtLoad</key>
   <true/>
 </dict>
 </plist>
-"#
+"#,
+        xml_escape(exe)
     )
 }
 
@@ -131,6 +136,7 @@ pub fn apply_autostart(enabled: bool) -> Result<(), String> {
             .or_else(|| std::env::current_exe().ok())
             .ok_or_else(|| "Could not determine the executable path".to_string())?;
         std::fs::create_dir_all(file.parent().unwrap()).map_err(|e| e.to_string())?;
+        // shortcut: takes effect at next login; upgrade to `launchctl bootstrap` for immediate effect
         std::fs::write(&file, render_launch_agent_plist(&exe.to_string_lossy()))
             .map_err(|e| e.to_string())
     } else {
@@ -264,6 +270,12 @@ mod tests {
         assert!(plist.contains("/Applications/Sandbox-It.app/Contents/MacOS/sandbox-it"));
         assert!(plist.contains("<key>RunAtLoad</key>"));
         assert!(plist.contains("<true/>"));
+    }
+
+    #[test]
+    fn launch_agent_plist_escapes_special_chars_in_exe_path() {
+        let plist = render_launch_agent_plist("/Applications/S&&B/<x>/sandbox-it");
+        assert!(plist.contains("/Applications/S&amp;&amp;B/&lt;x&gt;/sandbox-it"));
     }
 
     #[test]
