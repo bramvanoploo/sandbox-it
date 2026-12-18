@@ -78,11 +78,17 @@
 
   let tabNav = $state<HTMLElement | null>(null);
 
-  // Keep the active tab visible when the strip overflows.
+  // Keep the active tab visible when the strip overflows, also after a resize.
   $effect(() => {
-    tabNav
-      ?.querySelector<HTMLElement>(`[data-tab="${activeTab}"]`)
-      ?.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' });
+    const nav = tabNav;
+    if (!nav) return;
+    const revealActive = () =>
+      nav
+        .querySelector<HTMLElement>(`[data-tab="${activeTab}"]`)
+        ?.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+    revealActive();
+    window.addEventListener('resize', revealActive);
+    return () => window.removeEventListener('resize', revealActive);
   });
 
   let categories = $state<CategoryDefinition[]>([]);
