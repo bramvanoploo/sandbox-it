@@ -38,6 +38,9 @@ pub struct CreateProfileInput {
     pub extra_allowed_domains: Vec<String>,
     #[serde(default)]
     pub extra_capabilities: Option<super::schema::CapabilitiesConfig>,
+    /// Inference server selection (ai-agent); rules are merged into allowedDomains.
+    #[serde(default)]
+    pub inference_servers: Option<Vec<InferenceServerEntry>>,
 }
 
 #[derive(Debug, Clone)]
@@ -357,6 +360,19 @@ impl ProfileStore {
             caps.pty |= extra.pty;
         }
 
+        let inference_servers = input.inference_servers;
+        if input.category == AppCategory::AiAgent {
+            // Explicit choice replaces the preset's loopback entries (local-offline trio).
+            if let Some(entries) = inference_servers.as_ref().filter(|e| !e.is_empty()) {
+                super::presets::strip_loopback_rules(&mut sandbox.network);
+                for entry in entries {
+                    for rule in super::presets::inference_rules(entry) {
+                        super::presets::push_unique(&mut sandbox.network.allowed_domains, &rule);
+                    }
+                }
+            }
+        }
+
         let mut profile = AppProfile {
             schema_version: 1,
             id,
@@ -366,7 +382,7 @@ impl ProfileStore {
             preset_id: input.preset_id,
             customized: false,
             expert_mode: false,
-            inference_servers: None,
+            inference_servers,
             icon: input.icon.filter(|s| !s.trim().is_empty()),
             app_id: input
                 .app_id
@@ -508,6 +524,7 @@ mod tests {
             extra_allow_write: vec![],
             extra_allowed_domains: vec![],
             extra_capabilities: None,
+            inference_servers: None,
         }
     }
 
@@ -922,5 +939,86 @@ mod tests {
         )
         .expect_err("port 70000 must not deserialize");
         assert!(err.to_string().contains("70000") || err.to_string().contains("u16"));
+    }
+
+    #[test]
+    fn test_create_merges_inference_entries_into_allowed_domains() {
+        let tmp = TempStoreDir::new("inference-create");
+        let store = tmp.store();
+
+        let mut input = make_input("Opencode");
+        input.category = AppCategory::AiAgent;
+        input.preset_id = "project-only".to_string();
+        input.app_type = AppType::Tui;
+        input.working_dir = Some("~/Projects".to_string());
+        let entries = vec![
+            inference_entry("ollama", "localhost", 11434),
+            inference_entry("vllm", "192.168.1.50", 8000),
+        ];
+        input.inference_servers = Some(entries.clone());
+
+        let profile = store.create_from_preset(input, None).expect("create");
+        let domains = &profile.sandbox.network.allowed_domains;
+        for rule in ["localhost:11434", "127.0.0.1:11434", "192.168.1.50:8000"] {
+            assert!(domains.iter().any(|d| d == rule), "missing rule {rule}");
+        }
+        for cloud in [
+            "api.anthropic.com:443",
+            "api.openai.com:443",
+            "generativelanguage.googleapis.com:443",
+        ] {
+            assert!(domains.iter().any(|d| d == cloud), "cloud rule {cloud} must survive");
+        }
+        assert_eq!(profile.inference_servers, Some(entries));
+    }
+
+    #[test]
+    fn test_create_replaces_local_offline_loopback_trio() {
+        let tmp = TempStoreDir::new("inference-offline");
+        let store = tmp.store();
+
+        let mut input = make_input("Offline Agent");
+        input.category = AppCategory::AiAgent;
+        input.preset_id = "local-offline".to_string();
+        input.app_type = AppType::Tui;
+        input.working_dir = Some("~/Projects".to_string());
+        input.inference_servers = Some(vec![inference_entry("lmstudio", "localhost", 1234)]);
+
+        let profile = store.create_from_preset(input, None).expect("create");
+        let domains = &profile.sandbox.network.allowed_domains;
+        assert!(
+            !domains.iter().any(|d| d == "localhost:8080"),
+            "preset loopback rules must be replaced, got {domains:?}"
+        );
+        assert!(
+            !domains.iter().any(|d| d == "localhost:11434"),
+            "preset loopback rules must be replaced, got {domains:?}"
+        );
+        assert_eq!(
+            domains.iter().filter(|d| *d == "localhost:1234").count(),
+            1,
+            "localhost:1234 must appear exactly once"
+        );
+        assert!(domains.iter().any(|d| d == "127.0.0.1:1234"));
+    }
+
+    #[test]
+    fn test_create_without_inference_entries_leaves_preset_unchanged() {
+        let tmp = TempStoreDir::new("inference-none");
+        let store = tmp.store();
+
+        let mut input = make_input("Plain Agent");
+        input.category = AppCategory::AiAgent;
+        input.preset_id = "local-offline".to_string();
+        input.app_type = AppType::Tui;
+        input.working_dir = Some("~/Projects".to_string());
+        input.inference_servers = None;
+
+        let profile = store.create_from_preset(input, None).expect("create");
+        assert_eq!(
+            profile.sandbox.network.allowed_domains,
+            vec!["localhost:11434", "127.0.0.1:1234", "localhost:8080"]
+        );
+        assert_eq!(profile.inference_servers, None);
     }
 }

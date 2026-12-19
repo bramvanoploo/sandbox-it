@@ -2,7 +2,7 @@ use serde::Serialize;
 
 use super::schema::{
     entry_path, AppCategory, AppType, CapabilitiesConfig, FilesystemConfig, FilesystemPathEntry,
-    NetworkConfig, ProtectionLevel, SandboxRuntimeConfig,
+    InferenceServerEntry, NetworkConfig, ProtectionLevel, SandboxRuntimeConfig,
 };
 
 #[derive(Debug, Clone, Serialize, PartialEq, Eq)]
@@ -57,6 +57,29 @@ pub(crate) fn push_unique(list: &mut Vec<String>, item: &str) {
     if !trimmed.is_empty() && !list.iter().any(|existing| existing == trimmed) {
         list.push(trimmed.to_string());
     }
+}
+
+fn is_loopback_host(host: &str) -> bool {
+    matches!(host, "localhost" | "127.0.0.1" | "::1")
+}
+
+/// Allow rules for one inference entry; loopback covers both hostname forms.
+pub fn inference_rules(entry: &InferenceServerEntry) -> Vec<String> {
+    if is_loopback_host(&entry.host) {
+        vec![
+            format!("localhost:{}", entry.port),
+            format!("127.0.0.1:{}", entry.port),
+        ]
+    } else {
+        vec![format!("{}:{}", entry.host, entry.port)]
+    }
+}
+
+/// Drops allowed rules pointing at loopback hosts (any port).
+pub fn strip_loopback_rules(network: &mut NetworkConfig) {
+    network
+        .allowed_domains
+        .retain(|rule| !rule.starts_with("localhost:") && !rule.starts_with("127.0.0.1:") && !rule.starts_with("::1"));
 }
 
 fn base_filesystem(primary_folders: &[&str], include_primary: bool) -> FilesystemConfig {
