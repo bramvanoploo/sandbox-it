@@ -19,7 +19,7 @@ Native launchers invoke **only the sidecar** (`srt-sidecar --settings <resolved.
 
 `src-tauri/src` modules:
 
-- `profiles/` — profile store (`~/.config/sandbox-it/profiles/<id>.json`), category & preset definitions (`presets.rs`: 9 categories, 23 presets), custom preset store (`custom_presets.rs`: `~/.config/sandbox-it/presets/<id>.json`, app/global scope), strict schema validation.
+- `profiles/` — profile store (`~/.config/sandbox-it/profiles/<id>.json`), category & preset definitions (`presets.rs`: 9 categories, 23 presets), custom preset store (`custom_presets.rs`: `~/.config/sandbox-it/presets/<id>.json`, category/global scope), strict schema validation.
 - `sessions.rs` — `SessionManager`: launches/stops sandboxed apps, tracks live sessions (protected vs. bypassed), aggregates activity, relays permission asks from running apps.
 - `bridge.rs` — daemon socket server so external processes (e.g. launchers) can reach the GUI's session manager.
 - `discovery.rs` / `macos_discovery.rs` — installed-app scanning (XDG `.desktop` files on Linux; `/Applications` bundles on macOS) and command autocomplete.
