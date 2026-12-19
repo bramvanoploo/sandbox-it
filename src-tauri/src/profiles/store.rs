@@ -80,12 +80,15 @@ fn atomic_write_json<T: Serialize>(path: &Path, value: &T) -> Result<(), String>
     Ok(())
 }
 
-/// Hostnames, IPv4 and bare IPv6 only; blocks scheme/path/space input.
+/// Hostnames, IPv4 and IPv6 only; blocks scheme/path/space input.
+/// A colon is only valid as part of an IPv6 literal — "localhost:8000" would
+/// build a double-port rule.
 fn valid_inference_host(host: &str) -> bool {
     !host.is_empty()
         && host
             .chars()
             .all(|c| c.is_ascii_alphanumeric() || c == '.' || c == '-' || c == ':')
+        && (!host.contains(':') || host.parse::<std::net::Ipv6Addr>().is_ok())
 }
 
 fn command_basename(cmd: &str) -> String {
@@ -224,6 +227,9 @@ impl ProfileStore {
     ) -> Result<AppProfile, String> {
         let profile_path = self.profile_path(&profile.id)?;
         let runtime_path = self.runtime_path(&profile.id)?;
+        if profile.category != AppCategory::AiAgent && profile.inference_servers.is_some() {
+            return Err("Inference servers are only valid for ai-agent profiles".to_string());
+        }
         if let Some(entries) = &profile.inference_servers {
             for entry in entries {
                 if entry.server_id.trim().is_empty()
@@ -446,6 +452,21 @@ impl ProfileStore {
         profile.preset_id = preset_id.to_string();
         profile.customized = false;
         profile.sandbox = next_sandbox;
+
+        // Keep the marker and its rules in sync: re-merge on ai-agent, drop
+        // the marker elsewhere (save() rejects markers on other categories).
+        if category == AppCategory::AiAgent {
+            if let Some(entries) = profile.inference_servers.clone().filter(|e| !e.is_empty()) {
+                super::presets::strip_loopback_rules(&mut profile.sandbox.network);
+                for entry in entries {
+                    for rule in super::presets::inference_rules(&entry) {
+                        super::presets::push_unique(&mut profile.sandbox.network.allowed_domains, &rule);
+                    }
+                }
+            }
+        } else {
+            profile.inference_servers = None;
+        }
 
         self.save(&mut profile, seccomp_apply_path)
     }
@@ -893,9 +914,10 @@ mod tests {
     fn test_inference_servers_round_trip_through_save() {
         let tmp = TempStoreDir::new("inference-marker");
         let store = tmp.store();
-        let mut profile = store
-            .create_from_preset(make_input("Opencode"), None)
-            .expect("create");
+        let mut input = make_input("Opencode");
+        input.category = AppCategory::AiAgent;
+        input.preset_id = "project-only".to_string();
+        let mut profile = store.create_from_preset(input, None).expect("create");
         profile.inference_servers = Some(vec![inference_entry("ollama", "localhost", 11434)]);
         store.save(&mut profile, None).expect("save with inference entries");
 
@@ -914,14 +936,16 @@ mod tests {
         let tmp = TempStoreDir::new("inference-invalid");
         let store = tmp.store();
 
-        let mut profile = store
-            .create_from_preset(make_input("Bad"), None)
-            .expect("create");
+        let mut input = make_input("Bad");
+        input.category = AppCategory::AiAgent;
+        input.preset_id = "project-only".to_string();
+        let mut profile = store.create_from_preset(input, None).expect("create");
         let bad = [
             inference_entry("", "localhost", 11434),
             inference_entry("ollama", "", 11434),
             inference_entry("ollama", "a b", 11434),
             inference_entry("ollama", "http://x:11434/path", 11434),
+            inference_entry("ollama", "localhost:8000", 11434),
             inference_entry("ollama", "localhost", 0),
         ];
         for entry in bad {
@@ -1020,5 +1044,67 @@ mod tests {
             vec!["localhost:11434", "127.0.0.1:1234", "localhost:8080"]
         );
         assert_eq!(profile.inference_servers, None);
+    }
+
+    #[test]
+    fn test_inference_marker_rejected_on_non_ai_agent() {
+        let tmp = TempStoreDir::new("inference-category");
+        let store = tmp.store();
+        let mut profile = store
+            .create_from_preset(make_input("Audacity"), None)
+            .expect("create");
+        profile.inference_servers = Some(vec![inference_entry("ollama", "localhost", 11434)]);
+        let err = store.save(&mut profile, None).expect_err("marker on non-ai-agent must be rejected");
+        assert!(err.contains("ai-agent"), "got: {err}");
+    }
+
+    #[test]
+    fn test_apply_preset_remerges_inference_rules() {
+        let tmp = TempStoreDir::new("inference-apply");
+        let store = tmp.store();
+
+        let mut input = make_input("Opencode");
+        input.category = AppCategory::AiAgent;
+        input.preset_id = "local-offline".to_string();
+        input.app_type = AppType::Tui;
+        input.working_dir = Some("~/Projects".to_string());
+        input.inference_servers = Some(vec![
+            inference_entry("ollama", "localhost", 11434),
+            inference_entry("vllm", "192.168.1.50", 8000),
+        ]);
+
+        let created = store.create_from_preset(input, None).expect("create");
+        let reset = store
+            .apply_preset(
+                &created.id,
+                AppCategory::AiAgent,
+                "project-only",
+                false,
+                None,
+            )
+            .expect("apply_preset");
+        let domains = &reset.sandbox.network.allowed_domains;
+        for rule in ["localhost:11434", "127.0.0.1:11434", "192.168.1.50:8000"] {
+            assert!(domains.iter().any(|d| d == rule), "missing rule {rule}, got {domains:?}");
+        }
+        assert_eq!(reset.inference_servers, created.inference_servers);
+    }
+
+    #[test]
+    fn test_apply_preset_to_other_category_drops_marker() {
+        let tmp = TempStoreDir::new("inference-apply-drop");
+        let store = tmp.store();
+
+        let mut input = make_input("Opencode");
+        input.category = AppCategory::AiAgent;
+        input.preset_id = "project-only".to_string();
+        input.app_type = AppType::Tui;
+        input.inference_servers = Some(vec![inference_entry("ollama", "localhost", 11434)]);
+        let created = store.create_from_preset(input, None).expect("create");
+
+        let reset = store
+            .apply_preset(&created.id, AppCategory::CliTool, "connected-tool", false, None)
+            .expect("apply_preset");
+        assert_eq!(reset.inference_servers, None);
     }
 }

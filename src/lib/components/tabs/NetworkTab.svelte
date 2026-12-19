@@ -197,6 +197,7 @@
     const mutated = cloneProfile(profile);
     mutated.sandbox.network.allowedDomains = rebuildInferenceDomains(
       profile.sandbox.network.allowedDomains,
+      profile.inferenceServers ?? [],
       next,
     );
     if (next.length) mutated.inferenceServers = next;

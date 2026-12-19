@@ -46,15 +46,23 @@ export function removeInferenceRules(domains: string[], entry: InferenceServerEn
 }
 
 function isLoopbackRule(rule: string): boolean {
+  // shortcut: bracketed `[::1]:P` rules aren't matched — the UI can't emit that form.
   return rule.startsWith('localhost:') || rule.startsWith('127.0.0.1:') || rule.startsWith('::1');
 }
 
-/** Replacement semantics matching creation: drop loopback rules, re-add entry rules. */
+/** Per-entry replacement: drop rules belonging to removed entries, add rules for new ones.
+ * The first selection also replaces the preset's loopback trio, matching creation. */
 export function rebuildInferenceDomains(
   domains: string[],
-  entries: InferenceServerEntry[],
+  old: InferenceServerEntry[],
+  next: InferenceServerEntry[],
 ): string[] {
-  let next = domains.filter((d) => !isLoopbackRule(d));
-  for (const entry of entries) next = addInferenceRules(next, entry);
-  return next;
+  const oldRules = new Set(old.flatMap(inferenceRules));
+  const newRules = new Set(next.flatMap(inferenceRules));
+  let result = domains.filter((d) => {
+    if (old.length === 0 && next.length > 0 && isLoopbackRule(d)) return false;
+    return !oldRules.has(d) || newRules.has(d);
+  });
+  for (const entry of next) result = addInferenceRules(result, entry);
+  return result;
 }

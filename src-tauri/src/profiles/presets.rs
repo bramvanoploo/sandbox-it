@@ -76,6 +76,8 @@ pub fn inference_rules(entry: &InferenceServerEntry) -> Vec<String> {
 }
 
 /// Drops allowed rules pointing at loopback hosts (any port).
+/// shortcut: bracketed `[::1]:P` rules aren't matched — the UI can't emit that form;
+/// upgrade if bracketed IPv6 entries become enterable.
 pub fn strip_loopback_rules(network: &mut NetworkConfig) {
     network
         .allowed_domains

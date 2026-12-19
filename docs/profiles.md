@@ -16,9 +16,6 @@ Stored at `~/.config/sandbox-it/profiles/<id>.json`; the resolved runtime config
   "presetId": "safe-browsing",   // active preset
   "customized": true,            // true once you edit beyond the preset
   "expertMode": false,           // UI-only: reveals expert controls; never part of the sandbox config
-  "inferenceServers": [          // UI-only: ai-agent inference picker; rules live in allowedDomains
-    { "serverId": "ollama", "host": "localhost", "port": 11434 }
-  ],
   "icon": "google-chrome",
   "target": {
     "command": "/usr/bin/google-chrome-stable",

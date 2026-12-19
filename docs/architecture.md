@@ -24,11 +24,12 @@ Native launchers invoke **only the sidecar** (`srt-sidecar --settings <resolved.
 - `bridge.rs` — daemon socket server so external processes (e.g. launchers) can reach the GUI's session manager.
 - `discovery.rs` / `macos_discovery.rs` — installed-app scanning (XDG `.desktop` files on Linux; `/Applications` bundles on macOS) and command autocomplete.
 - `catalog.rs` — indexed lookup into the bundled `catalog.db` SQLite resource.
+- `inference.rs` — local inference-server probing: std-only TCP/HTTP probe, parallel port scan, coarse installed-check (powers the ai-agent Inference Servers card).
 - `launcher.rs` / `macos_launcher.rs` — install/remove native launchers (`.desktop` entries; wrapper `.app` bundles in `~/Applications`).
 - `sidecar.rs` — resolves the sidecar and seccomp binary, runs `--check-env`, spawns sessions.
 - `settings.rs`, `theme.rs`, `tray.rs`, `icons.rs`, `activity.rs`, `paths.rs` — app settings (autostart, start-hidden, close-to-tray, scale, theme), tray menu, freedesktop icon resolution, activity log, data paths.
 
-Frontend commands are registered in `lib.rs` (`invoke_handler`): profiles CRUD, categories, discovery, catalog lookup, launcher install/remove, session launch/stop/restart, activity, asks, blocked-domain allow/deny, settings, icons.
+Frontend commands are registered in `lib.rs` (`invoke_handler`): profiles CRUD, categories, discovery, catalog lookup, inference probe/scan/installed, launcher install/remove, session launch/stop/restart, activity, asks, blocked-domain allow/deny, settings, icons.
 
 ## Data layout
 

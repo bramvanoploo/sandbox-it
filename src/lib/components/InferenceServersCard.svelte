@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Pencil, Plus, Trash2 } from '@lucide/svelte';
+  import { Pencil, Plus, RotateCw, Trash2 } from '@lucide/svelte';
   import Badge from '$lib/components/ui/badge/Badge.svelte';
   import Button from '$lib/components/ui/button/Button.svelte';
   import Input from '$lib/components/ui/input/Input.svelte';
@@ -45,10 +45,10 @@
     return `${entry.serverId}:${entry.host}:${entry.port}`;
   }
 
-  function labelFor(entry: InferenceServerEntry): string {
+  function labelFor(serverId: string): string {
     return (
-      KNOWN_INFERENCE_SERVERS.find((s) => s.id === entry.serverId)?.label ??
-      (entry.serverId === 'custom' ? 'Custom server' : entry.serverId)
+      KNOWN_INFERENCE_SERVERS.find((s) => s.id === serverId)?.label ??
+      (serverId === 'custom' ? 'Custom server' : serverId)
     );
   }
 
@@ -83,8 +83,12 @@
   }
 
   function validate(host: string, port: number): string | null {
-    if (!/^[A-Za-z0-9.:_-]+$/.test(host)) {
+    if (!/^[A-Za-z0-9.:-]+$/.test(host)) {
       return 'Use a hostname, IP, or domain — no URLs, spaces, or paths.';
+    }
+    // Mirrors the backend: a colon is only valid inside an IPv6 literal.
+    if (host.includes(':') && !/^[0-9A-Fa-f:]+$/.test(host)) {
+      return 'Host cannot include a port — put the port in the port field.';
     }
     if (!Number.isInteger(port) || port < 1 || port > 65535) {
       return 'Port must be a number between 1 and 65535.';
@@ -92,10 +96,22 @@
     return null;
   }
 
+  function isDuplicate(serverId: string, host: string, port: number, excludeKey?: string): boolean {
+    return entries.some(
+      (e) =>
+        entryKey(e) !== excludeKey && e.serverId === serverId && e.host === host && e.port === port,
+    );
+  }
+
+  function commitEntry(serverId: string, host: string, port: number) {
+    onChange([...entries, { serverId, host, port }]);
+    resetForm();
+  }
+
   async function submitAdd(portOverride?: number) {
     const host = formHost.trim();
     const port = portOverride ?? Number(formPort);
-    if (entries.some((e) => e.serverId === formServerId && e.host === host && e.port === port)) {
+    if (isDuplicate(formServerId, host, port)) {
       formError = 'This server is already configured.';
       return;
     }
@@ -110,8 +126,7 @@
     try {
       const result = await inferenceApi.probe(host, port);
       if (result.reachable) {
-        onChange([...entries, { serverId: formServerId, host, port }]);
-        resetForm();
+        commitEntry(formServerId, host, port);
         return;
       }
       const ports = [...new Set([...KNOWN_INFERENCE_SERVERS.map((s) => s.defaultPort), port])];
@@ -127,6 +142,33 @@
       };
     } finally {
       busy = false;
+    }
+  }
+
+  // Save an unreachable target anyway (server not started yet, firewall, remote off).
+  function addAnyway() {
+    const host = formHost.trim();
+    const port = Number(formPort);
+    const error = validate(host, port);
+    if (error) {
+      formError = error;
+      return;
+    }
+    if (isDuplicate(formServerId, host, port)) {
+      formError = 'This server is already configured.';
+      return;
+    }
+    commitEntry(formServerId, host, port);
+  }
+
+  async function retest(entry: InferenceServerEntry) {
+    const key = entryKey(entry);
+    statuses[key] = { probing: true };
+    const result = await inferenceApi
+      .probe(entry.host, entry.port)
+      .catch(() => ({ reachable: false }));
+    if (entries.some((e) => entryKey(e) === key)) {
+      statuses[key] = { probing: false, result };
     }
   }
 
@@ -150,11 +192,8 @@
       formError = error;
       return;
     }
-    if (
-      entries.some(
-        (e) => entryKey(e) !== key && e.serverId === entries.find((x) => entryKey(x) === key)!.serverId && e.host === host && e.port === port,
-      )
-    ) {
+    const original = entries.find((e) => entryKey(e) === key);
+    if (original && isDuplicate(original.serverId, host, port, key)) {
       formError = 'This server is already configured.';
       return;
     }
@@ -194,7 +233,7 @@
             </div>
           {:else}
             <div class="flex min-w-0 items-center gap-2">
-              <span class="text-xs font-medium truncate">{labelFor(entry)}</span>
+              <span class="text-xs font-medium truncate">{labelFor(entry.serverId)}</span>
               <span class="text-xs font-mono text-muted-foreground truncate">
                 {entry.host}:{entry.port}
               </span>
@@ -209,6 +248,14 @@
               {/if}
             </div>
             <div class="flex shrink-0 items-center gap-1">
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="Re-test server"
+                onclick={() => void retest(entry)}
+              >
+                <RotateCw class="size-3.5 text-muted-foreground" />
+              </Button>
               <Button
                 variant="ghost"
                 size="icon"
@@ -255,8 +302,7 @@
       {#if formFallback}
         <div class="space-y-1 rounded-md border border-border bg-muted/50 px-3 py-2">
           <p class="text-xs text-muted-foreground">
-            {labelFor({ serverId: formServerId, host: formHost, port: Number(formPort) })} is not
-            reachable at {formHost}:{formPort}.
+            {labelFor(formServerId)} is not reachable at {formHost}:{formPort}.
           </p>
           {#each formFallback.hits as hit (hit.port)}
             <button
@@ -272,9 +318,15 @@
           {/each}
           {#if formFallback.installed}
             <p class="text-xs text-muted-foreground">
-              Installed on this machine, but the server isn't running — start it, then test again.
+              Installed on this machine, but the server isn't running — start it, then re-test from
+              the list.
             </p>
           {/if}
+          <div class="flex justify-end">
+            <Button type="button" variant="outline" size="sm" onclick={addAnyway}>
+              Add {formHost}:{formPort} anyway
+            </Button>
+          </div>
         </div>
       {/if}
       <div class="flex justify-end gap-1.5">

@@ -15,11 +15,16 @@ pub struct ProbeResult {
 pub struct ScanHit {
     pub port: u16,
     pub reachable: bool,
-    pub detail: Option<String>,
 }
 
 fn connect(host: &str, port: u16) -> Option<TcpStream> {
-    let addrs = format!("{host}:{port}").to_socket_addrs().ok()?;
+    // Bare IPv6 hosts need brackets, else "host:port" mis-parses.
+    let target = if host.contains(':') {
+        format!("[{host}]:{port}")
+    } else {
+        format!("{host}:{port}")
+    };
+    let addrs = target.to_socket_addrs().ok()?;
     for addr in addrs {
         if let Ok(stream) = TcpStream::connect_timeout(&addr, Duration::from_secs(1)) {
             return Some(stream);
@@ -35,8 +40,10 @@ fn http_get(host: &str, port: u16, path: &str) -> Option<(u16, String)> {
         "GET {path} HTTP/1.1\r\nHost: {host}:{port}\r\nAccept: application/json\r\nConnection: close\r\n\r\n"
     );
     stream.write_all(request.as_bytes()).ok()?;
+    // Cap the response so a hostile drip can't hold the worker forever.
+    let mut limited = stream.take(1024 * 1024);
     let mut raw = String::new();
-    stream.read_to_string(&mut raw).ok()?;
+    limited.read_to_string(&mut raw).ok()?;
     let (head, body) = raw.split_once("\r\n\r\n")?;
     let status = head.split_whitespace().nth(1)?.parse().ok()?;
     Some((status, body.to_string()))
@@ -68,10 +75,7 @@ pub fn scan(host: &str, ports: &[u16]) -> Vec<ScanHit> {
             .iter()
             .map(|port| {
                 let port = *port;
-                scope.spawn(move || {
-                    let result = probe(host, port);
-                    ScanHit { port, reachable: result.reachable, detail: result.detail }
-                })
+                scope.spawn(move || ScanHit { port, reachable: probe(host, port).reachable })
             })
             .collect();
         handles.into_iter().filter_map(|h| h.join().ok()).collect()
@@ -83,11 +87,14 @@ const SERVER_BINARIES: &[(&str, &[&str])] = &[
     ("lmstudio", &["lms"]),
     ("llama.cpp", &["llama-server"]),
     ("vllm", &["vllm"]),
+    ("sglang", &["sglang"]),
     ("jan", &["jan"]),
+    ("gpt4all", &["gpt4all"]),
     ("splash", &["splash"]),
     ("tabbyapi", &["tabby-api"]),
     ("koboldcpp", &["koboldcpp"]),
     ("localai", &["local-ai"]),
+    ("tgi", &["text-generation-launcher"]),
     ("mlx", &["mlx_lm.server"]),
 ];
 
@@ -120,18 +127,31 @@ pub fn installed(server_id: &str) -> bool {
 }
 
 #[tauri::command]
-pub fn inference_probe_server(host: String, port: u16) -> ProbeResult {
-    probe(&host, port)
+pub async fn inference_probe_server(host: String, port: u16) -> Result<ProbeResult, String> {
+    tauri::async_runtime::spawn_blocking(move || probe(&host, port))
+        .await
+        .map_err(|err| err.to_string())
 }
 
 #[tauri::command]
-pub fn inference_scan_ports(host: String, ports: Vec<u16>) -> Vec<ScanHit> {
-    scan(&host, &ports)
+pub async fn inference_scan_ports(host: String, ports: Vec<u16>) -> Result<Vec<ScanHit>, String> {
+    // Trust boundary: dedupe and cap so a caller can't fan out unbounded threads.
+    let unique: Vec<u16> = ports
+        .into_iter()
+        .collect::<std::collections::BTreeSet<_>>()
+        .into_iter()
+        .take(64)
+        .collect();
+    tauri::async_runtime::spawn_blocking(move || scan(&host, &unique))
+        .await
+        .map_err(|err| err.to_string())
 }
 
 #[tauri::command]
-pub fn inference_is_server_installed(server_id: String) -> bool {
-    installed(&server_id)
+pub async fn inference_is_server_installed(server_id: String) -> Result<bool, String> {
+    tauri::async_runtime::spawn_blocking(move || installed(&server_id))
+        .await
+        .map_err(|err| err.to_string())
 }
 
 #[cfg(test)]
@@ -180,6 +200,20 @@ mod tests {
             listener.local_addr().unwrap().port()
         };
         assert!(!probe("127.0.0.1", port).reachable);
+    }
+
+    #[test]
+    fn probe_handles_bare_ipv6_loopback_host() {
+        let listener = TcpListener::bind("[::1]:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        thread::spawn(move || {
+            if let Ok((mut stream, _)) = listener.accept() {
+                let mut buf = [0u8; 1024];
+                let _ = stream.read(&mut buf);
+                let _ = stream.write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
+            }
+        });
+        assert!(probe("::1", port).reachable);
     }
 
     #[test]

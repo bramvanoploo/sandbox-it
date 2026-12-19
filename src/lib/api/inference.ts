@@ -8,7 +8,6 @@ export interface ProbeResult {
 export interface ScanHit {
   port: number;
   reachable: boolean;
-  detail?: string | null;
 }
 
 export const inferenceApi = {
