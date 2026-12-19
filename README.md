@@ -36,6 +36,8 @@ Sandbox-It gives each app a minimal, explicit policy — the files it may write,
 - **Native launchers** — install a `.desktop` entry (Linux/WSL2) or wrapper `.app` (macOS) that runs the app sandboxed, straight from your app menu.
 - **Live sessions** — launch from the GUI, watch blocked activity in real time, allow or deny individual domains/paths on the fly, and answer permission prompts from sandboxed apps.
 - **Inference-server selection** — for ai-agent profiles, probe known local/remote servers (Ollama, LM Studio, llama.cpp, vLLM, Strata, …), allow only the chosen endpoints, and hint when a server is installed but not running.
+- **Backend escape detection & containment (Linux)** — a sandboxed app talking to a host loopback service outside its sandbox is surfaced with a warning, and one click stops the external backend and relaunches the session with it contained inside the sandbox.
+- **Single-instance launch** — launching an app that already runs outside the sandbox prompts you to stop the running copy and start the sandboxed one; the headless launcher enforces the same rule.
 - **System tray, autostart & diagnostics** — sessions at a glance, optional login start, plus an environment check that reports missing sandbox dependencies and WSL/unsandboxed-kernel issues.
 
 ![Add-app wizard, inference step](docs/assets/wizard-inference.png)

@@ -11,6 +11,11 @@ export interface SessionSummary {
   pendingAskCount: number;
 }
 
+export interface LaunchConflict {
+  pid: number;
+  name: string;
+}
+
 export type ActivityOutcome = 'blocked' | 'allowed' | 'info';
 export type ActivityKind = 'network' | 'files' | 'system' | 'session';
 

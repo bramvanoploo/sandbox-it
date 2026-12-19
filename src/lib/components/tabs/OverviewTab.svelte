@@ -7,6 +7,7 @@
   import Input from '$lib/components/ui/input/Input.svelte';
   import Select from '$lib/components/ui/select/Select.svelte';
   import { customPresetsApi } from '$lib/api/custom-presets';
+  import { escapeApi, type EscapeHit, type SandboxProcess } from '$lib/api/escape';
   import { profilesApi } from '$lib/api/profiles';
   import { sessionsApi } from '$lib/api/sessions';
   import { diffSandbox } from '$lib/preset-diff';
@@ -82,7 +83,78 @@
       pendingCustom = null;
       demoteTarget = null;
       deleteConfirmId = null;
+      containConfirm = false;
+      containError = null;
+      containAttempted = false;
+      containMessage = null;
+      containedOnce = false;
     });
+  });
+
+  let escapeHits = $state<EscapeHit[]>([]);
+  let sandboxProcesses = $state<SandboxProcess[]>([]);
+  let containConfirm = $state(false);
+  let containBusy = $state(false);
+  let containError = $state<string | null>(null);
+  let containAttempted = $state(false);
+  let containMessage = $state<string | null>(null);
+  // Sticky: keeps the inventory card visible after a successful containment,
+  // when the escape banner (and its hits) is gone.
+  let containedOnce = $state(false);
+
+  const contain = async () => {
+    containBusy = true;
+    containError = null;
+    containMessage = null;
+    try {
+      containMessage = await escapeApi.contain(profile.id);
+      containAttempted = true;
+      containConfirm = false;
+      containedOnce = true;
+    } catch (err) {
+      containError = String(err);
+    } finally {
+      containBusy = false;
+    }
+  };
+
+  // Re-checked while running: a backend that starts after launch is still an
+  // escape, and the scan is cheap enough to repeat.
+  $effect(() => {
+    if (!isRunning) {
+      escapeHits = [];
+      sandboxProcesses = [];
+      containMessage = null;
+      containedOnce = false;
+      return;
+    }
+    const id = profile.id;
+    const load = () => {
+      void escapeApi
+        .detect(id)
+        .then((hits) => {
+          escapeHits = hits;
+          if (hits.length === 0) {
+            // Contained (or the backend went away) — the warning is spent.
+            containAttempted = false;
+            containConfirm = false;
+          }
+        })
+        .catch(() => {
+          escapeHits = [];
+        });
+      void escapeApi
+        .processes(id)
+        .then((processes) => {
+          sandboxProcesses = processes;
+        })
+        .catch(() => {
+          sandboxProcesses = [];
+        });
+    };
+    load();
+    const timer = setInterval(load, 10_000);
+    return () => clearInterval(timer);
   });
 
   const networkSummary = $derived.by(() => {
@@ -233,6 +305,72 @@
 </script>
 
 <div class="space-y-4">
+  {#if escapeHits.length > 0}
+    <div class="sticky top-0 z-10 bg-background">
+      <div
+        class="rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive"
+      >
+        <div class="flex items-start gap-2">
+          <AlertTriangle class="size-4 shrink-0 mt-0.5" />
+          <div class="space-y-1.5 flex-1">
+            <p class="font-medium">
+              {containAttempted
+                ? 'Containment not confirmed — these backends are still outside the sandbox'
+                : escapeHits.length === 1
+                  ? 'Backend runs outside this sandbox'
+                  : `${escapeHits.length} backends run outside this sandbox`}
+            </p>
+            <p class="opacity-90">
+              These processes are not contained by this sandbox. Sandboxing this app does not
+              restrict them.
+            </p>
+            <ul class="space-y-0.5 font-mono opacity-90">
+              {#each escapeHits as hit (hit.pid)}
+                <li class="truncate" title={hit.command}>
+                  {hit.command} · port {hit.port} · pid {hit.pid}{hit.serviceManaged ? ' · systemd service' : ''}
+                </li>
+              {/each}
+            </ul>
+            {#if containConfirm}
+              <p class="opacity-90">
+                Containing stops {escapeHits.length === 1 ? 'it' : 'them'} and relaunches this
+                session with {escapeHits.length === 1 ? 'it' : 'them'} inside the sandbox. The
+                unsandboxed {escapeHits.length === 1 ? 'instance' : 'instances'} cannot be used
+                meanwhile.
+              </p>
+              <div class="flex gap-2 pt-0.5">
+                <Button size="sm" variant="destructive" disabled={containBusy} onclick={contain}>
+                  {containBusy ? 'Containing…' : 'Stop and contain'}
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  disabled={containBusy}
+                  onclick={() => (containConfirm = false)}
+                >
+                  Cancel
+                </Button>
+              </div>
+            {:else}
+              <div class="pt-0.5">
+                <Button size="sm" variant="outline" onclick={() => (containConfirm = true)}>
+                  Contain inside sandbox
+                </Button>
+              </div>
+            {/if}
+            {#if containError}
+              <p class="opacity-90">{containError}</p>
+            {/if}
+          </div>
+        </div>
+      </div>
+    </div>
+  {/if}
+
+  {#if containMessage}
+    <p class="text-xs text-muted-foreground">{containMessage}</p>
+  {/if}
+
   <!-- Plain-English Summary -->
   <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
     <Card class="p-3 space-y-1">
@@ -259,6 +397,20 @@
       <p class="text-xs font-medium truncate" title={hardwareSummary}>{hardwareSummary}</p>
     </Card>
   </div>
+
+  {#if escapeHits.length > 0 || containedOnce}
+    <Card class="p-4 space-y-2">
+      <h3 class="text-sm font-semibold">Running inside this sandbox</h3>
+      <p class="text-xs text-muted-foreground">
+        {sandboxProcesses.length} processes are contained here.
+      </p>
+      <ul class="space-y-0.5 text-xs font-mono">
+        {#each sandboxProcesses as proc (proc.pid)}
+          <li class="truncate" title={proc.command}>{proc.command}</li>
+        {/each}
+      </ul>
+    </Card>
+  {/if}
 
   {#if showAudioSeparableWarning}
     <div
@@ -297,13 +449,13 @@
           <p class="text-xs">
             {#if isRunning && profile.customized}
               Switching to <strong>{pendingPreset.label}</strong> will restart {profile.name} and
-              replace your custom permissions.
+              replace your custom permissions. Inference server picks are kept.
             {:else if isRunning}
               Switching to <strong>{pendingPreset.label}</strong> will restart {profile.name} to
-              apply the new sandbox boundaries.
+              apply the new sandbox boundaries. Inference server picks are kept.
             {:else}
               Switching to <strong>{pendingPreset.label}</strong> will replace your custom
-              permissions.
+              permissions. Inference server picks are kept.
             {/if}
           </p>
           <div class="flex items-center gap-1.5 shrink-0">

@@ -42,6 +42,12 @@ describe('Tauri API wrappers', () => {
     await sessionsApi.launchApp('opencode');
     expect(invoke).toHaveBeenLastCalledWith('launch_app', { id: 'opencode' });
 
+    await sessionsApi.checkLaunchConflicts('opencode');
+    expect(invoke).toHaveBeenLastCalledWith('check_launch_conflicts', { id: 'opencode' });
+
+    await sessionsApi.stopLaunchConflicts('opencode');
+    expect(invoke).toHaveBeenLastCalledWith('stop_launch_conflicts', { id: 'opencode' });
+
     await sessionsApi.respondToAsk('req-1', 'allow_once');
     expect(invoke).toHaveBeenLastCalledWith('respond_to_ask', {
       requestId: 'req-1',

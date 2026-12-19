@@ -23,6 +23,7 @@
   import SettingsPage from '$lib/components/SettingsPage.svelte';
   import AboutPage from '$lib/components/AboutPage.svelte';
   import AskPromptModal from '$lib/components/AskPromptModal.svelte';
+  import LaunchConflictModal from '$lib/components/LaunchConflictModal.svelte';
   import AddAppWizard from '$lib/components/wizard/AddAppWizard.svelte';
   import AppIcon from '$lib/components/AppIcon.svelte';
   import OverviewTab from '$lib/components/tabs/OverviewTab.svelte';
@@ -47,7 +48,13 @@
     SandboxRuntimeConfig,
   } from '$lib/types/profile';
   import type { CheckEnvResult } from '$lib/types/sandbox';
-  import type { ActivityEntry, AskDecision, PendingAsk, SessionSummary } from '$lib/types/session';
+  import type {
+    ActivityEntry,
+    AskDecision,
+    LaunchConflict,
+    PendingAsk,
+    SessionSummary,
+  } from '$lib/types/session';
 
   type MainView = 'app' | 'wizard' | 'diagnostics' | 'settings' | 'about';
   type AppTab =
@@ -113,6 +120,7 @@
   let activityByProfile = $state<Record<string, ActivityEntry[]>>({});
   let sessionError = $state<string | null>(null);
   let launching = $state(false);
+  let launchConflicts = $state<LaunchConflict[] | null>(null);
 
   let selectedId = $state<string | null>(null);
   let customPresets = $state<CustomPreset[]>([]);
@@ -266,6 +274,8 @@
     selectTab('overview');
     mainView = 'app';
     sessionError = null;
+    // The conflict dialog belongs to the profile it was computed for.
+    launchConflicts = null;
     void refreshActivityFor(id);
   }
 
@@ -297,7 +307,27 @@
     launching = true;
     sessionError = null;
     try {
+      const conflicts = await sessionsApi.checkLaunchConflicts(selectedProfile.id);
+      if (conflicts.length > 0) {
+        launchConflicts = conflicts;
+        return;
+      }
       await sessionsApi.launchApp(selectedProfile.id);
+    } catch (err) {
+      sessionError = err instanceof Error ? err.message : String(err);
+    } finally {
+      launching = false;
+    }
+  }
+
+  async function handleResolveLaunchConflicts() {
+    if (!selectedProfile || !launchConflicts) return;
+    launching = true;
+    sessionError = null;
+    try {
+      await sessionsApi.stopLaunchConflicts(selectedProfile.id);
+      await sessionsApi.launchApp(selectedProfile.id);
+      launchConflicts = null;
     } catch (err) {
       sessionError = err instanceof Error ? err.message : String(err);
     } finally {
@@ -399,6 +429,7 @@
         selectedId = nav.profileId;
         selectTab(nav.tab);
         mainView = 'app';
+        launchConflicts = null;
         // selectTab already refreshes when navigating to Activity.
         if (nav.tab !== 'activity') void refreshActivityFor(nav.profileId);
       })
@@ -419,6 +450,15 @@
     ask={activeAsk}
     appName={activeAskAppName}
     onRespond={handleRespondToAsk}
+  />
+{/if}
+
+{#if launchConflicts && selectedProfile}
+  <LaunchConflictModal
+    appName={selectedProfile.name}
+    conflicts={launchConflicts}
+    onConfirm={handleResolveLaunchConflicts}
+    onCancel={() => (launchConflicts = null)}
   />
 {/if}
 
