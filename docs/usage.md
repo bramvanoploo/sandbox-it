@@ -8,16 +8,21 @@ Sandbox-It opens with the app list. Add your first application with **Add** (top
 
 The wizard adapts to what it knows:
 
-- **Catalog hit** → 2 steps: *Application* → *Protection*, with a "Recognized as … · Change category" banner.
-- **Catalog miss** (custom scripts, internal tools) → 3 steps: *Application* → *Category* → *Protection*, using a confidence heuristic for the category.
+- **Catalog hit** → *Application* → *Protection*, with a "Recognized as … · Change category" banner.
+- **Catalog miss** (custom scripts, internal tools) → *Application* → *Category* → *Protection*, using a confidence heuristic for the category.
+- **ai-agent apps** → a trailing *Inference* step; vendor-locked agents (Cursor, Copilot, Gemini, Antigravity, Kiro) skip it entirely.
 
-Pick the target command (autocomplete searches installed apps and your `PATH`), a working directory, and a **protection level** preset (`strict` / `balanced` / `open`). Every preset can be fine-tuned afterwards on the app's permission tabs.
+Pick the target command (autocomplete searches installed apps and your `PATH`), a working directory, and a preset for the category — each preset shows its protection level (`strict` / `balanced` / `open`). Every preset can be fine-tuned afterwards on the app's permission tabs.
+
+## Inference servers
+
+ai-agent profiles end with an **Inference** step in the wizard (and the Inference Servers card on the Network tab). Pick from known servers — Ollama, LM Studio, llama.cpp, vLLM, SGLang, Jan, GPT4All, Strata, … — or a custom host/port. Each selection is probed (✓/✗); when nothing answers, Sandbox-It scans the usual loopback ports and hints when a server is installed but not running. The step is skippable. Selected endpoints get allow rules for `localhost`, `127.0.0.1`, and `[::1]` on their port; nothing else reaches the model server. On WSL2, a server running on the Windows host needs that machine's IP unless networking is mirrored.
 
 ## Per-app tabs
 
 - **Overview** — what the sandbox currently grants (folders, network, hardware) and the protection-level presets with "Customize details…".
 - **Files & folders** — allow/deny paths for reading and writing; every list accepts typed entries.
-- **Network** — allowed/denied domains and wildcards, `host:port`, IPv4/IPv6 rules, and port lists; open internet is an explicit opt-in, never a wildcard.
+- **Network** — allowed/denied domains and wildcards, `host:port`, IPv4/IPv6 rules, and port lists; open internet is an explicit opt-in, never a wildcard. ai-agent profiles also get the Inference Servers card here.
 - **Hardware & devices** — capabilities (display, GPU, audio, camera, clipboard, PTY).
 - **Credentials** — hide files and env vars (deny or mask); unknown credential keys the GUI doesn't model are preserved on save.
 - **Prompts** — let the sandboxed app ask for permission at runtime instead of pre-approving everything: network and filesystem prompts, per-item mute, and "always allow" lists.
