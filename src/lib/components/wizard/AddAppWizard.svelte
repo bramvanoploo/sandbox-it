@@ -19,6 +19,7 @@
   import CommandAutocompleteInput from '$lib/components/CommandAutocompleteInput.svelte';
   import ParametersEditor from '$lib/components/ParametersEditor.svelte';
   import AppIcon from '$lib/components/AppIcon.svelte';
+  import InferenceServersCard from '$lib/components/InferenceServersCard.svelte';
   import { discoveryApi, type DiscoveryProgress } from '$lib/api/discovery';
   import { profilesApi } from '$lib/api/profiles';
   import { catalogApi } from '$lib/api/catalog';
@@ -32,6 +33,7 @@
     AppType,
     CategoryDefinition,
     CommandParameter,
+    InferenceServerEntry,
   } from '$lib/types/profile';
 
   interface Props {
@@ -62,6 +64,7 @@
   let selectedCategory = $state<AppCategory | null>(null);
   let suggestedCategory = $state<AppCategory | null>(null);
   let selectedPresetId = $state<string>('');
+  let inferenceEntries = $state<InferenceServerEntry[]>([]);
 
   let catalogHit = $state<ResolvedCatalogApp | null>(null);
   let showCategoryPicker = $state(false);
@@ -206,6 +209,7 @@
 
   function chooseCategory(catId: AppCategory) {
     selectedCategory = catId;
+    if (catId !== 'ai-agent') inferenceEntries = [];
     const def = categories.find((c) => c.id === catId);
     if (!def) return;
     const rec = def.presets.find((p) => p.recommended) ?? def.presets[0];
@@ -241,6 +245,7 @@
         extraAllowWrite: catalogHit?.defaults.extraAllowWrite,
         extraAllowedDomains: catalogHit?.defaults.extraAllowedDomains,
         extraCapabilities: catalogHit?.defaults.extraCapabilities ?? undefined,
+        inferenceServers: inferenceEntries.length ? inferenceEntries : undefined,
       });
       onCreated(profile);
     } catch (err) {
@@ -650,6 +655,13 @@
           </Button>
         </div>
       </div>
+
+      {#if selectedCategory === 'ai-agent'}
+        <InferenceServersCard
+          entries={inferenceEntries}
+          onChange={(next) => (inferenceEntries = next)}
+        />
+      {/if}
 
       <div class="space-y-2">
         {#each activeCategoryDef.presets as preset (preset.id)}
