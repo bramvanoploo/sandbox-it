@@ -2,6 +2,7 @@ pub mod activity;
 pub mod bridge;
 pub mod catalog;
 pub mod discovery;
+pub mod escape;
 pub mod icons;
 pub mod inference;
 pub mod launcher;
@@ -84,6 +85,9 @@ pub fn run() {
             inference::inference_probe_server,
             inference::inference_scan_ports,
             inference::inference_is_server_installed,
+            escape::detect_backend_escape,
+            escape::list_sandbox_processes,
+            escape::contain_backend,
             profiles::list_categories,
             profiles::list_profiles,
             profiles::get_profile,
@@ -115,6 +119,8 @@ pub fn run() {
             sessions::respond_to_ask,
             sessions::allow_blocked_domain,
             sessions::deny_blocked_domain,
+            sessions::check_launch_conflicts,
+            sessions::stop_launch_conflicts,
             settings::get_app_settings,
             settings::set_app_settings,
             icons::get_app_icon,

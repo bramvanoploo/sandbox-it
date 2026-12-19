@@ -1,11 +1,12 @@
 use serde::{Deserialize, Serialize};
-use std::collections::{HashMap, VecDeque};
+use std::collections::{HashMap, HashSet, VecDeque};
 use std::fs::File;
 use std::io::{BufRead, BufReader, Write};
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 use std::sync::mpsc::{self, Sender};
 use std::sync::{Arc, Mutex};
+use std::time::{Duration, Instant};
 use tauri::{AppHandle, Emitter, Manager};
 
 #[cfg(unix)]
@@ -268,6 +269,23 @@ pub fn sidecar_pipe_preexec(
     }
 }
 
+/// The `--proxy-server` hint argument when the app needs it: Chromium-hint
+/// frontend, active network filter, and no user-supplied proxy flag.
+pub(crate) fn chromium_proxy_hint_arg(
+    chromium_proxy_hint: bool,
+    network_filtered: bool,
+    args: &[String],
+) -> Option<String> {
+    if chromium_proxy_hint
+        && network_filtered
+        && !args.iter().any(|a| a.starts_with("--proxy-server"))
+    {
+        Some("--proxy-server=http://127.0.0.1:3128".to_string())
+    } else {
+        None
+    }
+}
+
 fn prepare_command_with_target(
     program: &str,
     args: &[String],
@@ -277,11 +295,8 @@ fn prepare_command_with_target(
 ) -> Command {
     let mut cmd = Command::new(program);
     cmd.args(args);
-    if chromium_proxy_hint && network_filtered {
-        // Only hint if user didn't already pass proxy flags
-        if !args.iter().any(|a| a.starts_with("--proxy-server")) {
-            cmd.arg("--proxy-server=http://127.0.0.1:3128");
-        }
+    if let Some(flag) = chromium_proxy_hint_arg(chromium_proxy_hint, network_filtered, args) {
+        cmd.arg(flag);
     }
     if let Some(dir) = expand_tilde_working_dir(working_dir, dirs::home_dir().as_deref()) {
         if dir.is_dir() {
@@ -512,7 +527,20 @@ impl SessionManager {
     pub fn launch_sandboxed(
         &self,
         app: &AppHandle,
+        profile: AppProfile,
+    ) -> Result<SessionSummary, String> {
+        self.launch_sandboxed_with_target(app, profile, None)
+    }
+
+    /// Launch with a different command than the stored profile targets — used by
+    /// containment, which relaunches into a wrapper. The stored profile and the
+    /// session's `runtime_profile` stay the original; only the sidecar's command
+    /// changes, so no profile file is written for the override.
+    pub fn launch_sandboxed_with_target(
+        &self,
+        app: &AppHandle,
         mut profile: AppProfile,
+        launch_target: Option<(String, Vec<String>)>,
     ) -> Result<SessionSummary, String> {
         // Reserve the slot under one lock so two concurrent launches can't both
         // pass the check and orphan the first sidecar.
@@ -562,18 +590,22 @@ impl SessionManager {
             let (control_r, control_w) = create_pipe_pair()?;
 
             let mut sidecar_profile = profile.clone();
-            if sidecar_profile.target.chromium_proxy_hint
-                && sidecar_profile.sandbox.network.disabled != Some(true)
-                && !sidecar_profile
-                    .target
-                    .args
-                    .iter()
-                    .any(|a| a.starts_with("--proxy-server"))
-            {
-                sidecar_profile
-                    .target
-                    .args
-                    .push("--proxy-server=http://127.0.0.1:3128".to_string());
+            match launch_target {
+                // Containment: the sidecar runs the wrapper; the frontend's proxy
+                // hint is applied inside the wrapper's exec, not here.
+                Some((command, args)) => {
+                    sidecar_profile.target.command = command;
+                    sidecar_profile.target.args = args;
+                }
+                None => {
+                    if let Some(flag) = chromium_proxy_hint_arg(
+                        sidecar_profile.target.chromium_proxy_hint,
+                        sidecar_profile.sandbox.network.disabled != Some(true),
+                        &sidecar_profile.target.args,
+                    ) {
+                        sidecar_profile.target.args.push(flag);
+                    }
+                }
             }
 
             let args = build_sidecar_args(&runtime_path, &sidecar_profile, Some(3), Some(4));
@@ -1213,6 +1245,239 @@ pub async fn deny_blocked_domain(
     .map_err(|e| format!("deny_blocked_domain worker panicked: {e}"))?
 }
 
+/// An outside instance of the profile's executable, found at launch time.
+#[derive(Debug, Clone, Serialize)]
+pub struct LaunchConflict {
+    pub pid: u32,
+    pub name: String,
+}
+
+/// Resolve `target.command` to a real executable path: bare names go through
+/// PATH, both forms get symlink resolution. `None` when not found — the launch
+/// itself will report the real error.
+fn resolve_target_exe(command: &str) -> Option<PathBuf> {
+    let candidate = if command.contains('/') {
+        PathBuf::from(command)
+    } else {
+        std::env::var_os("PATH")?
+            .as_os_str()
+            .to_string_lossy()
+            .split(':')
+            .map(|dir| PathBuf::from(dir).join(command))
+            .find(|p| p.is_file())?
+    };
+    std::fs::canonicalize(&candidate).ok()
+}
+
+/// PIDs that belong to sandbox-it and must never be treated as conflicts:
+/// the app itself plus every running session's tree (sidecar, sandbox,
+/// bridge socats).
+fn owned_pids_from(parentage: &HashMap<u32, u32>, app: &AppHandle) -> HashSet<u32> {
+    let children = crate::escape::children_of(parentage);
+    let mut owned = HashSet::new();
+    owned.insert(std::process::id());
+    for session in app.state::<SessionManager>().list_sessions() {
+        owned.extend(crate::escape::descendants(session.pid, &children));
+    }
+    owned
+}
+
+#[cfg(target_os = "linux")]
+fn owned_pids(app: &AppHandle) -> HashSet<u32> {
+    owned_pids_from(&crate::escape::parentage("/proc"), app)
+}
+
+/// One `ps` pass serving both the owned-pids scan and the conflict scan.
+#[cfg(target_os = "macos")]
+fn ps_process_table() -> Vec<(u32, u32, String)> {
+    let Ok(out) = Command::new("ps").args(["-axo", "pid=,ppid=,comm="]).output() else {
+        return Vec::new();
+    };
+    String::from_utf8_lossy(&out.stdout)
+        .lines()
+        .filter_map(|line| {
+            let mut parts = line.split_whitespace();
+            let pid = parts.next()?.parse::<u32>().ok();
+            let ppid = parts.next()?.parse::<u32>().ok();
+            let comm = parts.next();
+            Some((pid?, ppid?, comm?.to_string()))
+        })
+        .collect()
+}
+
+#[cfg(target_os = "macos")]
+fn owned_pids(app: &AppHandle) -> HashSet<u32> {
+    let parentage: HashMap<u32, u32> = ps_process_table()
+        .into_iter()
+        .map(|(pid, ppid, _)| (pid, ppid))
+        .collect();
+    owned_pids_from(&parentage, app)
+}
+
+/// Processes whose executable is the profile's target, excluding everything
+/// sandbox-it owns. On macOS there is no /proc: `ps` gives pid + executable,
+/// matched by full path, with a basename fallback for bare-name launches —
+/// shortcut: basename match can collide across same-named binaries, upgrade
+/// to lsof-based path resolution if that ever matters.
+#[cfg(target_os = "linux")]
+fn find_external_instances(proc_root: &str, exe: &Path, exclude: &HashSet<u32>) -> Vec<LaunchConflict> {
+    let name = exe
+        .file_name()
+        .map(|n| n.to_string_lossy().into_owned())
+        .unwrap_or_default();
+    let mut conflicts = Vec::new();
+    let Ok(entries) = std::fs::read_dir(proc_root) else {
+        return conflicts;
+    };
+    for entry in entries.flatten() {
+        let Ok(pid) = entry.file_name().to_string_lossy().parse::<u32>() else {
+            continue;
+        };
+        if exclude.contains(&pid) {
+            continue;
+        }
+        let Ok(link) = std::fs::read_link(entry.path().join("exe")) else {
+            continue;
+        };
+        if link == exe {
+            conflicts.push(LaunchConflict { pid, name: name.clone() });
+        }
+    }
+    conflicts.sort_by_key(|c| c.pid);
+    conflicts
+}
+
+#[cfg(target_os = "macos")]
+fn find_external_instances(_proc_root: &str, exe: &Path, exclude: &HashSet<u32>) -> Vec<LaunchConflict> {
+    let name = exe
+        .file_name()
+        .map(|n| n.to_string_lossy().into_owned())
+        .unwrap_or_default();
+    let mut conflicts = Vec::new();
+    for (pid, _ppid, comm) in ps_process_table() {
+        if exclude.contains(&pid) {
+            continue;
+        }
+        let comm_path = Path::new(&comm);
+        if comm_path == exe || comm_path.file_name().is_some_and(|n| n == name.as_str()) {
+            conflicts.push(LaunchConflict { pid, name: name.clone() });
+        }
+    }
+    conflicts.sort_by_key(|c| c.pid);
+    conflicts
+}
+
+fn stop_external_instances(app: &AppHandle, id: &str) -> Result<(), String> {
+    let profile = ProfileStore::from_default_paths()?.get(id)?;
+    let Some(exe) = resolve_target_exe(&profile.target.command) else {
+        return Ok(());
+    };
+    let conflicts = find_external_instances("/proc", &exe, &owned_pids(app));
+    for conflict in &conflicts {
+        if unsafe { libc::kill(conflict.pid as i32, libc::SIGTERM) } != 0 {
+            return Err(format!("could not signal pid {} ({})", conflict.pid, conflict.name));
+        }
+    }
+    let deadline = Instant::now() + Duration::from_secs(3);
+    while Instant::now() < deadline {
+        let alive = conflicts.iter().any(|c| unsafe { libc::kill(c.pid as i32, 0) } == 0);
+        if !alive {
+            return Ok(());
+        }
+        std::thread::sleep(Duration::from_millis(150));
+    }
+    Err(format!(
+        "{} did not stop within 3s — close it manually and retry",
+        conflicts
+            .iter()
+            .map(|c| c.pid.to_string())
+            .collect::<Vec<_>>()
+            .join(", ")
+    ))
+}
+
+/// Conflict scan for the headless `--run` path: no AppHandle, so the session
+/// manager can't be consulted — sandboxed copies are recognised by a
+/// sandbox-it/srt-sidecar/bwrap ancestor instead.
+/// shortcut: a daemonised backend that reparents to init loses that ancestry
+/// and would be reported as a conflict; rare enough to live with.
+pub fn headless_launch_conflicts(profile_id: &str) -> Result<Vec<LaunchConflict>, String> {
+    let profile = ProfileStore::from_default_paths()?.get(profile_id)?;
+    let Some(exe) = resolve_target_exe(&profile.target.command) else {
+        return Ok(Vec::new());
+    };
+    let exclude = HashSet::from([std::process::id()]);
+    let mut conflicts = find_external_instances("/proc", &exe, &exclude);
+    conflicts.retain(|c| !has_sandboxed_ancestor(c.pid));
+    Ok(conflicts)
+}
+
+fn is_sandboxed_comm(comm: &str) -> bool {
+    let c = comm.to_lowercase();
+    c == "sandbox-it" || c == "bwrap" || c.starts_with("srt-sidecar")
+}
+
+#[cfg(target_os = "linux")]
+fn has_sandboxed_ancestor(pid: u32) -> bool {
+    let parentage = crate::escape::parentage("/proc");
+    let mut cur = pid;
+    for _ in 0..32 {
+        let Some(ppid) = parentage.get(&cur).copied() else {
+            return false;
+        };
+        if ppid == 0 {
+            return false;
+        }
+        if is_sandboxed_comm(&crate::escape::comm_of("/proc", ppid)) {
+            return true;
+        }
+        cur = ppid;
+    }
+    false
+}
+
+#[cfg(target_os = "macos")]
+fn has_sandboxed_ancestor(pid: u32) -> bool {
+    let parents: HashMap<u32, (u32, String)> = ps_process_table()
+        .into_iter()
+        .map(|(p, pp, comm)| (p, (pp, comm)))
+        .collect();
+    let mut cur = pid;
+    for _ in 0..32 {
+        let Some((ppid, comm)) = parents.get(&cur) else {
+            return false;
+        };
+        if is_sandboxed_comm(comm) {
+            return true;
+        }
+        if *ppid == cur {
+            return false;
+        }
+        cur = *ppid;
+    }
+    false
+}
+
+#[tauri::command]
+pub async fn check_launch_conflicts(app: AppHandle, id: String) -> Result<Vec<LaunchConflict>, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let profile = ProfileStore::from_default_paths()?.get(&id)?;
+        let Some(exe) = resolve_target_exe(&profile.target.command) else {
+            return Ok(Vec::new());
+        };
+        Ok(find_external_instances("/proc", &exe, &owned_pids(&app)))
+    })
+    .await
+    .map_err(|e| format!("check_launch_conflicts worker panicked: {e}"))?
+}
+
+#[tauri::command]
+pub async fn stop_launch_conflicts(app: AppHandle, id: String) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || stop_external_instances(&app, &id))
+        .await
+        .map_err(|e| format!("stop_launch_conflicts worker panicked: {e}"))?
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1220,6 +1485,28 @@ mod tests {
         AppCategory, AppTarget, AppType, FilesystemConfig, LauncherState, NetworkConfig,
         PromptsConfig, SandboxRuntimeConfig,
     };
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn finds_matching_exe_and_respects_exclusions() {
+        // Fake /proc: pid 100 runs the target exe, 200 runs something else,
+        // 300 runs the target exe but is owned (excluded).
+        let dir = std::env::temp_dir().join("conflict-scan-test");
+        let _ = std::fs::remove_dir_all(&dir);
+        let raw = dir.join("target-bin");
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(&raw, b"").unwrap();
+        let exe = std::fs::canonicalize(&raw).unwrap();
+        for pid in [100, 200, 300] {
+            std::fs::create_dir_all(dir.join(pid.to_string())).unwrap();
+            let target = if pid == 200 { "/bin/sh" } else { exe.to_str().unwrap() };
+            std::os::unix::fs::symlink(target, dir.join(pid.to_string()).join("exe")).unwrap();
+        }
+        let hits = find_external_instances(dir.to_str().unwrap(), &exe, &HashSet::from([300]));
+        assert_eq!(hits.len(), 1, "{hits:?}");
+        assert_eq!(hits[0].pid, 100);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 
     fn dummy_profile(prompts_enabled: bool, network_disabled: Option<bool>) -> AppProfile {
         AppProfile {

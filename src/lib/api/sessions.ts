@@ -5,6 +5,7 @@ import type {
   ActivityEntry,
   ActivityKind,
   AskDecision,
+  LaunchConflict,
   NavigatePayload,
   PendingAsk,
   SessionSummary,
@@ -81,6 +82,9 @@ export const sessionsApi = {
     hostPort: string,
     permanent: boolean,
   ): Promise<void> => invoke('deny_blocked_domain', { profileId, hostPort, permanent }),
+  checkLaunchConflicts: (id: string): Promise<LaunchConflict[]> =>
+    invoke('check_launch_conflicts', { id }),
+  stopLaunchConflicts: (id: string): Promise<void> => invoke('stop_launch_conflicts', { id }),
   installLauncher: (id: string): Promise<AppProfile> => invoke('install_launcher', { id }),
   removeLauncher: (id: string): Promise<AppProfile> => invoke('remove_launcher', { id }),
 

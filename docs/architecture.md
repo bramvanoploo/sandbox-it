@@ -20,7 +20,8 @@ Native launchers invoke **only the sidecar** (`srt-sidecar --settings <resolved.
 `src-tauri/src` modules:
 
 - `profiles/` — profile store (`~/.config/sandbox-it/profiles/<id>.json`), category & preset definitions (`presets.rs`: 9 categories, 23 presets), custom preset store (`custom_presets.rs`: `~/.config/sandbox-it/presets/<id>.json`, category/global scope), strict schema validation.
-- `sessions.rs` — `SessionManager`: launches/stops sandboxed apps, tracks live sessions (protected vs. bypassed), aggregates activity, relays permission asks from running apps.
+- `sessions.rs` — `SessionManager`: launches/stops sandboxed apps, tracks live sessions (protected vs. bypassed), aggregates activity, relays permission asks from running apps. Single-instance launch guard: scans for outside instances of the profile's executable and stops them on request; the headless `--run` path checks the same rule without a prompt.
+- `escape.rs` — backend-escape detection (session's host-netns TCP table, attributed by socket-holding process; only non-descendant loopback listeners are escapes), one-click containment (stop the external service via its systemd unit or SIGTERM, relaunch the session with the backend inside, restore on failure), and the process-tree helpers the launch guard reuses.
 - `bridge.rs` — daemon socket server so external processes (e.g. launchers) can reach the GUI's session manager.
 - `discovery.rs` / `macos_discovery.rs` — installed-app scanning (XDG `.desktop` files on Linux; `/Applications` bundles on macOS) and command autocomplete.
 - `catalog.rs` — indexed lookup into the bundled `catalog.db` SQLite resource.
@@ -29,13 +30,13 @@ Native launchers invoke **only the sidecar** (`srt-sidecar --settings <resolved.
 - `sidecar.rs` — resolves the sidecar and seccomp binary, runs `--check-env`, spawns sessions.
 - `settings.rs`, `theme.rs`, `tray.rs`, `icons.rs`, `activity.rs`, `paths.rs` — app settings (autostart, start-hidden, close-to-tray, scale, theme), tray menu, freedesktop icon resolution, activity log, data paths.
 
-Frontend commands are registered in `lib.rs` (`invoke_handler`): profiles CRUD, categories, custom presets (list/save/promote/demote/delete, apply, restart, baseline), discovery, catalog lookup, inference probe/scan/installed, launcher install/remove, session launch/stop/restart, activity, asks, blocked-domain allow/deny, settings, icons.
+Frontend commands are registered in `lib.rs` (`invoke_handler`): profiles CRUD, categories, custom presets (list/save/promote/demote/delete, apply, restart, baseline), discovery, catalog lookup, inference probe/scan/installed, escape detection/list/contain, launcher install/remove, session launch/stop/restart, launch-conflict check/stop, activity, asks, blocked-domain allow/deny, settings, icons.
 
 ## Data layout
 
 | Path | Contents |
 | --- | --- |
-| `~/.config/sandbox-it/` | `settings.json`, `profiles/*.json`, `presets/*.json` (custom presets), `runtime/*.json` (resolved `SandboxRuntimeConfig` per app) |
+| `~/.config/sandbox-it/` | `settings.json`, `profiles/*.json`, `presets/*.json` (custom presets), `runtime/*.json` (resolved `SandboxRuntimeConfig` per app), `runtime/<profile-id>.contain.sh` (containment wrapper: relaunches the session with the contained backend inside; `0700`, embeds the backend's argv) |
 | `~/.local/share/sandbox-it/` | `logs/`, `app-data/<profile-id>/` (per-app data inside the sandbox) |
 | `$XDG_RUNTIME_DIR/sandbox-it/daemon.sock` (fallback `~/.cache/…`) | GUI daemon socket |
 
