@@ -25,6 +25,11 @@ fn map_apple_category(raw: &str) -> Vec<String> {
     if lower.contains("utilities") {
         out.push("Utility".to_string());
     }
+    // Catch-all: games, news, sports, etc. still get the generic bucket so the
+    // wizard can preselect something; the user can override the suggestion.
+    if out.is_empty() {
+        out.push("Utility".to_string());
+    }
     out
 }
 
@@ -242,6 +247,15 @@ mod tests {
             );
         }
         d
+    }
+
+    #[test]
+    fn test_map_apple_category_covers_mapped_and_unmapped_values() {
+        assert_eq!(map_apple_category("public.app-category.music"), vec!["Audio".to_string()]);
+        assert_eq!(map_apple_category("public.app-category.utilities"), vec!["Utility".to_string()]);
+        // Unmapped Apple values still get the generic bucket, never an empty list.
+        assert_eq!(map_apple_category("public.app-category.games"), vec!["Utility".to_string()]);
+        assert_eq!(map_apple_category("public.app-category.news"), vec!["Utility".to_string()]);
     }
 
     #[test]
