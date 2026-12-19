@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "sandbox-it",
+  "productName": "Sandbox-It",
   "version": "0.2.1",
   "identifier": "com.sandbox-it.app",
   "build": {
