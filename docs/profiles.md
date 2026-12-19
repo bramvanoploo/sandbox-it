@@ -16,6 +16,9 @@ Stored at `~/.config/sandbox-it/profiles/<id>.json`; the resolved runtime config
   "presetId": "safe-browsing",   // active preset
   "customized": true,            // true once you edit beyond the preset
   "expertMode": false,           // UI-only: reveals expert controls; never part of the sandbox config
+  "inferenceServers": [          // UI-only: ai-agent inference picker; rules live in allowedDomains
+    { "serverId": "ollama", "host": "localhost", "port": 11434 }
+  ],
   "icon": "google-chrome",
   "target": {
     "command": "/usr/bin/google-chrome-stable",
@@ -51,6 +54,8 @@ Stored at `~/.config/sandbox-it/profiles/<id>.json`; the resolved runtime config
 ```
 
 `network.allowedDomains` entries accept `domain`, `*.domain`, bare `host:port`, IPv4 and IPv6 (`::1`, `[::1]`) forms, plus `allowedPorts`/`deniedPorts`. "Open internet" is expressed as `network.disabled = true`, never a `*` wildcard. `credentials` (secret hiding via per-file/env-var `deny` or `mask` modes, plus plaintext injection) is editable in the Credentials tab.
+
+Inference servers (`inferenceServers`, UI-only, `ai-agent` category) are managed by the Inference Servers card in the wizard's Protection step and the Network tab. Each `{serverId, host, port}` entry writes its allow rules into `network.allowedDomains` — loopback hosts get both `localhost:port` and `127.0.0.1:port`; those rules are the enforcement truth. An explicit selection replaces the `local-offline` preset's loopback entries.
 
 Filesystem lists (`denyRead`, `allowRead`, `allowWrite`, `denyWrite`) accept plain strings or `{ "path": …, "literal": true }` entries (no glob expansion, no symlink resolution), editable in the Files & folders tab. Expert mode (`expertMode`, default `false`, UI-only) additionally exposes `filesystem.disabled`, `filesystem.allowGitConfig`, `network.allowLocalBinding`, `network.allowUnauthenticatedHttpProxy`, `network.allowAllUnixSockets`/`allowUnixSockets`, and `filesystem.allowDevices`; toggling it never marks the profile `customized`. The app shows eight tabs: **Overview**, **Files & folders**, **Network**, **Hardware & devices**, **Credentials**, **Prompts**, **Activity**, **Launch**.
 
