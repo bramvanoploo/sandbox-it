@@ -107,6 +107,12 @@ export interface SandboxRuntimeConfig {
   seccomp?: SeccompConfig;
 }
 
+export interface InferenceServerEntry {
+  serverId: string;
+  host: string;
+  port: number;
+}
+
 export interface AppProfile {
   schemaVersion: number;
   id: string;
@@ -117,6 +123,8 @@ export interface AppProfile {
   customized: boolean;
   /** Expert UI mode: reveals technical controls. UI-only, never part of the sandbox config. */
   expertMode?: boolean;
+  /** Inference server picker state. UI-only marker; enforcement rules live in allowedDomains. */
+  inferenceServers?: InferenceServerEntry[];
   icon?: string | null;
   appId?: string | null;
   target: AppTarget;
@@ -158,4 +166,5 @@ export interface CreateProfileInput {
   extraAllowWrite?: string[];
   extraAllowedDomains?: string[];
   extraCapabilities?: Partial<CapabilitiesConfig>;
+  inferenceServers?: InferenceServerEntry[];
 }
