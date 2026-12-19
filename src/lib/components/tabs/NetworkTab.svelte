@@ -7,7 +7,7 @@
   import InferenceServersCard from '$lib/components/InferenceServersCard.svelte';
   import { untrack } from 'svelte';
   import type { AppProfile, InferenceServerEntry } from '$lib/types/profile';
-  import { rebuildInferenceDomains } from '$lib/inference';
+  import { LOCKED_INFERENCE_APP_IDS, rebuildInferenceDomains } from '$lib/inference';
   import { parsePortList } from '$lib/utils';
   import { cloneProfile, persistProfile } from './profile-edit';
 
@@ -30,6 +30,10 @@
   let saveError = $state<string | null>(null);
 
   type NetworkMode = 'offline' | 'allowlist' | 'open';
+
+  const lockedAgent = $derived(
+    profile.appId != null && LOCKED_INFERENCE_APP_IDS.has(profile.appId),
+  );
 
   const networkMode = $derived<NetworkMode>(
     profile.sandbox.network.disabled
@@ -215,7 +219,7 @@
     </div>
   {/if}
 
-  {#if profile.category === 'ai-agent'}
+  {#if profile.category === 'ai-agent' && !lockedAgent}
     <Card class="p-4 space-y-3">
       <div>
         <h3 class="text-sm font-semibold">Inference servers</h3>

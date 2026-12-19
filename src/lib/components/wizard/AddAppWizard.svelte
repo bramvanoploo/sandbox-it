@@ -20,6 +20,7 @@
   import ParametersEditor from '$lib/components/ParametersEditor.svelte';
   import AppIcon from '$lib/components/AppIcon.svelte';
   import InferenceServersCard from '$lib/components/InferenceServersCard.svelte';
+  import { LOCKED_INFERENCE_APP_IDS } from '$lib/inference';
   import { discoveryApi, type DiscoveryProgress } from '$lib/api/discovery';
   import { profilesApi } from '$lib/api/profiles';
   import { catalogApi } from '$lib/api/catalog';
@@ -92,6 +93,8 @@
   // Catalog hit → Application → Protection; miss adds a Category step. ai-agent appends a
   // trailing Inference step so the Protection step stays uncluttered.
   const protectionStep = $derived(catalogHit && !showCategoryPicker ? 2 : 3);
+  // Vendor-locked agents can't use custom servers — no Inference step for them.
+  const lockedApp = $derived(catalogHit !== null && LOCKED_INFERENCE_APP_IDS.has(catalogHit.id));
   const stepItems = $derived.by((): { num: StepNum; label: string }[] => {
     const items: { num: StepNum; label: string }[] =
       catalogHit && !showCategoryPicker
@@ -104,7 +107,7 @@
             { num: 2, label: '2. Category' },
             { num: 3, label: '3. Protection' },
           ];
-    if (selectedCategory === 'ai-agent') {
+    if (selectedCategory === 'ai-agent' && !lockedApp) {
       items.push({
         num: (protectionStep + 1) as StepNum,
         label: `${protectionStep + 1}. Inference`,
@@ -713,7 +716,7 @@
           <ArrowLeft class="size-3.5" />
           Back
         </Button>
-        {#if selectedCategory === 'ai-agent'}
+        {#if selectedCategory === 'ai-agent' && !lockedApp}
           <Button onclick={() => (step = protectionStep + 1)}>
             Next: Inference
             <ArrowRight class="size-3.5" />

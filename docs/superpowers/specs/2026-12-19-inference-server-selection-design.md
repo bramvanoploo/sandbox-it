@@ -59,3 +59,13 @@ the Inference step holds the card plus Back + "Create Sandbox Profile". Empty en
 skip — same semantics as no entries today. Non-ai-agent flows unchanged. Touches only
 `AddAppWizard.svelte`: step union extended to 4, `protectionStep` derived, stepItems gains a
 trailing Inference item; step-indicator gating generalized to `protectionStep`.
+
+## Revision 2 (2026-12-19): vendor-locked agents + commercial endpoints
+
+`LOCKED_INFERENCE_APP_IDS` (antigravity×3, cursor×2, copilot×2, gemini×2, kiro) hides the
+Inference step in the wizard and the card in the Network tab — these agents can't use custom
+servers, so entries would be dead config. `project-only` and `full-dev` gain
+`openrouter.ai:443`, `chatgpt.com:443`, `api.githubcopilot.com:443` for agents connecting to
+commercial backends; `local-offline` untouched. Catalog gains curated `crush` and `kilocode`
+(tui); Roo Code/Continue are extension-only (no matchable install id) and OpenHands/SWE-agent
+are Docker-oriented, so they stay out. Strata added to the server catalog at 8080 (no forks).

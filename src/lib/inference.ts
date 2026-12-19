@@ -25,6 +25,20 @@ export const KNOWN_INFERENCE_SERVERS: KnownInferenceServer[] = [
   { id: 'mlx', label: 'MLX', defaultPort: 8080, note: 'macOS' },
 ];
 
+/** Agents locked to their vendor's cloud models — custom inference servers are dead config. */
+export const LOCKED_INFERENCE_APP_IDS = new Set([
+  'antigravity',
+  'antigravity-cli',
+  'antigravity-ide',
+  'cursor',
+  'cursor-cli',
+  'copilot-cli',
+  'github-copilot-app',
+  'gemini',
+  'gemini-cli',
+  'kiro',
+]);
+
 const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '::1']);
 
 export function inferenceRules(entry: InferenceServerEntry): string[] {
