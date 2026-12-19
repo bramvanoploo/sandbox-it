@@ -112,13 +112,10 @@ fn command_basename(cmd: &str) -> String {
     trimmed.rsplit('/').next().unwrap_or(trimmed).to_lowercase()
 }
 
-fn preset_applies_to(preset: &CustomPreset, app_id: Option<&str>) -> bool {
+fn preset_applies_to(preset: &CustomPreset, category: AppCategory) -> bool {
     match preset.scope {
         PresetScope::Global => true,
-        PresetScope::App => {
-            let app = app_id.map(str::trim).filter(|s| !s.is_empty());
-            app.is_some() && app == preset.app_id.as_deref()
-        }
+        PresetScope::Category => preset.category_id == Some(category),
     }
 }
 
@@ -365,7 +362,7 @@ impl ProfileStore {
                     .as_ref()
                     .ok_or("Custom presets are unavailable")?;
                 let preset = presets.get(preset_id)?;
-                if !preset_applies_to(&preset, input.app_id.as_deref()) {
+                if !preset_applies_to(&preset, input.category) {
                     return Err(format!(
                         "Preset \"{}\" is not available for this application",
                         preset.name
@@ -537,7 +534,7 @@ impl ProfileStore {
         seccomp_apply_path: Option<&Path>,
     ) -> Result<AppProfile, String> {
         let mut profile = self.get(id)?;
-        if !preset_applies_to(preset, profile.app_id.as_deref()) {
+        if !preset_applies_to(&preset, profile.category) {
             return Err(format!(
                 "Preset \"{}\" is not available for this application",
                 preset.name
@@ -658,7 +655,11 @@ mod tests {
         store
     }
 
-    fn test_preset(name: &str, scope: PresetScope, app_id: Option<&str>) -> SaveCustomPresetInput {
+    fn test_preset(
+        name: &str,
+        scope: PresetScope,
+        category_id: Option<AppCategory>,
+    ) -> SaveCustomPresetInput {
         let mut config = build_preset_sandbox(
             AppCategory::AudioProduction,
             "offline-studio",
@@ -671,7 +672,7 @@ mod tests {
             id: None,
             name: name.to_string(),
             scope,
-            app_id: app_id.map(|s| s.to_string()),
+            category_id,
             config,
         }
     }
@@ -696,21 +697,37 @@ mod tests {
     }
 
     #[test]
-    fn test_create_rejects_app_scoped_preset_for_other_app() {
+    fn test_create_matches_category_scoped_presets() {
         let tmp = TempStoreDir::new("custom-scope");
         let presets = custom_preset_store(&tmp);
-        let preset = presets
-            .save(test_preset("Chrome Only", PresetScope::App, Some("chrome")))
+        let matching = presets
+            .save(test_preset(
+                "Studio Only",
+                PresetScope::Category,
+                Some(AppCategory::AudioProduction),
+            ))
+            .expect("save preset");
+        let other = presets
+            .save(test_preset(
+                "Browser Only",
+                PresetScope::Category,
+                Some(AppCategory::WebBrowser),
+            ))
             .expect("save preset");
 
         let store = store_with_presets(&tmp);
-        let mut input = make_input("Firefox");
-        input.app_id = Some("firefox".to_string());
-        input.custom_preset_id = Some(preset.id.clone());
-        let err = store
+        let mut input = make_input("Audacity");
+        input.custom_preset_id = Some(matching.id.clone());
+        store
             .create_from_preset(input, None)
-            .expect_err("app-scoped preset must be rejected for another app");
-        assert!(!err.is_empty());
+            .expect("preset for the same category must be accepted");
+
+        let mut input = make_input("Firefox");
+        input.command = "/usr/bin/firefox".to_string();
+        input.custom_preset_id = Some(other.id.clone());
+        store
+            .create_from_preset(input, None)
+            .expect_err("preset for another category must be rejected");
     }
 
     #[test]
@@ -765,7 +782,7 @@ mod tests {
                 id: None,
                 name: "Inference Preset".to_string(),
                 scope: PresetScope::Global,
-                app_id: None,
+                category_id: None,
                 config,
             })
             .expect("save preset");

@@ -94,9 +94,10 @@
     selectedCategory ? categories.find((c) => c.id === selectedCategory) ?? null : null,
   );
 
-  const wizardAppId = $derived(catalogHit?.id ?? selectedDesktopId);
   const applicableCustomPresets = $derived(
-    customPresets.filter((p) => p.scope === 'global' || p.appId === wizardAppId),
+    customPresets.filter(
+      (p) => p.scope === 'global' || (p.scope === 'category' && p.categoryId === selectedCategory),
+    ),
   );
 
   // Built-in and custom presets are mutually exclusive choices. The built-in id stays
@@ -756,7 +757,7 @@
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-semibold">{preset.name}</span>
                 <Badge variant="outline" class="capitalize">
-                  {preset.scope === 'global' ? 'Global' : 'App'}
+                  {preset.scope === 'global' ? 'Global' : 'Category'}
                 </Badge>
               </div>
             </button>

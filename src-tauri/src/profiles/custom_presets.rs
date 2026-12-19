@@ -12,7 +12,7 @@ use crate::paths::config_dir;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum PresetScope {
-    App,
+    Category,
     Global,
 }
 
@@ -22,7 +22,8 @@ pub struct CustomPreset {
     pub id: String,
     pub name: String,
     pub scope: PresetScope,
-    pub app_id: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub category_id: Option<AppCategory>,
     pub config: SandboxRuntimeConfig,
 }
 
@@ -35,7 +36,7 @@ pub struct SaveCustomPresetInput {
     pub name: String,
     pub scope: PresetScope,
     #[serde(default)]
-    pub app_id: Option<String>,
+    pub category_id: Option<AppCategory>,
     pub config: SandboxRuntimeConfig,
 }
 
@@ -91,14 +92,12 @@ impl CustomPresetStore {
         if name.is_empty() {
             return Err("Preset name cannot be empty".to_string());
         }
-        let app_id = input
-            .app_id
-            .map(|s| s.trim().to_string())
-            .filter(|s| !s.is_empty());
-        match (input.scope, &app_id) {
-            (PresetScope::App, None) => return Err("App-scoped presets require an application".to_string()),
+        match (input.scope, &input.category_id) {
+            (PresetScope::Category, None) => {
+                return Err("Category-scoped presets require a category".to_string())
+            }
             (PresetScope::Global, Some(_)) => {
-                return Err("Global presets cannot be bound to a single app".to_string())
+                return Err("Global presets cannot be bound to a single category".to_string())
             }
             _ => {}
         }
@@ -115,7 +114,7 @@ impl CustomPresetStore {
             id: id.clone(),
             name,
             scope: input.scope,
-            app_id,
+            category_id: input.category_id,
             config: input.config,
         };
         atomic_write_json(&self.path(&id), &preset)?;
@@ -125,19 +124,15 @@ impl CustomPresetStore {
     pub fn promote(&self, id: &str) -> Result<CustomPreset, String> {
         let mut preset = self.get(id)?;
         preset.scope = PresetScope::Global;
-        preset.app_id = None;
+        preset.category_id = None;
         atomic_write_json(&self.path(&preset.id), &preset)?;
         Ok(preset)
     }
 
-    pub fn demote(&self, id: &str, app_id: &str) -> Result<CustomPreset, String> {
-        let trimmed = app_id.trim();
-        if trimmed.is_empty() {
-            return Err("Target application is required".to_string());
-        }
+    pub fn demote(&self, id: &str, category_id: AppCategory) -> Result<CustomPreset, String> {
         let mut preset = self.get(id)?;
-        preset.scope = PresetScope::App;
-        preset.app_id = Some(trimmed.to_string());
+        preset.scope = PresetScope::Category;
+        preset.category_id = Some(category_id);
         atomic_write_json(&self.path(&preset.id), &preset)?;
         Ok(preset)
     }
@@ -193,12 +188,12 @@ mod tests {
             .expect("safe-browsing builds")
     }
 
-    fn input(name: &str, scope: PresetScope, app_id: Option<&str>) -> SaveCustomPresetInput {
+    fn input(name: &str, scope: PresetScope, category_id: Option<AppCategory>) -> SaveCustomPresetInput {
         SaveCustomPresetInput {
             id: None,
             name: name.to_string(),
             scope,
-            app_id: app_id.map(|s| s.to_string()),
+            category_id,
             config: sample_config(),
         }
     }
@@ -207,7 +202,7 @@ mod tests {
     fn save_rejects_duplicate_name() {
         let store = temp_store();
         store
-            .save(input("My Preset", PresetScope::App, Some("chrome")))
+            .save(input("My Preset", PresetScope::Category, Some(AppCategory::WebBrowser)))
             .expect("first save");
         let err = store
             .save(input("My Preset", PresetScope::Global, None))
@@ -216,12 +211,20 @@ mod tests {
     }
 
     #[test]
-    fn save_app_scope_requires_app_id() {
+    fn save_enforces_scope_category_rules() {
         let store = temp_store();
-        let err = store
-            .save(input("No App", PresetScope::App, None))
-            .expect_err("app scope without appId must be rejected");
-        assert!(!err.is_empty());
+        assert!(
+            store
+                .save(input("No Category", PresetScope::Category, None))
+                .is_err(),
+            "category scope without a category must be rejected"
+        );
+        assert!(
+            store
+                .save(input("Bound Global", PresetScope::Global, Some(AppCategory::WebBrowser)))
+                .is_err(),
+            "global scope with a category must be rejected"
+        );
     }
 
     #[test]
@@ -242,25 +245,25 @@ mod tests {
     }
 
     #[test]
-    fn promote_clears_app_id() {
+    fn promote_clears_category() {
         let store = temp_store();
         let created = store
-            .save(input("Scoped", PresetScope::App, Some("chrome")))
+            .save(input("Scoped", PresetScope::Category, Some(AppCategory::WebBrowser)))
             .expect("save");
         let promoted = store.promote(&created.id).expect("promote");
         assert_eq!(promoted.scope, PresetScope::Global);
-        assert_eq!(promoted.app_id, None);
+        assert_eq!(promoted.category_id, None);
     }
 
     #[test]
-    fn demote_sets_scope_and_app() {
+    fn demote_sets_scope_and_category() {
         let store = temp_store();
         let created = store
             .save(input("Global One", PresetScope::Global, None))
             .expect("save");
-        let demoted = store.demote(&created.id, "chrome").expect("demote");
-        assert_eq!(demoted.scope, PresetScope::App);
-        assert_eq!(demoted.app_id.as_deref(), Some("chrome"));
+        let demoted = store.demote(&created.id, AppCategory::WebBrowser).expect("demote");
+        assert_eq!(demoted.scope, PresetScope::Category);
+        assert_eq!(demoted.category_id, Some(AppCategory::WebBrowser));
     }
 
     #[test]

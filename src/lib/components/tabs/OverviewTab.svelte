@@ -7,12 +7,11 @@
   import Input from '$lib/components/ui/input/Input.svelte';
   import Select from '$lib/components/ui/select/Select.svelte';
   import { customPresetsApi } from '$lib/api/custom-presets';
-  import { discoveryApi } from '$lib/api/discovery';
   import { profilesApi } from '$lib/api/profiles';
   import { sessionsApi } from '$lib/api/sessions';
   import { diffSandbox } from '$lib/preset-diff';
-  import type { DiscoveredApp } from '$lib/types/discovery';
   import type {
+    AppCategory,
     AppProfile,
     CategoryDefinition,
     CustomPreset,
@@ -25,6 +24,7 @@
   interface Props {
     profile: AppProfile;
     category: CategoryDefinition | undefined;
+    categories: CategoryDefinition[];
     isLinux: boolean;
     isRunning: boolean;
     customPresets: CustomPreset[];
@@ -37,6 +37,7 @@
   let {
     profile,
     category,
+    categories,
     isLinux,
     isRunning,
     customPresets,
@@ -51,35 +52,32 @@
   let applyError = $state<string | null>(null);
 
   let saveName = $state('');
-  let saveScope = $state('global');
+  let saveScope = $state<'category' | 'global'>('category');
   let saving = $state(false);
   let saveError = $state<string | null>(null);
   let pendingCustom = $state<CustomPreset | null>(null);
   let demoteTarget = $state<CustomPreset | null>(null);
-  let demoteApps = $state<DiscoveredApp[] | null>(null);
   let deleteConfirmId = $state<string | null>(null);
   let manageError = $state<string | null>(null);
 
   const changed = $derived(diffSandbox(profile.sandbox, baseline, profile.inferenceServers));
   const applicablePresets = $derived(
-    customPresets.filter((p) => p.scope === 'global' || p.appId === profile.appId),
+    customPresets.filter(
+      (p) => p.scope === 'global' || (p.scope === 'category' && p.categoryId === profile.category),
+    ),
   );
   const basedOn = $derived(customPresets.find((p) => p.id === profile.customPresetId) ?? null);
-  const scopeOptions = $derived(
-    profile.appId
-      ? [
-          { value: 'app', label: 'This app' },
-          { value: 'global', label: 'Global' },
-        ]
-      : [{ value: 'global', label: 'Global' }],
-  );
+  const scopeOptions = [
+    { value: 'category', label: 'This category' },
+    { value: 'global', label: 'Global' },
+  ];
 
   // Switching profiles must not carry over the previous profile's save/demote state.
   $effect(() => {
     void profile.id;
     untrack(() => {
       saveName = '';
-      saveScope = profile.appId ? 'app' : 'global';
+      saveScope = 'category';
       saveError = null;
       pendingCustom = null;
       demoteTarget = null;
@@ -161,8 +159,8 @@
       const input: SaveCustomPresetInput = {
         id: basedOn?.id ?? null,
         name,
-        scope: saveScope === 'app' ? 'app' : 'global',
-        appId: saveScope === 'app' ? (profile.appId ?? null) : null,
+        scope: saveScope,
+        categoryId: saveScope === 'category' ? profile.category : null,
         config: profile.sandbox,
       };
       await customPresetsApi.save(input);
@@ -216,24 +214,16 @@
     void managePreset(() => customPresetsApi.promote(preset.id));
   }
 
-  async function openDemote(preset: CustomPreset) {
+  function openDemote(preset: CustomPreset) {
     manageError = null;
-    if (!demoteApps) {
-      try {
-        demoteApps = await discoveryApi.listInstalledApps();
-      } catch (err) {
-        manageError = err instanceof Error ? err.message : String(err);
-        return;
-      }
-    }
     demoteTarget = preset;
   }
 
-  function demotePreset(appId: string) {
+  function demotePreset(categoryId: AppCategory) {
     const target = demoteTarget;
     if (!target) return;
     demoteTarget = null;
-    void managePreset(() => customPresetsApi.demote(target.id, appId));
+    void managePreset(() => customPresetsApi.demote(target.id, categoryId));
   }
 
   function deletePreset(preset: CustomPreset) {
@@ -480,7 +470,7 @@
                   {/if}
                 </div>
                 <Badge variant="outline" class="capitalize">
-                  {preset.scope === 'global' ? 'Global' : 'App'}
+                  {preset.scope === 'global' ? 'Global' : 'Category'}
                 </Badge>
               </div>
             </button>
@@ -497,11 +487,11 @@
             <div class="flex items-center gap-2 min-w-0">
               <span class="text-xs font-medium truncate">{preset.name}</span>
               <Badge variant="outline" class="capitalize shrink-0">
-                {preset.scope === 'global' ? 'Global' : 'App'}
+                {preset.scope === 'global' ? 'Global' : 'Category'}
               </Badge>
             </div>
             <div class="flex items-center gap-1 shrink-0">
-              {#if preset.scope === 'app'}
+              {#if preset.scope === 'category'}
                 <Button variant="ghost" size="sm" onclick={() => promotePreset(preset)}>
                   Promote
                 </Button>
@@ -531,11 +521,11 @@
           </div>
           {#if demoteTarget === preset}
             <div class="rounded-md border border-border p-2 space-y-1.5">
-              <p class="text-[11px] text-muted-foreground">Limit this preset to which app?</p>
+              <p class="text-[11px] text-muted-foreground">Limit this preset to which category?</p>
               <div class="flex flex-wrap gap-1.5">
-                {#each demoteApps ?? [] as app (app.id)}
-                  <Button variant="outline" size="sm" onclick={() => demotePreset(app.id)}>
-                    {app.name}
+                {#each categories as cat (cat.id)}
+                  <Button variant="outline" size="sm" onclick={() => demotePreset(cat.id)}>
+                    {cat.label}
                   </Button>
                 {/each}
               </div>

@@ -121,9 +121,9 @@ pub async fn promote_custom_preset(id: String) -> Result<CustomPreset, String> {
 }
 
 #[tauri::command]
-pub async fn demote_custom_preset(id: String, app_id: String) -> Result<CustomPreset, String> {
+pub async fn demote_custom_preset(id: String, category_id: AppCategory) -> Result<CustomPreset, String> {
     tauri::async_runtime::spawn_blocking(move || {
-        CustomPresetStore::from_default_paths()?.demote(&id, &app_id)
+        CustomPresetStore::from_default_paths()?.demote(&id, category_id)
     })
     .await
     .map_err(|err| format!("demote_custom_preset worker panicked: {err}"))?

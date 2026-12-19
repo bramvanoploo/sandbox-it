@@ -730,6 +730,7 @@
             <OverviewTab
               profile={selectedProfile}
               category={selectedCategoryDef}
+              categories={categories}
               {isLinux}
               isRunning={Boolean(selectedSession)}
               customPresets={customPresets}

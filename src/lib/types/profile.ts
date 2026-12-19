@@ -172,13 +172,13 @@ export interface CreateProfileInput {
   customPresetId?: string | null;
 }
 
-export type CustomPresetScope = 'app' | 'global';
+export type CustomPresetScope = 'category' | 'global';
 
 export interface CustomPreset {
   id: string;
   name: string;
   scope: CustomPresetScope;
-  appId?: string | null;
+  categoryId?: AppCategory | null;
   config: SandboxRuntimeConfig;
 }
 
@@ -187,6 +187,6 @@ export interface SaveCustomPresetInput {
   id?: string | null;
   name: string;
   scope: CustomPresetScope;
-  appId?: string | null;
+  categoryId?: AppCategory | null;
   config: SandboxRuntimeConfig;
 }
