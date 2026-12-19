@@ -63,12 +63,14 @@ fn is_loopback_host(host: &str) -> bool {
     matches!(host, "localhost" | "127.0.0.1" | "::1")
 }
 
-/// Allow rules for one inference entry; loopback covers both hostname forms.
+/// Allow rules for one inference entry; loopback covers all three forms.
+/// The runtime parser requires brackets for IPv6 + port (`[::1]:P`).
 pub fn inference_rules(entry: &InferenceServerEntry) -> Vec<String> {
     if is_loopback_host(&entry.host) {
         vec![
             format!("localhost:{}", entry.port),
             format!("127.0.0.1:{}", entry.port),
+            format!("[::1]:{}", entry.port),
         ]
     } else {
         vec![format!("{}:{}", entry.host, entry.port)]
@@ -76,12 +78,13 @@ pub fn inference_rules(entry: &InferenceServerEntry) -> Vec<String> {
 }
 
 /// Drops allowed rules pointing at loopback hosts (any port).
-/// shortcut: bracketed `[::1]:P` rules aren't matched — the UI can't emit that form;
-/// upgrade if bracketed IPv6 entries become enterable.
 pub fn strip_loopback_rules(network: &mut NetworkConfig) {
-    network
-        .allowed_domains
-        .retain(|rule| !rule.starts_with("localhost:") && !rule.starts_with("127.0.0.1:") && !rule.starts_with("::1"));
+    network.allowed_domains.retain(|rule| {
+        !rule.starts_with("localhost:")
+            && !rule.starts_with("127.0.0.1:")
+            && !rule.starts_with("[::1]:")
+            && !rule.starts_with("::1")
+    });
 }
 
 fn base_filesystem(primary_folders: &[&str], include_primary: bool) -> FilesystemConfig {

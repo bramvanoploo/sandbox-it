@@ -162,4 +162,22 @@ describe('app settings', () => {
 
     expect(settingsStore.appSettings).toEqual(DEFAULT_APP_SETTINGS);
   });
+
+  it('reverts only the failed key when a concurrent call persists another', async () => {
+    let firstCall = true;
+    invokeImpl = async () => {
+      if (firstCall) {
+        firstCall = false;
+        throw new Error('invoke failed');
+      }
+      return undefined;
+    };
+
+    const failed = settingsStore.setAppSetting('start_hidden', true);
+    const persisted = settingsStore.setAppSetting('scale', 1.25);
+    await Promise.all([failed, persisted]);
+
+    expect(settingsStore.appSettings.start_hidden).toBe(false);
+    expect(settingsStore.appSettings.scale).toBe(1.25);
+  });
 });

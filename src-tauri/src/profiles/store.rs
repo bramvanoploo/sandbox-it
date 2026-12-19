@@ -922,6 +922,63 @@ mod tests {
     }
 
     #[test]
+    fn test_ipv6_inference_rules_pass_live_srt_sidecar_schema() {
+        let triple = env!("TAURI_ENV_TARGET_TRIPLE");
+        let manifest_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+        let sidecar = manifest_dir.join("binaries").join(format!("srt-sidecar-{triple}"));
+        let is_real_binary = fs::metadata(&sidecar).map(|m| m.len() > 1024).unwrap_or(false);
+        assert!(
+            is_real_binary,
+            "compiled srt-sidecar expected at {} (run ./scripts/build-sidecar.sh)",
+            sidecar.display()
+        );
+
+        let tmp = TempStoreDir::new("sidecar-ipv6");
+        let store = tmp.store();
+
+        let mut input = make_input("Opencode");
+        input.category = AppCategory::AiAgent;
+        input.preset_id = "project-only".to_string();
+        input.inference_servers = Some(vec![inference_entry("ollama", "::1", 11434)]);
+
+        let profile = store.create_from_preset(input, None).expect("create");
+        let runtime_path = store.runtime_dir.join(format!("{}.sandbox.json", profile.id));
+        let output = std::process::Command::new(&sidecar)
+            .arg("--check-env")
+            .arg("--settings")
+            .arg(&runtime_path)
+            .output()
+            .expect("srt-sidecar should execute");
+        assert!(
+            output.status.success(),
+            "srt-sidecar rejected IPv6 inference rules: {}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+    }
+
+    #[test]
+    fn test_concurrent_atomic_writes_leave_valid_file_and_no_temp_leftovers() {
+        let tmp = TempStoreDir::new("atomic-concurrent");
+        let path = tmp.root.join("profile.json");
+        let threads: Vec<std::thread::JoinHandle<()>> = (0..8)
+            .map(|i| {
+                let path = path.clone();
+                std::thread::spawn(move || {
+                    atomic_write_json(&path, &serde_json::json!({ "writer": i })).expect("write");
+                })
+            })
+            .collect();
+        for t in threads {
+            t.join().expect("thread panicked");
+        }
+        let loaded: serde_json::Value =
+            serde_json::from_str(&fs::read_to_string(&path).expect("final file")).expect("valid json");
+        assert!(loaded.get("writer").is_some());
+        let leftovers = fs::read_dir(&tmp.root).unwrap().count();
+        assert_eq!(leftovers, 1, "only the final file should remain, got {leftovers}");
+    }
+
+    #[test]
     fn test_inference_servers_round_trip_through_save() {
         let tmp = TempStoreDir::new("inference-marker");
         let store = tmp.store();
@@ -994,7 +1051,7 @@ mod tests {
 
         let profile = store.create_from_preset(input, None).expect("create");
         let domains = &profile.sandbox.network.allowed_domains;
-        for rule in ["localhost:11434", "127.0.0.1:11434", "192.168.1.50:8000"] {
+        for rule in ["localhost:11434", "127.0.0.1:11434", "[::1]:11434", "192.168.1.50:8000"] {
             assert!(domains.iter().any(|d| d == rule), "missing rule {rule}");
         }
         for cloud in [
@@ -1035,6 +1092,7 @@ mod tests {
             "localhost:1234 must appear exactly once"
         );
         assert!(domains.iter().any(|d| d == "127.0.0.1:1234"));
+        assert!(domains.iter().any(|d| d == "[::1]:1234"));
     }
 
     #[test]
@@ -1095,7 +1153,7 @@ mod tests {
             )
             .expect("apply_preset");
         let domains = &reset.sandbox.network.allowed_domains;
-        for rule in ["localhost:11434", "127.0.0.1:11434", "192.168.1.50:8000"] {
+        for rule in ["localhost:11434", "127.0.0.1:11434", "[::1]:11434", "192.168.1.50:8000"] {
             assert!(domains.iter().any(|d| d == rule), "missing rule {rule}, got {domains:?}");
         }
         assert_eq!(reset.inference_servers, created.inference_servers);

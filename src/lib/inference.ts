@@ -43,7 +43,7 @@ const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '::1']);
 
 export function inferenceRules(entry: InferenceServerEntry): string[] {
   return LOOPBACK_HOSTS.has(entry.host)
-    ? [`localhost:${entry.port}`, `127.0.0.1:${entry.port}`, `::1:${entry.port}`]
+    ? [`localhost:${entry.port}`, `127.0.0.1:${entry.port}`, `[::1]:${entry.port}`]
     : [`${entry.host}:${entry.port}`];
 }
 
@@ -56,8 +56,13 @@ export function addInferenceRules(domains: string[], entry: InferenceServerEntry
 }
 
 function isLoopbackRule(rule: string): boolean {
-  // shortcut: bracketed `[::1]:P` rules aren't matched — the UI can't emit that form.
-  return rule.startsWith('localhost:') || rule.startsWith('127.0.0.1:') || rule.startsWith('::1');
+  // Runtime parser requires brackets for IPv6 + port; bare `::1` (no port) also valid.
+  return (
+    rule.startsWith('localhost:') ||
+    rule.startsWith('127.0.0.1:') ||
+    rule.startsWith('[::1]:') ||
+    rule.startsWith('::1')
+  );
 }
 
 /** Per-entry replacement: drop rules belonging to removed entries, add rules for new ones.
