@@ -44,7 +44,8 @@
 
   let { categories, onCreated, onCancel }: Props = $props();
 
-  let step = $state<1 | 2 | 3>(1);
+  type StepNum = 1 | 2 | 3 | 4;
+  let step = $state<StepNum>(1);
   let mode = $state<'desktop' | 'terminal'>('desktop');
 
   let installedApps = $state<DiscoveredApp[]>([]);
@@ -88,19 +89,29 @@
     selectedCategory ? categories.find((c) => c.id === selectedCategory) ?? null : null,
   );
 
-  // Catalog hit → 2-step flow (Application → Protection); miss → 3-step fallback.
-  const stepItems = $derived(
-    catalogHit && !showCategoryPicker
-      ? ([
-          { num: 1, label: '1. Application' },
-          { num: 2, label: '2. Protection' },
-        ] as const)
-      : ([
-          { num: 1, label: '1. Application' },
-          { num: 2, label: '2. Category' },
-          { num: 3, label: '3. Protection' },
-        ] as const),
-  );
+  // Catalog hit → Application → Protection; miss adds a Category step. ai-agent appends a
+  // trailing Inference step so the Protection step stays uncluttered.
+  const protectionStep = $derived(catalogHit && !showCategoryPicker ? 2 : 3);
+  const stepItems = $derived.by((): { num: StepNum; label: string }[] => {
+    const items: { num: StepNum; label: string }[] =
+      catalogHit && !showCategoryPicker
+        ? [
+            { num: 1, label: '1. Application' },
+            { num: 2, label: '2. Protection' },
+          ]
+        : [
+            { num: 1, label: '1. Application' },
+            { num: 2, label: '2. Category' },
+            { num: 3, label: '3. Protection' },
+          ];
+    if (selectedCategory === 'ai-agent') {
+      items.push({
+        num: (protectionStep + 1) as StepNum,
+        label: `${protectionStep + 1}. Inference`,
+      });
+    }
+    return items;
+  });
 
   const step1Valid = $derived(appName.trim().length > 0 && command.trim().length > 0);
   const step2Valid = $derived(selectedCategory !== null);
@@ -294,9 +305,13 @@
     {#each stepItems as item (item.num)}
       <button
         type="button"
-        disabled={(item.num > 1 && !step1Valid) || (item.num === 3 && !step2Valid)}
+        disabled={(item.num > 1 && !step1Valid) || (item.num > protectionStep && !step2Valid)}
         onclick={() => {
-          if (item.num === 1 || (item.num === 2 && step1Valid) || (item.num === 3 && step1Valid && step2Valid)) {
+          if (
+            item.num === 1 ||
+            (item.num >= 2 && item.num <= protectionStep && step1Valid) ||
+            (item.num > protectionStep && step1Valid && step2Valid)
+          ) {
             step = item.num;
           }
         }}
@@ -597,7 +612,7 @@
         <Button
           onclick={() => {
             showCategoryPicker = false;
-            step = 3;
+            step = protectionStep;
           }}
           disabled={!step2Valid}
         >
@@ -606,7 +621,7 @@
         </Button>
       </div>
     </Card>
-  {:else if activeCategoryDef}
+  {:else if step === protectionStep && activeCategoryDef}
     <Card class="p-4 space-y-4">
       <div>
         <h3 class="text-sm font-semibold">Choose a protection level</h3>
@@ -656,13 +671,6 @@
         </div>
       </div>
 
-      {#if selectedCategory === 'ai-agent'}
-        <InferenceServersCard
-          entries={inferenceEntries}
-          onChange={(next) => (inferenceEntries = next)}
-        />
-      {/if}
-
       <div class="space-y-2">
         {#each activeCategoryDef.presets as preset (preset.id)}
           <button
@@ -702,6 +710,33 @@
           onclick={() => (step = catalogHit && !showCategoryPicker ? 1 : 2)}
           disabled={submitting}
         >
+          <ArrowLeft class="size-3.5" />
+          Back
+        </Button>
+        {#if selectedCategory === 'ai-agent'}
+          <Button onclick={() => (step = protectionStep + 1)}>
+            Next: Inference
+            <ArrowRight class="size-3.5" />
+          </Button>
+        {:else}
+          <Button onclick={createProfile} disabled={submitting}>
+            <ShieldCheck class="size-3.5" />
+            {submitting ? 'Creating…' : 'Create Sandbox Profile'}
+          </Button>
+        {/if}
+      </div>
+    </Card>
+  {:else if selectedCategory === 'ai-agent'}
+    <Card class="p-4 space-y-4">
+      <p class="text-xs text-muted-foreground">
+        Which model servers may this app talk to? Add one or more, or skip to create without any.
+      </p>
+      <InferenceServersCard
+        entries={inferenceEntries}
+        onChange={(next) => (inferenceEntries = next)}
+      />
+      <div class="flex items-center justify-between">
+        <Button variant="outline" size="sm" onclick={() => (step = protectionStep)}>
           <ArrowLeft class="size-3.5" />
           Back
         </Button>

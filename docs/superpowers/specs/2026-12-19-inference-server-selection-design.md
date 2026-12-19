@@ -49,3 +49,13 @@ Ollama 11434 · LM Studio 1234 · llama.cpp / llama-swap 8080 · vLLM 8000 · SG
 
 - Manually editing the same `host:port` in the Network tab and then removing the entry can drop the manual rule (dedup hides it while both exist). Accepted.
 - "Installed" detection is coarse (binary/app presence), best-effort.
+
+## Revision 1 (2026-12-19): dedicated Inference step
+
+The wizard moves `InferenceServersCard` out of the Protection step into its own final step
+(ai-agent only): catalog hit → Application → Protection → Inference; miss → Application →
+Category → Protection → Inference. Protection's primary button becomes "Next: Inference";
+the Inference step holds the card plus Back + "Create Sandbox Profile". Empty entries mean
+skip — same semantics as no entries today. Non-ai-agent flows unchanged. Touches only
+`AddAppWizard.svelte`: step union extended to 4, `protectionStep` derived, stepItems gains a
+trailing Inference item; step-indicator gating generalized to `protectionStep`.
