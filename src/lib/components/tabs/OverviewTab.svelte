@@ -1,11 +1,25 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import { AlertTriangle, Check, Cpu, Folder, Globe } from '@lucide/svelte';
   import Badge from '$lib/components/ui/badge/Badge.svelte';
   import Button from '$lib/components/ui/button/Button.svelte';
   import Card from '$lib/components/ui/card/Card.svelte';
+  import Input from '$lib/components/ui/input/Input.svelte';
+  import Select from '$lib/components/ui/select/Select.svelte';
+  import { customPresetsApi } from '$lib/api/custom-presets';
+  import { discoveryApi } from '$lib/api/discovery';
   import { profilesApi } from '$lib/api/profiles';
   import { sessionsApi } from '$lib/api/sessions';
-  import type { AppProfile, CategoryDefinition, PresetDefinition } from '$lib/types/profile';
+  import { diffSandbox } from '$lib/preset-diff';
+  import type { DiscoveredApp } from '$lib/types/discovery';
+  import type {
+    AppProfile,
+    CategoryDefinition,
+    CustomPreset,
+    PresetDefinition,
+    SaveCustomPresetInput,
+    SandboxRuntimeConfig,
+  } from '$lib/types/profile';
   import { entryPath } from '$lib/utils';
 
   interface Props {
@@ -13,15 +27,65 @@
     category: CategoryDefinition | undefined;
     isLinux: boolean;
     isRunning: boolean;
+    customPresets: CustomPreset[];
+    baseline: SandboxRuntimeConfig;
     onUpdated: (profile: AppProfile) => void;
     onNavigateTab: (tab: 'files' | 'prompts' | 'activity' | 'launch') => void;
+    onCustomPresetsChanged: () => void;
   }
 
-  let { profile, category, isLinux, isRunning, onUpdated, onNavigateTab }: Props = $props();
+  let {
+    profile,
+    category,
+    isLinux,
+    isRunning,
+    customPresets,
+    baseline,
+    onUpdated,
+    onNavigateTab,
+    onCustomPresetsChanged,
+  }: Props = $props();
 
   let pendingPreset = $state<PresetDefinition | null>(null);
   let applying = $state(false);
   let applyError = $state<string | null>(null);
+
+  let saveName = $state('');
+  let saveScope = $state('global');
+  let saving = $state(false);
+  let saveError = $state<string | null>(null);
+  let pendingCustom = $state<CustomPreset | null>(null);
+  let demoteTarget = $state<CustomPreset | null>(null);
+  let demoteApps = $state<DiscoveredApp[] | null>(null);
+  let deleteConfirmId = $state<string | null>(null);
+  let manageError = $state<string | null>(null);
+
+  const changed = $derived(diffSandbox(profile.sandbox, baseline, profile.inferenceServers));
+  const applicablePresets = $derived(
+    customPresets.filter((p) => p.scope === 'global' || p.appId === profile.appId),
+  );
+  const basedOn = $derived(customPresets.find((p) => p.id === profile.customPresetId) ?? null);
+  const scopeOptions = $derived(
+    profile.appId
+      ? [
+          { value: 'app', label: 'This app' },
+          { value: 'global', label: 'Global' },
+        ]
+      : [{ value: 'global', label: 'Global' }],
+  );
+
+  // Switching profiles must not carry over the previous profile's save/demote state.
+  $effect(() => {
+    void profile.id;
+    untrack(() => {
+      saveName = '';
+      saveScope = profile.appId ? 'app' : 'global';
+      saveError = null;
+      pendingCustom = null;
+      demoteTarget = null;
+      deleteConfirmId = null;
+    });
+  });
 
   const networkSummary = $derived.by(() => {
     if (profile.sandbox.network.disabled) {
@@ -83,6 +147,96 @@
     } else {
       void applyPreset(preset);
     }
+  }
+
+  async function saveAsPreset() {
+    const name = saveName.trim();
+    if (!name) {
+      saveError = 'Preset name is required.';
+      return;
+    }
+    saving = true;
+    saveError = null;
+    try {
+      const input: SaveCustomPresetInput = {
+        id: basedOn?.id ?? null,
+        name,
+        scope: saveScope === 'app' ? 'app' : 'global',
+        appId: saveScope === 'app' ? (profile.appId ?? null) : null,
+        config: profile.sandbox,
+      };
+      await customPresetsApi.save(input);
+      onCustomPresetsChanged();
+      saveName = '';
+    } catch (err) {
+      saveError = err instanceof Error ? err.message : String(err);
+    } finally {
+      saving = false;
+    }
+  }
+
+  async function applyCustom(preset: CustomPreset) {
+    applying = true;
+    applyError = null;
+    try {
+      const updated = isRunning
+        ? await sessionsApi.restartWithCustomPreset(profile.id, preset.id)
+        : await profilesApi.applyCustomPreset(profile.id, preset.id);
+      pendingCustom = null;
+      onUpdated(updated);
+    } catch (err) {
+      applyError = err instanceof Error ? err.message : String(err);
+    } finally {
+      applying = false;
+    }
+  }
+
+  function handleCustomClick(preset: CustomPreset) {
+    if (preset.id === profile.customPresetId && !profile.customized) return;
+    if (profile.customized || isRunning) {
+      pendingCustom = preset;
+    } else {
+      void applyCustom(preset);
+    }
+  }
+
+  async function managePreset(op: () => Promise<unknown>) {
+    manageError = null;
+    try {
+      await op();
+      onCustomPresetsChanged();
+    } catch (err) {
+      manageError = err instanceof Error ? err.message : String(err);
+    }
+  }
+
+  function promotePreset(preset: CustomPreset) {
+    void managePreset(() => customPresetsApi.promote(preset.id));
+  }
+
+  async function openDemote(preset: CustomPreset) {
+    manageError = null;
+    if (!demoteApps) {
+      try {
+        demoteApps = await discoveryApi.listInstalledApps();
+      } catch (err) {
+        manageError = err instanceof Error ? err.message : String(err);
+        return;
+      }
+    }
+    demoteTarget = preset;
+  }
+
+  function demotePreset(appId: string) {
+    const target = demoteTarget;
+    if (!target) return;
+    demoteTarget = null;
+    void managePreset(() => customPresetsApi.demote(target.id, appId));
+  }
+
+  function deletePreset(preset: CustomPreset) {
+    deleteConfirmId = null;
+    void managePreset(() => customPresetsApi.remove(preset.id));
   }
 </script>
 
@@ -216,6 +370,176 @@
             </div>
             <p class="text-xs text-muted-foreground">{preset.summary}</p>
           </button>
+        {/each}
+      </div>
+    </Card>
+  {/if}
+
+  <!-- Save Offer -->
+  {#if changed.size > 0}
+    <Card class="p-4 space-y-3">
+      <div>
+        <h3 class="text-sm font-semibold">Save as custom preset</h3>
+        <p class="text-xs text-muted-foreground">
+          These changes differ from {basedOn ? `the ${basedOn.name} preset` : 'the built-in preset'}.
+          Save them as a reusable preset.
+        </p>
+      </div>
+      {#if saveError}
+        <div
+          class="rounded-md border border-destructive/30 bg-destructive/10 p-2.5 text-xs text-destructive"
+        >
+          {saveError}
+        </div>
+      {/if}
+      <div class="flex flex-col sm:flex-row gap-2">
+        <Input bind:value={saveName} placeholder="Preset name" class="flex-1" />
+        <Select bind:value={saveScope} options={scopeOptions} class="w-auto shrink-0" />
+        <Button onclick={saveAsPreset} disabled={saving}>
+          {basedOn ? `Update ${basedOn.name}` : 'Save preset'}
+        </Button>
+      </div>
+    </Card>
+  {/if}
+
+  <!-- Custom Presets -->
+  {#if customPresets.length > 0}
+    <Card class="p-4 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-sm font-semibold">Custom presets</h3>
+          <p class="text-xs text-muted-foreground">Saved sandbox configurations for this app.</p>
+        </div>
+        {#if basedOn}
+          <Badge variant="outline">Based on: {basedOn.name}</Badge>
+        {/if}
+      </div>
+
+      {#if manageError}
+        <div
+          class="rounded-md border border-destructive/30 bg-destructive/10 p-2.5 text-xs text-destructive"
+        >
+          {manageError}
+        </div>
+      {/if}
+
+      {#if pendingCustom}
+        <div
+          class="rounded-md border border-amber-500/40 bg-amber-500/10 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+        >
+          <p class="text-xs">
+            {#if isRunning}
+              Applying <strong>{pendingCustom.name}</strong> will restart {profile.name} with the
+              preset's sandbox boundaries.
+            {:else}
+              Applying <strong>{pendingCustom.name}</strong> will replace your current permissions.
+            {/if}
+          </p>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <Button
+              variant="outline"
+              size="sm"
+              onclick={() => (pendingCustom = null)}
+              disabled={applying}
+            >
+              Keep Current
+            </Button>
+            <Button
+              size="sm"
+              onclick={() => pendingCustom && applyCustom(pendingCustom)}
+              disabled={applying}
+            >
+              {isRunning ? `Restart with ${pendingCustom.name}` : `Apply ${pendingCustom.name}`}
+            </Button>
+          </div>
+        </div>
+      {/if}
+
+      {#if applicablePresets.length > 0}
+        <div class="space-y-2">
+          {#each applicablePresets as preset (preset.id)}
+            {@const isActive = preset.id === profile.customPresetId && !profile.customized}
+            <button
+              type="button"
+              disabled={applying}
+              onclick={() => handleCustomClick(preset)}
+              class="w-full text-left rounded-lg border p-3 transition-colors cursor-pointer disabled:opacity-60 {isActive
+                ? 'border-primary bg-primary/10'
+                : 'border-border bg-background/50 hover:bg-accent/50'}"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-semibold">{preset.name}</span>
+                  {#if isActive}
+                    <Badge variant="default">
+                      <Check class="size-3" />
+                      Active
+                    </Badge>
+                  {/if}
+                </div>
+                <Badge variant="outline" class="capitalize">
+                  {preset.scope === 'global' ? 'Global' : 'App'}
+                </Badge>
+              </div>
+            </button>
+          {/each}
+        </div>
+      {/if}
+
+      <div class="border-t border-border pt-3 space-y-2">
+        <p class="text-xs font-medium text-muted-foreground">Manage presets</p>
+        {#each customPresets as preset (preset.id)}
+          <div
+            class="flex items-center justify-between gap-2 rounded-md border border-border bg-muted/40 px-3 py-2"
+          >
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-xs font-medium truncate">{preset.name}</span>
+              <Badge variant="outline" class="capitalize shrink-0">
+                {preset.scope === 'global' ? 'Global' : 'App'}
+              </Badge>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              {#if preset.scope === 'app'}
+                <Button variant="ghost" size="sm" onclick={() => promotePreset(preset)}>
+                  Promote
+                </Button>
+              {:else}
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onclick={() => openDemote(preset)}
+                  disabled={demoteTarget === preset}
+                >
+                  Demote
+                </Button>
+              {/if}
+              {#if deleteConfirmId === preset.id}
+                <Button variant="destructive" size="sm" onclick={() => deletePreset(preset)}>
+                  Confirm
+                </Button>
+                <Button variant="ghost" size="sm" onclick={() => (deleteConfirmId = null)}>
+                  Cancel
+                </Button>
+              {:else}
+                <Button variant="ghost" size="sm" onclick={() => (deleteConfirmId = preset.id)}>
+                  Delete
+                </Button>
+              {/if}
+            </div>
+          </div>
+          {#if demoteTarget === preset}
+            <div class="rounded-md border border-border p-2 space-y-1.5">
+              <p class="text-[11px] text-muted-foreground">Limit this preset to which app?</p>
+              <div class="flex flex-wrap gap-1.5">
+                {#each demoteApps ?? [] as app (app.id)}
+                  <Button variant="outline" size="sm" onclick={() => demotePreset(app.id)}>
+                    {app.name}
+                  </Button>
+                {/each}
+              </div>
+              <Button variant="ghost" size="sm" onclick={() => (demoteTarget = null)}>Cancel</Button>
+            </div>
+          {/if}
         {/each}
       </div>
     </Card>

@@ -230,6 +230,10 @@
     }
   }
 
+  function refreshCustomPresets() {
+    return customPresetsApi.list().then((presets) => (customPresets = presets));
+  }
+
   async function loadInitialData() {
     loadingProfiles = true;
     loadError = null;
@@ -239,7 +243,7 @@
         profilesApi.listProfiles(),
         sessionsApi.listSessions(),
         sessionsApi.listPendingAsks(),
-        customPresetsApi.list(),
+        refreshCustomPresets(),
       ]);
       categories = cats;
       profiles = list;
@@ -728,8 +732,11 @@
               category={selectedCategoryDef}
               {isLinux}
               isRunning={Boolean(selectedSession)}
+              customPresets={customPresets}
+              baseline={sandboxBaseline ?? selectedProfile.sandbox}
               onUpdated={handleProfileUpdated}
               onNavigateTab={selectTab}
+              onCustomPresetsChanged={refreshCustomPresets}
             />
           {:else if activeTab === 'files'}
             <FilesTab
