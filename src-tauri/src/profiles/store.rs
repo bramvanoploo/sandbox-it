@@ -54,7 +54,7 @@ pub struct ProfileStore {
     pub runtime_dir: PathBuf,
 }
 
-fn atomic_write_json<T: Serialize>(path: &Path, value: &T) -> Result<(), String> {
+pub(crate) fn atomic_write_json<T: Serialize>(path: &Path, value: &T) -> Result<(), String> {
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent)
             .map_err(|err| format!("Failed to create directory {}: {err}", parent.display()))?;
@@ -398,6 +398,7 @@ impl ProfileStore {
             category: input.category,
             preset_id: input.preset_id,
             customized: false,
+            custom_preset_id: None,
             expert_mode: false,
             inference_servers,
             icon: input.icon.filter(|s| !s.trim().is_empty()),

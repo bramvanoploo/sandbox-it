@@ -1,10 +1,12 @@
+pub mod custom_presets;
 pub mod presets;
 pub mod schema;
 pub mod store;
 
 use crate::sidecar::resolve_seccomp_path;
+use custom_presets::{preset_baseline, CustomPreset, CustomPresetStore, SaveCustomPresetInput};
 use presets::CategoryDefinition;
-use schema::{AppCategory, AppProfile};
+use schema::{AppCategory, AppProfile, AppType, SandboxRuntimeConfig};
 use store::{CreateProfileInput, ProfileStore};
 
 #[tauri::command]
@@ -79,4 +81,52 @@ pub async fn delete_profile(id: String) -> Result<(), String> {
     tauri::async_runtime::spawn_blocking(move || ProfileStore::from_default_paths()?.delete(&id))
         .await
         .map_err(|err| format!("delete_profile worker panicked: {err}"))?
+}
+
+#[tauri::command]
+pub async fn list_custom_presets() -> Result<Vec<CustomPreset>, String> {
+    tauri::async_runtime::spawn_blocking(|| CustomPresetStore::from_default_paths()?.list())
+        .await
+        .map_err(|err| format!("list_custom_presets worker panicked: {err}"))?
+}
+
+#[tauri::command]
+pub async fn save_custom_preset(input: SaveCustomPresetInput) -> Result<CustomPreset, String> {
+    tauri::async_runtime::spawn_blocking(move || CustomPresetStore::from_default_paths()?.save(input))
+        .await
+        .map_err(|err| format!("save_custom_preset worker panicked: {err}"))?
+}
+
+#[tauri::command]
+pub async fn promote_custom_preset(id: String) -> Result<CustomPreset, String> {
+    tauri::async_runtime::spawn_blocking(move || CustomPresetStore::from_default_paths()?.promote(&id))
+        .await
+        .map_err(|err| format!("promote_custom_preset worker panicked: {err}"))?
+}
+
+#[tauri::command]
+pub async fn demote_custom_preset(id: String, app_id: String) -> Result<CustomPreset, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        CustomPresetStore::from_default_paths()?.demote(&id, &app_id)
+    })
+    .await
+    .map_err(|err| format!("demote_custom_preset worker panicked: {err}"))?
+}
+
+#[tauri::command]
+pub async fn delete_custom_preset(id: String) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || CustomPresetStore::from_default_paths()?.delete(&id))
+        .await
+        .map_err(|err| format!("delete_custom_preset worker panicked: {err}"))?
+}
+
+/// Baseline sandbox config for a built-in preset (same source as profile creation).
+#[tauri::command]
+pub fn get_preset_baseline(
+    category: AppCategory,
+    preset_id: String,
+    app_type: AppType,
+    working_dir: Option<String>,
+) -> Result<SandboxRuntimeConfig, String> {
+    preset_baseline(category, &preset_id, app_type, working_dir)
 }

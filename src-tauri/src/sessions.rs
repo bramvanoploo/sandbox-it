@@ -1199,6 +1199,7 @@ mod tests {
             category: AppCategory::AiAgent,
             preset_id: "project-only".to_string(),
             customized: false,
+            custom_preset_id: None,
             expert_mode: false,
             inference_servers: None,
             icon: None,
