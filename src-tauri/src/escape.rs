@@ -885,8 +885,12 @@ mod tests {
     #[cfg(target_os = "linux")]
     #[test]
     fn parses_real_proc() {
+        // Bind our own listener so the test does not depend on what the host
+        // happens to run (CI runners have no loopback listeners).
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
         let owned = listeners("/proc");
-        assert!(!owned.is_empty(), "no loopback listeners on this host");
+        assert_eq!(owned.get(&port), Some(&std::process::id()), "own listener missing from map");
         // No pid-existence recheck: a short-lived listener can exit between the
         // fd scan and the assertion — the mapping came from a live fd anyway.
 
