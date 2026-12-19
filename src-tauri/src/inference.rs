@@ -83,6 +83,7 @@ pub fn scan(host: &str, ports: &[u16]) -> Vec<ScanHit> {
 }
 
 const SERVER_BINARIES: &[(&str, &[&str])] = &[
+    ("strata", &["strata"]),
     ("ollama", &["ollama"]),
     ("lmstudio", &["lms"]),
     ("llama.cpp", &["llama-server"]),

@@ -9,6 +9,7 @@ export interface KnownInferenceServer {
 
 /** Default ports researched 2026-12-19; custom hosts/ports are always editable. */
 export const KNOWN_INFERENCE_SERVERS: KnownInferenceServer[] = [
+  { id: 'strata', label: 'Strata', defaultPort: 8080 },
   { id: 'ollama', label: 'Ollama', defaultPort: 11434 },
   { id: 'lmstudio', label: 'LM Studio', defaultPort: 1234 },
   { id: 'llama.cpp', label: 'llama.cpp / llama-swap', defaultPort: 8080 },
@@ -38,11 +39,6 @@ export function addInferenceRules(domains: string[], entry: InferenceServerEntry
     if (!next.includes(rule)) next.push(rule);
   }
   return next;
-}
-
-export function removeInferenceRules(domains: string[], entry: InferenceServerEntry): string[] {
-  const rules = new Set(inferenceRules(entry));
-  return domains.filter((d) => !rules.has(d));
 }
 
 function isLoopbackRule(rule: string): boolean {

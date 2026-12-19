@@ -30,7 +30,7 @@ AI agents/harnesses (OpenCode, Claude Code, …) talk to an inference server. To
 
 ## Server catalog (default ports, researched 2026-12-19)
 
-Ollama 11434 · LM Studio 1234 · llama.cpp / llama-swap 8080 · vLLM 8000 · SGLang 30000 · Jan 1337 · GPT4All 4891 (opt-in server) · Splash 8000 (Apple Silicon only) · TabbyAPI 5000 · KoboldCpp 5001 · LocalAI 8080 · TGI 8080 · MLX 8080 (macOS) · Custom (host+port).
+Strata 8080 · Ollama 11434 · LM Studio 1234 · llama.cpp / llama-swap 8080 · vLLM 8000 · SGLang 30000 · Jan 1337 · GPT4All 4891 (opt-in server) · Splash 8000 (Apple Silicon only) · TabbyAPI 5000 · KoboldCpp 5001 · LocalAI 8080 · TGI 8080 · MLX 8080 (macOS) · Custom (host+port).
 
 ## Changes
 
