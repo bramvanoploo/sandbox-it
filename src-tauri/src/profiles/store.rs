@@ -545,9 +545,26 @@ impl ProfileStore {
         }
         profile.sandbox = preset.config.clone();
         profile.custom_preset_id = Some(preset.id.clone());
-        profile.customized = true;
+        // The applied config IS the new baseline, so nothing differs from it.
+        profile.customized = false;
         profile.prompts.always_allowed_network.clear();
         profile.prompts.always_allowed_filesystem.clear();
+
+        // Keep the marker and its rules in sync (same as apply_preset): the preset
+        // config may carry loopback rules that don't match this profile's picks.
+        if profile.category == AppCategory::AiAgent {
+            if let Some(entries) = profile.inference_servers.clone().filter(|e| !e.is_empty()) {
+                super::presets::strip_loopback_rules(&mut profile.sandbox.network);
+                for entry in entries {
+                    for rule in super::presets::inference_rules(&entry) {
+                        super::presets::push_unique(&mut profile.sandbox.network.allowed_domains, &rule);
+                    }
+                }
+            }
+        } else {
+            profile.inference_servers = None;
+        }
+
         self.save(&mut profile, seccomp_apply_path)
     }
 
@@ -730,9 +747,50 @@ mod tests {
             .expect("apply custom preset");
         assert_eq!(applied.sandbox, preset.config);
         assert_eq!(applied.custom_preset_id.as_deref(), Some(preset.id.as_str()));
-        assert!(applied.customized);
+        // Applied config is the new baseline → nothing differs from it.
+        assert!(!applied.customized);
         assert!(applied.prompts.always_allowed_network.is_empty());
         assert!(applied.prompts.always_allowed_filesystem.is_empty());
+    }
+
+    #[test]
+    fn test_apply_custom_preset_resyncs_inference_rules() {
+        let tmp = TempStoreDir::new("custom-inference");
+        let presets = custom_preset_store(&tmp);
+        // Preset config keeps the preset's loopback trio; the profile picks ollama.
+        let config = build_preset_sandbox(AppCategory::AiAgent, "local-offline", AppType::Tui, None)
+            .expect("preset builds");
+        let preset = presets
+            .save(SaveCustomPresetInput {
+                id: None,
+                name: "Inference Preset".to_string(),
+                scope: PresetScope::Global,
+                app_id: None,
+                config,
+            })
+            .expect("save preset");
+
+        let store = store_with_presets(&tmp);
+        let mut input = make_input("Agent");
+        input.category = AppCategory::AiAgent;
+        input.app_type = AppType::Tui;
+        input.preset_id = "local-offline".to_string();
+        input.inference_servers = Some(vec![InferenceServerEntry {
+            server_id: "ollama".to_string(),
+            host: "localhost".to_string(),
+            port: 11434,
+        }]);
+        let created = store.create_from_preset(input, None).expect("create");
+        assert!(created.sandbox.network.allowed_domains.contains(&"localhost:11434".to_string()));
+
+        let applied = store
+            .apply_custom_preset(&created.id, &preset, None)
+            .expect("apply");
+        // Selected server's rules are re-added; the preset's stale trio rules are gone.
+        assert!(applied.sandbox.network.allowed_domains.contains(&"[::1]:11434".to_string()));
+        assert!(applied.sandbox.network.allowed_domains.contains(&"127.0.0.1:11434".to_string()));
+        assert!(!applied.sandbox.network.allowed_domains.contains(&"localhost:8080".to_string()));
+        assert!(!applied.sandbox.network.allowed_domains.contains(&"127.0.0.1:1234".to_string()));
     }
 
     #[test]

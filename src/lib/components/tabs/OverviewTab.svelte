@@ -141,8 +141,8 @@
   }
 
   function handlePresetClick(preset: PresetDefinition) {
-    if (preset.id === profile.presetId && !profile.customized) return;
-    if (profile.customized || isRunning) {
+    if (preset.id === profile.presetId && !profile.customized && !profile.customPresetId) return;
+    if (profile.customized || profile.customPresetId || isRunning) {
       pendingPreset = preset;
     } else {
       void applyPreset(preset);
@@ -167,6 +167,8 @@
       };
       await customPresetsApi.save(input);
       onCustomPresetsChanged();
+      // In-place save: the preset now equals the profile's sandbox → nothing customized.
+      if (basedOn) onUpdated({ ...profile, customized: false });
       saveName = '';
     } catch (err) {
       saveError = err instanceof Error ? err.message : String(err);
@@ -344,7 +346,7 @@
 
       <div class="space-y-2">
         {#each category.presets as preset (preset.id)}
-          {@const isActive = profile.presetId === preset.id && !profile.customized}
+          {@const isActive = profile.presetId === preset.id && !profile.customized && !profile.customPresetId}
           <button
             type="button"
             disabled={applying}

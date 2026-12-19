@@ -3,7 +3,9 @@ use std::fs;
 use std::path::PathBuf;
 
 use super::presets::build_preset_sandbox;
-use super::schema::{slugify_profile_id, AppCategory, AppType, SandboxRuntimeConfig};
+use super::schema::{
+    slugify_profile_id, validate_profile_id, AppCategory, AppType, SandboxRuntimeConfig,
+};
 use super::store::atomic_write_json;
 use crate::paths::config_dir;
 
@@ -77,6 +79,8 @@ impl CustomPresetStore {
     }
 
     pub fn get(&self, id: &str) -> Result<CustomPreset, String> {
+        // Trust boundary: ids arrive via IPC and must not escape the presets dir.
+        validate_profile_id(id)?;
         let raw = fs::read_to_string(self.path(id))
             .map_err(|_| format!("Custom preset '{id}' not found"))?;
         serde_json::from_str(&raw).map_err(|err| format!("Invalid preset JSON for '{id}': {err}"))
@@ -139,6 +143,7 @@ impl CustomPresetStore {
     }
 
     pub fn delete(&self, id: &str) -> Result<(), String> {
+        validate_profile_id(id)?;
         fs::remove_file(self.path(id))
             .map_err(|err| format!("Failed to delete preset '{id}': {err}"))
     }
@@ -267,6 +272,26 @@ mod tests {
         store.delete(&created.id).expect("delete");
         assert!(store.list().expect("list").is_empty());
         assert!(!store.dir.join(format!("{}.json", created.id)).exists());
+    }
+
+    #[test]
+    fn invalid_ids_cannot_escape_the_presets_dir() {
+        let store = temp_store();
+        let long = "a".repeat(65);
+        let bad_ids = ["../evil", "a/b", "/abs", "Upper", "", "x.y", long.as_str()];
+        for bad in bad_ids {
+            assert!(store.get(bad).is_err(), "get({bad}) must be rejected");
+            assert!(store.delete(bad).is_err(), "delete({bad}) must be rejected");
+            assert!(
+                store
+                    .save(SaveCustomPresetInput {
+                        id: Some(bad.to_string()),
+                        ..input("X", PresetScope::Global, None)
+                    })
+                    .is_err(),
+                "save with id {bad} must be rejected"
+            );
+        }
     }
 
     #[test]

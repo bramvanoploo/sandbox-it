@@ -1,4 +1,4 @@
-import { inferenceRules, isLoopbackRule } from './inference';
+import { inferenceRules, isLoopbackRule, rebuildInferenceDomains } from './inference';
 import type {
   AppProfile,
   CapabilitiesConfig,
@@ -165,9 +165,15 @@ export function resetField(
       case 'net.disabled':
         net.disabled = base.disabled;
         break;
-      case 'net.allowed':
-        net.allowedDomains = [...base.allowedDomains];
+      case 'net.allowed': {
+        // Inference picks rewrite loopback rules; keep them in sync with the reset.
+        const entries = profile.inferenceServers ?? [];
+        net.allowedDomains =
+          entries.length > 0
+            ? rebuildInferenceDomains([...base.allowedDomains], [], entries)
+            : [...base.allowedDomains];
         break;
+      }
       case 'net.denied':
         net.deniedDomains = [...base.deniedDomains];
         break;

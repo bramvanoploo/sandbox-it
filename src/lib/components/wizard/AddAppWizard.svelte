@@ -99,7 +99,8 @@
     customPresets.filter((p) => p.scope === 'global' || p.appId === wizardAppId),
   );
 
-  // Built-in and custom presets are mutually exclusive choices.
+  // Built-in and custom presets are mutually exclusive choices. The built-in id stays
+  // stored alongside a custom pick so the built-in baseline stays resolvable.
   function chooseBuiltInPreset(presetId: string) {
     selectedPresetId = presetId;
     customPresetId = null;
@@ -107,7 +108,6 @@
 
   function chooseCustomPreset(presetId: string) {
     customPresetId = presetId;
-    selectedPresetId = '';
   }
 
   // Catalog hit → Application → Protection; miss adds a Category step. ai-agent appends a
@@ -722,8 +722,8 @@
           <button
             type="button"
             onclick={() => chooseBuiltInPreset(preset.id)}
-            class="w-full text-left rounded-lg border p-3 space-y-1 transition-colors cursor-pointer {selectedPresetId ===
-            preset.id
+            class="w-full text-left rounded-lg border p-3 space-y-1 transition-colors cursor-pointer {!customPresetId &&
+            selectedPresetId === preset.id
               ? 'border-primary bg-primary/10'
               : 'border-border bg-card hover:bg-accent/50'}"
           >

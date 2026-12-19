@@ -100,4 +100,20 @@ describe('diffSandbox', () => {
     expect(profile.sandbox.network.allowedDomains).toEqual(['example.com:443']);
     expect(diffSandbox(profile.sandbox, baseline).size).toBe(0);
   });
+
+  it('resetting net.allowed keeps inference server rules', () => {
+    const ollama = { serverId: 'ollama', host: 'localhost', port: 11434 };
+    const baseline = baseSandbox();
+    baseline.network.allowedDomains = ['localhost:8080', '127.0.0.1:8080', '[::1]:8080'];
+    const current = JSON.parse(JSON.stringify(baseline)) as SandboxRuntimeConfig;
+    current.network.allowedDomains = ['localhost:8080', 'user-added.com:443'];
+    const profile = sampleProfile(current);
+    profile.inferenceServers = [ollama];
+
+    resetField(profile, 'net.allowed', baseline);
+
+    // Baseline loopback trio replaced by the selected server's rules, not dropped.
+    expect(profile.sandbox.network.allowedDomains).toEqual(inferenceRules(ollama));
+    expect(diffSandbox(profile.sandbox, baseline, [ollama]).size).toBe(0);
+  });
 });
