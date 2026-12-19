@@ -2,6 +2,11 @@ use serde::{Deserialize, Serialize};
 use std::fs;
 use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::time::{SystemTime, UNIX_EPOCH};
+
+// Pid alone collides when two threads of one process write the same profile at once.
+static TMP_SEQ: AtomicU64 = AtomicU64::new(0);
 
 use super::presets::build_preset_sandbox;
 use super::schema::{
@@ -55,12 +60,18 @@ fn atomic_write_json<T: Serialize>(path: &Path, value: &T) -> Result<(), String>
             .map_err(|err| format!("Failed to create directory {}: {err}", parent.display()))?;
     }
 
+    let nanos = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_nanos())
+        .unwrap_or(0);
     let tmp_name = format!(
-        "{}.tmp.{}",
+        "{}.tmp.{}.{}.{}",
         path.file_name()
             .and_then(|n| n.to_str())
             .unwrap_or("profile"),
-        std::process::id()
+        std::process::id(),
+        nanos,
+        TMP_SEQ.fetch_add(1, Ordering::Relaxed)
     );
     let tmp_path = path.with_file_name(tmp_name);
 

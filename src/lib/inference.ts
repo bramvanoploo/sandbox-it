@@ -43,7 +43,7 @@ const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '::1']);
 
 export function inferenceRules(entry: InferenceServerEntry): string[] {
   return LOOPBACK_HOSTS.has(entry.host)
-    ? [`localhost:${entry.port}`, `127.0.0.1:${entry.port}`]
+    ? [`localhost:${entry.port}`, `127.0.0.1:${entry.port}`, `::1:${entry.port}`]
     : [`${entry.host}:${entry.port}`];
 }
 

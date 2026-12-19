@@ -7,11 +7,23 @@ const vllmLan: InferenceServerEntry = { serverId: 'vllm', host: '192.168.1.50', 
 
 describe('inferenceRules', () => {
   it('covers both loopback hostname forms', () => {
-    expect(inferenceRules(ollamaLocal)).toEqual(['localhost:11434', '127.0.0.1:11434']);
+    expect(inferenceRules(ollamaLocal)).toEqual([
+      'localhost:11434',
+      '127.0.0.1:11434',
+      '::1:11434',
+    ]);
   });
 
   it('uses host:port for remote hosts', () => {
     expect(inferenceRules(vllmLan)).toEqual(['192.168.1.50:8000']);
+  });
+
+  it('treats ::1 as loopback and covers all three forms', () => {
+    expect(inferenceRules({ serverId: 'x', host: '::1', port: 8080 })).toEqual([
+      'localhost:8080',
+      '127.0.0.1:8080',
+      '::1:8080',
+    ]);
   });
 });
 
@@ -21,6 +33,7 @@ describe('addInferenceRules', () => {
       'localhost:11434',
       'api.openai.com:443',
       '127.0.0.1:11434',
+      '::1:11434',
     ]);
   });
 });
@@ -48,6 +61,7 @@ describe('rebuildInferenceDomains', () => {
       '127.0.0.1:11434',
       'localhost:3000',
       'api.openai.com:443',
+      '::1:11434',
       '192.168.1.50:8000',
     ]);
   });
