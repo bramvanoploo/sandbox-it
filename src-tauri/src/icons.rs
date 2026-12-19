@@ -169,6 +169,19 @@ fn icns_file_in(dir: &Path, name: &str) -> Option<PathBuf> {
 }
 
 #[allow(dead_code)]
+fn icns_path_data_url(path: &Path) -> Option<String> {
+    if path.extension().and_then(|e| e.to_str()) != Some("icns") {
+        return None;
+    }
+    if std::fs::metadata(path).ok()?.len() > MAX_ICON_BYTES {
+        return None;
+    }
+    let bytes = std::fs::read(path).ok()?;
+    let png = extract_largest_png(&bytes)?;
+    Some(format!("data:image/png;base64,{}", base64_encode(&png)))
+}
+
+#[allow(dead_code)]
 fn icns_data_url(name: &str, dirs: &[PathBuf]) -> Option<String> {
     if !is_valid_icon_name(name) {
         return None;
@@ -208,6 +221,10 @@ fn platform_icon_data_url(name: &str) -> Option<String> {
 
 #[cfg(target_os = "macos")]
 fn platform_icon_data_url(name: &str) -> Option<String> {
+    // macOS discovery stores icons as absolute .icns paths, not theme names.
+    if name.contains('/') {
+        return icns_path_data_url(Path::new(name));
+    }
     icns_data_url(name, &macos_icns_dirs(name))
 }
 
@@ -238,8 +255,8 @@ pub async fn get_app_icon(name: String) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::{
-        base64_encode, extract_largest_png, find_icon_file, icns_data_url, icon_data_url,
-        PNG_MAGIC,
+        base64_encode, extract_largest_png, find_icon_file, icns_data_url, icns_path_data_url,
+        icon_data_url, PNG_MAGIC,
     };
     use std::path::PathBuf;
 
@@ -361,6 +378,25 @@ mod tests {
     fn icns_data_url_none_without_icns_file() {
         let dir = tmp_dir("icns-missing");
         assert!(icns_data_url("foo", &[dir]).is_none());
+    }
+
+    #[test]
+    fn icns_path_data_url_reads_embedded_png() {
+        let dir = tmp_dir("icns-path");
+        let path = dir.join("foo.icns");
+        std::fs::write(&path, synthetic_icns(32)).unwrap();
+        let url = icns_path_data_url(&path).expect("data url from icns path");
+        assert!(url.starts_with("data:image/png;base64,"));
+    }
+
+    #[test]
+    fn icns_path_data_url_rejects_non_icns_oversize_and_missing() {
+        let dir = tmp_dir("icns-path-neg");
+        std::fs::write(dir.join("foo.png"), b"png").unwrap();
+        assert!(icns_path_data_url(&dir.join("foo.png")).is_none());
+        std::fs::write(dir.join("huge.icns"), synthetic_icns(3 * 1024 * 1024)).unwrap();
+        assert!(icns_path_data_url(&dir.join("huge.icns")).is_none());
+        assert!(icns_path_data_url(&dir.join("missing.icns")).is_none());
     }
 
     #[test]

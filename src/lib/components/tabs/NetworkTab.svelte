@@ -4,8 +4,10 @@
   import Card from '$lib/components/ui/card/Card.svelte';
   import Input from '$lib/components/ui/input/Input.svelte';
   import Switch from '$lib/components/ui/switch/Switch.svelte';
+  import InferenceServersCard from '$lib/components/InferenceServersCard.svelte';
   import { untrack } from 'svelte';
-  import type { AppProfile } from '$lib/types/profile';
+  import type { AppProfile, InferenceServerEntry } from '$lib/types/profile';
+  import { LOCKED_INFERENCE_APP_IDS, rebuildInferenceDomains } from '$lib/inference';
   import { parsePortList } from '$lib/utils';
   import { cloneProfile, persistProfile } from './profile-edit';
 
@@ -28,6 +30,10 @@
   let saveError = $state<string | null>(null);
 
   type NetworkMode = 'offline' | 'allowlist' | 'open';
+
+  const lockedAgent = $derived(
+    profile.appId != null && LOCKED_INFERENCE_APP_IDS.has(profile.appId),
+  );
 
   const networkMode = $derived<NetworkMode>(
     profile.sandbox.network.disabled
@@ -190,6 +196,18 @@
     );
     await persist(next);
   }
+
+  async function changeInferenceServers(next: InferenceServerEntry[]) {
+    const mutated = cloneProfile(profile);
+    mutated.sandbox.network.allowedDomains = rebuildInferenceDomains(
+      profile.sandbox.network.allowedDomains,
+      profile.inferenceServers ?? [],
+      next,
+    );
+    if (next.length) mutated.inferenceServers = next;
+    else delete mutated.inferenceServers;
+    await persist(mutated);
+  }
 </script>
 
 <div class="space-y-4">
@@ -199,6 +217,21 @@
     >
       {saveError}
     </div>
+  {/if}
+
+  {#if profile.category === 'ai-agent' && !lockedAgent}
+    <Card class="p-4 space-y-3">
+      <div>
+        <h3 class="text-sm font-semibold">Inference servers</h3>
+        <p class="text-xs text-muted-foreground">
+          Local model servers this agent may reach. Rules are written to Allowed Websites below.
+        </p>
+      </div>
+      <InferenceServersCard
+        entries={profile.inferenceServers ?? []}
+        onChange={(next) => void changeInferenceServers(next)}
+      />
+    </Card>
   {/if}
 
   <Card class="p-4 space-y-3">

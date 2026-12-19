@@ -1200,6 +1200,7 @@ mod tests {
             preset_id: "project-only".to_string(),
             customized: false,
             expert_mode: false,
+            inference_servers: None,
             icon: None,
             app_id: None,
             target: AppTarget {

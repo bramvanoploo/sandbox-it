@@ -255,6 +255,7 @@ mod tests {
                     extra_allow_write: vec![],
                     extra_allowed_domains: vec![],
                     extra_capabilities: None,
+                    inference_servers: None,
                 },
                 None,
             )

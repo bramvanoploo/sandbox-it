@@ -24,7 +24,8 @@ class SettingsStore {
     try {
       await invoke('set_app_settings', { settings: this.appSettings });
     } catch (err) {
-      this.appSettings = previous;
+      // Revert only this key: a concurrent call may have persisted a different one.
+      this.appSettings = { ...this.appSettings, [key]: previous[key] };
       console.warn('Failed to save app settings', err);
     }
   }

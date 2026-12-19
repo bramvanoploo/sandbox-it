@@ -52,10 +52,12 @@ Stored at `~/.config/sandbox-it/profiles/<id>.json`; the resolved runtime config
 
 `network.allowedDomains` entries accept `domain`, `*.domain`, bare `host:port`, IPv4 and IPv6 (`::1`, `[::1]`) forms, plus `allowedPorts`/`deniedPorts`. "Open internet" is expressed as `network.disabled = true`, never a `*` wildcard. `credentials` (secret hiding via per-file/env-var `deny` or `mask` modes, plus plaintext injection) is editable in the Credentials tab.
 
+Inference servers (`inferenceServers`, UI-only, `ai-agent` category) are managed by the Inference Servers card in the wizard's Inference step and the Network tab. Each `{serverId, host, port}` entry writes its allow rules into `network.allowedDomains` — loopback hosts get `localhost:port`, `127.0.0.1:port`, and `[::1]:port`; those rules are the enforcement truth. An explicit selection replaces the `local-offline` preset's loopback entries.
+
 Filesystem lists (`denyRead`, `allowRead`, `allowWrite`, `denyWrite`) accept plain strings or `{ "path": …, "literal": true }` entries (no glob expansion, no symlink resolution), editable in the Files & folders tab. Expert mode (`expertMode`, default `false`, UI-only) additionally exposes `filesystem.disabled`, `filesystem.allowGitConfig`, `network.allowLocalBinding`, `network.allowUnauthenticatedHttpProxy`, `network.allowAllUnixSockets`/`allowUnixSockets`, and `filesystem.allowDevices`; toggling it never marks the profile `customized`. The app shows eight tabs: **Overview**, **Files & folders**, **Network**, **Hardware & devices**, **Credentials**, **Prompts**, **Activity**, **Launch**.
 
 ## Categories & presets
 
-Nine categories — `ai-agent`, `web-browser`, `audio-production`, `video-creative`, `productivity-chat`, `system-utility`, `desktop-utility`, `cli-tool`, `background-service` — each with presets (21 total) defined in `src-tauri/src/profiles/presets.rs`. Presets come in `strict` / `balanced` / `open` protection levels and each category has a folder prompt label (e.g. "Downloads folder" for browsers). Every resolved preset passes the runtime's strict Zod validation before it is saved.
+Nine categories — `ai-agent`, `web-browser`, `audio-production`, `video-creative`, `productivity-chat`, `system-utility`, `desktop-utility`, `cli-tool`, `background-service` — each with presets (23 total) defined in `src-tauri/src/profiles/presets.rs`. Presets come in `strict` / `balanced` / `open` protection levels and each category has a folder prompt label (e.g. "Downloads folder" for browsers). Every resolved preset passes the runtime's strict Zod validation before it is saved.
 
 Catalog entries inherit from these categories and override only their deltas (see [docs/catalog.md](catalog.md)).

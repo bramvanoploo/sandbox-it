@@ -153,6 +153,32 @@ describe('suggestCategoryForApp', () => {
     ).toBe('desktop-utility');
   });
 
+  it('detects macOS system apps that lack category metadata', () => {
+    expect(
+      suggestCategoryForApp(
+        mkApp({ name: 'Activity Monitor', command: '/System/Applications/Utilities/Activity Monitor.app/Contents/MacOS/Activity Monitor' }),
+      ),
+    ).toBe('system-utility');
+
+    expect(
+      suggestCategoryForApp(
+        mkApp({ name: 'Calendar', command: '/System/Applications/Calendar.app/Contents/MacOS/Calendar' }),
+      ),
+    ).toBe('productivity-chat');
+
+    expect(
+      suggestCategoryForApp(
+        mkApp({ name: 'TextEdit', command: '/System/Applications/TextEdit.app/Contents/MacOS/TextEdit' }),
+      ),
+    ).toBe('desktop-utility');
+
+    expect(
+      suggestCategoryForApp(
+        mkApp({ name: 'Music', command: '/System/Applications/Music.app/Contents/MacOS/Music' }),
+      ),
+    ).toBe('audio-production');
+  });
+
   it('returns null instead of guessing wrong when metadata is ambiguous', () => {
     expect(
       suggestCategoryForApp(

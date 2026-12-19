@@ -1,0 +1,11 @@
+id = "kilocode"
+name = "Kilo Code"
+category = "ai-agent"
+app_type = "tui"
+tier = "curated"
+
+[match]
+binaries = ["kilo"]
+
+[defaults]
+working_dir = "~/Projects"

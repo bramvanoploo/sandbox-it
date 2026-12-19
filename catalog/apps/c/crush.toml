@@ -1,0 +1,11 @@
+id = "crush"
+name = "Crush"
+category = "ai-agent"
+app_type = "tui"
+tier = "curated"
+
+[match]
+binaries = ["crush"]
+
+[defaults]
+working_dir = "~/Projects"

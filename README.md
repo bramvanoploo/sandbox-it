@@ -1,8 +1,10 @@
 # Sandbox-It
 
+> **Early development — experimental.** Sandbox-It is pre-1.0: expect rough edges, breaking changes, and gaps. Sandbox enforcement is best-effort today, not a hardened security boundary — use with care.
+
 Least-privilege sandboxing for every app you run — GUI, TUI, or CLI — on Linux and macOS. You choose the folders, hardware, and websites each app may use; everything else is blocked, while the app itself behaves exactly as it normally would.
 
-![Sandbox-It main window](docs/assets/screenshot.png)
+![Sandbox-It main window](docs/assets/main-window.png)
 
 ## Why
 
@@ -32,7 +34,10 @@ Sandbox-It gives each app a minimal, explicit policy — the files it may write,
 - **App catalog with recognition** — ~21,500 known Linux/macOS apps map straight to a category and preset; unknown commands fall back to a heuristic wizard.
 - **Native launchers** — install a `.desktop` entry (Linux/WSL2) or wrapper `.app` (macOS) that runs the app sandboxed, straight from your app menu.
 - **Live sessions** — launch from the GUI, watch blocked activity in real time, allow or deny individual domains/paths on the fly, and answer permission prompts from sandboxed apps.
+- **Inference-server selection** — for ai-agent profiles, probe known local/remote servers (Ollama, LM Studio, llama.cpp, vLLM, Strata, …), allow only the chosen endpoints, and hint when a server is installed but not running.
 - **System tray, autostart & diagnostics** — sessions at a glance, optional login start, plus an environment check that reports missing sandbox dependencies and WSL/unsandboxed-kernel issues.
+
+![Add-app wizard, inference step](docs/assets/wizard-inference.png)
 
 ## Platforms
 

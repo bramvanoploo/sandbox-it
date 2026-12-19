@@ -194,6 +194,14 @@ pub struct SandboxRuntimeConfig {
     pub seccomp: Option<SeccompConfig>,
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct InferenceServerEntry {
+    pub server_id: String,
+    pub host: String,
+    pub port: u16,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct AppProfile {
@@ -213,6 +221,10 @@ pub struct AppProfile {
     /// App identity (catalog id or discovered app id) for one-profile-per-app enforcement.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub app_id: Option<String>,
+    /// UI-only marker for the inference server picker; enforcement rules live
+    /// in `network.allowedDomains`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub inference_servers: Option<Vec<InferenceServerEntry>>,
     pub target: AppTarget,
     #[serde(default)]
     pub launcher: LauncherState,
@@ -320,6 +332,7 @@ mod tests {
             preset_id: "project-only".to_string(),
             customized: false,
             expert_mode: false,
+            inference_servers: None,
             icon: None,
             app_id: None,
             target: AppTarget {

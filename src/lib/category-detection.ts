@@ -2,13 +2,13 @@ import type { DiscoveredApp } from '$lib/types/discovery';
 import type { AppCategory } from '$lib/types/profile';
 
 const BROWSER_RE = /\b(firefox|chromium|chrome|brave|vivaldi|zen|librewolf|epiphany|safari)\b/i;
-const SYSTEM_RE = /\b(disks|gnome-disks|gparted|baobab|system monitor|btop|htop|blueman|pavucontrol|nautilus|dolphin|thunar)\b/i;
+const SYSTEM_RE = /\b(disks|gnome-disks|gparted|baobab|system monitor|activity monitor|disk utility|system settings|keychain access|btop|htop|blueman|pavucontrol|nautilus|dolphin|thunar)\b/i;
 const VIDEO_RE = /\b(obs|kdenlive|blender|shotcut|gimp|inkscape|davinci|handbrake)\b/i;
-const AUDIO_RE = /\b(audacity|ardour|reaper|bitwig|lmms|qjackctl|carla)\b/i;
+const AUDIO_RE = /\b(audacity|ardour|reaper|bitwig|lmms|qjackctl|carla|music)\b/i;
 const AI_AGENT_RE =
   /\b(antigravity|agentic|omarchy-agent|claude|opencode|codex|aider|goose|cursor|windsurf|cline|kiro)\b/i;
-const PRODUCTIVITY_RE = /\b(obsidian|libreoffice|slack|discord|signal|telegram|thunderbird|element|notion)\b/i;
-const DESKTOP_UTILITY_RE = /\b(calculator|gnome-calculator|evince|okular|loupe|eog|file-roller|ark)\b/i;
+const PRODUCTIVITY_RE = /\b(obsidian|libreoffice|slack|discord|signal|telegram|thunderbird|element|notion|mail|calendar|notes|reminders|contacts|facetime)\b/i;
+const DESKTOP_UTILITY_RE = /\b(calculator|gnome-calculator|evince|okular|loupe|eog|file-roller|ark|textedit|font book|preview|dictionary)\b/i;
 
 function commandBasename(cmd: string): string {
   const clean = cmd.trim().replace(/\/+$/, '');
