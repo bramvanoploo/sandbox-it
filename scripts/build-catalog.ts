@@ -166,7 +166,7 @@ const BASELINE_DENY_WRITE = ['.env'];
 
 const PRESET_IDS: Record<Category, string[]> = {
   'ai-agent': ['project-only', 'local-offline', 'full-dev'],
-  'web-browser': ['safe-browsing', 'meetings-ready'],
+  'web-browser': ['safe-browsing', 'meetings-ready', 'offline-browsing', 'mic-only-browsing'],
   'audio-production': ['offline-studio', 'connected-studio'],
   'video-creative': ['offline-studio', 'streaming-cloud'],
   'productivity-chat': ['documents-offline', 'connected-app', 'calls-ready'],
@@ -271,6 +271,18 @@ function buildPresetConfig(
         network: openNetwork(),
         filesystem: baseFilesystem(folders, true),
       };
+    case 'web-browser/offline-browsing':
+      return {
+        capabilities: { display: true, gpu: true, audioPlayback: true, desktopPortals: true, clipboard: true },
+        network: offlineNetwork(),
+        filesystem: baseFilesystem(folders, true),
+      };
+    case 'web-browser/mic-only-browsing':
+      return {
+        capabilities: { display: true, gpu: true, audioPlayback: true, audioCapture: true, desktopPortals: true, clipboard: true },
+        network: openNetwork(),
+        filesystem: baseFilesystem(folders, true),
+      };
     case 'audio-production/offline-studio':
       return {
         capabilities: { display: true, gpu: true, audioPlayback: true, audioCapture: true, desktopPortals: true },
@@ -366,10 +378,15 @@ function buildPresetConfig(
     case 'cli-tool/connected-tool':
       return { capabilities: { pty: true }, network: openNetwork(), filesystem: baseFilesystem(folders, true) };
     case 'background-service/localhost-only':
-    case 'background-service/api-connected':
       return {
         capabilities: {},
         network: allowlistNetwork(['localhost', '127.0.0.1'], true),
+        filesystem: baseFilesystem(folders, true),
+      };
+    case 'background-service/api-connected':
+      return {
+        capabilities: {},
+        network: openNetwork(),
         filesystem: baseFilesystem(folders, true),
       };
     default:
