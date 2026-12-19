@@ -61,3 +61,27 @@ Filesystem lists (`denyRead`, `allowRead`, `allowWrite`, `denyWrite`) accept pla
 Nine categories — `ai-agent`, `web-browser`, `audio-production`, `video-creative`, `productivity-chat`, `system-utility`, `desktop-utility`, `cli-tool`, `background-service` — each with presets (23 total) defined in `src-tauri/src/profiles/presets.rs`. Presets come in `strict` / `balanced` / `open` protection levels and each category has a folder prompt label (e.g. "Downloads folder" for browsers). Every resolved preset passes the runtime's strict Zod validation before it is saved.
 
 Catalog entries inherit from these categories and override only their deltas (see [docs/catalog.md](catalog.md)).
+
+## Custom presets
+
+Users can save a tuned sandbox config as a named, reusable preset. One JSON per preset in `~/.config/sandbox-it/presets/<id>.json` (store: `src-tauri/src/profiles/custom_presets.rs`):
+
+```jsonc
+{
+  "id": "my-tuning",        // slugified name, collision-suffixed like profile ids
+  "name": "My tuning",      // globally unique, enforced in Rust
+  "scope": "app",           // "app" | "global"
+  "appId": "google-chrome", // required for "app", forbidden for "global"
+  "config": { … }           // SandboxRuntimeConfig, stored verbatim
+}
+```
+
+Scope rules: an `app`-scoped preset is only offered/applied to profiles whose `appId` matches; a `global` preset applies to any app. Profiles gain `customPresetId` when based on one — the config it stores becomes the baseline for the Files/Network/Hardware/Credentials "Modified" indication and per-field reset (a dangling id falls back to the built-in preset baseline).
+
+Flows:
+
+- **Save** (Overview tab, diff-based): offered when the profile's sandbox differs from its baseline; name + scope choice. If the profile is already based on a custom preset, saving updates that preset in place (`id` in the save input).
+- **Apply**: wizard Protection step gets a "Custom presets" section (global + matching app-scoped; mutually exclusive with built-in presets); the Overview tab gets a custom presets card with apply (running sessions restart) and management rows — promote (app→global), demote (global→app, pick the app), delete.
+- **Inference servers** never count as modifications: the diff normalizes loopback rules derived from the profile's inference picks.
+
+Commands: `list_custom_presets`, `save_custom_preset`, `promote_custom_preset`, `demote_custom_preset`, `delete_custom_preset`, `apply_custom_preset_to_profile`, `restart_with_custom_preset`, `get_preset_baseline` (built-in baseline for the same indication).
