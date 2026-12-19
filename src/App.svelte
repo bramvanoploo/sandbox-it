@@ -35,10 +35,17 @@
   import ActivityTab from '$lib/components/tabs/ActivityTab.svelte';
   import LaunchTab from '$lib/components/tabs/LaunchTab.svelte';
   import { profilesApi } from '$lib/api/profiles';
+  import { customPresetsApi } from '$lib/api/custom-presets';
   import { sessionsApi } from '$lib/api/sessions';
+  import { baselineFor } from '$lib/preset-diff';
   import { themeStore } from '$lib/theme.svelte';
   import { settingsStore } from '$lib/settings.svelte';
-  import type { AppProfile, CategoryDefinition } from '$lib/types/profile';
+  import type {
+    AppProfile,
+    CategoryDefinition,
+    CustomPreset,
+    SandboxRuntimeConfig,
+  } from '$lib/types/profile';
   import type { CheckEnvResult } from '$lib/types/sandbox';
   import type { ActivityEntry, AskDecision, PendingAsk, SessionSummary } from '$lib/types/session';
 
@@ -108,6 +115,8 @@
   let launching = $state(false);
 
   let selectedId = $state<string | null>(null);
+  let customPresets = $state<CustomPreset[]>([]);
+  let builtinBaseline = $state<SandboxRuntimeConfig | null>(null);
   let mainView = $state<MainView>('app');
   let activeTab = $state<AppTab>('overview');
   let sidebarSearch = $state('');
@@ -131,6 +140,26 @@
   const selectedProfile = $derived(
     profiles.find((p) => p.id === selectedId) ?? null,
   );
+
+  /** Sandbox config the selected profile is based on: custom preset config when set, else the
+   * built-in preset baseline (its own sandbox until the baseline command resolves). */
+  const sandboxBaseline = $derived(
+    selectedProfile
+      ? baselineFor(selectedProfile, customPresets, builtinBaseline ?? selectedProfile.sandbox)
+      : null,
+  );
+
+  $effect(() => {
+    const profile = selectedProfile;
+    if (!profile) return;
+    const id = profile.id;
+    profilesApi
+      .presetBaseline(profile.category, profile.presetId, profile.appType, profile.target.workingDir)
+      .then((cfg) => {
+        if (selectedId === id) builtinBaseline = cfg;
+      })
+      .catch(() => {});
+  });
 
   const selectedSession = $derived(
     selectedProfile ? sessions.find((s) => s.profileId === selectedProfile.id) ?? null : null,
@@ -201,20 +230,26 @@
     }
   }
 
+  function refreshCustomPresets() {
+    return customPresetsApi.list().then((presets) => (customPresets = presets));
+  }
+
   async function loadInitialData() {
     loadingProfiles = true;
     loadError = null;
     try {
-      const [cats, list, liveSessions, liveAsks] = await Promise.all([
+      const [cats, list, liveSessions, liveAsks, presets] = await Promise.all([
         profilesApi.listCategories(),
         profilesApi.listProfiles(),
         sessionsApi.listSessions(),
         sessionsApi.listPendingAsks(),
+        refreshCustomPresets(),
       ]);
       categories = cats;
       profiles = list;
       sessions = liveSessions;
       pendingAsks = liveAsks;
+      customPresets = presets;
       if (list.length > 0 && !selectedId) {
         selectedId = list[0].id;
         void refreshActivityFor(list[0].id);
@@ -695,31 +730,42 @@
             <OverviewTab
               profile={selectedProfile}
               category={selectedCategoryDef}
+              categories={categories}
               {isLinux}
               isRunning={Boolean(selectedSession)}
+              customPresets={customPresets}
+              baseline={sandboxBaseline ?? selectedProfile.sandbox}
               onUpdated={handleProfileUpdated}
               onNavigateTab={selectTab}
+              onCustomPresetsChanged={refreshCustomPresets}
             />
           {:else if activeTab === 'files'}
             <FilesTab
               profile={selectedProfile}
               expertMode={selectedProfile.expertMode ?? false}
+              baseline={sandboxBaseline ?? selectedProfile.sandbox}
               onUpdated={handleProfileUpdated}
             />
           {:else if activeTab === 'network'}
             <NetworkTab
               profile={selectedProfile}
               expertMode={selectedProfile.expertMode ?? false}
+              baseline={sandboxBaseline ?? selectedProfile.sandbox}
               onUpdated={handleProfileUpdated}
             />
           {:else if activeTab === 'hardware'}
             <HardwareTab
               profile={selectedProfile}
               expertMode={selectedProfile.expertMode ?? false}
+              baseline={sandboxBaseline ?? selectedProfile.sandbox}
               onUpdated={handleProfileUpdated}
             />
           {:else if activeTab === 'credentials'}
-            <CredentialsTab profile={selectedProfile} onUpdated={handleProfileUpdated} />
+            <CredentialsTab
+              profile={selectedProfile}
+              baseline={sandboxBaseline ?? selectedProfile.sandbox}
+              onUpdated={handleProfileUpdated}
+            />
           {:else if activeTab === 'prompts'}
             <PromptsTab
               profile={selectedProfile}

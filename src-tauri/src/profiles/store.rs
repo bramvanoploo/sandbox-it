@@ -8,6 +8,7 @@ use std::time::{SystemTime, UNIX_EPOCH};
 // Pid alone collides when two threads of one process write the same profile at once.
 static TMP_SEQ: AtomicU64 = AtomicU64::new(0);
 
+use super::custom_presets::{CustomPreset, CustomPresetStore, PresetScope};
 use super::presets::build_preset_sandbox;
 use super::schema::{
     entry_path, slugify_profile_id, sync_profile_invariants, validate_profile_id, AppCategory,
@@ -46,15 +47,19 @@ pub struct CreateProfileInput {
     /// Inference server selection (ai-agent); rules are merged into allowedDomains.
     #[serde(default)]
     pub inference_servers: Option<Vec<InferenceServerEntry>>,
+    /// Custom preset to base the sandbox config on (skips build_preset_sandbox + deltas).
+    #[serde(default)]
+    pub custom_preset_id: Option<String>,
 }
 
 #[derive(Debug, Clone)]
 pub struct ProfileStore {
     pub profiles_dir: PathBuf,
     pub runtime_dir: PathBuf,
+    pub custom_presets: Option<CustomPresetStore>,
 }
 
-fn atomic_write_json<T: Serialize>(path: &Path, value: &T) -> Result<(), String> {
+pub(crate) fn atomic_write_json<T: Serialize>(path: &Path, value: &T) -> Result<(), String> {
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent)
             .map_err(|err| format!("Failed to create directory {}: {err}", parent.display()))?;
@@ -107,6 +112,13 @@ fn command_basename(cmd: &str) -> String {
     trimmed.rsplit('/').next().unwrap_or(trimmed).to_lowercase()
 }
 
+fn preset_applies_to(preset: &CustomPreset, category: AppCategory) -> bool {
+    match preset.scope {
+        PresetScope::Global => true,
+        PresetScope::Category => preset.category_id == Some(category),
+    }
+}
+
 pub fn ensure_runtime_app_data_allow_write(
     profile_id: &str,
     runtime_cfg: &mut super::schema::SandboxRuntimeConfig,
@@ -139,14 +151,16 @@ impl ProfileStore {
         Self {
             profiles_dir,
             runtime_dir,
+            custom_presets: None,
         }
     }
 
     pub fn from_default_paths() -> Result<Self, String> {
-        Ok(Self::new(
-            crate::paths::profiles_dir()?,
-            crate::paths::runtime_configs_dir()?,
-        ))
+        Ok(Self {
+            profiles_dir: crate::paths::profiles_dir()?,
+            runtime_dir: crate::paths::runtime_configs_dir()?,
+            custom_presets: Some(CustomPresetStore::from_default_paths()?),
+        })
     }
 
     fn profile_path(&self, id: &str) -> Result<PathBuf, String> {
@@ -336,46 +350,75 @@ impl ProfileStore {
             .map(|w| w.trim().to_string())
             .filter(|w| !w.is_empty());
 
-        let mut sandbox = build_preset_sandbox(
-            input.category,
-            &input.preset_id,
-            input.app_type,
-            working_dir.as_deref(),
-        )?;
+        let custom_preset = match input
+            .custom_preset_id
+            .as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+        {
+            Some(preset_id) => {
+                let presets = self
+                    .custom_presets
+                    .as_ref()
+                    .ok_or("Custom presets are unavailable")?;
+                let preset = presets.get(preset_id)?;
+                if !preset_applies_to(&preset, input.category) {
+                    return Err(format!(
+                        "Preset \"{}\" is not available for this application",
+                        preset.name
+                    ));
+                }
+                Some(preset)
+            }
+            None => None,
+        };
 
-        // Catalog deltas: additive only (mirror of scripts/build-catalog.ts applyDeltas).
-        // Trust boundary: skip blank entries and wildcard domains, which would defeat
-        // network isolation (the build script rejects them via the runtime schema).
-        for path in &input.extra_allow_write {
-            let trimmed = path.trim();
-            if !trimmed.is_empty()
-                && !sandbox
-                    .filesystem
-                    .allow_write
-                    .iter()
-                    .any(|e| entry_path(e) == trimmed)
-            {
-                sandbox.filesystem.allow_write.push(trimmed.into());
+        let mut sandbox = match &custom_preset {
+            Some(preset) => preset.config.clone(),
+            None => {
+                let mut sandbox = build_preset_sandbox(
+                    input.category,
+                    &input.preset_id,
+                    input.app_type,
+                    working_dir.as_deref(),
+                )?;
+
+                // Catalog deltas: additive only (mirror of scripts/build-catalog.ts applyDeltas).
+                // Trust boundary: skip blank entries and wildcard domains, which would defeat
+                // network isolation (the build script rejects them via the runtime schema).
+                for path in &input.extra_allow_write {
+                    let trimmed = path.trim();
+                    if !trimmed.is_empty()
+                        && !sandbox
+                            .filesystem
+                            .allow_write
+                            .iter()
+                            .any(|e| entry_path(e) == trimmed)
+                    {
+                        sandbox.filesystem.allow_write.push(trimmed.into());
+                    }
+                }
+                for domain in &input.extra_allowed_domains {
+                    let trimmed = domain.trim();
+                    if trimmed.is_empty() || trimmed.contains('*') || trimmed.contains(' ') {
+                        continue;
+                    }
+                    super::presets::push_unique(&mut sandbox.network.allowed_domains, trimmed);
+                }
+                if let Some(extra) = input.extra_capabilities {
+                    let caps = sandbox.capabilities.get_or_insert_with(Default::default);
+                    caps.display |= extra.display;
+                    caps.gpu |= extra.gpu;
+                    caps.audio_playback |= extra.audio_playback;
+                    caps.audio_capture |= extra.audio_capture;
+                    caps.video_capture |= extra.video_capture;
+                    caps.desktop_portals |= extra.desktop_portals;
+                    caps.clipboard |= extra.clipboard;
+                    caps.pty |= extra.pty;
+                }
+                sandbox
             }
-        }
-        for domain in &input.extra_allowed_domains {
-            let trimmed = domain.trim();
-            if trimmed.is_empty() || trimmed.contains('*') || trimmed.contains(' ') {
-                continue;
-            }
-            super::presets::push_unique(&mut sandbox.network.allowed_domains, trimmed);
-        }
-        if let Some(extra) = input.extra_capabilities {
-            let caps = sandbox.capabilities.get_or_insert_with(Default::default);
-            caps.display |= extra.display;
-            caps.gpu |= extra.gpu;
-            caps.audio_playback |= extra.audio_playback;
-            caps.audio_capture |= extra.audio_capture;
-            caps.video_capture |= extra.video_capture;
-            caps.desktop_portals |= extra.desktop_portals;
-            caps.clipboard |= extra.clipboard;
-            caps.pty |= extra.pty;
-        }
+        };
 
         let inference_servers = input.inference_servers;
         if input.category == AppCategory::AiAgent {
@@ -398,6 +441,7 @@ impl ProfileStore {
             category: input.category,
             preset_id: input.preset_id,
             customized: false,
+            custom_preset_id: custom_preset.as_ref().map(|p| p.id.clone()),
             expert_mode: false,
             inference_servers,
             icon: input.icon.filter(|s| !s.trim().is_empty()),
@@ -462,11 +506,50 @@ impl ProfileStore {
         profile.category = category;
         profile.preset_id = preset_id.to_string();
         profile.customized = false;
+        profile.custom_preset_id = None;
         profile.sandbox = next_sandbox;
 
         // Keep the marker and its rules in sync: re-merge on ai-agent, drop
         // the marker elsewhere (save() rejects markers on other categories).
         if category == AppCategory::AiAgent {
+            if let Some(entries) = profile.inference_servers.clone().filter(|e| !e.is_empty()) {
+                super::presets::strip_loopback_rules(&mut profile.sandbox.network);
+                for entry in entries {
+                    for rule in super::presets::inference_rules(&entry) {
+                        super::presets::push_unique(&mut profile.sandbox.network.allowed_domains, &rule);
+                    }
+                }
+            }
+        } else {
+            profile.inference_servers = None;
+        }
+
+        self.save(&mut profile, seccomp_apply_path)
+    }
+
+    pub fn apply_custom_preset(
+        &self,
+        id: &str,
+        preset: &CustomPreset,
+        seccomp_apply_path: Option<&Path>,
+    ) -> Result<AppProfile, String> {
+        let mut profile = self.get(id)?;
+        if !preset_applies_to(&preset, profile.category) {
+            return Err(format!(
+                "Preset \"{}\" is not available for this application",
+                preset.name
+            ));
+        }
+        profile.sandbox = preset.config.clone();
+        profile.custom_preset_id = Some(preset.id.clone());
+        // The applied config IS the new baseline, so nothing differs from it.
+        profile.customized = false;
+        profile.prompts.always_allowed_network.clear();
+        profile.prompts.always_allowed_filesystem.clear();
+
+        // Keep the marker and its rules in sync (same as apply_preset): the preset
+        // config may carry loopback rules that don't match this profile's picks.
+        if profile.category == AppCategory::AiAgent {
             if let Some(entries) = profile.inference_servers.clone().filter(|e| !e.is_empty()) {
                 super::presets::strip_loopback_rules(&mut profile.sandbox.network);
                 for entry in entries {
@@ -508,6 +591,7 @@ impl ProfileStore {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::profiles::custom_presets::SaveCustomPresetInput;
     use std::fs;
     use std::time::{SystemTime, UNIX_EPOCH};
 
@@ -557,7 +641,173 @@ mod tests {
             extra_allowed_domains: vec![],
             extra_capabilities: None,
             inference_servers: None,
+            custom_preset_id: None,
         }
+    }
+
+    fn custom_preset_store(tmp: &TempStoreDir) -> CustomPresetStore {
+        CustomPresetStore::new(tmp.root.join("presets"))
+    }
+
+    fn store_with_presets(tmp: &TempStoreDir) -> ProfileStore {
+        let mut store = tmp.store();
+        store.custom_presets = Some(custom_preset_store(tmp));
+        store
+    }
+
+    fn test_preset(
+        name: &str,
+        scope: PresetScope,
+        category_id: Option<AppCategory>,
+    ) -> SaveCustomPresetInput {
+        let mut config = build_preset_sandbox(
+            AppCategory::AudioProduction,
+            "offline-studio",
+            AppType::Gui,
+            None,
+        )
+        .expect("preset builds");
+        config.filesystem.allow_write.push("/srv/custom-data".into());
+        SaveCustomPresetInput {
+            id: None,
+            name: name.to_string(),
+            scope,
+            category_id,
+            config,
+        }
+    }
+
+    #[test]
+    fn test_create_with_custom_preset_uses_preset_config() {
+        let tmp = TempStoreDir::new("custom-create");
+        let presets = custom_preset_store(&tmp);
+        let preset = presets
+            .save(test_preset("My Studio", PresetScope::Global, None))
+            .expect("save preset");
+
+        let store = store_with_presets(&tmp);
+        let mut input = make_input("Audacity");
+        input.custom_preset_id = Some(preset.id.clone());
+        input.extra_allow_write = vec!["/ignored/delta".to_string()];
+        let created = store.create_from_preset(input, None).expect("create with preset");
+
+        assert_eq!(created.custom_preset_id.as_deref(), Some(preset.id.as_str()));
+        assert_eq!(created.sandbox, preset.config);
+        assert!(!created.sandbox.filesystem.allow_write.iter().any(|e| entry_path(e) == "/ignored/delta"));
+    }
+
+    #[test]
+    fn test_create_matches_category_scoped_presets() {
+        let tmp = TempStoreDir::new("custom-scope");
+        let presets = custom_preset_store(&tmp);
+        let matching = presets
+            .save(test_preset(
+                "Studio Only",
+                PresetScope::Category,
+                Some(AppCategory::AudioProduction),
+            ))
+            .expect("save preset");
+        let other = presets
+            .save(test_preset(
+                "Browser Only",
+                PresetScope::Category,
+                Some(AppCategory::WebBrowser),
+            ))
+            .expect("save preset");
+
+        let store = store_with_presets(&tmp);
+        let mut input = make_input("Audacity");
+        input.custom_preset_id = Some(matching.id.clone());
+        store
+            .create_from_preset(input, None)
+            .expect("preset for the same category must be accepted");
+
+        let mut input = make_input("Firefox");
+        input.command = "/usr/bin/firefox".to_string();
+        input.custom_preset_id = Some(other.id.clone());
+        store
+            .create_from_preset(input, None)
+            .expect_err("preset for another category must be rejected");
+    }
+
+    #[test]
+    fn test_create_rejects_unknown_preset() {
+        let tmp = TempStoreDir::new("custom-unknown");
+        let store = store_with_presets(&tmp);
+        let mut input = make_input("Audacity");
+        input.custom_preset_id = Some("does-not-exist".to_string());
+        store
+            .create_from_preset(input, None)
+            .expect_err("unknown preset must be rejected");
+    }
+
+    #[test]
+    fn test_apply_custom_preset_sets_sandbox_marker_and_customized() {
+        let tmp = TempStoreDir::new("custom-apply");
+        let presets = custom_preset_store(&tmp);
+        let preset = presets
+            .save(test_preset("Apply Me", PresetScope::Global, None))
+            .expect("save preset");
+
+        let store = store_with_presets(&tmp);
+        store.create_from_preset(make_input("Audacity"), None).expect("create");
+        let profile = store.get("audacity").expect("get");
+        let mut prompts = profile.prompts.clone();
+        prompts.always_allowed_network = vec!["example.com:443".to_string()];
+        prompts.always_allowed_filesystem = vec!["~/Music".to_string()];
+        let mut profile = profile;
+        profile.prompts = prompts;
+        store.save(&mut profile, None).expect("save prompts");
+
+        let applied = store
+            .apply_custom_preset("audacity", &preset, None)
+            .expect("apply custom preset");
+        assert_eq!(applied.sandbox, preset.config);
+        assert_eq!(applied.custom_preset_id.as_deref(), Some(preset.id.as_str()));
+        // Applied config is the new baseline → nothing differs from it.
+        assert!(!applied.customized);
+        assert!(applied.prompts.always_allowed_network.is_empty());
+        assert!(applied.prompts.always_allowed_filesystem.is_empty());
+    }
+
+    #[test]
+    fn test_apply_custom_preset_resyncs_inference_rules() {
+        let tmp = TempStoreDir::new("custom-inference");
+        let presets = custom_preset_store(&tmp);
+        // Preset config keeps the preset's loopback trio; the profile picks ollama.
+        let config = build_preset_sandbox(AppCategory::AiAgent, "local-offline", AppType::Tui, None)
+            .expect("preset builds");
+        let preset = presets
+            .save(SaveCustomPresetInput {
+                id: None,
+                name: "Inference Preset".to_string(),
+                scope: PresetScope::Global,
+                category_id: None,
+                config,
+            })
+            .expect("save preset");
+
+        let store = store_with_presets(&tmp);
+        let mut input = make_input("Agent");
+        input.category = AppCategory::AiAgent;
+        input.app_type = AppType::Tui;
+        input.preset_id = "local-offline".to_string();
+        input.inference_servers = Some(vec![InferenceServerEntry {
+            server_id: "ollama".to_string(),
+            host: "localhost".to_string(),
+            port: 11434,
+        }]);
+        let created = store.create_from_preset(input, None).expect("create");
+        assert!(created.sandbox.network.allowed_domains.contains(&"localhost:11434".to_string()));
+
+        let applied = store
+            .apply_custom_preset(&created.id, &preset, None)
+            .expect("apply");
+        // Selected server's rules are re-added; the preset's stale trio rules are gone.
+        assert!(applied.sandbox.network.allowed_domains.contains(&"[::1]:11434".to_string()));
+        assert!(applied.sandbox.network.allowed_domains.contains(&"127.0.0.1:11434".to_string()));
+        assert!(!applied.sandbox.network.allowed_domains.contains(&"localhost:8080".to_string()));
+        assert!(!applied.sandbox.network.allowed_domains.contains(&"127.0.0.1:1234".to_string()));
     }
 
     #[test]

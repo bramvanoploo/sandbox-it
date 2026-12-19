@@ -12,7 +12,7 @@ The wizard adapts to what it knows:
 - **Catalog miss** (custom scripts, internal tools) → *Application* → *Category* → *Protection*, using a confidence heuristic for the category.
 - **ai-agent apps** → a trailing *Inference* step; vendor-locked agents (Cursor, Copilot, Gemini, Antigravity, Kiro) skip it entirely.
 
-Pick the target command (autocomplete searches installed apps and your `PATH`), a working directory, and a preset for the category — each preset shows its protection level (`strict` / `balanced` / `open`). Every preset can be fine-tuned afterwards on the app's permission tabs.
+Pick the target command (autocomplete searches installed apps and your `PATH`), a working directory, and a preset for the category — each preset shows its protection level (`strict` / `balanced` / `open`). Every preset can be fine-tuned afterwards on the app's permission tabs, and the result saved as a **custom preset** (scoped to the profile's category or global) for reuse.
 
 ## Inference servers
 
@@ -20,7 +20,7 @@ ai-agent profiles end with an **Inference** step in the wizard (and the Inferenc
 
 ## Per-app tabs
 
-- **Overview** — what the sandbox currently grants (folders, network, hardware) and the protection-level presets with "Customize details…".
+- **Overview** — what the sandbox currently grants (folders, network, hardware), the protection-level presets with "Customize details…", and a **Custom presets** card to save the current configuration and apply, promote, demote, or delete saved ones.
 - **Files & folders** — allow/deny paths for reading and writing; every list accepts typed entries.
 - **Network** — allowed/denied domains and wildcards, `host:port`, IPv4/IPv6 rules, and port lists; open internet is an explicit opt-in, never a wildcard. ai-agent profiles also get the Inference Servers card here.
 - **Hardware & devices** — capabilities (display, GPU, audio, camera, clipboard, PTY).

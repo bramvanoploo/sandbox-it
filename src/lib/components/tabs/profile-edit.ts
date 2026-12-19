@@ -1,5 +1,7 @@
 import { profilesApi } from '$lib/api/profiles';
-import type { AppProfile } from '$lib/types/profile';
+import { diffSandbox, resetField } from '$lib/preset-diff';
+import type { SandboxFieldKey } from '$lib/preset-diff';
+import type { AppProfile, SandboxRuntimeConfig } from '$lib/types/profile';
 import { entryPath } from '$lib/utils';
 
 export type PathListField = 'allowWrite' | 'denyWrite' | 'denyRead' | 'allowRead';
@@ -17,10 +19,28 @@ export function cloneProfile(profile: AppProfile): AppProfile {
   return JSON.parse(JSON.stringify(profile)) as AppProfile;
 }
 
-/** Policy edits: mark the profile customized so preset switching warns about replacing them. */
-export async function persistProfile(mutated: AppProfile): Promise<AppProfile> {
-  mutated.customized = true;
+/** Policy edits: mark the profile customized so preset switching warns about replacing them.
+ * `customizedOverride` lets callers recompute the flag from a field-level diff (e.g. after reset). */
+export async function persistProfile(
+  mutated: AppProfile,
+  customizedOverride?: boolean,
+): Promise<AppProfile> {
+  mutated.customized = customizedOverride ?? true;
   return profilesApi.saveProfile(mutated);
+}
+
+/** Restores one sandbox field to its baseline and persists, recomputing `customized` from the diff. */
+export async function resetSandboxField(
+  profile: AppProfile,
+  key: SandboxFieldKey,
+  baseline: SandboxRuntimeConfig,
+): Promise<AppProfile> {
+  const next = cloneProfile(profile);
+  resetField(next, key, baseline);
+  return persistProfile(
+    next,
+    diffSandbox(next.sandbox, baseline, profile.inferenceServers).size > 0,
+  );
 }
 
 /** UI-only toggle: never marks the profile customized. */

@@ -31,6 +31,7 @@ Sandbox-It gives each app a minimal, explicit policy — the files it may write,
 
 - **Per-app sandbox profiles** — filesystem paths, hardware capabilities (display, GPU, audio, camera, clipboard, PTY), network rules (domains, wildcards, IPv4/IPv6, `host:port`), and credential hiding (deny or mask files/env vars, opt-in plaintext injection).
 - **9 app categories with ready-made presets** (AI agent, web browser, audio/video production, chat, CLI tools, services…) so protection is one click; tune every detail afterwards.
+- **Custom presets** — save any tuned configuration as a reusable preset, scoped to a category or global, and apply, promote, demote, or delete it from the wizard or Overview tab.
 - **App catalog with recognition** — ~21,500 known Linux/macOS apps map straight to a category and preset; unknown commands fall back to a heuristic wizard.
 - **Native launchers** — install a `.desktop` entry (Linux/WSL2) or wrapper `.app` (macOS) that runs the app sandboxed, straight from your app menu.
 - **Live sessions** — launch from the GUI, watch blocked activity in real time, allow or deny individual domains/paths on the fly, and answer permission prompts from sandboxed apps.

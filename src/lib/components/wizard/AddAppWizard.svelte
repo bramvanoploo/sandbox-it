@@ -22,6 +22,7 @@
   import InferenceServersCard from '$lib/components/InferenceServersCard.svelte';
   import { LOCKED_INFERENCE_APP_IDS } from '$lib/inference';
   import { discoveryApi, type DiscoveryProgress } from '$lib/api/discovery';
+  import { customPresetsApi } from '$lib/api/custom-presets';
   import { profilesApi } from '$lib/api/profiles';
   import { catalogApi } from '$lib/api/catalog';
   import { suggestCategoryForApp } from '$lib/category-detection';
@@ -34,6 +35,7 @@
     AppType,
     CategoryDefinition,
     CommandParameter,
+    CustomPreset,
     InferenceServerEntry,
   } from '$lib/types/profile';
 
@@ -66,6 +68,8 @@
   let selectedCategory = $state<AppCategory | null>(null);
   let suggestedCategory = $state<AppCategory | null>(null);
   let selectedPresetId = $state<string>('');
+  let customPresets = $state<CustomPreset[]>([]);
+  let customPresetId = $state<string | null>(null);
   let inferenceEntries = $state<InferenceServerEntry[]>([]);
 
   let catalogHit = $state<ResolvedCatalogApp | null>(null);
@@ -89,6 +93,23 @@
   const activeCategoryDef = $derived(
     selectedCategory ? categories.find((c) => c.id === selectedCategory) ?? null : null,
   );
+
+  const applicableCustomPresets = $derived(
+    customPresets.filter(
+      (p) => p.scope === 'global' || (p.scope === 'category' && p.categoryId === selectedCategory),
+    ),
+  );
+
+  // Built-in and custom presets are mutually exclusive choices. The built-in id stays
+  // stored alongside a custom pick so the built-in baseline stays resolvable.
+  function chooseBuiltInPreset(presetId: string) {
+    selectedPresetId = presetId;
+    customPresetId = null;
+  }
+
+  function chooseCustomPreset(presetId: string) {
+    customPresetId = presetId;
+  }
 
   // Catalog hit → Application → Protection; miss adds a Category step. ai-agent appends a
   // trailing Inference step so the Protection step stays uncluttered.
@@ -150,6 +171,7 @@
     } else {
       selectedCategory = null;
       selectedPresetId = '';
+      customPresetId = null;
     }
   }
 
@@ -185,6 +207,7 @@
       // A miss must not keep a previous app's category/preset selected.
       selectedCategory = null;
       selectedPresetId = '';
+      customPresetId = null;
       suggestedCategory = null;
     }
   }
@@ -223,6 +246,7 @@
 
   function chooseCategory(catId: AppCategory) {
     selectedCategory = catId;
+    customPresetId = null;
     if (catId !== 'ai-agent') inferenceEntries = [];
     const def = categories.find((c) => c.id === catId);
     if (!def) return;
@@ -250,6 +274,7 @@
         appType,
         category: selectedCategory,
         presetId: selectedPresetId,
+        customPresetId,
         icon,
         appId: catalogHit?.id ?? selectedDesktopId ?? null,
         command: command.trim(),
@@ -287,6 +312,11 @@
       loadingApps = false;
       unlisten();
     }
+    try {
+      customPresets = await customPresetsApi.list();
+    } catch {
+      customPresets = [];
+    }
   });
 </script>
 
@@ -295,7 +325,21 @@
 <div class="max-w-3xl w-full mx-auto space-y-4">
   <div class="flex items-center justify-between gap-3">
     <div>
-      <h2 class="text-base font-semibold">Add Application</h2>
+      <div class="flex items-center gap-2">
+        <h2 class="text-base font-semibold">Add Application</h2>
+        {#if appName.trim()}
+          <span
+            class="inline-flex items-center gap-1.5 rounded-md border border-border bg-muted/60 px-2 py-0.5 text-xs font-medium"
+          >
+            <AppIcon
+              icon={icon}
+              category={selectedCategory ?? 'desktop-utility'}
+              class="size-3.5 shrink-0"
+            />
+            {appName.trim()}
+          </span>
+        {/if}
+      </div>
       <p class="text-xs text-muted-foreground">
         Pick your app and how it's used — Sandbox-It configures safe permissions automatically.
       </p>
@@ -678,9 +722,9 @@
         {#each activeCategoryDef.presets as preset (preset.id)}
           <button
             type="button"
-            onclick={() => (selectedPresetId = preset.id)}
-            class="w-full text-left rounded-lg border p-3 space-y-1 transition-colors cursor-pointer {selectedPresetId ===
-            preset.id
+            onclick={() => chooseBuiltInPreset(preset.id)}
+            class="w-full text-left rounded-lg border p-3 space-y-1 transition-colors cursor-pointer {!customPresetId &&
+            selectedPresetId === preset.id
               ? 'border-primary bg-primary/10'
               : 'border-border bg-card hover:bg-accent/50'}"
           >
@@ -697,6 +741,29 @@
           </button>
         {/each}
       </div>
+
+      {#if applicableCustomPresets.length > 0}
+        <div class="space-y-2 border-t border-border pt-3">
+          <p class="text-xs font-medium text-muted-foreground">Custom presets</p>
+          {#each applicableCustomPresets as preset (preset.id)}
+            <button
+              type="button"
+              onclick={() => chooseCustomPreset(preset.id)}
+              class="w-full text-left rounded-lg border p-3 transition-colors cursor-pointer {customPresetId ===
+              preset.id
+                ? 'border-primary bg-primary/10'
+                : 'border-border bg-card hover:bg-accent/50'}"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold">{preset.name}</span>
+                <Badge variant="outline" class="capitalize">
+                  {preset.scope === 'global' ? 'Global' : 'Category'}
+                </Badge>
+              </div>
+            </button>
+          {/each}
+        </div>
+      {/if}
 
       {#if submitError}
         <div

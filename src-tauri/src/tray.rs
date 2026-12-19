@@ -397,6 +397,7 @@ mod tests {
             category,
             preset_id: preset_id.to_string(),
             customized,
+            custom_preset_id: None,
             inference_servers: None,
             expert_mode: false,
             icon: None,

@@ -55,7 +55,7 @@ export function addInferenceRules(domains: string[], entry: InferenceServerEntry
   return next;
 }
 
-function isLoopbackRule(rule: string): boolean {
+export function isLoopbackRule(rule: string): boolean {
   // Runtime parser requires brackets for IPv6 + port; bare `::1` (no port) also valid.
   return (
     rule.startsWith('localhost:') ||

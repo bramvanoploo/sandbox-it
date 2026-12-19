@@ -213,6 +213,9 @@ pub struct AppProfile {
     pub preset_id: String,
     #[serde(default)]
     pub customized: bool,
+    /// Custom preset this profile is based on (UI marker; enforced config lives in `sandbox`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub custom_preset_id: Option<String>,
     /// Expert UI mode: reveals technical controls. UI-only, never part of the sandbox config.
     #[serde(default)]
     pub expert_mode: bool,
@@ -331,6 +334,7 @@ mod tests {
             category: AppCategory::AiAgent,
             preset_id: "project-only".to_string(),
             customized: false,
+            custom_preset_id: None,
             expert_mode: false,
             inference_servers: None,
             icon: None,

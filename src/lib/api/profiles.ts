@@ -2,9 +2,11 @@ import { invoke } from '@tauri-apps/api/core';
 import type {
   AppCategory,
   AppProfile,
+  AppType,
   CategoryDefinition,
   CommandParameter,
   CreateProfileInput,
+  SandboxRuntimeConfig,
 } from '$lib/types/profile';
 
 export function serializeParameters(params: CommandParameter[]): string[] {
@@ -42,4 +44,13 @@ export const profilesApi = {
       keepPromptOverrides,
     }),
   deleteProfile: (id: string): Promise<void> => invoke('delete_profile', { id }),
+  presetBaseline: (
+    category: AppCategory,
+    presetId: string,
+    appType: AppType,
+    workingDir?: string | null,
+  ): Promise<SandboxRuntimeConfig> =>
+    invoke('get_preset_baseline', { category, presetId, appType, workingDir: workingDir ?? null }),
+  applyCustomPreset: (id: string, presetId: string): Promise<AppProfile> =>
+    invoke('apply_custom_preset_to_profile', { id, presetId }),
 };

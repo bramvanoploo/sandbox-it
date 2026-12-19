@@ -4,20 +4,26 @@
   import Card from '$lib/components/ui/card/Card.svelte';
   import Input from '$lib/components/ui/input/Input.svelte';
   import Switch from '$lib/components/ui/switch/Switch.svelte';
-  import type { AppProfile, CapabilitiesConfig } from '$lib/types/profile';
-  import { cloneProfile, persistProfile } from './profile-edit';
+  import ModifiedField from '$lib/components/ModifiedField.svelte';
+  import { diffSandbox } from '$lib/preset-diff';
+  import type { SandboxFieldKey } from '$lib/preset-diff';
+  import type { AppProfile, CapabilitiesConfig, SandboxRuntimeConfig } from '$lib/types/profile';
+  import { cloneProfile, persistProfile, resetSandboxField } from './profile-edit';
 
   interface Props {
     profile: AppProfile;
     expertMode: boolean;
+    baseline: SandboxRuntimeConfig;
     onUpdated: (profile: AppProfile) => void;
   }
 
-  let { profile, expertMode, onUpdated }: Props = $props();
+  let { profile, expertMode, baseline, onUpdated }: Props = $props();
 
   let saving = $state(false);
   let saveError = $state<string | null>(null);
   let newDevicePath = $state('');
+
+  const changed = $derived(diffSandbox(profile.sandbox, baseline, profile.inferenceServers));
 
   const capabilitiesMeta: Array<{
     key: keyof CapabilitiesConfig;
@@ -71,6 +77,18 @@
     saveError = null;
     try {
       onUpdated(await persistProfile(mutated));
+    } catch (err) {
+      saveError = err instanceof Error ? err.message : String(err);
+    } finally {
+      saving = false;
+    }
+  }
+
+  async function resetAction(key: SandboxFieldKey) {
+    saving = true;
+    saveError = null;
+    try {
+      onUpdated(await resetSandboxField(profile, key, baseline));
     } catch (err) {
       saveError = err instanceof Error ? err.message : String(err);
     } finally {
@@ -141,17 +159,23 @@
     <div class="divide-y divide-border rounded-md border border-border bg-muted/60">
       {#each capabilitiesMeta as item (item.key)}
         {@const checked = profile.sandbox.capabilities?.[item.key] ?? false}
+        {@const fieldKey = `cap.${item.key}` as SandboxFieldKey}
         <div class="flex items-center justify-between gap-4 px-3 py-2.5">
           <div class="min-w-0">
             <p class="text-xs font-medium">{item.label}</p>
             <p class="text-[11px] text-muted-foreground">{item.subtitle}</p>
           </div>
-          <Switch
-            aria-label={item.label}
-            {checked}
-            disabled={saving}
-            onchange={(nextVal) => toggleCapability(item.key, nextVal)}
-          />
+          <div class="flex items-center gap-2 shrink-0">
+            {#if changed.has(fieldKey)}
+              <ModifiedField onReset={() => resetAction(fieldKey)} disabled={saving} />
+            {/if}
+            <Switch
+              aria-label={item.label}
+              {checked}
+              disabled={saving}
+              onchange={(nextVal) => toggleCapability(item.key, nextVal)}
+            />
+          </div>
         </div>
       {/each}
     </div>
@@ -160,7 +184,12 @@
   {#if expertMode}
     <Card class="p-4 space-y-3">
       <div>
-        <h3 class="text-sm font-semibold">Expert device paths</h3>
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-semibold">Expert device paths</h3>
+          {#if changed.has('fs.allowDevices')}
+            <ModifiedField onReset={() => resetAction('fs.allowDevices')} disabled={saving} />
+          {/if}
+        </div>
         <p class="text-[11px] text-muted-foreground">
           Linux only: extra device nodes the app may use beyond the switches above.
         </p>

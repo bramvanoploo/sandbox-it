@@ -6,13 +6,16 @@
   import Input from '$lib/components/ui/input/Input.svelte';
   import Select from '$lib/components/ui/select/Select.svelte';
   import Switch from '$lib/components/ui/switch/Switch.svelte';
+  import ModifiedField from '$lib/components/ModifiedField.svelte';
+  import { diffSandbox } from '$lib/preset-diff';
   import type {
     AppProfile,
     CredentialEnvVarConfig,
     CredentialFileConfig,
     CredentialsConfig,
+    SandboxRuntimeConfig,
   } from '$lib/types/profile';
-  import { cloneProfile, persistProfile } from './profile-edit';
+  import { cloneProfile, persistProfile, resetSandboxField } from './profile-edit';
 
   const MODE_OPTIONS = [
     { value: 'deny', label: 'Deny' },
@@ -21,13 +24,16 @@
 
   interface Props {
     profile: AppProfile;
+    baseline: SandboxRuntimeConfig;
     onUpdated: (profile: AppProfile) => void;
   }
 
-  let { profile, onUpdated }: Props = $props();
+  let { profile, baseline, onUpdated }: Props = $props();
 
   let saving = $state(false);
   let saveError = $state<string | null>(null);
+
+  const changed = $derived(diffSandbox(profile.sandbox, baseline, profile.inferenceServers));
 
   let credentialFiles = $state<CredentialFileConfig[]>(
     untrack(() => (profile.sandbox.credentials?.files ?? []).map((file) => ({ ...file }))),
@@ -77,6 +83,29 @@
       saving = false;
     }
   }
+
+  /** Restores one credential field to its baseline and resyncs the local edit buffers. */
+  async function resetCredentialField(key: 'cred.files' | 'cred.envVars' | 'cred.allowPlaintextInject') {
+    saving = true;
+    saveError = null;
+    try {
+      const updated = await resetSandboxField(profile, key, baseline);
+      onUpdated(updated);
+      if (key === 'cred.files') {
+        credentialFiles = (updated.sandbox.credentials?.files ?? []).map((file) => ({ ...file }));
+      }
+      if (key === 'cred.envVars') {
+        credentialEnvVars = (updated.sandbox.credentials?.envVars ?? []).map((envVar) => ({ ...envVar }));
+      }
+      if (key === 'cred.allowPlaintextInject') {
+        allowPlaintextInject = updated.sandbox.credentials?.allowPlaintextInject ?? false;
+      }
+    } catch (err) {
+      saveError = err instanceof Error ? err.message : String(err);
+    } finally {
+      saving = false;
+    }
+  }
 </script>
 
 <div class="space-y-4">
@@ -98,7 +127,12 @@
     </div>
 
     <div class="space-y-2">
-      <p class="text-xs font-medium">Credential Files</p>
+      <div class="flex items-center justify-between gap-2">
+        <p class="text-xs font-medium">Credential Files</p>
+        {#if changed.has('cred.files')}
+          <ModifiedField onReset={() => resetCredentialField('cred.files')} disabled={saving} />
+        {/if}
+      </div>
       {#if credentialFiles.length === 0}
         <p class="text-xs text-muted-foreground">No protected credential files.</p>
       {/if}
@@ -136,7 +170,12 @@
     </div>
 
     <div class="space-y-2">
-      <p class="text-xs font-medium">Environment Variables</p>
+      <div class="flex items-center justify-between gap-2">
+        <p class="text-xs font-medium">Environment Variables</p>
+        {#if changed.has('cred.envVars')}
+          <ModifiedField onReset={() => resetCredentialField('cred.envVars')} disabled={saving} />
+        {/if}
+      </div>
       {#if credentialEnvVars.length === 0}
         <p class="text-xs text-muted-foreground">No protected environment variables.</p>
       {/if}
@@ -180,11 +219,16 @@
           Hand real secret values to the app instead of placeholders. Required for masking.
         </p>
       </div>
-      <Switch
-        aria-label="Plaintext injection"
-        bind:checked={allowPlaintextInject}
-        disabled={saving}
-      />
+      <div class="flex items-center gap-2 shrink-0">
+        {#if changed.has('cred.allowPlaintextInject')}
+          <ModifiedField onReset={() => resetCredentialField('cred.allowPlaintextInject')} disabled={saving} />
+        {/if}
+        <Switch
+          aria-label="Plaintext injection"
+          bind:checked={allowPlaintextInject}
+          disabled={saving}
+        />
+      </div>
     </div>
 
     <div class="flex justify-end">

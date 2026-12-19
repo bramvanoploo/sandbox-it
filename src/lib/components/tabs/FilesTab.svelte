@@ -4,23 +4,40 @@
   import Card from '$lib/components/ui/card/Card.svelte';
   import Input from '$lib/components/ui/input/Input.svelte';
   import Switch from '$lib/components/ui/switch/Switch.svelte';
+  import ModifiedField from '$lib/components/ModifiedField.svelte';
   import { discoveryApi } from '$lib/api/discovery';
-  import type { AppProfile, FilesystemPathEntry } from '$lib/types/profile';
+  import { diffSandbox } from '$lib/preset-diff';
+  import type { SandboxFieldKey } from '$lib/preset-diff';
+  import type { AppProfile, FilesystemPathEntry, SandboxRuntimeConfig } from '$lib/types/profile';
   import { entryPath } from '$lib/utils';
-  import { appendPathEntry, cloneProfile, persistProfile } from './profile-edit';
+  import { appendPathEntry, cloneProfile, persistProfile, resetSandboxField } from './profile-edit';
 
   interface Props {
     profile: AppProfile;
     expertMode: boolean;
+    baseline: SandboxRuntimeConfig;
     onUpdated: (profile: AppProfile) => void;
   }
 
-  let { profile, expertMode, onUpdated }: Props = $props();
+  let { profile, expertMode, baseline, onUpdated }: Props = $props();
 
   let saving = $state(false);
   let saveError = $state<string | null>(null);
 
   const fs = $derived(profile.sandbox.filesystem);
+  const changed = $derived(diffSandbox(profile.sandbox, baseline, profile.inferenceServers));
+
+  async function resetAction(key: SandboxFieldKey) {
+    saving = true;
+    saveError = null;
+    try {
+      onUpdated(await resetSandboxField(profile, key, baseline));
+    } catch (err) {
+      saveError = err instanceof Error ? err.message : String(err);
+    } finally {
+      saving = false;
+    }
+  }
 
   async function persist(mutated: AppProfile) {
     saving = true;
@@ -122,6 +139,9 @@
           </p>
         </div>
         <div class="flex items-center gap-2">
+          {#if changed.has('fs.allowWrite')}
+            <ModifiedField onReset={() => resetAction('fs.allowWrite')} disabled={saving} />
+          {/if}
           <Button
             variant="outline"
             size="sm"
@@ -196,6 +216,9 @@
           </p>
         </div>
         <div class="flex items-center gap-2">
+          {#if changed.has('fs.denyWrite')}
+            <ModifiedField onReset={() => resetAction('fs.denyWrite')} disabled={saving} />
+          {/if}
           <Button
             variant="outline"
             size="sm"
@@ -270,6 +293,9 @@
           </p>
         </div>
         <div class="flex items-center gap-2">
+          {#if changed.has('fs.denyRead')}
+            <ModifiedField onReset={() => resetAction('fs.denyRead')} disabled={saving} />
+          {/if}
           <Button
             variant="outline"
             size="sm"
@@ -345,6 +371,9 @@
             </p>
           </div>
           <div class="flex items-center gap-2">
+            {#if changed.has('fs.allowRead')}
+              <ModifiedField onReset={() => resetAction('fs.allowRead')} disabled={saving} />
+            {/if}
             <Button
               variant="outline"
               size="sm"
@@ -429,12 +458,17 @@
             Turns off all file rules — the app can read and write everything.
           </p>
         </div>
-        <Switch
-          aria-label="No filesystem protection"
-          checked={fs.disabled ?? false}
-          disabled={saving}
-          onchange={setFilesystemDisabled}
-        />
+        <div class="flex items-center gap-2 shrink-0">
+          {#if changed.has('fs.disabled')}
+            <ModifiedField onReset={() => resetAction('fs.disabled')} disabled={saving} />
+          {/if}
+          <Switch
+            aria-label="No filesystem protection"
+            checked={fs.disabled ?? false}
+            disabled={saving}
+            onchange={setFilesystemDisabled}
+          />
+        </div>
       </div>
 
       <div class="flex items-center justify-between gap-4 rounded-md border border-border bg-muted/60 px-3 py-2.5">
@@ -444,12 +478,17 @@
             The app can change .git/config even when project folders are read-only.
           </p>
         </div>
-        <Switch
-          aria-label="Allow .git/config writes"
-          checked={fs.allowGitConfig ?? false}
-          disabled={saving}
-          onchange={setAllowGitConfig}
-        />
+        <div class="flex items-center gap-2 shrink-0">
+          {#if changed.has('fs.allowGitConfig')}
+            <ModifiedField onReset={() => resetAction('fs.allowGitConfig')} disabled={saving} />
+          {/if}
+          <Switch
+            aria-label="Allow .git/config writes"
+            checked={fs.allowGitConfig ?? false}
+            disabled={saving}
+            onchange={setAllowGitConfig}
+          />
+        </div>
       </div>
     </Card>
   {/if}
