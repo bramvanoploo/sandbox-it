@@ -37,6 +37,7 @@ pub struct SaveCustomPresetInput {
     pub config: SandboxRuntimeConfig,
 }
 
+#[derive(Debug, Clone)]
 pub struct CustomPresetStore {
     pub dir: PathBuf,
 }

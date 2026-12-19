@@ -77,6 +77,22 @@ pub async fn apply_preset_to_profile(
 }
 
 #[tauri::command]
+pub async fn apply_custom_preset_to_profile(
+    app: tauri::AppHandle,
+    id: String,
+    preset_id: String,
+) -> Result<AppProfile, String> {
+    let seccomp = resolve_seccomp_path(&app);
+    tauri::async_runtime::spawn_blocking(move || {
+        let presets = CustomPresetStore::from_default_paths()?;
+        let preset = presets.get(&preset_id)?;
+        ProfileStore::from_default_paths()?.apply_custom_preset(&id, &preset, seccomp.as_deref())
+    })
+    .await
+    .map_err(|err| format!("apply_custom_preset_to_profile worker panicked: {err}"))?
+}
+
+#[tauri::command]
 pub async fn delete_profile(id: String) -> Result<(), String> {
     tauri::async_runtime::spawn_blocking(move || ProfileStore::from_default_paths()?.delete(&id))
         .await

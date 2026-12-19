@@ -17,6 +17,7 @@ use crate::activity::{
     append_rotated_jsonl, now_iso_timestamp, parse_sidecar_event, ActivityEntry, ActivityKind,
     ActivityOutcome, ActivityStore, ParsedSidecarEvent, PendingAsk,
 };
+use crate::profiles::custom_presets::CustomPresetStore;
 use crate::profiles::schema::{AppCategory, AppProfile, NetworkConfig};
 use crate::profiles::store::ProfileStore;
 use crate::sidecar::{resolve_seccomp_path, resolve_sidecar_path};
@@ -1095,6 +1096,36 @@ pub async fn restart_with_preset(
     })
     .await
     .map_err(|e| format!("restart_with_preset worker panicked: {e}"))?
+}
+
+#[tauri::command]
+pub async fn restart_with_custom_preset(
+    app: AppHandle,
+    id: String,
+    preset_id: String,
+) -> Result<AppProfile, String> {
+    let seccomp = resolve_seccomp_path(&app);
+    tauri::async_runtime::spawn_blocking(move || {
+        let manager = app.state::<SessionManager>();
+        let was_running = manager
+            .list_sessions()
+            .iter()
+            .any(|s| s.profile_id == id);
+        if was_running {
+            manager.stop_session(&app, &id)?;
+        }
+        let presets = CustomPresetStore::from_default_paths()?;
+        let preset = presets.get(&preset_id)?;
+        let updated = ProfileStore::from_default_paths()?
+            .apply_custom_preset(&id, &preset, seccomp.as_deref())?;
+        let _ = app.emit("sandbox-it://profile-updated", &updated);
+        if was_running {
+            manager.launch_sandboxed(&app, updated.clone())?;
+        }
+        Ok(updated)
+    })
+    .await
+    .map_err(|e| format!("restart_with_custom_preset worker panicked: {e}"))?
 }
 
 #[tauri::command]

@@ -262,6 +262,7 @@ mod tests {
                     extra_allowed_domains: vec![],
                     extra_capabilities: None,
                     inference_servers: None,
+                    custom_preset_id: None,
                 },
                 None,
             )
