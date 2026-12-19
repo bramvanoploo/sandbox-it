@@ -5,19 +5,23 @@
   import Input from '$lib/components/ui/input/Input.svelte';
   import Switch from '$lib/components/ui/switch/Switch.svelte';
   import InferenceServersCard from '$lib/components/InferenceServersCard.svelte';
+  import ModifiedField from '$lib/components/ModifiedField.svelte';
   import { untrack } from 'svelte';
-  import type { AppProfile, InferenceServerEntry } from '$lib/types/profile';
+  import type { AppProfile, InferenceServerEntry, SandboxRuntimeConfig } from '$lib/types/profile';
   import { LOCKED_INFERENCE_APP_IDS, rebuildInferenceDomains } from '$lib/inference';
   import { parsePortList } from '$lib/utils';
-  import { cloneProfile, persistProfile } from './profile-edit';
+  import { diffSandbox } from '$lib/preset-diff';
+  import type { SandboxFieldKey } from '$lib/preset-diff';
+  import { cloneProfile, persistProfile, resetSandboxField } from './profile-edit';
 
   interface Props {
     profile: AppProfile;
     expertMode: boolean;
+    baseline: SandboxRuntimeConfig;
     onUpdated: (profile: AppProfile) => void;
   }
 
-  let { profile, expertMode, onUpdated }: Props = $props();
+  let { profile, expertMode, baseline, onUpdated }: Props = $props();
 
   let newDomain = $state('');
   let newDeniedDomain = $state('');
@@ -28,6 +32,24 @@
   let newUnixSocket = $state('');
   let saving = $state(false);
   let saveError = $state<string | null>(null);
+
+  const changed = $derived(diffSandbox(profile.sandbox, baseline, profile.inferenceServers));
+
+  async function resetAction(key: SandboxFieldKey) {
+    saving = true;
+    saveError = null;
+    try {
+      onUpdated(await resetSandboxField(profile, key, baseline));
+    } catch (err) {
+      saveError = err instanceof Error ? err.message : String(err);
+    } finally {
+      saving = false;
+    }
+  }
+
+  async function resetActions(...keys: SandboxFieldKey[]) {
+    for (const key of keys) await resetAction(key);
+  }
 
   type NetworkMode = 'offline' | 'allowlist' | 'open';
 
@@ -242,24 +264,32 @@
       </p>
     </div>
 
-    <div class="inline-flex rounded-md border border-border bg-muted/60 p-0.5">
-      {#each [
-        { id: 'offline' as const, label: 'Offline' },
-        { id: 'allowlist' as const, label: 'Allowed Websites' },
-        { id: 'open' as const, label: 'Open Internet' },
-      ] as opt (opt.id)}
-        <button
-          type="button"
+    <div class="flex items-center gap-2">
+      <div class="inline-flex rounded-md border border-border bg-muted/60 p-0.5">
+        {#each [
+          { id: 'offline' as const, label: 'Offline' },
+          { id: 'allowlist' as const, label: 'Allowed Websites' },
+          { id: 'open' as const, label: 'Open Internet' },
+        ] as opt (opt.id)}
+          <button
+            type="button"
+            disabled={saving}
+            onclick={() => setNetworkMode(opt.id)}
+            class="rounded px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer {networkMode ===
+            opt.id
+              ? 'bg-card text-foreground shadow-xs'
+              : 'text-muted-foreground hover:text-foreground'}"
+          >
+            {opt.label}
+          </button>
+        {/each}
+      </div>
+      {#if changed.has('net.disabled') || changed.has('net.allowed')}
+        <ModifiedField
+          onReset={() => resetActions('net.disabled', 'net.allowed')}
           disabled={saving}
-          onclick={() => setNetworkMode(opt.id)}
-          class="rounded px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer {networkMode ===
-          opt.id
-            ? 'bg-card text-foreground shadow-xs'
-            : 'text-muted-foreground hover:text-foreground'}"
-        >
-          {opt.label}
-        </button>
-      {/each}
+        />
+      {/if}
     </div>
 
     {#if networkMode === 'allowlist' || !profile.sandbox.network.disabled}
@@ -282,6 +312,12 @@
           </Button>
         </form>
 
+        {#if changed.has('net.allowed')}
+          <div class="flex justify-end">
+            <ModifiedField onReset={() => resetAction('net.allowed')} disabled={saving} />
+          </div>
+        {/if}
+
         {#if profile.sandbox.network.allowedDomains.length > 0}
           <div class="divide-y divide-border rounded-md border border-border bg-muted/60">
             {#each profile.sandbox.network.allowedDomains as domain (domain)}
@@ -302,7 +338,12 @@
         {/if}
 
         <div class="space-y-2 pt-2">
-          <p class="text-xs font-medium">Blocked Websites</p>
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-medium">Blocked Websites</p>
+            {#if changed.has('net.denied')}
+              <ModifiedField onReset={() => resetAction('net.denied')} disabled={saving} />
+            {/if}
+          </div>
           <form
             class="flex items-center gap-1.5"
             onsubmit={(e) => {
@@ -369,7 +410,15 @@
             <Input bind:value={deniedPortsInput} placeholder="e.g. 22, 3389" class="font-mono" />
           </div>
         </div>
-        <Button size="sm" onclick={savePorts} disabled={saving}>Save ports</Button>
+        <div class="flex items-center gap-2">
+          {#if changed.has('net.allowedPorts') || changed.has('net.deniedPorts')}
+            <ModifiedField
+              onReset={() => resetActions('net.allowedPorts', 'net.deniedPorts')}
+              disabled={saving}
+            />
+          {/if}
+          <Button size="sm" onclick={savePorts} disabled={saving}>Save ports</Button>
+        </div>
       </div>
     </details>
   </Card>
@@ -388,12 +437,17 @@
             The app can run a server other machines on your network can reach.
           </p>
         </div>
-        <Switch
-          aria-label="Allow apps to listen on local ports"
-          checked={profile.sandbox.network.allowLocalBinding ?? false}
-          disabled={saving}
-          onchange={(on) => setNetworkFlag('allowLocalBinding', on)}
-        />
+        <div class="flex items-center gap-2 shrink-0">
+          {#if changed.has('net.allowLocalBinding')}
+            <ModifiedField onReset={() => resetAction('net.allowLocalBinding')} disabled={saving} />
+          {/if}
+          <Switch
+            aria-label="Allow apps to listen on local ports"
+            checked={profile.sandbox.network.allowLocalBinding ?? false}
+            disabled={saving}
+            onchange={(on) => setNetworkFlag('allowLocalBinding', on)}
+          />
+        </div>
       </div>
 
       <div class="flex items-center justify-between gap-4 rounded-md border border-border bg-muted/60 px-3 py-2.5">
@@ -403,12 +457,20 @@
             The app can send traffic through a proxy that checks no credentials.
           </p>
         </div>
-        <Switch
-          aria-label="Allow unauthenticated proxy"
-          checked={profile.sandbox.network.allowUnauthenticatedHttpProxy ?? false}
-          disabled={saving}
-          onchange={(on) => setNetworkFlag('allowUnauthenticatedHttpProxy', on)}
-        />
+        <div class="flex items-center gap-2 shrink-0">
+          {#if changed.has('net.allowUnauthenticatedHttpProxy')}
+            <ModifiedField
+              onReset={() => resetAction('net.allowUnauthenticatedHttpProxy')}
+              disabled={saving}
+            />
+          {/if}
+          <Switch
+            aria-label="Allow unauthenticated proxy"
+            checked={profile.sandbox.network.allowUnauthenticatedHttpProxy ?? false}
+            disabled={saving}
+            onchange={(on) => setNetworkFlag('allowUnauthenticatedHttpProxy', on)}
+          />
+        </div>
       </div>
 
       <div class="flex items-center justify-between gap-4 rounded-md border border-border bg-muted/60 px-3 py-2.5">
@@ -418,16 +480,26 @@
             The app can reach every socket — including Docker and D-Bus. This breaks isolation.
           </p>
         </div>
-        <Switch
-          aria-label="All unix sockets"
-          checked={profile.sandbox.network.allowAllUnixSockets ?? false}
-          disabled={saving}
-          onchange={(on) => setNetworkFlag('allowAllUnixSockets', on)}
-        />
+        <div class="flex items-center gap-2 shrink-0">
+          {#if changed.has('net.allowAllUnixSockets')}
+            <ModifiedField onReset={() => resetAction('net.allowAllUnixSockets')} disabled={saving} />
+          {/if}
+          <Switch
+            aria-label="All unix sockets"
+            checked={profile.sandbox.network.allowAllUnixSockets ?? false}
+            disabled={saving}
+            onchange={(on) => setNetworkFlag('allowAllUnixSockets', on)}
+          />
+        </div>
       </div>
 
       <div class="space-y-2">
-        <p class="text-xs font-medium">Specific unix sockets</p>
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-xs font-medium">Specific unix sockets</p>
+          {#if changed.has('net.allowUnixSockets')}
+            <ModifiedField onReset={() => resetAction('net.allowUnixSockets')} disabled={saving} />
+          {/if}
+        </div>
         <form
           class="flex items-center gap-1.5"
           onsubmit={(e) => {

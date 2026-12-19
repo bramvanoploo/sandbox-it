@@ -223,15 +223,21 @@ export function resetField(
   const cred = sandbox.credentials;
   const base = baseline.credentials;
   switch (key) {
-    case 'cred.files':
-      if (cred) cred.files = base?.files ? clone(base.files) : undefined;
+    case 'cred.files': {
+      const target = cred ?? (sandbox.credentials = {});
+      target.files = base?.files ? clone(base.files) : undefined;
       break;
-    case 'cred.envVars':
-      if (cred) cred.envVars = base?.envVars ? clone(base.envVars) : undefined;
+    }
+    case 'cred.envVars': {
+      const target = cred ?? (sandbox.credentials = {});
+      target.envVars = base?.envVars ? clone(base.envVars) : undefined;
       break;
-    case 'cred.allowPlaintextInject':
-      if (cred) cred.allowPlaintextInject = base?.allowPlaintextInject;
+    }
+    case 'cred.allowPlaintextInject': {
+      const target = cred ?? (sandbox.credentials = {});
+      target.allowPlaintextInject = base?.allowPlaintextInject;
       break;
+    }
   }
 }
 
