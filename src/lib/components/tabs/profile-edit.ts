@@ -17,9 +17,13 @@ export function cloneProfile(profile: AppProfile): AppProfile {
   return JSON.parse(JSON.stringify(profile)) as AppProfile;
 }
 
-/** Policy edits: mark the profile customized so preset switching warns about replacing them. */
-export async function persistProfile(mutated: AppProfile): Promise<AppProfile> {
-  mutated.customized = true;
+/** Policy edits: mark the profile customized so preset switching warns about replacing them.
+ * `customizedOverride` lets callers recompute the flag from a field-level diff (e.g. after reset). */
+export async function persistProfile(
+  mutated: AppProfile,
+  customizedOverride?: boolean,
+): Promise<AppProfile> {
+  mutated.customized = customizedOverride ?? true;
   return profilesApi.saveProfile(mutated);
 }
 

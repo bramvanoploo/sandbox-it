@@ -121,6 +121,8 @@ export interface AppProfile {
   category: AppCategory;
   presetId: string;
   customized: boolean;
+  /** Custom preset this profile is based on; baseline for diff/reset. UI marker; config lives in sandbox. */
+  customPresetId?: string | null;
   /** Expert UI mode: reveals technical controls. UI-only, never part of the sandbox config. */
   expertMode?: boolean;
   /** Inference server picker state. UI-only marker; enforcement rules live in allowedDomains. */
@@ -167,4 +169,24 @@ export interface CreateProfileInput {
   extraAllowedDomains?: string[];
   extraCapabilities?: Partial<CapabilitiesConfig>;
   inferenceServers?: InferenceServerEntry[];
+  customPresetId?: string | null;
+}
+
+export type CustomPresetScope = 'app' | 'global';
+
+export interface CustomPreset {
+  id: string;
+  name: string;
+  scope: CustomPresetScope;
+  appId?: string | null;
+  config: SandboxRuntimeConfig;
+}
+
+export interface SaveCustomPresetInput {
+  /** Set to update an existing preset in place instead of creating a new one. */
+  id?: string | null;
+  name: string;
+  scope: CustomPresetScope;
+  appId?: string | null;
+  config: SandboxRuntimeConfig;
 }

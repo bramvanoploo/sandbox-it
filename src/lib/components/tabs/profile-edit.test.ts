@@ -51,6 +51,11 @@ describe('profile edit helpers', () => {
     expect(saved.customized).toBe(true);
   });
 
+  it('persistProfile override clears customized when nothing differs', async () => {
+    const saved = await persistProfile(sampleProfile(), false);
+    expect(saved.customized).toBe(false);
+  });
+
   it('appendPathEntry dedupes across entry forms', () => {
     const p = sampleProfile();
     p.sandbox.filesystem.denyRead = [{ path: '~/x', literal: true }];
