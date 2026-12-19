@@ -6,7 +6,8 @@ use std::path::{Path, PathBuf};
 use super::presets::build_preset_sandbox;
 use super::schema::{
     entry_path, slugify_profile_id, sync_profile_invariants, validate_profile_id, AppCategory,
-    AppProfile, AppTarget, AppType, CommandParameter, LauncherState, PromptsConfig, SeccompConfig,
+    AppProfile, AppTarget, AppType, CommandParameter, InferenceServerEntry, LauncherState,
+    PromptsConfig, SeccompConfig,
 };
 
 #[derive(Debug, Clone, Deserialize)]
@@ -74,6 +75,14 @@ fn atomic_write_json<T: Serialize>(path: &Path, value: &T) -> Result<(), String>
     }
 
     Ok(())
+}
+
+/// Hostnames, IPv4 and bare IPv6 only; blocks scheme/path/space input.
+fn valid_inference_host(host: &str) -> bool {
+    !host.is_empty()
+        && host
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || c == '.' || c == '-' || c == ':')
 }
 
 fn command_basename(cmd: &str) -> String {
@@ -212,6 +221,16 @@ impl ProfileStore {
     ) -> Result<AppProfile, String> {
         let profile_path = self.profile_path(&profile.id)?;
         let runtime_path = self.runtime_path(&profile.id)?;
+        if let Some(entries) = &profile.inference_servers {
+            for entry in entries {
+                if entry.server_id.trim().is_empty()
+                    || entry.port == 0
+                    || !valid_inference_host(&entry.host)
+                {
+                    return Err("Invalid inference server entry".to_string());
+                }
+            }
+        }
         sync_profile_invariants(profile);
 
         // shortcut: profile and runtime writes aren't atomic as a pair; a failed
@@ -347,6 +366,7 @@ impl ProfileStore {
             preset_id: input.preset_id,
             customized: false,
             expert_mode: false,
+            inference_servers: None,
             icon: input.icon.filter(|s| !s.trim().is_empty()),
             app_id: input
                 .app_id
@@ -842,5 +862,65 @@ mod tests {
             "srt-sidecar rejected merged delta config: {}",
             String::from_utf8_lossy(&output.stderr)
         );
+    }
+
+    fn inference_entry(server_id: &str, host: &str, port: u16) -> InferenceServerEntry {
+        InferenceServerEntry {
+            server_id: server_id.to_string(),
+            host: host.to_string(),
+            port,
+        }
+    }
+
+    #[test]
+    fn test_inference_servers_round_trip_through_save() {
+        let tmp = TempStoreDir::new("inference-marker");
+        let store = tmp.store();
+        let mut profile = store
+            .create_from_preset(make_input("Opencode"), None)
+            .expect("create");
+        profile.inference_servers = Some(vec![inference_entry("ollama", "localhost", 11434)]);
+        store.save(&mut profile, None).expect("save with inference entries");
+
+        let loaded = store.get(&profile.id).expect("get");
+        assert_eq!(loaded.inference_servers, profile.inference_servers);
+
+        let raw = serde_json::to_value(&loaded).unwrap();
+        let entries = raw["inferenceServers"].as_array().expect("camelCase key on the wire");
+        assert_eq!(entries[0]["serverId"], "ollama");
+        assert_eq!(entries[0]["host"], "localhost");
+        assert_eq!(entries[0]["port"], 11434);
+    }
+
+    #[test]
+    fn test_save_rejects_malformed_inference_entries() {
+        let tmp = TempStoreDir::new("inference-invalid");
+        let store = tmp.store();
+
+        let mut profile = store
+            .create_from_preset(make_input("Bad"), None)
+            .expect("create");
+        let bad = [
+            inference_entry("", "localhost", 11434),
+            inference_entry("ollama", "", 11434),
+            inference_entry("ollama", "a b", 11434),
+            inference_entry("ollama", "http://x:11434/path", 11434),
+            inference_entry("ollama", "localhost", 0),
+        ];
+        for entry in bad {
+            profile.inference_servers = Some(vec![entry]);
+            let err = store.save(&mut profile, None).expect_err("malformed entry must be rejected");
+            assert!(err.contains("Invalid inference server entry"), "got: {err}");
+        }
+    }
+
+    #[test]
+    fn test_inference_entry_port_out_of_u16_range_fails_deserialization() {
+        // port is u16 on the wire, so an out-of-range port never reaches validation.
+        let err = serde_json::from_str::<InferenceServerEntry>(
+            r#"{"serverId":"ollama","host":"localhost","port":70000}"#,
+        )
+        .expect_err("port 70000 must not deserialize");
+        assert!(err.to_string().contains("70000") || err.to_string().contains("u16"));
     }
 }
