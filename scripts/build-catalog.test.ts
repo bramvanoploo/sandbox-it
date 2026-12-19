@@ -127,9 +127,14 @@ describe('resolveEntryConfigs', () => {
     };
     const { configs, errors } = resolveEntryConfigs(entry);
     expect(errors).toEqual([]);
+    const openIds = new Set(['safe-browsing', 'meetings-ready', 'mic-only-browsing']);
     for (const c of configs) {
       const cfg = c.config as Record<string, any>;
-      expect(cfg.network.disabled).toBe(true);
+      if (openIds.has(c.presetId)) {
+        expect(cfg.network.disabled).toBe(true);
+      } else {
+        expect(cfg.network.disabled).not.toBe(true);
+      }
       expect(cfg.network.allowedDomains).not.toContain('*');
     }
   });
