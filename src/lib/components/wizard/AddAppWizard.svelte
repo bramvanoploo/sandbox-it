@@ -295,7 +295,21 @@
 <div class="max-w-3xl w-full mx-auto space-y-4">
   <div class="flex items-center justify-between gap-3">
     <div>
-      <h2 class="text-base font-semibold">Add Application</h2>
+      <div class="flex items-center gap-2">
+        <h2 class="text-base font-semibold">Add Application</h2>
+        {#if appName.trim()}
+          <span
+            class="inline-flex items-center gap-1.5 rounded-md border border-border bg-muted/60 px-2 py-0.5 text-xs font-medium"
+          >
+            <AppIcon
+              icon={icon}
+              category={selectedCategory ?? 'desktop-utility'}
+              class="size-3.5 shrink-0"
+            />
+            {appName.trim()}
+          </span>
+        {/if}
+      </div>
       <p class="text-xs text-muted-foreground">
         Pick your app and how it's used — Sandbox-It configures safe permissions automatically.
       </p>
