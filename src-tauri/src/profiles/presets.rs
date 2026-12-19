@@ -168,6 +168,20 @@ pub fn list_categories() -> Vec<CategoryDefinition> {
                     ProtectionLevel::Open,
                     false,
                 ),
+                preset(
+                    "offline-browsing",
+                    "Offline Browsing",
+                    "No internet access; Downloads folder writable; mic, camera, and personal home folders blocked.",
+                    ProtectionLevel::Strict,
+                    false,
+                ),
+                preset(
+                    "mic-only-browsing",
+                    "Calls, Mic Only",
+                    "Open internet and microphone for calls, but no camera; personal home folders blocked.",
+                    ProtectionLevel::Balanced,
+                    false,
+                ),
             ],
         },
         CategoryDefinition {
@@ -345,9 +359,9 @@ pub fn list_categories() -> Vec<CategoryDefinition> {
                 ),
                 preset(
                     "api-connected",
-                    "API Connected",
-                    "Localhost access plus specific API domains you add under Permissions.",
-                    ProtectionLevel::Balanced,
+                    "Connected Service",
+                    "Working folder plus open internet for APIs and updates; no display or hardware access.",
+                    ProtectionLevel::Open,
                     false,
                 ),
             ],
@@ -464,6 +478,41 @@ pub fn build_preset_sandbox(
                     audio_playback: true,
                     audio_capture: true,
                     video_capture: true,
+                    desktop_portals: true,
+                    clipboard: true,
+                    ..Default::default()
+                }),
+                network: open_internet_network(),
+                filesystem: base_filesystem(&[folder], true),
+                credentials: None,
+                seccomp: None,
+            })
+        }
+        (AppCategory::WebBrowser, "offline-browsing") => {
+            let folder = resolved_folder(working_dir, "~/Downloads");
+            Ok(SandboxRuntimeConfig {
+                capabilities: Some(CapabilitiesConfig {
+                    display: true,
+                    gpu: true,
+                    audio_playback: true,
+                    desktop_portals: true,
+                    clipboard: true,
+                    ..Default::default()
+                }),
+                network: offline_network(),
+                filesystem: base_filesystem(&[folder], true),
+                credentials: None,
+                seccomp: None,
+            })
+        }
+        (AppCategory::WebBrowser, "mic-only-browsing") => {
+            let folder = resolved_folder(working_dir, "~/Downloads");
+            Ok(SandboxRuntimeConfig {
+                capabilities: Some(CapabilitiesConfig {
+                    display: true,
+                    gpu: true,
+                    audio_playback: true,
+                    audio_capture: true,
                     desktop_portals: true,
                     clipboard: true,
                     ..Default::default()
@@ -717,7 +766,7 @@ pub fn build_preset_sandbox(
             let folder = resolved_folder(working_dir, "~/Projects");
             Ok(SandboxRuntimeConfig {
                 capabilities: Some(CapabilitiesConfig::default()),
-                network: allowlist_network(&["localhost", "127.0.0.1"], Some(true)),
+                network: open_internet_network(),
                 filesystem: base_filesystem(&[folder], true),
                 credentials: None,
                 seccomp: None,
@@ -762,8 +811,8 @@ mod tests {
         let mut total_presets = 0;
         for cat in &categories {
             assert!(
-                (2..=3).contains(&cat.presets.len()),
-                "category {:?} must have 2-3 presets",
+                (2..=4).contains(&cat.presets.len()),
+                "category {:?} must have 2-4 presets",
                 cat.id
             );
             let rec_count = cat.presets.iter().filter(|p| p.recommended).count();
@@ -784,7 +833,7 @@ mod tests {
                 total_presets += 1;
             }
         }
-        assert_eq!(total_presets, 21);
+        assert_eq!(total_presets, 23);
     }
 
     #[test]
@@ -913,12 +962,14 @@ mod tests {
         let open_internet_cases = [
             (AppCategory::WebBrowser, "safe-browsing", AppType::Gui),
             (AppCategory::WebBrowser, "meetings-ready", AppType::Gui),
+            (AppCategory::WebBrowser, "mic-only-browsing", AppType::Gui),
             (AppCategory::AudioProduction, "connected-studio", AppType::Gui),
             (AppCategory::VideoCreative, "streaming-cloud", AppType::Gui),
             (AppCategory::ProductivityChat, "connected-app", AppType::Gui),
             (AppCategory::ProductivityChat, "calls-ready", AppType::Gui),
             (AppCategory::DesktopUtility, "connected-app", AppType::Gui),
             (AppCategory::CliTool, "connected-tool", AppType::Cli),
+            (AppCategory::BackgroundService, "api-connected", AppType::Cli),
         ];
 
         for (cat, preset_id, app_type) in open_internet_cases {
