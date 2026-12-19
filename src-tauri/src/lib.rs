@@ -3,6 +3,7 @@ pub mod bridge;
 pub mod catalog;
 pub mod discovery;
 pub mod icons;
+pub mod inference;
 pub mod launcher;
 pub mod macos_discovery;
 pub mod macos_launcher;
@@ -80,6 +81,9 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             sidecar::check_env,
             theme::get_system_theme,
+            inference::inference_probe_server,
+            inference::inference_scan_ports,
+            inference::inference_is_server_installed,
             profiles::list_categories,
             profiles::list_profiles,
             profiles::get_profile,
