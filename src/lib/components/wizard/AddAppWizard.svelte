@@ -139,12 +139,7 @@
 
   const step1Valid = $derived(appName.trim().length > 0 && command.trim().length > 0);
   const step2Valid = $derived(selectedCategory !== null);
-
-  function basename(path: string): string {
-    const clean = path.trim().replace(/\/+$/, '');
-    const parts = clean.split('/');
-    return parts[parts.length - 1] || clean;
-  }
+  let nameEdited = $state(false);
 
   async function selectInstalledApp(app: DiscoveredApp) {
     selectedDesktopId = app.id;
@@ -219,7 +214,7 @@
     suggestedCategory = null;
     command = picked;
     if (!appName.trim()) {
-      appName = basename(picked);
+      appName = commandBasename(picked);
     }
     if (mode === 'desktop') {
       appType = 'gui';
@@ -352,12 +347,12 @@
     {#each stepItems as item (item.num)}
       <button
         type="button"
-        disabled={(item.num > 1 && !step1Valid) || (item.num > protectionStep && !step2Valid)}
+        disabled={(item.num > 1 && !step1Valid) || (item.num >= protectionStep && !step2Valid)}
         onclick={() => {
           if (
             item.num === 1 ||
-            (item.num >= 2 && item.num <= protectionStep && step1Valid) ||
-            (item.num > protectionStep && step1Valid && step2Valid)
+            (item.num >= 2 && item.num < protectionStep && step1Valid) ||
+            (item.num >= protectionStep && step1Valid && step2Valid)
           ) {
             step = item.num;
           }
@@ -511,8 +506,8 @@
               bind:value={command}
               placeholder="Type a command (Tab autocompletes) or browse…"
               onchange={async (next) => {
-                if (!appName.trim() && next.trim() && !next.endsWith('/')) {
-                  appName = basename(next);
+                if (!nameEdited && next.trim() && !next.endsWith('/')) {
+                  appName = commandBasename(next);
                 }
                 await lookupExecutable(next);
               }}
@@ -526,6 +521,7 @@
               <Input
                 id="wizard-cli-name"
                 bind:value={appName}
+                oninput={() => (nameEdited = true)}
                 placeholder="e.g. OpenCode"
               />
             </div>
@@ -805,6 +801,13 @@
         entries={inferenceEntries}
         onChange={(next) => (inferenceEntries = next)}
       />
+      {#if submitError}
+        <div
+          class="rounded-md border border-destructive/30 bg-destructive/10 p-2.5 text-xs text-destructive"
+        >
+          {submitError}
+        </div>
+      {/if}
       <div class="flex items-center justify-between">
         <Button variant="outline" size="sm" onclick={() => (step = protectionStep)}>
           <ArrowLeft class="size-3.5" />

@@ -2,6 +2,7 @@ use serde::Serialize;
 use std::collections::HashSet;
 use std::fs;
 use std::path::{Path, PathBuf};
+#[cfg(not(target_os = "macos"))]
 use tauri::Emitter;
 
 #[cfg(unix)]
@@ -423,6 +424,7 @@ pub fn complete_command_path(
     matches
 }
 
+#[cfg(not(target_os = "macos"))]
 #[derive(Clone, Serialize)]
 struct DiscoveryProgress {
     done: usize,
@@ -430,7 +432,7 @@ struct DiscoveryProgress {
 }
 
 #[tauri::command]
-pub async fn discover_installed_apps(app: tauri::AppHandle) -> Vec<DiscoveredApp> {
+pub async fn discover_installed_apps(_app: tauri::AppHandle) -> Vec<DiscoveredApp> {
     tauri::async_runtime::spawn_blocking(move || {
         #[cfg(target_os = "macos")]
         {
@@ -441,7 +443,7 @@ pub async fn discover_installed_apps(app: tauri::AppHandle) -> Vec<DiscoveredApp
         #[cfg(not(target_os = "macos"))]
         {
             scan_desktop_dirs_with_progress(&default_desktop_dirs(), |done, total| {
-                let _ = app.emit("discovery-progress", DiscoveryProgress { done, total });
+                let _ = _app.emit("discovery-progress", DiscoveryProgress { done, total });
             })
         }
     })
@@ -452,9 +454,11 @@ pub async fn discover_installed_apps(app: tauri::AppHandle) -> Vec<DiscoveredApp
 #[tauri::command]
 pub async fn autocomplete_command(input: String) -> Vec<String> {
     tauri::async_runtime::spawn_blocking(move || {
-        let path_env = std::env::var("PATH").ok();
+        let joined = std::env::join_paths(crate::paths::effective_path_dirs())
+            .ok()
+            .map(|os| os.to_string_lossy().into_owned());
         let home_dir = dirs::home_dir();
-        complete_command_path(&input, path_env.as_deref(), home_dir.as_deref(), 20)
+        complete_command_path(&input, joined.as_deref(), home_dir.as_deref(), 20)
     })
     .await
     .unwrap_or_default()

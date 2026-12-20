@@ -1,4 +1,5 @@
 use serde::Serialize;
+#[cfg(not(target_os = "macos"))]
 use std::fs;
 use std::io::Read;
 use std::process::{Command, Stdio};
@@ -290,6 +291,24 @@ fn query_portal_appearance(timeout: Duration) -> (Option<String>, Option<String>
     (portal_scheme, portal_accent)
 }
 
+/// Map `defaults read -g AppleAccentColor` values to standard macOS accent hex colors.
+/// Unset / unknown values fall back to macOS Blue (`#007aff`).
+#[cfg(any(target_os = "macos", test))]
+pub fn parse_macos_accent_color(raw: Option<&str>) -> String {
+    match raw.map(str::trim) {
+        Some("-1") => "#8e8e93", // Graphite
+        Some("0") => "#ff3b30",  // Red
+        Some("1") => "#ff9500",  // Orange
+        Some("2") => "#ffcc00",  // Yellow
+        Some("3") => "#34c759",  // Green
+        Some("4") => "#007aff",  // Blue
+        Some("5") => "#af52de",  // Purple
+        Some("6") => "#ff2d55",  // Pink
+        _ => "#007aff",
+    }
+    .to_string()
+}
+
 fn detect_system_theme() -> SystemTheme {
     #[cfg(target_os = "macos")]
     {
@@ -301,9 +320,15 @@ fn detect_system_theme() -> SystemTheme {
         .map(|s| s.trim().eq_ignore_ascii_case("dark"))
         .unwrap_or(false);
 
+        let accent_raw = run_cmd_with_timeout(
+            "defaults",
+            &["read", "-g", "AppleAccentColor"],
+            Duration::from_millis(500),
+        );
+
         return SystemTheme {
             color_scheme: if dark { "dark" } else { "light" }.to_string(),
-            accent_color: None,
+            accent_color: Some(parse_macos_accent_color(accent_raw.as_deref())),
             source: "macos".to_string(),
             palette: None,
         };
@@ -398,6 +423,20 @@ pub async fn get_system_theme() -> SystemTheme {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_parse_macos_accent_color_known_and_default() {
+        assert_eq!(parse_macos_accent_color(None), "#007aff");
+        assert_eq!(parse_macos_accent_color(Some("-1")), "#8e8e93");
+        assert_eq!(parse_macos_accent_color(Some("0")), "#ff3b30");
+        assert_eq!(parse_macos_accent_color(Some("1")), "#ff9500");
+        assert_eq!(parse_macos_accent_color(Some("2")), "#ffcc00");
+        assert_eq!(parse_macos_accent_color(Some("3")), "#34c759");
+        assert_eq!(parse_macos_accent_color(Some("4")), "#007aff");
+        assert_eq!(parse_macos_accent_color(Some("5")), "#af52de");
+        assert_eq!(parse_macos_accent_color(Some("6")), "#ff2d55");
+        assert_eq!(parse_macos_accent_color(Some("unknown")), "#007aff");
+    }
 
     #[test]
     fn test_reject_invalid_hex_color() {

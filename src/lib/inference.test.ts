@@ -25,6 +25,17 @@ describe('inferenceRules', () => {
       '[::1]:8080',
     ]);
   });
+
+  it('normalizes bracketed [::1] and brackets bare IPv6 LAN hosts', () => {
+    expect(inferenceRules({ serverId: 'x', host: '[::1]', port: 8080 })).toEqual([
+      'localhost:8080',
+      '127.0.0.1:8080',
+      '[::1]:8080',
+    ]);
+    expect(inferenceRules({ serverId: 'x', host: 'fd00::1', port: 11434 })).toEqual([
+      '[fd00::1]:11434',
+    ]);
+  });
 });
 
 describe('addInferenceRules', () => {

@@ -23,4 +23,7 @@ dirs = "6"
 toml = "0.8"
 plist = "1"
 rusqlite = { version = "0.44", features = ["bundled"] }
-tauri-plugin-mcp-bridge = "0.13.3"
+tauri-plugin-mcp-bridge = { version = "0.13.3", optional = true }
+
+[features]
+mcp-bridge = ["dep:tauri-plugin-mcp-bridge"]

@@ -15,11 +15,12 @@
   interface Props {
     profile: AppProfile;
     expertMode: boolean;
+    isMacOS?: boolean;
     baseline: SandboxRuntimeConfig;
     onUpdated: (profile: AppProfile) => void;
   }
 
-  let { profile, expertMode, baseline, onUpdated }: Props = $props();
+  let { profile, expertMode, isMacOS = false, baseline, onUpdated }: Props = $props();
 
   let saving = $state(false);
   let saveError = $state<string | null>(null);
@@ -163,7 +164,10 @@
         </div>
       </div>
       <div class="flex gap-2">
-        <Input bind:value={typedPath.allowWrite} placeholder="~/Downloads, ~/.config/app" />
+        <Input
+          bind:value={typedPath.allowWrite}
+          placeholder={isMacOS ? '~/Downloads, ~/Library/Application Support/App' : '~/Downloads, ~/.config/app'}
+        />
         <Button
           variant="outline"
           size="sm"
@@ -240,7 +244,10 @@
         </div>
       </div>
       <div class="flex gap-2">
-        <Input bind:value={typedPath.denyWrite} placeholder="~/Downloads, ~/.config/app" />
+        <Input
+          bind:value={typedPath.denyWrite}
+          placeholder={isMacOS ? '~/Downloads, ~/Library/Application Support/App' : '~/Downloads, ~/.config/app'}
+        />
         <Button
           variant="outline"
           size="sm"

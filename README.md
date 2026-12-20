@@ -1,75 +1,96 @@
 # Sandbox-It
 
+> [!WARNING]
 > **Early development — experimental.** Sandbox-It is pre-1.0: expect rough edges, breaking changes, and gaps. Sandbox enforcement is best-effort today, not a hardened security boundary — use with care.
 
-Least-privilege sandboxing for every app you run — GUI, TUI, or CLI — on Linux and macOS. You choose the folders, hardware, and websites each app may use; everything else is blocked, while the app itself behaves exactly as it normally would.
+Least-privilege sandboxing for every app you run — GUI, TUI, or CLI — on Linux and macOS. You choose the folders, hardware, and websites each app may use; everything else is blocked, while the app itself behaves as it normally would.
 
-![Sandbox-It main window](docs/assets/main-window.png)
+## Why Sandbox-It
 
-## Why
+Modern tools — especially AI coding agents and harnesses — ask for far more access than they need: your SSH keys, cloud credentials, the entire filesystem, and the open internet. An agent that reads a malicious README, follows a prompt-injected instruction, or pulls a poisoned dependency inherits *all* of that access.
 
-Modern tools — especially AI coding agents and harnesses — ask for far more access than they need: your SSH keys, cloud credentials, the whole filesystem, the whole internet. A harness that reads a malicious README, follows a prompt-injected instruction, or pulls a poisoned dependency inherits *all* of that access.
-
-Sandbox-It gives each app a minimal, explicit policy — the files it may write, the domains and ports it may reach, the hardware it may use — enforced by the [`@bramvanoploo/sandbox-runtime`](../sandbox-runtime) engine (bubblewrap + seccomp on Linux, sandbox-exec on macOS). If the policy says no, the kernel says no: the app cannot work around it.
+Sandbox-It gives each app a minimal, explicit policy — the files it may write, the domains and ports it may reach, and the hardware it may use — enforced by the [`@bramvanoploo/sandbox-runtime`](https://github.com/bramvanoploo/sandbox-runtime) engine (bubblewrap + seccomp on Linux, Seatbelt/`sandbox-exec` on macOS). If the policy says no, the kernel says no: the app cannot work around it.
 
 **Who this is for:**
 
-- **Security-focused users** who want browser, chat, and agent apps contained without VMs or dedicated machines.
-- **Organizations** that need to protect source code and data from AI tools, contractors, and untrusted desktop software — per-app policies you can audit and reproduce.
-- **AI enthusiasts** who want to keep using agents and harnesses without handing them `~/.ssh` and the open internet.
+- **Security-focused users** who want browsers, chat clients, and agents contained without VMs or dedicated machines.
+- **Organizations** that need auditable, reproducible per-app policies to protect source code and data from AI tools, contractors, and untrusted desktop software.
+- **AI enthusiasts** who want to use agents and harnesses without handing them `~/.ssh` and unrestricted network access.
 
-## What it protects against
+## Security Model
 
-- Credential theft (`~/.ssh`, `~/.aws`, token files — denied or masked per app)
-- Data exfiltration (network allowlists per domain/port; "open internet" is opt-in, never a wildcard)
-- Prompt-injected file writes (per-app write allowlists; everything else read-only or denied)
-- Hardware snooping (camera, mic, display, GPU, clipboard, PTY are explicit capabilities)
+**What it protects against:**
 
-**What it does not:** protect a compromised kernel, replace secret management, or sandbox the GUI itself. Policies are per-app, not per-process-tree escapes — anything granted can be used by that app.
+- **Credential theft** — `~/.ssh`, `~/.aws`, and token files are denied or masked per app (on macOS, file masking degrades to deny).
+- **Data exfiltration** — network allowlists per domain and port; "open internet" is explicit opt-in, never a `*` wildcard.
+- **Prompt-injected file writes** — per-app write allowlists; everything else is read-only or denied.
+- **Hardware snooping** — camera, microphone, display, GPU, clipboard, and PTY access are explicit capabilities.
 
-## Features
+**Out of scope / limitations:**
 
-- **Per-app sandbox profiles** — filesystem paths, hardware capabilities (display, GPU, audio, camera, clipboard, PTY), network rules (domains, wildcards, IPv4/IPv6, `host:port`), and credential hiding (deny or mask files/env vars, opt-in plaintext injection).
-- **9 app categories with ready-made presets** (AI agent, web browser, audio/video production, chat, CLI tools, services…) so protection is one click; tune every detail afterwards.
-- **Custom presets** — save any tuned configuration as a reusable preset, scoped to a category or global, and apply, promote, demote, or delete it from the wizard or Overview tab.
-- **App catalog with recognition** — ~21,500 known Linux/macOS apps map straight to a category and preset; unknown commands fall back to a heuristic wizard.
-- **Native launchers** — install a `.desktop` entry (Linux/WSL2) or wrapper `.app` (macOS) that runs the app sandboxed, straight from your app menu.
-- **Live sessions** — launch from the GUI, watch blocked activity in real time, allow or deny individual domains/paths on the fly, and answer permission prompts from sandboxed apps.
-- **Inference-server selection** — for ai-agent profiles, probe known local/remote servers (Ollama, LM Studio, llama.cpp, vLLM, Strata, …), allow only the chosen endpoints, and hint when a server is installed but not running.
-- **Backend escape detection & containment (Linux)** — a sandboxed app talking to a host loopback service outside its sandbox is surfaced with a warning, and one click stops the external backend and relaunches the session with it contained inside the sandbox.
-- **Single-instance launch** — launching an app that already runs outside the sandbox prompts you to stop the running copy and start the sandboxed one; the headless launcher enforces the same rule.
-- **System tray, autostart & diagnostics** — sessions at a glance, optional login start, plus an environment check that reports missing sandbox dependencies and WSL/unsandboxed-kernel issues.
+- Does not protect against a compromised kernel, replace a secret manager, or sandbox the Sandbox-It GUI itself.
+- Policies are per-app rather than per-process-tree — anything granted to an app can be used by that app.
 
-![Add-app wizard, inference step](docs/assets/wizard-inference.png)
+## Key Features
 
-## Platforms
+### Profiles & Policy
 
-- **Linux** — all window managers and desktop environments (GNOME, KDE, Sway, Hyprland, i3, XFCE; X11, Wayland), including **WSL2/WSLg**.
-- **macOS** — native `.app` launchers and login-item autostart.
-- No Windows support.
+- **Per-app sandbox profiles** — filesystem paths, hardware capabilities (display, GPU, audio, camera, clipboard, PTY, plus macOS Seatbelt options), network rules (domains, wildcards, IPv4/IPv6, `host:port`, ports), and credential hiding.
+- **9 app categories & 23 built-in presets** — AI agent, web browser, audio/video production, chat, CLI tools, services, and more; start from one click and fine-tune every detail afterwards.
+- **Custom presets** — save any tuned configuration as a reusable category-scoped or global preset, and apply, promote, demote, or delete it from the wizard or Overview tab.
+- **App catalog with recognition** — ~21,500 known Linux and macOS apps map straight to a category and preset; unknown commands fall back to a heuristic wizard.
 
-## Quick start
+### AI Agent Protection
+
+- **Inference-server selection** — for `ai-agent` profiles, probe known local/remote servers (Ollama, LM Studio, llama.cpp, vLLM, Strata, …), allow only the chosen endpoints, and hint when a server is installed but not running.
+- **Backend escape detection & containment** — on both Linux and macOS, if a sandboxed app talks to a host loopback service outside its sandbox, Sandbox-It surfaces a warning and lets you stop the external backend and relaunch the session with it contained inside the sandbox.
+
+### Runtime & Desktop Integration
+
+- **Live sessions** — launch from the GUI, watch blocked activity in real time, allow or deny individual domains on the fly, and answer runtime permission prompts from sandboxed apps.
+- **Native launchers** — install a `.desktop` entry (Linux/WSL2) or wrapper `.app` bundle (macOS) that runs the app sandboxed directly from your app menu.
+- **Single-instance launch guard** — launching an app that is already running outside the sandbox prompts you to stop the running copy and start the sandboxed one; the headless launcher enforces the same rule.
+- **System tray, autostart & diagnostics** — active sessions at a glance, optional login start, and an environment check reporting missing sandbox dependencies and platform caveats.
+
+## Supported Platforms
+
+| Platform | Sandbox engine | Native launchers | Autostart | Notes |
+| --- | --- | --- | --- | --- |
+| **Linux** (X11 / Wayland, all WMs & DEs) | `bubblewrap` + `seccomp` | `.desktop` in `~/.local/share/applications` | XDG autostart | Requires `bwrap` and `socat` |
+| **WSL2 / WSLg** | `bubblewrap` + `seccomp` | `.desktop` | XDG autostart | Supports `/mnt/wslg` and `/dev/dxg`; host inference servers need Windows host IP unless mirrored |
+| **macOS** (Apple Silicon & Intel) | Seatbelt (`sandbox-exec`) | Wrapper `.app` in `~/Applications` | LaunchAgent | Universal binary; TCC & Gatekeeper apply to wrapper apps |
+
+No Windows support.
+
+## Quick Start
+
+### Prerequisites
+
+- **pnpm** (frontend), **Bun** (sidecar & catalog scripts), and a **Rust toolchain** (Tauri backend)
+- A sibling checkout of [`sandbox-runtime`](https://github.com/bramvanoploo/sandbox-runtime) at `../sandbox-runtime` (override with `SANDBOX_RUNTIME_DIR`)
+- **Linux runtime dependencies:** `bwrap` and `socat` (reported in-app under **System & Diagnostics** if missing)
+
+### Build & Run
 
 ```bash
 pnpm install
-pnpm build:sidecar      # compiles srt-sidecar from a sibling ../sandbox-runtime checkout (needs bun)
+pnpm build:sidecar      # compiles srt-sidecar from ../sandbox-runtime (needs bun)
 pnpm catalog:build      # compiles catalog/apps/*.toml into src-tauri/resources/catalog.db
 pnpm tauri dev          # run the app
 ```
-
-Runtime requirements on Linux: `bwrap` and `socat` (the in-app **System & Diagnostics** page reports anything missing, with remediation hints).
 
 ## Documentation
 
 | Guide | Contents |
 | --- | --- |
 | [docs/architecture.md](docs/architecture.md) | Tech stack, sidecar protocol, process model, platform adapters, data layout |
-| [docs/usage.md](docs/usage.md) | Using the app: wizard, presets, permissions, prompts, activity, launchers, tray, settings |
-| [docs/profiles.md](docs/profiles.md) | Profile schema, categories, presets, and how profiles map to `SandboxRuntimeConfig` |
-| [docs/catalog.md](docs/catalog.md) | Catalog format, matching, curated vs. generated entries, build pipeline |
-| [docs/development.md](docs/development.md) | Dev setup, scripts, tests, verification commands |
+| [docs/usage.md](docs/usage.md) | Using the app: wizard, presets, tabs, launching, escape containment, tray, diagnostics |
+| [docs/profiles.md](docs/profiles.md) | Profile schema, categories, presets, custom presets, `SandboxRuntimeConfig` mapping |
+| [docs/catalog.md](docs/catalog.md) | Catalog format, matching precedence, curated vs. generated entries, build pipeline |
+| [docs/development.md](docs/development.md) | Dev setup, scripts, tests, CI, verification commands |
+| [docs/macos-only-work.md](docs/macos-only-work.md) | macOS hardware verification status and remaining interactive checks |
 | [docs/aur.md](docs/aur.md) | AUR package: submission, checksums, per-release updates |
-| [docs/superpowers/specs/](docs/superpowers/specs/) | Design specs for every feature, for future reviewers |
+| [docs/superpowers/specs/](docs/superpowers/specs/) | Design specs for features and architecture decisions |
 
 ## License
 

@@ -175,19 +175,14 @@ pub fn run_headless_profile(profile_id: &str) -> i32 {
         profile = updated;
     }
 
-    if profile.target.chromium_proxy_hint
-        && profile.sandbox.network.disabled != Some(true)
-        && !profile
-            .target
-            .args
-            .iter()
-            .any(|a| a.starts_with("--proxy-server"))
-    {
-        profile
-            .target
-            .args
-            .push("--proxy-server=http://127.0.0.1:3128".to_string());
-    }
+    let (cmd_str, cmd_args) = crate::sessions::apply_chromium_proxy_hint(
+        &profile.target.command,
+        &profile.target.args,
+        profile.target.chromium_proxy_hint,
+        profile.sandbox.network.disabled != Some(true),
+    );
+    profile.target.command = cmd_str;
+    profile.target.args = cmd_args;
 
     let work_dir = expand_tilde_working_dir(
         profile.target.working_dir.as_deref(),
@@ -206,7 +201,8 @@ pub fn run_headless_profile(profile_id: &str) -> i32 {
     let args = build_sidecar_args(&runtime_path, &profile, None, None);
     let mut cmd = Command::new(&sidecar_path);
     cmd.args(&args);
-    prepare_app_data_env(&profile.id, &mut cmd);
+    prepare_app_data_env(&profile.id, profile.app_type, &mut cmd);
+    crate::paths::apply_effective_path_env(&mut cmd);
     if let Some(dir) = work_dir.as_deref() {
         cmd.current_dir(dir);
     }
@@ -242,13 +238,16 @@ fn run_with_tray_bridge(
     let args = build_sidecar_args(runtime_path, profile, Some(3), Some(4));
     let mut cmd = Command::new(sidecar_path);
     cmd.args(&args);
-    prepare_app_data_env(&profile.id, &mut cmd);
+    prepare_app_data_env(&profile.id, profile.app_type, &mut cmd);
+    crate::paths::apply_effective_path_env(&mut cmd);
     if let Some(dir) = work_dir {
         cmd.current_dir(dir);
     }
 
     unsafe {
-        cmd.pre_exec(sidecar_pipe_preexec(events_w, control_r, events_r, control_w));
+        cmd.pre_exec(sidecar_pipe_preexec(
+            events_w, control_r, events_r, control_w, true,
+        ));
     }
 
     let mut child: Child = match cmd.spawn() {
@@ -310,19 +309,24 @@ fn run_with_tray_bridge(
         }
     });
 
-    // Relay sidecar events_r -> daemon socket
+    // Relay sidecar events_r -> daemon socket. If the tray exits, stop writing to
+    // the socket but keep draining events_r so the sidecar does not hit EPIPE.
     let mut sock_writer = stream;
+    let mut socket_alive = true;
     let ev_file = unsafe { File::from_raw_fd(events_r) };
     let ev_reader = BufReader::new(ev_file);
     for line in ev_reader.lines().map_while(Result::ok) {
+        if !socket_alive {
+            continue;
+        }
         if let Ok(msg) = serde_json::to_string(&BridgeClientMsg::SidecarEvent { line }) {
             if writeln!(sock_writer, "{msg}").is_err() || sock_writer.flush().is_err() {
-                break;
+                socket_alive = false;
             }
         }
     }
 
-    child.wait().ok().and_then(|s| s.code()).unwrap_or(0)
+    child.wait().ok().and_then(|s| s.code()).unwrap_or(1)
 }
 
 #[cfg(test)]

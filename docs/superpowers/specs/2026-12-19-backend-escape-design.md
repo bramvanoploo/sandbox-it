@@ -1,6 +1,6 @@
 # Backend Escape Detection & Containment — Design
 
-Date: 2026-12-19 · Status: design agreed with human partner in chat; ready to build
+Date: 2026-12-19 · Status: implemented & verified on Linux and macOS
 
 ## Intent & why
 
@@ -109,9 +109,11 @@ service-managed process.
 **macOS probe (same warning, different mechanism).** Seatbelt has no per-process netns, so there
 is no `/proc/<pid>/net/tcp` to read. Instead:
 
-- `lsof -nP -iTCP -sTCP:LISTEN` → listening ports and owning PIDs.
-- `ps -o pid=,ppid=,comm=` → parentage map, walk descendants of the session PID.
+- `lsof -nP -F pn -iTCP -sTCP:LISTEN|ESTABLISHED` → listening and established loopback TCP sockets and owning PIDs.
+- `ps -axo pid=,ppid=,comm=` → space-safe parentage map, walk descendants of the session PID.
+- `KERN_PROCARGS2` via `sysctl` → full argv for detected backend processes; `launchctl` `bootout`/`bootstrap` stops/restores `KeepAlive` LaunchAgents (`SIGTERM` for plain processes).
 - Flag any listener on a loopback port whose PID is not a descendant and is not excluded.
+- On macOS, the containment wrapper sets `allowLocalBinding: true` so Seatbelt permits frontend↔backend loopback communication.
 
 Because macOS shares the host network stack, the sandboxed GUI's connections to those ports are
 already permitted — that is the silent case this warning exists for.

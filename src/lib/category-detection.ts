@@ -1,3 +1,4 @@
+import { commandBasename } from '$lib/catalog';
 import type { DiscoveredApp } from '$lib/types/discovery';
 import type { AppCategory } from '$lib/types/profile';
 
@@ -9,12 +10,6 @@ const AI_AGENT_RE =
   /\b(antigravity|agentic|omarchy-agent|claude|opencode|codex|aider|goose|cursor|windsurf|cline|kiro)\b/i;
 const PRODUCTIVITY_RE = /\b(obsidian|libreoffice|slack|discord|signal|telegram|thunderbird|element|notion|mail|calendar|notes|reminders|contacts|facetime)\b/i;
 const DESKTOP_UTILITY_RE = /\b(calculator|gnome-calculator|evince|okular|loupe|eog|file-roller|ark|textedit|font book|preview|dictionary)\b/i;
-
-function commandBasename(cmd: string): string {
-  const clean = cmd.trim().replace(/\/+$/, '');
-  const idx = clean.lastIndexOf('/');
-  return idx >= 0 ? clean.slice(idx + 1) : clean;
-}
 
 function hasAny(haystack: Set<string>, needles: string[]): boolean {
   return needles.some((n) => haystack.has(n));

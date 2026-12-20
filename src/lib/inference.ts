@@ -42,9 +42,12 @@ export const LOCKED_INFERENCE_APP_IDS = new Set([
 const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '::1']);
 
 export function inferenceRules(entry: InferenceServerEntry): string[] {
-  return LOOPBACK_HOSTS.has(entry.host)
-    ? [`localhost:${entry.port}`, `127.0.0.1:${entry.port}`, `[::1]:${entry.port}`]
-    : [`${entry.host}:${entry.port}`];
+  const bare = entry.host.trim().replace(/^\[/, '').replace(/\]$/, '');
+  if (LOOPBACK_HOSTS.has(bare)) {
+    return [`localhost:${entry.port}`, `127.0.0.1:${entry.port}`, `[::1]:${entry.port}`];
+  }
+  const formattedHost = bare.includes(':') ? `[${bare}]` : bare;
+  return [`${formattedHost}:${entry.port}`];
 }
 
 export function addInferenceRules(domains: string[], entry: InferenceServerEntry): string[] {

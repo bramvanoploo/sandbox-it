@@ -37,9 +37,10 @@ mod tests {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    #[allow(unused_mut)]
     let mut builder = tauri::Builder::default();
 
-    #[cfg(debug_assertions)]
+    #[cfg(all(debug_assertions, feature = "mcp-bridge"))]
     {
         // Dev-only MCP bridge for AI tooling (tauri-mcp). Unauthenticated WebSocket,
         // so bind localhost only.
@@ -128,10 +129,22 @@ pub fn run() {
         .build(tauri::generate_context!())
         .expect("error while building sandbox-it")
         .run(|app_handle, event| {
+            #[cfg(target_os = "macos")]
+            if let tauri::RunEvent::Reopen {
+                has_visible_windows: false,
+                ..
+            } = event
+            {
+                if let Some(window) = app_handle.get_webview_window("main") {
+                    let _ = window.show();
+                    let _ = window.set_focus();
+                }
+            }
             if let tauri::RunEvent::Exit = event {
-                app_handle
-                    .state::<sessions::SessionManager>()
-                    .stop_all_gui_sessions(app_handle);
+                let manager = app_handle.state::<sessions::SessionManager>();
+                if !manager.keep_sessions_on_exit() {
+                    manager.stop_all_gui_sessions(app_handle);
+                }
             }
         });
 }

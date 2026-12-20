@@ -105,7 +105,10 @@ pub fn parse_macos_app_bundle(bundle_dir: &Path) -> Option<DiscoveredApp> {
             } else {
                 raw_icon.to_string()
             }
-        });
+        })
+        // Modern Apple apps ship Assets.car icons without CFBundleIconFile;
+        // store the .app bundle path so icons.rs can render via NSWorkspace.
+        .or_else(|| Some(bundle_dir.to_string_lossy().into_owned()));
 
     let categories = dict
         .get("LSApplicationCategoryType")

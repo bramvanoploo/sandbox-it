@@ -62,6 +62,7 @@ export interface NetworkConfig {
   allowAllUnixSockets?: boolean;
   allowUnixSockets?: string[];
   allowUnauthenticatedHttpProxy?: boolean;
+  allowMachLookup?: string[];
 }
 
 /** Runtime path entry: plain string, or `{ path, literal: true }` (no glob expansion, no symlink resolution). */
@@ -105,6 +106,10 @@ export interface SandboxRuntimeConfig {
   filesystem: FilesystemConfig;
   credentials?: CredentialsConfig;
   seccomp?: SeccompConfig;
+  allowBrowserProcess?: boolean;
+  allowAppleEvents?: boolean;
+  allowProcessSignals?: boolean;
+  enableWeakerNetworkIsolation?: boolean;
 }
 
 export interface InferenceServerEntry {

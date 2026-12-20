@@ -58,3 +58,9 @@ The Permissions tab is a stack of four cards with shallow control: Files & Folde
 ## Left to the builder
 
 Exact expert-section copy and warning wording; whether the literal toggle is a per-row icon or a select; nav overflow styling.
+
+## Implementation update (macOS parity)
+
+- Added macOS Seatbelt capabilities to `schema.rs`, `profile.ts`, `preset-diff.ts`, and `HardwareTab.svelte`: `allowBrowserProcess` (enabled on `web-browser` presets), `allowAppleEvents`, `enableWeakerNetworkIsolation`, and `allowProcessSignals`.
+- Added `network.allowMachLookup` in expert mode on `NetworkTab.svelte`.
+- Adapted platform-aware copy and visibility across `HardwareTab.svelte`, `NetworkTab.svelte`, `CredentialsTab.svelte` (noting file `mask` degrades to `deny` on macOS), and `FilesTab.svelte`.

@@ -27,6 +27,9 @@ if [[ -z "$TARGET_TRIPLE" ]]; then
   exit 1
 fi
 
+RUNTIME_VERSION="$(bun -e 'console.log(require(process.argv[1]).version)' "$SANDBOX_RUNTIME_DIR/package.json" 2>/dev/null || echo "0.0.0")"
+VERSION_DEFINE="process.env.SRT_EMBEDDED_VERSION=\"${RUNTIME_VERSION}\""
+
 BINARIES_DIR="$REPO_ROOT/src-tauri/binaries"
 mkdir -p "$BINARIES_DIR"
 
@@ -34,8 +37,8 @@ OS_NAME="$(uname -s)"
 if [[ "$OS_NAME" == "Darwin" ]]; then
   for pair in "x86_64-apple-darwin bun-darwin-x64" "aarch64-apple-darwin bun-darwin-arm64"; do
     set -- $pair
-    echo "Building srt-sidecar for $1..."
-    bun build --compile --target="$2" "$CLI_ENTRY" --outfile "$BINARIES_DIR/srt-sidecar-$1"
+    echo "Building srt-sidecar for $1 (v${RUNTIME_VERSION})..."
+    bun build --compile --define "$VERSION_DEFINE" --target="$2" "$CLI_ENTRY" --outfile "$BINARIES_DIR/srt-sidecar-$1"
     chmod +x "$BINARIES_DIR/srt-sidecar-$1"
     codesign --force --sign - "$BINARIES_DIR/srt-sidecar-$1"
   done
@@ -49,8 +52,8 @@ if [[ "$OS_NAME" == "Darwin" ]]; then
   codesign --force --sign - "$OUT_BIN"
 else
   OUT_BIN="$BINARIES_DIR/srt-sidecar-${TARGET_TRIPLE}"
-  echo "Building srt-sidecar for ${TARGET_TRIPLE}..."
-  bun build --compile "$CLI_ENTRY" --outfile "$OUT_BIN"
+  echo "Building srt-sidecar for ${TARGET_TRIPLE} (v${RUNTIME_VERSION})..."
+  bun build --compile --define "$VERSION_DEFINE" "$CLI_ENTRY" --outfile "$OUT_BIN"
   chmod +x "$OUT_BIN"
 fi
 if [[ "$OS_NAME" == "Linux" ]]; then

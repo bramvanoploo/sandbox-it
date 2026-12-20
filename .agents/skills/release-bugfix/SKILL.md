@@ -1,15 +1,15 @@
 ---
-name: release-minor
-description: Use when the user asks to cut a minor release or tag a minor version. First bumps the minor version, then enforces the order docs → feature into development → MR to main → green pipelines → explicit confirmation → tag and release.
+name: release-bugfix
+description: Use when the user asks to cut a bugfix release or tag a patch version. First bumps the patch version, then enforces the order docs → feature into development → MR to main → green pipelines → explicit confirmation → tag and release.
 ---
 
-# Minor release flow
+# Bugfix release flow
 
 Run the steps in order. Never reorder, never skip a gate. Step 5 is mandatory even if the user already said "cut the release" earlier. Code review is done manually by the user, not part of this skill.
 
 ## 0. Version
 
-This is a minor release: bump the minor component (X.Y.Z → X.(Y+1).0). Propose the next version and confirm it with the user before editing. Bump all four spots: `package.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml`, and the `sandbox-it` entry in `src-tauri/Cargo.lock`. Verify with `cargo metadata --offline --format-version 1` in `src-tauri`.
+This is a bugfix release: bump the patch component (X.Y.Z → X.Y.(Z+1)). Propose the next version and confirm it with the user before editing. Bump all four spots: `package.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml`, and the `sandbox-it` entry in `src-tauri/Cargo.lock`. Verify with `cargo metadata --offline --format-version 1` in `src-tauri`.
 
 ## 1. Docs
 
@@ -29,7 +29,7 @@ Merge the PR once green, then wait for the `main` pipeline (push event, all test
 
 ## 5. Confirm (mandatory)
 
-Ask the user via the `question` tool: release vX.Y.Z now? A previous "cut the release" message does NOT count — ask again here. Never tag or release without an explicit yes.
+Ask the user explicitly (using your question tool if available): release vX.Y.Z now? A previous "cut the release" message does NOT count — ask again here. Never tag or release without an explicit yes.
 
 ## 6. Tag and release
 

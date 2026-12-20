@@ -125,6 +125,8 @@ pub struct NetworkConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_unauthenticated_http_proxy: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub allow_mach_lookup: Option<Vec<String>>,
 }
 
 /// Runtime path entry: plain string, or `{ path, literal: true }` (no glob expansion,
@@ -192,6 +194,14 @@ pub struct SandboxRuntimeConfig {
     pub credentials: Option<serde_json::Value>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub seccomp: Option<SeccompConfig>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub allow_browser_process: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub allow_apple_events: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub allow_process_signals: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub enable_weaker_network_isolation: Option<bool>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
@@ -389,6 +399,7 @@ mod tests {
                 },
                 credentials: None,
                 seccomp: None,
+                ..Default::default()
             },
         }
     }
@@ -519,9 +530,10 @@ mod tests {
     #[test]
     #[cfg(target_os = "linux")]
     fn test_app_data_write_skipped_when_disabled() {
+        let profile = sample_profile();
         let mut cfg = SandboxRuntimeConfig::default();
         cfg.filesystem.disabled = Some(true);
-        crate::profiles::store::ensure_runtime_app_data_allow_write("p", &mut cfg);
+        crate::profiles::store::ensure_runtime_app_data_allow_write(&profile, &mut cfg);
         assert!(cfg.filesystem.allow_write.is_empty());
     }
 }

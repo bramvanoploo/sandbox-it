@@ -119,16 +119,67 @@ fn preset_applies_to(preset: &CustomPreset, category: AppCategory) -> bool {
     }
 }
 
+#[cfg(any(target_os = "macos", test))]
+fn is_safe_path_component(s: &str) -> bool {
+    !s.is_empty()
+        && s != "."
+        && s != ".."
+        && !s.contains('/')
+        && !s.contains('\\')
+        && !s.contains('\0')
+}
+
+#[cfg(any(target_os = "macos", test))]
+fn macos_gui_app_data_paths(command: &str, name: &str, app_id: Option<&str>) -> Vec<String> {
+    let mut paths = Vec::new();
+    let stem = command
+        .split(".app/")
+        .next()
+        .filter(|prefix| prefix.len() < command.len())
+        .and_then(|prefix| Path::new(prefix).file_name())
+        .and_then(|n| n.to_str())
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .unwrap_or_else(|| name.trim());
+
+    if is_safe_path_component(stem) {
+        paths.push(format!("~/Library/Application Support/{stem}"));
+        paths.push(format!("~/Library/Caches/{stem}"));
+    }
+
+    if let Some(bid) = app_id
+        .map(str::trim)
+        .filter(|s| s.contains('.') && is_safe_path_component(s))
+    {
+        paths.push(format!("~/Library/Application Support/{bid}"));
+        paths.push(format!("~/Library/Caches/{bid}"));
+        paths.push(format!("~/Library/Preferences/{bid}.plist"));
+    }
+
+    paths
+}
+
+fn valid_mach_service(name: &str) -> bool {
+    if name.is_empty() || name.chars().any(char::is_whitespace) {
+        return false;
+    }
+    let valid_char = |c: char| c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '-');
+    match name.find('*') {
+        None => name.chars().all(valid_char),
+        Some(idx) => idx > 0 && idx == name.len() - 1 && name[..idx].chars().all(valid_char),
+    }
+}
+
 pub fn ensure_runtime_app_data_allow_write(
-    profile_id: &str,
+    profile: &AppProfile,
     runtime_cfg: &mut super::schema::SandboxRuntimeConfig,
 ) {
-    #[cfg(target_os = "linux")]
-    {
-        if runtime_cfg.filesystem.disabled == Some(true) {
-            return;
-        }
-        if let Ok(app_data) = crate::paths::app_data_dir(profile_id) {
+    if runtime_cfg.filesystem.disabled == Some(true) {
+        return;
+    }
+
+    if crate::paths::uses_xdg_app_data(profile.app_type) {
+        if let Ok(app_data) = crate::paths::app_data_dir(&profile.id) {
             let path_str = app_data.to_string_lossy().into_owned();
             if !runtime_cfg
                 .filesystem
@@ -139,10 +190,25 @@ pub fn ensure_runtime_app_data_allow_write(
                 runtime_cfg.filesystem.allow_write.push(path_str.into());
             }
         }
+        return;
     }
-    #[cfg(not(target_os = "linux"))]
-    {
-        let _ = (profile_id, runtime_cfg);
+
+    #[cfg(target_os = "macos")]
+    if matches!(profile.app_type, AppType::Gui) {
+        for path_str in macos_gui_app_data_paths(
+            &profile.target.command,
+            &profile.name,
+            profile.app_id.as_deref(),
+        ) {
+            if !runtime_cfg
+                .filesystem
+                .allow_write
+                .iter()
+                .any(|p| entry_path(p) == &path_str)
+            {
+                runtime_cfg.filesystem.allow_write.push(path_str.into());
+            }
+        }
     }
 }
 
@@ -251,7 +317,6 @@ impl ProfileStore {
         seccomp_apply_path: Option<&Path>,
     ) -> Result<AppProfile, String> {
         let profile_path = self.profile_path(&profile.id)?;
-        let runtime_path = self.runtime_path(&profile.id)?;
         if profile.category != AppCategory::AiAgent && profile.inference_servers.is_some() {
             return Err("Inference servers are only valid for ai-agent profiles".to_string());
         }
@@ -265,14 +330,37 @@ impl ProfileStore {
                 }
             }
         }
+        if let Some(services) = &profile.sandbox.network.allow_mach_lookup {
+            for svc in services {
+                if !valid_mach_service(svc) {
+                    return Err(format!(
+                        "Invalid allowMachLookup entry '{svc}': only letters, digits, '.', '_', '-' and at most one trailing '*' are allowed"
+                    ));
+                }
+            }
+        }
         sync_profile_invariants(profile);
 
         // shortcut: profile and runtime writes aren't atomic as a pair; a failed
         // runtime write leaves the stored profile newer — self-heals on next save.
         atomic_write_json(&profile_path, profile)?;
 
+        self.write_runtime_only(profile, seccomp_apply_path)?;
+
+        Ok(profile.clone())
+    }
+
+    /// Write only the resolved runtime `<id>.sandbox.json` without modifying the persisted
+    /// profile JSON (used by containment relaunches that need ephemeral runtime flags such
+    /// as `allowLocalBinding: true` on macOS).
+    pub fn write_runtime_only(
+        &self,
+        profile: &AppProfile,
+        seccomp_apply_path: Option<&Path>,
+    ) -> Result<(), String> {
+        let runtime_path = self.runtime_path(&profile.id)?;
         let mut runtime_cfg = profile.sandbox.clone();
-        ensure_runtime_app_data_allow_write(&profile.id, &mut runtime_cfg);
+        ensure_runtime_app_data_allow_write(profile, &mut runtime_cfg);
         // Chromium sends unauthenticated proxy requests; the runtime blocks
         // plain HTTP otherwise (407/403). Only for the runtime config, never
         // the stored profile.
@@ -291,9 +379,7 @@ impl ProfileStore {
                 });
             }
         }
-        atomic_write_json(&runtime_path, &runtime_cfg)?;
-
-        Ok(profile.clone())
+        atomic_write_json(&runtime_path, &runtime_cfg)
     }
 
     fn find_duplicate_app(
@@ -1425,5 +1511,72 @@ mod tests {
             .apply_preset(&created.id, AppCategory::CliTool, "connected-tool", false, None)
             .expect("apply_preset");
         assert_eq!(reset.inference_servers, None);
+    }
+
+    #[test]
+    fn test_valid_mach_service_enforces_single_trailing_wildcard() {
+        assert!(valid_mach_service("com.apple.pasteboard.1"));
+        assert!(valid_mach_service("com.vendor.*"));
+        assert!(valid_mach_service("org.example.svc_1-beta"));
+        assert!(!valid_mach_service(""));
+        assert!(!valid_mach_service("*"));
+        assert!(!valid_mach_service("com.*.foo"));
+        assert!(!valid_mach_service("com.apple.**"));
+        assert!(!valid_mach_service("com.apple.foo bar"));
+    }
+
+    #[test]
+    fn test_write_runtime_only_does_not_overwrite_stored_profile() {
+        let tmp = TempStoreDir::new("runtime-only");
+        let store = tmp.store();
+        let mut p = make_input("TestApp");
+        p.command = "/Applications/TestApp.app/Contents/MacOS/TestApp".to_string();
+        let mut profile = store.create_from_preset(p, None).unwrap();
+        let original_allow_local = profile.sandbox.network.allow_local_binding;
+
+        profile.sandbox.network.allow_local_binding = Some(true);
+        store.write_runtime_only(&profile, None).unwrap();
+
+        let stored = store.get(&profile.id).unwrap();
+        assert_eq!(stored.sandbox.network.allow_local_binding, original_allow_local);
+
+        let runtime_raw = fs::read_to_string(store.runtime_path(&profile.id).unwrap()).unwrap();
+        let runtime_json: serde_json::Value = serde_json::from_str(&runtime_raw).unwrap();
+        assert_eq!(
+            runtime_json["network"]["allowLocalBinding"],
+            serde_json::json!(true)
+        );
+    }
+
+    #[test]
+    fn test_macos_gui_app_data_paths() {
+        let app_bundle = macos_gui_app_data_paths(
+            "/Applications/Visual Studio Code.app/Contents/MacOS/Electron",
+            "VS Code",
+            Some("com.microsoft.VSCode"),
+        );
+        assert_eq!(
+            app_bundle,
+            vec![
+                "~/Library/Application Support/Visual Studio Code",
+                "~/Library/Caches/Visual Studio Code",
+                "~/Library/Application Support/com.microsoft.VSCode",
+                "~/Library/Caches/com.microsoft.VSCode",
+                "~/Library/Preferences/com.microsoft.VSCode.plist",
+            ]
+        );
+
+        let fallback = macos_gui_app_data_paths("/usr/local/bin/mytool", "My Tool", Some("mytool"));
+        assert_eq!(
+            fallback,
+            vec![
+                "~/Library/Application Support/My Tool",
+                "~/Library/Caches/My Tool",
+            ]
+        );
+
+        let unsafe_names =
+            macos_gui_app_data_paths("/usr/local/bin/evil", "../../.ssh", Some("../evil.app"));
+        assert!(unsafe_names.is_empty(), "{unsafe_names:?}");
     }
 }

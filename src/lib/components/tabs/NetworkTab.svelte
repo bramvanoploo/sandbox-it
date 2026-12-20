@@ -17,11 +17,12 @@
   interface Props {
     profile: AppProfile;
     expertMode: boolean;
+    isMacOS?: boolean;
     baseline: SandboxRuntimeConfig;
     onUpdated: (profile: AppProfile) => void;
   }
 
-  let { profile, expertMode, baseline, onUpdated }: Props = $props();
+  let { profile, expertMode, isMacOS = false, baseline, onUpdated }: Props = $props();
 
   let newDomain = $state('');
   let newDeniedDomain = $state('');
@@ -30,6 +31,7 @@
   );
   let deniedPortsInput = $state(untrack(() => profile.sandbox.network.deniedPorts?.join(', ') ?? ''));
   let newUnixSocket = $state('');
+  let newMachService = $state('');
   let saving = $state(false);
   let saveError = $state<string | null>(null);
 
@@ -39,7 +41,14 @@
     saving = true;
     saveError = null;
     try {
-      onUpdated(await resetSandboxField(profile, key, baseline));
+      const updated = await resetSandboxField(profile, key, baseline);
+      onUpdated(updated);
+      if (key === 'net.allowedPorts') {
+        allowedPortsInput = updated.sandbox.network.allowedPorts?.join(', ') ?? '';
+      }
+      if (key === 'net.deniedPorts') {
+        deniedPortsInput = updated.sandbox.network.deniedPorts?.join(', ') ?? '';
+      }
     } catch (err) {
       saveError = err instanceof Error ? err.message : String(err);
     } finally {
@@ -216,6 +225,39 @@
     next.sandbox.network.allowUnixSockets = (next.sandbox.network.allowUnixSockets ?? []).filter(
       (p) => p !== path,
     );
+    await persist(next);
+  }
+
+  function isValidMachService(name: string): boolean {
+    if (!name || /\s/.test(name)) return false;
+    const starIdx = name.indexOf('*');
+    if (starIdx === -1) return /^[A-Za-z0-9._-]+$/.test(name);
+    return starIdx === name.length - 1 && starIdx > 0 && /^[A-Za-z0-9._-]+$/.test(name.slice(0, -1));
+  }
+
+  async function addMachService() {
+    const svc = newMachService.trim();
+    if (!svc) return;
+    if (!isValidMachService(svc)) {
+      saveError =
+        'Mach service names may contain letters, digits, dots, underscores, or hyphens, with at most one trailing "*".';
+      return;
+    }
+    const next = cloneProfile(profile);
+    const list = next.sandbox.network.allowMachLookup ?? [];
+    if (!list.includes(svc)) {
+      list.push(svc);
+      next.sandbox.network.allowMachLookup = list;
+    }
+    newMachService = '';
+    await persist(next);
+  }
+
+  async function removeMachService(svc: string) {
+    const next = cloneProfile(profile);
+    const list = (next.sandbox.network.allowMachLookup ?? []).filter((s) => s !== svc);
+    if (list.length > 0) next.sandbox.network.allowMachLookup = list;
+    else delete next.sandbox.network.allowMachLookup;
     await persist(next);
   }
 
@@ -507,7 +549,11 @@
             void addUnixSocket();
           }}
         >
-          <Input bind:value={newUnixSocket} placeholder="/run/user/1000/keyring/ssh" class="font-mono" />
+          <Input
+            bind:value={newUnixSocket}
+            placeholder={isMacOS ? '/tmp/app.sock' : '/run/user/1000/keyring/ssh'}
+            class="font-mono"
+          />
           <Button type="submit" variant="outline" size="sm" disabled={saving || !newUnixSocket.trim()}>
             <Plus class="size-3.5" />
             Allow
@@ -532,6 +578,57 @@
           </div>
         {/if}
       </div>
+
+      {#if isMacOS}
+        <div class="space-y-2 border-t border-border pt-3">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-medium">Mach / XPC services (macOS)</p>
+            {#if changed.has('net.allowMachLookup')}
+              <ModifiedField onReset={() => resetAction('net.allowMachLookup')} disabled={saving} />
+            {/if}
+          </div>
+          <form
+            class="flex items-center gap-1.5"
+            onsubmit={(e) => {
+              e.preventDefault();
+              void addMachService();
+            }}
+          >
+            <Input
+              bind:value={newMachService}
+              placeholder="com.apple.example or com.vendor.*"
+              class="font-mono"
+            />
+            <Button
+              type="submit"
+              variant="outline"
+              size="sm"
+              disabled={saving || !newMachService.trim()}
+            >
+              <Plus class="size-3.5" />
+              Allow
+            </Button>
+          </form>
+          {#if (profile.sandbox.network.allowMachLookup?.length ?? 0) > 0}
+            <div class="divide-y divide-border rounded-md border border-border bg-muted/60">
+              {#each profile.sandbox.network.allowMachLookup ?? [] as svc (svc)}
+                <div class="flex items-center justify-between gap-2 px-3 py-1.5">
+                  <span class="text-xs font-mono truncate">{svc}</span>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label="Remove Mach service"
+                    onclick={() => removeMachService(svc)}
+                    disabled={saving}
+                  >
+                    <Trash2 class="size-3.5 text-muted-foreground" />
+                  </Button>
+                </div>
+              {/each}
+            </div>
+          {/if}
+        </div>
+      {/if}
     </Card>
   {/if}
 </div>
