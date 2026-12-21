@@ -107,11 +107,11 @@ the menu.
     dot inside the shield (green Strict / blue Balanced / amber Attention / red Bypassed,
     reusing the existing palette).
   - Per-app menu: disabled "Sandbox-It" title row above the app header; disabled header
-    `Name — preset label` (or "Unprotected"); counts line `N allowed · N blocked — View
-    Activity` (clickable → Activity tab, so hiding the global icon keeps its View-Activity
-    entry); prompts line when pending > 0 (→ Prompts tab); `Open settings…` (→ Overview tab);
-    `Focus window`; preset-switch submenu and disable/re-enable (reuse existing handlers);
-    `Quit Sandbox-It (keeps apps running)`.
+    `Name — preset label` (or "Unprotected"); disabled counter rows `N allowed` and
+    `N blocked`; `View Activity` row (clickable → Activity tab, so hiding the global icon
+    keeps its View-Activity entry); prompts line when pending > 0 (→ Prompts tab);
+    `Open settings…` (→ Overview tab); `Focus window`; preset-switch submenu and
+    disable/re-enable (reuse existing handlers); `Quit Sandbox-It (keeps apps running)`.
   - macOS: per-app trays use `show_menu_on_left_click(false)` + `on_tray_icon_event`
     Click(Left) → focus pid via JXA osascript; right-click menu as usual.
   - Linux: default click behavior; `Focus window` item runs xdotool, then wmctrl,
@@ -136,8 +136,8 @@ the menu.
   creation/removal threading needs verification on both platforms.
 - **Menu must survive a right-click:** burst-syncs rebuild the menu, which dismisses an
   open menu instantly. Fix: burst-syncs use `TraySync::InPlace` (skip the rebuild); live
-  counts stay current by updating the stored counts `MenuItem` in place with `set_text`
-  (Arc-based, thread-safe, doesn't dismiss). Icon dedup + stored count item live in one
+  counts stay current by updating the stored counter `MenuItem`s in place with `set_text`
+  (Arc-based, thread-safe, doesn't dismiss). Icon dedup + stored counter items live in one
   `TrayCache` per tray (`LAST_APP_TRAYS`), wired into create/reap. Known limits: (a) this
   covers same-state ticks; the first blocked event that flips the state dot still re-sets
   the icon and dismisses an open menu (inherent — an open menu can't be detected from the

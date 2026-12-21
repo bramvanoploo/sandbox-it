@@ -254,18 +254,12 @@ fn app_tray_preset_label(
         .unwrap_or_else(|| session.preset_id.clone())
 }
 
-fn counts_label(counts: (usize, usize)) -> String {
-    format!(
-        "{} allowed · {} blocked — View Activity",
-        counts.0, counts.1
-    )
-}
-
-/// A built per-app menu plus its count item (the caller caches the item so
+/// A built per-app menu plus its counter items (the caller caches the items so
 /// burst syncs can update counts in place without rebuilding the menu).
 struct AppTrayMenu {
     menu: Menu<tauri::Wry>,
-    count_item: MenuItem<tauri::Wry>,
+    allowed_item: MenuItem<tauri::Wry>,
+    blocked_item: MenuItem<tauri::Wry>,
 }
 
 fn build_app_tray_menu(
@@ -283,9 +277,17 @@ fn build_app_tray_menu(
             app_tray_preset_label(session, profile, categories)
         ),
     };
-    let count_item = MenuItemBuilder::with_id(
+    let allowed_item = MenuItemBuilder::with_id("counts-allowed", format!("{} allowed", counts.0))
+        .enabled(false)
+        .build(app)
+        .map_err(|e| e.to_string())?;
+    let blocked_item = MenuItemBuilder::with_id("counts-blocked", format!("{} blocked", counts.1))
+        .enabled(false)
+        .build(app)
+        .map_err(|e| e.to_string())?;
+    let activity_item = MenuItemBuilder::with_id(
         &format!("open-activity:{}", session.profile_id),
-        counts_label(counts),
+        "View Activity",
     )
     .build(app)
     .map_err(|e| e.to_string())?;
@@ -304,7 +306,9 @@ fn build_app_tray_menu(
                 .map_err(|e| e.to_string())?,
         )
         .separator()
-        .item(&count_item)
+        .item(&allowed_item)
+        .item(&blocked_item)
+        .item(&activity_item)
         .separator();
 
     if session.pending_ask_count > 0 {
@@ -337,7 +341,11 @@ fn build_app_tray_menu(
         .text("quit-tray", "Quit Sandbox-It (keeps running apps alive)")
         .build()
         .map_err(|e| e.to_string())?;
-    Ok(AppTrayMenu { menu, count_item })
+    Ok(AppTrayMenu {
+        menu,
+        allowed_item,
+        blocked_item,
+    })
 }
 
 fn focus_and_navigate(app: &AppHandle, profile_id: Option<&str>, tab: &str) {
@@ -723,14 +731,15 @@ pub fn init_tray(app: &AppHandle) -> Result<(), String> {
 }
 
 static APP_TRAY_IDS: OnceLock<Mutex<HashSet<String>>> = OnceLock::new();
-/// Per-tray cache: last rendered icon bytes + the count menu item. `setImage`
+/// Per-tray cache: last rendered icon bytes + the counter menu items. `setImage`
 /// during the menu's nested tracking loop dismisses an open menu, so syncs skip
-/// `set_icon` when the icon is unchanged; burst syncs update `count_item` in
+/// `set_icon` when the icon is unchanged; burst syncs update the counter items in
 /// place instead of rebuilding the menu (which also dismisses an open menu).
 #[derive(Default)]
 struct TrayCache {
     icon: Vec<u8>,
-    count_item: Option<MenuItem<tauri::Wry>>,
+    allowed_item: Option<MenuItem<tauri::Wry>>,
+    blocked_item: Option<MenuItem<tauri::Wry>>,
 }
 static LAST_APP_TRAYS: OnceLock<Mutex<HashMap<String, TrayCache>>> = OnceLock::new();
 /// Serializes syncs from settings saves, session lifecycle, and activity bursts —
@@ -839,27 +848,42 @@ fn sync_app_trays_with(app: &AppHandle, sync: TraySync) {
         if tray.is_none() || sync == TraySync::Rebuild {
             match build_app_tray_menu(app, session, counts, profile, &cats) {
                 Ok(built) => {
-                    let AppTrayMenu { menu: m, count_item } = built;
-                    touch_tray_cache(cache, &tray_id, |c| c.count_item = Some(count_item));
+                    let AppTrayMenu {
+                        menu: m,
+                        allowed_item,
+                        blocked_item,
+                    } = built;
+                    touch_tray_cache(cache, &tray_id, |c| {
+                        c.allowed_item = Some(allowed_item);
+                        c.blocked_item = Some(blocked_item);
+                    });
                     menu = Some(m);
                 }
                 Err(e) => {
                     eprintln!("sandbox-it: per-app menu build failed for {tray_id}: {e}");
-                    touch_tray_cache(cache, &tray_id, |c| c.count_item = None);
+                    touch_tray_cache(cache, &tray_id, |c| {
+                        c.allowed_item = None;
+                        c.blocked_item = None;
+                    });
                     menu = None;
                 }
             }
         } else {
-            // Burst sync: update the count in place. Rebuilding the menu
+            // Burst sync: update the counters in place. Rebuilding the menu
             // mid-tracking would dismiss an open menu.
             menu = None;
-            if let Some(item) = cache
+            let items = cache
                 .lock()
                 .unwrap()
                 .get(&tray_id)
-                .and_then(|c| c.count_item.clone())
-            {
-                let _ = item.set_text(counts_label(counts));
+                .map(|c| (c.allowed_item.clone(), c.blocked_item.clone()));
+            if let Some((allowed, blocked)) = items {
+                if let Some(item) = allowed {
+                    let _ = item.set_text(format!("{} allowed", counts.0));
+                }
+                if let Some(item) = blocked {
+                    let _ = item.set_text(format!("{} blocked", counts.1));
+                }
             }
         }
 
