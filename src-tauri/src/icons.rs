@@ -528,8 +528,8 @@ pub async fn get_app_icon(name: String) -> Option<String> {
 mod tests {
     use super::{
         base64_encode, disk_cache_file, extract_largest_png, find_icon_file, icns_data_url,
-        icns_path_data_url, icon_data_url, name_lock, read_disk_cache, write_disk_cache,
-        DiskCacheEntry, PNG_MAGIC,
+        icns_path_data_url, icon_data_url, name_lock, read_disk_cache, resolve_app_icon,
+        write_disk_cache, DiskCacheEntry, PNG_MAGIC,
     };
     use std::path::PathBuf;
     use std::sync::Arc;
@@ -724,10 +724,7 @@ mod tests {
 
     #[test]
     fn expired_cache_entry_is_ignored() {
-        #[cfg(target_os = "linux")]
-        use std::os::linux::fs::FileTimesExt;
-        #[cfg(target_os = "macos")]
-        use std::os::darwin::fs::FileTimesExt;
+        // set_times is inherent on File (no platform trait needed).
         use std::fs::FileTimes;
         let dir = tmp_dir("cache-expired");
         write_disk_cache(&dir, "old", Some("data:image/png;base64,AA"));
@@ -751,5 +748,12 @@ mod tests {
     fn name_lock_is_shared_per_name() {
         assert!(Arc::ptr_eq(&name_lock("foo"), &name_lock("foo")));
         assert!(!Arc::ptr_eq(&name_lock("foo"), &name_lock("bar")));
+    }
+
+    #[test]
+    fn concurrent_resolve_of_same_name_is_consistent() {
+        let a = std::thread::spawn(|| resolve_app_icon("concurrent-foo"));
+        let b = std::thread::spawn(|| resolve_app_icon("concurrent-foo"));
+        assert_eq!(a.join().unwrap(), b.join().unwrap());
     }
 }
