@@ -793,6 +793,12 @@ pub fn sync_app_trays(app: &AppHandle) {
 static LAST_APP_SYNC: OnceLock<Mutex<Instant>> = OnceLock::new();
 static APP_SYNC_TRAILING: OnceLock<Mutex<bool>> = OnceLock::new();
 
+/// Trailing-sync wait inside the throttle window; `None` means the window
+/// has passed and the sync runs now.
+fn trailing_wait(elapsed: Duration, window: Duration) -> Option<Duration> {
+    window.checked_sub(elapsed)
+}
+
 /// [sync_app_trays] with a 250 ms throttle for high-frequency activity events
 /// (a looping app can emit blocked events in bursts). Leading edge runs now;
 /// a trailing sync guarantees the latest state lands after a burst — sync is
@@ -803,7 +809,7 @@ pub fn sync_app_trays_throttled(app: &AppHandle) {
     let last = LAST_APP_SYNC.get_or_init(|| Mutex::new(Instant::now() - Duration::from_secs(1)));
     let remaining = {
         let mut guard = last.lock().unwrap();
-        match guard.elapsed().checked_sub(WINDOW) {
+        match trailing_wait(guard.elapsed(), WINDOW) {
             Some(r) => r,
             None => {
                 *guard = Instant::now();
@@ -1021,6 +1027,20 @@ mod tests {
         assert_eq!(parse_tray_menu_id("preset:firefox"), TrayMenuAction::Unknown);
         assert_eq!(parse_tray_menu_id("app_header"), TrayMenuAction::Unknown);
         assert_eq!(parse_tray_menu_id(""), TrayMenuAction::Unknown);
+    }
+
+    #[test]
+    fn test_trailing_wait_polarity() {
+        let window = Duration::from_millis(250);
+        // Inside the window: wait the remaining time.
+        assert_eq!(
+            trailing_wait(Duration::from_millis(100), window),
+            Some(Duration::from_millis(150))
+        );
+        // Exactly at the window edge: wait zero (effectively now).
+        assert_eq!(trailing_wait(Duration::from_millis(250), window), Some(Duration::ZERO));
+        // Past the window: run now.
+        assert_eq!(trailing_wait(Duration::from_secs(10), window), None);
     }
 
     #[test]

@@ -462,12 +462,13 @@ impl SessionManager {
         let _ = app.emit("sandbox-it://sessions-changed", self.list_sessions());
         // Per-app icons: lifecycle changes sync unthrottled (stop+relaunch must
         // not desync); blocked-event bursts throttle with a trailing flush.
+        // sync_app_trays rebuilds the visible global icon itself, so no
+        // separate refresh_tray call is needed.
         if per_app_throttled {
             crate::tray::sync_app_trays_throttled(app);
         } else {
             crate::tray::sync_app_trays(app);
         }
-        crate::tray::refresh_tray(app);
     }
 
     pub fn record_synthetic_activity(
