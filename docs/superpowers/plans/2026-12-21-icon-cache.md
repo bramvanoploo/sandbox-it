@@ -1,6 +1,6 @@
 # Icon Cache Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Persist resolved app icons to disk so list icons load instantly across restarts.
 
@@ -43,7 +43,7 @@
   - `fn write_cache(dir: &Path, name: &str, value: Option<&str>)` — create dir, write `<hash>.tmp`, rename over `<hash>`; miss writes empty file
   - `const CACHE_TTL: Duration` = `Duration::from_secs(30 * 86400)`
 
-- [ ] **Step 1: Write the failing tests** in `src-tauri/src/icons.rs` `mod tests` (import `cache_file`, `read_cache`, `write_cache`, `CACHE_TTL` from `super`):
+- [x] **Step 1: Write the failing tests** in `src-tauri/src/icons.rs` `mod tests` (import `cache_file`, `read_cache`, `write_cache`, `CACHE_TTL` from `super`):
 
 ```rust
 #[test]
@@ -84,12 +84,12 @@ fn expired_cache_entry_is_ignored() {
 }
 ```
 
-- [ ] **Step 2: Run to verify failure**
+- [x] **Step 2: Run to verify failure**
 
 Run: `cd src-tauri && cargo test icons::tests::cache_roundtrip`
 Expected: compile error — `write_cache`/`read_cache`/`cache_file` not defined.
 
-- [ ] **Step 3: Add `icon_cache_dir()` to `src-tauri/src/paths.rs`**
+- [x] **Step 3: Add `icon_cache_dir()` to `src-tauri/src/paths.rs`**
 
 ```rust
 pub fn icon_cache_dir() -> Result<PathBuf, String> {
@@ -101,19 +101,19 @@ pub fn icon_cache_dir() -> Result<PathBuf, String> {
 
 Extend the existing `paths.rs` test with: `assert!(icon_cache_dir().expect(...).ends_with("sandbox-it/icons"))`.
 
-- [ ] **Step 4: Implement cache helpers + wire into `resolve_app_icon`** in `src-tauri/src/icons.rs`:
+- [x] **Step 4: Implement cache helpers + wire into `resolve_app_icon`** in `src-tauri/src/icons.rs`:
 
 - `hash_name(name) -> u64` via `DefaultHasher::new()` + `Write` + `finish()`.
 - `read_cache(dir, name, ttl)`: metadata → expired (`mtime.elapsed() > ttl`) or missing → `None`; empty file → `Some(None)`; else read → `Some(Some(contents))` (read errors → `None`).
 - `write_cache`: `create_dir_all`, `fs::write(dir/<hash>.tmp, value.unwrap_or(""))`, `fs::rename` over final; on any error remove tmp and ignore (best-effort).
 - `resolve_app_icon(name)` becomes: in-memory hit → return; else `icon_cache_dir().ok()` → fresh disk hit → insert into `ICON_CACHE`, return; else `platform_icon_data_url(name)` → `write_cache` → insert into `ICON_CACHE` → return. Disk errors skip the layer entirely.
 
-- [ ] **Step 5: Run all tests**
+- [x] **Step 5: Run all tests**
 
 Run: `cd src-tauri && cargo test`
 Expected: all pass, including new cache tests and existing icon/paths tests.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add src-tauri/src/paths.rs src-tauri/src/icons.rs

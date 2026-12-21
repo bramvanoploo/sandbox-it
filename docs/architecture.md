@@ -28,7 +28,7 @@ Native launchers invoke **only the sidecar** (`srt-sidecar --settings <resolved.
 - `inference.rs` — local inference-server probing: std-only TCP/HTTP probe, parallel port scan, coarse installed-check (powers the ai-agent Inference Servers card).
 - `launcher.rs` / `macos_launcher.rs` — install/remove native launchers (`.desktop` entries; wrapper `.app` bundles in `~/Applications`).
 - `sidecar.rs` — resolves the sidecar and seccomp binary, runs `--check-env`, spawns sessions.
-- `settings.rs`, `theme.rs`, `tray.rs`, `icons.rs`, `activity.rs`, `paths.rs` — app settings (XDG autostart on Linux, LaunchAgent autostart on macOS with `launchctl bootout` on disable, start-hidden, close-to-tray, scale, theme incl. macOS `AppleAccentColor`), tray menu, icon resolution (freedesktop on Linux; `.icns` extraction with `sips` PNG fallback, `iconutil -c icns` export, and `Assets.car` / `NSWorkspace` fallback on macOS), activity log, data paths (augments Finder/Dock `PATH` on macOS with Homebrew, `/usr/local/bin`, `/opt/local/bin`, `~/.local/bin`, and `~/.cargo/bin`).
+- `settings.rs`, `theme.rs`, `tray.rs`, `icons.rs`, `activity.rs`, `paths.rs` — app settings (XDG autostart on Linux, LaunchAgent autostart on macOS with `launchctl bootout` on disable, start-hidden, close-to-tray, scale, theme incl. macOS `AppleAccentColor`), tray menu, icon resolution (freedesktop on Linux; `.icns` extraction with `sips` PNG fallback, `iconutil -c icns` export, and `Assets.car` / `NSWorkspace` fallback on macOS; results cached in memory and on disk with a 30-day TTL), activity log, data paths (augments Finder/Dock `PATH` on macOS with Homebrew, `/usr/local/bin`, `/opt/local/bin`, `~/.local/bin`, and `~/.cargo/bin`).
 
 Frontend commands are registered in `lib.rs` (`invoke_handler`): profiles CRUD, categories, custom presets (list/save/promote/demote/delete, apply, restart, baseline), discovery, catalog lookup, inference probe/scan/installed, escape detection/list/contain, launcher install/remove, session launch/stop/restart, launch-conflict check/stop, activity, asks, blocked-domain allow/deny, settings, icons. `tauri-plugin-mcp-bridge` is gated behind the optional Cargo feature `mcp-bridge`.
 
@@ -37,7 +37,7 @@ Frontend commands are registered in `lib.rs` (`invoke_handler`): profiles CRUD, 
 | Path | Contents |
 | --- | --- |
 | `~/.config/sandbox-it/` | `settings.json`, `profiles/*.json`, `presets/*.json` (custom presets), `runtime/*.json` (resolved `SandboxRuntimeConfig` per app), `runtime/<profile-id>.contain.sh` (containment wrapper: relaunches the session with the contained backend inside; `0700`, embeds the backend's argv) |
-| `~/.local/share/sandbox-it/` | `logs/`, `app-data/<profile-id>/` (per-app data inside the sandbox) |
+| `~/.local/share/sandbox-it/` | `logs/`, `app-data/<profile-id>/` (per-app data inside the sandbox), `icons/` (resolved icon cache, 30-day TTL) |
 | `$XDG_RUNTIME_DIR/sandbox-it/daemon.sock` (fallback `~/.cache/…`) | GUI daemon socket |
 
 ## Platform adapters
