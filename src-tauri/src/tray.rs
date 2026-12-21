@@ -1038,6 +1038,7 @@ mod tests {
             customized,
             custom_preset_id: None,
             inference_servers: None,
+            backends: vec![],
             expert_mode: false,
             icon: None,
             app_id: None,

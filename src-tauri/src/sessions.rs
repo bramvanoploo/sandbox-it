@@ -1635,6 +1635,7 @@ mod tests {
             custom_preset_id: None,
             expert_mode: false,
             inference_servers: None,
+            backends: vec![],
             icon: None,
             app_id: None,
             target: AppTarget {

@@ -118,6 +118,11 @@ export interface InferenceServerEntry {
   port: number;
 }
 
+export interface BackendDecl {
+  name: string;
+  command: string[];
+}
+
 export interface AppProfile {
   schemaVersion: number;
   id: string;
@@ -132,6 +137,8 @@ export interface AppProfile {
   expertMode?: boolean;
   /** Inference server picker state. UI-only marker; enforcement rules live in allowedDomains. */
   inferenceServers?: InferenceServerEntry[];
+  /** Backends launched inside this app's sandbox at launch time. */
+  backends?: BackendDecl[];
   icon?: string | null;
   appId?: string | null;
   target: AppTarget;

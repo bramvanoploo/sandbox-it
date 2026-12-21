@@ -558,6 +558,7 @@ impl ProfileStore {
             custom_preset_id: custom_preset.as_ref().map(|p| p.id.clone()),
             expert_mode: false,
             inference_servers,
+            backends: vec![],
             icon: input.icon.filter(|s| !s.trim().is_empty()),
             app_id: input
                 .app_id

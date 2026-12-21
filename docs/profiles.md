@@ -58,6 +58,8 @@ When resolving a runtime config on macOS, native GUI `.app` profiles automatical
 
 Inference servers (`inferenceServers`, UI-only, `ai-agent` category) are managed by the Inference Servers card in the wizard's Inference step and the Network tab. Each `{serverId, host, port}` entry writes its allow rules into `network.allowedDomains` — loopback hosts get `localhost:port`, `127.0.0.1:port`, and `[::1]:port`; those rules are the enforcement truth. An explicit selection replaces the `local-offline` preset's loopback entries.
 
+Backends (`backends`, editable in the Overview tab's Backends card) are processes launched **inside** the app's sandbox at launch time, each `{name, command}` where `command` is an argv array. A profile with declared backends launches through the containment wrapper (backend + app share one sandbox); macOS sets `network.allowLocalBinding` for the launch. Backends are never mutated into the stored profile's sandbox config.
+
 Filesystem lists (`denyRead`, `allowRead`, `allowWrite`, `denyWrite`) accept plain strings or `{ "path": …, "literal": true }` entries (no glob expansion, no symlink resolution), editable in the Files & folders tab. Expert mode (`expertMode`, default `false`, UI-only) additionally exposes `filesystem.disabled`, `filesystem.allowGitConfig`, `network.allowLocalBinding`, `network.allowUnauthenticatedHttpProxy`, `network.allowAllUnixSockets`/`allowUnixSockets`, and `filesystem.allowDevices`; toggling it never marks the profile `customized`. The app shows eight tabs: **Overview**, **Files & folders**, **Network**, **Hardware & devices**, **Credentials**, **Prompts**, **Activity**, **Launch**.
 
 ## Categories & presets
