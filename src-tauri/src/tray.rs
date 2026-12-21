@@ -3,7 +3,7 @@ use std::sync::{Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
 use tauri::image::Image;
-use tauri::menu::{Menu, MenuBuilder, MenuItemBuilder, SubmenuBuilder};
+use tauri::menu::{Menu, MenuBuilder, MenuItem, MenuItemBuilder, Submenu, SubmenuBuilder};
 use tauri::tray::{TrayIcon, TrayIconBuilder};
 #[cfg(target_os = "macos")]
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconEvent};
@@ -12,7 +12,7 @@ use tauri::{AppHandle, Emitter, Manager};
 use crate::profiles::presets::{list_categories, CategoryDefinition};
 use crate::profiles::schema::{AppProfile, ProtectionLevel};
 use crate::profiles::store::ProfileStore;
-use crate::sessions::{SessionManager, SessionMode, SessionSummary};
+use crate::sessions::{NetworkCounts, SessionManager, SessionMode, SessionSummary};
 
 const TRAY_ID: &str = "sandbox-it-tray";
 
@@ -46,9 +46,36 @@ fn inside_shield(nx: f32, ny: f32) -> bool {
     nx.abs() <= half_w
 }
 
+const SHIELD_FG: [u8; 4] = [235, 238, 245, 255];
+const DOT_OUTLINE: [u8; 4] = [18, 20, 26, 255];
+
+fn state_dot_color(state: TrayState) -> Option<[u8; 4]> {
+    match state {
+        TrayState::Idle => None,
+        TrayState::Strict => Some([34, 197, 94, 255]),     // Green
+        TrayState::Balanced => Some([59, 130, 246, 255]),  // Blue
+        TrayState::Attention => Some([245, 158, 11, 255]), // Amber
+        TrayState::Bypassed => Some([239, 68, 68, 255]),   // Red
+    }
+}
+
+fn draw_status_dot(buf: &mut [u8], color: [u8; 4], cx: f32, cy: f32, r: f32, outline: f32) {
+    for y in 0..32i32 {
+        for x in 0..32i32 {
+            let dx = x as f32 - cx;
+            let dy = y as f32 - cy;
+            let dist = (dx * dx + dy * dy).sqrt();
+            if dist <= r {
+                blend_pixel(buf, x, y, color);
+            } else if dist <= outline {
+                blend_pixel(buf, x, y, DOT_OUTLINE);
+            }
+        }
+    }
+}
+
 pub fn render_tray_icon_rgba(state: TrayState) -> (Vec<u8>, u32, u32) {
     let mut buf = vec![0u8; 32 * 32 * 4];
-    let shield_fg = [235, 238, 245, 255];
 
     for y in 0..32i32 {
         let ny = (y as f32 - 15.5) / 15.5;
@@ -65,18 +92,18 @@ pub fn render_tray_icon_rgba(state: TrayState) -> (Vec<u8>, u32, u32) {
             match state {
                 TrayState::Idle => {
                     if is_border {
-                        blend_pixel(&mut buf, x, y, shield_fg);
+                        blend_pixel(&mut buf, x, y, SHIELD_FG);
                     }
                 }
                 TrayState::Bypassed => {
                     // Slashed shield
                     let on_slash = (nx - ny).abs() < 0.11;
                     if !on_slash {
-                        blend_pixel(&mut buf, x, y, shield_fg);
+                        blend_pixel(&mut buf, x, y, SHIELD_FG);
                     }
                 }
                 TrayState::Strict | TrayState::Balanced | TrayState::Attention => {
-                    blend_pixel(&mut buf, x, y, shield_fg);
+                    blend_pixel(&mut buf, x, y, SHIELD_FG);
                 }
             }
         }
@@ -101,27 +128,8 @@ pub fn render_tray_icon_rgba(state: TrayState) -> (Vec<u8>, u32, u32) {
     }
 
     // Status dot in bottom-right corner
-    let dot_color = match state {
-        TrayState::Idle => None,
-        TrayState::Strict => Some([34, 197, 94, 255]),     // Green
-        TrayState::Balanced => Some([59, 130, 246, 255]),  // Blue
-        TrayState::Attention => Some([245, 158, 11, 255]), // Amber
-        TrayState::Bypassed => Some([239, 68, 68, 255]),   // Red
-    };
-
-    if let Some(dot) = dot_color {
-        for y in 20..31i32 {
-            for x in 20..31i32 {
-                let dx = (x as f32) - 25.0;
-                let dy = (y as f32) - 25.0;
-                let dist = (dx * dx + dy * dy).sqrt();
-                if dist <= 4.3 {
-                    blend_pixel(&mut buf, x, y, dot);
-                } else if dist <= 5.5 {
-                    blend_pixel(&mut buf, x, y, [18, 20, 26, 255]);
-                }
-            }
-        }
+    if let Some(dot) = state_dot_color(state) {
+        draw_status_dot(&mut buf, dot, 25.0, 25.0, 4.3, 5.5);
     }
 
     (buf, 32, 32)
@@ -151,42 +159,24 @@ pub(crate) fn render_app_tray_icon(app_png: Option<&[u8]>, state: TrayState) -> 
             let nx = (x as f32 - CX) / S;
             let ny = (y as f32 - CY) / S;
             if inside_shield(nx, ny) {
-                blend_pixel(&mut buf, x, y, [235, 238, 245, 255]);
+                blend_pixel(&mut buf, x, y, SHIELD_FG);
             } else {
                 let on = inside_shield((x as f32 - CX) / (S + 2.0), (y as f32 - CY) / (S + 2.0));
                 if on {
-                    blend_pixel(&mut buf, x, y, [18, 20, 26, 255]);
+                    blend_pixel(&mut buf, x, y, DOT_OUTLINE);
                 }
             }
         }
     }
 
-    let dot_color = match state {
-        TrayState::Strict => Some([34, 197, 94, 255]),
-        TrayState::Balanced => Some([59, 130, 246, 255]),
-        TrayState::Attention => Some([245, 158, 11, 255]),
-        TrayState::Bypassed => Some([239, 68, 68, 255]),
-        TrayState::Idle => None,
-    };
-    if let Some(dot) = dot_color {
-        for y in 20..30i32 {
-            for x in 20..30i32 {
-                let dx = (x as f32) - CX;
-                let dy = (y as f32) - CY;
-                let dist = (dx * dx + dy * dy).sqrt();
-                if dist <= 2.6 {
-                    blend_pixel(&mut buf, x, y, dot);
-                } else if dist <= 3.6 {
-                    blend_pixel(&mut buf, x, y, [18, 20, 26, 255]);
-                }
-            }
-        }
+    if let Some(dot) = state_dot_color(state) {
+        draw_status_dot(&mut buf, dot, CX, CY, 2.6, 3.6);
     }
 
     (buf, 32, 32)
 }
 
-pub fn compute_tray_state(
+fn compute_tray_state(
     sessions: &[SessionSummary],
     pending_asks: usize,
     profiles: &[AppProfile],
@@ -204,68 +194,75 @@ pub fn compute_tray_state(
         return TrayState::Idle;
     };
 
-    session_tray_state(primary, 0, profiles, categories)
+    // Global icon judges the profile's current preset (unchanged behavior);
+    // per-app icons judge the session's launched preset.
+    let preset_id = profiles
+        .iter()
+        .find(|p| p.id == primary.profile_id)
+        .map(|p| p.preset_id.as_str())
+        .unwrap_or(primary.preset_id.as_str());
+    session_tray_state(primary, preset_id, profiles, categories)
 }
 
 /// State for one session's own tray icon — same priority rules as the global
-/// tray state, scoped to a single session.
-pub(crate) fn session_tray_state(
+/// tray state, scoped to a single session. `preset_id` is the preset to judge:
+/// the launched one per-app, the profile's current one for the global icon.
+fn session_tray_state(
     session: &SessionSummary,
-    pending_asks: usize,
+    preset_id: &str,
     profiles: &[AppProfile],
     categories: &[CategoryDefinition],
 ) -> TrayState {
     if session.mode == SessionMode::Bypassed {
         return TrayState::Bypassed;
     }
-    if pending_asks > 0 || session.blocked_count > 0 {
+    if session.pending_ask_count > 0 || session.blocked_count > 0 {
         return TrayState::Attention;
     }
-    if let Some(profile) = profiles.iter().find(|p| p.id == session.profile_id) {
-        if !profile.customized {
-            if let Some(cat) = categories.iter().find(|c| c.id == profile.category) {
-                // The session's launched preset, not the profile's current
-                // one — they diverge after a live profile edit.
-                if let Some(preset) = cat.presets.iter().find(|pr| pr.id == session.preset_id) {
-                    if preset.protection_level == ProtectionLevel::Strict {
-                        return TrayState::Strict;
-                    }
-                }
+    let profile = profiles.iter().find(|p| p.id == session.profile_id);
+    if profile.is_some_and(|p| !p.customized) {
+        if let Some(cat) = session_category(profile, categories) {
+            if cat
+                .presets
+                .iter()
+                .any(|pr| pr.id == preset_id && pr.protection_level == ProtectionLevel::Strict)
+            {
+                return TrayState::Strict;
             }
         }
     }
     TrayState::Balanced
 }
 
+fn session_category<'a>(
+    profile: Option<&AppProfile>,
+    categories: &'a [CategoryDefinition],
+) -> Option<&'a CategoryDefinition> {
+    profile.and_then(|p| categories.iter().find(|c| c.id == p.category))
+}
+
 /// Human-readable preset label for a session's menu header; raw id when the
 /// category/preset is unknown (profile deleted, custom preset).
-pub(crate) fn app_tray_preset_label(
+fn app_tray_preset_label(
     session: &SessionSummary,
     profile: Option<&AppProfile>,
     categories: &[CategoryDefinition],
 ) -> String {
-    if let Some(profile) = profile {
-        if let Some(cat) = categories.iter().find(|c| c.id == profile.category) {
-            if let Some(preset) = cat.presets.iter().find(|pr| pr.id == session.preset_id) {
-                return preset.label.clone();
-            }
-        }
-    }
-    session.preset_id.clone()
+    session_category(profile, categories)
+        .and_then(|cat| cat.presets.iter().find(|pr| pr.id == session.preset_id))
+        .map(|preset| preset.label.clone())
+        .unwrap_or_else(|| session.preset_id.clone())
 }
 
-pub(crate) fn build_app_tray_menu(
+fn build_app_tray_menu(
     app: &AppHandle,
     session: &SessionSummary,
-    counts: (usize, usize),
+    counts: NetworkCounts,
     profile: Option<&AppProfile>,
     categories: &[CategoryDefinition],
 ) -> Result<Menu<tauri::Wry>, String> {
     let header = match session.mode {
-        SessionMode::Bypassed => format!(
-            "{} — Unprotected (Bypassed)",
-            session.profile_name
-        ),
+        SessionMode::Bypassed => format!("{} — Unprotected", session.profile_name),
         SessionMode::Sandboxed => format!(
             "{} — {}",
             session.profile_name,
@@ -284,7 +281,7 @@ pub(crate) fn build_app_tray_menu(
         .item(
             &MenuItemBuilder::with_id(
                 "app_counts",
-                format!("{} allowed · {} blocked", counts.0, counts.1),
+                format!("{} allowed · {} blocked", counts.allowed, counts.blocked),
             )
             .enabled(false)
             .build(app)
@@ -309,33 +306,13 @@ pub(crate) fn build_app_tray_menu(
         );
 
     if let Some(profile) = profile {
-        if let Some(cat) = categories.iter().find(|c| c.id == profile.category) {
-            let mut preset_sub = SubmenuBuilder::new(app, "Switch Protection Level");
-            for preset in &cat.presets {
-                let marker = if preset.id == profile.preset_id && !profile.customized {
-                    "● "
-                } else {
-                    "○ "
-                };
-                let item_id = format!("preset:{}:{}", profile.id, preset.id);
-                preset_sub = preset_sub.text(item_id, format!("{marker}{}", preset.label));
-            }
-            builder = builder.item(&preset_sub.build().map_err(|e| e.to_string())?);
+        if let Some(sub) = preset_submenu(app, profile, categories) {
+            builder = builder.item(&sub);
         }
     }
 
     builder = builder.separator();
-    if session.mode == SessionMode::Bypassed {
-        builder = builder.text(
-            format!("reenable:{}", session.profile_id),
-            "Re-enable Sandbox (Restart)",
-        );
-    } else {
-        builder = builder.text(
-            format!("disable:{}", session.profile_id),
-            "Disable Sandbox (Restart Unprotected)…",
-        );
-    }
+    builder = builder.item(&sandbox_toggle_item(app, &session.profile_id, session.mode)?);
     builder = builder.text(format!("close:{}", session.profile_id), "Close Application");
 
     builder
@@ -361,7 +338,7 @@ fn focus_and_navigate(app: &AppHandle, profile_id: Option<&str>, tab: &str) {
 /// Bring the sandboxed app's window to the front. The session pid is the
 /// sidecar's, so the app process is resolved by walking the process tree at
 /// click time. Best-effort: no window (CLI/TUI) or no focus tooling → no-op.
-pub(crate) fn focus_session_app(app: &AppHandle, profile_id: &str) {
+fn focus_session_app(app: &AppHandle, profile_id: &str) {
     let manager = app.state::<SessionManager>();
     let Some(session) = manager
         .list_sessions()
@@ -399,7 +376,8 @@ pub(crate) fn focus_session_app(app: &AppHandle, profile_id: &str) {
   for (var i = 0; i < apps.count; i++) {
     var a = apps.objectAtIndex(i);
     if (want.indexOf(a.processIdentifier) >= 0) {
-      a.activate();
+      // NSApplicationActivateIgnoringOtherApps = 1 << 0 (JXA does not bridge the named constant).
+      a.activateWithOptions(1);
       return true;
     }
   }
@@ -414,14 +392,69 @@ pub(crate) fn focus_session_app(app: &AppHandle, profile_id: &str) {
     #[cfg(target_os = "linux")]
     {
         // X11/WSLg only; native Wayland windows can't be focused externally.
-        for pid in pids {
+        // xdotool first, wmctrl as fallback; neither installed → silent no-op.
+        for pid in &pids {
             let _ = std::process::Command::new("xdotool")
                 .args(["search", "--pid", &pid.to_string(), "windowactivate"])
                 .stdout(std::process::Stdio::null())
                 .stderr(std::process::Stdio::null())
                 .status();
         }
+        if let Ok(out) = std::process::Command::new("wmctrl")
+            .args(["-l", "-p"])
+            .output()
+        {
+            // "wid desktop pid host title…" — activate the first owned window.
+            let owned = std::str::from_utf8(&out.stdout).unwrap_or("");
+            let pid_strs: Vec<String> = pids.iter().map(|p| p.to_string()).collect();
+            for line in owned.lines() {
+                let mut cols = line.split_whitespace();
+                if let (Some(wid), Some(_desktop), Some(owner)) =
+                    (cols.next(), cols.next(), cols.next())
+                {
+                    if pid_strs.iter().any(|p| p.as_str() == owner) {
+                        let _ = std::process::Command::new("wmctrl")
+                            .args(["-i", "-a", wid])
+                            .stdout(std::process::Stdio::null())
+                            .stderr(std::process::Stdio::null())
+                            .status();
+                        break;
+                    }
+                }
+            }
+        }
     }
+}
+
+/// "Switch Protection Level" submenu shared by the global and per-app menus.
+fn preset_submenu(
+    app: &AppHandle,
+    profile: &AppProfile,
+    categories: &[CategoryDefinition],
+) -> Option<Submenu<tauri::Wry>> {
+    let cat = session_category(Some(profile), categories)?;
+    let mut sub = SubmenuBuilder::new(app, "Switch Protection Level");
+    for preset in &cat.presets {
+        let marker = if preset.id == profile.preset_id && !profile.customized {
+            "● "
+        } else {
+            "○ "
+        };
+        sub = sub.text(format!("preset:{}:{}", profile.id, preset.id), format!("{marker}{}", preset.label));
+    }
+    sub.build().ok()
+}
+
+fn sandbox_toggle_item(
+    app: &AppHandle,
+    profile_id: &str,
+    mode: SessionMode,
+) -> Result<MenuItem<tauri::Wry>, String> {
+    let (id, label) = match mode {
+        SessionMode::Bypassed => (format!("reenable:{}", profile_id), "Re-enable Sandbox (Restart)"),
+        SessionMode::Sandboxed => (format!("disable:{}", profile_id), "Disable Sandbox (Restart Unprotected)…"),
+    };
+    MenuItemBuilder::with_id(id, label).build(app).map_err(|e| e.to_string())
 }
 
 fn build_tray_menu(
@@ -443,32 +476,12 @@ fn build_tray_menu(
             .separator();
 
         if let Some(profile) = profiles.iter().find(|p| p.id == active.profile_id) {
-            if let Some(cat) = categories.iter().find(|c| c.id == profile.category) {
-                let mut preset_sub = SubmenuBuilder::new(app, "Switch Protection Level");
-                for preset in &cat.presets {
-                    let marker = if preset.id == profile.preset_id && !profile.customized {
-                        "● "
-                    } else {
-                        "○ "
-                    };
-                    let item_id = format!("preset:{}:{}", profile.id, preset.id);
-                    preset_sub = preset_sub.text(item_id, format!("{marker}{}", preset.label));
-                }
-                builder = builder.item(&preset_sub.build().map_err(|e| e.to_string())?);
+            if let Some(sub) = preset_submenu(app, profile, categories) {
+                builder = builder.item(&sub);
             }
         }
 
-        if active.mode == SessionMode::Bypassed {
-            builder = builder.text(
-                format!("reenable:{}", active.profile_id),
-                "Re-enable Sandbox (Restart)",
-            );
-        } else {
-            builder = builder.text(
-                format!("disable:{}", active.profile_id),
-                "Disable Sandbox (Restart Unprotected)…",
-            );
-        }
+        builder = builder.item(&sandbox_toggle_item(app, &active.profile_id, active.mode)?);
 
         builder = builder.separator();
 
@@ -525,58 +538,100 @@ fn build_tray_menu(
         .map_err(|e| e.to_string())
 }
 
-pub(crate) fn handle_tray_menu_event(app: &AppHandle, id: &str) {
+#[derive(Debug, PartialEq)]
+enum TrayMenuAction {
+    OpenMain,
+    Quit,
+    OpenApp(String),
+    OpenActivity(String),
+    OpenPrompts(String),
+    Launch(String),
+    Disable(String),
+    Reenable(String),
+    Close(String),
+    Focus(String),
+    Preset(String, String),
+    Unknown,
+}
+
+/// Pure id → action mapping so the tray menu ids are unit-testable.
+fn parse_tray_menu_id(id: &str) -> TrayMenuAction {
     if id == "open-main" {
-        focus_and_navigate(app, None, "overview");
-    } else if id == "quit-tray" {
-        // Intentionally exits UI/tray without killing detached/sidecar processes.
-        app.state::<SessionManager>().set_keep_sessions_on_exit(true);
-        app.exit(0);
-    } else if let Some(pid) = id.strip_prefix("open-app:") {
-        focus_and_navigate(app, Some(pid), "overview");
-    } else if let Some(pid) = id.strip_prefix("open-activity:") {
-        focus_and_navigate(app, Some(pid), "activity");
-    } else if let Some(pid) = id.strip_prefix("open-prompts:") {
-        focus_and_navigate(app, Some(pid), "prompts");
-    } else if let Some(pid) = id.strip_prefix("launch:") {
-        let app_c = app.clone();
-        let pid = pid.to_string();
-        std::thread::spawn(move || {
-            if let Ok(profile) = ProfileStore::from_default_paths().and_then(|s| s.get(&pid)) {
-                let _ = app_c.state::<SessionManager>().launch_sandboxed(&app_c, profile);
-            }
-        });
-    } else if let Some(pid) = id.strip_prefix("disable:") {
-        let app_c = app.clone();
-        let pid = pid.to_string();
-        std::thread::spawn(move || {
-            let _ = app_c.state::<SessionManager>().restart_unprotected(&app_c, &pid);
-        });
-    } else if let Some(pid) = id.strip_prefix("reenable:") {
-        let app_c = app.clone();
-        let pid = pid.to_string();
-        std::thread::spawn(move || {
-            let mgr = app_c.state::<SessionManager>();
-            let _ = mgr.stop_session(&app_c, &pid);
-            if let Ok(profile) = ProfileStore::from_default_paths().and_then(|s| s.get(&pid)) {
-                let _ = mgr.launch_sandboxed(&app_c, profile);
-            }
-        });
-    } else if let Some(pid) = id.strip_prefix("close:") {
-        let app_c = app.clone();
-        let pid = pid.to_string();
-        std::thread::spawn(move || {
-            let _ = app_c.state::<SessionManager>().stop_session(&app_c, &pid);
-        });
-    } else if let Some(pid) = id.strip_prefix("focus:") {
-        let app_c = app.clone();
-        let pid = pid.to_string();
-        std::thread::spawn(move || focus_session_app(&app_c, &pid));
-    } else if let Some(rest) = id.strip_prefix("preset:") {
+        return TrayMenuAction::OpenMain;
+    }
+    if id == "quit-tray" {
+        return TrayMenuAction::Quit;
+    }
+    if let Some(pid) = id.strip_prefix("open-app:") {
+        return TrayMenuAction::OpenApp(pid.to_string());
+    }
+    if let Some(pid) = id.strip_prefix("open-activity:") {
+        return TrayMenuAction::OpenActivity(pid.to_string());
+    }
+    if let Some(pid) = id.strip_prefix("open-prompts:") {
+        return TrayMenuAction::OpenPrompts(pid.to_string());
+    }
+    if let Some(pid) = id.strip_prefix("launch:") {
+        return TrayMenuAction::Launch(pid.to_string());
+    }
+    if let Some(pid) = id.strip_prefix("disable:") {
+        return TrayMenuAction::Disable(pid.to_string());
+    }
+    if let Some(pid) = id.strip_prefix("reenable:") {
+        return TrayMenuAction::Reenable(pid.to_string());
+    }
+    if let Some(pid) = id.strip_prefix("close:") {
+        return TrayMenuAction::Close(pid.to_string());
+    }
+    if let Some(pid) = id.strip_prefix("focus:") {
+        return TrayMenuAction::Focus(pid.to_string());
+    }
+    if let Some(rest) = id.strip_prefix("preset:") {
         if let Some((pid, preset_id)) = rest.split_once(':') {
+            return TrayMenuAction::Preset(pid.to_string(), preset_id.to_string());
+        }
+    }
+    TrayMenuAction::Unknown
+}
+
+fn spawn_session_action(app: &AppHandle, profile_id: &str, action: impl FnOnce(AppHandle, String) + Send + 'static) {
+    let app_c = app.clone();
+    let pid = profile_id.to_string();
+    std::thread::spawn(move || action(app_c, pid));
+}
+
+fn handle_tray_menu_event(app: &AppHandle, id: &str) {
+    match parse_tray_menu_id(id) {
+        TrayMenuAction::OpenMain => focus_and_navigate(app, None, "overview"),
+        TrayMenuAction::Quit => {
+            // Intentionally exits UI/tray without killing detached/sidecar processes.
+            app.state::<SessionManager>().set_keep_sessions_on_exit(true);
+            app.exit(0);
+        }
+        TrayMenuAction::OpenApp(pid) => focus_and_navigate(app, Some(pid.as_str()), "overview"),
+        TrayMenuAction::OpenActivity(pid) => focus_and_navigate(app, Some(pid.as_str()), "activity"),
+        TrayMenuAction::OpenPrompts(pid) => focus_and_navigate(app, Some(pid.as_str()), "prompts"),
+        TrayMenuAction::Launch(pid) => spawn_session_action(app, &pid, |app, pid| {
+            if let Ok(profile) = ProfileStore::from_default_paths().and_then(|s| s.get(&pid)) {
+                let _ = app.state::<SessionManager>().launch_sandboxed(&app, profile);
+            }
+        }),
+        TrayMenuAction::Disable(pid) => spawn_session_action(app, &pid, |app, pid| {
+            let _ = app.state::<SessionManager>().restart_unprotected(&app, &pid);
+        }),
+        TrayMenuAction::Reenable(pid) => spawn_session_action(app, &pid, |app, pid| {
+            let mgr = app.state::<SessionManager>();
+            let _ = mgr.stop_session(&app, &pid);
+            if let Ok(profile) = ProfileStore::from_default_paths().and_then(|s| s.get(&pid)) {
+                let _ = mgr.launch_sandboxed(&app, profile);
+            }
+        }),
+        TrayMenuAction::Close(pid) => spawn_session_action(app, &pid, |app, pid| {
+            let _ = app.state::<SessionManager>().stop_session(&app, &pid);
+        }),
+        TrayMenuAction::Focus(pid) => spawn_session_action(app, &pid, |app, pid| focus_session_app(&app, &pid)),
+        TrayMenuAction::Preset(pid, preset_id) => {
             let app_c = app.clone();
-            let pid = pid.to_string();
-            let preset_id = preset_id.to_string();
             std::thread::spawn(move || {
                 let mgr = app_c.state::<SessionManager>();
                 let seccomp = crate::sidecar::resolve_seccomp_path(&app_c);
@@ -597,6 +652,7 @@ pub(crate) fn handle_tray_menu_event(app: &AppHandle, id: &str) {
                 }
             });
         }
+        TrayMenuAction::Unknown => {}
     }
 }
 
@@ -626,6 +682,19 @@ pub fn init_tray(app: &AppHandle) -> Result<(), String> {
 }
 
 static APP_TRAY_IDS: OnceLock<Mutex<HashSet<String>>> = OnceLock::new();
+/// Serializes syncs from settings saves, session lifecycle, and activity bursts —
+/// interleaved create/remove could leave the tray set inconsistent.
+static APP_SYNC_LOCK: Mutex<()> = Mutex::new(());
+
+fn reap_app_trays(app: &AppHandle, registry: &Mutex<HashSet<String>>, keep: Option<&HashSet<String>>) {
+    let mut reg = registry.lock().unwrap();
+    for id in reg.iter().cloned().collect::<Vec<_>>() {
+        if !keep.is_some_and(|k| k.contains(&id)) {
+            let _ = app.remove_tray_by_id(&id);
+            reg.remove(&id);
+        }
+    }
+}
 
 /// Keeps per-session tray icons in sync with the session list: one icon per
 /// running app (app icon + shield badge) replaces the global icon while
@@ -633,6 +702,7 @@ static APP_TRAY_IDS: OnceLock<Mutex<HashSet<String>>> = OnceLock::new();
 /// the toggle is off or the last app exits. Unthrottled — stop+relaunch
 /// sequences must not desync (the global `refresh_tray` throttle drops calls).
 pub fn sync_app_trays(app: &AppHandle) {
+    let _serial = APP_SYNC_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let Some(global): Option<TrayIcon<tauri::Wry>> = app.tray_by_id(TRAY_ID) else {
         return;
     };
@@ -641,15 +711,12 @@ pub fn sync_app_trays(app: &AppHandle) {
     let manager = app.state::<SessionManager>();
     let sessions = manager.list_sessions();
 
-    // Toggle off or no running apps: remove every per-app tray and bring
-    // the global icon back.
+    // Toggle off or no running apps: remove every per-app tray and bring the
+    // global icon back — rebuilt unthrottled so it never shows stale state.
     if !enabled || sessions.is_empty() {
-        let mut registry = registry.lock().unwrap();
-        for id in registry.iter().cloned().collect::<Vec<_>>() {
-            let _ = app.remove_tray_by_id(&id);
-            registry.remove(&id);
-        }
+        reap_app_trays(app, registry, None);
         let _ = global.set_visible(true);
+        refresh_tray_inner(app);
         return;
     }
 
@@ -663,6 +730,8 @@ pub fn sync_app_trays(app: &AppHandle) {
         let tray_id = format!("app-tray-{}", session.profile_id);
         live.insert(tray_id.clone());
         let profile = profiles.iter().find(|p| p.id == session.profile_id);
+        // No explicit icon → resolve by profile name (the app's usual icon
+        // lookup); unresolvable → shield-only badge.
         let icon_name = match profile {
             Some(p) => p.icon.as_deref().unwrap_or(&p.name).to_string(),
             None => session.profile_name.clone(),
@@ -671,7 +740,7 @@ pub fn sync_app_trays(app: &AppHandle) {
         // tree walk on the tray thread is acceptable (same as refresh_tray's
         // profile-store read).
         let app_png = crate::icons::resolve_app_icon_png(&icon_name);
-        let state = session_tray_state(session, session.pending_ask_count, &profiles, &cats);
+        let state = session_tray_state(session, session.preset_id.as_str(), &profiles, &cats);
         let (rgba, w, h) = render_app_tray_icon(app_png.as_deref(), state);
         let icon = Image::new_owned(rgba, w, h);
         let counts = manager.network_event_counts(&session.profile_id);
@@ -686,9 +755,7 @@ pub fn sync_app_trays(app: &AppHandle) {
             // No per-tray on_menu_event: Tauri dispatches every menu event
             // to all global listeners, so init_tray's single handler runs
             // each action exactly once instead of once per registered tray.
-            let mut builder = TrayIconBuilder::with_id(&tray_id)
-                .icon(icon)
-                .tooltip(&session.profile_name);
+            let mut builder = TrayIconBuilder::with_id(&tray_id).icon(icon);
             if let Ok(menu) = menu {
                 builder = builder.menu(&menu);
             }
@@ -718,41 +785,49 @@ pub fn sync_app_trays(app: &AppHandle) {
         }
     }
 
-    {
-        let mut registry = registry.lock().unwrap();
-        for id in registry.iter().cloned().collect::<Vec<_>>() {
-            if !live.contains(&id) {
-                let _ = app.remove_tray_by_id(&id);
-                registry.remove(&id);
-            }
-        }
-        registry.extend(live.iter().cloned());
-    }
+    reap_app_trays(app, registry, Some(&live));
+    registry.lock().unwrap().extend(live.iter().cloned());
     let _ = global.set_visible(false);
 }
 
 static LAST_APP_SYNC: OnceLock<Mutex<Instant>> = OnceLock::new();
+static APP_SYNC_TRAILING: OnceLock<Mutex<bool>> = OnceLock::new();
 
-/// Throttled [sync_app_trays] for high-frequency activity events (a looping
-/// app can emit blocked events in bursts); lifecycle changes use the
-/// unthrottled path so stop+relaunch never desync.
+/// [sync_app_trays] with a 250 ms throttle for high-frequency activity events
+/// (a looping app can emit blocked events in bursts). Leading edge runs now;
+/// a trailing sync guarantees the latest state lands after a burst — sync is
+/// state-based, so one pending trailing call suffices. Lifecycle changes use
+/// the unthrottled path so stop+relaunch never desync.
 pub fn sync_app_trays_throttled(app: &AppHandle) {
+    const WINDOW: Duration = Duration::from_millis(250);
     let last = LAST_APP_SYNC.get_or_init(|| Mutex::new(Instant::now() - Duration::from_secs(1)));
-    {
+    let remaining = {
         let mut guard = last.lock().unwrap();
-        if guard.elapsed() < Duration::from_millis(250) {
-            return;
+        match guard.elapsed().checked_sub(WINDOW) {
+            Some(r) => r,
+            None => {
+                *guard = Instant::now();
+                drop(guard);
+                sync_app_trays(app);
+                return;
+            }
         }
-        *guard = Instant::now();
+    };
+    let trailing = APP_SYNC_TRAILING.get_or_init(Default::default);
+    if *trailing.lock().unwrap() {
+        return; // A trailing sync is already queued.
     }
-    sync_app_trays(app);
+    *trailing.lock().unwrap() = true;
+    let app_c = app.clone();
+    std::thread::spawn(move || {
+        std::thread::sleep(remaining);
+        *trailing.lock().unwrap() = false;
+        *last.lock().unwrap() = Instant::now();
+        sync_app_trays(&app_c);
+    });
 }
 
 pub fn refresh_tray(app: &AppHandle) {
-    use std::sync::{Mutex, OnceLock};
-    use std::time::{Duration, Instant};
-
-    static LAST_REFRESH: OnceLock<Mutex<Instant>> = OnceLock::new();
     let lock = LAST_REFRESH.get_or_init(|| Mutex::new(Instant::now() - Duration::from_secs(1)));
     {
         let mut last = lock.lock().unwrap();
@@ -761,7 +836,12 @@ pub fn refresh_tray(app: &AppHandle) {
         }
         *last = Instant::now();
     }
+    refresh_tray_inner(app);
+}
 
+static LAST_REFRESH: OnceLock<Mutex<Instant>> = OnceLock::new();
+
+fn refresh_tray_inner(app: &AppHandle) {
     let Some(tray): Option<TrayIcon<tauri::Wry>> = app.tray_by_id(TRAY_ID) else {
         return;
     };
@@ -894,29 +974,53 @@ mod tests {
         ];
 
         assert_eq!(
-            session_tray_state(&mk_session("audacity", "offline-studio", SessionMode::Sandboxed, 0), 0, &profiles, &cats),
+            session_tray_state(&mk_session("audacity", "offline-studio", SessionMode::Sandboxed, 0), "offline-studio", &profiles, &cats),
             TrayState::Strict
         );
         assert_eq!(
-            session_tray_state(&mk_session("firefox", "safe-browsing", SessionMode::Sandboxed, 0), 0, &profiles, &cats),
+            session_tray_state(&mk_session("firefox", "safe-browsing", SessionMode::Sandboxed, 0), "safe-browsing", &profiles, &cats),
             TrayState::Balanced
         );
         assert_eq!(
-            session_tray_state(&mk_session("custom-app", "safe-browsing", SessionMode::Sandboxed, 0), 0, &profiles, &cats),
+            session_tray_state(&mk_session("custom-app", "safe-browsing", SessionMode::Sandboxed, 0), "safe-browsing", &profiles, &cats),
             TrayState::Balanced
         );
         assert_eq!(
-            session_tray_state(&mk_session("audacity", "offline-studio", SessionMode::Sandboxed, 3), 0, &profiles, &cats),
+            session_tray_state(&mk_session("audacity", "offline-studio", SessionMode::Sandboxed, 3), "offline-studio", &profiles, &cats),
+            TrayState::Attention
+        );
+        let mut asked = mk_session("audacity", "offline-studio", SessionMode::Sandboxed, 0);
+        asked.pending_ask_count = 2;
+        assert_eq!(
+            session_tray_state(&asked, "offline-studio", &profiles, &cats),
             TrayState::Attention
         );
         assert_eq!(
-            session_tray_state(&mk_session("audacity", "offline-studio", SessionMode::Sandboxed, 0), 2, &profiles, &cats),
-            TrayState::Attention
-        );
-        assert_eq!(
-            session_tray_state(&mk_session("audacity", "offline-studio", SessionMode::Bypassed, 0), 0, &profiles, &cats),
+            session_tray_state(&mk_session("audacity", "offline-studio", SessionMode::Bypassed, 0), "offline-studio", &profiles, &cats),
             TrayState::Bypassed
         );
+    }
+
+    #[test]
+    fn test_parse_tray_menu_ids() {
+        assert_eq!(parse_tray_menu_id("open-main"), TrayMenuAction::OpenMain);
+        assert_eq!(parse_tray_menu_id("quit-tray"), TrayMenuAction::Quit);
+        assert_eq!(parse_tray_menu_id("open-app:firefox"), TrayMenuAction::OpenApp("firefox".into()));
+        assert_eq!(parse_tray_menu_id("open-activity:firefox"), TrayMenuAction::OpenActivity("firefox".into()));
+        assert_eq!(parse_tray_menu_id("open-prompts:firefox"), TrayMenuAction::OpenPrompts("firefox".into()));
+        assert_eq!(parse_tray_menu_id("launch:firefox"), TrayMenuAction::Launch("firefox".into()));
+        assert_eq!(parse_tray_menu_id("disable:firefox"), TrayMenuAction::Disable("firefox".into()));
+        assert_eq!(parse_tray_menu_id("reenable:firefox"), TrayMenuAction::Reenable("firefox".into()));
+        assert_eq!(parse_tray_menu_id("close:firefox"), TrayMenuAction::Close("firefox".into()));
+        assert_eq!(parse_tray_menu_id("focus:firefox"), TrayMenuAction::Focus("firefox".into()));
+        assert_eq!(
+            parse_tray_menu_id("preset:firefox:safe-browsing"),
+            TrayMenuAction::Preset("firefox".into(), "safe-browsing".into())
+        );
+        // Malformed and non-action ids are ignored, never guessed at.
+        assert_eq!(parse_tray_menu_id("preset:firefox"), TrayMenuAction::Unknown);
+        assert_eq!(parse_tray_menu_id("app_header"), TrayMenuAction::Unknown);
+        assert_eq!(parse_tray_menu_id(""), TrayMenuAction::Unknown);
     }
 
     #[test]

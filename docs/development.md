@@ -4,7 +4,7 @@
 
 - **pnpm** (frontend), **bun** (sidecar + catalog scripts), **Rust toolchain** (Tauri backend)
 - A sibling checkout of the sandbox engine: `../sandbox-runtime` (override with `SANDBOX_RUNTIME_DIR`)
-- On Linux: `bwrap` and `socat` for running sandboxed apps
+- On Linux: `bwrap` and `socat` for running sandboxed apps; `xdotool` (with `wmctrl` as fallback) for the per-app tray "Focus window" on X11/WSLg
 
 ## Commands
 

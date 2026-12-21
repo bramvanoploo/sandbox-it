@@ -175,18 +175,21 @@ fn sanitize_and_save(settings: &mut AppSettings, path: &Path) -> Result<(), Stri
 pub fn set_app_settings(app: tauri::AppHandle, mut settings: AppSettings) -> Result<(), String> {
     // Side effect first; if persisting fails, revert it so stored settings stay truthful.
     let path = settings_path()?;
-    let prev_autostart = load_settings().start_on_login;
+    let prev = load_settings();
     apply_autostart(settings.start_on_login)?;
     match sanitize_and_save(&mut settings, &path) {
         Ok(()) => {
-            // Tray sync can shell out for icon resolution; sync commands run
-            // on the main thread, so hand it to a background thread.
-            let app_c = app.clone();
-            std::thread::spawn(move || crate::tray::sync_app_trays(&app_c));
+            // Only the tray flag affects the tray; other settings don't. Tray
+            // sync can shell out for icon resolution, and sync commands run on
+            // the main thread, so hand it to a background thread.
+            if settings.per_app_tray_icons != prev.per_app_tray_icons {
+                let app_c = app.clone();
+                std::thread::spawn(move || crate::tray::sync_app_trays(&app_c));
+            }
             Ok(())
         }
         Err(err) => {
-            let _ = apply_autostart(prev_autostart);
+            let _ = apply_autostart(prev.start_on_login);
             Err(err)
         }
     }

@@ -45,6 +45,14 @@ pub struct SessionSummary {
     pub pending_ask_count: usize,
 }
 
+/// Network event counts for the per-app tray counts line: allowed vs blocked
+/// `Network`-kind events (synthetic entries excluded).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct NetworkCounts {
+    pub allowed: usize,
+    pub blocked: usize,
+}
+
 #[derive(Debug, Clone, Copy, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
 pub enum AskDecision {
@@ -427,12 +435,12 @@ impl SessionManager {
         list
     }
 
-    pub fn network_event_counts(&self, profile_id: &str) -> (usize, usize) {
+    pub fn network_event_counts(&self, profile_id: &str) -> NetworkCounts {
         let activity = self.activity.lock().unwrap();
-        (
-            activity.network_allowed_count(profile_id),
-            activity.network_blocked_count(profile_id),
-        )
+        NetworkCounts {
+            allowed: activity.network_allowed_count(profile_id),
+            blocked: activity.network_blocked_count(profile_id),
+        }
     }
 
     pub fn list_activity(&self, profile_id: &str) -> Vec<ActivityEntry> {
@@ -450,10 +458,15 @@ impl SessionManager {
         items
     }
 
-    fn emit_sessions_and_refresh_tray(&self, app: &AppHandle) {
+    fn emit_sessions_and_refresh_trays(&self, app: &AppHandle, per_app_throttled: bool) {
         let _ = app.emit("sandbox-it://sessions-changed", self.list_sessions());
-        // Unthrottled: per-app icons must not desync on rapid stop+relaunch.
-        crate::tray::sync_app_trays(app);
+        // Per-app icons: lifecycle changes sync unthrottled (stop+relaunch must
+        // not desync); blocked-event bursts throttle with a trailing flush.
+        if per_app_throttled {
+            crate::tray::sync_app_trays_throttled(app);
+        } else {
+            crate::tray::sync_app_trays(app);
+        }
         crate::tray::refresh_tray(app);
     }
 
@@ -505,11 +518,9 @@ impl SessionManager {
                 let is_blocked = pushed.outcome == ActivityOutcome::Blocked;
                 let _ = app.emit("sandbox-it://activity-batch", vec![pushed]);
                 if is_blocked {
-                    let _ = app.emit("sandbox-it://sessions-changed", self.list_sessions());
-                    // Throttled: blocked events can arrive in bursts; the
-                    // counts row is live in the Activity tab anyway.
-                    crate::tray::sync_app_trays_throttled(app);
-                    crate::tray::refresh_tray(app);
+                    // Throttled with trailing flush: blocked events can arrive
+                    // in bursts; the counts row is live in the Activity tab.
+                    self.emit_sessions_and_refresh_trays(app, true);
                 }
             }
             ParsedSidecarEvent::Ask(ask) => {
@@ -542,7 +553,7 @@ impl SessionManager {
                     .unwrap()
                     .insert(ask.request_id.clone(), ask.clone());
                 let _ = app.emit("sandbox-it://ask-prompt", &ask);
-                self.emit_sessions_and_refresh_tray(app);
+                self.emit_sessions_and_refresh_trays(app, false);
             }
             ParsedSidecarEvent::Exit { code, signal } => {
                 let msg = match (code, signal) {
@@ -598,7 +609,7 @@ impl SessionManager {
                 .lock()
                 .unwrap()
                 .retain(|_, ask| ask.profile_id != profile_id);
-            self.emit_sessions_and_refresh_tray(app);
+            self.emit_sessions_and_refresh_trays(app, false);
         }
     }
 
@@ -625,7 +636,7 @@ impl SessionManager {
                 session_id,
             },
         );
-        self.emit_sessions_and_refresh_tray(app);
+        self.emit_sessions_and_refresh_trays(app, false);
         session_id
     }
 
@@ -863,7 +874,7 @@ impl SessionManager {
 
             let _ = registered_tx.send(());
 
-            self.emit_sessions_and_refresh_tray(app);
+            self.emit_sessions_and_refresh_trays(app, false);
             Ok(summary)
         }
     }
@@ -916,7 +927,7 @@ impl SessionManager {
             .lock()
             .unwrap()
             .retain(|_, ask| ask.profile_id != profile_id);
-        self.emit_sessions_and_refresh_tray(app);
+        self.emit_sessions_and_refresh_trays(app, false);
         Ok(())
     }
 
@@ -1004,7 +1015,7 @@ impl SessionManager {
                 .remove_session_if_id(&app_clone, &pid_key, session_id);
         });
 
-        self.emit_sessions_and_refresh_tray(app);
+        self.emit_sessions_and_refresh_trays(app, false);
         Ok(summary)
     }
 
@@ -1110,7 +1121,7 @@ impl SessionManager {
             }
         }
 
-        self.emit_sessions_and_refresh_tray(app);
+        self.emit_sessions_and_refresh_trays(app, false);
         Ok(())
     }
 

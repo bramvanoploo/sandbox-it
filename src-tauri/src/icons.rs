@@ -56,6 +56,10 @@ pub(crate) fn base64_decode(input: &str) -> Option<Vec<u8>> {
             }
         }
         // Trailing '=' count: two pads → 1 byte, one pad → 2, none → 3.
+        // Three pads are never canonical.
+        if last && chunk[1] == b'=' && chunk[2] == b'=' {
+            return None;
+        }
         let n = if !last || (chunk[2] != b'=' && chunk[3] != b'=') {
             3
         } else if chunk[2] == b'=' {
@@ -614,6 +618,7 @@ mod tests {
         assert_eq!(base64_decode("Z!=="), None); // invalid char
         assert_eq!(base64_decode("Zg=A"), None); // '=' not trailing
         assert_eq!(base64_decode("===="), None); // all-pad chunk
+        assert_eq!(base64_decode("A==="), None); // three pads are never canonical
     }
 
     #[test]
@@ -640,6 +645,10 @@ mod tests {
         assert_eq!(resolve_app_icon_png("tray-svg-icon"), None);
         assert_eq!(resolve_app_icon_png("tray-png-icon"), Some(vec![1, 2, 3]));
         assert_eq!(resolve_app_icon_png("tray-missing-icon"), None);
+        // Don't leak keys into the process-global cache for other tests.
+        let mut cache = ICON_CACHE.get_or_init(Default::default).lock().unwrap();
+        cache.remove("tray-svg-icon");
+        cache.remove("tray-png-icon");
     }
 
     #[test]
