@@ -4,6 +4,8 @@ use std::sync::{Mutex, OnceLock};
 use tauri::image::Image;
 use tauri::menu::{Menu, MenuBuilder, MenuItemBuilder, SubmenuBuilder};
 use tauri::tray::{TrayIcon, TrayIconBuilder};
+#[cfg(target_os = "macos")]
+use tauri::tray::{MouseButton, TrayIconEvent};
 use tauri::{AppHandle, Emitter, Manager};
 
 use crate::profiles::presets::{list_categories, CategoryDefinition};
@@ -349,6 +351,72 @@ fn focus_and_navigate(app: &AppHandle, profile_id: Option<&str>, tab: &str) {
     }
 }
 
+/// Bring the sandboxed app's window to the front. The session pid is the
+/// sidecar's, so the app process is resolved by walking the process tree at
+/// click time. Best-effort: no window (CLI/TUI) or no focus tooling → no-op.
+pub(crate) fn focus_session_app(app: &AppHandle, profile_id: &str) {
+    let manager = app.state::<SessionManager>();
+    let Some(session) = manager
+        .list_sessions()
+        .into_iter()
+        .find(|s| s.profile_id == profile_id)
+    else {
+        return;
+    };
+
+    #[cfg(target_os = "macos")]
+    let parentage: std::collections::HashMap<u32, u32> = crate::escape::ps_process_table()
+        .into_iter()
+        .map(|(pid, ppid, _)| (pid, ppid))
+        .collect();
+    #[cfg(target_os = "linux")]
+    let parentage = crate::escape::parentage("/proc");
+
+    let children = crate::escape::children_of(&parentage);
+    let pids = crate::escape::descendants(session.pid, &children);
+
+    #[cfg(target_os = "macos")]
+    {
+        // Activate the first descendant that is a running GUI app; the inner
+        // app wins over wrapper ancestors because only GUI apps are listed.
+        let pid_args: Vec<String> = pids.iter().map(|p| p.to_string()).collect();
+        let _ = std::process::Command::new("/usr/bin/osascript")
+            .args([
+                "-l",
+                "JavaScript",
+                "-e",
+                r#"function run(argv) {
+  ObjC.import('AppKit');
+  var want = argv.map(Number);
+  var apps = $.NSWorkspace.sharedWorkspace.runningApplications;
+  for (var i = 0; i < apps.count; i++) {
+    var a = apps.objectAtIndex(i);
+    if (want.indexOf(a.processIdentifier) >= 0) {
+      a.activate();
+      return true;
+    }
+  }
+  return false;
+}"#,
+            ])
+            .args(pid_args)
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .status();
+    }
+    #[cfg(target_os = "linux")]
+    {
+        // X11/WSLg only; native Wayland windows can't be focused externally.
+        for pid in pids {
+            let _ = std::process::Command::new("xdotool")
+                .args(["search", "--pid", &pid.to_string(), "windowactivate"])
+                .stdout(std::process::Stdio::null())
+                .stderr(std::process::Stdio::null())
+                .status();
+        }
+    }
+}
+
 fn build_tray_menu(
     app: &AppHandle,
     sessions: &[SessionSummary],
@@ -493,6 +561,10 @@ pub(crate) fn handle_tray_menu_event(app: &AppHandle, id: &str) {
         std::thread::spawn(move || {
             let _ = app_c.state::<SessionManager>().stop_session(&app_c, &pid);
         });
+    } else if let Some(pid) = id.strip_prefix("focus:") {
+        let app_c = app.clone();
+        let pid = pid.to_string();
+        std::thread::spawn(move || focus_session_app(&app_c, &pid));
     } else if let Some(rest) = id.strip_prefix("preset:") {
         if let Some((pid, preset_id)) = rest.split_once(':') {
             let app_c = app.clone();
@@ -608,6 +680,24 @@ pub fn sync_app_trays(app: &AppHandle) {
                 .on_menu_event(|app, event| handle_tray_menu_event(app, event.id().as_ref()));
             if let Ok(menu) = menu {
                 builder = builder.menu(&menu);
+            }
+            // macOS: left-click focuses the app, right-click opens the menu.
+            // Linux has no click events on this backend — click opens the menu.
+            #[cfg(target_os = "macos")]
+            {
+                let app_c = app.clone();
+                let pid = session.profile_id.clone();
+                builder = builder
+                    .show_menu_on_left_click(false)
+                    .on_tray_icon_event(move |_tray, event| {
+                        if let TrayIconEvent::Click {
+                            button: MouseButton::Left,
+                            ..
+                        } = event
+                        {
+                            focus_session_app(&app_c, &pid);
+                        }
+                    });
             }
             let _ = builder.build(app);
         }
