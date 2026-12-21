@@ -14,8 +14,8 @@
       {
         "title": "Sandbox-It",
         "visible": false,
-        "width": 960,
-        "height": 640,
+        "width": 1100,
+        "height": 800,
         "minWidth": 720,
         "minHeight": 480,
         "resizable": true
