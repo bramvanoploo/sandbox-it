@@ -121,6 +121,61 @@ pub fn render_tray_icon_rgba(state: TrayState) -> (Vec<u8>, u32, u32) {
     (buf, 32, 32)
 }
 
+/// Per-app tray icon: the app's icon scaled to 32×32 with the Sandbox-It
+/// shield badge (state-colored dot) in the lower-right corner. No decodable
+/// app icon → the plain shield icon.
+pub(crate) fn render_app_tray_icon(app_png: Option<&[u8]>, state: TrayState) -> (Vec<u8>, u32, u32) {
+    let Some(bytes) = app_png.and_then(|b| image::load_from_memory(b).ok()) else {
+        return render_tray_icon_rgba(state);
+    };
+    let mut buf = image::imageops::resize(&bytes, 32, 32, image::imageops::FilterType::Triangle)
+        .into_raw();
+
+    // Shield badge, center (25, 25), half-size 8 px — reuses the global
+    // shield's normalized geometry. Dark outline keeps it readable on any icon.
+    const CX: f32 = 25.0;
+    const CY: f32 = 25.0;
+    const S: f32 = 8.0;
+    for y in 15..32i32 {
+        for x in 15..32i32 {
+            let nx = (x as f32 - CX) / S;
+            let ny = (y as f32 - CY) / S;
+            if inside_shield(nx, ny) {
+                blend_pixel(&mut buf, x, y, [235, 238, 245, 255]);
+            } else {
+                let on = inside_shield((x as f32 - CX) / (S + 2.0), (y as f32 - CY) / (S + 2.0));
+                if on {
+                    blend_pixel(&mut buf, x, y, [18, 20, 26, 255]);
+                }
+            }
+        }
+    }
+
+    let dot_color = match state {
+        TrayState::Strict => Some([34, 197, 94, 255]),
+        TrayState::Balanced => Some([59, 130, 246, 255]),
+        TrayState::Attention => Some([245, 158, 11, 255]),
+        TrayState::Bypassed => Some([239, 68, 68, 255]),
+        TrayState::Idle => None,
+    };
+    if let Some(dot) = dot_color {
+        for y in 20..30i32 {
+            for x in 20..30i32 {
+                let dx = (x as f32) - CX;
+                let dy = (y as f32) - CY;
+                let dist = (dx * dx + dy * dy).sqrt();
+                if dist <= 2.6 {
+                    blend_pixel(&mut buf, x, y, dot);
+                } else if dist <= 3.6 {
+                    blend_pixel(&mut buf, x, y, [18, 20, 26, 255]);
+                }
+            }
+        }
+    }
+
+    (buf, 32, 32)
+}
+
 pub fn compute_tray_state(
     sessions: &[SessionSummary],
     pending_asks: usize,
@@ -510,5 +565,31 @@ mod tests {
                 assert_ne!(rendered[i], rendered[j], "states {i} and {j} look identical");
             }
         }
+    }
+
+    #[test]
+    fn test_render_app_tray_icon_composites_and_falls_back() {
+        // No app icon → identical to the global shield icon.
+        let fallback = render_tray_icon_rgba(TrayState::Balanced);
+        let (rgba, w, h) = render_app_tray_icon(None, TrayState::Balanced);
+        assert_eq!(rgba, fallback.0);
+        assert_eq!((w, h), (32, 32));
+
+        // Valid 64×64 PNG source composites into 32×32 with state-colored badge.
+        let mut png = Vec::new();
+        image::DynamicImage::new_rgba8(64, 64)
+            .write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png)
+            .unwrap();
+        let (strict, w, h) = render_app_tray_icon(Some(&png), TrayState::Strict);
+        assert_eq!((w, h), (32, 32));
+        assert_eq!(strict.len(), 32 * 32 * 4);
+        assert!(strict.iter().any(|&b| b > 0));
+
+        let (balanced, _, _) = render_app_tray_icon(Some(&png), TrayState::Balanced);
+        assert_ne!(strict, balanced, "state dot color must differ");
+
+        // Invalid PNG bytes fall back to the shield-only icon.
+        let (garbage, _, _) = render_app_tray_icon(Some(b"not a png"), TrayState::Strict);
+        assert_eq!(garbage, render_tray_icon_rgba(TrayState::Strict).0);
     }
 }

@@ -3048,6 +3048,7 @@ name = "sandbox-it"
 version = "0.3.2"
 dependencies = [
  "dirs 6.0.0",
+ "image",
  "libc",
  "plist",
  "rusqlite",

@@ -32,6 +32,45 @@ pub fn base64_encode(bytes: &[u8]) -> String {
     out
 }
 
+/// Strict inverse of [base64_encode]: '=' only allowed trailing in the final
+/// chunk. Used for the tray's PNG data URLs, which we produce ourselves.
+pub(crate) fn base64_decode(input: &str) -> Option<Vec<u8>> {
+    if !input.is_empty() && input.len() % 4 != 0 {
+        return None;
+    }
+    let bytes = input.as_bytes();
+    let mut out = Vec::with_capacity(input.len() / 4 * 3);
+    for (i, chunk) in bytes.chunks(4).enumerate() {
+        let last = i == bytes.len() / 4 - 1;
+        let mut vals = [0u64; 4];
+        for (j, &c) in chunk.iter().enumerate() {
+            if c == b'=' {
+                if !last || chunk[j..].iter().any(|&x| x != b'=') {
+                    return None;
+                }
+            } else {
+                vals[j] = B64.iter().position(|&b| b == c)? as u64;
+            }
+        }
+        // Trailing '=' count: two pads → 1 byte, one pad → 2, none → 3.
+        let n = if !last || (chunk[2] != b'=' && chunk[3] != b'=') {
+            3
+        } else if chunk[2] == b'=' {
+            1
+        } else {
+            2
+        };
+        out.push(((vals[0] << 2) | (vals[1] >> 4)) as u8);
+        if n >= 2 {
+            out.push(((vals[1] << 4) | (vals[2] >> 2)) as u8);
+        }
+        if n == 3 {
+            out.push(((vals[2] << 6) | vals[3]) as u8);
+        }
+    }
+    Some(out)
+}
+
 fn is_valid_icon_name(name: &str) -> bool {
     !name.is_empty()
         && !name.contains("..")
@@ -515,6 +554,13 @@ fn resolve_app_icon(name: &str) -> Option<String> {
     result
 }
 
+/// Decoded PNG bytes of a resolved app icon; SVG-only or unresolved icons
+/// yield None (callers fall back to the shield-only tray icon).
+pub(crate) fn resolve_app_icon_png(name: &str) -> Option<Vec<u8>> {
+    let url = resolve_app_icon(name)?;
+    base64_decode(url.strip_prefix("data:image/png;base64,")?)
+}
+
 // Async so the icon-tree walk never runs on Tauri's main thread (sync commands
 // block window events and IPC — that was the UI lock-up).
 #[tauri::command]
@@ -527,9 +573,10 @@ pub async fn get_app_icon(name: String) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::{
-        base64_encode, disk_cache_file, extract_largest_png, find_icon_file, icns_data_url,
-        icns_path_data_url, icon_data_url, name_lock, read_disk_cache, resolve_app_icon,
-        write_disk_cache, DiskCacheEntry, PNG_MAGIC,
+        base64_decode, base64_encode, disk_cache_file, extract_largest_png, find_icon_file,
+        icns_data_url, icns_path_data_url, icon_data_url, name_lock, read_disk_cache,
+        resolve_app_icon, resolve_app_icon_png, write_disk_cache, DiskCacheEntry, ICON_CACHE,
+        PNG_MAGIC,
     };
     use std::path::PathBuf;
     use std::sync::Arc;
@@ -548,6 +595,47 @@ mod tests {
         assert_eq!(base64_encode(b"fo"), "Zm8=");
         assert_eq!(base64_encode(b"foobar"), "Zm9vYmFy");
         assert_eq!(base64_encode(&[0xff, 0xd8, 0xff]), "/9j/");
+    }
+
+    #[test]
+    fn base64_decode_inverts_encode_and_rejects_garbage() {
+        assert_eq!(base64_decode("").as_deref(), Some(&b""[..]));
+        assert_eq!(base64_decode("Zg==").as_deref(), Some(&b"f"[..]));
+        assert_eq!(base64_decode("Zm8=").as_deref(), Some(&b"fo"[..]));
+        assert_eq!(base64_decode("Zm9vYmFy").as_deref(), Some(&b"foobar"[..]));
+        assert_eq!(
+            base64_decode("/9j/").as_deref(),
+            Some(&[0xffu8, 0xd8, 0xff][..])
+        );
+        assert_eq!(base64_decode("Zg"), None); // length not a multiple of 4
+        assert_eq!(base64_decode("Z!=="), None); // invalid char
+        assert_eq!(base64_decode("Zg=A"), None); // '=' not trailing
+    }
+
+    #[test]
+    fn resolve_app_icon_png_only_accepts_png_data_urls() {
+        ICON_CACHE
+            .get_or_init(Default::default)
+            .lock()
+            .unwrap()
+            .insert(
+                "tray-svg-icon".to_string(),
+                Some("data:image/svg+xml;base64,PHN2Zy8+".to_string()),
+            );
+        ICON_CACHE
+            .get_or_init(Default::default)
+            .lock()
+            .unwrap()
+            .insert(
+                "tray-png-icon".to_string(),
+                Some(format!(
+                    "data:image/png;base64,{}",
+                    base64_encode(&[1, 2, 3])
+                )),
+            );
+        assert_eq!(resolve_app_icon_png("tray-svg-icon"), None);
+        assert_eq!(resolve_app_icon_png("tray-png-icon"), Some(vec![1, 2, 3]));
+        assert_eq!(resolve_app_icon_png("tray-missing-icon"), None);
     }
 
     #[test]
