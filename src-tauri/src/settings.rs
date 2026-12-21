@@ -66,7 +66,11 @@ pub fn save_settings_to(path: &Path, settings: &AppSettings) -> Result<(), Strin
         std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
     }
     let json = serde_json::to_string_pretty(settings).map_err(|e| e.to_string())?;
-    std::fs::write(path, json).map_err(|e| e.to_string())
+    // Atomic replace: tray sync reads this file from background threads and
+    // must never observe a half-written one.
+    let tmp = path.with_extension("tmp");
+    std::fs::write(&tmp, json).map_err(|e| e.to_string())?;
+    std::fs::rename(&tmp, path).map_err(|e| e.to_string())
 }
 
 pub fn render_autostart_entry(exec: &str) -> String {

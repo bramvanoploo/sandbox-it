@@ -306,7 +306,7 @@ fn build_app_tray_menu(
         );
 
     if let Some(profile) = profile {
-        if let Some(sub) = preset_submenu(app, profile, categories) {
+        if let Some(sub) = preset_submenu(app, profile, categories, session.preset_id.as_str()) {
             builder = builder.item(&sub);
         }
     }
@@ -427,15 +427,18 @@ fn focus_session_app(app: &AppHandle, profile_id: &str) {
 }
 
 /// "Switch Protection Level" submenu shared by the global and per-app menus.
+/// `active_preset` is the running session's launched preset, so the marker
+/// agrees with the menu header (which names that preset).
 fn preset_submenu(
     app: &AppHandle,
     profile: &AppProfile,
     categories: &[CategoryDefinition],
+    active_preset: &str,
 ) -> Option<Submenu<tauri::Wry>> {
     let cat = session_category(Some(profile), categories)?;
     let mut sub = SubmenuBuilder::new(app, "Switch Protection Level");
     for preset in &cat.presets {
-        let marker = if preset.id == profile.preset_id && !profile.customized {
+        let marker = if preset.id == active_preset && !profile.customized {
             "● "
         } else {
             "○ "
@@ -476,7 +479,7 @@ fn build_tray_menu(
             .separator();
 
         if let Some(profile) = profiles.iter().find(|p| p.id == active.profile_id) {
-            if let Some(sub) = preset_submenu(app, profile, categories) {
+            if let Some(sub) = preset_submenu(app, profile, categories, active.preset_id.as_str()) {
                 builder = builder.item(&sub);
             }
         }
@@ -637,16 +640,21 @@ fn handle_tray_menu_event(app: &AppHandle, id: &str) {
                 let seccomp = crate::sidecar::resolve_seccomp_path(&app_c);
                 if let Ok(store) = ProfileStore::from_default_paths() {
                     if let Ok(existing) = store.get(&pid) {
-                        let _ = mgr.stop_session(&app_c, &pid);
-                        if let Ok(updated) = store.apply_preset(
+                        // Apply before stopping: a failed apply must not kill
+                        // the running app.
+                        match store.apply_preset(
                             &pid,
                             existing.category,
                             &preset_id,
                             false,
                             seccomp.as_deref(),
                         ) {
-                            let _ = app_c.emit("sandbox-it://profile-updated", &updated);
-                            let _ = mgr.launch_sandboxed(&app_c, updated);
+                            Ok(updated) => {
+                                let _ = mgr.stop_session(&app_c, &pid);
+                                let _ = app_c.emit("sandbox-it://profile-updated", &updated);
+                                let _ = mgr.launch_sandboxed(&app_c, updated);
+                            }
+                            Err(e) => eprintln!("sandbox-it: preset switch failed: {e}"),
                         }
                     }
                 }
@@ -744,19 +752,31 @@ pub fn sync_app_trays(app: &AppHandle) {
         let (rgba, w, h) = render_app_tray_icon(app_png.as_deref(), state);
         let icon = Image::new_owned(rgba, w, h);
         let counts = manager.network_event_counts(&session.profile_id);
-        let menu = build_app_tray_menu(app, session, counts, profile, &cats);
+        let menu = match build_app_tray_menu(app, session, counts, profile, &cats) {
+            Ok(m) => Some(m),
+            Err(e) => {
+                eprintln!("sandbox-it: per-app menu build failed for {tray_id}: {e}");
+                None
+            }
+        };
 
         if let Some(tray) = app.tray_by_id(&tray_id) {
-            let _ = tray.set_icon(Some(icon));
-            if let Ok(menu) = menu {
-                let _ = tray.set_menu(Some(menu));
+            if let Err(e) = tray.set_icon(Some(icon)) {
+                eprintln!("sandbox-it: per-app tray update failed for {tray_id}: {e}");
+            }
+            if let Some(menu) = menu {
+                if let Err(e) = tray.set_menu(Some(menu)) {
+                    eprintln!("sandbox-it: per-app tray menu update failed for {tray_id}: {e}");
+                }
             }
         } else {
             // No per-tray on_menu_event: Tauri dispatches every menu event
             // to all global listeners, so init_tray's single handler runs
             // each action exactly once instead of once per registered tray.
-            let mut builder = TrayIconBuilder::with_id(&tray_id).icon(icon);
-            if let Ok(menu) = menu {
+            let mut builder = TrayIconBuilder::with_id(&tray_id)
+                .icon(icon)
+                .tooltip(format!("{} — Sandbox-It", session.profile_name));
+            if let Some(menu) = menu {
                 builder = builder.menu(&menu);
             }
             // macOS: left-click focuses the app, right-click opens the menu.
@@ -781,7 +801,9 @@ pub fn sync_app_trays(app: &AppHandle) {
                         }
                     });
             }
-            let _ = builder.build(app);
+            if let Err(e) = builder.build(app) {
+                eprintln!("sandbox-it: per-app tray build failed for {tray_id}: {e}");
+            }
         }
     }
 
