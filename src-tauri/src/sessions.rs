@@ -452,6 +452,8 @@ impl SessionManager {
 
     fn emit_sessions_and_refresh_tray(&self, app: &AppHandle) {
         let _ = app.emit("sandbox-it://sessions-changed", self.list_sessions());
+        // Unthrottled: per-app icons must not desync on rapid stop+relaunch.
+        crate::tray::sync_app_trays(app);
         crate::tray::refresh_tray(app);
     }
 

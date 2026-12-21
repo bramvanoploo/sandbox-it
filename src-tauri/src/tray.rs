@@ -1,3 +1,6 @@
+use std::collections::HashSet;
+use std::sync::{Mutex, OnceLock};
+
 use tauri::image::Image;
 use tauri::menu::{Menu, MenuBuilder, MenuItemBuilder, SubmenuBuilder};
 use tauri::tray::{TrayIcon, TrayIconBuilder};
@@ -324,6 +327,7 @@ pub(crate) fn build_app_tray_menu(
             "Disable Sandbox (Restart Unprotected)…",
         );
     }
+    builder = builder.text(format!("close:{}", session.profile_id), "Close Application");
 
     builder
         .text("quit-tray", "Quit Sandbox-It (keeps running apps alive)")
@@ -446,6 +450,77 @@ fn build_tray_menu(
         .map_err(|e| e.to_string())
 }
 
+pub(crate) fn handle_tray_menu_event(app: &AppHandle, id: &str) {
+    if id == "open-main" {
+        focus_and_navigate(app, None, "overview");
+    } else if id == "quit-tray" {
+        // Intentionally exits UI/tray without killing detached/sidecar processes.
+        app.state::<SessionManager>().set_keep_sessions_on_exit(true);
+        app.exit(0);
+    } else if let Some(pid) = id.strip_prefix("open-app:") {
+        focus_and_navigate(app, Some(pid), "overview");
+    } else if let Some(pid) = id.strip_prefix("open-activity:") {
+        focus_and_navigate(app, Some(pid), "activity");
+    } else if let Some(pid) = id.strip_prefix("open-prompts:") {
+        focus_and_navigate(app, Some(pid), "prompts");
+    } else if let Some(pid) = id.strip_prefix("launch:") {
+        let app_c = app.clone();
+        let pid = pid.to_string();
+        std::thread::spawn(move || {
+            if let Ok(profile) = ProfileStore::from_default_paths().and_then(|s| s.get(&pid)) {
+                let _ = app_c.state::<SessionManager>().launch_sandboxed(&app_c, profile);
+            }
+        });
+    } else if let Some(pid) = id.strip_prefix("disable:") {
+        let app_c = app.clone();
+        let pid = pid.to_string();
+        std::thread::spawn(move || {
+            let _ = app_c.state::<SessionManager>().restart_unprotected(&app_c, &pid);
+        });
+    } else if let Some(pid) = id.strip_prefix("reenable:") {
+        let app_c = app.clone();
+        let pid = pid.to_string();
+        std::thread::spawn(move || {
+            let mgr = app_c.state::<SessionManager>();
+            let _ = mgr.stop_session(&app_c, &pid);
+            if let Ok(profile) = ProfileStore::from_default_paths().and_then(|s| s.get(&pid)) {
+                let _ = mgr.launch_sandboxed(&app_c, profile);
+            }
+        });
+    } else if let Some(pid) = id.strip_prefix("close:") {
+        let app_c = app.clone();
+        let pid = pid.to_string();
+        std::thread::spawn(move || {
+            let _ = app_c.state::<SessionManager>().stop_session(&app_c, &pid);
+        });
+    } else if let Some(rest) = id.strip_prefix("preset:") {
+        if let Some((pid, preset_id)) = rest.split_once(':') {
+            let app_c = app.clone();
+            let pid = pid.to_string();
+            let preset_id = preset_id.to_string();
+            std::thread::spawn(move || {
+                let mgr = app_c.state::<SessionManager>();
+                let seccomp = crate::sidecar::resolve_seccomp_path(&app_c);
+                if let Ok(store) = ProfileStore::from_default_paths() {
+                    if let Ok(existing) = store.get(&pid) {
+                        let _ = mgr.stop_session(&app_c, &pid);
+                        if let Ok(updated) = store.apply_preset(
+                            &pid,
+                            existing.category,
+                            &preset_id,
+                            false,
+                            seccomp.as_deref(),
+                        ) {
+                            let _ = app_c.emit("sandbox-it://profile-updated", &updated);
+                            let _ = mgr.launch_sandboxed(&app_c, updated);
+                        }
+                    }
+                }
+            });
+        }
+    }
+}
+
 pub fn init_tray(app: &AppHandle) -> Result<(), String> {
     let (rgba, w, h) = render_tray_icon_rgba(TrayState::Idle);
     let icon = Image::new_owned(rgba, w, h);
@@ -463,75 +538,91 @@ pub fn init_tray(app: &AppHandle) -> Result<(), String> {
         .icon(icon)
         .tooltip("Sandbox-It")
         .menu(&menu)
-        .on_menu_event(|app, event| {
-            let id = event.id().as_ref();
-            if id == "open-main" {
-                focus_and_navigate(app, None, "overview");
-            } else if id == "quit-tray" {
-                // Intentionally exits UI/tray without killing detached/sidecar processes.
-                app.state::<SessionManager>().set_keep_sessions_on_exit(true);
-                app.exit(0);
-            } else if let Some(pid) = id.strip_prefix("open-app:") {
-                focus_and_navigate(app, Some(pid), "overview");
-            } else if let Some(pid) = id.strip_prefix("open-activity:") {
-                focus_and_navigate(app, Some(pid), "activity");
-            } else if let Some(pid) = id.strip_prefix("open-prompts:") {
-                focus_and_navigate(app, Some(pid), "prompts");
-            } else if let Some(pid) = id.strip_prefix("launch:") {
-                let app_c = app.clone();
-                let pid = pid.to_string();
-                std::thread::spawn(move || {
-                    if let Ok(profile) = ProfileStore::from_default_paths().and_then(|s| s.get(&pid)) {
-                        let _ = app_c.state::<SessionManager>().launch_sandboxed(&app_c, profile);
-                    }
-                });
-            } else if let Some(pid) = id.strip_prefix("disable:") {
-                let app_c = app.clone();
-                let pid = pid.to_string();
-                std::thread::spawn(move || {
-                    let _ = app_c.state::<SessionManager>().restart_unprotected(&app_c, &pid);
-                });
-            } else if let Some(pid) = id.strip_prefix("reenable:") {
-                let app_c = app.clone();
-                let pid = pid.to_string();
-                std::thread::spawn(move || {
-                    let mgr = app_c.state::<SessionManager>();
-                    let _ = mgr.stop_session(&app_c, &pid);
-                    if let Ok(profile) = ProfileStore::from_default_paths().and_then(|s| s.get(&pid)) {
-                        let _ = mgr.launch_sandboxed(&app_c, profile);
-                    }
-                });
-            } else if let Some(rest) = id.strip_prefix("preset:") {
-                if let Some((pid, preset_id)) = rest.split_once(':') {
-                    let app_c = app.clone();
-                    let pid = pid.to_string();
-                    let preset_id = preset_id.to_string();
-                    std::thread::spawn(move || {
-                        let mgr = app_c.state::<SessionManager>();
-                        let seccomp = crate::sidecar::resolve_seccomp_path(&app_c);
-                        if let Ok(store) = ProfileStore::from_default_paths() {
-                            if let Ok(existing) = store.get(&pid) {
-                                let _ = mgr.stop_session(&app_c, &pid);
-                                if let Ok(updated) = store.apply_preset(
-                                    &pid,
-                                    existing.category,
-                                    &preset_id,
-                                    false,
-                                    seccomp.as_deref(),
-                                ) {
-                                    let _ = app_c.emit("sandbox-it://profile-updated", &updated);
-                                    let _ = mgr.launch_sandboxed(&app_c, updated);
-                                }
-                            }
-                        }
-                    });
-                }
-            }
-        })
+        .on_menu_event(|app, event| handle_tray_menu_event(app, event.id().as_ref()))
         .build(app)
         .map_err(|e| format!("Failed to initialize tray icon: {e}"))?;
 
+    sync_app_trays(app);
     Ok(())
+}
+
+static APP_TRAY_IDS: OnceLock<Mutex<HashSet<String>>> = OnceLock::new();
+
+/// Keeps per-session tray icons in sync with the session list: one icon per
+/// running app (app icon + shield badge) replaces the global icon while
+/// `per_app_tray_icons` is on and ≥1 app runs; the global icon returns when
+/// the toggle is off or the last app exits. Unthrottled — stop+relaunch
+/// sequences must not desync (the global `refresh_tray` throttle drops calls).
+pub fn sync_app_trays(app: &AppHandle) {
+    let Some(global): Option<TrayIcon<tauri::Wry>> = app.tray_by_id(TRAY_ID) else {
+        return;
+    };
+    let registry = APP_TRAY_IDS.get_or_init(Default::default);
+    let enabled = crate::settings::load_settings().per_app_tray_icons;
+
+    if !enabled {
+        let mut registry = registry.lock().unwrap();
+        for id in registry.iter().cloned().collect::<Vec<_>>() {
+            let _ = app.remove_tray_by_id(&id);
+            registry.remove(&id);
+        }
+        let _ = global.set_visible(true);
+        return;
+    }
+
+    let manager = app.state::<SessionManager>();
+    let sessions = manager.list_sessions();
+    let profiles = ProfileStore::from_default_paths()
+        .and_then(|s| s.list())
+        .unwrap_or_default();
+    let cats = list_categories();
+
+    let mut live: HashSet<String> = HashSet::new();
+    for session in &sessions {
+        let tray_id = format!("app-tray-{}", session.profile_id);
+        live.insert(tray_id.clone());
+        let profile = profiles.iter().find(|p| p.id == session.profile_id);
+        let icon_name = match profile {
+            Some(p) => p.icon.as_deref().unwrap_or(&p.name).to_string(),
+            None => session.profile_name.clone(),
+        };
+        // Icon resolve is cached and cheap after first launch; a one-time
+        // tree walk on the tray thread is acceptable (same as refresh_tray's
+        // profile-store read).
+        let app_png = crate::icons::resolve_app_icon_png(&icon_name);
+        let state = session_tray_state(session, session.pending_ask_count, &profiles, &cats);
+        let (rgba, w, h) = render_app_tray_icon(app_png.as_deref(), state);
+        let icon = Image::new_owned(rgba, w, h);
+        let counts = manager.network_event_counts(&session.profile_id);
+        let menu = build_app_tray_menu(app, session, counts, profile, &cats);
+
+        if let Some(tray) = app.tray_by_id(&tray_id) {
+            let _ = tray.set_icon(Some(icon));
+            if let Ok(menu) = menu {
+                let _ = tray.set_menu(Some(menu));
+            }
+        } else {
+            let mut builder = TrayIconBuilder::with_id(&tray_id)
+                .icon(icon)
+                .tooltip(&session.profile_name)
+                .on_menu_event(|app, event| handle_tray_menu_event(app, event.id().as_ref()));
+            if let Ok(menu) = menu {
+                builder = builder.menu(&menu);
+            }
+            let _ = builder.build(app);
+        }
+    }
+
+    {
+        let mut registry = registry.lock().unwrap();
+        for id in registry.iter().cloned().collect::<Vec<_>>() {
+            if !live.contains(&id) {
+                let _ = app.remove_tray_by_id(&id);
+                registry.remove(&id);
+            }
+        }
+    }
+    let _ = global.set_visible(false);
 }
 
 pub fn refresh_tray(app: &AppHandle) {
