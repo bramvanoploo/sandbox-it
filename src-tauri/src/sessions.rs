@@ -230,6 +230,14 @@ pub fn build_sidecar_args(
     args.push("--".to_string());
     args.push(profile.target.command.clone());
     args.extend(profile.target.args.iter().cloned());
+
+    #[cfg(target_os = "macos")]
+    if profile.sandbox.allow_browser_process == Some(true) {
+        // Chrome's child processes each open their own nested sandbox, which
+        // seatbelt forbids; --no-sandbox skips that (the outer seatbelt profile
+        // still sandboxes them).
+        args.push("--no-sandbox".to_string());
+    }
     args
 }
 
@@ -1748,6 +1756,26 @@ mod tests {
         let args_standalone = build_sidecar_args(cfg, &standalone, None, None);
         assert!(!args_standalone.contains(&"--events-fd".to_string()));
         assert!(!args_standalone.contains(&"--ask-network".to_string()));
+    }
+
+    #[test]
+    #[cfg(target_os = "macos")]
+    fn test_build_sidecar_args_appends_no_sandbox_for_browser() {
+        let cfg = Path::new("/cfg/opencode.sandbox.json");
+
+        let mut browser = dummy_profile(false, None);
+        browser.app_type = AppType::Gui;
+        browser.category = AppCategory::WebBrowser;
+        browser.sandbox.allow_browser_process = Some(true);
+        let args = build_sidecar_args(cfg, &browser, None, None);
+        assert!(args.ends_with(&["--no-sandbox".to_string()]));
+
+        let mut plain = dummy_profile(false, None);
+        plain.app_type = AppType::Gui;
+        plain.category = AppCategory::WebBrowser;
+        plain.sandbox.allow_browser_process = None;
+        let args_plain = build_sidecar_args(cfg, &plain, None, None);
+        assert!(!args_plain.contains(&"--no-sandbox".to_string()));
     }
 
     #[cfg(unix)]

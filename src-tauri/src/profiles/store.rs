@@ -145,6 +145,17 @@ fn macos_gui_app_data_paths(command: &str, name: &str, app_id: Option<&str>) -> 
     if is_safe_path_component(stem) {
         paths.push(format!("~/Library/Application Support/{stem}"));
         paths.push(format!("~/Library/Caches/{stem}"));
+        // Chrome-style vendor nesting: "Google Chrome" keeps its profile under
+        // "Google/Chrome", not the flat stem. Grant both forms so the real
+        // profile directory is writable.
+        let mut words = stem.split_whitespace();
+        let vendor = words.next().unwrap_or("");
+        let product: String = words.collect::<Vec<_>>().join(" ");
+        if !product.is_empty() && is_safe_path_component(vendor) && is_safe_path_component(&product)
+        {
+            paths.push(format!("~/Library/Application Support/{vendor}/{product}"));
+            paths.push(format!("~/Library/Caches/{vendor}/{product}"));
+        }
     }
 
     if let Some(bid) = app_id
@@ -208,6 +219,23 @@ pub fn ensure_runtime_app_data_allow_write(
             {
                 runtime_cfg.filesystem.allow_write.push(path_str.into());
             }
+        }
+        // Chromium browsers create the ProcessSingleton socket in the per-user
+        // Darwin temp dir (NSTemporaryDirectory ignores the TMPDIR override the
+        // runtime sets for the child); without write access Chrome aborts with
+        // "Failed to create socket directory".
+        let tmp = std::env::temp_dir()
+            .to_string_lossy()
+            .trim_end_matches('/')
+            .to_owned();
+        if !tmp.is_empty()
+            && !runtime_cfg
+                .filesystem
+                .allow_write
+                .iter()
+                .any(|p| entry_path(p) == &tmp)
+        {
+            runtime_cfg.filesystem.allow_write.push(tmp.into());
         }
     }
 }
@@ -1560,11 +1588,22 @@ mod tests {
             vec![
                 "~/Library/Application Support/Visual Studio Code",
                 "~/Library/Caches/Visual Studio Code",
+                "~/Library/Application Support/Visual/Studio Code",
+                "~/Library/Caches/Visual/Studio Code",
                 "~/Library/Application Support/com.microsoft.VSCode",
                 "~/Library/Caches/com.microsoft.VSCode",
                 "~/Library/Preferences/com.microsoft.VSCode.plist",
             ]
         );
+
+        // Chrome keeps its real profile under the vendor-nested "Google/Chrome".
+        let chrome = macos_gui_app_data_paths(
+            "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+            "Google Chrome",
+            Some("com.google.Chrome"),
+        );
+        assert!(chrome.contains(&"~/Library/Application Support/Google/Chrome".to_string()));
+        assert!(chrome.contains(&"~/Library/Caches/Google/Chrome".to_string()));
 
         let fallback = macos_gui_app_data_paths("/usr/local/bin/mytool", "My Tool", Some("mytool"));
         assert_eq!(
@@ -1572,11 +1611,37 @@ mod tests {
             vec![
                 "~/Library/Application Support/My Tool",
                 "~/Library/Caches/My Tool",
+                "~/Library/Application Support/My/Tool",
+                "~/Library/Caches/My/Tool",
             ]
         );
 
         let unsafe_names =
             macos_gui_app_data_paths("/usr/local/bin/evil", "../../.ssh", Some("../evil.app"));
         assert!(unsafe_names.is_empty(), "{unsafe_names:?}");
+    }
+
+    #[test]
+    #[cfg(target_os = "macos")]
+    fn test_gui_app_data_grants_darwin_temp_dir() {
+        let tmp = TempStoreDir::new("temp-dir-grant");
+        let store = tmp.store();
+        let mut input = make_input("Chrome");
+        input.command = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome".to_string();
+        let profile = store.create_from_preset(input, None).unwrap();
+        let mut cfg = crate::profiles::schema::SandboxRuntimeConfig::default();
+        ensure_runtime_app_data_allow_write(&profile, &mut cfg);
+        let tmp_dir = std::env::temp_dir()
+            .to_string_lossy()
+            .trim_end_matches('/')
+            .to_string();
+        assert!(
+            cfg.filesystem
+                .allow_write
+                .iter()
+                .any(|p| entry_path(p) == &tmp_dir),
+            "darwin temp dir {tmp_dir} not granted: {:?}",
+            cfg.filesystem.allow_write
+        );
     }
 }
