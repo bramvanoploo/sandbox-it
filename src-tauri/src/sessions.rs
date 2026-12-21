@@ -1507,23 +1507,23 @@ fn resolve_target_exe(command: &str) -> Option<PathBuf> {
 /// the app itself plus every running session's tree (sidecar, sandbox,
 /// bridge socats).
 fn owned_pids_from(parentage: &HashMap<u32, u32>, app: &AppHandle) -> HashSet<u32> {
-    let children = crate::escape::children_of(parentage);
+    let children = crate::proc_tree::children_of(parentage);
     let mut owned = HashSet::new();
     owned.insert(std::process::id());
     for session in app.state::<SessionManager>().list_sessions() {
-        owned.extend(crate::escape::descendants(session.pid, &children));
+        owned.extend(crate::proc_tree::descendants(session.pid, &children));
     }
     owned
 }
 
 #[cfg(target_os = "linux")]
 fn owned_pids(app: &AppHandle) -> HashSet<u32> {
-    owned_pids_from(&crate::escape::parentage("/proc"), app)
+    owned_pids_from(&crate::proc_tree::parentage("/proc"), app)
 }
 
 #[cfg(target_os = "macos")]
 fn owned_pids(app: &AppHandle) -> HashSet<u32> {
-    let parentage: HashMap<u32, u32> = crate::escape::ps_process_table()
+    let parentage: HashMap<u32, u32> = crate::proc_tree::ps_process_table()
         .into_iter()
         .map(|(pid, ppid, _)| (pid, ppid))
         .collect();
@@ -1570,7 +1570,7 @@ fn find_external_instances(_proc_root: &str, exe: &Path, exclude: &HashSet<u32>)
         .map(|n| n.to_string_lossy().into_owned())
         .unwrap_or_default();
     let mut conflicts = Vec::new();
-    for (pid, _ppid, comm) in crate::escape::ps_process_table() {
+    for (pid, _ppid, comm) in crate::proc_tree::ps_process_table() {
         if exclude.contains(&pid) {
             continue;
         }
@@ -1642,7 +1642,7 @@ fn is_sandboxed_comm(comm: &str) -> bool {
 
 #[cfg(target_os = "linux")]
 fn has_sandboxed_ancestor(pid: u32) -> bool {
-    let parentage = crate::escape::parentage("/proc");
+    let parentage = crate::proc_tree::parentage("/proc");
     let mut cur = pid;
     for _ in 0..32 {
         let Some(ppid) = parentage.get(&cur).copied() else {
@@ -1651,7 +1651,7 @@ fn has_sandboxed_ancestor(pid: u32) -> bool {
         if ppid == 0 {
             return false;
         }
-        if is_sandboxed_comm(&crate::escape::comm_of("/proc", ppid)) {
+        if is_sandboxed_comm(&crate::proc_tree::comm_of("/proc", ppid)) {
             return true;
         }
         cur = ppid;
@@ -1661,7 +1661,7 @@ fn has_sandboxed_ancestor(pid: u32) -> bool {
 
 #[cfg(target_os = "macos")]
 fn has_sandboxed_ancestor(pid: u32) -> bool {
-    let parents: HashMap<u32, (u32, String)> = crate::escape::ps_process_table()
+    let parents: HashMap<u32, (u32, String)> = crate::proc_tree::ps_process_table()
         .into_iter()
         .map(|(p, pp, comm)| (p, (pp, comm)))
         .collect();

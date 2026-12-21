@@ -376,15 +376,15 @@ fn focus_session_app(app: &AppHandle, profile_id: &str) {
     };
 
     #[cfg(target_os = "macos")]
-    let parentage: std::collections::HashMap<u32, u32> = crate::escape::ps_process_table()
+    let parentage: std::collections::HashMap<u32, u32> = crate::proc_tree::ps_process_table()
         .into_iter()
         .map(|(pid, ppid, _)| (pid, ppid))
         .collect();
     #[cfg(target_os = "linux")]
-    let parentage = crate::escape::parentage("/proc");
+    let parentage = crate::proc_tree::parentage("/proc");
 
-    let children = crate::escape::children_of(&parentage);
-    let pids = crate::escape::descendants(session.pid, &children);
+    let children = crate::proc_tree::children_of(&parentage);
+    let pids = crate::proc_tree::descendants(session.pid, &children);
 
     #[cfg(target_os = "macos")]
     {
