@@ -434,10 +434,18 @@ fn read_cache(dir: &Path, name: &str, ttl: Duration) -> Option<Option<String>> {
     })
 }
 
-// Atomic rename so a partial write never sticks as a cached miss.
+// Atomic rename so a partial write never sticks as a cached miss; the pid+seq
+// tmp name keeps concurrent resolves of the same icon from interleaving writes.
 fn write_cache(dir: &Path, name: &str, value: Option<&str>) {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static SEQ: AtomicU64 = AtomicU64::new(0);
     let path = cache_file(dir, name);
-    let tmp = dir.join(format!("{:x}.tmp", hash_name(name)));
+    let tmp = dir.join(format!(
+        "{:x}-{}-{}.tmp",
+        hash_name(name),
+        std::process::id(),
+        SEQ.fetch_add(1, Ordering::Relaxed)
+    ));
     if std::fs::create_dir_all(dir).is_err() {
         return;
     }
