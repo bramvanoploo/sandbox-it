@@ -194,7 +194,24 @@ pub fn compute_tray_state(
         return TrayState::Idle;
     };
 
-    if let Some(profile) = profiles.iter().find(|p| p.id == primary.profile_id) {
+    session_tray_state(primary, 0, profiles, categories)
+}
+
+/// State for one session's own tray icon — same priority rules as the global
+/// tray state, scoped to a single session.
+pub(crate) fn session_tray_state(
+    session: &SessionSummary,
+    pending_asks: usize,
+    profiles: &[AppProfile],
+    categories: &[CategoryDefinition],
+) -> TrayState {
+    if session.mode == SessionMode::Bypassed {
+        return TrayState::Bypassed;
+    }
+    if pending_asks > 0 || session.blocked_count > 0 {
+        return TrayState::Attention;
+    }
+    if let Some(profile) = profiles.iter().find(|p| p.id == session.profile_id) {
         if !profile.customized {
             if let Some(cat) = categories.iter().find(|c| c.id == profile.category) {
                 if let Some(preset) = cat.presets.iter().find(|pr| pr.id == profile.preset_id) {
@@ -205,8 +222,113 @@ pub fn compute_tray_state(
             }
         }
     }
-
     TrayState::Balanced
+}
+
+/// Human-readable preset label for a session's menu header; raw id when the
+/// category/preset is unknown (profile deleted, custom preset).
+pub(crate) fn app_tray_preset_label(
+    session: &SessionSummary,
+    profile: Option<&AppProfile>,
+    categories: &[CategoryDefinition],
+) -> String {
+    if let Some(profile) = profile {
+        if let Some(cat) = categories.iter().find(|c| c.id == profile.category) {
+            if let Some(preset) = cat.presets.iter().find(|pr| pr.id == session.preset_id) {
+                return preset.label.clone();
+            }
+        }
+    }
+    session.preset_id.clone()
+}
+
+pub(crate) fn build_app_tray_menu(
+    app: &AppHandle,
+    session: &SessionSummary,
+    counts: (usize, usize),
+    profile: Option<&AppProfile>,
+    categories: &[CategoryDefinition],
+) -> Result<Menu<tauri::Wry>, String> {
+    let header = match session.mode {
+        SessionMode::Bypassed => format!(
+            "{} — Unprotected (Bypassed)",
+            session.profile_name
+        ),
+        SessionMode::Sandboxed => format!(
+            "{} — {}",
+            session.profile_name,
+            app_tray_preset_label(session, profile, categories)
+        ),
+    };
+    let mut builder = MenuBuilder::new(app);
+    builder = builder
+        .item(
+            &MenuItemBuilder::with_id("app_header", header)
+                .enabled(false)
+                .build(app)
+                .map_err(|e| e.to_string())?,
+        )
+        .separator()
+        .item(
+            &MenuItemBuilder::with_id(
+                "app_counts",
+                format!("{} allowed · {} blocked", counts.0, counts.1),
+            )
+            .enabled(false)
+            .build(app)
+            .map_err(|e| e.to_string())?,
+        )
+        .separator();
+
+    if session.pending_ask_count > 0 {
+        builder = builder.text(
+            format!("open-prompts:{}", session.profile_id),
+            format!(
+                "{} permission prompt(s) waiting…",
+                session.pending_ask_count
+            ),
+        );
+    }
+    builder = builder
+        .text(format!("focus:{}", session.profile_id), "Focus window")
+        .text(
+            format!("open-app:{}", session.profile_id),
+            format!("Open {} Settings…", session.profile_name),
+        );
+
+    if let Some(profile) = profile {
+        if let Some(cat) = categories.iter().find(|c| c.id == profile.category) {
+            let mut preset_sub = SubmenuBuilder::new(app, "Switch Protection Level");
+            for preset in &cat.presets {
+                let marker = if preset.id == profile.preset_id && !profile.customized {
+                    "● "
+                } else {
+                    "○ "
+                };
+                let item_id = format!("preset:{}:{}", profile.id, preset.id);
+                preset_sub = preset_sub.text(item_id, format!("{marker}{}", preset.label));
+            }
+            builder = builder.item(&preset_sub.build().map_err(|e| e.to_string())?);
+        }
+    }
+
+    builder = builder.separator();
+    if session.mode == SessionMode::Bypassed {
+        builder = builder.text(
+            format!("reenable:{}", session.profile_id),
+            "Re-enable Sandbox (Restart)",
+        );
+    } else {
+        builder = builder.text(
+            format!("disable:{}", session.profile_id),
+            "Disable Sandbox (Restart Unprotected)…",
+        );
+    }
+
+    builder
+        .text("quit-tray", "Quit Sandbox-It (keeps running apps alive)")
+        .build()
+        .map_err(|e| e.to_string())
 }
 
 fn focus_and_navigate(app: &AppHandle, profile_id: Option<&str>, tab: &str) {
@@ -541,6 +663,61 @@ mod tests {
             compute_tray_state(&bypassed_session, 1, &profiles, &cats),
             TrayState::Bypassed
         );
+    }
+
+    #[test]
+    fn test_session_tray_state_mirrors_global_priority() {
+        let cats = list_categories();
+        let profiles = vec![
+            mk_profile("audacity", AppCategory::AudioProduction, "offline-studio", false),
+            mk_profile("firefox", AppCategory::WebBrowser, "safe-browsing", false),
+            mk_profile("custom-app", AppCategory::WebBrowser, "safe-browsing", true),
+        ];
+
+        assert_eq!(
+            session_tray_state(&mk_session("audacity", "offline-studio", SessionMode::Sandboxed, 0), 0, &profiles, &cats),
+            TrayState::Strict
+        );
+        assert_eq!(
+            session_tray_state(&mk_session("firefox", "safe-browsing", SessionMode::Sandboxed, 0), 0, &profiles, &cats),
+            TrayState::Balanced
+        );
+        assert_eq!(
+            session_tray_state(&mk_session("custom-app", "safe-browsing", SessionMode::Sandboxed, 0), 0, &profiles, &cats),
+            TrayState::Balanced
+        );
+        assert_eq!(
+            session_tray_state(&mk_session("audacity", "offline-studio", SessionMode::Sandboxed, 3), 0, &profiles, &cats),
+            TrayState::Attention
+        );
+        assert_eq!(
+            session_tray_state(&mk_session("audacity", "offline-studio", SessionMode::Sandboxed, 0), 2, &profiles, &cats),
+            TrayState::Attention
+        );
+        assert_eq!(
+            session_tray_state(&mk_session("audacity", "offline-studio", SessionMode::Bypassed, 0), 0, &profiles, &cats),
+            TrayState::Bypassed
+        );
+    }
+
+    #[test]
+    fn test_app_tray_preset_label_prefers_category_label() {
+        let cats = list_categories();
+        let profiles = vec![
+            mk_profile("firefox", AppCategory::WebBrowser, "safe-browsing", false),
+            mk_profile("ghost", AppCategory::WebBrowser, "safe-browsing", false),
+        ];
+        let session = mk_session("firefox", "safe-browsing", SessionMode::Sandboxed, 0);
+        let profile = profiles.iter().find(|p| p.id == "firefox").unwrap();
+        assert_eq!(
+            app_tray_preset_label(&session, Some(profile), &cats),
+            "Safe Browsing"
+        );
+        // Unknown preset falls back to the raw id.
+        let odd = mk_session("firefox", "not-a-preset", SessionMode::Sandboxed, 0);
+        assert_eq!(app_tray_preset_label(&odd, Some(profile), &cats), "not-a-preset");
+        // No profile at all → raw id.
+        assert_eq!(app_tray_preset_label(&session, None, &cats), "safe-browsing");
     }
 
     #[test]
