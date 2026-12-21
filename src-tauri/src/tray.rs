@@ -1,4 +1,4 @@
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::sync::{Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
@@ -254,13 +254,24 @@ fn app_tray_preset_label(
         .unwrap_or_else(|| session.preset_id.clone())
 }
 
+fn counts_label(counts: NetworkCounts) -> String {
+    format!("{} allowed · {} blocked — View Activity", counts.allowed, counts.blocked)
+}
+
+/// A built per-app menu plus its count item (the caller caches the item so
+/// burst syncs can update counts in place without rebuilding the menu).
+struct AppTrayMenu {
+    menu: Menu<tauri::Wry>,
+    count_item: MenuItem<tauri::Wry>,
+}
+
 fn build_app_tray_menu(
     app: &AppHandle,
     session: &SessionSummary,
     counts: NetworkCounts,
     profile: Option<&AppProfile>,
     categories: &[CategoryDefinition],
-) -> Result<Menu<tauri::Wry>, String> {
+) -> Result<AppTrayMenu, String> {
     let header = match session.mode {
         SessionMode::Bypassed => format!("{} — Unprotected", session.profile_name),
         SessionMode::Sandboxed => format!(
@@ -269,8 +280,20 @@ fn build_app_tray_menu(
             app_tray_preset_label(session, profile, categories)
         ),
     };
+    let count_item = MenuItemBuilder::with_id(
+        &format!("open-activity:{}", session.profile_id),
+        counts_label(counts),
+    )
+    .build(app)
+    .map_err(|e| e.to_string())?;
     let mut builder = MenuBuilder::new(app);
     builder = builder
+        .item(
+            &MenuItemBuilder::with_id("app_title", "Sandbox-It")
+                .enabled(false)
+                .build(app)
+                .map_err(|e| e.to_string())?,
+        )
         .item(
             &MenuItemBuilder::with_id("app_header", header)
                 .enabled(false)
@@ -278,15 +301,7 @@ fn build_app_tray_menu(
                 .map_err(|e| e.to_string())?,
         )
         .separator()
-        .item(
-            &MenuItemBuilder::with_id(
-                "app_counts",
-                format!("{} allowed · {} blocked", counts.allowed, counts.blocked),
-            )
-            .enabled(false)
-            .build(app)
-            .map_err(|e| e.to_string())?,
-        )
+        .item(&count_item)
         .separator();
 
     if session.pending_ask_count > 0 {
@@ -315,10 +330,11 @@ fn build_app_tray_menu(
     builder = builder.item(&sandbox_toggle_item(app, &session.profile_id, session.mode)?);
     builder = builder.text(format!("close:{}", session.profile_id), "Close Application");
 
-    builder
+    let menu = builder
         .text("quit-tray", "Quit Sandbox-It (keeps running apps alive)")
         .build()
-        .map_err(|e| e.to_string())
+        .map_err(|e| e.to_string())?;
+    Ok(AppTrayMenu { menu, count_item })
 }
 
 fn focus_and_navigate(app: &AppHandle, profile_id: Option<&str>, tab: &str) {
@@ -361,10 +377,10 @@ fn focus_session_app(app: &AppHandle, profile_id: &str) {
 
     #[cfg(target_os = "macos")]
     {
-        // Activate the first descendant that is a running GUI app; the inner
-        // app wins over wrapper ancestors because only GUI apps are listed.
+        // Find the bundle id of the first descendant that is a running GUI app;
+        // the inner app wins over wrapper ancestors because only GUI apps are listed.
         let pid_args: Vec<String> = pids.iter().map(|p| p.to_string()).collect();
-        let _ = std::process::Command::new("/usr/bin/osascript")
+        let bundle_id = std::process::Command::new("/usr/bin/osascript")
             .args([
                 "-l",
                 "JavaScript",
@@ -376,18 +392,32 @@ fn focus_session_app(app: &AppHandle, profile_id: &str) {
   for (var i = 0; i < apps.count; i++) {
     var a = apps.objectAtIndex(i);
     if (want.indexOf(a.processIdentifier) >= 0) {
-      // NSApplicationActivateIgnoringOtherApps = 1 << 0 (JXA does not bridge the named constant).
-      a.activateWithOptions(1);
-      return true;
+      // .js coerces the NSString to a plain JS string; without it osascript
+      // prints "[id __NSCFString]", which is not a valid application id.
+      var bid = a.bundleIdentifier.js;
+      if (bid) return bid; // skip helper/wrapper processes with no bundle id
     }
   }
-  return false;
+  return "";
 }"#,
             ])
-            .args(pid_args)
-            .stdout(std::process::Stdio::null())
-            .stderr(std::process::Stdio::null())
-            .status();
+            .args(&pid_args)
+            .output()
+            .ok()
+            .map(|o| String::from_utf8_lossy(&o.stdout).trim().to_string())
+            .unwrap_or_default();
+
+        // `open -b` activates the running instance and sends it a reopen, which
+        // restores the window after it was closed. LaunchServices tracks the app,
+        // so this never spawns a duplicate; AppleScript `activate` alone does not
+        // trigger the reopen and leaves a windowless app empty.
+        if !bundle_id.is_empty() {
+            let _ = std::process::Command::new("/usr/bin/open")
+                .args(["-b", &bundle_id])
+                .stdout(std::process::Stdio::null())
+                .stderr(std::process::Stdio::null())
+                .status();
+        }
     }
     #[cfg(target_os = "linux")]
     {
@@ -690,18 +720,53 @@ pub fn init_tray(app: &AppHandle) -> Result<(), String> {
 }
 
 static APP_TRAY_IDS: OnceLock<Mutex<HashSet<String>>> = OnceLock::new();
+/// Per-tray cache: last rendered icon bytes + the count menu item. `setImage`
+/// during the menu's nested tracking loop dismisses an open menu, so syncs skip
+/// `set_icon` when the icon is unchanged; burst syncs update `count_item` in
+/// place instead of rebuilding the menu (which also dismisses an open menu).
+#[derive(Default)]
+struct TrayCache {
+    icon: Vec<u8>,
+    count_item: Option<MenuItem<tauri::Wry>>,
+}
+static LAST_APP_TRAYS: OnceLock<Mutex<HashMap<String, TrayCache>>> = OnceLock::new();
 /// Serializes syncs from settings saves, session lifecycle, and activity bursts —
 /// interleaved create/remove could leave the tray set inconsistent.
 static APP_SYNC_LOCK: Mutex<()> = Mutex::new(());
 
 fn reap_app_trays(app: &AppHandle, registry: &Mutex<HashSet<String>>, keep: Option<&HashSet<String>>) {
+    let cache = LAST_APP_TRAYS.get_or_init(Default::default);
     let mut reg = registry.lock().unwrap();
     for id in reg.iter().cloned().collect::<Vec<_>>() {
         if !keep.is_some_and(|k| k.contains(&id)) {
             let _ = app.remove_tray_by_id(&id);
             reg.remove(&id);
+            cache.lock().unwrap().remove(&id);
         }
     }
+}
+
+/// Update one field of the per-tray cache entry, creating the entry if absent.
+fn touch_tray_cache(cache: &Mutex<HashMap<String, TrayCache>>, tray_id: &str, f: impl FnOnce(&mut TrayCache)) {
+    let mut c = cache.lock().unwrap();
+    match c.get_mut(tray_id) {
+        Some(entry) => f(entry),
+        None => {
+            let mut entry = TrayCache::default();
+            f(&mut entry);
+            c.insert(tray_id.to_string(), entry);
+        }
+    }
+}
+
+/// Whether a sync rebuilds each per-app menu or refreshes counts in place.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum TraySync {
+    /// Lifecycle/settings sync: rebuild menus (a new tray always gets one).
+    Rebuild,
+    /// Activity burst: update the stored count item in place — rebuilding the
+    /// menu while its tracking loop runs dismisses an open menu.
+    InPlace,
 }
 
 /// Keeps per-session tray icons in sync with the session list: one icon per
@@ -710,6 +775,14 @@ fn reap_app_trays(app: &AppHandle, registry: &Mutex<HashSet<String>>, keep: Opti
 /// the toggle is off or the last app exits. Unthrottled — stop+relaunch
 /// sequences must not desync; blocked-event bursts use sync_app_trays_throttled.
 pub fn sync_app_trays(app: &AppHandle) {
+    sync_app_trays_with(app, TraySync::Rebuild);
+}
+
+fn sync_app_trays_burst(app: &AppHandle) {
+    sync_app_trays_with(app, TraySync::InPlace);
+}
+
+fn sync_app_trays_with(app: &AppHandle, sync: TraySync) {
     let _serial = APP_SYNC_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let Some(global): Option<TrayIcon<tauri::Wry>> = app.tray_by_id(TRAY_ID) else {
         return;
@@ -732,6 +805,7 @@ pub fn sync_app_trays(app: &AppHandle) {
         .and_then(|s| s.list())
         .unwrap_or_default();
     let cats = list_categories();
+    let cache = LAST_APP_TRAYS.get_or_init(Default::default);
 
     let mut live: HashSet<String> = HashSet::new();
     for session in &sessions {
@@ -750,19 +824,51 @@ pub fn sync_app_trays(app: &AppHandle) {
         let app_png = crate::icons::resolve_app_icon_png(&icon_name);
         let state = session_tray_state(session, session.preset_id.as_str(), &profiles, &cats);
         let (rgba, w, h) = render_app_tray_icon(app_png.as_deref(), state);
-        let icon = Image::new_owned(rgba, w, h);
+        let changed = !cache
+            .lock()
+            .unwrap()
+            .get(&tray_id)
+            .is_some_and(|c| c.icon.as_slice() == rgba.as_slice());
+        let icon = Image::new_owned(rgba.clone(), w, h);
         let counts = manager.network_event_counts(&session.profile_id);
-        let menu = match build_app_tray_menu(app, session, counts, profile, &cats) {
-            Ok(m) => Some(m),
-            Err(e) => {
-                eprintln!("sandbox-it: per-app menu build failed for {tray_id}: {e}");
-                None
+        let tray = app.tray_by_id(&tray_id);
+        let menu;
+        if tray.is_none() || sync == TraySync::Rebuild {
+            match build_app_tray_menu(app, session, counts, profile, &cats) {
+                Ok(built) => {
+                    let AppTrayMenu { menu: m, count_item } = built;
+                    touch_tray_cache(cache, &tray_id, |c| c.count_item = Some(count_item));
+                    menu = Some(m);
+                }
+                Err(e) => {
+                    eprintln!("sandbox-it: per-app menu build failed for {tray_id}: {e}");
+                    touch_tray_cache(cache, &tray_id, |c| c.count_item = None);
+                    menu = None;
+                }
             }
-        };
+        } else {
+            // Burst sync: update the count in place. Rebuilding the menu
+            // mid-tracking would dismiss an open menu.
+            menu = None;
+            if let Some(item) = cache
+                .lock()
+                .unwrap()
+                .get(&tray_id)
+                .and_then(|c| c.count_item.clone())
+            {
+                let _ = item.set_text(counts_label(counts));
+            }
+        }
 
-        if let Some(tray) = app.tray_by_id(&tray_id) {
-            if let Err(e) = tray.set_icon(Some(icon)) {
-                eprintln!("sandbox-it: per-app tray update failed for {tray_id}: {e}");
+        if let Some(tray) = tray {
+            // Re-setting an unchanged icon re-draws the status item; during
+            // the menu's tracking loop that dismisses the open menu.
+            if changed {
+                if let Err(e) = tray.set_icon(Some(icon)) {
+                    eprintln!("sandbox-it: per-app tray update failed for {tray_id}: {e}");
+                } else {
+                    touch_tray_cache(cache, &tray_id, |c| c.icon = rgba);
+                }
             }
             if let Some(menu) = menu {
                 if let Err(e) = tray.set_menu(Some(menu)) {
@@ -803,6 +909,8 @@ pub fn sync_app_trays(app: &AppHandle) {
             }
             if let Err(e) = builder.build(app) {
                 eprintln!("sandbox-it: per-app tray build failed for {tray_id}: {e}");
+            } else {
+                touch_tray_cache(cache, &tray_id, |c| c.icon = rgba);
             }
         }
     }
@@ -836,7 +944,7 @@ pub fn sync_app_trays_throttled(app: &AppHandle) {
             None => {
                 *guard = Instant::now();
                 drop(guard);
-                sync_app_trays(app);
+                sync_app_trays_burst(app);
                 return;
             }
         }
@@ -851,7 +959,7 @@ pub fn sync_app_trays_throttled(app: &AppHandle) {
         std::thread::sleep(remaining);
         *trailing.lock().unwrap() = false;
         *last.lock().unwrap() = Instant::now();
-        sync_app_trays(&app_c);
+        sync_app_trays_burst(&app_c);
     });
 }
 
