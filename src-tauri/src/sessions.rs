@@ -427,6 +427,14 @@ impl SessionManager {
         list
     }
 
+    pub fn network_event_counts(&self, profile_id: &str) -> (usize, usize) {
+        let activity = self.activity.lock().unwrap();
+        (
+            activity.network_allowed_count(profile_id),
+            activity.network_blocked_count(profile_id),
+        )
+    }
+
     pub fn list_activity(&self, profile_id: &str) -> Vec<ActivityEntry> {
         self.activity.lock().unwrap().list(profile_id)
     }

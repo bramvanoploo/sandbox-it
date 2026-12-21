@@ -415,6 +415,26 @@ impl ActivityStore {
             .unwrap_or(0)
     }
 
+    fn counted(&self, profile_id: &str, outcome: ActivityOutcome) -> usize {
+        self.entries
+            .get(profile_id)
+            .map(|q| {
+                q.iter()
+                    .filter(|e| e.outcome == outcome && e.kind == ActivityKind::Network)
+                    .map(|e| e.count as usize)
+                    .sum()
+            })
+            .unwrap_or(0)
+    }
+
+    pub fn network_allowed_count(&self, profile_id: &str) -> usize {
+        self.counted(profile_id, ActivityOutcome::Allowed)
+    }
+
+    pub fn network_blocked_count(&self, profile_id: &str) -> usize {
+        self.counted(profile_id, ActivityOutcome::Blocked)
+    }
+
     pub fn clear(&mut self, profile_id: &str) {
         self.entries.remove(profile_id);
     }
@@ -543,6 +563,49 @@ mod tests {
         // Outside 5000ms window creates a new entry
         store.push(mk("2026-12-17T00:00:10.000Z"));
         assert_eq!(store.list("app1").len(), 2);
+    }
+
+    #[test]
+    fn test_network_event_counts_only_count_network_kind() {
+        let mut store = ActivityStore::new(100, 5000);
+        let mk = |outcome: ActivityOutcome, kind: ActivityKind, target: &str, count: u32| {
+            ActivityEntry {
+                id: 0,
+                profile_id: "app1".to_string(),
+                timestamp: "2026-12-17T00:00:00.000Z".to_string(),
+                last_seen: "2026-12-17T00:00:00.000Z".to_string(),
+                count,
+                outcome,
+                kind,
+                target: target.to_string(),
+                reason: None,
+                rule: None,
+                raw_line: "line".to_string(),
+            }
+        };
+
+        store.push(mk(
+            ActivityOutcome::Allowed,
+            ActivityKind::Network,
+            "api.openai.com:443",
+            2,
+        ));
+        store.push(mk(
+            ActivityOutcome::Blocked,
+            ActivityKind::Network,
+            "evil.example:443",
+            1,
+        ));
+        // Synthetic session entry (rules updated) must not inflate either count.
+        store.push(mk(
+            ActivityOutcome::Allowed,
+            ActivityKind::Session,
+            "Rules updated live",
+            1,
+        ));
+
+        assert_eq!(store.network_allowed_count("app1"), 2);
+        assert_eq!(store.network_blocked_count("app1"), 1);
     }
 
     #[test]
