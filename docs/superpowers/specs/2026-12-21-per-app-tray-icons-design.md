@@ -46,9 +46,13 @@ running app's sandbox config and events from the tray.
 - `SessionSummary` has pid, preset_id, blocked_count, pending_ask_count; ActivityStore
   tracks Allowed outcomes (`network_allowed` events) — "allowed" count = network events
   allowed by rules, not all permitted actions.
-- Focus: Tauri can't focus other apps' windows. macOS: JXA osascript
-  `NSWorkspace.runningApplications()` by pid + `activate()` (AppKit via osascript is
-  already used in icons.rs; no TCC prompt). Linux: xdotool/wmctrl best-effort
+- **The session pid is the sidecar's, not the app's** (`sessions.rs` stores the sidecar
+  child's pid; the `ready` event's pid is the sandbox wrapper's — bwrap/sandbox-exec —
+  not the GUI app). Focus must resolve the app process at click time by walking the
+  sidecar's descendants (escape.rs already has the process-tree helpers). macOS: match
+  descendants against `NSWorkspace.runningApplications()` (JXA osascript, already used
+  in icons.rs; no TCC prompt) and activate the GUI app — this naturally picks the inner
+  app over any wrapper ancestor. Linux: xdotool/wmctrl best-effort over descendant pids
   (X11 + WSLg XWayland; native Wayland can't be focused externally — silent no-op).
 - Per-app icons exist only while the GUI process lives (they belong to it). Window
   hidden via close-to-tray → `focus_and_navigate` shows it. Launcher apps bridge into
@@ -94,10 +98,23 @@ the menu.
   - Linux: default click behavior; `Focus window` item runs xdotool, then wmctrl,
     silently no-op if neither works. Uptime line ("running 2h 13m") is a builder call —
     cheap from `started_at`, drop it if the menu gets long.
-- Frontend: `per_app_tray_icons` in `src/lib/types/settings.ts` + defaults +
+- Frontend: `per_app_tray_icons` in `src/lib/settings.ts` + defaults +
   `SettingsPage.svelte` Switch (same pattern as `close_to_tray`); store is generic, no
   change beyond types. Tests follow the existing settings test patterns.
 - CLI/TUI sessions get icons too (uniform); focus no-ops when there's no window.
+- Count line definition (settled): both numbers filtered to `kind == Network` —
+  network_allowed vs network violations. Synthetic session entries (config_updated /
+  config_error) don't belong on this line. `SessionSummary.blocked_count` and the tray
+  state logic stay untouched.
+- Freshness (decided): no tray refresh on `network_allowed` — those fire per allowed
+  connection and would churn the tray continuously. Counts update whenever the tray
+  already syncs (session changes, blocked events, asks); the Activity tab remains the
+  live view.
+- Builder traps noted: `refresh_tray`'s 250 ms throttle drops rapid successive calls, so
+  stop+relaunch sequences can desync per-app icons — per-app sync runs unthrottled
+  directly from `emit_sessions_and_refresh_tray` (it's driven by session changes, which
+  are rare), throttle stays for the global icon re-render. Dynamic tray
+  creation/removal threading needs verification on both platforms.
 
 ## What's left to the builder
 
