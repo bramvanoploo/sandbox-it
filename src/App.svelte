@@ -514,7 +514,7 @@
       </div>
     </div>
 
-    <nav class="flex-1 overflow-auto p-1.5 space-y-0.5" aria-label="Configured applications">
+    <nav class="flex-1 min-h-0 overflow-auto p-1.5 space-y-0.5" aria-label="Configured applications">
       {#if loadingProfiles}
         <p class="px-2.5 py-2 text-xs text-muted-foreground">Loading applications…</p>
       {:else if filteredProfiles.length === 0}
@@ -602,7 +602,7 @@
   <!-- Right Main Pane (Detail) -->
   <main class="flex-1 flex flex-col min-w-0 overflow-hidden">
     {#if mainView === 'wizard'}
-      <div class="flex-1 overflow-auto p-6">
+      <div class="flex-1 min-h-0 overflow-auto p-6">
         <AddAppWizard
           {categories}
           onCreated={handleProfileCreated}
@@ -619,7 +619,7 @@
           Re-check
         </Button>
       </header>
-      <div class="flex-1 overflow-auto p-5">
+      <div class="flex-1 min-h-0 overflow-auto p-5">
         <div class="max-w-4xl mx-auto space-y-4">
           <HostDiagnosticsCard result={envResult} error={envError} loading={envLoading} />
         </div>
@@ -628,14 +628,14 @@
         <header class="h-12 px-5 border-b border-border bg-card/50 flex items-center shrink-0">
           <h2 class="text-sm font-semibold">Settings</h2>
         </header>
-        <div class="flex-1 overflow-auto p-5">
+        <div class="flex-1 min-h-0 overflow-auto p-5">
           <SettingsPage />
         </div>
       {:else if mainView === 'about'}
         <header class="h-12 px-5 border-b border-border bg-card/50 flex items-center shrink-0">
           <h2 class="text-sm font-semibold">About</h2>
         </header>
-        <div class="flex-1 overflow-auto p-5">
+        <div class="flex-1 min-h-0 overflow-auto p-5">
           <AboutPage />
         </div>
       {:else if loadError}
@@ -783,7 +783,7 @@
         </div>
       </header>
 
-      <div class="flex-1 overflow-auto p-5">
+      <div class="flex-1 min-h-0 overflow-auto p-5">
         <div class="max-w-3xl mx-auto">
           {#key selectedProfile.id}
             {#if activeTab === 'overview'}
