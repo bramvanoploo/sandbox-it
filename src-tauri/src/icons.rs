@@ -1,10 +1,10 @@
 use std::collections::HashMap;
-use std::hash::{Hash, Hasher};
 use std::path::{Path, PathBuf};
-use std::sync::{Mutex, OnceLock};
+use std::sync::{Arc, Mutex, OnceLock};
 use std::time::Duration;
 
 const MAX_ICON_BYTES: u64 = 2 * 1024 * 1024;
+const CACHE_TTL: Duration = Duration::from_secs(30 * 86400);
 const B64: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
 pub fn base64_encode(bytes: &[u8]) -> String {
@@ -404,45 +404,56 @@ fn platform_icon_data_url(_name: &str) -> Option<String> {
     None
 }
 
-const CACHE_TTL: Duration = Duration::from_secs(30 * 86400);
-
-fn hash_name(name: &str) -> u64 {
-    let mut hasher = std::collections::hash_map::DefaultHasher::new();
-    name.hash(&mut hasher);
-    hasher.finish()
+// FNV-1a: stable across toolchains, unlike DefaultHasher — cache keys must not
+// change when Rust is upgraded, or existing files orphan forever (no eviction).
+fn cache_key(name: &str) -> u64 {
+    let mut h: u64 = 0xcbf29ce484222325;
+    for b in name.as_bytes() {
+        h ^= u64::from(*b);
+        h = h.wrapping_mul(0x00000100000001b3);
+    }
+    h
 }
 
 // Icon names may contain '/' and '.' (macOS stores absolute .app/.icns paths),
 // so filenames are hashed, never derived from the name.
-fn cache_file(dir: &Path, name: &str) -> PathBuf {
-    dir.join(format!("{:x}", hash_name(name)))
+fn disk_cache_file(dir: &Path, name: &str) -> PathBuf {
+    dir.join(format!("{:016x}", cache_key(name)))
 }
 
-/// Outer None = no fresh entry; Some(None) = cached miss (empty file);
-/// Some(Some(url)) = hit. Expired or unreadable entries read as no entry.
-fn read_cache(dir: &Path, name: &str, ttl: Duration) -> Option<Option<String>> {
-    let path = cache_file(dir, name);
-    let mtime = std::fs::metadata(&path).ok()?.modified().ok()?;
-    if mtime.elapsed().map_or(true, |elapsed| elapsed > ttl) {
-        return None;
+#[derive(PartialEq, Debug)]
+enum DiskCacheEntry {
+    Hit(String),
+    Miss,
+    Absent,
+}
+
+fn read_disk_cache(dir: &Path, name: &str) -> DiskCacheEntry {
+    let path = disk_cache_file(dir, name);
+    let mtime = match std::fs::metadata(&path).ok().and_then(|m| m.modified().ok()) {
+        Some(m) => m,
+        None => return DiskCacheEntry::Absent,
+    };
+    if mtime.elapsed().map_or(true, |elapsed| elapsed > CACHE_TTL) {
+        return DiskCacheEntry::Absent;
     }
-    let contents = std::fs::read_to_string(&path).ok()?;
-    Some(if contents.is_empty() {
-        None
-    } else {
-        Some(contents)
-    })
+    match std::fs::read_to_string(&path) {
+        Ok(contents) if contents.is_empty() => DiskCacheEntry::Miss,
+        Ok(contents) => DiskCacheEntry::Hit(contents),
+        Err(_) => DiskCacheEntry::Absent,
+    }
 }
 
 // Atomic rename so a partial write never sticks as a cached miss; the pid+seq
 // tmp name keeps concurrent resolves of the same icon from interleaving writes.
-fn write_cache(dir: &Path, name: &str, value: Option<&str>) {
+// An empty file encodes a miss — data URLs are never empty.
+fn write_disk_cache(dir: &Path, name: &str, value: Option<&str>) {
     use std::sync::atomic::{AtomicU64, Ordering};
     static SEQ: AtomicU64 = AtomicU64::new(0);
-    let path = cache_file(dir, name);
+    let key = format!("{:016x}", cache_key(name));
+    let path = dir.join(&key);
     let tmp = dir.join(format!(
-        "{:x}-{}-{}.tmp",
-        hash_name(name),
+        "{key}-{}-{}.tmp",
         std::process::id(),
         SEQ.fetch_add(1, Ordering::Relaxed)
     ));
@@ -458,21 +469,47 @@ fn write_cache(dir: &Path, name: &str, value: Option<&str>) {
     }
 }
 
+static NAME_LOCKS: OnceLock<Mutex<HashMap<String, Arc<Mutex<()>>>>> = OnceLock::new();
+
+fn name_lock(name: &str) -> Arc<Mutex<()>> {
+    NAME_LOCKS
+        .get_or_init(Default::default)
+        .lock()
+        .unwrap()
+        .entry(name.to_string())
+        .or_default()
+        .clone()
+}
+
 fn resolve_app_icon(name: &str) -> Option<String> {
     let cache = ICON_CACHE.get_or_init(Default::default);
     if let Some(hit) = cache.lock().unwrap().get(name) {
         return hit.clone();
     }
+    // Single-flight: concurrent first-time callers for one name wait here, so
+    // the platform resolve and the disk write happen at most once per launch.
+    let lock = name_lock(name);
+    let _guard = lock.lock().unwrap();
+    if let Some(hit) = cache.lock().unwrap().get(name) {
+        return hit.clone();
+    }
     let dir = crate::paths::icon_cache_dir().ok();
     if let Some(dir) = &dir {
-        if let Some(hit) = read_cache(dir, name, CACHE_TTL) {
-            cache.lock().unwrap().insert(name.to_string(), hit.clone());
-            return hit;
+        match read_disk_cache(dir, name) {
+            DiskCacheEntry::Hit(url) => {
+                cache.lock().unwrap().insert(name.to_string(), Some(url.clone()));
+                return Some(url);
+            }
+            DiskCacheEntry::Miss => {
+                cache.lock().unwrap().insert(name.to_string(), None);
+                return None;
+            }
+            DiskCacheEntry::Absent => {}
         }
     }
     let result = platform_icon_data_url(name);
     if let Some(dir) = &dir {
-        write_cache(dir, name, result.as_deref());
+        write_disk_cache(dir, name, result.as_deref());
     }
     cache.lock().unwrap().insert(name.to_string(), result.clone());
     result
@@ -490,10 +527,12 @@ pub async fn get_app_icon(name: String) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::{
-        base64_encode, cache_file, extract_largest_png, find_icon_file, icns_data_url,
-        icns_path_data_url, icon_data_url, read_cache, write_cache, CACHE_TTL, PNG_MAGIC,
+        base64_encode, disk_cache_file, extract_largest_png, find_icon_file, icns_data_url,
+        icns_path_data_url, icon_data_url, name_lock, read_disk_cache, write_disk_cache,
+        DiskCacheEntry, PNG_MAGIC,
     };
     use std::path::PathBuf;
+    use std::sync::Arc;
 
     fn tmp_dir(name: &str) -> PathBuf {
         let dir = std::env::temp_dir().join(format!("srt-icons-test-{name}"));
@@ -646,27 +685,27 @@ mod tests {
     #[test]
     fn cache_roundtrip_returns_cached_url() {
         let dir = tmp_dir("cache-hit");
-        write_cache(&dir, "foo", Some("data:image/png;base64,AA"));
+        write_disk_cache(&dir, "foo", Some("data:image/png;base64,AA"));
         assert_eq!(
-            read_cache(&dir, "foo", CACHE_TTL),
-            Some(Some("data:image/png;base64,AA".to_string()))
+            read_disk_cache(&dir, "foo"),
+            DiskCacheEntry::Hit("data:image/png;base64,AA".to_string())
         );
     }
 
     #[test]
     fn cache_stores_miss_as_empty_file() {
         let dir = tmp_dir("cache-miss");
-        write_cache(&dir, "gone", None);
-        assert_eq!(read_cache(&dir, "gone", CACHE_TTL), Some(None));
+        write_disk_cache(&dir, "gone", None);
+        assert_eq!(read_disk_cache(&dir, "gone"), DiskCacheEntry::Miss);
     }
 
     #[test]
     fn write_cache_creates_missing_dir() {
         let dir = tmp_dir("cache-new-dir").join("nested");
-        write_cache(&dir, "foo", Some("data:image/svg+xml;base64,AA"));
+        write_disk_cache(&dir, "foo", Some("data:image/svg+xml;base64,AA"));
         assert_eq!(
-            read_cache(&dir, "foo", CACHE_TTL),
-            Some(Some("data:image/svg+xml;base64,AA".to_string()))
+            read_disk_cache(&dir, "foo"),
+            DiskCacheEntry::Hit("data:image/svg+xml;base64,AA".to_string())
         );
     }
 
@@ -674,18 +713,43 @@ mod tests {
     fn cache_filename_is_hashed_and_stays_inside_dir() {
         let dir = tmp_dir("cache-names");
         for name in ["../../etc/passwd", "/Applications/Foo.app"] {
-            assert!(cache_file(&dir, name).starts_with(&dir));
+            let file = disk_cache_file(&dir, name);
+            assert!(file.starts_with(&dir));
+            let file_name = file.file_name().unwrap().to_string_lossy();
+            assert_eq!(file_name.len(), 16);
+            assert!(file_name.chars().all(|c| c.is_ascii_hexdigit()));
         }
+        assert_ne!(disk_cache_file(&dir, "foo"), disk_cache_file(&dir, "bar"));
     }
 
     #[test]
     fn expired_cache_entry_is_ignored() {
+        #[cfg(target_os = "linux")]
+        use std::os::linux::fs::FileTimesExt;
+        #[cfg(target_os = "macos")]
+        use std::os::darwin::fs::FileTimesExt;
+        use std::fs::FileTimes;
         let dir = tmp_dir("cache-expired");
-        write_cache(&dir, "old", Some("data:image/png;base64,AA"));
-        assert_eq!(read_cache(&dir, "old", std::time::Duration::ZERO), None);
-        assert_eq!(
-            read_cache(&dir, "old", CACHE_TTL),
-            Some(Some("data:image/png;base64,AA".to_string()))
-        );
+        write_disk_cache(&dir, "old", Some("data:image/png;base64,AA"));
+        let stale = std::time::SystemTime::now() - std::time::Duration::from_secs(31 * 86400);
+        let times = FileTimes::new().set_modified(stale);
+        std::fs::File::options()
+            .write(true)
+            .open(disk_cache_file(&dir, "old"))
+            .unwrap()
+            .set_times(times)
+            .unwrap();
+        assert_eq!(read_disk_cache(&dir, "old"), DiskCacheEntry::Absent);
+        write_disk_cache(&dir, "fresh", Some("data:image/png;base64,BB"));
+        assert!(matches!(
+            read_disk_cache(&dir, "fresh"),
+            DiskCacheEntry::Hit(_)
+        ));
+    }
+
+    #[test]
+    fn name_lock_is_shared_per_name() {
+        assert!(Arc::ptr_eq(&name_lock("foo"), &name_lock("foo")));
+        assert!(!Arc::ptr_eq(&name_lock("foo"), &name_lock("bar")));
     }
 }

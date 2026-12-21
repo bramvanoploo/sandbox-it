@@ -17,7 +17,7 @@ App-list icons resolve slowly on every launch: Linux walks `/usr/share/icons` tr
 
 ## Approach
 
-One file per icon name in `~/.local/share/sandbox-it/icons/`, keyed by a std `DefaultHasher` hash of the name (no new dependency; collision risk negligible for a handful of names). File content is the resolved data URL; an empty file caches a miss. `resolve_app_icon` checks disk before the platform resolve and writes after resolve. Existing in-memory caches stay in front, so disk is touched at most once per name per launch.
+One file per icon name in `~/.local/share/sandbox-it/icons/`, keyed by a stable FNV-1a hash of the name (std-only; `DefaultHasher` is unspecified across Rust releases and would orphan cache files after a toolchain upgrade; collision risk negligible for a handful of names). File content is the resolved data URL; an empty file caches a miss. `resolve_app_icon` checks disk before the platform resolve and writes after resolve. Existing in-memory caches stay in front, and a per-name lock makes resolution single-flight, so disk is touched at most once per name per launch even under concurrent first-time calls.
 
 ## Decisions
 
