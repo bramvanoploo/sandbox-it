@@ -7,13 +7,13 @@
   import Input from '$lib/components/ui/input/Input.svelte';
   import Select from '$lib/components/ui/select/Select.svelte';
   import { customPresetsApi } from '$lib/api/custom-presets';
-  import { escapeApi, type EscapeHit, type SandboxProcess } from '$lib/api/escape';
   import { profilesApi } from '$lib/api/profiles';
   import { sessionsApi } from '$lib/api/sessions';
   import { diffSandbox } from '$lib/preset-diff';
   import type {
     AppCategory,
     AppProfile,
+    BackendDecl,
     CategoryDefinition,
     CustomPreset,
     PresetDefinition,
@@ -83,84 +83,46 @@
       pendingCustom = null;
       demoteTarget = null;
       deleteConfirmId = null;
-      containConfirm = false;
-      containError = null;
-      containAttempted = false;
-      containMessage = null;
-      containedOnce = false;
+      newBackendName = '';
+      newBackendCommand = '';
+      backendsError = null;
     });
   });
 
-  let escapeHits = $state<EscapeHit[]>([]);
-  let sandboxProcesses = $state<SandboxProcess[]>([]);
-  let containConfirm = $state(false);
-  let containBusy = $state(false);
-  let containError = $state<string | null>(null);
-  let containAttempted = $state(false);
-  let containMessage = $state<string | null>(null);
-  // Sticky: keeps the inventory card visible after a successful containment,
-  // when the escape banner (and its hits) is gone.
-  let containedOnce = $state(false);
+  let newBackendName = $state('');
+  let newBackendCommand = $state('');
+  let backendsBusy = $state(false);
+  let backendsError = $state<string | null>(null);
 
-  const contain = async () => {
-    containBusy = true;
-    containError = null;
-    containMessage = null;
+  const backends = $derived(profile.backends ?? []);
+
+  async function saveBackends(next: BackendDecl[]) {
+    backendsBusy = true;
+    backendsError = null;
     try {
-      containMessage = await escapeApi.contain(profile.id);
-      containAttempted = true;
-      containConfirm = false;
-      containedOnce = true;
+      onUpdated(await profilesApi.saveProfile({ ...profile, backends: next }));
     } catch (err) {
-      containError = String(err);
+      backendsError = err instanceof Error ? err.message : String(err);
     } finally {
-      containBusy = false;
+      backendsBusy = false;
     }
-  };
+  }
 
-  // Re-checked while running: a backend that starts after launch is still an
-  // escape, and the scan is cheap enough to repeat.
-  $effect(() => {
-    if (!isRunning) {
-      escapeHits = [];
-      sandboxProcesses = [];
-      containMessage = null;
-      containedOnce = false;
+  function addBackend() {
+    const name = newBackendName.trim();
+    const command = newBackendCommand.trim().split(/\s+/).filter(Boolean);
+    if (!name || command.length === 0) {
+      backendsError = 'Name and command are required.';
       return;
     }
-    const id = profile.id;
-    let cancelled = false;
-    const load = () => {
-      void escapeApi
-        .detect(id)
-        .then((hits) => {
-          if (cancelled) return;
-          escapeHits = hits;
-          if (hits.length === 0) {
-            // Contained (or the backend went away) — the warning is spent.
-            containAttempted = false;
-            containConfirm = false;
-          }
-        })
-        .catch(() => {
-          if (!cancelled) escapeHits = [];
-        });
-      void escapeApi
-        .processes(id)
-        .then((processes) => {
-          if (!cancelled) sandboxProcesses = processes;
-        })
-        .catch(() => {
-          if (!cancelled) sandboxProcesses = [];
-        });
-    };
-    load();
-    const timer = setInterval(load, 10_000);
-    return () => {
-      cancelled = true;
-      clearInterval(timer);
-    };
-  });
+    newBackendName = '';
+    newBackendCommand = '';
+    void saveBackends([...backends, { name, command }]);
+  }
+
+  function removeBackend(index: number) {
+    void saveBackends(backends.filter((_, i) => i !== index));
+  }
 
   const networkSummary = $derived.by(() => {
     if (profile.sandbox.network.disabled) {
@@ -313,72 +275,6 @@
 </script>
 
 <div class="space-y-4">
-  {#if escapeHits.length > 0}
-    <div class="sticky top-0 z-10 bg-background">
-      <div
-        class="rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive"
-      >
-        <div class="flex items-start gap-2">
-          <AlertTriangle class="size-4 shrink-0 mt-0.5" />
-          <div class="space-y-1.5 flex-1">
-            <p class="font-medium">
-              {containAttempted
-                ? 'Containment not confirmed — these backends are still outside the sandbox'
-                : escapeHits.length === 1
-                  ? 'Backend runs outside this sandbox'
-                  : `${escapeHits.length} backends run outside this sandbox`}
-            </p>
-            <p class="opacity-90">
-              These processes are not contained by this sandbox. Sandboxing this app does not
-              restrict them.
-            </p>
-            <ul class="space-y-0.5 font-mono opacity-90">
-              {#each escapeHits as hit (`${hit.pid}:${hit.port}`)}
-                <li class="truncate" title={hit.command}>
-                  {hit.command} · port {hit.port} · pid {hit.pid}{hit.serviceManaged ? (isLinux ? ' · systemd service' : ' · launchd service') : ''}
-                </li>
-              {/each}
-            </ul>
-            {#if containConfirm}
-              <p class="opacity-90">
-                Containing stops {escapeHits.length === 1 ? 'it' : 'them'} and relaunches this
-                session with {escapeHits.length === 1 ? 'it' : 'them'} inside the sandbox. The
-                unsandboxed {escapeHits.length === 1 ? 'instance' : 'instances'} cannot be used
-                meanwhile.
-              </p>
-              <div class="flex gap-2 pt-0.5">
-                <Button size="sm" variant="destructive" disabled={containBusy} onclick={contain}>
-                  {containBusy ? 'Containing…' : 'Stop and contain'}
-                </Button>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  disabled={containBusy}
-                  onclick={() => (containConfirm = false)}
-                >
-                  Cancel
-                </Button>
-              </div>
-            {:else}
-              <div class="pt-0.5">
-                <Button size="sm" variant="outline" onclick={() => (containConfirm = true)}>
-                  Contain inside sandbox
-                </Button>
-              </div>
-            {/if}
-            {#if containError}
-              <p class="opacity-90">{containError}</p>
-            {/if}
-          </div>
-        </div>
-      </div>
-    </div>
-  {/if}
-
-  {#if containMessage}
-    <p class="text-xs text-muted-foreground">{containMessage}</p>
-  {/if}
-
   <!-- Plain-English Summary -->
   <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
     <Card class="p-3 space-y-1">
@@ -406,19 +302,54 @@
     </Card>
   </div>
 
-  {#if escapeHits.length > 0 || containedOnce}
-    <Card class="p-4 space-y-2">
-      <h3 class="text-sm font-semibold">Running inside this sandbox</h3>
+  <!-- Backends -->
+  <Card class="p-4 space-y-3">
+    <div>
+      <h3 class="text-sm font-semibold">Backends</h3>
       <p class="text-xs text-muted-foreground">
-        {sandboxProcesses.length} processes are contained here.
+        Launched inside this sandbox when the app starts, in declaration order.
       </p>
-      <ul class="space-y-0.5 text-xs font-mono">
-        {#each sandboxProcesses as proc (proc.pid)}
-          <li class="truncate" title={proc.command}>{proc.command}</li>
+    </div>
+    {#if backends.length > 0}
+      <div class="space-y-1.5">
+        {#each backends as backend, i (i)}
+          <div class="flex items-center justify-between gap-2 rounded-md border border-border bg-muted/40 px-3 py-2">
+            <div class="min-w-0">
+              <p class="text-xs font-medium truncate">{backend.name}</p>
+              <p
+                class="text-xs font-mono text-muted-foreground truncate"
+                title={backend.command.join(' ')}
+              >
+                {backend.command.join(' ')}
+              </p>
+            </div>
+            <Button
+              variant="ghost"
+              size="sm"
+              disabled={backendsBusy}
+              onclick={() => removeBackend(i)}
+            >
+              Remove
+            </Button>
+          </div>
         {/each}
-      </ul>
-    </Card>
-  {/if}
+      </div>
+    {/if}
+    <div class="flex flex-col sm:flex-row gap-2">
+      <Input bind:value={newBackendName} placeholder="Name" class="sm:w-44 shrink-0" />
+      <Input
+        bind:value={newBackendCommand}
+        placeholder="Command, e.g. browse serve"
+        class="flex-1"
+      />
+      <Button onclick={addBackend} disabled={backendsBusy}>
+        {backendsBusy ? 'Saving…' : 'Add'}
+      </Button>
+    </div>
+    {#if backendsError}
+      <p class="text-xs text-destructive">{backendsError}</p>
+    {/if}
+  </Card>
 
   {#if showAudioSeparableWarning}
     <div
