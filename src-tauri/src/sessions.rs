@@ -435,11 +435,11 @@ impl SessionManager {
         list
     }
 
-    /// (allowed, blocked) entry rows for the per-app tray counts line —
-    /// matches the Activity tab badge (all kinds, rows not summed counts).
+    /// (allowed, blocked) count sums for the per-app tray counts line —
+    /// matches the Activity tab badge (all kinds, summed counts).
     pub fn activity_counts(&self, profile_id: &str) -> (usize, usize) {
         let activity = self.activity.lock().unwrap();
-        activity.outcome_rows(profile_id)
+        activity.outcome_sums(profile_id)
     }
 
     pub fn list_activity(&self, profile_id: &str) -> Vec<ActivityEntry> {

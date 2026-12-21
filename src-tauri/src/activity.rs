@@ -415,9 +415,9 @@ impl ActivityStore {
             .unwrap_or(0)
     }
 
-    /// (allowed, blocked) entry rows across all kinds — matches the Activity
-    /// tab badge, which filters entries by outcome.
-    pub fn outcome_rows(&self, profile_id: &str) -> (usize, usize) {
+    /// (allowed, blocked) sums of `count` across all kinds — matches the
+    /// Activity tab badge, which reduces entry counts by outcome.
+    pub fn outcome_sums(&self, profile_id: &str) -> (usize, usize) {
         self.entries
             .get(profile_id)
             .map(|q| {
@@ -425,8 +425,8 @@ impl ActivityStore {
                 let mut blocked = 0;
                 for e in q.iter() {
                     match e.outcome {
-                        ActivityOutcome::Allowed => allowed += 1,
-                        ActivityOutcome::Blocked => blocked += 1,
+                        ActivityOutcome::Allowed => allowed += e.count as usize,
+                        ActivityOutcome::Blocked => blocked += e.count as usize,
                         ActivityOutcome::Info => {}
                     }
                 }
@@ -566,7 +566,7 @@ mod tests {
     }
 
     #[test]
-    fn test_outcome_rows_count_all_kind_entries() {
+    fn test_outcome_sums_count_all_kind_entries() {
         let mut store = ActivityStore::new(100, 5000);
         let mk = |outcome: ActivityOutcome, kind: ActivityKind, target: &str, count: u32| {
             ActivityEntry {
@@ -609,9 +609,9 @@ mod tests {
             1,
         ));
 
-        // Rows, not summed counts, and every kind — matching the Activity tab
-        // badge (which filters entries by outcome).
-        assert_eq!(store.outcome_rows("app1"), (1, 2));
+        // Sums of `count`, not rows, and every kind — matching the Activity
+        // tab badge (which reduces entry counts by outcome).
+        assert_eq!(store.outcome_sums("app1"), (2, 6));
     }
 
     #[test]
