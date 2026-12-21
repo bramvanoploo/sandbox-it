@@ -42,6 +42,9 @@ pub(crate) fn base64_decode(input: &str) -> Option<Vec<u8>> {
     let mut out = Vec::with_capacity(input.len() / 4 * 3);
     for (i, chunk) in bytes.chunks(4).enumerate() {
         let last = i == bytes.len() / 4 - 1;
+        if chunk[0] == b'=' {
+            return None; // all-pad chunk is not canonical
+        }
         let mut vals = [0u64; 4];
         for (j, &c) in chunk.iter().enumerate() {
             if c == b'=' {
@@ -610,6 +613,7 @@ mod tests {
         assert_eq!(base64_decode("Zg"), None); // length not a multiple of 4
         assert_eq!(base64_decode("Z!=="), None); // invalid char
         assert_eq!(base64_decode("Zg=A"), None); // '=' not trailing
+        assert_eq!(base64_decode("===="), None); // all-pad chunk
     }
 
     #[test]

@@ -179,7 +179,10 @@ pub fn set_app_settings(app: tauri::AppHandle, mut settings: AppSettings) -> Res
     apply_autostart(settings.start_on_login)?;
     match sanitize_and_save(&mut settings, &path) {
         Ok(()) => {
-            crate::tray::sync_app_trays(&app);
+            // Tray sync can shell out for icon resolution; sync commands run
+            // on the main thread, so hand it to a background thread.
+            let app_c = app.clone();
+            std::thread::spawn(move || crate::tray::sync_app_trays(&app_c));
             Ok(())
         }
         Err(err) => {

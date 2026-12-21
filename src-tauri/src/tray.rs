@@ -1,11 +1,12 @@
 use std::collections::HashSet;
 use std::sync::{Mutex, OnceLock};
+use std::time::{Duration, Instant};
 
 use tauri::image::Image;
 use tauri::menu::{Menu, MenuBuilder, MenuItemBuilder, SubmenuBuilder};
 use tauri::tray::{TrayIcon, TrayIconBuilder};
 #[cfg(target_os = "macos")]
-use tauri::tray::{MouseButton, TrayIconEvent};
+use tauri::tray::{MouseButton, MouseButtonState, TrayIconEvent};
 use tauri::{AppHandle, Emitter, Manager};
 
 use crate::profiles::presets::{list_categories, CategoryDefinition};
@@ -130,11 +131,15 @@ pub fn render_tray_icon_rgba(state: TrayState) -> (Vec<u8>, u32, u32) {
 /// shield badge (state-colored dot) in the lower-right corner. No decodable
 /// app icon → the plain shield icon.
 pub(crate) fn render_app_tray_icon(app_png: Option<&[u8]>, state: TrayState) -> (Vec<u8>, u32, u32) {
-    let Some(bytes) = app_png.and_then(|b| image::load_from_memory(b).ok()) else {
+    let Some(img) = app_png.and_then(|b| image::load_from_memory(b).ok()) else {
         return render_tray_icon_rgba(state);
     };
-    let mut buf = image::imageops::resize(&bytes, 32, 32, image::imageops::FilterType::Triangle)
-        .into_raw();
+    // Preserve aspect: fit inside 32×32, centered on a transparent canvas.
+    let scaled = img.thumbnail(32, 32).to_rgba8();
+    let (iw, ih) = scaled.dimensions();
+    let mut canvas = image::RgbaImage::new(32, 32);
+    image::imageops::overlay(&mut canvas, &scaled, ((32 - iw) / 2) as i64, ((32 - ih) / 2) as i64);
+    let mut buf = canvas.into_raw();
 
     // Shield badge, center (25, 25), half-size 8 px — reuses the global
     // shield's normalized geometry. Dark outline keeps it readable on any icon.
@@ -219,7 +224,9 @@ pub(crate) fn session_tray_state(
     if let Some(profile) = profiles.iter().find(|p| p.id == session.profile_id) {
         if !profile.customized {
             if let Some(cat) = categories.iter().find(|c| c.id == profile.category) {
-                if let Some(preset) = cat.presets.iter().find(|pr| pr.id == profile.preset_id) {
+                // The session's launched preset, not the profile's current
+                // one — they diverge after a live profile edit.
+                if let Some(preset) = cat.presets.iter().find(|pr| pr.id == session.preset_id) {
                     if preset.protection_level == ProtectionLevel::Strict {
                         return TrayState::Strict;
                     }
@@ -631,8 +638,12 @@ pub fn sync_app_trays(app: &AppHandle) {
     };
     let registry = APP_TRAY_IDS.get_or_init(Default::default);
     let enabled = crate::settings::load_settings().per_app_tray_icons;
+    let manager = app.state::<SessionManager>();
+    let sessions = manager.list_sessions();
 
-    if !enabled {
+    // Toggle off or no running apps: remove every per-app tray and bring
+    // the global icon back.
+    if !enabled || sessions.is_empty() {
         let mut registry = registry.lock().unwrap();
         for id in registry.iter().cloned().collect::<Vec<_>>() {
             let _ = app.remove_tray_by_id(&id);
@@ -642,8 +653,6 @@ pub fn sync_app_trays(app: &AppHandle) {
         return;
     }
 
-    let manager = app.state::<SessionManager>();
-    let sessions = manager.list_sessions();
     let profiles = ProfileStore::from_default_paths()
         .and_then(|s| s.list())
         .unwrap_or_default();
@@ -674,10 +683,12 @@ pub fn sync_app_trays(app: &AppHandle) {
                 let _ = tray.set_menu(Some(menu));
             }
         } else {
+            // No per-tray on_menu_event: Tauri dispatches every menu event
+            // to all global listeners, so init_tray's single handler runs
+            // each action exactly once instead of once per registered tray.
             let mut builder = TrayIconBuilder::with_id(&tray_id)
                 .icon(icon)
-                .tooltip(&session.profile_name)
-                .on_menu_event(|app, event| handle_tray_menu_event(app, event.id().as_ref()));
+                .tooltip(&session.profile_name);
             if let Ok(menu) = menu {
                 builder = builder.menu(&menu);
             }
@@ -692,10 +703,14 @@ pub fn sync_app_trays(app: &AppHandle) {
                     .on_tray_icon_event(move |_tray, event| {
                         if let TrayIconEvent::Click {
                             button: MouseButton::Left,
+                            button_state: MouseButtonState::Up,
                             ..
                         } = event
                         {
-                            focus_session_app(&app_c, &pid);
+                            // Off the main thread: ps + osascript can block.
+                            let a = app_c.clone();
+                            let p = pid.clone();
+                            std::thread::spawn(move || focus_session_app(&a, &p));
                         }
                     });
             }
@@ -711,8 +726,26 @@ pub fn sync_app_trays(app: &AppHandle) {
                 registry.remove(&id);
             }
         }
+        registry.extend(live.iter().cloned());
     }
     let _ = global.set_visible(false);
+}
+
+static LAST_APP_SYNC: OnceLock<Mutex<Instant>> = OnceLock::new();
+
+/// Throttled [sync_app_trays] for high-frequency activity events (a looping
+/// app can emit blocked events in bursts); lifecycle changes use the
+/// unthrottled path so stop+relaunch never desync.
+pub fn sync_app_trays_throttled(app: &AppHandle) {
+    let last = LAST_APP_SYNC.get_or_init(|| Mutex::new(Instant::now() - Duration::from_secs(1)));
+    {
+        let mut guard = last.lock().unwrap();
+        if guard.elapsed() < Duration::from_millis(250) {
+            return;
+        }
+        *guard = Instant::now();
+    }
+    sync_app_trays(app);
 }
 
 pub fn refresh_tray(app: &AppHandle) {
@@ -735,6 +768,11 @@ pub fn refresh_tray(app: &AppHandle) {
 
     let manager = app.state::<SessionManager>();
     let sessions = manager.list_sessions();
+    // Per-app mode with running apps: the global tray is hidden, skip its
+    // icon/menu rebuild.
+    if crate::settings::load_settings().per_app_tray_icons && !sessions.is_empty() {
+        return;
+    }
     let asks = manager.list_pending_asks().len();
     let profiles = ProfileStore::from_default_paths()
         .and_then(|s| s.list())

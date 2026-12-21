@@ -505,7 +505,11 @@ impl SessionManager {
                 let is_blocked = pushed.outcome == ActivityOutcome::Blocked;
                 let _ = app.emit("sandbox-it://activity-batch", vec![pushed]);
                 if is_blocked {
-                    self.emit_sessions_and_refresh_tray(app);
+                    let _ = app.emit("sandbox-it://sessions-changed", self.list_sessions());
+                    // Throttled: blocked events can arrive in bursts; the
+                    // counts row is live in the Activity tab anyway.
+                    crate::tray::sync_app_trays_throttled(app);
+                    crate::tray::refresh_tray(app);
                 }
             }
             ParsedSidecarEvent::Ask(ask) => {
