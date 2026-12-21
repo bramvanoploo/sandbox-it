@@ -90,8 +90,10 @@ the menu.
 
 - `settings.rs`: add `per_app_tray_icons` to `AppSettings` (default false);
   `set_app_settings` triggers a tray re-sync when the flag changes.
-- `activity.rs`: `network_allowed_count(profile_id)` / `network_blocked_count`, exposed via
-  `SessionManager::network_event_counts` (mirrors `blocked_count`).
+- `activity.rs`: `outcome_rows(profile_id)` → (allowed, blocked) entry rows across all
+  kinds, exposed via `SessionManager::activity_counts`. Matches the Activity tab badge
+  (which filters entries by outcome); the earlier network-only summed counts diverged
+  from it (e.g. 1 vs 30 blocked for Firefox).
 - `icons.rs`: no new resolution logic — tray helper decodes the PNG data URL
   (`resolve_app_icon` output); SVG data URL → shield-only fallback icon.
 - `Cargo.toml`: add `image` crate (png feature, no other features) for decode + scale.

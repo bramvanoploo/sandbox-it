@@ -415,24 +415,24 @@ impl ActivityStore {
             .unwrap_or(0)
     }
 
-    fn counted(&self, profile_id: &str, outcome: ActivityOutcome) -> usize {
+    /// (allowed, blocked) entry rows across all kinds — matches the Activity
+    /// tab badge, which filters entries by outcome.
+    pub fn outcome_rows(&self, profile_id: &str) -> (usize, usize) {
         self.entries
             .get(profile_id)
             .map(|q| {
-                q.iter()
-                    .filter(|e| e.outcome == outcome && e.kind == ActivityKind::Network)
-                    .map(|e| e.count as usize)
-                    .sum()
+                let mut allowed = 0;
+                let mut blocked = 0;
+                for e in q.iter() {
+                    match e.outcome {
+                        ActivityOutcome::Allowed => allowed += 1,
+                        ActivityOutcome::Blocked => blocked += 1,
+                        ActivityOutcome::Info => {}
+                    }
+                }
+                (allowed, blocked)
             })
-            .unwrap_or(0)
-    }
-
-    pub fn network_allowed_count(&self, profile_id: &str) -> usize {
-        self.counted(profile_id, ActivityOutcome::Allowed)
-    }
-
-    pub fn network_blocked_count(&self, profile_id: &str) -> usize {
-        self.counted(profile_id, ActivityOutcome::Blocked)
+            .unwrap_or((0, 0))
     }
 
     pub fn clear(&mut self, profile_id: &str) {
@@ -566,7 +566,7 @@ mod tests {
     }
 
     #[test]
-    fn test_network_event_counts_only_count_network_kind() {
+    fn test_outcome_rows_count_all_kind_entries() {
         let mut store = ActivityStore::new(100, 5000);
         let mk = |outcome: ActivityOutcome, kind: ActivityKind, target: &str, count: u32| {
             ActivityEntry {
@@ -596,16 +596,22 @@ mod tests {
             "evil.example:443",
             1,
         ));
-        // Synthetic session entry (rules updated) must not inflate either count.
         store.push(mk(
-            ActivityOutcome::Allowed,
+            ActivityOutcome::Blocked,
+            ActivityKind::Files,
+            "/etc/hosts",
+            5,
+        ));
+        store.push(mk(
+            ActivityOutcome::Info,
             ActivityKind::Session,
-            "Rules updated live",
+            "Launched",
             1,
         ));
 
-        assert_eq!(store.network_allowed_count("app1"), 2);
-        assert_eq!(store.network_blocked_count("app1"), 1);
+        // Rows, not summed counts, and every kind — matching the Activity tab
+        // badge (which filters entries by outcome).
+        assert_eq!(store.outcome_rows("app1"), (1, 2));
     }
 
     #[test]

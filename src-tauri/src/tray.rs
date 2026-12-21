@@ -12,7 +12,7 @@ use tauri::{AppHandle, Emitter, Manager};
 use crate::profiles::presets::{list_categories, CategoryDefinition};
 use crate::profiles::schema::{AppProfile, ProtectionLevel};
 use crate::profiles::store::ProfileStore;
-use crate::sessions::{NetworkCounts, SessionManager, SessionMode, SessionSummary};
+use crate::sessions::{SessionManager, SessionMode, SessionSummary};
 
 const TRAY_ID: &str = "sandbox-it-tray";
 
@@ -254,8 +254,11 @@ fn app_tray_preset_label(
         .unwrap_or_else(|| session.preset_id.clone())
 }
 
-fn counts_label(counts: NetworkCounts) -> String {
-    format!("{} allowed · {} blocked — View Activity", counts.allowed, counts.blocked)
+fn counts_label(counts: (usize, usize)) -> String {
+    format!(
+        "{} allowed · {} blocked — View Activity",
+        counts.0, counts.1
+    )
 }
 
 /// A built per-app menu plus its count item (the caller caches the item so
@@ -268,7 +271,7 @@ struct AppTrayMenu {
 fn build_app_tray_menu(
     app: &AppHandle,
     session: &SessionSummary,
-    counts: NetworkCounts,
+    counts: (usize, usize),
     profile: Option<&AppProfile>,
     categories: &[CategoryDefinition],
 ) -> Result<AppTrayMenu, String> {
@@ -830,7 +833,7 @@ fn sync_app_trays_with(app: &AppHandle, sync: TraySync) {
             .get(&tray_id)
             .is_some_and(|c| c.icon.as_slice() == rgba.as_slice());
         let icon = Image::new_owned(rgba.clone(), w, h);
-        let counts = manager.network_event_counts(&session.profile_id);
+        let counts = manager.activity_counts(&session.profile_id);
         let tray = app.tray_by_id(&tray_id);
         let menu;
         if tray.is_none() || sync == TraySync::Rebuild {

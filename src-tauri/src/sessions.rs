@@ -45,14 +45,6 @@ pub struct SessionSummary {
     pub pending_ask_count: usize,
 }
 
-/// Network event counts for the per-app tray counts line: allowed vs blocked
-/// `Network`-kind events (synthetic entries excluded).
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct NetworkCounts {
-    pub allowed: usize,
-    pub blocked: usize,
-}
-
 #[derive(Debug, Clone, Copy, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
 pub enum AskDecision {
@@ -443,12 +435,11 @@ impl SessionManager {
         list
     }
 
-    pub fn network_event_counts(&self, profile_id: &str) -> NetworkCounts {
+    /// (allowed, blocked) entry rows for the per-app tray counts line —
+    /// matches the Activity tab badge (all kinds, rows not summed counts).
+    pub fn activity_counts(&self, profile_id: &str) -> (usize, usize) {
         let activity = self.activity.lock().unwrap();
-        NetworkCounts {
-            allowed: activity.network_allowed_count(profile_id),
-            blocked: activity.network_blocked_count(profile_id),
-        }
+        activity.outcome_rows(profile_id)
     }
 
     pub fn list_activity(&self, profile_id: &str) -> Vec<ActivityEntry> {
