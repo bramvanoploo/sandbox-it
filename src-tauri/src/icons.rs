@@ -1,6 +1,8 @@
 use std::collections::HashMap;
+use std::hash::{Hash, Hasher};
 use std::path::{Path, PathBuf};
 use std::sync::{Mutex, OnceLock};
+use std::time::Duration;
 
 const MAX_ICON_BYTES: u64 = 2 * 1024 * 1024;
 const B64: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
@@ -402,12 +404,68 @@ fn platform_icon_data_url(_name: &str) -> Option<String> {
     None
 }
 
+const CACHE_TTL: Duration = Duration::from_secs(30 * 86400);
+
+fn hash_name(name: &str) -> u64 {
+    let mut hasher = std::collections::hash_map::DefaultHasher::new();
+    name.hash(&mut hasher);
+    hasher.finish()
+}
+
+// Icon names may contain '/' and '.' (macOS stores absolute .app/.icns paths),
+// so filenames are hashed, never derived from the name.
+fn cache_file(dir: &Path, name: &str) -> PathBuf {
+    dir.join(format!("{:x}", hash_name(name)))
+}
+
+/// Outer None = no fresh entry; Some(None) = cached miss (empty file);
+/// Some(Some(url)) = hit. Expired or unreadable entries read as no entry.
+fn read_cache(dir: &Path, name: &str, ttl: Duration) -> Option<Option<String>> {
+    let path = cache_file(dir, name);
+    let mtime = std::fs::metadata(&path).ok()?.modified().ok()?;
+    if mtime.elapsed().map_or(true, |elapsed| elapsed > ttl) {
+        return None;
+    }
+    let contents = std::fs::read_to_string(&path).ok()?;
+    Some(if contents.is_empty() {
+        None
+    } else {
+        Some(contents)
+    })
+}
+
+// Atomic rename so a partial write never sticks as a cached miss.
+fn write_cache(dir: &Path, name: &str, value: Option<&str>) {
+    let path = cache_file(dir, name);
+    let tmp = dir.join(format!("{:x}.tmp", hash_name(name)));
+    if std::fs::create_dir_all(dir).is_err() {
+        return;
+    }
+    if std::fs::write(&tmp, value.unwrap_or("")).is_err() {
+        let _ = std::fs::remove_file(&tmp);
+        return;
+    }
+    if std::fs::rename(&tmp, &path).is_err() {
+        let _ = std::fs::remove_file(&tmp);
+    }
+}
+
 fn resolve_app_icon(name: &str) -> Option<String> {
     let cache = ICON_CACHE.get_or_init(Default::default);
     if let Some(hit) = cache.lock().unwrap().get(name) {
         return hit.clone();
     }
+    let dir = crate::paths::icon_cache_dir().ok();
+    if let Some(dir) = &dir {
+        if let Some(hit) = read_cache(dir, name, CACHE_TTL) {
+            cache.lock().unwrap().insert(name.to_string(), hit.clone());
+            return hit;
+        }
+    }
     let result = platform_icon_data_url(name);
+    if let Some(dir) = &dir {
+        write_cache(dir, name, result.as_deref());
+    }
     cache.lock().unwrap().insert(name.to_string(), result.clone());
     result
 }
@@ -424,8 +482,8 @@ pub async fn get_app_icon(name: String) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::{
-        base64_encode, extract_largest_png, find_icon_file, icns_data_url, icns_path_data_url,
-        icon_data_url, PNG_MAGIC,
+        base64_encode, cache_file, extract_largest_png, find_icon_file, icns_data_url,
+        icns_path_data_url, icon_data_url, read_cache, write_cache, CACHE_TTL, PNG_MAGIC,
     };
     use std::path::PathBuf;
 
@@ -575,5 +633,51 @@ mod tests {
         std::fs::write(dir.join("foo.svg"), b"<svg/>").unwrap();
         let url = icon_data_url("foo", &[dir]).expect("data url");
         assert!(url.starts_with("data:image/svg+xml;base64,"));
+    }
+
+    #[test]
+    fn cache_roundtrip_returns_cached_url() {
+        let dir = tmp_dir("cache-hit");
+        write_cache(&dir, "foo", Some("data:image/png;base64,AA"));
+        assert_eq!(
+            read_cache(&dir, "foo", CACHE_TTL),
+            Some(Some("data:image/png;base64,AA".to_string()))
+        );
+    }
+
+    #[test]
+    fn cache_stores_miss_as_empty_file() {
+        let dir = tmp_dir("cache-miss");
+        write_cache(&dir, "gone", None);
+        assert_eq!(read_cache(&dir, "gone", CACHE_TTL), Some(None));
+    }
+
+    #[test]
+    fn write_cache_creates_missing_dir() {
+        let dir = tmp_dir("cache-new-dir").join("nested");
+        write_cache(&dir, "foo", Some("data:image/svg+xml;base64,AA"));
+        assert_eq!(
+            read_cache(&dir, "foo", CACHE_TTL),
+            Some(Some("data:image/svg+xml;base64,AA".to_string()))
+        );
+    }
+
+    #[test]
+    fn cache_filename_is_hashed_and_stays_inside_dir() {
+        let dir = tmp_dir("cache-names");
+        for name in ["../../etc/passwd", "/Applications/Foo.app"] {
+            assert!(cache_file(&dir, name).starts_with(&dir));
+        }
+    }
+
+    #[test]
+    fn expired_cache_entry_is_ignored() {
+        let dir = tmp_dir("cache-expired");
+        write_cache(&dir, "old", Some("data:image/png;base64,AA"));
+        assert_eq!(read_cache(&dir, "old", std::time::Duration::ZERO), None);
+        assert_eq!(
+            read_cache(&dir, "old", CACHE_TTL),
+            Some(Some("data:image/png;base64,AA".to_string()))
+        );
     }
 }
