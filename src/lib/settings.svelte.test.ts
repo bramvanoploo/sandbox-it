@@ -102,6 +102,7 @@ describe('app settings', () => {
           start_on_login: true,
           start_hidden: false,
           close_to_tray: true,
+          per_app_tray_icons: true,
           scale: 1.5,
           theme_mode: 'light',
         };
@@ -115,6 +116,7 @@ describe('app settings', () => {
       start_on_login: true,
       start_hidden: false,
       close_to_tray: true,
+      per_app_tray_icons: true,
       scale: 1.5,
       theme_mode: 'light',
     });
@@ -137,10 +139,28 @@ describe('app settings', () => {
         start_on_login: false,
         start_hidden: true,
         close_to_tray: false,
+        per_app_tray_icons: false,
         scale: 1,
         theme_mode: 'system-full',
       },
     });
+  });
+
+  it('setAppSetting persists per_app_tray_icons in the full object', async () => {
+    const calls: Array<{ cmd: string; args?: Record<string, unknown> }> = [];
+    invokeImpl = async (cmd, args) => {
+      calls.push({ cmd, args });
+      if (cmd === 'set_app_settings') return undefined;
+      throw new Error(`unexpected command ${cmd}`);
+    };
+
+    await settingsStore.setAppSetting('per_app_tray_icons', true);
+
+    expect(settingsStore.appSettings.per_app_tray_icons).toBe(true);
+    const call = calls.find((c) => c.cmd === 'set_app_settings');
+    expect((call?.args as { settings: Record<string, unknown> }).settings.per_app_tray_icons).toBe(
+      true,
+    );
   });
 
   it('reverts when set_app_settings fails', async () => {

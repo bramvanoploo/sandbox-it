@@ -10,6 +10,7 @@ pub struct AppSettings {
     pub start_on_login: bool,
     pub start_hidden: bool,
     pub close_to_tray: bool,
+    pub per_app_tray_icons: bool,
     pub scale: f64,
     pub theme_mode: String,
 }
@@ -20,6 +21,7 @@ impl Default for AppSettings {
             start_on_login: false,
             start_hidden: false,
             close_to_tray: false,
+            per_app_tray_icons: false,
             scale: 1.0,
             theme_mode: "system-full".to_string(),
         }
@@ -215,6 +217,7 @@ mod tests {
             start_on_login: true,
             start_hidden: false,
             close_to_tray: true,
+            per_app_tray_icons: true,
             scale: 1.25,
             theme_mode: "dark".to_string(),
         };
@@ -268,6 +271,7 @@ mod tests {
             start_on_login: false,
             start_hidden: false,
             close_to_tray: false,
+            per_app_tray_icons: false,
             scale: 9.0,
             theme_mode: "neon".to_string(),
         };

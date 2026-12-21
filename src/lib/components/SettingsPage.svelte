@@ -133,5 +133,20 @@
         onchange={(checked) => void settingsStore.setAppSetting('close_to_tray', checked)}
       />
     </div>
+
+    <div class="flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <p class="text-xs font-medium">Per-app tray icons</p>
+        <p class="text-xs text-muted-foreground">
+          Show one tray icon per running app (app icon with a shield badge). The main icon
+          returns when all apps exit.
+        </p>
+      </div>
+      <Switch
+        checked={settingsStore.appSettings.per_app_tray_icons}
+        aria-label="Per-app tray icons"
+        onchange={(checked) => void settingsStore.setAppSetting('per_app_tray_icons', checked)}
+      />
+    </div>
   </Card>
 </div>
