@@ -12,7 +12,7 @@ The wizard adapts to what it knows:
 - **Catalog miss** (custom scripts, internal tools) → *Application* → *Category* → *Protection*, using a confidence heuristic for the category.
 - **ai-agent apps** → a trailing *Inference* step; vendor-locked agents (Cursor, Copilot, Gemini, Antigravity, Kiro) skip it entirely.
 
-Pick the target command (autocomplete searches installed apps and your `PATH`), a working directory, and a preset for the category — each preset shows its protection level (`strict` / `balanced` / `open`). Every preset can be fine-tuned afterwards on the app's permission tabs, and the result saved as a **custom preset** (scoped to the profile's category or global) for reuse.
+Pick the target command (autocomplete searches installed apps and your `PATH`), a working directory, and a preset for the category — each preset shows its protection level (`strict` / `balanced` / `open`). Every preset can be fine-tuned afterwards on the app's permission tabs, and the result saved as a **custom preset** (scoped to the profile's category or global) for reuse. On macOS, the installed-app list is split: sandboxable apps on top, and a disabled *Can't be sandboxed* group at the bottom for apps Apple won't launch under a sandbox (system apps); hover a row for the reason.
 
 ## Inference servers
 

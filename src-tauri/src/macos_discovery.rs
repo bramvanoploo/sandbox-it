@@ -1,8 +1,75 @@
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::process::Command;
+use std::sync::Mutex;
 
 use crate::discovery::DiscoveredApp;
+
+const SYSTEM_APP_REASON: &str =
+    "macOS only launches Apple system apps through Launch Services — sandbox-it cannot run them under a sandbox profile.";
+const EMBEDDED_CONSTRAINT_NOTE: &str =
+    "This app embeds macOS launch constraints — macOS may refuse to run it under a sandbox profile.";
+
+fn embedded_constraint_present(codesign_output: &str) -> bool {
+    // Library-load constraints don't block exec (verified: app with library
+    // constraint runs fine), so only self/parent/responsible count.
+    [
+        "Has Self Launch Constraints",
+        "Has Parent Launch Constraints",
+        "Has Responsible Launch Constraints",
+    ]
+    .iter()
+    .any(|marker| codesign_output.contains(marker))
+}
+
+/// What sandbox-it can say about a bundle's macOS launch constraints.
+#[derive(Clone, PartialEq, Debug)]
+enum LaunchVerdict {
+    /// AMFI kills it at exec — Apple system apps carry trust-cache constraints.
+    Blocked(&'static str),
+    /// Embedded constraints; may or may not block (Safari launches fine).
+    MayBlock(&'static str),
+    Fine,
+}
+
+// shortcut: never invalidated, a bundle updated in place keeps its first verdict until app restart.
+static LAUNCH_INFO_CACHE: Mutex<Option<HashMap<PathBuf, LaunchVerdict>>> = Mutex::new(None);
+
+fn launch_info_cache() -> std::sync::MutexGuard<'static, Option<HashMap<PathBuf, LaunchVerdict>>> {
+    LAUNCH_INFO_CACHE.lock().unwrap_or_else(|e| e.into_inner())
+}
+
+fn launch_constraint_verdict(bundle_dir: &Path) -> LaunchVerdict {
+    // Lexical by design: canonicalize would fold /Applications/Safari.app into
+    // /System/... and wrongly block it. A symlink to a system app elsewhere slips through.
+    if bundle_dir.starts_with("/System/") {
+        return LaunchVerdict::Blocked(SYSTEM_APP_REASON);
+    }
+    let cached = launch_info_cache();
+    if let Some(hit) = cached.as_ref().and_then(|map| map.get(bundle_dir)) {
+        return hit.clone();
+    }
+    drop(cached);
+    // codesign writes its display output to stderr; both streams are checked.
+    let verdict = match Command::new("codesign").args(["-d", "-vvvv"]).arg(bundle_dir).output() {
+        Ok(out) => {
+            let mut text = String::from_utf8_lossy(&out.stdout).into_owned();
+            text.push_str(&String::from_utf8_lossy(&out.stderr));
+            if embedded_constraint_present(&text) {
+                LaunchVerdict::MayBlock(EMBEDDED_CONSTRAINT_NOTE)
+            } else {
+                LaunchVerdict::Fine
+            }
+        }
+        // codesign missing or broken: treat as fine, but cache it so we don't retry per app.
+        Err(_) => LaunchVerdict::Fine,
+    };
+    launch_info_cache()
+        .get_or_insert_with(HashMap::new)
+        .insert(bundle_dir.to_path_buf(), verdict.clone());
+    verdict
+}
 
 fn map_apple_category(raw: &str) -> Vec<String> {
     let lower = raw.to_ascii_lowercase();
@@ -116,6 +183,7 @@ pub fn parse_macos_app_bundle(bundle_dir: &Path) -> Option<DiscoveredApp> {
         .map(map_apple_category)
         .unwrap_or_default();
 
+    let verdict = launch_constraint_verdict(bundle_dir);
     Some(DiscoveredApp {
         id: bundle_id.unwrap_or(stem),
         name,
@@ -128,12 +196,32 @@ pub fn parse_macos_app_bundle(bundle_dir: &Path) -> Option<DiscoveredApp> {
         keywords: vec![],
         mime_types: vec![],
         comment: None,
+        macos_launch_blocked: matches!(verdict, LaunchVerdict::Blocked(_)),
+        macos_launch_note: match verdict {
+            LaunchVerdict::Blocked(reason) | LaunchVerdict::MayBlock(reason) => Some(reason.to_string()),
+            LaunchVerdict::Fine => None,
+        },
     })
 }
 
-pub fn scan_macos_app_dirs(dirs: &[PathBuf]) -> Vec<DiscoveredApp> {
+pub fn scan_macos_app_dirs(
+    dirs: &[PathBuf],
+    mut on_progress: impl FnMut(usize, usize),
+) -> Vec<DiscoveredApp> {
     let mut seen_ids = HashSet::new();
     let mut apps = Vec::new();
+    let total = dirs
+        .iter()
+        .filter_map(|dir| fs::read_dir(dir).ok())
+        .flatten()
+        .filter(|entry| {
+            entry
+                .as_ref()
+                .map(|e| e.path().is_dir() && e.path().extension().and_then(|x| x.to_str()) == Some("app"))
+                .unwrap_or(false)
+        })
+        .count();
+    let mut done = 0;
 
     for dir in dirs {
         let Ok(entries) = fs::read_dir(dir) else {
@@ -152,6 +240,8 @@ pub fn scan_macos_app_dirs(dirs: &[PathBuf]) -> Vec<DiscoveredApp> {
                     apps.push(app);
                 }
             }
+            done += 1;
+            on_progress(done, total);
         }
     }
 
@@ -253,6 +343,40 @@ mod tests {
     }
 
     #[test]
+    fn test_launch_constraint_verdict_detection() {
+        // /System/ apps are a certain block (trust cache), no subprocess needed.
+        assert_eq!(
+            launch_constraint_verdict(Path::new("/System/Applications/TextEdit.app")),
+            LaunchVerdict::Blocked(SYSTEM_APP_REASON)
+        );
+        // Embedded self/parent/responsible constraints → advisory note, not a block.
+        for marker in [
+            "Has Self Launch Constraints",
+            "Has Parent Launch Constraints",
+            "Has Responsible Launch Constraints",
+        ] {
+            assert!(
+                embedded_constraint_present(&format!("Launch Constraints:\n\t{marker}\n")),
+                "{marker} must count"
+            );
+        }
+        assert!(!embedded_constraint_present("Launch Constraints:\n\tHas Library Load Constraints\n"));
+        assert!(!embedded_constraint_present("CodeDirectory v=20400 flags=0x2(adhoc)\nSignature=adhoc\n"));
+        // Cache populated: the verdict is stored and reused on repeat lookups.
+        let tmp = TempMacDir::new("cache");
+        let bundle = create_bundle(
+            &tmp.root,
+            "Cache.app",
+            app_dict("org.cache.app", "Cache", "run", None, None),
+            false,
+            None,
+        );
+        let first = launch_constraint_verdict(&bundle);
+        assert!(launch_info_cache().as_ref().unwrap().contains_key(&bundle));
+        assert_eq!(launch_constraint_verdict(&bundle), first);
+    }
+
+    #[test]
     fn test_map_apple_category_covers_mapped_and_unmapped_values() {
         assert_eq!(map_apple_category("public.app-category.music"), vec!["Audio".to_string()]);
         assert_eq!(map_apple_category("public.app-category.utilities"), vec!["Utility".to_string()]);
@@ -313,6 +437,40 @@ mod tests {
         let bin_app = parse_macos_app_bundle(&bin_bundle).expect("binary plist should parse");
         assert_eq!(bin_app.id, "org.mozilla.firefox");
         assert_eq!(bin_app.name, "Firefox");
+    }
+
+    // Runs on the macos-15-intel CI leg; TextEdit ships with every macOS.
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn test_system_app_bundle_assembles_blocked_fields() {
+        let app = parse_macos_app_bundle(Path::new("/System/Applications/TextEdit.app"))
+            .expect("TextEdit.app ships with macOS");
+        assert!(app.macos_launch_blocked);
+        assert_eq!(app.macos_launch_note, Some(SYSTEM_APP_REASON.to_string()));
+    }
+
+    #[test]
+    fn test_scan_reports_progress_per_bundle() {
+        let tmp = TempMacDir::new("progress");
+        create_bundle(
+            &tmp.root,
+            "One.app",
+            app_dict("org.one", "One", "run", None, None),
+            false,
+            None,
+        );
+        create_bundle(
+            &tmp.root,
+            "Two.app",
+            app_dict("org.two", "Two", "run", None, None),
+            false,
+            None,
+        );
+
+        let mut events = vec![];
+        let apps = scan_macos_app_dirs(&[tmp.root.clone()], |done, total| events.push((done, total)));
+        assert_eq!(apps.len(), 2);
+        assert_eq!(events, vec![(1, 2), (2, 2)]);
     }
 
     #[test]
@@ -376,7 +534,7 @@ mod tests {
             None,
         );
 
-        let apps = scan_macos_app_dirs(&[user_dir, sys_dir]);
+        let apps = scan_macos_app_dirs(&[user_dir, sys_dir], &|_, _| {});
         assert_eq!(apps.len(), 2);
         assert_eq!(apps[0].name, "Audacity User");
         assert_eq!(apps[1].name, "Safari");

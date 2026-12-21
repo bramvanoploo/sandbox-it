@@ -14,6 +14,7 @@ const app = (over: Partial<DiscoveredApp> = {}): DiscoveredApp => ({
   categories: [],
   keywords: [],
   mimeTypes: [],
+  macosLaunchBlocked: false,
   ...over,
 });
 

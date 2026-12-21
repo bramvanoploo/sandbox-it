@@ -10,4 +10,8 @@ export interface DiscoveredApp {
   keywords: string[];
   mimeTypes: string[];
   comment?: string | null;
+  /** True when AMFI kills the app at exec (Apple system app) — picker disables it. */
+  macosLaunchBlocked: boolean;
+  /** Advisory note about launch constraints, shown in the picker. */
+  macosLaunchNote?: string | null;
 }

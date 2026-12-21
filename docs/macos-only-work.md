@@ -13,7 +13,7 @@ Design doc: `docs/superpowers/specs/2026-12-19-backend-escape-design.md`.
    - `../sandbox-runtime`: `npm run build && bun test` — **896 pass, 294 Linux-only skip, 1 known macOS XNU test-harness difference** (`test/sidecar-shutdown.test.ts` sends `SIGSTOP` then `SIGTERM`, which macOS XNU delivers immediately instead of queuing until `SIGKILL`).
    - All 5 `macos-*.test.ts` files: **44 pass, 1 skip, 0 fail** (`open -g -a Finder .` fails outside sandbox in this environment).
 2. **Sidecar build, signing & version (item 5):**
-   - `./scripts/build-sidecar.sh` reads `version` from `../sandbox-runtime/package.json` and embeds it via `--define process.env.SRT_EMBEDDED_VERSION` (`--check-env` now reports `"version":"0.9.5"` instead of `"0.0.0"`).
+   - `./scripts/build-sidecar.sh` reads `version` from `../sandbox-runtime/package.json` and embeds it via `--define process.env.SRT_EMBEDDED_VERSION` (`--check-env` reports the embedded runtime version — currently `"version":"0.9.6"` — instead of `"0.0.0"`).
    - Builds both `x86_64` and `aarch64`, `lipo`s into `srt-sidecar-universal-apple-darwin`, ad-hoc signs cleanly (`codesign -dv`), and passes live `--events-fd` Seatbelt smoke testing.
 3. **macOS escape detection, process inventory & containment (items 1 & 2):**
    - Implemented in `src-tauri/src/escape.rs` using `lsof -nP -F pn -iTCP -sTCP:LISTEN|ESTABLISHED`, space-safe `ps -axo pid=,ppid=,comm=`, `KERN_PROCARGS2` argv reading via `sysctl`, `lsof -a -p <pid> -d cwd -Fn`, and `launchctl list` / `print` (`bootout`/`bootstrap` for `KeepAlive` LaunchAgents, `SIGTERM` for plain processes).

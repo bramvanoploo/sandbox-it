@@ -2,7 +2,6 @@ use serde::Serialize;
 use std::collections::HashSet;
 use std::fs;
 use std::path::{Path, PathBuf};
-#[cfg(not(target_os = "macos"))]
 use tauri::Emitter;
 
 #[cfg(unix)]
@@ -22,6 +21,13 @@ pub struct DiscoveredApp {
     pub keywords: Vec<String>,
     pub mime_types: Vec<String>,
     pub comment: Option<String>,
+    /// True when AMFI kills the app at exec under sandbox-it's launch path
+    /// (Apple system apps carry trust-cache launch constraints). Certain block.
+    pub macos_launch_blocked: bool,
+    /// Advisory note about launch constraints, shown in the app picker. Set for
+    /// embedded constraints too (those only *may* block — e.g. Safari launches
+    /// fine despite a volume-based self constraint).
+    pub macos_launch_note: Option<String>,
 }
 
 fn is_field_code(token: &str) -> bool {
@@ -233,6 +239,8 @@ pub fn parse_desktop_entry(content: &str, path: &Path) -> Option<DiscoveredApp> 
         keywords,
         mime_types,
         comment,
+        macos_launch_blocked: false,
+        macos_launch_note: None,
     })
 }
 
@@ -424,7 +432,6 @@ pub fn complete_command_path(
     matches
 }
 
-#[cfg(not(target_os = "macos"))]
 #[derive(Clone, Serialize)]
 struct DiscoveryProgress {
     done: usize,
@@ -438,6 +445,9 @@ pub async fn discover_installed_apps(_app: tauri::AppHandle) -> Vec<DiscoveredAp
         {
             crate::macos_discovery::scan_macos_app_dirs(
                 &crate::macos_discovery::default_macos_app_dirs(),
+                |done, total| {
+                    let _ = _app.emit("discovery-progress", DiscoveryProgress { done, total });
+                },
             )
         }
         #[cfg(not(target_os = "macos"))]
