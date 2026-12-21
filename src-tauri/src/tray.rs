@@ -700,7 +700,7 @@ fn reap_app_trays(app: &AppHandle, registry: &Mutex<HashSet<String>>, keep: Opti
 /// running app (app icon + shield badge) replaces the global icon while
 /// `per_app_tray_icons` is on and ≥1 app runs; the global icon returns when
 /// the toggle is off or the last app exits. Unthrottled — stop+relaunch
-/// sequences must not desync (the global `refresh_tray` throttle drops calls).
+/// sequences must not desync; blocked-event bursts use sync_app_trays_throttled.
 pub fn sync_app_trays(app: &AppHandle) {
     let _serial = APP_SYNC_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let Some(global): Option<TrayIcon<tauri::Wry>> = app.tray_by_id(TRAY_ID) else {
@@ -737,8 +737,8 @@ pub fn sync_app_trays(app: &AppHandle) {
             None => session.profile_name.clone(),
         };
         // Icon resolve is cached and cheap after first launch; a one-time
-        // tree walk on the tray thread is acceptable (same as refresh_tray's
-        // profile-store read).
+        // tree walk on the tray thread is acceptable (same as
+        // refresh_tray_inner's profile-store read).
         let app_png = crate::icons::resolve_app_icon_png(&icon_name);
         let state = session_tray_state(session, session.preset_id.as_str(), &profiles, &cats);
         let (rgba, w, h) = render_app_tray_icon(app_png.as_deref(), state);
@@ -832,20 +832,6 @@ pub fn sync_app_trays_throttled(app: &AppHandle) {
         sync_app_trays(&app_c);
     });
 }
-
-pub fn refresh_tray(app: &AppHandle) {
-    let lock = LAST_REFRESH.get_or_init(|| Mutex::new(Instant::now() - Duration::from_secs(1)));
-    {
-        let mut last = lock.lock().unwrap();
-        if last.elapsed() < Duration::from_millis(250) {
-            return;
-        }
-        *last = Instant::now();
-    }
-    refresh_tray_inner(app);
-}
-
-static LAST_REFRESH: OnceLock<Mutex<Instant>> = OnceLock::new();
 
 fn refresh_tray_inner(app: &AppHandle) {
     let Some(tray): Option<TrayIcon<tauri::Wry>> = app.tray_by_id(TRAY_ID) else {
