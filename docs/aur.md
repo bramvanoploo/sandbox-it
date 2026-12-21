@@ -2,7 +2,7 @@
 
 The AUR listing is built from `aur/PKGBUILD` + `aur/.SRCINFO` in this repo.
 AUR builds from source on the builder's machine (no prebuilt binaries), with
-`@bramvanoploo/sandbox-runtime` pinned to tag `v0.9.4`.
+`@bramvanoploo/sandbox-runtime` pinned to tag `v0.9.6`.
 
 ## Prerequisites (one-time)
 
@@ -28,7 +28,7 @@ AUR builds from source on the builder's machine (no prebuilt binaries), with
 1. Bump versions everywhere (see Version sync below), tag `vX.Y.Z`, push the tag.
 2. In `aur/PKGBUILD`: set `pkgver=X.Y.Z`, reset `pkgrel=1`, and replace both
    source URLs + checksums (app tarball for the new tag; the runtime pin only
-   changes when `v0.9.4` is bumped — then also update the npm tarball source
+   changes when `v0.9.6` is bumped — then also update the npm tarball source
    and its checksum to the matching `@bramvanoploo/sandbox-runtime` version).
 3. Regenerate `.SRCINFO`: `cd aur && makepkg --printsrcinfo > .SRCINFO`.
 4. Commit the changed `aur/` files, push the AUR repo.
@@ -41,6 +41,8 @@ Tag `vX.Y.Z` requires these to all read `X.Y.Z`:
 - `src-tauri/Cargo.toml` → `version`
 - `package.json` → `version`
 - `aur/PKGBUILD` → `pkgver`
+
+The `sandbox-runtime` source URLs and sha256sums in `aur/PKGBUILD` + `aur/.SRCINFO` are not tag-synced: bump them whenever the runtime pin moves, independently of `pkgver` (regenerate `.SRCINFO`).
 
 The CI release workflow does not bump anything; it only reacts to the tag.
 

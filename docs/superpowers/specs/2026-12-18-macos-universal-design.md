@@ -68,3 +68,8 @@ and Intel Macs, attached to the same release as the Linux deb/rpm/AppImage.
 - The universal macOS build itself can only be verified on the first tag push
   (no macOS runner here); locally verifiable: bun darwin cross-compile, YAML
   parse, `bash -n`.
+
+## Status update
+
+- Verified live on Intel x86_64 macOS 15.8.4 (Sequoia): `scripts/build-sidecar.sh` embeds the runtime version from `../sandbox-runtime/package.json` via `--define process.env.SRT_EMBEDDED_VERSION`, builds both `x86_64` and `aarch64`, `lipo`s them into `srt-sidecar-universal-apple-darwin`, ad-hoc signs cleanly, and passes Seatbelt smoke testing.
+- CI test coverage is no longer Linux-only: `.github/workflows/test.yml` runs tests on both Ubuntu and `macos-15-intel`.

@@ -192,19 +192,20 @@ pub async fn lookup_catalog_app(
 mod tests {
     use super::*;
     use std::fs;
-    use std::time::{SystemTime, UNIX_EPOCH};
+    use std::sync::atomic::{AtomicUsize, Ordering};
 
     struct TempDb {
         path: std::path::PathBuf,
     }
 
+    static TEMP_DB_SEQ: AtomicUsize = AtomicUsize::new(0);
+
     impl TempDb {
         fn new() -> Self {
-            let unique = SystemTime::now()
-                .duration_since(UNIX_EPOCH)
-                .unwrap()
-                .as_nanos();
-            let path = std::env::temp_dir().join(format!("sandbox-it-catalog-{unique}.db"));
+            // Clock-based keys collide across parallel tests; PID + counter cannot.
+            let seq = TEMP_DB_SEQ.fetch_add(1, Ordering::SeqCst);
+            let path = std::env::temp_dir()
+                .join(format!("sandbox-it-catalog-{}-{seq}.db", std::process::id()));
             let conn = Connection::open(&path).unwrap();
             conn.execute_batch(
                 "CREATE TABLE apps (id TEXT PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL, \

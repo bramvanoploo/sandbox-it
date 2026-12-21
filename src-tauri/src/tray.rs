@@ -291,7 +291,8 @@ pub fn init_tray(app: &AppHandle) -> Result<(), String> {
             if id == "open-main" {
                 focus_and_navigate(app, None, "overview");
             } else if id == "quit-tray" {
-                // Intentionally exits UI/tray without killing detached/sidecar processes
+                // Intentionally exits UI/tray without killing detached/sidecar processes.
+                app.state::<SessionManager>().set_keep_sessions_on_exit(true);
                 app.exit(0);
             } else if let Some(pid) = id.strip_prefix("open-app:") {
                 focus_and_navigate(app, Some(pid), "overview");
@@ -357,6 +358,19 @@ pub fn init_tray(app: &AppHandle) -> Result<(), String> {
 }
 
 pub fn refresh_tray(app: &AppHandle) {
+    use std::sync::{Mutex, OnceLock};
+    use std::time::{Duration, Instant};
+
+    static LAST_REFRESH: OnceLock<Mutex<Instant>> = OnceLock::new();
+    let lock = LAST_REFRESH.get_or_init(|| Mutex::new(Instant::now() - Duration::from_secs(1)));
+    {
+        let mut last = lock.lock().unwrap();
+        if last.elapsed() < Duration::from_millis(250) {
+            return;
+        }
+        *last = Instant::now();
+    }
+
     let Some(tray): Option<TrayIcon<tauri::Wry>> = app.tray_by_id(TRAY_ID) else {
         return;
     };
@@ -417,6 +431,7 @@ mod tests {
                 filesystem: FilesystemConfig::default(),
                 credentials: None,
                 seccomp: None,
+                ..Default::default()
             },
         }
     }

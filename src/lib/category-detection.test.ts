@@ -15,6 +15,7 @@ function mkApp(overrides: Partial<DiscoveredApp>): DiscoveredApp {
     keywords: [],
     mimeTypes: [],
     comment: null,
+    macosLaunchBlocked: false,
     ...overrides,
   };
 }

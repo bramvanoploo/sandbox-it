@@ -116,4 +116,33 @@ describe('diffSandbox', () => {
     expect(profile.sandbox.network.allowedDomains).toEqual(inferenceRules(ollama));
     expect(diffSandbox(profile.sandbox, baseline, [ollama]).size).toBe(0);
   });
+
+  it('diffs and resets macOS Seatbelt flags and allowMachLookup', () => {
+    const baseline = baseSandbox();
+    const current = JSON.parse(JSON.stringify(baseline)) as SandboxRuntimeConfig;
+    current.allowBrowserProcess = true;
+    current.allowAppleEvents = true;
+    current.allowProcessSignals = true;
+    current.enableWeakerNetworkIsolation = true;
+    current.network.allowMachLookup = ['com.apple.pasteboard.1'];
+
+    const changed = diffSandbox(current, baseline);
+    expect(changed.has('mac.allowBrowserProcess')).toBe(true);
+    expect(changed.has('mac.allowAppleEvents')).toBe(true);
+    expect(changed.has('mac.allowProcessSignals')).toBe(true);
+    expect(changed.has('mac.enableWeakerNetworkIsolation')).toBe(true);
+    expect(changed.has('net.allowMachLookup')).toBe(true);
+
+    const profile = sampleProfile(current);
+    for (const key of [
+      'mac.allowBrowserProcess',
+      'mac.allowAppleEvents',
+      'mac.allowProcessSignals',
+      'mac.enableWeakerNetworkIsolation',
+      'net.allowMachLookup',
+    ] as const) {
+      resetField(profile, key, baseline);
+    }
+    expect(diffSandbox(profile.sandbox, baseline).size).toBe(0);
+  });
 });

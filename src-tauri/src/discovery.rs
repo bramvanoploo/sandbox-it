@@ -21,6 +21,13 @@ pub struct DiscoveredApp {
     pub keywords: Vec<String>,
     pub mime_types: Vec<String>,
     pub comment: Option<String>,
+    /// True when AMFI kills the app at exec under sandbox-it's launch path
+    /// (Apple system apps carry trust-cache launch constraints). Certain block.
+    pub macos_launch_blocked: bool,
+    /// Advisory note about launch constraints, shown in the app picker. Set for
+    /// embedded constraints too (those only *may* block — e.g. Safari launches
+    /// fine despite a volume-based self constraint).
+    pub macos_launch_note: Option<String>,
 }
 
 fn is_field_code(token: &str) -> bool {
@@ -232,6 +239,8 @@ pub fn parse_desktop_entry(content: &str, path: &Path) -> Option<DiscoveredApp> 
         keywords,
         mime_types,
         comment,
+        macos_launch_blocked: false,
+        macos_launch_note: None,
     })
 }
 
@@ -430,18 +439,21 @@ struct DiscoveryProgress {
 }
 
 #[tauri::command]
-pub async fn discover_installed_apps(app: tauri::AppHandle) -> Vec<DiscoveredApp> {
+pub async fn discover_installed_apps(_app: tauri::AppHandle) -> Vec<DiscoveredApp> {
     tauri::async_runtime::spawn_blocking(move || {
         #[cfg(target_os = "macos")]
         {
             crate::macos_discovery::scan_macos_app_dirs(
                 &crate::macos_discovery::default_macos_app_dirs(),
+                |done, total| {
+                    let _ = _app.emit("discovery-progress", DiscoveryProgress { done, total });
+                },
             )
         }
         #[cfg(not(target_os = "macos"))]
         {
             scan_desktop_dirs_with_progress(&default_desktop_dirs(), |done, total| {
-                let _ = app.emit("discovery-progress", DiscoveryProgress { done, total });
+                let _ = _app.emit("discovery-progress", DiscoveryProgress { done, total });
             })
         }
     })
@@ -452,9 +464,11 @@ pub async fn discover_installed_apps(app: tauri::AppHandle) -> Vec<DiscoveredApp
 #[tauri::command]
 pub async fn autocomplete_command(input: String) -> Vec<String> {
     tauri::async_runtime::spawn_blocking(move || {
-        let path_env = std::env::var("PATH").ok();
+        let joined = std::env::join_paths(crate::paths::effective_path_dirs())
+            .ok()
+            .map(|os| os.to_string_lossy().into_owned());
         let home_dir = dirs::home_dir();
-        complete_command_path(&input, path_env.as_deref(), home_dir.as_deref(), 20)
+        complete_command_path(&input, joined.as_deref(), home_dir.as_deref(), 20)
     })
     .await
     .unwrap_or_default()

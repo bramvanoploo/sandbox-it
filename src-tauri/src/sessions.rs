@@ -75,6 +75,7 @@ pub struct SessionManager {
     activity: Arc<Mutex<ActivityStore>>,
     pending_asks: Arc<Mutex<HashMap<String, PendingAsk>>>,
     next_session_id: Arc<Mutex<u64>>,
+    keep_sessions_on_exit: Arc<std::sync::atomic::AtomicBool>,
 }
 
 impl Default for SessionManager {
@@ -84,7 +85,20 @@ impl Default for SessionManager {
             activity: Arc::new(Mutex::new(ActivityStore::default())),
             pending_asks: Arc::new(Mutex::new(HashMap::new())),
             next_session_id: Arc::new(Mutex::new(1)),
+            keep_sessions_on_exit: Arc::new(std::sync::atomic::AtomicBool::new(false)),
         }
+    }
+}
+
+impl SessionManager {
+    pub fn set_keep_sessions_on_exit(&self, keep: bool) {
+        self.keep_sessions_on_exit
+            .store(keep, std::sync::atomic::Ordering::Relaxed);
+    }
+
+    pub fn keep_sessions_on_exit(&self) -> bool {
+        self.keep_sessions_on_exit
+            .load(std::sync::atomic::Ordering::Relaxed)
     }
 }
 
@@ -152,26 +166,26 @@ pub fn expand_tilde_working_dir(raw: Option<&str>, home_dir: Option<&Path>) -> O
     Some(PathBuf::from(trimmed))
 }
 
-pub fn prepare_app_data_env(profile_id: &str, cmd: &mut Command) {
-    #[cfg(target_os = "linux")]
-    {
-        if let Ok(base) = crate::paths::app_data_dir(profile_id) {
-            let dirs = [
-                ("XDG_CONFIG_HOME", base.join("config")),
-                ("XDG_DATA_HOME", base.join("data")),
-                ("XDG_STATE_HOME", base.join("state")),
-                ("XDG_CACHE_HOME", base.join("cache")),
-            ];
-            for (var, path) in dirs {
-                if std::fs::create_dir_all(&path).is_ok() {
-                    cmd.env(var, path);
-                }
+pub fn prepare_app_data_env(
+    profile_id: &str,
+    app_type: crate::profiles::schema::AppType,
+    cmd: &mut Command,
+) {
+    if !crate::paths::uses_xdg_app_data(app_type) {
+        return;
+    }
+    if let Ok(base) = crate::paths::app_data_dir(profile_id) {
+        let dirs = [
+            ("XDG_CONFIG_HOME", base.join("config")),
+            ("XDG_DATA_HOME", base.join("data")),
+            ("XDG_STATE_HOME", base.join("state")),
+            ("XDG_CACHE_HOME", base.join("cache")),
+        ];
+        for (var, path) in dirs {
+            if std::fs::create_dir_all(&path).is_ok() {
+                cmd.env(var, path);
             }
         }
-    }
-    #[cfg(not(target_os = "linux"))]
-    {
-        let _ = (profile_id, cmd);
     }
 }
 
@@ -237,11 +251,21 @@ pub fn create_pipe_pair() -> Result<(RawFd, RawFd), String> {
 #[cfg(unix)]
 pub fn sidecar_pipe_preexec(
     events_w: RawFd,
-    control_r: RawFd,
+    mut control_r: RawFd,
     events_r: RawFd,
     control_w: RawFd,
+    pdeathsig: bool,
 ) -> impl FnMut() -> std::io::Result<()> {
     move || unsafe {
+        // Avoid clobbering control_r if it was allocated on fd 3 before dup2(events_w, 3).
+        if control_r == 3 {
+            let moved = libc::fcntl(control_r, libc::F_DUPFD, 5);
+            if moved < 0 {
+                return Err(std::io::Error::last_os_error());
+            }
+            libc::close(control_r);
+            control_r = moved;
+        }
         if libc::dup2(events_w, 3) < 0 {
             return Err(std::io::Error::last_os_error());
         }
@@ -259,27 +283,90 @@ pub fn sidecar_pipe_preexec(
         if events_r > 4 {
             libc::close(events_r);
         }
-        libc::close(control_w);
+        if control_w > 4 {
+            libc::close(control_w);
+        }
         #[cfg(target_os = "linux")]
-        {
+        if pdeathsig {
             // Reap the sidecar if the launching wrapper dies unexpectedly.
             libc::prctl(libc::PR_SET_PDEATHSIG, libc::SIGTERM);
         }
+        #[cfg(not(target_os = "linux"))]
+        let _ = pdeathsig;
         Ok(())
     }
 }
 
-/// The `--proxy-server` hint argument when the app needs it: Chromium-hint
-/// frontend, active network filter, and no user-supplied proxy flag.
+pub(crate) fn needs_chromium_proxy_hint(
+    chromium_proxy_hint: bool,
+    network_filtered: bool,
+    args: &[String],
+) -> bool {
+    chromium_proxy_hint
+        && network_filtered
+        && !args.iter().any(|a| a.starts_with("--proxy-server"))
+}
+
+#[cfg(target_os = "macos")]
+const MACOS_PROXY_WRAPPER_SCRIPT: &str = r#"p="${HTTP_PROXY#*@}"; p="${p%/}"; if [ -n "$p" ]; then exec "$0" "$@" "--proxy-server=http://${p#http://}"; else exec "$0" "$@"; fi"#;
+
+#[cfg(target_os = "macos")]
+pub(crate) fn macos_proxy_exec_lines(frontend_quoted: &str) -> String {
+    format!(
+        "SRT_P=\"${{HTTP_PROXY:-}}\"\nSRT_P=\"${{SRT_P#*@}}\"\nSRT_P=\"${{SRT_P%/}}\"\nif [ -n \"$SRT_P\" ]; then\n  exec {frontend_quoted} \"--proxy-server=http://${{SRT_P#http://}}\"\nelse\n  exec {frontend_quoted}\nfi\n"
+    )
+}
+
+/// On macOS, `srt`'s `mux-proxy` binds an ephemeral port and exports `HTTP_PROXY`.
+/// Wrap the target command so it resolves `--proxy-server` from `HTTP_PROXY` at launch
+/// rather than hardcoding Linux's fixed `:3128` socat port.
+#[cfg(target_os = "macos")]
+pub(crate) fn wrap_macos_chromium_proxy_command(
+    command: &str,
+    args: &[String],
+) -> (String, Vec<String>) {
+    let mut wrapped_args = vec![
+        "-c".to_string(),
+        MACOS_PROXY_WRAPPER_SCRIPT.to_string(),
+        command.to_string(),
+    ];
+    wrapped_args.extend(args.iter().cloned());
+    ("/bin/sh".to_string(), wrapped_args)
+}
+
+/// Apply the Chromium/Electron `--proxy-server` hint appropriately per platform:
+/// Linux appends fixed `:3128` (in-sandbox socat bridge); macOS wraps with `/bin/sh`
+/// to read the runtime's ephemeral `HTTP_PROXY` port at exec time.
+pub(crate) fn apply_chromium_proxy_hint(
+    command: &str,
+    args: &[String],
+    chromium_proxy_hint: bool,
+    network_filtered: bool,
+) -> (String, Vec<String>) {
+    if !needs_chromium_proxy_hint(chromium_proxy_hint, network_filtered, args) {
+        return (command.to_string(), args.to_vec());
+    }
+    #[cfg(target_os = "macos")]
+    {
+        wrap_macos_chromium_proxy_command(command, args)
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        let mut next = args.to_vec();
+        next.push("--proxy-server=http://127.0.0.1:3128".to_string());
+        (command.to_string(), next)
+    }
+}
+
+/// The `--proxy-server` hint argument on Linux (where the in-sandbox socat bridge
+/// binds fixed port `3128`).
+#[cfg(not(target_os = "macos"))]
 pub(crate) fn chromium_proxy_hint_arg(
     chromium_proxy_hint: bool,
     network_filtered: bool,
     args: &[String],
 ) -> Option<String> {
-    if chromium_proxy_hint
-        && network_filtered
-        && !args.iter().any(|a| a.starts_with("--proxy-server"))
-    {
+    if needs_chromium_proxy_hint(chromium_proxy_hint, network_filtered, args) {
         Some("--proxy-server=http://127.0.0.1:3128".to_string())
     } else {
         None
@@ -295,14 +382,18 @@ fn prepare_command_with_target(
 ) -> Command {
     let mut cmd = Command::new(program);
     cmd.args(args);
+    #[cfg(not(target_os = "macos"))]
     if let Some(flag) = chromium_proxy_hint_arg(chromium_proxy_hint, network_filtered, args) {
         cmd.arg(flag);
     }
+    #[cfg(target_os = "macos")]
+    let _ = (chromium_proxy_hint, network_filtered);
     if let Some(dir) = expand_tilde_working_dir(working_dir, dirs::home_dir().as_deref()) {
         if dir.is_dir() {
             cmd.current_dir(dir);
         }
     }
+    crate::paths::apply_effective_path_env(&mut cmd);
     cmd
 }
 
@@ -569,10 +660,16 @@ impl SessionManager {
             session_id,
         };
 
-        // Ensure runtime .sandbox.json is fresh with resolved seccomp path
+        // Ensure runtime .sandbox.json is fresh with resolved seccomp path.
+        // Containment relaunches pass an ephemeral runtime target/profile (e.g.
+        // allowLocalBinding: true on macOS) and must never mutate the stored profile.
         let seccomp = resolve_seccomp_path(app);
         let store = ProfileStore::from_default_paths()?;
-        profile = store.save(&mut profile, seccomp.as_deref())?;
+        if launch_target.is_some() {
+            store.write_runtime_only(&profile, seccomp.as_deref())?;
+        } else {
+            profile = store.save(&mut profile, seccomp.as_deref())?;
+        }
 
         let sidecar_path = resolve_sidecar_path(app)?;
         let runtime_path = crate::paths::runtime_configs_dir()?
@@ -598,13 +695,14 @@ impl SessionManager {
                     sidecar_profile.target.args = args;
                 }
                 None => {
-                    if let Some(flag) = chromium_proxy_hint_arg(
+                    let (cmd_str, cmd_args) = apply_chromium_proxy_hint(
+                        &sidecar_profile.target.command,
+                        &sidecar_profile.target.args,
                         sidecar_profile.target.chromium_proxy_hint,
                         sidecar_profile.sandbox.network.disabled != Some(true),
-                        &sidecar_profile.target.args,
-                    ) {
-                        sidecar_profile.target.args.push(flag);
-                    }
+                    );
+                    sidecar_profile.target.command = cmd_str;
+                    sidecar_profile.target.args = cmd_args;
                 }
             }
 
@@ -614,7 +712,8 @@ impl SessionManager {
                 .stdin(Stdio::null())
                 .stdout(Stdio::null())
                 .stderr(Stdio::piped());
-            prepare_app_data_env(&profile.id, &mut cmd);
+            prepare_app_data_env(&profile.id, profile.app_type, &mut cmd);
+            crate::paths::apply_effective_path_env(&mut cmd);
 
             if let Some(dir) = expand_tilde_working_dir(
                 profile.target.working_dir.as_deref(),
@@ -626,7 +725,10 @@ impl SessionManager {
             }
 
             unsafe {
-                cmd.pre_exec(sidecar_pipe_preexec(events_w, control_r, events_r, control_w));
+                // GUI-launched sessions omit PR_SET_PDEATHSIG so "Quit Tray" keeps them alive.
+                cmd.pre_exec(sidecar_pipe_preexec(
+                    events_w, control_r, events_r, control_w, false,
+                ));
             }
 
             let (spawn_tx, spawn_rx) = mpsc::channel::<Result<u32, String>>();
@@ -1181,6 +1283,7 @@ pub fn list_activity(app: AppHandle, profile_id: String) -> Vec<ActivityEntry> {
 
 #[tauri::command]
 pub fn clear_activity(app: AppHandle, profile_id: String) -> Result<(), String> {
+    crate::profiles::schema::validate_profile_id(&profile_id)?;
     app.state::<SessionManager>().clear_activity(&profile_id);
     if let Ok(logs_dir) = crate::paths::logs_dir() {
         let p = logs_dir.join(format!("{profile_id}.jsonl"));
@@ -1259,11 +1362,9 @@ fn resolve_target_exe(command: &str) -> Option<PathBuf> {
     let candidate = if command.contains('/') {
         PathBuf::from(command)
     } else {
-        std::env::var_os("PATH")?
-            .as_os_str()
-            .to_string_lossy()
-            .split(':')
-            .map(|dir| PathBuf::from(dir).join(command))
+        crate::paths::effective_path_dirs()
+            .into_iter()
+            .map(|dir| dir.join(command))
             .find(|p| p.is_file())?
     };
     std::fs::canonicalize(&candidate).ok()
@@ -1287,27 +1388,9 @@ fn owned_pids(app: &AppHandle) -> HashSet<u32> {
     owned_pids_from(&crate::escape::parentage("/proc"), app)
 }
 
-/// One `ps` pass serving both the owned-pids scan and the conflict scan.
-#[cfg(target_os = "macos")]
-fn ps_process_table() -> Vec<(u32, u32, String)> {
-    let Ok(out) = Command::new("ps").args(["-axo", "pid=,ppid=,comm="]).output() else {
-        return Vec::new();
-    };
-    String::from_utf8_lossy(&out.stdout)
-        .lines()
-        .filter_map(|line| {
-            let mut parts = line.split_whitespace();
-            let pid = parts.next()?.parse::<u32>().ok();
-            let ppid = parts.next()?.parse::<u32>().ok();
-            let comm = parts.next();
-            Some((pid?, ppid?, comm?.to_string()))
-        })
-        .collect()
-}
-
 #[cfg(target_os = "macos")]
 fn owned_pids(app: &AppHandle) -> HashSet<u32> {
-    let parentage: HashMap<u32, u32> = ps_process_table()
+    let parentage: HashMap<u32, u32> = crate::escape::ps_process_table()
         .into_iter()
         .map(|(pid, ppid, _)| (pid, ppid))
         .collect();
@@ -1354,7 +1437,7 @@ fn find_external_instances(_proc_root: &str, exe: &Path, exclude: &HashSet<u32>)
         .map(|n| n.to_string_lossy().into_owned())
         .unwrap_or_default();
     let mut conflicts = Vec::new();
-    for (pid, _ppid, comm) in ps_process_table() {
+    for (pid, _ppid, comm) in crate::escape::ps_process_table() {
         if exclude.contains(&pid) {
             continue;
         }
@@ -1375,6 +1458,9 @@ fn stop_external_instances(app: &AppHandle, id: &str) -> Result<(), String> {
     let conflicts = find_external_instances("/proc", &exe, &owned_pids(app));
     for conflict in &conflicts {
         if unsafe { libc::kill(conflict.pid as i32, libc::SIGTERM) } != 0 {
+            if std::io::Error::last_os_error().raw_os_error() == Some(libc::ESRCH) {
+                continue;
+            }
             return Err(format!("could not signal pid {} ({})", conflict.pid, conflict.name));
         }
     }
@@ -1413,8 +1499,12 @@ pub fn headless_launch_conflicts(profile_id: &str) -> Result<Vec<LaunchConflict>
 }
 
 fn is_sandboxed_comm(comm: &str) -> bool {
-    let c = comm.to_lowercase();
-    c == "sandbox-it" || c == "bwrap" || c.starts_with("srt-sidecar")
+    let base = Path::new(comm)
+        .file_name()
+        .and_then(|n| n.to_str())
+        .unwrap_or(comm)
+        .to_lowercase();
+    base == "sandbox-it" || base == "bwrap" || base == "sandbox-exec" || base.starts_with("srt-sidecar")
 }
 
 #[cfg(target_os = "linux")]
@@ -1438,7 +1528,7 @@ fn has_sandboxed_ancestor(pid: u32) -> bool {
 
 #[cfg(target_os = "macos")]
 fn has_sandboxed_ancestor(pid: u32) -> bool {
-    let parents: HashMap<u32, (u32, String)> = ps_process_table()
+    let parents: HashMap<u32, (u32, String)> = crate::escape::ps_process_table()
         .into_iter()
         .map(|(p, pp, comm)| (p, (pp, comm)))
         .collect();
@@ -1546,6 +1636,7 @@ mod tests {
                 filesystem: FilesystemConfig::default(),
                 credentials: None,
                 seccomp: None,
+                ..Default::default()
             },
         }
     }
@@ -1643,7 +1734,9 @@ mod tests {
         cmd.arg("-c")
             .arg("printf 'ping\\n' >&3; read -r line <&4; printf 'got:%s\\n' \"$line\" >&3");
         unsafe {
-            cmd.pre_exec(sidecar_pipe_preexec(events_w, control_r, events_r, control_w));
+            cmd.pre_exec(sidecar_pipe_preexec(
+                events_w, control_r, events_r, control_w, true,
+            ));
         }
 
         let mut child = cmd.spawn().expect("spawn sh");
@@ -1668,5 +1761,55 @@ mod tests {
         }
         let _ = child.wait();
         assert_eq!(lines, vec!["ping\n".to_string(), "got:pong\n".to_string()]);
+    }
+
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn test_macos_chromium_proxy_hint_uses_dynamic_http_proxy() {
+        let (cmd, args) = apply_chromium_proxy_hint(
+            "/Applications/Chromium.app/Contents/MacOS/Chromium",
+            &["--new-window".to_string()],
+            true,
+            true,
+        );
+        assert_eq!(cmd, "/bin/sh");
+        assert_eq!(args[0], "-c");
+        assert!(args[1].contains("HTTP_PROXY"));
+        assert!(args[1].contains("--proxy-server=http://"));
+        assert_eq!(args[2], "/Applications/Chromium.app/Contents/MacOS/Chromium");
+        assert_eq!(args[3], "--new-window");
+
+        // Disabled network or existing --proxy-server leaves command untouched
+        let (cmd2, args2) = apply_chromium_proxy_hint(
+            "/Applications/Chromium.app/Contents/MacOS/Chromium",
+            &[],
+            true,
+            false,
+        );
+        assert_eq!(cmd2, "/Applications/Chromium.app/Contents/MacOS/Chromium");
+        assert!(args2.is_empty());
+
+        // Verify `set -u` safety when HTTP_PROXY is unset.
+        let exec_lines = macos_proxy_exec_lines("'/bin/echo' '--flag'");
+        let out = Command::new("/bin/bash")
+            .args(["-u", "-c", &exec_lines])
+            .env_remove("HTTP_PROXY")
+            .output()
+            .expect("bash -u should run");
+        assert!(
+            out.status.success(),
+            "stderr: {}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        assert_eq!(String::from_utf8_lossy(&out.stdout).trim(), "--flag");
+    }
+
+    #[test]
+    fn test_is_sandboxed_comm_matches_full_paths_and_sandbox_exec() {
+        assert!(is_sandboxed_comm("/usr/bin/sandbox-exec"));
+        assert!(is_sandboxed_comm("/Applications/Sandbox-It.app/Contents/MacOS/sandbox-it"));
+        assert!(is_sandboxed_comm("/path/to/srt-sidecar-universal-apple-darwin"));
+        assert!(is_sandboxed_comm("bwrap"));
+        assert!(!is_sandboxed_comm("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"));
     }
 }

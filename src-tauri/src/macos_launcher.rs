@@ -47,13 +47,17 @@ pub fn render_macos_launcher_script(profile: &AppProfile, sandbox_it_exe: &Path)
             format!("#!/bin/sh\nexec {exe_q} --run {id_q} \"$@\"\n")
         }
         AppType::Tui | AppType::Cli => {
-            let cmd = format!("{exe_q} --run {id_q}");
-            let as_escaped = cmd.replace('\\', "\\\\").replace('"', "\\\"");
-            format!(
-                "#!/bin/sh\nexec /usr/bin/osascript -e 'tell application \"Terminal\"' -e 'activate' -e 'do script \"{as_escaped}\"' -e 'end tell'\n"
-            )
+            // Avoid osascript Automation TCC prompts by opening a sibling .command
+            // script via `open -a`; respects SANDBOX_IT_TERMINAL when set.
+            "#!/bin/sh\nDIR=\"$(cd \"$(dirname \"$0\")\" && pwd)\"\nexec /usr/bin/open -a \"${SANDBOX_IT_TERMINAL:-Terminal}\" \"$DIR/run.command\"\n".to_string()
         }
     }
+}
+
+pub fn render_macos_terminal_command_script(profile: &AppProfile, sandbox_it_exe: &Path) -> String {
+    let exe_q = posix_shell_quote(&sandbox_it_exe.to_string_lossy());
+    let id_q = posix_shell_quote(&profile.id);
+    format!("#!/bin/sh\nexec {exe_q} --run {id_q}\n")
 }
 
 pub fn install_macos_launcher_in_dir(
@@ -89,11 +93,29 @@ pub fn install_macos_launcher_in_dir(
         })?;
     }
 
+    if matches!(profile.app_type, AppType::Tui | AppType::Cli) {
+        let command_path = macos_dir.join("run.command");
+        let cmd_script = render_macos_terminal_command_script(&profile, sandbox_it_exe);
+        fs::write(&command_path, cmd_script)
+            .map_err(|err| format!("Failed to write {}: {err}", command_path.display()))?;
+        #[cfg(unix)]
+        {
+            fs::set_permissions(&command_path, fs::Permissions::from_mode(0o755)).map_err(|err| {
+                format!(
+                    "Failed to set executable permissions on {}: {err}",
+                    command_path.display()
+                )
+            })?;
+        }
+    } else {
+        let _ = fs::remove_file(macos_dir.join("run.command"));
+    }
+
     let mut has_icon = false;
     if let Some(icon_str) = profile.icon.as_deref() {
         let icon_src = Path::new(icon_str);
+        let icon_dst = resources_dir.join("AppIcon.icns");
         if icon_src.is_file() && icon_src.extension().and_then(|e| e.to_str()) == Some("icns") {
-            let icon_dst = resources_dir.join("AppIcon.icns");
             fs::copy(icon_src, &icon_dst).map_err(|err| {
                 format!(
                     "Failed to copy icon {} -> {}: {err}",
@@ -102,6 +124,11 @@ pub fn install_macos_launcher_in_dir(
                 )
             })?;
             has_icon = true;
+        } else {
+            #[cfg(target_os = "macos")]
+            if icon_src.is_dir() && icon_src.extension().and_then(|e| e.to_str()) == Some("app") {
+                has_icon = crate::icons::export_app_bundle_icns(icon_src, &icon_dst);
+            }
         }
     }
 
@@ -284,9 +311,12 @@ mod tests {
 
         let tui = mk_profile(&store, "OpenCode", AppType::Tui, None);
         let tui_script = render_macos_launcher_script(&tui, Path::new("/usr/local/bin/sandbox-it"));
-        assert!(tui_script.contains("osascript"));
-        assert!(tui_script.contains("Terminal"));
-        assert!(tui_script.contains("--run 'opencode'"));
+        assert!(tui_script.contains("/usr/bin/open -a"));
+        assert!(tui_script.contains("run.command"));
+        assert!(!tui_script.contains("osascript"));
+        let cmd_script =
+            render_macos_terminal_command_script(&tui, Path::new("/usr/local/bin/sandbox-it"));
+        assert!(cmd_script.contains("'/usr/local/bin/sandbox-it' --run 'opencode'"));
     }
 
     #[test]

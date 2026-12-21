@@ -1,7 +1,7 @@
 use serde::Serialize;
 
 use super::schema::{
-    entry_path, AppCategory, AppType, CapabilitiesConfig, FilesystemConfig, FilesystemPathEntry,
+    AppCategory, AppType, CapabilitiesConfig, FilesystemConfig, FilesystemPathEntry,
     InferenceServerEntry, NetworkConfig, ProtectionLevel, SandboxRuntimeConfig,
 };
 
@@ -446,6 +446,7 @@ pub fn build_preset_sandbox(
                 filesystem: base_filesystem(&[folder], true),
                 credentials: None,
                 seccomp: None,
+                ..Default::default()
             })
         }
         (AppCategory::AiAgent, "local-offline") => {
@@ -459,6 +460,7 @@ pub fn build_preset_sandbox(
                 filesystem: base_filesystem(&[folder], true),
                 credentials: None,
                 seccomp: None,
+                ..Default::default()
             })
         }
         (AppCategory::AiAgent, "full-dev") => {
@@ -483,6 +485,7 @@ pub fn build_preset_sandbox(
                 filesystem: base_filesystem(&[folder], true),
                 credentials: None,
                 seccomp: None,
+                ..Default::default()
             })
         }
 
@@ -501,6 +504,12 @@ pub fn build_preset_sandbox(
                 filesystem: base_filesystem(&[folder], true),
                 credentials: None,
                 seccomp: None,
+                allow_browser_process: if cfg!(target_os = "macos") {
+                    Some(true)
+                } else {
+                    None
+                },
+                ..Default::default()
             })
         }
         (AppCategory::WebBrowser, "meetings-ready") => {
@@ -520,6 +529,12 @@ pub fn build_preset_sandbox(
                 filesystem: base_filesystem(&[folder], true),
                 credentials: None,
                 seccomp: None,
+                allow_browser_process: if cfg!(target_os = "macos") {
+                    Some(true)
+                } else {
+                    None
+                },
+                ..Default::default()
             })
         }
         (AppCategory::WebBrowser, "offline-browsing") => {
@@ -537,6 +552,12 @@ pub fn build_preset_sandbox(
                 filesystem: base_filesystem(&[folder], true),
                 credentials: None,
                 seccomp: None,
+                allow_browser_process: if cfg!(target_os = "macos") {
+                    Some(true)
+                } else {
+                    None
+                },
+                ..Default::default()
             })
         }
         (AppCategory::WebBrowser, "mic-only-browsing") => {
@@ -555,6 +576,12 @@ pub fn build_preset_sandbox(
                 filesystem: base_filesystem(&[folder], true),
                 credentials: None,
                 seccomp: None,
+                allow_browser_process: if cfg!(target_os = "macos") {
+                    Some(true)
+                } else {
+                    None
+                },
+                ..Default::default()
             })
         }
 
@@ -573,6 +600,7 @@ pub fn build_preset_sandbox(
                 filesystem: base_filesystem(&[folder], true),
                 credentials: None,
                 seccomp: None,
+                ..Default::default()
             })
         }
         (AppCategory::AudioProduction, "connected-studio") => {
@@ -590,6 +618,7 @@ pub fn build_preset_sandbox(
                 filesystem: base_filesystem(&[folder], true),
                 credentials: None,
                 seccomp: None,
+                ..Default::default()
             })
         }
 
@@ -612,6 +641,7 @@ pub fn build_preset_sandbox(
                 filesystem: fs,
                 credentials: None,
                 seccomp: None,
+                ..Default::default()
             })
         }
         (AppCategory::VideoCreative, "streaming-cloud") => {
@@ -633,6 +663,7 @@ pub fn build_preset_sandbox(
                 filesystem: fs,
                 credentials: None,
                 seccomp: None,
+                ..Default::default()
             })
         }
 
@@ -651,6 +682,7 @@ pub fn build_preset_sandbox(
                 filesystem: base_filesystem(&[folder], true),
                 credentials: None,
                 seccomp: None,
+                ..Default::default()
             })
         }
         (AppCategory::ProductivityChat, "connected-app") => {
@@ -668,6 +700,7 @@ pub fn build_preset_sandbox(
                 filesystem: base_filesystem(&[folder, "~/Downloads"], true),
                 credentials: None,
                 seccomp: None,
+                ..Default::default()
             })
         }
         (AppCategory::ProductivityChat, "calls-ready") => {
@@ -687,6 +720,7 @@ pub fn build_preset_sandbox(
                 filesystem: base_filesystem(&[folder, "~/Downloads"], true),
                 credentials: None,
                 seccomp: None,
+                ..Default::default()
             })
         }
 
@@ -701,6 +735,7 @@ pub fn build_preset_sandbox(
             filesystem: base_filesystem(&[], false),
             credentials: None,
             seccomp: None,
+            ..Default::default()
         }),
         (AppCategory::SystemUtility, "local-utility") => {
             let folder = resolved_folder(working_dir, "~/Documents");
@@ -716,6 +751,7 @@ pub fn build_preset_sandbox(
                 filesystem: base_filesystem(&[folder], true),
                 credentials: None,
                 seccomp: None,
+                ..Default::default()
             })
         }
 
@@ -731,6 +767,7 @@ pub fn build_preset_sandbox(
             filesystem: base_filesystem(&[], false),
             credentials: None,
             seccomp: None,
+            ..Default::default()
         }),
         (AppCategory::DesktopUtility, "connected-app") => {
             let folder = resolved_folder(working_dir, "~/Documents");
@@ -746,6 +783,7 @@ pub fn build_preset_sandbox(
                 filesystem: base_filesystem(&[folder], true),
                 credentials: None,
                 seccomp: None,
+                ..Default::default()
             })
         }
 
@@ -758,6 +796,7 @@ pub fn build_preset_sandbox(
             filesystem: base_filesystem(&[], false),
             credentials: None,
             seccomp: None,
+            ..Default::default()
         }),
         (AppCategory::CliTool, "offline-readwrite") => {
             let folder = resolved_folder(working_dir, "~/Projects");
@@ -770,6 +809,7 @@ pub fn build_preset_sandbox(
                 filesystem: base_filesystem(&[folder], true),
                 credentials: None,
                 seccomp: None,
+                ..Default::default()
             })
         }
         (AppCategory::CliTool, "connected-tool") => {
@@ -783,6 +823,7 @@ pub fn build_preset_sandbox(
                 filesystem: base_filesystem(&[folder], true),
                 credentials: None,
                 seccomp: None,
+                ..Default::default()
             })
         }
 
@@ -794,6 +835,7 @@ pub fn build_preset_sandbox(
                 filesystem: base_filesystem(&[folder], true),
                 credentials: None,
                 seccomp: None,
+                ..Default::default()
             })
         }
         (AppCategory::BackgroundService, "api-connected") => {
@@ -804,6 +846,7 @@ pub fn build_preset_sandbox(
                 filesystem: base_filesystem(&[folder], true),
                 credentials: None,
                 seccomp: None,
+                ..Default::default()
             })
         }
 
@@ -815,6 +858,7 @@ pub fn build_preset_sandbox(
 
 #[cfg(test)]
 mod tests {
+    use super::super::schema::entry_path;
     use super::*;
     use std::fs;
     use std::path::PathBuf;

@@ -148,7 +148,10 @@ impl CustomPresetStore {
         let mut candidate = base.clone();
         let mut suffix = 2;
         while self.path(&candidate).exists() {
-            candidate = format!("{base}-{suffix}");
+            let tail = format!("-{suffix}");
+            let max_base = 64usize.saturating_sub(tail.len());
+            let trimmed = base[..base.len().min(max_base)].trim_end_matches('-');
+            candidate = format!("{trimmed}{tail}");
             suffix += 1;
         }
         candidate

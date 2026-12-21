@@ -130,16 +130,22 @@ pub fn apply_autostart(enabled: bool) -> Result<(), String> {
         .join("LaunchAgents")
         .join("com.sandbox-it.app.plist");
     if enabled {
-        // AppImage runs from a transient mount; APPIMAGE points at the real file.
-        let exe = std::env::var_os("APPIMAGE")
-            .map(PathBuf::from)
-            .or_else(|| std::env::current_exe().ok())
-            .ok_or_else(|| "Could not determine the executable path".to_string())?;
+        let exe = std::env::current_exe()
+            .map_err(|_| "Could not determine the executable path".to_string())?;
         std::fs::create_dir_all(file.parent().unwrap()).map_err(|e| e.to_string())?;
         // shortcut: takes effect at next login; upgrade to `launchctl bootstrap` for immediate effect
         std::fs::write(&file, render_launch_agent_plist(&exe.to_string_lossy()))
             .map_err(|e| e.to_string())
     } else {
+        if file.exists() {
+            let uid = unsafe { libc::getuid() };
+            let _ = std::process::Command::new("launchctl")
+                .args(["bootout", &format!("gui/{uid}")])
+                .arg(&file)
+                .stdout(std::process::Stdio::null())
+                .stderr(std::process::Stdio::null())
+                .status();
+        }
         match std::fs::remove_file(&file) {
             Ok(_) => Ok(()),
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),

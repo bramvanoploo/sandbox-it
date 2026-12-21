@@ -12,7 +12,7 @@
 | --- | --- |
 | `pnpm dev` / `pnpm tauri dev` | Vite dev server / full Tauri app with hot reload |
 | `pnpm build` | Frontend production build (`dist/`) |
-| `pnpm build:sidecar` | Compile `srt-sidecar` + copy `apply-seccomp` into `src-tauri/binaries/` |
+| `pnpm build:sidecar` | Compile `srt-sidecar` (embedding `../sandbox-runtime/package.json` version); on Linux copies `apply-seccomp`, on macOS builds an ad-hoc signed universal binary |
 | `pnpm catalog:build` / `pnpm catalog:validate` | Compile `catalog/apps/*.toml` → `catalog.db` / validate only |
 | `pnpm check` | `svelte-check` type checking |
 | `pnpm test` | Vitest (frontend, `src/lib/*.test.ts`) |
@@ -33,3 +33,5 @@ pnpm catalog:validate && pnpm check && pnpm test && pnpm test:catalog \
 - Generated catalog TOMLs are committed source (see `.gitignore`); only intermediates (`catalog/cache/`, `candidates.json`, quarantine/classification logs) are ignored.
 - The sidecar binary and vendored seccomp helper are gitignored; rebuild them with `pnpm build:sidecar` after changing the runtime checkout.
 - Profile/settings shapes live in `src-tauri/src/profiles/` (Rust, source of truth for validation) and `src/lib/types/` (TypeScript mirrors).
+- CI runs in `.github/workflows/test.yml` across Ubuntu and `macos-15-intel`.
+- For local MCP debugging, enable the optional `mcp-bridge` Cargo feature (`--features mcp-bridge`).

@@ -27,6 +27,7 @@ export type SandboxFieldKey =
   | 'net.allowAllUnixSockets'
   | 'net.allowUnixSockets'
   | 'net.allowUnauthenticatedHttpProxy'
+  | 'net.allowMachLookup'
   | 'fs.disabled'
   | 'fs.denyRead'
   | 'fs.allowRead'
@@ -36,7 +37,11 @@ export type SandboxFieldKey =
   | 'fs.allowDevices'
   | 'cred.files'
   | 'cred.envVars'
-  | 'cred.allowPlaintextInject';
+  | 'cred.allowPlaintextInject'
+  | 'mac.allowBrowserProcess'
+  | 'mac.allowAppleEvents'
+  | 'mac.allowProcessSignals'
+  | 'mac.enableWeakerNetworkIsolation';
 
 const CAP_KEYS = [
   'display',
@@ -107,6 +112,9 @@ export function diffSandbox(
   if ((net.allowUnauthenticatedHttpProxy ?? false) !== (baseNet.allowUnauthenticatedHttpProxy ?? false)) {
     changed.add('net.allowUnauthenticatedHttpProxy');
   }
+  if (!sameList([...(net.allowMachLookup ?? [])].sort(), [...(baseNet.allowMachLookup ?? [])].sort())) {
+    changed.add('net.allowMachLookup');
+  }
 
   const fs = current.filesystem;
   const baseFs = baseline.filesystem;
@@ -130,6 +138,19 @@ export function diffSandbox(
   if (credJson(cred, 'envVars') !== credJson(baseCred, 'envVars')) changed.add('cred.envVars');
   if ((cred?.allowPlaintextInject ?? false) !== (baseCred?.allowPlaintextInject ?? false)) {
     changed.add('cred.allowPlaintextInject');
+  }
+
+  if ((current.allowBrowserProcess ?? false) !== (baseline.allowBrowserProcess ?? false)) {
+    changed.add('mac.allowBrowserProcess');
+  }
+  if ((current.allowAppleEvents ?? false) !== (baseline.allowAppleEvents ?? false)) {
+    changed.add('mac.allowAppleEvents');
+  }
+  if ((current.allowProcessSignals ?? false) !== (baseline.allowProcessSignals ?? false)) {
+    changed.add('mac.allowProcessSignals');
+  }
+  if ((current.enableWeakerNetworkIsolation ?? false) !== (baseline.enableWeakerNetworkIsolation ?? false)) {
+    changed.add('mac.enableWeakerNetworkIsolation');
   }
 
   return changed;
@@ -195,6 +216,9 @@ export function resetField(
       case 'net.allowUnauthenticatedHttpProxy':
         net.allowUnauthenticatedHttpProxy = base.allowUnauthenticatedHttpProxy;
         break;
+      case 'net.allowMachLookup':
+        net.allowMachLookup = base.allowMachLookup ? [...base.allowMachLookup] : undefined;
+        break;
     }
     return;
   }
@@ -244,6 +268,18 @@ export function resetField(
       target.allowPlaintextInject = base?.allowPlaintextInject;
       break;
     }
+    case 'mac.allowBrowserProcess':
+      sandbox.allowBrowserProcess = baseline.allowBrowserProcess;
+      break;
+    case 'mac.allowAppleEvents':
+      sandbox.allowAppleEvents = baseline.allowAppleEvents;
+      break;
+    case 'mac.allowProcessSignals':
+      sandbox.allowProcessSignals = baseline.allowProcessSignals;
+      break;
+    case 'mac.enableWeakerNetworkIsolation':
+      sandbox.enableWeakerNetworkIsolation = baseline.enableWeakerNetworkIsolation;
+      break;
   }
 }
 

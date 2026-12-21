@@ -129,10 +129,12 @@
       return;
     }
     const id = profile.id;
+    let cancelled = false;
     const load = () => {
       void escapeApi
         .detect(id)
         .then((hits) => {
+          if (cancelled) return;
           escapeHits = hits;
           if (hits.length === 0) {
             // Contained (or the backend went away) — the warning is spent.
@@ -141,20 +143,23 @@
           }
         })
         .catch(() => {
-          escapeHits = [];
+          if (!cancelled) escapeHits = [];
         });
       void escapeApi
         .processes(id)
         .then((processes) => {
-          sandboxProcesses = processes;
+          if (!cancelled) sandboxProcesses = processes;
         })
         .catch(() => {
-          sandboxProcesses = [];
+          if (!cancelled) sandboxProcesses = [];
         });
     };
     load();
     const timer = setInterval(load, 10_000);
-    return () => clearInterval(timer);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+    };
   });
 
   const networkSummary = $derived.by(() => {
@@ -238,7 +243,10 @@
       await customPresetsApi.save(input);
       onCustomPresetsChanged();
       // In-place save: the preset now equals the profile's sandbox → nothing customized.
-      if (basedOn) onUpdated({ ...profile, customized: false });
+      if (basedOn) {
+        const savedProfile = await profilesApi.saveProfile({ ...profile, customized: false });
+        onUpdated(savedProfile);
+      }
       saveName = '';
     } catch (err) {
       saveError = err instanceof Error ? err.message : String(err);
@@ -325,9 +333,9 @@
               restrict them.
             </p>
             <ul class="space-y-0.5 font-mono opacity-90">
-              {#each escapeHits as hit (hit.pid)}
+              {#each escapeHits as hit (`${hit.pid}:${hit.port}`)}
                 <li class="truncate" title={hit.command}>
-                  {hit.command} · port {hit.port} · pid {hit.pid}{hit.serviceManaged ? ' · systemd service' : ''}
+                  {hit.command} · port {hit.port} · pid {hit.pid}{hit.serviceManaged ? (isLinux ? ' · systemd service' : ' · launchd service') : ''}
                 </li>
               {/each}
             </ul>

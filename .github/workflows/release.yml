@@ -4,10 +4,12 @@ on:
   push:
     tags:
       - 'v*'
-  pull_request:
 
 permissions:
-  contents: write
+  contents: read
+
+env:
+  RUNTIME_VERSION: '0.9.6'
 
 jobs:
   test:
@@ -19,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: bramvanoploo/sandbox-runtime
-          ref: v0.9.5
+          ref: v${{ env.RUNTIME_VERSION }}
           path: runtime
       - uses: actions/setup-node@v4
         with:
@@ -38,8 +40,8 @@ jobs:
         working-directory: runtime
       - name: Add vendored seccomp binaries from npm package
         run: |
-          npm pack @bramvanoploo/sandbox-runtime@0.9.5 --pack-destination "$RUNNER_TEMP" >/dev/null
-          tar -xzf "$RUNNER_TEMP"/bramvanoploo-sandbox-runtime-0.9.5.tgz -C "$RUNNER_TEMP" package/vendor/seccomp
+          npm pack @bramvanoploo/sandbox-runtime@${RUNTIME_VERSION} --pack-destination "$RUNNER_TEMP" >/dev/null
+          tar -xzf "$RUNNER_TEMP"/bramvanoploo-sandbox-runtime-${RUNTIME_VERSION}.tgz -C "$RUNNER_TEMP" package/vendor/seccomp
           cp -r "$RUNNER_TEMP"/package/vendor/seccomp/. runtime/vendor/seccomp/
       - name: Build sidecar
         run: SANDBOX_RUNTIME_DIR="$GITHUB_WORKSPACE/runtime" ./scripts/build-sidecar.sh
@@ -57,6 +59,8 @@ jobs:
   release:
     needs: test
     if: startsWith(github.ref, 'refs/tags/')
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       # gh release create --generate-notes needs git history to build notes.
@@ -71,6 +75,8 @@ jobs:
 
   build:
     needs: [test, release]
+    permissions:
+      contents: write
     runs-on: ${{ matrix.runner }}
     env:
       SANDBOX_RUNTIME_DIR: ${{ github.workspace }}/runtime
@@ -90,7 +96,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: bramvanoploo/sandbox-runtime
-          ref: v0.9.5
+          ref: v${{ env.RUNTIME_VERSION }}
           path: runtime
       - uses: actions/setup-node@v4
         with:
@@ -113,8 +119,8 @@ jobs:
         working-directory: runtime
       - name: Add vendored seccomp binaries from npm package
         run: |
-          npm pack @bramvanoploo/sandbox-runtime@0.9.5 --pack-destination "$RUNNER_TEMP" >/dev/null
-          tar -xzf "$RUNNER_TEMP"/bramvanoploo-sandbox-runtime-0.9.5.tgz -C "$RUNNER_TEMP" package/vendor/seccomp
+          npm pack @bramvanoploo/sandbox-runtime@${RUNTIME_VERSION} --pack-destination "$RUNNER_TEMP" >/dev/null
+          tar -xzf "$RUNNER_TEMP"/bramvanoploo-sandbox-runtime-${RUNTIME_VERSION}.tgz -C "$RUNNER_TEMP" package/vendor/seccomp
           cp -r "$RUNNER_TEMP"/package/vendor/seccomp/. runtime/vendor/seccomp/
       - name: Build sidecar
         run: SANDBOX_RUNTIME_DIR="$GITHUB_WORKSPACE/runtime" ./scripts/build-sidecar.sh

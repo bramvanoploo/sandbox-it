@@ -7,13 +7,12 @@
 //! Linux reads the session process's own `/proc/net/tcp[6]` table — it stays
 //! on the host netns — and attributes each connection by which process holds
 //! the socket. Only descendants' sockets count, so coexisting host instances
-//! are invisible by construction. macOS has no netns and no `/proc`; detection
-//! and containment there are designed but not implemented — see
-//! `docs/macos-only-work.md`.
+//! are invisible by construction. macOS uses `lsof -nP -F pn`, `ps`,
+//! `KERN_PROCARGS2`, and `launchctl` (`bootout`/`bootstrap` for `KeepAlive`
+//! LaunchAgents, `SIGTERM` for plain processes).
 
 use std::collections::{HashMap, HashSet};
 use std::fs;
-use std::os::unix::fs::PermissionsExt;
 use std::path::PathBuf;
 use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
@@ -29,8 +28,8 @@ pub struct EscapeHit {
     pub port: u16,
     pub pid: u32,
     pub command: String,
-    /// True when systemd supervises the peer — stopping it needs a unit stop,
-    /// not a bare kill, or it comes straight back.
+    /// True when systemd (Linux) or launchd KeepAlive (macOS) supervises the peer —
+    /// stopping it needs a service stop, not a bare kill, or it comes straight back.
     pub service_managed: bool,
 }
 
@@ -224,6 +223,7 @@ fn command_line(proc_root: &str, pid: u32) -> String {
     trimmed.replace('\0', " ")
 }
 
+#[cfg(not(target_os = "macos"))]
 pub(crate) fn comm_of(proc_root: &str, pid: u32) -> String {
     fs::read_to_string(format!("{proc_root}/{pid}/comm"))
         .map(|s| s.trim().to_string())
@@ -309,10 +309,332 @@ pub fn detect(session_pid: u32, exclude_ports: &[u16], proc_root: &str) -> Vec<E
 }
 
 /// Sorted so the UI does not reshuffle between polls.
+#[cfg(target_os = "linux")]
 pub fn detect_sorted(session_pid: u32, exclude_ports: &[u16]) -> Vec<EscapeHit> {
     let mut hits = detect(session_pid, exclude_ports, "/proc");
     hits.sort_by_key(|h| (h.port, h.pid));
     hits
+}
+
+#[cfg(any(target_os = "macos", test))]
+fn split_host_port(addr: &str) -> Option<(&str, u16)> {
+    let (host, port_str) = addr.rsplit_once(':')?;
+    let port = port_str.parse::<u16>().ok()?;
+    Some((host, port))
+}
+
+#[cfg(any(target_os = "macos", test))]
+fn is_loopback_host_str(host: &str) -> bool {
+    matches!(host, "127.0.0.1" | "[::1]" | "::1")
+}
+
+#[cfg(any(target_os = "macos", test))]
+fn lsof_pid_names(output: &str) -> Vec<(u32, &str)> {
+    let mut out = Vec::new();
+    let mut current_pid: Option<u32> = None;
+    for line in output.lines() {
+        if let Some(pid_str) = line.strip_prefix('p') {
+            current_pid = pid_str.parse::<u32>().ok();
+        } else if let Some(name) = line.strip_prefix('n') {
+            if let Some(pid) = current_pid {
+                out.push((pid, name));
+            }
+        }
+    }
+    out
+}
+
+/// Parse `lsof -nP -F pn -iTCP -sTCP:LISTEN` into a map of listening port → owning PID.
+/// Includes loopback addresses (`127.0.0.1`, `[::1]`, `::1`) and wildcard (`*`) listeners,
+/// since wildcard listeners accept loopback connections.
+#[cfg(any(target_os = "macos", test))]
+pub(crate) fn parse_lsof_listeners(output: &str) -> HashMap<u16, u32> {
+    let mut out = HashMap::new();
+    for (pid, name) in lsof_pid_names(output) {
+        let Some((host, port)) = split_host_port(name) else {
+            continue;
+        };
+        if is_loopback_host_str(host) || host == "*" {
+            out.entry(port).or_insert(pid);
+        }
+    }
+    out
+}
+
+/// Parse `lsof -nP -F pn -iTCP -sTCP:ESTABLISHED` into the set of remote loopback ports
+/// connected to by PIDs in `inside`, excluding `exclude_ports`.
+#[cfg(any(target_os = "macos", test))]
+pub(crate) fn parse_lsof_established_loopback(
+    output: &str,
+    inside: &HashSet<u32>,
+    exclude_ports: &[u16],
+) -> HashSet<u16> {
+    let mut peers = HashSet::new();
+    for (pid, name) in lsof_pid_names(output) {
+        if !inside.contains(&pid) {
+            continue;
+        }
+        let Some((_local, remote)) = name.split_once("->") else {
+            continue;
+        };
+        let Some((host, port)) = split_host_port(remote) else {
+            continue;
+        };
+        if is_loopback_host_str(host) && !exclude_ports.contains(&port) {
+            peers.insert(port);
+        }
+    }
+    peers
+}
+
+/// Parse `launchctl list` (`PID\tStatus\tLabel`) to find the label owning `target_pid`.
+#[cfg(any(target_os = "macos", test))]
+pub(crate) fn parse_launchctl_list(output: &str, target_pid: u32) -> Option<String> {
+    let pid_text = target_pid.to_string();
+    for line in output.lines().skip(1) {
+        let mut fields = line.split_whitespace();
+        let Some(pid) = fields.next() else { continue };
+        let Some(_status) = fields.next() else { continue };
+        let Some(label) = fields.next() else { continue };
+        if pid == pid_text {
+            return Some(label.to_string());
+        }
+    }
+    None
+}
+
+/// Parse one `ps -axo pid=,ppid=,comm=` line keeping spaces in `comm` (macOS emits
+/// full executable paths such as `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`).
+#[cfg(any(target_os = "macos", test))]
+pub(crate) fn parse_ps_pid_ppid_comm(line: &str) -> Option<(u32, u32, String)> {
+    let trimmed = line.trim_start();
+    let (pid_str, rest) = trimmed.split_once(char::is_whitespace)?;
+    let pid = pid_str.parse::<u32>().ok()?;
+    let rest = rest.trim_start();
+    let (ppid_str, comm_raw) = rest.split_once(char::is_whitespace)?;
+    let ppid = ppid_str.parse::<u32>().ok()?;
+    let comm = comm_raw.trim();
+    if comm.is_empty() {
+        return None;
+    }
+    Some((pid, ppid, comm.to_string()))
+}
+
+/// One `ps` pass serving escape detection, owned-pids scan, and conflict scan on macOS.
+#[cfg(target_os = "macos")]
+pub(crate) fn ps_process_table() -> Vec<(u32, u32, String)> {
+    let Ok(out) = Command::new("ps").args(["-axo", "pid=,ppid=,comm="]).output() else {
+        return Vec::new();
+    };
+    String::from_utf8_lossy(&out.stdout)
+        .lines()
+        .filter_map(parse_ps_pid_ppid_comm)
+        .collect()
+}
+
+#[cfg(target_os = "macos")]
+fn parentage_macos() -> HashMap<u32, u32> {
+    ps_process_table()
+        .into_iter()
+        .map(|(pid, ppid, _)| (pid, ppid))
+        .collect()
+}
+
+/// Read exact NUL-delimited `argv[0..argc]` on macOS via `KERN_PROCARGS2`,
+/// preserving spaces in `.app` bundle paths and arguments.
+#[cfg(target_os = "macos")]
+fn cmdline_args_macos(pid: u32) -> Vec<String> {
+    let mut mib = [libc::CTL_KERN, libc::KERN_PROCARGS2, pid as libc::c_int];
+    let mut size: libc::size_t = 0;
+    if unsafe {
+        libc::sysctl(
+            mib.as_mut_ptr(),
+            mib.len() as u32,
+            std::ptr::null_mut(),
+            &mut size,
+            std::ptr::null_mut(),
+            0,
+        )
+    } != 0
+        || size < std::mem::size_of::<i32>()
+    {
+        return Vec::new();
+    }
+    let mut buf = vec![0u8; size];
+    if unsafe {
+        libc::sysctl(
+            mib.as_mut_ptr(),
+            mib.len() as u32,
+            buf.as_mut_ptr().cast(),
+            &mut size,
+            std::ptr::null_mut(),
+            0,
+        )
+    } != 0
+        || size < std::mem::size_of::<i32>()
+    {
+        return Vec::new();
+    }
+    buf.truncate(size);
+    let argc = i32::from_ne_bytes(buf[..4].try_into().unwrap_or([0; 4]));
+    if argc <= 0 {
+        return Vec::new();
+    }
+    // Layout: [argc: i32][exec_path\0][\0...][argv[0]\0][argv[1]\0]...
+    let mut pos = 4;
+    // Skip exec_path.
+    while pos < buf.len() && buf[pos] != 0 {
+        pos += 1;
+    }
+    // Skip padding NULs before argv[0].
+    while pos < buf.len() && buf[pos] == 0 {
+        pos += 1;
+    }
+    let count = (argc as usize).min(4096);
+    let mut args = Vec::with_capacity(count.min(256));
+    for _ in 0..count {
+        if pos >= buf.len() {
+            break;
+        }
+        let start = pos;
+        while pos < buf.len() && buf[pos] != 0 {
+            pos += 1;
+        }
+        args.push(String::from_utf8_lossy(&buf[start..pos]).into_owned());
+        pos += 1;
+    }
+    args
+}
+
+#[cfg(target_os = "macos")]
+fn command_line_macos_opt(pid: u32) -> Option<String> {
+    let args = cmdline_args_macos(pid);
+    if !args.is_empty() {
+        return Some(args.join(" "));
+    }
+    let out = Command::new("ps")
+        .args(["-p", &pid.to_string(), "-o", "args="])
+        .output()
+        .ok()?;
+    let text = String::from_utf8_lossy(&out.stdout).trim().to_string();
+    if text.is_empty() { None } else { Some(text) }
+}
+
+#[cfg(target_os = "macos")]
+fn command_line_macos(pid: u32) -> String {
+    command_line_macos_opt(pid).unwrap_or_else(|| format!("pid {pid}"))
+}
+
+#[cfg(target_os = "macos")]
+fn cwd_macos(pid: u32) -> Option<PathBuf> {
+    let out = Command::new("lsof")
+        .args(["-a", "-p", &pid.to_string(), "-d", "cwd", "-Fn"])
+        .output()
+        .ok()?;
+    String::from_utf8_lossy(&out.stdout)
+        .lines()
+        .find_map(|line| line.strip_prefix('n'))
+        .map(PathBuf::from)
+}
+
+#[cfg(target_os = "macos")]
+fn launchd_agent_plist(pid: u32) -> Option<(String, PathBuf)> {
+    let list_out = Command::new("launchctl").arg("list").output().ok()?;
+    let label = parse_launchctl_list(&String::from_utf8_lossy(&list_out.stdout), pid)?;
+    if let Some(home) = dirs::home_dir() {
+        let candidate = home
+            .join("Library/LaunchAgents")
+            .join(format!("{label}.plist"));
+        if candidate.is_file() {
+            return Some((label, candidate));
+        }
+    }
+    let uid = unsafe { libc::getuid() };
+    let print_out = Command::new("launchctl")
+        .args(["print", &format!("gui/{uid}/{label}")])
+        .output()
+        .ok()?;
+    let text = String::from_utf8_lossy(&print_out.stdout);
+    for line in text.lines() {
+        if let Some(rest) = line.trim().strip_prefix("path = ") {
+            let path = PathBuf::from(rest.trim());
+            if path.is_file() {
+                return Some((label, path));
+            }
+        }
+    }
+    None
+}
+
+#[cfg(target_os = "macos")]
+fn is_keepalive_plist(path: &PathBuf) -> bool {
+    let Ok(val) = plist::Value::from_file(path) else {
+        return false;
+    };
+    let Some(dict) = val.as_dictionary() else {
+        return false;
+    };
+    match dict.get("KeepAlive") {
+        Some(plist::Value::Boolean(b)) => *b,
+        Some(plist::Value::Dictionary(d)) => !d.is_empty(),
+        _ => false,
+    }
+}
+
+#[cfg(target_os = "macos")]
+pub fn detect_sorted(session_pid: u32, exclude_ports: &[u16]) -> Vec<EscapeHit> {
+    let parents = parentage_macos();
+    let children = children_of(&parents);
+    let inside = descendants(session_pid, &children);
+
+    let Ok(est_out) = Command::new("lsof")
+        .args(["-nP", "-F", "pn", "-iTCP", "-sTCP:ESTABLISHED"])
+        .output()
+    else {
+        return Vec::new();
+    };
+    let peers = parse_lsof_established_loopback(
+        &String::from_utf8_lossy(&est_out.stdout),
+        &inside,
+        exclude_ports,
+    );
+    if peers.is_empty() {
+        return Vec::new();
+    }
+
+    let Ok(listen_out) = Command::new("lsof")
+        .args(["-nP", "-F", "pn", "-iTCP", "-sTCP:LISTEN"])
+        .output()
+    else {
+        return Vec::new();
+    };
+    let owned = parse_lsof_listeners(&String::from_utf8_lossy(&listen_out.stdout));
+
+    let mut hits: Vec<EscapeHit> = peers
+        .into_iter()
+        .filter_map(|port| {
+            let pid = *owned.get(&port)?;
+            if inside.contains(&pid) {
+                return None;
+            }
+            let service_managed = launchd_agent_plist(pid)
+                .map(|(_, plist)| is_keepalive_plist(&plist))
+                .unwrap_or(false);
+            Some(EscapeHit {
+                port,
+                pid,
+                command: command_line_macos(pid),
+                service_managed,
+            })
+        })
+        .collect();
+    hits.sort_by_key(|h| (h.port, h.pid));
+    hits
+}
+
+#[cfg(not(any(target_os = "linux", target_os = "macos")))]
+pub fn detect_sorted(_session_pid: u32, _exclude_ports: &[u16]) -> Vec<EscapeHit> {
+    Vec::new()
 }
 
 /// A process running inside the sandbox.
@@ -324,6 +646,7 @@ pub struct SandboxProcess {
 }
 
 /// Everything running inside the sandbox: the session and its descendants.
+#[cfg(target_os = "linux")]
 pub fn processes_inside(session_pid: u32) -> Vec<SandboxProcess> {
     let children = children_of(&parentage("/proc"));
     let mut out: Vec<SandboxProcess> = descendants(session_pid, &children)
@@ -339,6 +662,29 @@ pub fn processes_inside(session_pid: u32) -> Vec<SandboxProcess> {
         .collect();
     out.sort_by_key(|process| process.pid);
     out
+}
+
+#[cfg(target_os = "macos")]
+pub fn processes_inside(session_pid: u32) -> Vec<SandboxProcess> {
+    let children = children_of(&parentage_macos());
+    let mut out: Vec<SandboxProcess> = descendants(session_pid, &children)
+        .into_iter()
+        .filter(|pid| *pid != session_pid)
+        .map(|pid| SandboxProcess {
+            pid,
+            command: command_line_macos(pid),
+        })
+        .filter(|process| {
+            !process.command.contains("socat") && !process.command.starts_with("/usr/bin/sandbox-exec")
+        })
+        .collect();
+    out.sort_by_key(|process| process.pid);
+    out
+}
+
+#[cfg(not(any(target_os = "linux", target_os = "macos")))]
+pub fn processes_inside(_session_pid: u32) -> Vec<SandboxProcess> {
+    Vec::new()
 }
 
 fn shell_quote(arg: &str) -> String {
@@ -383,15 +729,33 @@ pub fn render_contain_script(
     }
     let mut frontend: Vec<String> = vec![shell_quote(frontend_command)];
     frontend.extend(frontend_args.iter().map(|a| shell_quote(a)));
-    if let Some(flag) =
-        crate::sessions::chromium_proxy_hint_arg(chromium_proxy_hint, !network_disabled, frontend_args)
+    let need_hint = crate::sessions::needs_chromium_proxy_hint(
+        chromium_proxy_hint,
+        !network_disabled,
+        frontend_args,
+    );
+    #[cfg(target_os = "macos")]
     {
-        frontend.push(shell_quote(&flag));
+        if need_hint {
+            script.push_str(&crate::sessions::macos_proxy_exec_lines(&frontend.join(" ")));
+            return script;
+        }
+    }
+    #[cfg(not(target_os = "macos"))]
+    if need_hint {
+        if let Some(flag) = crate::sessions::chromium_proxy_hint_arg(
+            chromium_proxy_hint,
+            !network_disabled,
+            frontend_args,
+        ) {
+            frontend.push(shell_quote(&flag));
+        }
     }
     script.push_str(&format!("exec {}\n", frontend.join(" ")));
     script
 }
 
+#[cfg(not(target_os = "macos"))]
 fn cmdline_args(proc_root: &str, pid: u32) -> Vec<String> {
     let Ok(raw) = fs::read_to_string(format!("{proc_root}/{pid}/cmdline")) else {
         return Vec::new();
@@ -418,12 +782,16 @@ pub fn systemd_unit(proc_root: &str, pid: u32) -> Option<String> {
 
 /// How a stopped external backend can be brought back.
 enum ExternalStop {
+    #[cfg(not(target_os = "macos"))]
     Unit(String),
+    #[cfg(target_os = "macos")]
+    LaunchAgent { uid: u32, plist: PathBuf },
     Process { args: Vec<String>, cwd: Option<PathBuf> },
 }
 
-/// Stop one external backend durably. systemd-supervised services need a unit
-/// stop — SIGTERM alone lets them restart straight back.
+/// Stop one external backend durably. Supervised services (systemd / launchd KeepAlive)
+/// need a service stop — SIGTERM alone lets them restart straight back.
+#[cfg(not(target_os = "macos"))]
 fn stop_external(hit: &EscapeHit) -> Result<ExternalStop, String> {
     if let Some(unit) = systemd_unit("/proc", hit.pid) {
         let status = Command::new("systemctl")
@@ -441,13 +809,63 @@ fn stop_external(hit: &EscapeHit) -> Result<ExternalStop, String> {
     if unsafe { libc::kill(hit.pid as i32, libc::SIGTERM) } != 0 {
         return Err(format!("could not signal pid {}", hit.pid));
     }
+    // macOS shares the host network stack; wait for the process to exit and
+    // release its listening port before launching the containment wrapper.
+    let deadline = Instant::now() + Duration::from_secs(3);
+    while Instant::now() < deadline {
+        if unsafe { libc::kill(hit.pid as i32, 0) } != 0 {
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(100));
+    }
+    Ok(ExternalStop::Process { args, cwd })
+}
+
+#[cfg(target_os = "macos")]
+fn stop_external(hit: &EscapeHit) -> Result<ExternalStop, String> {
+    if let Some((label, plist)) = launchd_agent_plist(hit.pid) {
+        if is_keepalive_plist(&plist) {
+            let uid = unsafe { libc::getuid() };
+            let status = Command::new("launchctl")
+                .args(["bootout", &format!("gui/{uid}")])
+                .arg(&plist)
+                .status()
+                .map_err(|e| format!("launchctl unavailable: {e}"))?;
+            if !status.success() {
+                return Err(format!("launchctl bootout gui/{uid} {label} failed"));
+            }
+            return Ok(ExternalStop::LaunchAgent { uid, plist });
+        }
+    }
+    let args = cmdline_args_macos(hit.pid);
+    let cwd = cwd_macos(hit.pid);
+    if unsafe { libc::kill(hit.pid as i32, libc::SIGTERM) } != 0 {
+        return Err(format!("could not signal pid {}", hit.pid));
+    }
+    // macOS shares the host network stack; wait for the process to exit and
+    // release its listening port before launching the containment wrapper.
+    let deadline = Instant::now() + Duration::from_secs(3);
+    while Instant::now() < deadline {
+        if unsafe { libc::kill(hit.pid as i32, 0) } != 0 {
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(100));
+    }
     Ok(ExternalStop::Process { args, cwd })
 }
 
 fn restore_external(stop: &ExternalStop) {
     match stop {
+        #[cfg(not(target_os = "macos"))]
         ExternalStop::Unit(unit) => {
             let _ = Command::new("systemctl").args(["--user", "start", unit]).status();
+        }
+        #[cfg(target_os = "macos")]
+        ExternalStop::LaunchAgent { uid, plist } => {
+            let _ = Command::new("launchctl")
+                .args(["bootstrap", &format!("gui/{uid}")])
+                .arg(plist)
+                .status();
         }
         ExternalStop::Process { args, cwd } if !args.is_empty() => {
             let mut cmd = Command::new(&args[0]);
@@ -484,6 +902,10 @@ fn fail_containment(
         restore_external(stop);
     }
     let manager = app.state::<SessionManager>();
+    let _ = manager.stop_session(app, &profile.id);
+    if let Ok(dir) = crate::paths::runtime_configs_dir() {
+        let _ = fs::remove_file(dir.join(format!("{}.contain.sh", profile.id)));
+    }
     manager.record_synthetic_activity(
         app,
         &profile.id,
@@ -509,13 +931,23 @@ fn verify_contained(
         let Some(pid) = session_pid(app.clone(), profile_id) else {
             return Err("session is not running".to_string());
         };
+        #[cfg(not(target_os = "macos"))]
         let children = children_of(&parentage("/proc"));
+        #[cfg(target_os = "macos")]
+        let children = children_of(&parentage_macos());
         let inside = descendants(pid, &children);
         let contained = backends.iter().all(|(args, _)| {
             args.first().is_some_and(|bin| {
-                inside
-                    .iter()
-                    .any(|p| cmdline_args("/proc", *p).first() == Some(bin))
+                inside.iter().any(|p| {
+                    #[cfg(not(target_os = "macos"))]
+                    {
+                        cmdline_args("/proc", *p).first() == Some(bin)
+                    }
+                    #[cfg(target_os = "macos")]
+                    {
+                        cmdline_args_macos(*p).first() == Some(bin)
+                    }
+                })
             })
         });
         if contained {
@@ -609,17 +1041,31 @@ pub async fn contain_backend(app: tauri::AppHandle, profile_id: String) -> Resul
 
         manager.stop_session(&app, &profile_id)?;
 
-        // Capture restart info before stopping: /proc/<pid> is gone once the
-        // stop lands, and the wrapper needs the command and cwd to relaunch it.
+        // Capture restart info before stopping: the process disappears once stopped,
+        // and the wrapper needs the command and cwd to relaunch it.
         let backends: Vec<BackendSpec> = hits
             .iter()
             .map(|hit| {
-                (
-                    cmdline_args("/proc", hit.pid),
-                    fs::read_link(format!("/proc/{}/cwd", hit.pid)).ok(),
-                )
+                #[cfg(not(target_os = "macos"))]
+                {
+                    (
+                        cmdline_args("/proc", hit.pid),
+                        fs::read_link(format!("/proc/{}/cwd", hit.pid)).ok(),
+                    )
+                }
+                #[cfg(target_os = "macos")]
+                {
+                    (cmdline_args_macos(hit.pid), cwd_macos(hit.pid))
+                }
             })
             .collect();
+        if backends.iter().any(|(args, _)| args.is_empty()) {
+            let _ = manager.launch_sandboxed(&app, profile.clone());
+            return Err(
+                "Could not capture the external backend's command line; left it running."
+                    .to_string(),
+            );
+        }
         let ports: Vec<u16> = hits.iter().map(|hit| hit.port).collect();
 
         let mut stopped: Vec<ExternalStop> = Vec::new();
@@ -665,14 +1111,32 @@ pub async fn contain_backend(app: tauri::AppHandle, profile_id: String) -> Resul
         );
 
         let script_path = crate::paths::runtime_configs_dir()?.join(format!("{profile_id}.contain.sh"));
-        fs::write(&script_path, script).map_err(|e| format!("write wrapper: {e}"))?;
-        // The wrapper embeds the backend's argv, which can carry tokens.
-        fs::set_permissions(&script_path, fs::Permissions::from_mode(0o700))
-            .map_err(|e| format!("chmod wrapper: {e}"))?;
+        // The wrapper embeds the backend's argv (which can carry tokens), so create it 0700 atomically.
+        let write_result = (|| -> std::io::Result<()> {
+            use std::io::Write;
+            use std::os::unix::fs::OpenOptionsExt;
+            let mut file = fs::OpenOptions::new()
+                .create(true)
+                .write(true)
+                .truncate(true)
+                .mode(0o700)
+                .open(&script_path)?;
+            file.write_all(script.as_bytes())
+        })();
+        if let Err(err) = write_result {
+            return fail_containment(&app, &profile, &stopped, format!("write wrapper: {err}"));
+        }
+
+        let mut launch_profile = profile.clone();
+        #[cfg(target_os = "macos")]
+        {
+            // Seatbelt blocks loopback binds and connects by default unless allowLocalBinding is set.
+            launch_profile.sandbox.network.allow_local_binding = Some(true);
+        }
 
         match manager.launch_sandboxed_with_target(
             &app,
-            profile.clone(),
+            launch_profile,
             Some((script_path.display().to_string(), Vec::new())),
         ) {
             Ok(_) => match verify_contained(&app, &profile_id, &backends) {
@@ -853,7 +1317,76 @@ mod tests {
         assert!(script.contains("'backend' 'it'\\''s'"), "{script}");
         assert!(script.contains("cd '/home/x' && exec"), "{script}");
         assert!(script.contains("/dev/tcp/127.0.0.1/49374"), "{script}");
+        #[cfg(not(target_os = "macos"))]
         assert!(script.contains("exec 'frontend' '--flag' '--proxy-server=http://127.0.0.1:3128'"), "{script}");
+        #[cfg(target_os = "macos")]
+        assert!(script.contains("HTTP_PROXY") && script.contains("--proxy-server=http://"), "{script}");
+    }
+
+    #[test]
+    fn parses_lsof_listeners_ipv4_ipv6_and_wildcard() {
+        let out = "p1680\nn*:64810\np11980\nn127.0.0.1:44438\np1234\nn[::1]:8080\np999\nn10.0.0.5:9000\n";
+        let map = parse_lsof_listeners(out);
+        assert_eq!(map.get(&64810), Some(&1680));
+        assert_eq!(map.get(&44438), Some(&11980));
+        assert_eq!(map.get(&8080), Some(&1234));
+        assert_eq!(map.get(&9000), None);
+    }
+
+    #[test]
+    fn parses_lsof_established_loopback_filters_inside_and_excludes() {
+        let out = "\
+p101
+n127.0.0.1:53936->127.0.0.1:49374
+n127.0.0.1:53937->127.0.0.1:3128
+n10.0.0.2:50000->104.18.10.66:443
+n[::1]:50001->[::1]:11434
+p999
+n127.0.0.1:55555->127.0.0.1:12345
+";
+        let inside = HashSet::from([101]);
+        let peers = parse_lsof_established_loopback(out, &inside, &[3128, 1080]);
+        assert!(peers.contains(&49374));
+        assert!(peers.contains(&11434));
+        assert!(!peers.contains(&3128));
+        assert!(!peers.contains(&443));
+        assert!(!peers.contains(&12345));
+    }
+
+    #[test]
+    fn parses_launchctl_list_for_pid() {
+        let out = "PID\tStatus\tLabel\n\nmalformed\n-\t0\tcom.apple.Safari\n1234\t0\tcom.example.backend\n";
+        assert_eq!(
+            parse_launchctl_list(out, 1234),
+            Some("com.example.backend".to_string())
+        );
+        assert_eq!(parse_launchctl_list(out, 9999), None);
+    }
+
+    #[test]
+    fn test_parse_ps_pid_ppid_comm_preserves_spaces_in_paths() {
+        assert_eq!(
+            parse_ps_pid_ppid_comm(
+                "  1234     1 /Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+            ),
+            Some((
+                1234,
+                1,
+                "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome".to_string()
+            ))
+        );
+        assert_eq!(
+            parse_ps_pid_ppid_comm("42 1 /usr/bin/sandbox-exec"),
+            Some((42, 1, "/usr/bin/sandbox-exec".to_string()))
+        );
+        assert_eq!(parse_ps_pid_ppid_comm("bad line"), None);
+    }
+
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn cmdline_args_macos_reads_own_process_argv() {
+        let args = cmdline_args_macos(std::process::id());
+        assert!(!args.is_empty(), "expected non-empty argv from KERN_PROCARGS2");
     }
 
     #[test]

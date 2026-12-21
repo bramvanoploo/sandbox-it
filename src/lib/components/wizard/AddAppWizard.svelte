@@ -90,6 +90,16 @@
     );
   });
 
+  const sandboxableApps = $derived(filteredApps.filter((app) => !app.macosLaunchBlocked));
+  const blockedApps = $derived(filteredApps.filter((app) => app.macosLaunchBlocked));
+
+  function rowClass(app: DiscoveredApp) {
+    if (app.macosLaunchBlocked) return 'cursor-not-allowed';
+    return selectedDesktopId === app.id
+      ? 'bg-primary/10 cursor-pointer'
+      : 'hover:bg-accent/50 cursor-pointer';
+  }
+
   const activeCategoryDef = $derived(
     selectedCategory ? categories.find((c) => c.id === selectedCategory) ?? null : null,
   );
@@ -139,14 +149,10 @@
 
   const step1Valid = $derived(appName.trim().length > 0 && command.trim().length > 0);
   const step2Valid = $derived(selectedCategory !== null);
-
-  function basename(path: string): string {
-    const clean = path.trim().replace(/\/+$/, '');
-    const parts = clean.split('/');
-    return parts[parts.length - 1] || clean;
-  }
+  let nameEdited = $state(false);
 
   async function selectInstalledApp(app: DiscoveredApp) {
+    if (app.macosLaunchBlocked) return;
     selectedDesktopId = app.id;
     appName = app.name;
     command = app.command;
@@ -219,7 +225,7 @@
     suggestedCategory = null;
     command = picked;
     if (!appName.trim()) {
-      appName = basename(picked);
+      appName = commandBasename(picked);
     }
     if (mode === 'desktop') {
       appType = 'gui';
@@ -352,12 +358,12 @@
     {#each stepItems as item (item.num)}
       <button
         type="button"
-        disabled={(item.num > 1 && !step1Valid) || (item.num > protectionStep && !step2Valid)}
+        disabled={(item.num > 1 && !step1Valid) || (item.num >= protectionStep && !step2Valid)}
         onclick={() => {
           if (
             item.num === 1 ||
-            (item.num >= 2 && item.num <= protectionStep && step1Valid) ||
-            (item.num > protectionStep && step1Valid && step2Valid)
+            (item.num >= 2 && item.num < protectionStep && step1Valid) ||
+            (item.num >= protectionStep && step1Valid && step2Valid)
           ) {
             step = item.num;
           }
@@ -460,16 +466,15 @@
                 any binary or AppImage.
               </p>
             {:else}
-              {#each filteredApps as app (app.desktopFile)}
+              {#snippet appRow(app: DiscoveredApp)}
                 <button
                   type="button"
                   onclick={() => selectInstalledApp(app)}
-                  class="w-full text-left px-3 py-2 flex items-center justify-between gap-3 transition-colors cursor-pointer {selectedDesktopId ===
-                  app.id
-                    ? 'bg-primary/10'
-                    : 'hover:bg-accent/50'}"
+                  aria-disabled={app.macosLaunchBlocked}
+                  title={app.macosLaunchNote}
+                  class="w-full text-left px-3 py-2 flex items-center justify-between gap-3 transition-colors {rowClass(app)}"
                 >
-                  <div class="flex items-center gap-2 min-w-0">
+                  <div class="flex items-center gap-2 min-w-0 {app.macosLaunchBlocked ? 'opacity-60' : ''}">
                     <AppIcon
                       icon={app.icon}
                       category={suggestCategoryForApp(app) ?? 'desktop-utility'}
@@ -482,11 +487,33 @@
                       </p>
                     </div>
                   </div>
-                  {#if selectedDesktopId === app.id}
-                    <Badge variant="default">Selected</Badge>
+                  <span class="flex items-center gap-1.5 shrink-0">
+                    {#if selectedDesktopId === app.id}
+                      <Badge variant="default">Selected</Badge>
+                    {/if}
+                    {#if app.macosLaunchBlocked}
+                      <Badge variant="outline" class="shrink-0 whitespace-nowrap">Can't sandbox</Badge>
+                    {:else if app.macosLaunchNote}
+                      <Badge variant="outline" class="shrink-0 whitespace-nowrap">Launch constraints</Badge>
+                    {/if}
+                  </span>
+                  {#if app.macosLaunchNote}
+                    <span class="sr-only">{app.macosLaunchNote}</span>
                   {/if}
                 </button>
+              {/snippet}
+              {#if blockedApps.length && sandboxableApps.length}
+                <p class="px-3 py-1 text-[11px] font-medium text-muted-foreground">Sandboxable</p>
+              {/if}
+              {#each sandboxableApps as app (app.desktopFile)}
+                {@render appRow(app)}
               {/each}
+              {#if blockedApps.length}
+                <p class="px-3 py-1 text-[11px] font-medium text-muted-foreground">Can't be sandboxed</p>
+                {#each blockedApps as app (app.desktopFile)}
+                  {@render appRow(app)}
+                {/each}
+              {/if}
             {/if}
           </div>
 
@@ -511,8 +538,8 @@
               bind:value={command}
               placeholder="Type a command (Tab autocompletes) or browse…"
               onchange={async (next) => {
-                if (!appName.trim() && next.trim() && !next.endsWith('/')) {
-                  appName = basename(next);
+                if (!nameEdited && next.trim() && !next.endsWith('/')) {
+                  appName = commandBasename(next);
                 }
                 await lookupExecutable(next);
               }}
@@ -526,6 +553,7 @@
               <Input
                 id="wizard-cli-name"
                 bind:value={appName}
+                oninput={() => (nameEdited = true)}
                 placeholder="e.g. OpenCode"
               />
             </div>
@@ -805,6 +833,13 @@
         entries={inferenceEntries}
         onChange={(next) => (inferenceEntries = next)}
       />
+      {#if submitError}
+        <div
+          class="rounded-md border border-destructive/30 bg-destructive/10 p-2.5 text-xs text-destructive"
+        >
+          {submitError}
+        </div>
+      {/if}
       <div class="flex items-center justify-between">
         <Button variant="outline" size="sm" onclick={() => (step = protectionStep)}>
           <ArrowLeft class="size-3.5" />

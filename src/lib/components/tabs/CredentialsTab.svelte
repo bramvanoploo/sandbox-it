@@ -24,11 +24,12 @@
 
   interface Props {
     profile: AppProfile;
+    isMacOS?: boolean;
     baseline: SandboxRuntimeConfig;
     onUpdated: (profile: AppProfile) => void;
   }
 
-  let { profile, baseline, onUpdated }: Props = $props();
+  let { profile, isMacOS = false, baseline, onUpdated }: Props = $props();
 
   let saving = $state(false);
   let saveError = $state<string | null>(null);
@@ -124,6 +125,12 @@
         Hide secrets from the sandboxed app. "Deny" blocks reads entirely; "Mask" substitutes fake
         sentinels so the app only sees placeholders.
       </p>
+      {#if isMacOS}
+        <p class="mt-1 text-[11px] text-amber-700 dark:text-amber-300">
+          On macOS, Seatbelt cannot bind-mount sentinel files — credential files set to "Mask"
+          degrade to "Deny". Environment variable masking works normally.
+        </p>
+      {/if}
     </div>
 
     <div class="space-y-2">

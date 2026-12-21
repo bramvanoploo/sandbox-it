@@ -18,11 +18,12 @@ pub struct ScanHit {
 }
 
 fn connect(host: &str, port: u16) -> Option<TcpStream> {
-    // Bare IPv6 hosts need brackets, else "host:port" mis-parses.
-    let target = if host.contains(':') {
-        format!("[{host}]:{port}")
+    // Strip any existing brackets before formatting so `[::1]` isn't double-bracketed.
+    let bare = host.trim().trim_start_matches('[').trim_end_matches(']');
+    let target = if bare.contains(':') {
+        format!("[{bare}]:{port}")
     } else {
-        format!("{host}:{port}")
+        format!("{bare}:{port}")
     };
     let addrs = target.to_socket_addrs().ok()?;
     for addr in addrs {
@@ -34,10 +35,16 @@ fn connect(host: &str, port: u16) -> Option<TcpStream> {
 }
 
 fn http_get(host: &str, port: u16, path: &str) -> Option<(u16, String)> {
-    let mut stream = connect(host, port)?;
+    let bare = host.trim().trim_start_matches('[').trim_end_matches(']');
+    let host_header = if bare.contains(':') {
+        format!("[{bare}]:{port}")
+    } else {
+        format!("{bare}:{port}")
+    };
+    let mut stream = connect(bare, port)?;
     stream.set_read_timeout(Some(Duration::from_secs(2))).ok()?;
     let request = format!(
-        "GET {path} HTTP/1.1\r\nHost: {host}:{port}\r\nAccept: application/json\r\nConnection: close\r\n\r\n"
+        "GET {path} HTTP/1.1\r\nHost: {host_header}\r\nAccept: application/json\r\nConnection: close\r\n\r\n"
     );
     stream.write_all(request.as_bytes()).ok()?;
     // Cap the response so a hostile drip can't hold the worker forever.
@@ -100,10 +107,9 @@ const SERVER_BINARIES: &[(&str, &[&str])] = &[
 ];
 
 fn command_exists(name: &str) -> bool {
-    let Some(path) = std::env::var_os("PATH") else {
-        return false;
-    };
-    std::env::split_paths(&path).any(|dir| dir.join(name).exists())
+    crate::paths::effective_path_dirs()
+        .into_iter()
+        .any(|dir| dir.join(name).exists())
 }
 
 pub fn installed(server_id: &str) -> bool {

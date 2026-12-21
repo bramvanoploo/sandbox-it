@@ -93,7 +93,10 @@ pub fn icon_data_url(name: &str, dirs: &[PathBuf]) -> Option<String> {
         return None;
     }
     for path in candidates_for(name, dirs) {
-        if std::fs::metadata(&path).ok()?.len() > MAX_ICON_BYTES {
+        let Ok(meta) = std::fs::metadata(&path) else {
+            continue;
+        };
+        if meta.len() > MAX_ICON_BYTES {
             continue;
         }
         let Ok(bytes) = std::fs::read(&path) else {
@@ -144,7 +147,9 @@ fn extract_largest_png(bytes: &[u8]) -> Option<Vec<u8>> {
         let Some(idx) = bytes[i + 8..].windows(4).position(|w| w == b"IEND") else {
             continue;
         };
-        let tile = &bytes[i..i + 8 + idx + 4];
+        // Include the mandatory 4-byte CRC following the IEND chunk type.
+        let end = (i + 8 + idx + 8).min(bytes.len());
+        let tile = &bytes[i..end];
         if tile.len() > MAX_ICON_BYTES as usize {
             continue;
         }
@@ -168,6 +173,160 @@ fn icns_file_in(dir: &Path, name: &str) -> Option<PathBuf> {
         .find(|p| p.extension().and_then(|e| e.to_str()) == Some("icns"))
 }
 
+#[cfg(target_os = "macos")]
+fn run_to_temp_png(prefix: &str, build_cmd: impl FnOnce(&Path) -> std::process::Command) -> Option<Vec<u8>> {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static COUNTER: AtomicU64 = AtomicU64::new(0);
+    let seq = COUNTER.fetch_add(1, Ordering::Relaxed);
+    let tmp_png = std::env::temp_dir().join(format!("{prefix}-{}-{seq}.png", std::process::id()));
+    let status = build_cmd(&tmp_png)
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .status()
+        .ok()?;
+    let bytes = if status.success() {
+        std::fs::read(&tmp_png).ok()
+    } else {
+        None
+    };
+    let _ = std::fs::remove_file(&tmp_png);
+    bytes.filter(|b| !b.is_empty() && b.len() <= MAX_ICON_BYTES as usize)
+}
+
+#[cfg(target_os = "macos")]
+fn sips_icns_to_png(path: &Path) -> Option<Vec<u8>> {
+    run_to_temp_png("sandbox-it-icon", |tmp_png| {
+        let mut cmd = std::process::Command::new("/usr/bin/sips");
+        cmd.args(["-s", "format", "png", "-z", "128", "128"])
+            .arg(path)
+            .arg("--out")
+            .arg(tmp_png);
+        cmd
+    })
+}
+
+#[cfg(target_os = "macos")]
+fn render_app_bundle_png_to(app_path: &Path, out_png: &Path, max_px: u32) -> bool {
+    if !app_path.is_dir() || app_path.extension().and_then(|e| e.to_str()) != Some("app") {
+        return false;
+    }
+    let jxa = r#"
+ObjC.import('AppKit');
+function run(argv) {
+  var appPath = argv[0];
+  var outPath = argv[1];
+  var icon = $.NSWorkspace.sharedWorkspace.iconForFile(appPath);
+  icon.size = $.NSMakeSize(128, 128);
+  var tiff = icon.TIFFRepresentation;
+  if (!tiff) return false;
+  var rep = $.NSBitmapImageRep.imageRepWithData(tiff);
+  if (!rep) return false;
+  var png = rep.representationUsingTypeProperties($.NSBitmapImageFileTypePNG, $());
+  if (!png) return false;
+  return png.writeToFileAtomically(outPath, true);
+}
+"#;
+    let rendered = std::process::Command::new("/usr/bin/osascript")
+        .args(["-l", "JavaScript", "-e", jxa])
+        .arg(app_path)
+        .arg(out_png)
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .status()
+        .is_ok_and(|s| s.success());
+    if !rendered {
+        return false;
+    }
+    let size = max_px.to_string();
+    std::process::Command::new("/usr/bin/sips")
+        .args(["-Z", &size])
+        .arg(out_png)
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .status()
+        .is_ok_and(|s| s.success())
+        && out_png.is_file()
+}
+
+#[cfg(target_os = "macos")]
+fn render_app_bundle_png(app_path: &Path) -> Option<Vec<u8>> {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static COUNTER: AtomicU64 = AtomicU64::new(0);
+    let seq = COUNTER.fetch_add(1, Ordering::Relaxed);
+    let tmp_png = std::env::temp_dir().join(format!(
+        "sandbox-it-appicon-{}-{seq}.png",
+        std::process::id()
+    ));
+    let bytes = if render_app_bundle_png_to(app_path, &tmp_png, 128) {
+        std::fs::read(&tmp_png).ok()
+    } else {
+        None
+    };
+    let _ = std::fs::remove_file(&tmp_png);
+    bytes.filter(|b| !b.is_empty() && b.len() <= MAX_ICON_BYTES as usize)
+}
+
+/// Export a macOS `.app` bundle's icon (including `Assets.car`-only system apps)
+/// as an `.icns` file for wrapper launcher bundles.
+#[cfg(target_os = "macos")]
+pub(crate) fn export_app_bundle_icns(app_path: &Path, dst_icns: &Path) -> bool {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static COUNTER: AtomicU64 = AtomicU64::new(0);
+    let seq = COUNTER.fetch_add(1, Ordering::Relaxed);
+    let tmp_dir = std::env::temp_dir().join(format!(
+        "sandbox-it-icns-src-{}-{seq}",
+        std::process::id()
+    ));
+    let iconset_dir = tmp_dir.join("AppIcon.iconset");
+    let src_png = tmp_dir.join("source.png");
+    let ok = (|| {
+        std::fs::create_dir_all(&iconset_dir).ok()?;
+        if !render_app_bundle_png_to(app_path, &src_png, 256) {
+            return None;
+        }
+        for (size, filename) in [
+            ("128", "icon_128x128.png"),
+            ("256", "icon_128x128@2x.png"),
+        ] {
+            let status = std::process::Command::new("/usr/bin/sips")
+                .args(["-z", size, size])
+                .arg(&src_png)
+                .arg("--out")
+                .arg(iconset_dir.join(filename))
+                .stdout(std::process::Stdio::null())
+                .stderr(std::process::Stdio::null())
+                .status()
+                .ok()?;
+            if !status.success() {
+                return None;
+            }
+        }
+        let status = std::process::Command::new("/usr/bin/iconutil")
+            .args(["-c", "icns"])
+            .arg(&iconset_dir)
+            .arg("-o")
+            .arg(dst_icns)
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .status()
+            .ok()?;
+        (status.success() && dst_icns.is_file()).then_some(())
+    })()
+    .is_some();
+    let _ = std::fs::remove_dir_all(&tmp_dir);
+    ok
+}
+
+#[allow(dead_code)]
+fn extract_icns_png(path: &Path, bytes: &[u8]) -> Option<Vec<u8>> {
+    let png = extract_largest_png(bytes);
+    #[cfg(target_os = "macos")]
+    let png = png.or_else(|| sips_icns_to_png(path));
+    #[cfg(not(target_os = "macos"))]
+    let _ = path;
+    png
+}
+
 #[allow(dead_code)]
 fn icns_path_data_url(path: &Path) -> Option<String> {
     if path.extension().and_then(|e| e.to_str()) != Some("icns") {
@@ -177,7 +336,7 @@ fn icns_path_data_url(path: &Path) -> Option<String> {
         return None;
     }
     let bytes = std::fs::read(path).ok()?;
-    let png = extract_largest_png(&bytes)?;
+    let png = extract_icns_png(path, &bytes)?;
     Some(format!("data:image/png;base64,{}", base64_encode(&png)))
 }
 
@@ -190,13 +349,18 @@ fn icns_data_url(name: &str, dirs: &[PathBuf]) -> Option<String> {
         let Some(path) = icns_file_in(dir, name) else {
             continue;
         };
-        if std::fs::metadata(&path).ok()?.len() > MAX_ICON_BYTES {
+        let Ok(meta) = std::fs::metadata(&path) else {
+            continue;
+        };
+        if meta.len() > MAX_ICON_BYTES {
             continue;
         }
         let Ok(bytes) = std::fs::read(&path) else {
             continue;
         };
-        let png = extract_largest_png(&bytes)?;
+        let Some(png) = extract_icns_png(&path, &bytes) else {
+            continue;
+        };
         return Some(format!("data:image/png;base64,{}", base64_encode(&png)));
     }
     None
@@ -221,9 +385,14 @@ fn platform_icon_data_url(name: &str) -> Option<String> {
 
 #[cfg(target_os = "macos")]
 fn platform_icon_data_url(name: &str) -> Option<String> {
-    // macOS discovery stores icons as absolute .icns paths, not theme names.
+    // macOS discovery stores icons as absolute .icns (or .app bundle) paths, not theme names.
     if name.contains('/') {
-        return icns_path_data_url(Path::new(name));
+        let path = Path::new(name);
+        if path.extension().and_then(|e| e.to_str()) == Some("app") {
+            let png = render_app_bundle_png(path)?;
+            return Some(format!("data:image/png;base64,{}", base64_encode(&png)));
+        }
+        return icns_path_data_url(path);
     }
     icns_data_url(name, &macos_icns_dirs(name))
 }
@@ -358,7 +527,8 @@ mod tests {
     fn extract_largest_png_prefers_bigger_tile() {
         let data = [synthetic_icns(8), synthetic_icns(64), synthetic_icns(16)].concat();
         let got = extract_largest_png(&data).expect("png tile");
-        assert_eq!(got.len(), 8 + 64 + 4);
+        assert_eq!(got.len(), 8 + 64 + 8);
+        assert!(got.ends_with(b"IEND\xaeB`\x82"));
     }
 
     #[test]

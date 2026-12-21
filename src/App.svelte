@@ -159,14 +159,21 @@
 
   $effect(() => {
     const profile = selectedProfile;
-    if (!profile) return;
-    const id = profile.id;
+    if (!profile) {
+      builtinBaseline = null;
+      return;
+    }
+    let cancelled = false;
+    builtinBaseline = null;
     profilesApi
       .presetBaseline(profile.category, profile.presetId, profile.appType, profile.target.workingDir)
       .then((cfg) => {
-        if (selectedId === id) builtinBaseline = cfg;
+        if (!cancelled) builtinBaseline = cfg;
       })
       .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
   });
 
   const selectedSession = $derived(
@@ -304,15 +311,16 @@
 
   async function handleLaunchSelected() {
     if (!selectedProfile || launching) return;
+    const targetId = selectedProfile.id;
     launching = true;
     sessionError = null;
     try {
-      const conflicts = await sessionsApi.checkLaunchConflicts(selectedProfile.id);
+      const conflicts = await sessionsApi.checkLaunchConflicts(targetId);
       if (conflicts.length > 0) {
-        launchConflicts = conflicts;
+        if (selectedId === targetId) launchConflicts = conflicts;
         return;
       }
-      await sessionsApi.launchApp(selectedProfile.id);
+      await sessionsApi.launchApp(targetId);
     } catch (err) {
       sessionError = err instanceof Error ? err.message : String(err);
     } finally {
@@ -322,12 +330,13 @@
 
   async function handleResolveLaunchConflicts() {
     if (!selectedProfile || !launchConflicts) return;
+    const targetId = selectedProfile.id;
     launching = true;
     sessionError = null;
     try {
-      await sessionsApi.stopLaunchConflicts(selectedProfile.id);
-      await sessionsApi.launchApp(selectedProfile.id);
-      launchConflicts = null;
+      await sessionsApi.stopLaunchConflicts(targetId);
+      await sessionsApi.launchApp(targetId);
+      if (selectedId === targetId) launchConflicts = null;
     } catch (err) {
       sessionError = err instanceof Error ? err.message : String(err);
     } finally {
@@ -337,10 +346,11 @@
 
   async function handleStopSelected() {
     if (!selectedProfile || launching) return;
+    const targetId = selectedProfile.id;
     launching = true;
     sessionError = null;
     try {
-      await sessionsApi.stopApp(selectedProfile.id);
+      await sessionsApi.stopApp(targetId);
     } catch (err) {
       sessionError = err instanceof Error ? err.message : String(err);
     } finally {
@@ -350,11 +360,12 @@
 
   async function handleReenableSandbox() {
     if (!selectedProfile || launching) return;
+    const targetId = selectedProfile.id;
     launching = true;
     sessionError = null;
     try {
-      await sessionsApi.stopApp(selectedProfile.id);
-      await sessionsApi.launchApp(selectedProfile.id);
+      await sessionsApi.stopApp(targetId);
+      await sessionsApi.launchApp(targetId);
     } catch (err) {
       sessionError = err instanceof Error ? err.message : String(err);
     } finally {
@@ -363,8 +374,16 @@
   }
 
   async function handleRespondToAsk(requestId: string, decision: AskDecision) {
-    await sessionsApi.respondToAsk(requestId, decision);
-    pendingAsks = pendingAsks.filter((a) => a.requestId !== requestId);
+    try {
+      await sessionsApi.respondToAsk(requestId, decision);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (!/not found|expired|settled/i.test(msg)) {
+        sessionError = msg;
+      }
+    } finally {
+      pendingAsks = pendingAsks.filter((a) => a.requestId !== requestId);
+    }
   }
 
   async function toggleExpertMode(enabled: boolean) {
@@ -766,7 +785,8 @@
 
       <div class="flex-1 overflow-auto p-5">
         <div class="max-w-3xl mx-auto">
-          {#if activeTab === 'overview'}
+          {#key selectedProfile.id}
+            {#if activeTab === 'overview'}
             <OverviewTab
               profile={selectedProfile}
               category={selectedCategoryDef}
@@ -783,6 +803,7 @@
             <FilesTab
               profile={selectedProfile}
               expertMode={selectedProfile.expertMode ?? false}
+              {isMacOS}
               baseline={sandboxBaseline ?? selectedProfile.sandbox}
               onUpdated={handleProfileUpdated}
             />
@@ -790,6 +811,7 @@
             <NetworkTab
               profile={selectedProfile}
               expertMode={selectedProfile.expertMode ?? false}
+              {isMacOS}
               baseline={sandboxBaseline ?? selectedProfile.sandbox}
               onUpdated={handleProfileUpdated}
             />
@@ -797,12 +819,14 @@
             <HardwareTab
               profile={selectedProfile}
               expertMode={selectedProfile.expertMode ?? false}
+              {isMacOS}
               baseline={sandboxBaseline ?? selectedProfile.sandbox}
               onUpdated={handleProfileUpdated}
             />
           {:else if activeTab === 'credentials'}
             <CredentialsTab
               profile={selectedProfile}
+              {isMacOS}
               baseline={sandboxBaseline ?? selectedProfile.sandbox}
               onUpdated={handleProfileUpdated}
             />
@@ -832,6 +856,7 @@
               onDeleted={handleProfileDeleted}
             />
           {/if}
+          {/key}
         </div>
       </div>
     {/if}

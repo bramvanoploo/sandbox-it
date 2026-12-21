@@ -26,15 +26,19 @@ class SettingsStore {
     } catch (err) {
       // Revert only this key: a concurrent call may have persisted a different one.
       this.appSettings = { ...this.appSettings, [key]: previous[key] };
+      if (key === 'scale') this.apply();
       console.warn('Failed to save app settings', err);
     }
   }
 
   setScale(next: number, persist = true): void {
     const clamped = clampScale(next);
-    this.appSettings = { ...this.appSettings, scale: clamped };
+    if (persist) {
+      void this.setAppSetting('scale', clamped);
+    } else {
+      this.appSettings = { ...this.appSettings, scale: clamped };
+    }
     this.apply();
-    if (persist) void this.setAppSetting('scale', clamped);
   }
 
   private apply() {

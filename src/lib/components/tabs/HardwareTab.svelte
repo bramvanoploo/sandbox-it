@@ -13,11 +13,12 @@
   interface Props {
     profile: AppProfile;
     expertMode: boolean;
+    isMacOS?: boolean;
     baseline: SandboxRuntimeConfig;
     onUpdated: (profile: AppProfile) => void;
   }
 
-  let { profile, expertMode, baseline, onUpdated }: Props = $props();
+  let { profile, expertMode, isMacOS = false, baseline, onUpdated }: Props = $props();
 
   let saving = $state(false);
   let saveError = $state<string | null>(null);
@@ -25,52 +26,115 @@
 
   const changed = $derived(diffSandbox(profile.sandbox, baseline, profile.inferenceServers));
 
-  const capabilitiesMeta: Array<{
-    key: keyof CapabilitiesConfig;
+  const capabilitiesMeta = $derived(
+    (
+      [
+        {
+          key: 'display',
+          label: 'Display & Windows',
+          subtitle: isMacOS
+            ? 'Show graphical windows on macOS.'
+            : 'Show graphical windows on Wayland or X11.',
+        },
+        {
+          key: 'gpu',
+          label: 'GPU Acceleration',
+          subtitle: isMacOS
+            ? 'Allow hardware graphics rendering (Metal).'
+            : 'Allow hardware graphics rendering (/dev/dri).',
+        },
+        {
+          key: 'audioPlayback',
+          label: 'Audio Output (Speakers)',
+          subtitle: 'Play sound through your speakers or headphones.',
+        },
+        {
+          key: 'audioCapture',
+          label: 'Microphone (Audio Input)',
+          subtitle: 'Record audio from microphones and audio interfaces.',
+        },
+        {
+          key: 'videoCapture',
+          label: 'Camera (Video Input)',
+          subtitle: isMacOS
+            ? 'Access connected cameras (macOS TCC prompt applies).'
+            : 'Access connected webcams (/dev/video*).',
+        },
+        ...(isMacOS
+          ? []
+          : [
+              {
+                key: 'desktopPortals' as const,
+                label: 'Desktop Portals & File Pickers',
+                subtitle: 'Let the app open native file dialogs and links via D-Bus.',
+              },
+            ]),
+        {
+          key: 'clipboard',
+          label: 'Clipboard',
+          subtitle: 'Copy and paste between this app and the desktop.',
+        },
+        {
+          key: 'pty',
+          label: 'Terminal (PTY)',
+          subtitle: 'Allow interactive terminal prompts and text-UI rendering.',
+        },
+      ] satisfies Array<{
+        key: keyof CapabilitiesConfig;
+        label: string;
+        subtitle: string;
+      }>
+    ),
+  );
+
+  type MacFlagKey =
+    | 'allowBrowserProcess'
+    | 'allowAppleEvents'
+    | 'allowProcessSignals'
+    | 'enableWeakerNetworkIsolation';
+
+  const macOptionsMeta: Array<{
+    key: MacFlagKey;
     label: string;
     subtitle: string;
+    expert?: boolean;
   }> = [
     {
-      key: 'display',
-      label: 'Display & Windows',
-      subtitle: 'Show graphical windows on Wayland or X11.',
+      key: 'allowBrowserProcess',
+      label: 'Browser / Electron process support',
+      subtitle:
+        'Grants Chromium/Electron/Firefox Mach, IOKit, and shared-memory rules under Seatbelt.',
     },
     {
-      key: 'gpu',
-      label: 'GPU Acceleration',
-      subtitle: 'Allow hardware graphics rendering (/dev/dri or Metal).',
+      key: 'allowAppleEvents',
+      label: 'Apple Events & open links',
+      subtitle: 'Allow Apple Events and open / lsopen (e.g. opening links in your browser).',
     },
     {
-      key: 'audioPlayback',
-      label: 'Audio Output (Speakers)',
-      subtitle: 'Play sound through your speakers or headphones.',
+      key: 'enableWeakerNetworkIsolation',
+      label: 'System TLS / configd lookup',
+      subtitle:
+        'Enables enableWeakerNetworkIsolation (trustd.agent / configd) for apps needing system cert verification.',
+      expert: true,
     },
     {
-      key: 'audioCapture',
-      label: 'Microphone (Audio Input)',
-      subtitle: 'Record audio from microphones and audio interfaces.',
-    },
-    {
-      key: 'videoCapture',
-      label: 'Camera (Video Input)',
-      subtitle: 'Access connected webcams (/dev/video*).',
-    },
-    {
-      key: 'desktopPortals',
-      label: 'Desktop Portals & File Pickers',
-      subtitle: 'Let the app open native file dialogs and links via D-Bus.',
-    },
-    {
-      key: 'clipboard',
-      label: 'Clipboard',
-      subtitle: 'Copy and paste between this app and the desktop.',
-    },
-    {
-      key: 'pty',
-      label: 'Terminal (PTY)',
-      subtitle: 'Allow interactive terminal prompts and text-UI rendering.',
+      key: 'allowProcessSignals',
+      label: 'Cross-sandbox process signals',
+      subtitle:
+        'Allow sending POSIX signals to processes outside this sandbox (allowProcessSignals).',
+      expert: true,
     },
   ];
+
+  async function toggleMacFlag(key: MacFlagKey, checked: boolean) {
+    const next = cloneProfile(profile);
+    if (checked) {
+      next.sandbox[key] = true;
+    } else {
+      delete next.sandbox[key];
+    }
+    await persist(next);
+  }
 
   async function persist(mutated: AppProfile) {
     saving = true;
@@ -181,7 +245,40 @@
     </div>
   </Card>
 
-  {#if expertMode}
+  {#if isMacOS}
+    <Card class="p-4 space-y-3">
+      <div>
+        <h3 class="text-sm font-semibold">macOS Seatbelt options</h3>
+        <p class="text-xs text-muted-foreground">
+          Extra macOS permissions needed by browsers and apps that talk to other apps.
+        </p>
+      </div>
+      <div class="divide-y divide-border rounded-md border border-border bg-muted/60">
+        {#each macOptionsMeta.filter((item) => !item.expert || expertMode) as item (item.key)}
+          {@const fieldKey = `mac.${item.key}` as SandboxFieldKey}
+          <div class="flex items-center justify-between gap-4 px-3 py-2.5">
+            <div class="min-w-0">
+              <p class="text-xs font-medium">{item.label}</p>
+              <p class="text-[11px] text-muted-foreground">{item.subtitle}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              {#if changed.has(fieldKey)}
+                <ModifiedField onReset={() => resetAction(fieldKey)} disabled={saving} />
+              {/if}
+              <Switch
+                aria-label={item.label}
+                checked={profile.sandbox[item.key] ?? false}
+                disabled={saving}
+                onchange={(nextVal) => toggleMacFlag(item.key, nextVal)}
+              />
+            </div>
+          </div>
+        {/each}
+      </div>
+    </Card>
+  {/if}
+
+  {#if expertMode && !isMacOS}
     <Card class="p-4 space-y-3">
       <div>
         <div class="flex items-center justify-between gap-2">

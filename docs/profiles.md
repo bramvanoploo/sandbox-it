@@ -50,7 +50,11 @@ Stored at `~/.config/sandbox-it/profiles/<id>.json`; the resolved runtime config
 }
 ```
 
-`network.allowedDomains` entries accept `domain`, `*.domain`, bare `host:port`, IPv4 and IPv6 (`::1`, `[::1]`) forms, plus `allowedPorts`/`deniedPorts`. "Open internet" is expressed as `network.disabled = true`, never a `*` wildcard. `credentials` (secret hiding via per-file/env-var `deny` or `mask` modes, plus plaintext injection) is editable in the Credentials tab.
+`network.allowedDomains` entries accept `domain`, `*.domain`, bare `host:port`, IPv4 and IPv6 (`::1`, `[::1]`) forms, plus `allowedPorts`/`deniedPorts`. "Open internet" is expressed as `network.disabled = true`, never a `*` wildcard. `credentials` (secret hiding via per-file/env-var `deny` or `mask` modes, plus plaintext injection) is editable in the Credentials tab; on macOS, file `mask` mode degrades to `deny` because Seatbelt cannot bind-mount masked files.
+
+On macOS, `sandbox.capabilities` additionally supports Seatbelt-specific options: `allowBrowserProcess` (enabled on `web-browser` presets), `allowAppleEvents`, `enableWeakerNetworkIsolation`, and `allowProcessSignals`. `sandbox.network.allowMachLookup` is exposed in expert mode on macOS.
+
+When resolving a runtime config on macOS, native GUI `.app` profiles automatically receive `allowWrite` entries for their `~/Library/{Application Support,Caches,Preferences}` directories; CLI/TUI profiles use isolated `XDG_*_HOME` directories instead.
 
 Inference servers (`inferenceServers`, UI-only, `ai-agent` category) are managed by the Inference Servers card in the wizard's Inference step and the Network tab. Each `{serverId, host, port}` entry writes its allow rules into `network.allowedDomains` — loopback hosts get `localhost:port`, `127.0.0.1:port`, and `[::1]:port`; those rules are the enforcement truth. An explicit selection replaces the `local-offline` preset's loopback entries.
 

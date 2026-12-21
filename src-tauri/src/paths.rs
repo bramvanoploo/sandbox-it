@@ -39,6 +39,60 @@ pub fn daemon_socket_path() -> Result<PathBuf, String> {
         .ok_or_else(|| "Could not determine runtime/cache directory for daemon socket".to_string())
 }
 
+/// Directories to search for CLI binaries. On macOS, GUI apps launched from Finder/Dock
+/// inherit a minimal `/usr/bin:/bin:/usr/sbin:/sbin` PATH, so append standard Homebrew,
+/// MacPorts, and user binary directories.
+pub fn effective_path_dirs() -> Vec<PathBuf> {
+    let mut dirs = Vec::new();
+    if let Some(raw) = std::env::var_os("PATH") {
+        for dir in std::env::split_paths(&raw) {
+            if !dir.as_os_str().is_empty() && !dirs.contains(&dir) {
+                dirs.push(dir);
+            }
+        }
+    }
+    #[cfg(target_os = "macos")]
+    {
+        for extra in ["/opt/homebrew/bin", "/usr/local/bin", "/opt/local/bin"] {
+            let path = PathBuf::from(extra);
+            if !dirs.contains(&path) {
+                dirs.push(path);
+            }
+        }
+        if let Some(home) = dirs::home_dir() {
+            for rel in [".local/bin", ".cargo/bin"] {
+                let path = home.join(rel);
+                if !dirs.contains(&path) {
+                    dirs.push(path);
+                }
+            }
+        }
+    }
+    dirs
+}
+
+/// Whether this platform and app type should isolate per-profile data via `XDG_*_HOME`.
+/// Linux always uses XDG; on macOS, only CLI/TUI apps do (native GUI `.app` bundles
+/// use `~/Library/...` and break if `HOME`/XDG are redirected).
+pub fn uses_xdg_app_data(app_type: crate::profiles::schema::AppType) -> bool {
+    use crate::profiles::schema::AppType;
+    cfg!(target_os = "linux")
+        || (cfg!(target_os = "macos") && matches!(app_type, AppType::Cli | AppType::Tui))
+}
+
+/// Apply the augmented `PATH` to spawned child processes on macOS so bare-name
+/// Homebrew/MacPorts/Cargo commands work even when Sandbox-It was launched from Finder/Dock.
+pub fn apply_effective_path_env(cmd: &mut std::process::Command) {
+    #[cfg(target_os = "macos")]
+    {
+        if let Ok(joined) = std::env::join_paths(effective_path_dirs()) {
+            cmd.env("PATH", joined);
+        }
+    }
+    #[cfg(not(target_os = "macos"))]
+    let _ = cmd;
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

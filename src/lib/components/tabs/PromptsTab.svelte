@@ -86,7 +86,7 @@
       (p) => p !== path,
     );
     next.sandbox.filesystem.allowWrite = next.sandbox.filesystem.allowWrite.filter(
-      (p) => p !== path,
+      (p) => entryPath(p) !== path,
     );
     await saveNext(next);
   }

@@ -1,6 +1,6 @@
 [package]
 name = "sandbox-it"
-version = "0.3.1"
+version = "0.3.2"
 description = "Cross-platform desktop GUI and launcher for @bramvanoploo/sandbox-runtime"
 authors = ["Bram van Oploo"]
 edition = "2021"
@@ -23,4 +23,7 @@ dirs = "6"
 toml = "0.8"
 plist = "1"
 rusqlite = { version = "0.44", features = ["bundled"] }
-tauri-plugin-mcp-bridge = "0.13.3"
+tauri-plugin-mcp-bridge = { version = "0.13.3", optional = true }
+
+[features]
+mcp-bridge = ["dep:tauri-plugin-mcp-bridge"]

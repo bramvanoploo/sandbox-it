@@ -12,7 +12,7 @@ The wizard adapts to what it knows:
 - **Catalog miss** (custom scripts, internal tools) → *Application* → *Category* → *Protection*, using a confidence heuristic for the category.
 - **ai-agent apps** → a trailing *Inference* step; vendor-locked agents (Cursor, Copilot, Gemini, Antigravity, Kiro) skip it entirely.
 
-Pick the target command (autocomplete searches installed apps and your `PATH`), a working directory, and a preset for the category — each preset shows its protection level (`strict` / `balanced` / `open`). Every preset can be fine-tuned afterwards on the app's permission tabs, and the result saved as a **custom preset** (scoped to the profile's category or global) for reuse.
+Pick the target command (autocomplete searches installed apps and your `PATH`), a working directory, and a preset for the category — each preset shows its protection level (`strict` / `balanced` / `open`). Every preset can be fine-tuned afterwards on the app's permission tabs, and the result saved as a **custom preset** (scoped to the profile's category or global) for reuse. On macOS, the installed-app list is split: sandboxable apps on top, and a disabled *Can't be sandboxed* group at the bottom for apps Apple won't launch under a sandbox (system apps); hover a row for the reason.
 
 ## Inference servers
 
@@ -22,9 +22,9 @@ ai-agent profiles end with an **Inference** step in the wizard (and the Inferenc
 
 - **Overview** — what the sandbox currently grants (folders, network, hardware), the protection-level presets with "Customize details…", and a **Custom presets** card to save the current configuration and apply, promote, demote, or delete saved ones.
 - **Files & folders** — allow/deny paths for reading and writing; every list accepts typed entries.
-- **Network** — allowed/denied domains and wildcards, `host:port`, IPv4/IPv6 rules, and port lists; open internet is an explicit opt-in, never a wildcard. ai-agent profiles also get the Inference Servers card here.
-- **Hardware & devices** — capabilities (display, GPU, audio, camera, clipboard, PTY).
-- **Credentials** — hide files and env vars (deny or mask); unknown credential keys the GUI doesn't model are preserved on save.
+- **Network** — allowed/denied domains and wildcards, `host:port`, IPv4/IPv6 rules, and port lists; open internet is an explicit opt-in, never a wildcard. ai-agent profiles also get the Inference Servers card here. On macOS, expert mode also exposes `allowMachLookup`.
+- **Hardware & devices** — capabilities (display, GPU, audio, camera, clipboard, PTY), plus macOS Seatbelt options (browser subprocesses, Apple Events, process signals, weaker network isolation).
+- **Credentials** — hide files and env vars (deny or mask); unknown credential keys the GUI doesn't model are preserved on save. On macOS, file masking degrades to deny.
 - **Prompts** — let the sandboxed app ask for permission at runtime instead of pre-approving everything: network and filesystem prompts, per-item mute, and "always allow" lists.
 - **Activity** — live log of blocked and allowed events; one-click **allow/deny** for blocked domains, which hot-swaps into the running session without restarting it.
 - **Launch** — working directory, extra command parameters/args, and native launcher install/remove.
@@ -34,7 +34,9 @@ Each profile carries an **expert mode** switch (default off) that reveals advanc
 ## Launching
 
 - **From the GUI** — the Launch button starts the app as a monitored session; live status (Protected / Unprotected · PID) shows in the header and sidebar.
-- **From your app menu** — install a native launcher (`.desktop` on Linux/WSL2, wrapper `.app` on macOS) to run the app sandboxed without opening Sandbox-It. The launcher calls the headless sidecar directly.
+- **From your app menu** — install a native launcher (`.desktop` on Linux/WSL2, wrapper `.app` on macOS) to run the app sandboxed without opening Sandbox-It. The launcher calls the headless sidecar directly. On macOS, TUI/CLI wrappers open in Terminal by default; set `SANDBOX_IT_TERMINAL` to use another terminal app.
+- **Single-instance launch** — if the app is already running outside the sandbox, Sandbox-It prompts you to stop the running copy and start the sandboxed session; the headless launcher enforces the same rule.
+- **Backend escape detection & containment** — on both Linux and macOS, when a sandboxed session talks to a host loopback service owned by a non-descendant process, a warning banner appears above the Overview cards with a one-click action to stop the external backend and relaunch the session with it contained inside the sandbox.
 - **Test/learn mode** — GUI-launched sessions stream events live so you can watch what the app *would* have done and tighten the profile.
 
 ## Tray & windows
@@ -43,4 +45,4 @@ The system tray lists active sessions and navigates to them. Settings control st
 
 ## Diagnostics
 
-**System & Diagnostics** runs the sidecar's `--check-env` and reports missing sandbox dependencies (`bwrap`, `socat`), restricted user namespaces (Ubuntu 24.04+ AppArmor), audio-socket caveats (PipeWire/PulseAudio share one socket: playback and capture cannot be separated), and WSL detection — with remediation hints.
+**System & Diagnostics** runs the sidecar's `--check-env` and reports environment details and remediation hints across both Linux (`bwrap`, `socat`, restricted user namespaces on Ubuntu 24.04+ AppArmor, shared PipeWire/PulseAudio socket caveats, WSL detection) and macOS (Seatbelt environment and capability warnings).

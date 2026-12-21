@@ -1,6 +1,7 @@
 pkgname=sandbox-it
-pkgver=0.2.1
+pkgver=0.3.2
 pkgrel=1
+_runtimever=0.9.6
 pkgdesc="Cross-platform desktop GUI and launcher for @bramvanoploo/sandbox-runtime"
 arch=(x86_64 aarch64)
 url="https://github.com/bramvanoploo/sandbox-it"
@@ -9,20 +10,20 @@ depends=(webkit2gtk-4.1 gtk3 libappindicator-gtk3 bubblewrap socat hicolor-icon-
 makedepends=(rust bun pnpm nodejs)
 source=(
   "$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
-  "sandbox-runtime-0.9.4.tar.gz::https://github.com/bramvanoploo/sandbox-runtime/archive/refs/tags/v0.9.4.tar.gz"
-  "bramvanoploo-sandbox-runtime-0.9.4.tgz::https://registry.npmjs.org/@bramvanoploo/sandbox-runtime/-/sandbox-runtime-0.9.4.tgz"
+  "sandbox-runtime-${_runtimever}.tar.gz::https://github.com/bramvanoploo/sandbox-runtime/archive/refs/tags/v${_runtimever}.tar.gz"
+  "bramvanoploo-sandbox-runtime-${_runtimever}.tgz::https://registry.npmjs.org/@bramvanoploo/sandbox-runtime/-/sandbox-runtime-${_runtimever}.tgz"
 )
 # shortcut: app tarball sum is SKIP until the first v$pkgver release exists; compute and fill before AUR submission
-sha256sums=('SKIP' '487c894cfd1d1054260b0e7621b11b032c18a51ceb1c7ff18394ef72fb9c93db' 'bac2fb04d614437c87492a3475fb240a60af732bb4bfdb9e4c0b24b25e7d7fcd')
+sha256sums=('SKIP' '194bb1ef88f5ddc4e87a463cb9055809943484f916e91e4e34a7a537095ff491' 'bcfa476167693601b8baf16b3cebe16c373224c77967d22025e8ddcef9c8c02f')
 
 build() {
   # makepkg's -flto=auto makes cc compile sqlite3.c into fat LTO objects that rust-lld cannot link (undefined sqlite3 symbols)
   export CFLAGS="${CFLAGS//-flto=auto/}"
-  export SANDBOX_RUNTIME_DIR="$srcdir/sandbox-runtime-0.9.4"
-  (cd "$srcdir/sandbox-runtime-0.9.4" && npm ci --no-audit --no-fund)
+  export SANDBOX_RUNTIME_DIR="$srcdir/sandbox-runtime-${_runtimever}"
+  (cd "$srcdir/sandbox-runtime-${_runtimever}" && npm ci --no-audit --no-fund)
   # vendored apply-seccomp binaries are gitignored in the runtime repo; they ship in the npm tarball
-  tar -xzf "$srcdir/bramvanoploo-sandbox-runtime-0.9.4.tgz" -C "$srcdir" package/vendor/seccomp
-  cp -r "$srcdir/package/vendor/seccomp/." "$srcdir/sandbox-runtime-0.9.4/vendor/seccomp/"
+  tar -xzf "$srcdir/bramvanoploo-sandbox-runtime-${_runtimever}.tgz" -C "$srcdir" package/vendor/seccomp
+  cp -r "$srcdir/package/vendor/seccomp/." "$srcdir/sandbox-runtime-${_runtimever}/vendor/seccomp/"
   cd "$srcdir/$pkgname-$pkgver"
   pnpm install --frozen-lockfile
   ./scripts/build-sidecar.sh
