@@ -17,7 +17,7 @@ const offlineBrowsing = {
 };
 
 const mineConfig = {
-  network: { allowedDomains: ['example.com:443'], deniedDomains: [] },
+  network: { allowedDomains: ['example.com:443', 'example.org:443'], deniedDomains: [] },
   filesystem: { denyRead: [], allowWrite: ['~/Downloads'], denyWrite: [] },
 };
 
@@ -66,6 +66,51 @@ const customProfile = {
     network: { allowedDomains: ['example.com:443', 'extra.com:443'], deniedDomains: [] },
     filesystem: { denyRead: [], allowWrite: ['~/Downloads'], denyWrite: [] },
   },
+};
+
+// Tuned to equal offline-browsing exactly → that preset auto-activates.
+const matchProfile = {
+  schemaVersion: 1,
+  id: 'e2e-match',
+  name: 'E2E Match',
+  appType: 'gui',
+  category: 'web-browser',
+  presetId: 'safe-browsing',
+  customized: true,
+  target: { command: '/bin/true', parameters: [], args: [], chromiumProxyHint: false },
+  launcher: { installed: true, path: '/bin/true' },
+  prompts,
+  sandbox: JSON.parse(JSON.stringify(offlineBrowsing)),
+};
+
+// Tuned to equal the custom preset "mine" exactly → it auto-activates.
+const customMatchProfile = {
+  schemaVersion: 1,
+  id: 'e2e-custom-match',
+  name: 'E2E Custom Match',
+  appType: 'gui',
+  category: 'web-browser',
+  presetId: 'safe-browsing',
+  customized: true,
+  target: { command: '/bin/true', parameters: [], args: [], chromiumProxyHint: false },
+  launcher: { installed: true, path: '/bin/true' },
+  prompts,
+  sandbox: JSON.parse(JSON.stringify(mineConfig)),
+};
+
+// Tuned back onto safe-browsing (its own preset) → customization clears.
+const revertProfile = {
+  schemaVersion: 1,
+  id: 'e2e-revert',
+  name: 'E2E Revert',
+  appType: 'gui',
+  category: 'web-browser',
+  presetId: 'safe-browsing',
+  customized: true,
+  target: { command: '/bin/true', parameters: [], args: [], chromiumProxyHint: false },
+  launcher: { installed: true, path: '/bin/true' },
+  prompts,
+  sandbox: JSON.parse(JSON.stringify(safeBrowsing)),
 };
 
 const customPresets = [
@@ -123,6 +168,9 @@ export const { test, expect } = createTauriTest({
   ipcContext: {
     E2E_BROWSER: browserProfile,
     E2E_CUSTOM: customProfile,
+    E2E_MATCH: matchProfile,
+    E2E_CUSTOM_MATCH: customMatchProfile,
+    E2E_REVERT: revertProfile,
     E2E_SESSION: session,
     E2E_ACTIVITY: activity,
     E2E_SAFE: safeBrowsing,
@@ -175,11 +223,16 @@ export const { test, expect } = createTauriTest({
         ],
       },
     ],
-    list_profiles: () => [E2E_BROWSER, E2E_CUSTOM],
+    list_profiles: () => [E2E_BROWSER, E2E_CUSTOM, E2E_MATCH, E2E_CUSTOM_MATCH, E2E_REVERT],
     list_sessions: () => [],
     list_activity: () => E2E_ACTIVITY,
     get_preset_baseline: (args) =>
       args?.presetId === 'offline-browsing' ? E2E_OFFLINE : E2E_SAFE,
+    apply_preset_to_profile: (args) =>
+      args?.id === 'e2e-match'
+        ? { ...E2E_MATCH, presetId: 'offline-browsing', customized: false }
+        : { ...E2E_REVERT, customized: false },
+    apply_custom_preset_to_profile: () => ({ ...E2E_CUSTOM_MATCH, customPresetId: 'mine', customized: false }),
     // Plugin-internal invoke fired by the webview; harmless, keep the trace clean.
     'plugin:webview|set_webview_zoom': () => null,
     list_pending_asks: () => [],

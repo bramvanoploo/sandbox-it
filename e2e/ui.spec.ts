@@ -12,7 +12,7 @@ test('overview marks the selected preset modified and lists its changes', async 
 
   // The custom-preset profile matches no built-in preset exactly → no pill,
   // and the save card diffs against the custom preset.
-  await tauriPage.getByRole('button', { name: /E2E Custom/ }).click();
+  await tauriPage.getByRole('button', { name: /E2E Custom(?! Match)/ }).click();
   await expect(tauriPage.getByText(/Modified ·/)).toHaveCount(0);
   await expect(tauriPage.getByText('the Mine preset')).toBeVisible();
   await expect(tauriPage.getByText('+ extra.com:443')).toBeVisible();
@@ -39,4 +39,44 @@ test('shell renders mocked profiles and launch flips to Stop', async ({ tauriPag
   await expect(tauriPage.getByRole('button', { name: 'Activity 3' })).toBeVisible();
   await expect(tauriPage.getByText('example.com')).toBeVisible();
   await expect(tauriPage.getByText('×2')).toBeVisible();
+});
+
+test('exact match activates the built-in preset and hides the save card', async ({ tauriPage, page }) => {
+  await tauriPage.getByRole('button', { name: /E2E Match/ }).click();
+  await expect(
+    tauriPage.getByRole('button', { name: /Offline Browsing/ }).getByText('Active'),
+  ).toBeVisible();
+  await expect(tauriPage.getByText(/Modified ·/)).toHaveCount(0);
+  await expect(tauriPage.getByText('Save as custom preset')).toHaveCount(0);
+  // Exactly one apply: the effect must not re-fire after the profile updates.
+  const calls = await getCapturedInvokes(page);
+  expect(calls.filter((c) => c.cmd === 'apply_preset_to_profile')).toHaveLength(1);
+});
+
+test('exact match activates the custom preset', async ({ tauriPage }) => {
+  await tauriPage.getByRole('button', { name: /E2E Custom Match/ }).click();
+  await expect(tauriPage.getByRole('button', { name: /Mine/ }).getByText('Active')).toBeVisible();
+  await expect(tauriPage.getByText('Save as custom preset')).toHaveCount(0);
+  await expect(tauriPage.getByText(/Modified ·/)).toHaveCount(0);
+});
+
+test('tweaking back onto the active preset clears customization', async ({ tauriPage }) => {
+  await tauriPage.getByRole('button', { name: /E2E Revert/ }).click();
+  await expect(
+    tauriPage.getByRole('button', { name: /Safe Browsing/ }).getByText('Active'),
+  ).toBeVisible();
+  await expect(tauriPage.getByText('Save as custom preset')).toHaveCount(0);
+});
+
+test('running app activates the match without restarting', async ({ tauriPage, page }) => {
+  await expect(tauriPage.getByText('Sandbox-It').first()).toBeVisible();
+  await emitMockEvent(page, 'sandbox-it://sessions-changed', [{ ...session, profileId: 'e2e-match' }]);
+  await tauriPage.getByRole('button', { name: /E2E Match/ }).click();
+  await expect(
+    tauriPage.getByRole('button', { name: /Offline Browsing/ }).getByText('Active'),
+  ).toBeVisible();
+  const calls = await getCapturedInvokes(page);
+  expect(calls.some((c) => c.cmd === 'apply_preset_to_profile')).toBe(true);
+  expect(calls.some((c) => c.cmd === 'restart_with_preset')).toBe(false);
+  expect(calls.some((c) => c.cmd === 'restart_with_custom_preset')).toBe(false);
 });
