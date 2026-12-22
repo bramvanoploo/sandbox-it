@@ -122,6 +122,38 @@
 </script>
 
 <div class="space-y-4">
+  {#snippet denyRow(entry: FilesystemPathEntry, field: 'denyWrite' | 'denyRead')}
+    {@const conflict = ownFileConflict(profile, field, entry)}
+    <div class="flex items-center justify-between gap-2 px-3 py-2">
+      <div class="min-w-0 flex items-center gap-1.5">
+        <span class="text-xs font-mono truncate min-w-0" title={conflict}>{entryPath(entry)}</span>
+        {#if conflict}
+          <span class="size-1.5 rounded-full bg-destructive shrink-0" title={conflict}></span>
+        {/if}
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        {#if expertMode}
+          <Switch
+            aria-label="Exact match"
+            title="Exact match: use the path as typed, no wildcards"
+            checked={typeof entry !== 'string'}
+            disabled={saving}
+            onchange={(on) => toggleLiteral(field, entry, on)}
+          />
+        {/if}
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label="Remove"
+          onclick={() => removeEntry(field, entry)}
+          disabled={saving}
+        >
+          <Trash2 class="size-3.5 text-muted-foreground" />
+        </Button>
+      </div>
+    </div>
+  {/snippet}
+
   {#if saveError}
     <div
       class="rounded-md border border-destructive/30 bg-destructive/10 p-2.5 text-xs text-destructive"
@@ -270,35 +302,7 @@
       {:else}
         <div class="divide-y divide-border rounded-md border border-border bg-muted/60">
           {#each currentList('denyWrite') as entry (entryPath(entry) + (typeof entry === 'string' ? '' : '!'))}
-            {@const conflict = ownFileConflict(profile, 'denyWrite', entry)}
-            <div class="flex items-center justify-between gap-2 px-3 py-2">
-              <div class="min-w-0 flex items-center gap-1.5">
-                <span class="text-xs font-mono truncate min-w-0" title={conflict}>{entryPath(entry)}</span>
-                {#if conflict}
-                  <span class="size-1.5 rounded-full bg-destructive shrink-0" title={conflict}></span>
-                {/if}
-              </div>
-              <div class="flex items-center gap-2 shrink-0">
-                {#if expertMode}
-                  <Switch
-                    aria-label="Exact match"
-                    title="Exact match: use the path as typed, no wildcards"
-                    checked={typeof entry !== 'string'}
-                    disabled={saving}
-                    onchange={(on) => toggleLiteral('denyWrite', entry, on)}
-                  />
-                {/if}
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label="Remove"
-                  onclick={() => removeEntry('denyWrite', entry)}
-                  disabled={saving}
-                >
-                  <Trash2 class="size-3.5 text-muted-foreground" />
-                </Button>
-              </div>
-            </div>
+            {@render denyRow(entry, 'denyWrite')}
           {/each}
         </div>
       {/if}
@@ -353,35 +357,7 @@
       {:else}
         <div class="divide-y divide-border rounded-md border border-border bg-muted/60">
           {#each currentList('denyRead') as entry (entryPath(entry) + (typeof entry === 'string' ? '' : '!'))}
-            {@const conflict = ownFileConflict(profile, 'denyRead', entry)}
-            <div class="flex items-center justify-between gap-2 px-3 py-2">
-              <div class="min-w-0 flex items-center gap-1.5">
-                <span class="text-xs font-mono truncate min-w-0" title={conflict}>{entryPath(entry)}</span>
-                {#if conflict}
-                  <span class="size-1.5 rounded-full bg-destructive shrink-0" title={conflict}></span>
-                {/if}
-              </div>
-              <div class="flex items-center gap-2 shrink-0">
-                {#if expertMode}
-                  <Switch
-                    aria-label="Exact match"
-                    title="Exact match: use the path as typed, no wildcards"
-                    checked={typeof entry !== 'string'}
-                    disabled={saving}
-                    onchange={(on) => toggleLiteral('denyRead', entry, on)}
-                  />
-                {/if}
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label="Remove"
-                  onclick={() => removeEntry('denyRead', entry)}
-                  disabled={saving}
-                >
-                  <Trash2 class="size-3.5 text-muted-foreground" />
-                </Button>
-              </div>
-            </div>
+            {@render denyRow(entry, 'denyRead')}
           {/each}
         </div>
       {/if}
