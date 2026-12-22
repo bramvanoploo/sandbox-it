@@ -75,6 +75,15 @@
       profile.inferenceServers,
     ) ?? (profile.customPresetId ? null : profile.presetId),
   );
+  // The pill counts changes against the selected entry's own config, so an exact match reads
+  // "Active" (0) instead of "Modified · N" against the original baseline.
+  const selectedChanges = $derived(
+    describeChanges(
+      profile.sandbox,
+      selectedPresetId ? presetBaselines[selectedPresetId] ?? baseline : baseline,
+      profile.inferenceServers,
+    ),
+  );
   const applicablePresets = $derived(
     customPresets.filter(
       (p) => p.scope === 'global' || (p.scope === 'category' && p.categoryId === profile.category),
@@ -466,12 +475,12 @@
                   <Badge variant="success">Recommended</Badge>
                 {/if}
                 {#if isPrimary}
-                  {#if changes.length > 0}
+                  {#if selectedChanges.length > 0}
                     <span
                       class="rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-medium text-amber-600 dark:text-amber-400"
                       title="This preset is selected, but the profile differs from it"
                     >
-                      Modified · {changes.length}
+                      Modified · {selectedChanges.length}
                     </span>
                   {:else}
                     <Badge variant="default">
