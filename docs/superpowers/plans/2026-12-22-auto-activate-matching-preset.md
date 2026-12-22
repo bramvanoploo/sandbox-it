@@ -4,11 +4,11 @@
 
 **Goal:** When a profile's edits make its sandbox config exactly equal another preset (built-in or custom), that preset becomes the active one; the "Save as custom preset" card hides itself and no diff is shown.
 
-**Architecture:** A new pure matcher `matchingCustomPreset` in `preset-diff.ts` mirrors the existing `matchingPresetId`. One `$effect` in `OverviewTab.svelte` checks for an exact match after every profile change: built-in wins over custom; when the app is not running it applies immediately via the existing `applyPreset`/`applyCustom`; when running it shows the existing "Restart with X" confirm banner (user chose confirm-before-restart). The save card already hides itself when `changes` is empty, so no new UI.
+**Architecture:** A new pure matcher `matchingCustomPreset` in `preset-diff.ts` mirrors the existing `matchingPresetId`. One `$effect` in `OverviewTab.svelte` checks for an exact match after every profile change: built-in wins over custom, and the match is applied directly via the existing persist-only commands (`apply_preset_to_profile` / `apply_custom_preset_to_profile`) — an exact match changes no config values, so even a running sandbox already equals the preset and no restart is ever needed. The save card already hides itself when `changes` is empty, so no new UI.
 
 **Tech Stack:** Svelte 5 runes, Vitest (unit), Playwright browser-mode e2e (mocked IPC).
 
-**Spec:** `docs/superpowers/specs/2026-12-22-preset-modification-indication-design.md` (the indication feature this extends), plus the user's extension: exact match ⇒ that preset becomes active (custom presets included), save card hidden, no diff shown; running apps confirm the restart.
+**Spec:** `docs/superpowers/specs/2026-12-22-preset-modification-indication-design.md` (the indication feature this extends), plus the user's extension: exact match ⇒ that preset becomes active (custom presets included), save card hidden, no diff shown; activation is always direct — an exact match changes no config values, so a restart is never required (user ruling, mid-execution).
 
 ## Global Constraints
 
@@ -21,7 +21,7 @@
 ## Review Focus
 
 1. User tweaks back onto the *active* preset (`customized: true`, config == active preset) → must clear `customized`, show Active, hide save card. Pinned by the E2E Revert fixture test (Task 3).
-2. App is running and edits land on a match → show the confirm banner, never restart silently. Pinned by the banner e2e (Task 3).
+2. App is running and edits land on a match → activate directly, no restart prompt, no restart invoke. Pinned by the running e2e (Task 3).
 3. Auto-apply must not loop: exactly one `apply_preset_to_profile` invoke for a match, not a retry storm on success or failure. Pinned by the invoke-count assertion in the E2E Match test (Task 3).
 4. Built-in and custom presets both match → built-in wins (canonical). Structural: the effect's built-in branch returns before the custom check; both paths proven by E2E Match (built-in) and E2E Custom Match (custom) tests.
 5. Auto-apply command rejects → error banner shows, no retry loop. The effect does not read `applying`/`applyError`, so a failure changes no tracked dependency and does not re-fire. Reviewed in ponytail-review (Task 4); no dedicated e2e (mock-rejection wiring not worth a fixture).
@@ -60,14 +60,12 @@
 - Modify: `src/lib/components/tabs/OverviewTab.svelte`
 
 **Interfaces:**
-- Consumes: `matchingPresetId`, `matchingCustomPreset` (Task 1); existing `applyPreset`, `applyCustom`, `applicablePresets`, `category`, `presetBaselines`, `isRunning`, `pendingPreset`, `pendingCustom`.
-- Produces: no new exports; internal `$effect` + two dismissal sets.
+- Consumes: `matchingPresetId`, `matchingCustomPreset` (Task 1); existing `applyPreset`, `applyCustom`, `applicablePresets`, `category`, `presetBaselines`.
+- Produces: no new exports; one internal `$effect`; `applyPreset`/`applyCustom` gain a `restart = isRunning` parameter.
 
-- [ ] **Step 1: Add dismissal state and effect** after the existing `selectedPresetId` derived:
+- [ ] **Step 1: Add the effect and `matchedCustom` derived** after the `applicablePresets` derived:
 
 ```ts
-let dismissedPresets = $state(new Set<string>());
-let dismissedCustoms = $state(new Set<string>());
 const matchedCustom = $derived(
   matchingCustomPreset(applicablePresets, profile.sandbox, profile.inferenceServers),
 );
@@ -81,34 +79,18 @@ $effect(() => {
   const builtinId = matchingPresetId(category?.presets ?? [], presetBaselines, profile.sandbox, profile.inferenceServers);
   if (builtinId) {
     if (profile.presetId === builtinId && !profile.customized && !profile.customPresetId) return;
-    if (dismissedPresets.has(builtinId)) return;
     const preset = category?.presets.find((p) => p.id === builtinId);
-    if (!preset) return;
-    if (isRunning) pendingPreset = preset;
-    else void applyPreset(preset);
+    if (preset) void applyPreset(preset, false);
     return;
   }
   const custom = matchedCustom;
   if (!custom) return;
   if (profile.customPresetId === custom.id && !profile.customized) return;
-  if (dismissedCustoms.has(custom.id)) return;
-  if (isRunning) pendingCustom = custom;
-  else void applyCustom(custom);
+  void applyCustom(custom, false);
 });
 ```
 
-- [ ] **Step 2: Clear dismissals on profile switch** — in the existing `$effect` reset block (the `untrack(() => { ... })` on `profile.id`), add `dismissedPresets.clear(); dismissedCustoms.clear();`.
-
-- [ ] **Step 3: Replace both "Keep Current" `onclick` handlers** (`pendingPreset = null` and `pendingCustom = null`) with a shared dismiss that records the decline so the effect stops nagging:
-
-```ts
-function dismissPending() {
-  if (pendingPreset) dismissedPresets.add(pendingPreset.id);
-  if (pendingCustom) dismissedCustoms.add(pendingCustom.id);
-  pendingPreset = null;
-  pendingCustom = null;
-}
-```
+- [ ] **Step 2: Give `applyPreset`/`applyCustom` a `restart = isRunning` parameter** — the effect passes `false` (persist-only, store commands); manual clicks keep the default.
 
 - [ ] **Step 4: Verify** — `pnpm check` clean, `pnpm test` green.
 
@@ -136,7 +118,7 @@ function dismissPending() {
   - `exact match activates the built-in preset and hides the save card`: click `E2E Match` → `Offline Browsing` card button contains `Active`; `getByText(/Modified ·/)` count 0; `Save as custom preset` count 0; captured invokes contain `apply_preset_to_profile` exactly once (pins no-loop).
   - `exact match activates the custom preset`: click `E2E Custom Match` → the `Mine` card button contains `Active`; save card count 0; no `Modified ·` pill.
   - `tweaking back onto the active preset clears customization`: click `E2E Revert` → `Safe Browsing` card shows `Active`; save card count 0.
-  - `running app asks before restarting into the matched preset`: `emitMockEvent(page, 'sandbox-it://sessions-changed', [{ ...session, profileId: 'e2e-match' }])` BEFORE clicking `E2E Match` → banner text `Restart with Offline Browsing` visible; captured invokes contain neither `apply_preset_to_profile` nor `restart_with_preset`.
+  - `running app activates the match without restarting`: `emitMockEvent(page, 'sandbox-it://sessions-changed', [{ ...session, profileId: 'e2e-match' }])` BEFORE clicking `E2E Match` → `Offline Browsing` card shows `Active`; captured invokes contain `apply_preset_to_profile` but neither `restart_with_preset` nor `restart_with_custom_preset`.
 
 - [ ] **Step 3: Run** — `pnpm test:e2e`, expect all tests pass (existing shell test unaffected: list[0] unchanged).
 

@@ -9,7 +9,7 @@
   import { customPresetsApi } from '$lib/api/custom-presets';
   import { profilesApi } from '$lib/api/profiles';
   import { sessionsApi } from '$lib/api/sessions';
-  import { describeChanges, matchingPresetId } from '$lib/preset-diff';
+  import { describeChanges, matchingCustomPreset, matchingPresetId } from '$lib/preset-diff';
   import type { ChangeArea } from '$lib/preset-diff';
   import type {
     AppCategory,
@@ -89,6 +89,34 @@
       (p) => p.scope === 'global' || (p.scope === 'category' && p.categoryId === profile.category),
     ),
   );
+
+  const matchedCustom = $derived(
+    matchingCustomPreset(applicablePresets, profile.sandbox, profile.inferenceServers),
+  );
+
+  // Exact match ⇒ that preset becomes active. Built-in wins over custom. An exact match changes
+  // no config values, so even a running sandbox already equals the preset: activate directly,
+  // never ask, never restart. Deliberately does not read `applying`/`applyError` — a failed
+  // apply must not re-trigger this effect.
+  $effect(() => {
+    if (pendingPreset || pendingCustom) return;
+    const builtinId = matchingPresetId(
+      category?.presets ?? [],
+      presetBaselines,
+      profile.sandbox,
+      profile.inferenceServers,
+    );
+    if (builtinId) {
+      if (profile.presetId === builtinId && !profile.customized && !profile.customPresetId) return;
+      const preset = category?.presets.find((p) => p.id === builtinId);
+      if (preset) void applyPreset(preset, false);
+      return;
+    }
+    const custom = matchedCustom;
+    if (!custom) return;
+    if (profile.customPresetId === custom.id && !profile.customized) return;
+    void applyCustom(custom, false);
+  });
   const basedOn = $derived(customPresets.find((p) => p.id === profile.customPresetId) ?? null);
   const scopeOptions = [
     { value: 'category', label: 'This category' },
@@ -196,11 +224,11 @@
     return c.audioPlayback !== c.audioCapture;
   });
 
-  async function applyPreset(preset: PresetDefinition) {
+  async function applyPreset(preset: PresetDefinition, restart = isRunning) {
     applying = true;
     applyError = null;
     try {
-      const updated = isRunning
+      const updated = restart
         ? await sessionsApi.restartWithPreset(profile.id, profile.category, preset.id)
         : await profilesApi.applyPreset(profile.id, profile.category, preset.id, false);
       pendingPreset = null;
@@ -252,11 +280,11 @@
     }
   }
 
-  async function applyCustom(preset: CustomPreset) {
+  async function applyCustom(preset: CustomPreset, restart = isRunning) {
     applying = true;
     applyError = null;
     try {
-      const updated = isRunning
+      const updated = restart
         ? await sessionsApi.restartWithCustomPreset(profile.id, preset.id)
         : await profilesApi.applyCustomPreset(profile.id, preset.id);
       pendingCustom = null;
