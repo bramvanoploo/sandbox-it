@@ -2193,4 +2193,43 @@ mod tests {
         assert!(is_sandboxed_comm("bwrap"));
         assert!(!is_sandboxed_comm("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"));
     }
+
+    #[test]
+    fn test_format_host_port_brackets_bare_ipv6() {
+        assert_eq!(format_host_port("fe80::1", 8080), "[fe80::1]:8080");
+        assert_eq!(format_host_port("127.0.0.1", 3128), "127.0.0.1:3128");
+        assert_eq!(format_host_port("[fe80::1]", 80), "[fe80::1]:80");
+    }
+
+    #[test]
+    fn test_prepare_app_data_env_branches_on_app_type() {
+        let id = format!("unit-appdata-{}", std::process::id());
+        let base = crate::paths::app_data_dir(&id).unwrap();
+        // macOS: Cli/Tui get XDG dirs, Gui does not. Linux: every type does.
+        let xdg_type = if cfg!(target_os = "macos") {
+            AppType::Cli
+        } else {
+            AppType::Gui
+        };
+        let mut cmd = std::process::Command::new("/bin/true");
+        prepare_app_data_env(&id, xdg_type, &mut cmd);
+        let data_home = base.join("data");
+        assert!(
+            cmd
+                .get_envs()
+                .any(|(k, v)| k == "XDG_DATA_HOME" && v == Some(data_home.as_os_str())),
+            "XDG_DATA_HOME not set for an XDG app-data type"
+        );
+        assert!(data_home.exists(), "XDG data dir was not created");
+        // On macOS, Gui does not use XDG app data: no XDG vars are set at all.
+        if cfg!(target_os = "macos") {
+            let mut cmd2 = std::process::Command::new("/bin/true");
+            prepare_app_data_env(&id, AppType::Gui, &mut cmd2);
+            assert!(
+                !cmd2.get_envs().any(|(k, _)| k.to_str().is_some_and(|s| s.starts_with("XDG_"))),
+                "Gui must not get XDG vars on macOS"
+            );
+        }
+        let _ = std::fs::remove_dir_all(&base);
+    }
 }
