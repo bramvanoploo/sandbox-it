@@ -5,6 +5,7 @@ import type {
   CustomPreset,
   FilesystemPathEntry,
   InferenceServerEntry,
+  PresetDefinition,
   SandboxRuntimeConfig,
 } from '$lib/types/profile';
 import { entryPath } from './utils';
@@ -293,4 +294,186 @@ export function baselineFor(
   if (!profile.customPresetId) return builtinBaseline;
   const preset = presets.find((p) => p.id === profile.customPresetId);
   return preset ? preset.config : builtinBaseline;
+}
+
+export type ChangeArea = 'files' | 'network' | 'hardware' | 'credentials';
+
+export interface ChangeDescription {
+  area: ChangeArea;
+  label: string;
+  detail: string;
+}
+
+type FieldMeta = {
+  key: SandboxFieldKey;
+  area: ChangeArea;
+  label: string;
+  /** `on-off` reads the flag as-is, `protection` inverts it (disabled = no protection). */
+  kind: 'on-off' | 'protection' | 'list';
+};
+
+/** Ordered by area so `describeChanges` output is already grouped for the UI. */
+const FIELD_META: FieldMeta[] = [
+  { key: 'fs.allowWrite', area: 'files', label: 'Can edit', kind: 'list' },
+  { key: 'fs.denyWrite', area: 'files', label: "Can't edit", kind: 'list' },
+  { key: 'fs.denyRead', area: 'files', label: 'Hidden', kind: 'list' },
+  { key: 'fs.allowRead', area: 'files', label: 'Visible even if hidden', kind: 'list' },
+  { key: 'fs.disabled', area: 'files', label: 'Filesystem protection', kind: 'protection' },
+  { key: 'fs.allowGitConfig', area: 'files', label: 'Allow .git/config writes', kind: 'on-off' },
+  { key: 'fs.allowDevices', area: 'files', label: 'Device paths', kind: 'list' },
+  { key: 'net.disabled', area: 'network', label: 'Open internet', kind: 'on-off' },
+  { key: 'net.allowed', area: 'network', label: 'Allowed websites', kind: 'list' },
+  { key: 'net.denied', area: 'network', label: 'Blocked websites', kind: 'list' },
+  { key: 'net.allowedPorts', area: 'network', label: 'Allowed ports', kind: 'list' },
+  { key: 'net.deniedPorts', area: 'network', label: 'Blocked ports', kind: 'list' },
+  { key: 'net.allowLocalBinding', area: 'network', label: 'Allow apps to listen on local ports', kind: 'on-off' },
+  { key: 'net.allowAllUnixSockets', area: 'network', label: 'All unix sockets', kind: 'on-off' },
+  { key: 'net.allowUnixSockets', area: 'network', label: 'Specific unix sockets', kind: 'list' },
+  { key: 'net.allowUnauthenticatedHttpProxy', area: 'network', label: 'Allow unauthenticated proxy', kind: 'on-off' },
+  { key: 'net.allowMachLookup', area: 'network', label: 'Mach / XPC services', kind: 'list' },
+  { key: 'cap.display', area: 'hardware', label: 'Display & Windows', kind: 'on-off' },
+  { key: 'cap.gpu', area: 'hardware', label: 'GPU Acceleration', kind: 'on-off' },
+  { key: 'cap.audioPlayback', area: 'hardware', label: 'Audio Output (Speakers)', kind: 'on-off' },
+  { key: 'cap.audioCapture', area: 'hardware', label: 'Microphone (Audio Input)', kind: 'on-off' },
+  { key: 'cap.videoCapture', area: 'hardware', label: 'Camera (Video Input)', kind: 'on-off' },
+  { key: 'cap.desktopPortals', area: 'hardware', label: 'Desktop Portals & File Pickers', kind: 'on-off' },
+  { key: 'cap.clipboard', area: 'hardware', label: 'Clipboard', kind: 'on-off' },
+  { key: 'cap.pty', area: 'hardware', label: 'Terminal (PTY)', kind: 'on-off' },
+  { key: 'mac.allowBrowserProcess', area: 'hardware', label: 'Browser / Electron process support', kind: 'on-off' },
+  { key: 'mac.allowAppleEvents', area: 'hardware', label: 'Apple Events & open links', kind: 'on-off' },
+  { key: 'mac.enableWeakerNetworkIsolation', area: 'hardware', label: 'System TLS / configd lookup', kind: 'on-off' },
+  { key: 'mac.allowProcessSignals', area: 'hardware', label: 'Cross-sandbox process signals', kind: 'on-off' },
+  { key: 'cred.files', area: 'credentials', label: 'Credential files', kind: 'list' },
+  { key: 'cred.envVars', area: 'credentials', label: 'Environment variables', kind: 'list' },
+  { key: 'cred.allowPlaintextInject', area: 'credentials', label: 'Plaintext injection', kind: 'on-off' },
+];
+
+function fsPaths(entries: FilesystemPathEntry[] | undefined): string[] {
+  return (entries ?? []).map(entryPath).sort();
+}
+
+/** Comparable display value of one field: a flag, or the list's entries as strings. */
+function fieldValue(
+  key: SandboxFieldKey,
+  cfg: SandboxRuntimeConfig,
+  inferenceEntries?: InferenceServerEntry[],
+): boolean | string[] {
+  switch (key) {
+    case 'cap.display':
+      return cfg.capabilities?.display ?? false;
+    case 'cap.gpu':
+      return cfg.capabilities?.gpu ?? false;
+    case 'cap.audioPlayback':
+      return cfg.capabilities?.audioPlayback ?? false;
+    case 'cap.audioCapture':
+      return cfg.capabilities?.audioCapture ?? false;
+    case 'cap.videoCapture':
+      return cfg.capabilities?.videoCapture ?? false;
+    case 'cap.desktopPortals':
+      return cfg.capabilities?.desktopPortals ?? false;
+    case 'cap.clipboard':
+      return cfg.capabilities?.clipboard ?? false;
+    case 'cap.pty':
+      return cfg.capabilities?.pty ?? false;
+    case 'net.disabled':
+      return cfg.network.disabled ?? false;
+    case 'net.allowed':
+      return domainsKey(cfg.network.allowedDomains, inferenceEntries);
+    case 'net.denied':
+      return [...cfg.network.deniedDomains].sort();
+    case 'net.allowedPorts':
+      return [...(cfg.network.allowedPorts ?? [])].sort((a, b) => a - b).map(String);
+    case 'net.deniedPorts':
+      return [...(cfg.network.deniedPorts ?? [])].sort((a, b) => a - b).map(String);
+    case 'net.allowLocalBinding':
+      return cfg.network.allowLocalBinding ?? false;
+    case 'net.allowAllUnixSockets':
+      return cfg.network.allowAllUnixSockets ?? false;
+    case 'net.allowUnixSockets':
+      return [...(cfg.network.allowUnixSockets ?? [])].sort();
+    case 'net.allowUnauthenticatedHttpProxy':
+      return cfg.network.allowUnauthenticatedHttpProxy ?? false;
+    case 'net.allowMachLookup':
+      return [...(cfg.network.allowMachLookup ?? [])].sort();
+    case 'fs.disabled':
+      return !(cfg.filesystem.disabled ?? false);
+    case 'fs.denyRead':
+      return fsPaths(cfg.filesystem.denyRead);
+    case 'fs.allowRead':
+      return fsPaths(cfg.filesystem.allowRead);
+    case 'fs.allowWrite':
+      return fsPaths(cfg.filesystem.allowWrite);
+    case 'fs.denyWrite':
+      return fsPaths(cfg.filesystem.denyWrite);
+    case 'fs.allowGitConfig':
+      return cfg.filesystem.allowGitConfig ?? false;
+    case 'fs.allowDevices':
+      return [...(cfg.filesystem.allowDevices ?? [])].sort();
+    case 'cred.files':
+      return (cfg.credentials?.files ?? []).map((f) => `${f.path}: ${f.mode}`).sort();
+    case 'cred.envVars':
+      return (cfg.credentials?.envVars ?? []).map((v) => `${v.name}: ${v.mode}`).sort();
+    case 'cred.allowPlaintextInject':
+      return cfg.credentials?.allowPlaintextInject ?? false;
+    case 'mac.allowBrowserProcess':
+      return cfg.allowBrowserProcess ?? false;
+    case 'mac.allowAppleEvents':
+      return cfg.allowAppleEvents ?? false;
+    case 'mac.allowProcessSignals':
+      return cfg.allowProcessSignals ?? false;
+    case 'mac.enableWeakerNetworkIsolation':
+      return cfg.enableWeakerNetworkIsolation ?? false;
+  }
+}
+
+const MAX_DETAIL_ENTRIES = 3;
+const MAX_VALUE_LENGTH = 40;
+
+function truncate(value: string): string {
+  return value.length > MAX_VALUE_LENGTH ? `${value.slice(0, MAX_VALUE_LENGTH - 1)}…` : value;
+}
+
+function listDetail(before: string[], after: string[]): string {
+  const parts = [
+    ...after.filter((v) => !before.includes(v)).map((v) => `+ ${truncate(v)}`),
+    ...before.filter((v) => !after.includes(v)).map((v) => `− ${truncate(v)}`),
+  ];
+  const shown = parts.slice(0, MAX_DETAIL_ENTRIES);
+  if (parts.length > shown.length) shown.push(`+${parts.length - shown.length} more`);
+  return shown.join(', ');
+}
+
+/** Human-readable description of every field that differs, grouped by area. */
+export function describeChanges(
+  current: SandboxRuntimeConfig,
+  baseline: SandboxRuntimeConfig,
+  inferenceEntries?: InferenceServerEntry[],
+): ChangeDescription[] {
+  const changed = diffSandbox(current, baseline, inferenceEntries);
+  const out: ChangeDescription[] = [];
+  for (const meta of FIELD_META) {
+    if (!changed.has(meta.key)) continue;
+    const before = fieldValue(meta.key, baseline, inferenceEntries);
+    const after = fieldValue(meta.key, current, inferenceEntries);
+    const detail =
+      meta.kind === 'list'
+        ? listDetail(before as string[], after as string[])
+        : `${before ? 'on' : 'off'} → ${after ? 'on' : 'off'}`;
+    out.push({ area: meta.area, label: meta.label, detail });
+  }
+  return out;
+}
+
+/** First preset whose config the profile matches exactly, else null. */
+export function matchingPresetId(
+  presets: PresetDefinition[],
+  configs: Record<string, SandboxRuntimeConfig>,
+  current: SandboxRuntimeConfig,
+  inferenceEntries?: InferenceServerEntry[],
+): string | null {
+  for (const preset of presets) {
+    const config = configs[preset.id];
+    if (config && diffSandbox(current, config, inferenceEntries).size === 0) return preset.id;
+  }
+  return null;
 }

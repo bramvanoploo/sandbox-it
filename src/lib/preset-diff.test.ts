@@ -1,8 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { baselineFor, diffSandbox, resetField } from './preset-diff';
+import { baselineFor, describeChanges, diffSandbox, matchingPresetId, resetField } from './preset-diff';
 import { inferenceRules } from './inference';
-import type { AppProfile, CustomPreset, SandboxRuntimeConfig } from '$lib/types/profile';
+import type {
+  AppProfile,
+  CustomPreset,
+  PresetDefinition,
+  SandboxRuntimeConfig,
+} from '$lib/types/profile';
 
 function baseSandbox(): SandboxRuntimeConfig {
   return {
@@ -144,5 +149,69 @@ describe('diffSandbox', () => {
       resetField(profile, key, baseline);
     }
     expect(diffSandbox(profile.sandbox, baseline).size).toBe(0);
+  });
+});
+
+describe('describeChanges', () => {
+  it('describes toggle and list changes with values', () => {
+    const baseline = baseSandbox();
+    const current = JSON.parse(JSON.stringify(baseline)) as SandboxRuntimeConfig;
+    current.capabilities!.gpu = true;
+    current.network.allowedDomains.push('other.com:443');
+
+    const changes = describeChanges(current, baseline);
+    expect(changes).toContainEqual({
+      area: 'hardware',
+      label: 'GPU Acceleration',
+      detail: 'off → on',
+    });
+    expect(changes).toContainEqual({
+      area: 'network',
+      label: 'Allowed websites',
+      detail: '+ other.com:443',
+    });
+  });
+
+  it('inference picks are not described', () => {
+    const ollama = { serverId: 'ollama', host: '127.0.0.1', port: 11434 };
+    const baseline = baseSandbox();
+    baseline.network.allowedDomains = ['localhost:8080', '127.0.0.1:8080', '[::1]:8080'];
+    const current = JSON.parse(JSON.stringify(baseline)) as SandboxRuntimeConfig;
+    current.network.allowedDomains = inferenceRules(ollama);
+
+    expect(describeChanges(current, baseline, [ollama])).toEqual([]);
+  });
+
+  it('caps list details at three entries', () => {
+    const baseline = baseSandbox();
+    const current = JSON.parse(JSON.stringify(baseline)) as SandboxRuntimeConfig;
+    current.network.allowedDomains = [
+      ...baseline.network.allowedDomains,
+      'a.com:443',
+      'b.com:443',
+      'c.com:443',
+      'd.com:443',
+      'e.com:443',
+    ];
+
+    const [only] = describeChanges(current, baseline).filter((c) => c.label === 'Allowed websites');
+    expect(only.detail).toBe('+ a.com:443, + b.com:443, + c.com:443, +2 more');
+  });
+});
+
+describe('matchingPresetId', () => {
+  const presets: PresetDefinition[] = [
+    { id: 'a', label: 'A', summary: '', protectionLevel: 'strict', recommended: false },
+    { id: 'b', label: 'B', summary: '', protectionLevel: 'balanced', recommended: false },
+  ];
+
+  it('returns the preset the config equals exactly', () => {
+    const a = baseSandbox();
+    const b = JSON.parse(JSON.stringify(a)) as SandboxRuntimeConfig;
+    b.network.allowedDomains = ['example.com:443', 'extra.com:443'];
+
+    expect(matchingPresetId(presets, { a, b }, b)).toBe('b');
+    expect(matchingPresetId(presets, { a, b }, a)).toBe('a');
+    expect(matchingPresetId(presets, { a }, b)).toBeNull();
   });
 });
