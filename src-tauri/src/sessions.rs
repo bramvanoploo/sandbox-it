@@ -15,8 +15,8 @@ use std::os::unix::io::{FromRawFd, RawFd};
 use std::os::unix::process::CommandExt;
 
 use crate::activity::{
-    append_rotated_jsonl, now_iso_timestamp, parse_sidecar_event, ActivityEntry, ActivityKind,
-    ActivityOutcome, ActivityStore, ParsedSidecarEvent, PendingAsk,
+    now_iso_timestamp, parse_sidecar_event, ActivityEntry, ActivityKind, ActivityOutcome,
+    ActivityStore, ParsedSidecarEvent, PendingAsk, RotatedLogWriter,
 };
 use crate::profiles::custom_presets::CustomPresetStore;
 use crate::profiles::schema::{AppCategory, AppProfile, NetworkConfig};
@@ -24,6 +24,7 @@ use crate::profiles::store::ProfileStore;
 use crate::sidecar::{resolve_seccomp_path, resolve_sidecar_path};
 
 const MAX_LOG_FILE_BYTES: u64 = 2 * 1024 * 1024;
+const ACTIVITY_FLUSH_WINDOW: Duration = Duration::from_millis(150);
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "lowercase")]
@@ -55,12 +56,14 @@ pub enum AskDecision {
     Deny,
 }
 
+pub enum BridgeCommand {
+    ControlLine(String),
+    Stop,
+}
+
 pub enum SessionControl {
     Pipe(Sender<String>),
-    Bridge {
-        send_line: Sender<String>,
-        stop_signal: Sender<()>,
-    },
+    Bridge(Sender<BridgeCommand>),
 }
 
 pub struct ActiveSession {
@@ -70,9 +73,18 @@ pub struct ActiveSession {
     pub session_id: u64,
 }
 
+#[derive(Default)]
+struct PendingActivityFlush {
+    batch: Vec<ActivityEntry>,
+    scheduled: bool,
+    emit_sessions: bool,
+}
+
 pub struct SessionManager {
     sessions: Arc<Mutex<HashMap<String, ActiveSession>>>,
     activity: Arc<Mutex<ActivityStore>>,
+    log_writers: Arc<Mutex<RotatedLogWriter>>,
+    pending_activity: Arc<Mutex<PendingActivityFlush>>,
     pending_asks: Arc<Mutex<HashMap<String, PendingAsk>>>,
     next_session_id: Arc<Mutex<u64>>,
     keep_sessions_on_exit: Arc<std::sync::atomic::AtomicBool>,
@@ -83,6 +95,8 @@ impl Default for SessionManager {
         Self {
             sessions: Arc::new(Mutex::new(HashMap::new())),
             activity: Arc::new(Mutex::new(ActivityStore::default())),
+            log_writers: Arc::new(Mutex::new(RotatedLogWriter::default())),
+            pending_activity: Arc::new(Mutex::new(PendingActivityFlush::default())),
             pending_asks: Arc::new(Mutex::new(HashMap::new())),
             next_session_id: Arc::new(Mutex::new(1)),
             keep_sessions_on_exit: Arc::new(std::sync::atomic::AtomicBool::new(false)),
@@ -368,22 +382,7 @@ pub(crate) fn apply_chromium_proxy_hint(
     }
 }
 
-/// The `--proxy-server` hint argument on Linux (where the in-sandbox socat bridge
-/// binds fixed port `3128`).
-#[cfg(not(target_os = "macos"))]
-pub(crate) fn chromium_proxy_hint_arg(
-    chromium_proxy_hint: bool,
-    network_filtered: bool,
-    args: &[String],
-) -> Option<String> {
-    if needs_chromium_proxy_hint(chromium_proxy_hint, network_filtered, args) {
-        Some("--proxy-server=http://127.0.0.1:3128".to_string())
-    } else {
-        None
-    }
-}
-
-fn shell_quote(arg: &str) -> String {
+pub(crate) fn shell_quote(arg: &str) -> String {
     format!("'{}'", arg.replace('\'', "'\\''"))
 }
 
@@ -506,17 +505,9 @@ fn prepare_command_with_target(
     program: &str,
     args: &[String],
     working_dir: Option<&str>,
-    chromium_proxy_hint: bool,
-    network_filtered: bool,
 ) -> Command {
     let mut cmd = Command::new(program);
     cmd.args(args);
-    #[cfg(not(target_os = "macos"))]
-    if let Some(flag) = chromium_proxy_hint_arg(chromium_proxy_hint, network_filtered, args) {
-        cmd.arg(flag);
-    }
-    #[cfg(target_os = "macos")]
-    let _ = (chromium_proxy_hint, network_filtered);
     if let Some(dir) = expand_tilde_working_dir(working_dir, dirs::home_dir().as_deref()) {
         if dir.is_dir() {
             cmd.current_dir(dir);
@@ -524,6 +515,14 @@ fn prepare_command_with_target(
     }
     crate::paths::apply_effective_path_env(&mut cmd);
     cmd
+}
+
+fn serialize_runtime_control_config(
+    profile: &AppProfile,
+    seccomp: Option<&Path>,
+) -> Option<String> {
+    let cfg = crate::profiles::store::runtime_config_for(profile, seccomp);
+    serde_json::to_string(&cfg).ok()
 }
 
 impl SessionManager {
@@ -569,6 +568,12 @@ impl SessionManager {
 
     pub fn clear_activity(&self, profile_id: &str) {
         self.activity.lock().unwrap().clear(profile_id);
+        self.log_writers.lock().unwrap().remove(profile_id);
+        self.pending_activity
+            .lock()
+            .unwrap()
+            .batch
+            .retain(|entry| entry.profile_id != profile_id);
     }
 
     pub fn list_pending_asks(&self) -> Vec<PendingAsk> {
@@ -589,6 +594,45 @@ impl SessionManager {
         } else {
             crate::tray::sync_app_trays(app);
         }
+    }
+
+    fn enqueue_activity_emit(&self, app: &AppHandle, entry: ActivityEntry, emit_sessions: bool) {
+        {
+            let mut state = self.pending_activity.lock().unwrap();
+            if let Some(existing) = state.batch.iter_mut().find(|e| e.id == entry.id) {
+                *existing = entry;
+            } else {
+                state.batch.push(entry);
+            }
+            if emit_sessions {
+                state.emit_sessions = true;
+            }
+            if state.scheduled {
+                return;
+            }
+            state.scheduled = true;
+        }
+        let app_c = app.clone();
+        let pending_ref = Arc::clone(&self.pending_activity);
+        let writers_ref = Arc::clone(&self.log_writers);
+        std::thread::spawn(move || {
+            std::thread::sleep(ACTIVITY_FLUSH_WINDOW);
+            let (batch, should_emit_sessions) = {
+                let mut state = pending_ref.lock().unwrap();
+                let batch = std::mem::take(&mut state.batch);
+                let should_emit_sessions = std::mem::take(&mut state.emit_sessions);
+                state.scheduled = false;
+                (batch, should_emit_sessions)
+            };
+            writers_ref.lock().unwrap().flush_all();
+            if !batch.is_empty() {
+                let _ = app_c.emit("sandbox-it://activity-batch", batch);
+            }
+            if should_emit_sessions {
+                let manager = app_c.state::<SessionManager>();
+                manager.emit_sessions_and_refresh_trays(&app_c, true);
+            }
+        });
     }
 
     pub fn record_synthetic_activity(
@@ -616,11 +660,14 @@ impl SessionManager {
         };
         let pushed = self.activity.lock().unwrap().push(entry);
         if let Ok(logs_dir) = crate::paths::logs_dir() {
-            let _ = append_rotated_jsonl(
+            let mut writers = self.log_writers.lock().unwrap();
+            let _ = writers.append(
+                profile_id,
                 &logs_dir.join(format!("{profile_id}.jsonl")),
                 &pushed,
                 MAX_LOG_FILE_BYTES,
             );
+            writers.flush_all();
         }
         let _ = app.emit("sandbox-it://activity-batch", vec![pushed]);
     }
@@ -630,19 +677,15 @@ impl SessionManager {
             ParsedSidecarEvent::Activity(entry) => {
                 let pushed = self.activity.lock().unwrap().push(entry);
                 if let Ok(logs_dir) = crate::paths::logs_dir() {
-                    let _ = append_rotated_jsonl(
+                    let _ = self.log_writers.lock().unwrap().append(
+                        profile_id,
                         &logs_dir.join(format!("{profile_id}.jsonl")),
                         &pushed,
                         MAX_LOG_FILE_BYTES,
                     );
                 }
                 let is_blocked = pushed.outcome == ActivityOutcome::Blocked;
-                let _ = app.emit("sandbox-it://activity-batch", vec![pushed]);
-                if is_blocked {
-                    // Throttled with trailing flush: blocked events can arrive
-                    // in bursts; the counts row is live in the Activity tab.
-                    self.emit_sessions_and_refresh_trays(app, true);
-                }
+                self.enqueue_activity_emit(app, pushed, is_blocked);
             }
             ParsedSidecarEvent::Ask(ask) => {
                 let host_port = format_host_port(&ask.host, ask.port);
@@ -702,8 +745,8 @@ impl SessionManager {
                 Some(SessionControl::Pipe(tx)) => {
                     let _ = tx.send(line);
                 }
-                Some(SessionControl::Bridge { send_line, .. }) => {
-                    let _ = send_line.send(line);
+                Some(SessionControl::Bridge(tx)) => {
+                    let _ = tx.send(BridgeCommand::ControlLine(line));
                 }
                 None => {}
             }
@@ -739,8 +782,7 @@ impl SessionManager {
         app: &AppHandle,
         profile: AppProfile,
         pid: u32,
-        send_line: Sender<String>,
-        stop_signal: Sender<()>,
+        cmd_tx: Sender<BridgeCommand>,
     ) -> u64 {
         let session_id = self.allocate_session_id();
         let summary = session_summary(&profile, pid);
@@ -749,10 +791,7 @@ impl SessionManager {
             profile.id.clone(),
             ActiveSession {
                 summary,
-                control: Some(SessionControl::Bridge {
-                    send_line,
-                    stop_signal,
-                }),
+                control: Some(SessionControl::Bridge(cmd_tx)),
                 runtime_profile: profile,
                 session_id,
             },
@@ -1033,14 +1072,14 @@ impl SessionManager {
                 return Ok(());
             };
             let stop_tx = match &s.control {
-                Some(SessionControl::Bridge { stop_signal, .. }) => Some(stop_signal.clone()),
+                Some(SessionControl::Bridge(tx)) => Some(tx.clone()),
                 _ => None,
             };
             (s.summary.pid, stop_tx)
         };
 
         if let Some(tx) = bridge_stop {
-            let _ = tx.send(());
+            let _ = tx.send(BridgeCommand::Stop);
         }
 
         // Backends are children of the wrapper (reparented under the app), so a
@@ -1089,7 +1128,7 @@ impl SessionManager {
             sessions
                 .iter()
                 .filter_map(|(id, s)| match &s.control {
-                    Some(SessionControl::Bridge { .. }) => None,
+                    Some(SessionControl::Bridge(_)) => None,
                     Some(SessionControl::Pipe(_)) | None => Some(id.clone()),
                 })
                 .collect()
@@ -1112,8 +1151,6 @@ impl SessionManager {
             &profile.target.command,
             &profile.target.args,
             profile.target.working_dir.as_deref(),
-            false,
-            false,
         );
         cmd.stdin(Stdio::null())
             .stdout(Stdio::null())
@@ -1192,23 +1229,12 @@ impl SessionManager {
                 self.send_control_line(&ask.profile_id, msg);
             }
             AskDecision::AllowSession => {
+                let seccomp = resolve_seccomp_path(app);
                 let updated_cfg_line = {
                     let mut sessions = self.sessions.lock().unwrap();
                     sessions.get_mut(&ask.profile_id).and_then(|s| {
-                        if !s
-                            .runtime_profile
-                            .sandbox
-                            .network
-                            .allowed_domains
-                            .contains(&host_port)
-                        {
-                            s.runtime_profile
-                                .sandbox
-                                .network
-                                .allowed_domains
-                                .push(host_port.clone());
-                        }
-                        serde_json::to_string(&s.runtime_profile.sandbox).ok()
+                        apply_domain_rule(&mut s.runtime_profile.sandbox.network, &host_port, true);
+                        serialize_runtime_control_config(&s.runtime_profile, seccomp.as_deref())
                     })
                 };
                 if let Some(cfg_line) = updated_cfg_line {
@@ -1221,18 +1247,8 @@ impl SessionManager {
                 let seccomp = resolve_seccomp_path(app);
                 let store = ProfileStore::from_default_paths()?;
                 let mut profile = store.get(&ask.profile_id)?;
-                if !profile
-                    .sandbox
-                    .network
-                    .allowed_domains
-                    .contains(&host_port)
-                {
-                    profile
-                        .sandbox
-                        .network
-                        .allowed_domains
-                        .push(host_port.clone());
-                }
+                apply_domain_rule(&mut profile.sandbox.network, &host_port, true);
+                profile.customized = true;
                 if !profile
                     .prompts
                     .always_allowed_network
@@ -1244,7 +1260,9 @@ impl SessionManager {
                 if let Some(s) = self.sessions.lock().unwrap().get_mut(&ask.profile_id) {
                     s.runtime_profile = saved.clone();
                 }
-                if let Ok(cfg_line) = serde_json::to_string(&saved.sandbox) {
+                if let Some(cfg_line) =
+                    serialize_runtime_control_config(&saved, seccomp.as_deref())
+                {
                     self.send_control_line(&ask.profile_id, cfg_line);
                 }
                 let msg = format_ask_response_json(&ask.request_id, true, None)?;
@@ -1285,8 +1303,8 @@ impl SessionManager {
         allow: bool,
         permanent: bool,
     ) -> Result<(), String> {
+        let seccomp = resolve_seccomp_path(app);
         if permanent {
-            let seccomp = resolve_seccomp_path(app);
             let store = ProfileStore::from_default_paths()?;
             let mut profile = store.get(profile_id)?;
             apply_domain_rule(&mut profile.sandbox.network, target, allow);
@@ -1295,19 +1313,19 @@ impl SessionManager {
             if let Some(s) = self.sessions.lock().unwrap().get_mut(profile_id) {
                 s.runtime_profile = saved.clone();
             }
-            if let Ok(cfg_line) = serde_json::to_string(&saved.sandbox) {
+            if let Some(cfg_line) = serialize_runtime_control_config(&saved, seccomp.as_deref()) {
                 self.send_control_line(profile_id, cfg_line);
             }
             let _ = app.emit("sandbox-it://profile-updated", &saved);
         } else {
             let cfg_line = {
                 let mut sessions = self.sessions.lock().unwrap();
-                sessions.get_mut(profile_id).map(|s| {
+                sessions.get_mut(profile_id).and_then(|s| {
                     apply_domain_rule(&mut s.runtime_profile.sandbox.network, target, allow);
-                    serde_json::to_string(&s.runtime_profile.sandbox).ok()
+                    serialize_runtime_control_config(&s.runtime_profile, seccomp.as_deref())
                 })
             };
-            if let Some(line) = cfg_line.flatten() {
+            if let Some(line) = cfg_line {
                 self.send_control_line(profile_id, line);
             }
         }
@@ -1635,23 +1653,36 @@ fn find_external_instances(proc_root: &str, exe: &Path, exclude: &HashSet<u32>) 
 }
 
 #[cfg(target_os = "macos")]
-fn find_external_instances(_proc_root: &str, exe: &Path, exclude: &HashSet<u32>) -> Vec<LaunchConflict> {
+fn find_external_instances_in_table(
+    table: &[(u32, u32, String)],
+    exe: &Path,
+    exclude: &HashSet<u32>,
+) -> Vec<LaunchConflict> {
     let name = exe
         .file_name()
         .map(|n| n.to_string_lossy().into_owned())
         .unwrap_or_default();
     let mut conflicts = Vec::new();
-    for (pid, _ppid, comm) in crate::proc_tree::ps_process_table() {
-        if exclude.contains(&pid) {
+    for (pid, _ppid, comm) in table {
+        if exclude.contains(pid) {
             continue;
         }
-        let comm_path = Path::new(&comm);
+        let comm_path = Path::new(comm);
         if comm_path == exe || comm_path.file_name().is_some_and(|n| n == name.as_str()) {
-            conflicts.push(LaunchConflict { pid, name: name.clone() });
+            conflicts.push(LaunchConflict {
+                pid: *pid,
+                name: name.clone(),
+            });
         }
     }
     conflicts.sort_by_key(|c| c.pid);
     conflicts
+}
+
+#[cfg(target_os = "macos")]
+fn find_external_instances(_proc_root: &str, exe: &Path, exclude: &HashSet<u32>) -> Vec<LaunchConflict> {
+    let table = crate::proc_tree::ps_process_table();
+    find_external_instances_in_table(&table, exe, exclude)
 }
 
 fn stop_external_instances(app: &AppHandle, id: &str) -> Result<(), String> {
@@ -1697,9 +1728,57 @@ pub fn headless_launch_conflicts(profile_id: &str) -> Result<Vec<LaunchConflict>
         return Ok(Vec::new());
     };
     let exclude = HashSet::from([std::process::id()]);
-    let mut conflicts = find_external_instances("/proc", &exe, &exclude);
-    conflicts.retain(|c| !has_sandboxed_ancestor(c.pid));
-    Ok(conflicts)
+    #[cfg(target_os = "macos")]
+    {
+        let table = crate::proc_tree::ps_process_table();
+        let parents: HashMap<u32, (u32, String)> = table
+            .iter()
+            .map(|(p, pp, comm)| (*p, (*pp, comm.clone())))
+            .collect();
+        let mut conflicts = find_external_instances_in_table(&table, &exe, &exclude);
+        conflicts.retain(|c| !has_sandboxed_ancestor_in_macos(&parents, c.pid));
+        Ok(conflicts)
+    }
+    #[cfg(target_os = "linux")]
+    {
+        let name = exe
+            .file_name()
+            .map(|n| n.to_string_lossy().into_owned())
+            .unwrap_or_default();
+        let mut parentage = HashMap::new();
+        let mut conflicts = Vec::new();
+        if let Ok(entries) = std::fs::read_dir("/proc") {
+            for entry in entries.flatten() {
+                let Ok(pid) = entry.file_name().to_string_lossy().parse::<u32>() else {
+                    continue;
+                };
+                if let Ok(stat) = std::fs::read_to_string(entry.path().join("stat")) {
+                    if let Some(close) = stat.rfind(')') {
+                        if let Some(ppid) = stat[close + 1..]
+                            .split_whitespace()
+                            .nth(1)
+                            .and_then(|v| v.parse::<u32>().ok())
+                        {
+                            parentage.insert(pid, ppid);
+                        }
+                    }
+                }
+                if !exclude.contains(&pid) {
+                    if let Ok(link) = std::fs::read_link(entry.path().join("exe")) {
+                        if link == exe {
+                            conflicts.push(LaunchConflict {
+                                pid,
+                                name: name.clone(),
+                            });
+                        }
+                    }
+                }
+            }
+        }
+        conflicts.retain(|c| !has_sandboxed_ancestor_in_linux(&parentage, c.pid));
+        conflicts.sort_by_key(|c| c.pid);
+        Ok(conflicts)
+    }
 }
 
 fn is_sandboxed_comm(comm: &str) -> bool {
@@ -1712,8 +1791,7 @@ fn is_sandboxed_comm(comm: &str) -> bool {
 }
 
 #[cfg(target_os = "linux")]
-fn has_sandboxed_ancestor(pid: u32) -> bool {
-    let parentage = crate::proc_tree::parentage("/proc");
+fn has_sandboxed_ancestor_in_linux(parentage: &HashMap<u32, u32>, pid: u32) -> bool {
     let mut cur = pid;
     for _ in 0..32 {
         let Some(ppid) = parentage.get(&cur).copied() else {
@@ -1731,11 +1809,7 @@ fn has_sandboxed_ancestor(pid: u32) -> bool {
 }
 
 #[cfg(target_os = "macos")]
-fn has_sandboxed_ancestor(pid: u32) -> bool {
-    let parents: HashMap<u32, (u32, String)> = crate::proc_tree::ps_process_table()
-        .into_iter()
-        .map(|(p, pp, comm)| (p, (pp, comm)))
-        .collect();
+fn has_sandboxed_ancestor_in_macos(parents: &HashMap<u32, (u32, String)>, pid: u32) -> bool {
     let mut cur = pid;
     for _ in 0..32 {
         let Some((ppid, comm)) = parents.get(&cur) else {
@@ -2194,6 +2268,17 @@ mod tests {
         assert!(is_sandboxed_comm("/path/to/srt-sidecar-universal-apple-darwin"));
         assert!(is_sandboxed_comm("bwrap"));
         assert!(!is_sandboxed_comm("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"));
+    }
+
+    #[test]
+    fn test_serialize_runtime_control_config_preserves_chromium_proxy_flag() {
+        let mut profile = dummy_profile(false, None);
+        profile.target.chromium_proxy_hint = true;
+        assert_eq!(profile.sandbox.network.allow_unauthenticated_http_proxy, None);
+
+        let raw = serialize_runtime_control_config(&profile, None).expect("config serializes");
+        let parsed: serde_json::Value = serde_json::from_str(&raw).expect("valid json");
+        assert_eq!(parsed["network"]["allowUnauthenticatedHttpProxy"], true);
     }
 
     #[test]

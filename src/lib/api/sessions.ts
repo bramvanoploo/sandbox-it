@@ -52,6 +52,32 @@ export function filterAndSortActivity(
   return filtered;
 }
 
+export function mergeActivityBatch(
+  existing: ActivityEntry[],
+  batch: ActivityEntry[],
+  maxEntries = 1000,
+): ActivityEntry[] {
+  if (batch.length === 0) return existing;
+  const next = existing.slice();
+  const indexById = new Map<number, number>();
+  for (let i = 0; i < next.length; i++) {
+    indexById.set(next[i].id, i);
+  }
+  for (const entry of batch) {
+    const idx = indexById.get(entry.id);
+    if (idx !== undefined) {
+      next[idx] = entry;
+    } else {
+      indexById.set(entry.id, next.length);
+      next.push(entry);
+    }
+  }
+  if (next.length > maxEntries) {
+    return next.slice(next.length - maxEntries);
+  }
+  return next;
+}
+
 export const sessionsApi = {
   launchApp: (id: string): Promise<SessionSummary> => invoke('launch_app', { id }),
   stopApp: (id: string): Promise<void> => invoke('stop_app', { id }),
@@ -87,6 +113,8 @@ export const sessionsApi = {
   stopLaunchConflicts: (id: string): Promise<void> => invoke('stop_launch_conflicts', { id }),
   installLauncher: (id: string): Promise<AppProfile> => invoke('install_launcher', { id }),
   removeLauncher: (id: string): Promise<AppProfile> => invoke('remove_launcher', { id }),
+  takePendingNavigation: (): Promise<NavigatePayload | null> =>
+    invoke('take_pending_navigation'),
 
   onSessionsChanged: (cb: (sessions: SessionSummary[]) => void): Promise<UnlistenFn> =>
     listen<SessionSummary[]>('sandbox-it://sessions-changed', (ev) => cb(ev.payload)),

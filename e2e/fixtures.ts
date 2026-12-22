@@ -235,6 +235,7 @@ export const { test, expect } = createTauriTest({
       per_app_tray_icons: false,
       scale: 1,
       theme_mode: 'system-full',
+      background_animation: 'static',
     }),
     get_system_theme: () => ({
       colorScheme: 'light',

@@ -7,11 +7,7 @@ use std::os::unix::fs::PermissionsExt;
 
 use crate::profiles::schema::{validate_profile_id, AppProfile, AppType, LauncherState};
 use crate::profiles::store::ProfileStore;
-
-fn posix_shell_quote(arg: &str) -> String {
-    let escaped = arg.replace('\'', "'\\''");
-    format!("'{escaped}'")
-}
+use crate::sessions::shell_quote;
 
 pub fn sanitize_bundle_name(name: &str) -> String {
     let cleaned: String = name
@@ -39,8 +35,8 @@ fn bundle_dir_path(apps_dir: &Path, profile: &AppProfile) -> Result<PathBuf, Str
 }
 
 pub fn render_macos_launcher_script(profile: &AppProfile, sandbox_it_exe: &Path) -> String {
-    let exe_q = posix_shell_quote(&sandbox_it_exe.to_string_lossy());
-    let id_q = posix_shell_quote(&profile.id);
+    let exe_q = shell_quote(&sandbox_it_exe.to_string_lossy());
+    let id_q = shell_quote(&profile.id);
 
     match profile.app_type {
         AppType::Gui => {
@@ -55,8 +51,8 @@ pub fn render_macos_launcher_script(profile: &AppProfile, sandbox_it_exe: &Path)
 }
 
 pub fn render_macos_terminal_command_script(profile: &AppProfile, sandbox_it_exe: &Path) -> String {
-    let exe_q = posix_shell_quote(&sandbox_it_exe.to_string_lossy());
-    let id_q = posix_shell_quote(&profile.id);
+    let exe_q = shell_quote(&sandbox_it_exe.to_string_lossy());
+    let id_q = shell_quote(&profile.id);
     format!("#!/bin/sh\nexec {exe_q} --run {id_q}\n")
 }
 
@@ -192,11 +188,20 @@ pub fn remove_macos_launcher_in_dir(
 
     let mut targets = vec![expected_bundle];
     if let Some(stored) = profile.launcher.path.as_deref() {
-        if stored.ends_with(" (Sandboxed).app") {
-            let stored_path = PathBuf::from(stored);
-            if !targets.contains(&stored_path) {
-                targets.push(stored_path);
-            }
+        let stored_path = PathBuf::from(stored);
+        let safe_name = stored_path
+            .file_name()
+            .and_then(|n| n.to_str())
+            .is_some_and(|n| n.ends_with(" (Sandboxed).app"));
+        let no_traversal = !stored_path
+            .components()
+            .any(|c| matches!(c, std::path::Component::ParentDir));
+        if safe_name
+            && no_traversal
+            && stored_path.parent() == Some(apps_dir)
+            && !targets.contains(&stored_path)
+        {
+            targets.push(stored_path);
         }
     }
 
@@ -365,6 +370,28 @@ mod tests {
         assert!(!bundle_dir.exists());
         assert!(!removed.launcher.installed);
         assert_eq!(removed.launcher.path, None);
+    }
+
+    #[test]
+    fn test_remove_macos_launcher_ignores_stored_path_outside_apps_dir() {
+        let env = TempMacLauncherEnv::new("outside-path");
+        let store = env.store();
+        let apps_dir = env.apps_dir();
+        fs::create_dir_all(&apps_dir).unwrap();
+
+        let outside = env.root.join("Victim (Sandboxed).app");
+        fs::create_dir_all(&outside).unwrap();
+
+        let mut profile = mk_profile(&store, "Audacity", AppType::Gui, None);
+        profile.launcher = LauncherState {
+            installed: true,
+            path: Some(outside.to_string_lossy().into_owned()),
+        };
+        store.save(&mut profile, None).unwrap();
+
+        remove_macos_launcher_in_dir(&store, "audacity", &apps_dir, None)
+            .expect("remove should succeed");
+        assert!(outside.is_dir(), "path outside apps_dir must never be removed");
     }
 
     #[test]

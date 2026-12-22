@@ -366,16 +366,19 @@ fn build_app_tray_menu(
 }
 
 fn focus_and_navigate(app: &AppHandle, profile_id: Option<&str>, tab: &str) {
-    if let Some(window) = app.get_webview_window("main") {
-        let _ = window.show();
-        let _ = window.unminimize();
-        let _ = window.set_focus();
-    }
+    let recreated = crate::show_or_recreate_main_window(app);
     if let Some(id) = profile_id {
-        let _ = app.emit(
-            "sandbox-it://navigate",
-            serde_json::json!({ "profileId": id, "tab": tab }),
-        );
+        if recreated {
+            crate::set_pending_navigation(id.to_string(), tab.to_string());
+        } else {
+            let _ = app.emit(
+                "sandbox-it://navigate",
+                &crate::PendingNavigation {
+                    profile_id: id.to_string(),
+                    tab: tab.to_string(),
+                },
+            );
+        }
     }
 }
 
@@ -729,9 +732,7 @@ pub fn init_tray(app: &AppHandle) -> Result<(), String> {
     let manager = app.state::<SessionManager>();
     let sessions = manager.list_sessions();
     let asks = manager.list_pending_asks().len();
-    let profiles = ProfileStore::from_default_paths()
-        .and_then(|s| s.list())
-        .unwrap_or_default();
+    let profiles = crate::profiles::store::cached_profiles();
     let cats = list_categories();
     let menu = build_tray_menu(app, &sessions, asks, &profiles, &cats)?;
 
@@ -754,11 +755,34 @@ static APP_TRAY_IDS: OnceLock<Mutex<HashSet<String>>> = OnceLock::new();
 /// place instead of rebuilding the menu (which also dismisses an open menu).
 #[derive(Default)]
 struct TrayCache {
-    icon: Vec<u8>,
+    icon_key: Option<(String, TrayState)>,
     allowed_item: Option<MenuItem<tauri::Wry>>,
     blocked_item: Option<MenuItem<tauri::Wry>>,
 }
 static LAST_APP_TRAYS: OnceLock<Mutex<HashMap<String, TrayCache>>> = OnceLock::new();
+#[derive(PartialEq, Eq)]
+struct SessionMenuKey {
+    profile_id: String,
+    mode: SessionMode,
+    preset_id: String,
+    blocked_count: usize,
+}
+
+#[derive(PartialEq, Eq)]
+struct GlobalMenuKey {
+    pending_asks: usize,
+    sessions: Vec<SessionMenuKey>,
+    idle_profiles: Vec<(String, String)>,
+}
+
+/// Cached state of the global tray icon so unchanged refreshes skip rendering
+/// and native menu rebuilds during blocked-event bursts.
+#[derive(Default)]
+struct GlobalTrayCache {
+    state: Option<TrayState>,
+    menu_key: Option<GlobalMenuKey>,
+}
+static LAST_GLOBAL_TRAY: OnceLock<Mutex<GlobalTrayCache>> = OnceLock::new();
 /// Serializes syncs from settings saves, session lifecycle, and activity bursts —
 /// interleaved create/remove could leave the tray set inconsistent.
 static APP_SYNC_LOCK: Mutex<()> = Mutex::new(());
@@ -826,13 +850,11 @@ fn sync_app_trays_with(app: &AppHandle, sync: TraySync) {
     if !enabled || sessions.is_empty() {
         reap_app_trays(app, registry, None);
         let _ = global.set_visible(true);
-        refresh_tray_inner(app);
+        refresh_tray_inner(app, sync == TraySync::Rebuild);
         return;
     }
 
-    let profiles = ProfileStore::from_default_paths()
-        .and_then(|s| s.list())
-        .unwrap_or_default();
+    let profiles = crate::profiles::store::cached_profiles();
     let cats = list_categories();
     let cache = LAST_APP_TRAYS.get_or_init(Default::default);
 
@@ -847,20 +869,23 @@ fn sync_app_trays_with(app: &AppHandle, sync: TraySync) {
             Some(p) => p.icon.as_deref().unwrap_or(&p.name).to_string(),
             None => session.profile_name.clone(),
         };
-        // Icon resolve is cached and cheap after first launch; a one-time
-        // tree walk on the tray thread is acceptable (same as
-        // refresh_tray_inner's profile-store read).
-        let app_png = crate::icons::resolve_app_icon_png(&icon_name);
         let state = session_tray_state(session, session.preset_id.as_str(), &profiles, &cats);
-        let (rgba, w, h) = render_app_tray_icon(app_png.as_deref(), state);
-        let changed = !cache
-            .lock()
-            .unwrap()
-            .get(&tray_id)
-            .is_some_and(|c| c.icon.as_slice() == rgba.as_slice());
-        let icon = Image::new_owned(rgba.clone(), w, h);
-        let counts = manager.activity_counts(&session.profile_id);
+        let icon_key = (icon_name.clone(), state);
         let tray = app.tray_by_id(&tray_id);
+        let needs_icon = tray.is_none()
+            || !cache
+                .lock()
+                .unwrap()
+                .get(&tray_id)
+                .is_some_and(|c| c.icon_key.as_ref() == Some(&icon_key));
+        let icon = if needs_icon {
+            let app_png = crate::icons::resolve_app_icon_png(&icon_name);
+            let (rgba, w, h) = render_app_tray_icon(app_png.as_deref(), state);
+            Some(Image::new_owned(rgba, w, h))
+        } else {
+            None
+        };
+        let counts = manager.activity_counts(&session.profile_id);
         let menu;
         if tray.is_none() || sync == TraySync::Rebuild {
             match build_app_tray_menu(app, session, counts, profile, &cats) {
@@ -907,11 +932,11 @@ fn sync_app_trays_with(app: &AppHandle, sync: TraySync) {
         if let Some(tray) = tray {
             // Re-setting an unchanged icon re-draws the status item; during
             // the menu's tracking loop that dismisses the open menu.
-            if changed {
+            if let Some(icon) = icon {
                 if let Err(e) = tray.set_icon(Some(icon)) {
                     eprintln!("sandbox-it: per-app tray update failed for {tray_id}: {e}");
                 } else {
-                    touch_tray_cache(cache, &tray_id, |c| c.icon = rgba);
+                    touch_tray_cache(cache, &tray_id, |c| c.icon_key = Some(icon_key));
                 }
             }
             if let Some(menu) = menu {
@@ -924,7 +949,7 @@ fn sync_app_trays_with(app: &AppHandle, sync: TraySync) {
             // to all global listeners, so init_tray's single handler runs
             // each action exactly once instead of once per registered tray.
             let mut builder = TrayIconBuilder::with_id(&tray_id)
-                .icon(icon)
+                .icon(icon.expect("new tray always renders icon"))
                 .tooltip(format!("{} — Sandbox-It", session.profile_name));
             if let Some(menu) = menu {
                 builder = builder.menu(&menu);
@@ -954,7 +979,7 @@ fn sync_app_trays_with(app: &AppHandle, sync: TraySync) {
             if let Err(e) = builder.build(app) {
                 eprintln!("sandbox-it: per-app tray build failed for {tray_id}: {e}");
             } else {
-                touch_tray_cache(cache, &tray_id, |c| c.icon = rgba);
+                touch_tray_cache(cache, &tray_id, |c| c.icon_key = Some(icon_key));
             }
         }
     }
@@ -994,10 +1019,13 @@ pub fn sync_app_trays_throttled(app: &AppHandle) {
         }
     };
     let trailing = APP_SYNC_TRAILING.get_or_init(Default::default);
-    if *trailing.lock().unwrap() {
-        return; // A trailing sync is already queued.
+    {
+        let mut queued = trailing.lock().unwrap();
+        if *queued {
+            return; // A trailing sync is already queued.
+        }
+        *queued = true;
     }
-    *trailing.lock().unwrap() = true;
     let app_c = app.clone();
     std::thread::spawn(move || {
         std::thread::sleep(remaining);
@@ -1007,7 +1035,7 @@ pub fn sync_app_trays_throttled(app: &AppHandle) {
     });
 }
 
-fn refresh_tray_inner(app: &AppHandle) {
+fn refresh_tray_inner(app: &AppHandle, force_menu: bool) {
     let Some(tray): Option<TrayIcon<tauri::Wry>> = app.tray_by_id(TRAY_ID) else {
         return;
     };
@@ -1020,17 +1048,55 @@ fn refresh_tray_inner(app: &AppHandle) {
         return;
     }
     let asks = manager.list_pending_asks().len();
-    let profiles = ProfileStore::from_default_paths()
-        .and_then(|s| s.list())
-        .unwrap_or_default();
+    let profiles = crate::profiles::store::cached_profiles();
     let cats = list_categories();
 
     let state = compute_tray_state(&sessions, asks, &profiles, &cats);
-    let (rgba, w, h) = render_tray_icon_rgba(state);
-    let _ = tray.set_icon(Some(Image::new_owned(rgba, w, h)));
+    let idle_profiles = if sessions.is_empty() {
+        profiles
+            .iter()
+            .take(8)
+            .map(|p| (p.id.clone(), p.name.clone()))
+            .collect::<Vec<_>>()
+    } else {
+        Vec::new()
+    };
+    let menu_key = GlobalMenuKey {
+        pending_asks: asks,
+        sessions: sessions
+            .iter()
+            .map(|s| SessionMenuKey {
+                profile_id: s.profile_id.clone(),
+                mode: s.mode,
+                preset_id: s.preset_id.clone(),
+                blocked_count: s.blocked_count,
+            })
+            .collect(),
+        idle_profiles,
+    };
 
-    if let Ok(menu) = build_tray_menu(app, &sessions, asks, &profiles, &cats) {
-        let _ = tray.set_menu(Some(menu));
+    let global_cache = LAST_GLOBAL_TRAY.get_or_init(Default::default);
+    let (needs_icon, needs_menu) = {
+        let guard = global_cache.lock().unwrap();
+        (
+            guard.state != Some(state),
+            force_menu || guard.menu_key.as_ref() != Some(&menu_key),
+        )
+    };
+
+    if needs_icon {
+        let (rgba, w, h) = render_tray_icon_rgba(state);
+        if tray.set_icon(Some(Image::new_owned(rgba, w, h))).is_ok() {
+            global_cache.lock().unwrap().state = Some(state);
+        }
+    }
+
+    if needs_menu {
+        if let Ok(menu) = build_tray_menu(app, &sessions, asks, &profiles, &cats) {
+            if tray.set_menu(Some(menu)).is_ok() {
+                global_cache.lock().unwrap().menu_key = Some(menu_key);
+            }
+        }
     }
 }
 

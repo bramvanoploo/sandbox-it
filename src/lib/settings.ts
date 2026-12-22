@@ -7,6 +7,8 @@ export function clampScale(value: number): number {
   return Math.min(MAX_SCALE, Math.max(MIN_SCALE, value));
 }
 
+export type BackgroundAnimationMode = 'animated' | 'static' | 'off';
+
 export interface AppSettings {
   start_on_login: boolean;
   start_hidden: boolean;
@@ -14,6 +16,7 @@ export interface AppSettings {
   per_app_tray_icons: boolean;
   scale: number;
   theme_mode: ThemeMode;
+  background_animation: BackgroundAnimationMode;
 }
 
 export const DEFAULT_APP_SETTINGS: AppSettings = {
@@ -23,4 +26,5 @@ export const DEFAULT_APP_SETTINGS: AppSettings = {
   per_app_tray_icons: false,
   scale: 1,
   theme_mode: 'system-full',
+  background_animation: 'static',
 };

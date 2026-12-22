@@ -1,7 +1,7 @@
 const SPLASH_ID = 'app-splash';
 const LEAVING_CLASS = 'splash-leaving';
 const FALLBACK_REMOVE_MS = 250;
-export const MIN_SPLASH_DISPLAY_MS = 4000;
+export const MIN_SPLASH_DISPLAY_MS = 5000;
 
 interface SplashWindow extends Window {
   __SANDBOX_IT_STOP_SPLASH_BG__?: () => void;
@@ -17,14 +17,18 @@ function stopSplashBackground(): void {
   if (typeof window === 'undefined') return;
   const win = window as SplashWindow;
   if (typeof win.__SANDBOX_IT_STOP_SPLASH_BG__ === 'function') {
-    win.__SANDBOX_IT_STOP_SPLASH_BG__();
+    try {
+      win.__SANDBOX_IT_STOP_SPLASH_BG__();
+    } catch {
+      // Never block splash removal on canvas/worker teardown errors.
+    }
   }
   delete win.__SANDBOX_IT_STOP_SPLASH_BG__;
   delete win.__SANDBOX_IT_SPLASH_START__;
   delete win.__SANDBOX_IT_SPLASH_MODE__;
 }
 
-function startFadeOut(el: Element): void {
+function startFadeOut(el: Element, onDone?: () => void): void {
   if (el.classList.contains(LEAVING_CLASS)) return;
 
   let removed = false;
@@ -35,6 +39,7 @@ function startFadeOut(el: Element): void {
     el.removeEventListener('transitionend', finish);
     stopSplashBackground();
     el.remove();
+    onDone?.();
   };
 
   el.classList.add(LEAVING_CLASS);
@@ -44,15 +49,20 @@ function startFadeOut(el: Element): void {
 
 /**
  * Fade out and remove the pre-mount `#app-splash` overlay once initial data
- * is ready, enforcing a minimum display time (`MIN_SPLASH_DISPLAY_MS = 4000`).
+ * is ready, enforcing a minimum display time (`MIN_SPLASH_DISPLAY_MS = 5000`).
  * Safe to call repeatedly or when no splash element exists.
  */
 export function dismissAppSplash(
   doc: Document = document,
   minDisplayMs: number = MIN_SPLASH_DISPLAY_MS,
+  onDone?: () => void,
 ): void {
   const el = doc.getElementById(SPLASH_ID);
-  if (!el || el.classList.contains(LEAVING_CLASS)) return;
+  if (!el) {
+    onDone?.();
+    return;
+  }
+  if (el.classList.contains(LEAVING_CLASS)) return;
 
   const reducedMotion =
     typeof window !== 'undefined' &&
@@ -62,6 +72,7 @@ export function dismissAppSplash(
   if (reducedMotion) {
     stopSplashBackground();
     el.remove();
+    onDone?.();
     return;
   }
 
@@ -71,13 +82,13 @@ export function dismissAppSplash(
   const remaining = Math.max(0, minDisplayMs - elapsed);
 
   if (remaining === 0) {
-    startFadeOut(el);
+    startFadeOut(el, onDone);
     return;
   }
 
   setTimeout(() => {
     if (!el.classList.contains(LEAVING_CLASS)) {
-      startFadeOut(el);
+      startFadeOut(el, onDone);
     }
   }, remaining);
 }

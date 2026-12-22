@@ -71,7 +71,7 @@ describe('dismissAppSplash', () => {
     expect(el.removed).toBe(true);
   });
 
-  it('waits until MIN_SPLASH_DISPLAY_MS (4000ms) has elapsed before fading out', () => {
+  it('waits until MIN_SPLASH_DISPLAY_MS (5000ms) has elapsed before fading out', () => {
     const stopBg = vi.fn();
     const start = performance.now();
     const win = {
@@ -83,11 +83,11 @@ describe('dismissAppSplash', () => {
     const el = new FakeSplashElement();
     const doc = { getElementById: () => el } as unknown as Document;
 
-    expect(MIN_SPLASH_DISPLAY_MS).toBe(4000);
+    expect(MIN_SPLASH_DISPLAY_MS).toBe(5000);
     dismissAppSplash(doc);
     expect(el.classList.contains('splash-leaving')).toBe(false);
 
-    vi.advanceTimersByTime(3999);
+    vi.advanceTimersByTime(4999);
     expect(el.classList.contains('splash-leaving')).toBe(false);
 
     vi.advanceTimersByTime(1);
@@ -139,5 +139,38 @@ describe('dismissAppSplash', () => {
   it('is a no-op when splash element is absent', () => {
     const doc = { getElementById: () => null } as unknown as Document;
     expect(() => dismissAppSplash(doc)).not.toThrow();
+  });
+
+  it('invokes onDone across transitionend, fallback timer, reduced-motion, and missing splash', () => {
+    // Missing element
+    const missingDone = vi.fn();
+    dismissAppSplash({ getElementById: () => null } as unknown as Document, 0, missingDone);
+    expect(missingDone).toHaveBeenCalledTimes(1);
+
+    // transitionend
+    const transitionDone = vi.fn();
+    vi.stubGlobal('window', { __SANDBOX_IT_STOP_SPLASH_BG__: vi.fn() });
+    const el1 = new FakeSplashElement();
+    dismissAppSplash({ getElementById: () => el1 } as unknown as Document, 0, transitionDone);
+    expect(transitionDone).not.toHaveBeenCalled();
+    el1.emit('transitionend');
+    expect(transitionDone).toHaveBeenCalledTimes(1);
+
+    // Fallback timer
+    const fallbackDone = vi.fn();
+    const el2 = new FakeSplashElement();
+    dismissAppSplash({ getElementById: () => el2 } as unknown as Document, 0, fallbackDone);
+    vi.advanceTimersByTime(250);
+    expect(fallbackDone).toHaveBeenCalledTimes(1);
+
+    // prefers-reduced-motion
+    const reducedDone = vi.fn();
+    vi.stubGlobal('window', {
+      matchMedia: () => ({ matches: true }),
+      __SANDBOX_IT_STOP_SPLASH_BG__: vi.fn(),
+    });
+    const el3 = new FakeSplashElement();
+    dismissAppSplash({ getElementById: () => el3 } as unknown as Document, 0, reducedDone);
+    expect(reducedDone).toHaveBeenCalledTimes(1);
   });
 });

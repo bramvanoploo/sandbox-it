@@ -55,7 +55,11 @@
         height: 100%;
         pointer-events: none;
         z-index: 0;
-        animation: vault-splash-in 200ms ease-out both;
+        opacity: 0;
+        transition: opacity 100ms ease-out;
+      }
+      #app-splash-bg.bg-ready {
+        opacity: 1;
       }
       #app-splash .splash-content {
         position: relative;
@@ -153,7 +157,10 @@
         #app-splash {
           transition: none;
         }
-        #app-splash-bg,
+        #app-splash-bg {
+          transition: none;
+          opacity: 1;
+        }
         #app-splash .splash-content {
           animation: none;
           opacity: 1;

@@ -1,6 +1,8 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-  import { invoke } from '@tauri-apps/api/core';
+  import { onMount, untrack } from 'svelte';
+  import { invoke, isTauri } from '@tauri-apps/api/core';
+  import { listen } from '@tauri-apps/api/event';
+  import { getCurrentWindow } from '@tauri-apps/api/window';
   import {
     ChevronLeft,
     ChevronRight,
@@ -40,7 +42,7 @@
   import LaunchTab from '$lib/components/tabs/LaunchTab.svelte';
   import { profilesApi } from '$lib/api/profiles';
   import { customPresetsApi } from '$lib/api/custom-presets';
-  import { sessionsApi } from '$lib/api/sessions';
+  import { mergeActivityBatch, sessionsApi } from '$lib/api/sessions';
   import { baselineFor } from '$lib/preset-diff';
   import { themeStore } from '$lib/theme.svelte';
   import { settingsStore } from '$lib/settings.svelte';
@@ -118,11 +120,21 @@
   let loadingProfiles = $state(true);
   let loadError = $state<string | null>(null);
 
+  let splashActive = $state(
+    typeof document !== 'undefined' && Boolean(document.getElementById('app-splash')),
+  );
+
   // Keep the pre-mount animated Isometric Vault splash visible until initial
   // profiles/state have loaded so the app never flashes an empty shell.
   $effect(() => {
-    if (!loadingProfiles) dismissAppSplash();
+    if (!loadingProfiles) {
+      dismissAppSplash(document, undefined, () => {
+        splashActive = false;
+      });
+    }
   });
+
+  const bgMode = $derived(settingsStore.appSettings.background_animation);
 
   let sessions = $state<SessionSummary[]>([]);
   let pendingAsks = $state<PendingAsk[]>([]);
@@ -170,22 +182,40 @@
       : null,
   );
 
+  const presetBaselineSpec = $derived.by(() => {
+    const p = selectedProfile;
+    if (!p) return null;
+    const presets = categories.find((c) => c.id === p.category)?.presets ?? [];
+    const ids = presets.length > 0 ? presets.map((pr) => pr.id) : [p.presetId];
+    return {
+      key: JSON.stringify([p.category, p.appType, p.target.workingDir ?? null, ids]),
+      category: p.category,
+      appType: p.appType,
+      workingDir: p.target.workingDir ?? undefined,
+      ids,
+    };
+  });
+
+  const presetBaselineKey = $derived(presetBaselineSpec?.key ?? null);
+
   // Every preset config of the selected profile's category: the Overview tab marks the profile's
   // own preset and detects tweaks that equal another preset exactly.
   $effect(() => {
-    const profile = selectedProfile;
-    const presets = categories.find((c) => c.id === profile?.category)?.presets ?? [];
-    if (!profile) {
+    if (!presetBaselineKey) {
+      presetBaselines = {};
+      return;
+    }
+    const spec = untrack(() => presetBaselineSpec);
+    if (!spec) {
       presetBaselines = {};
       return;
     }
     let cancelled = false;
     presetBaselines = {};
-    const ids = presets.length > 0 ? presets.map((p) => p.id) : [profile.presetId];
     Promise.all(
-      ids.map((id) =>
+      spec.ids.map((id) =>
         profilesApi
-          .presetBaseline(profile.category, id, profile.appType, profile.target.workingDir)
+          .presetBaseline(spec.category, id, spec.appType, spec.workingDir)
           .then((cfg) => [id, cfg] as const)
           .catch(() => null),
       ),
@@ -292,6 +322,16 @@
       if (list.length > 0 && !selectedId) {
         selectedId = list[0].id;
         void refreshActivityFor(list[0].id);
+      }
+      if (isTauri()) {
+        const pending = await sessionsApi.takePendingNavigation().catch(() => null);
+        if (pending && list.some((p) => p.id === pending.profileId)) {
+          selectedId = pending.profileId;
+          selectTab(pending.tab);
+          mainView = 'app';
+          launchConflicts = null;
+          if (pending.tab !== 'activity') void refreshActivityFor(pending.profileId);
+        }
       }
     } catch (err) {
       loadError = err instanceof Error ? err.message : String(err);
@@ -447,9 +487,11 @@
           arr.push(entry);
           grouped.set(entry.profileId, arr);
         }
-        for (const [pid] of grouped) {
-          void refreshActivityFor(pid);
+        const nextByProfile = { ...activityByProfile };
+        for (const [pid, entries] of grouped) {
+          nextByProfile[pid] = mergeActivityBatch(nextByProfile[pid] ?? [], entries);
         }
+        activityByProfile = nextByProfile;
       })
       .then((u) => unlisteners.push(u));
 
@@ -477,6 +519,35 @@
         if (nav.tab !== 'activity') void refreshActivityFor(nav.profileId);
       })
       .then((u) => unlisteners.push(u));
+
+    if (isTauri()) {
+      try {
+        void listen<boolean>('sandbox-it://window-visibility', (ev) => {
+          window.dispatchEvent(
+            new CustomEvent('sandbox-it:window-visibility', { detail: { visible: ev.payload } }),
+          );
+        })
+          .then((u) => unlisteners.push(u))
+          .catch(() => {
+            // Ignore if event listener is unavailable
+          });
+
+        void getCurrentWindow()
+          .isVisible()
+          .then((visible) => {
+            if (!visible) {
+              window.dispatchEvent(
+                new CustomEvent('sandbox-it:window-visibility', { detail: { visible: false } }),
+              );
+            }
+          })
+          .catch(() => {
+            // Ignore if unavailable
+          });
+      } catch {
+        // Ignore if Tauri window/event APIs are unavailable
+      }
+    }
 
     return () => {
       for (const unlisten of unlisteners) {
@@ -617,7 +688,13 @@
   </aside>
 
   <!-- Right Main Pane (Detail) -->
-  <main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+  <main class="relative flex-1 flex flex-col min-w-0 overflow-hidden">
+    {#if bgMode !== 'off' && !splashActive}
+      {#key bgMode}
+        <WaveGridBackground staticMode={bgMode === 'static'} />
+      {/key}
+    {/if}
+    <div class="relative z-10 flex-1 flex flex-col min-h-0 min-w-0 overflow-hidden">
     {#if mainView === 'wizard'}
       <div class="flex-1 min-h-0 overflow-auto p-6">
         <AddAppWizard
@@ -645,11 +722,8 @@
         <header class="h-12 px-5 border-b border-border bg-card/50 flex items-center shrink-0">
           <h2 class="text-sm font-semibold">Settings</h2>
         </header>
-        <div class="relative flex-1 min-h-0 overflow-hidden">
-          <WaveGridBackground />
-          <div class="relative z-10 h-full overflow-auto p-5">
-            <SettingsPage />
-          </div>
+        <div class="flex-1 min-h-0 overflow-auto p-5">
+          <SettingsPage />
         </div>
       {:else if mainView === 'about'}
         <header class="h-12 px-5 border-b border-border bg-card/50 flex items-center shrink-0">
@@ -803,10 +877,8 @@
         </div>
       </header>
 
-      <div class="relative flex-1 min-h-0 overflow-hidden">
-        <WaveGridBackground />
-        <div class="relative z-10 h-full overflow-auto p-5">
-          <div class="max-w-3xl mx-auto">
+      <div class="flex-1 min-h-0 overflow-auto p-5">
+        <div class="max-w-3xl mx-auto">
           {#key selectedProfile.id}
             {#if activeTab === 'overview'}
             <OverviewTab
@@ -881,8 +953,8 @@
           {/if}
           {/key}
         </div>
-        </div>
       </div>
     {/if}
+    </div>
   </main>
 </div>

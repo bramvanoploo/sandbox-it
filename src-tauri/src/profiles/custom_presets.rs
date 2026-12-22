@@ -68,12 +68,19 @@ impl CustomPresetStore {
             if path.extension().and_then(|e| e.to_str()) != Some("json") {
                 continue;
             }
-            let raw = fs::read_to_string(&path)
-                .map_err(|err| format!("Failed to read {}: {err}", path.display()))?;
-            out.push(
-                serde_json::from_str(&raw)
-                    .map_err(|err| format!("Invalid preset JSON in {}: {err}", path.display()))?,
-            );
+            let raw = match fs::read_to_string(&path) {
+                Ok(raw) => raw,
+                Err(err) => {
+                    eprintln!("sandbox-it: skipping unreadable preset {}: {err}", path.display());
+                    continue;
+                }
+            };
+            match serde_json::from_str(&raw) {
+                Ok(preset) => out.push(preset),
+                Err(err) => {
+                    eprintln!("sandbox-it: skipping invalid preset {}: {err}", path.display());
+                }
+            }
         }
         out.sort_by(|a, b| a.name.to_lowercase().cmp(&b.name.to_lowercase()));
         Ok(out)
@@ -298,6 +305,19 @@ mod tests {
                 "save with id {bad} must be rejected"
             );
         }
+    }
+
+    #[test]
+    fn list_skips_corrupt_preset_json() {
+        let store = temp_store();
+        store
+            .save(input("Valid Preset", PresetScope::Global, None))
+            .expect("save valid preset");
+        fs::write(store.dir.join("broken.json"), b"{not json").unwrap();
+
+        let listed = store.list().expect("list should skip corrupt preset");
+        assert_eq!(listed.len(), 1);
+        assert_eq!(listed[0].name, "Valid Preset");
     }
 
     #[test]

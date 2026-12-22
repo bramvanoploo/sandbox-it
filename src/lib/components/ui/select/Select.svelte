@@ -44,7 +44,7 @@
     </Select.Trigger>
     <Select.Portal>
       <Select.Content
-        class="w-full min-w-max rounded-md border border-input bg-card py-1 shadow-md"
+        class="z-[60] w-full min-w-max rounded-md border border-input bg-card py-1 shadow-md"
       >
         <Select.Viewport>
           {#each options as option (option.value)}

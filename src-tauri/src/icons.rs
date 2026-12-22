@@ -4,8 +4,37 @@ use std::sync::{Arc, Mutex, OnceLock};
 use std::time::Duration;
 
 const MAX_ICON_BYTES: u64 = 2 * 1024 * 1024;
+const UI_ICON_MAX_PX: u32 = 64;
 const CACHE_TTL: Duration = Duration::from_secs(30 * 86400);
+
+fn downscale_png_if_needed(bytes: &[u8], max_px: u32) -> Vec<u8> {
+    let Ok(img) = image::load_from_memory(bytes) else {
+        return bytes.to_vec();
+    };
+    if img.width() <= max_px && img.height() <= max_px {
+        return bytes.to_vec();
+    }
+    let resized = img.thumbnail(max_px, max_px);
+    let mut out = std::io::Cursor::new(Vec::new());
+    if resized.write_to(&mut out, image::ImageFormat::Png).is_ok() {
+        out.into_inner()
+    } else {
+        bytes.to_vec()
+    }
+}
 const B64: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+
+const fn make_b64_lut() -> [u8; 256] {
+    let mut lut = [0xffu8; 256];
+    let mut i = 0;
+    while i < 64 {
+        lut[B64[i] as usize] = i as u8;
+        i += 1;
+    }
+    lut
+}
+
+const B64_LUT: [u8; 256] = make_b64_lut();
 
 pub fn base64_encode(bytes: &[u8]) -> String {
     let mut out = String::with_capacity((bytes.len() + 2) / 3 * 4);
@@ -52,7 +81,11 @@ pub(crate) fn base64_decode(input: &str) -> Option<Vec<u8>> {
                     return None;
                 }
             } else {
-                vals[j] = B64.iter().position(|&b| b == c)? as u64;
+                let v = B64_LUT[c as usize];
+                if v == 0xff {
+                    return None;
+                }
+                vals[j] = v as u64;
             }
         }
         // Trailing '=' count: two pads → 1 byte, one pad → 2, none → 3.
@@ -129,13 +162,6 @@ fn candidates_for(name: &str, dirs: &[PathBuf]) -> Vec<PathBuf> {
     candidates
 }
 
-pub fn find_icon_file(name: &str, dirs: &[PathBuf]) -> Option<PathBuf> {
-    if !is_valid_icon_name(name) {
-        return None;
-    }
-    candidates_for(name, dirs).into_iter().next()
-}
-
 pub fn icon_data_url(name: &str, dirs: &[PathBuf]) -> Option<String> {
     if !is_valid_icon_name(name) {
         return None;
@@ -155,7 +181,12 @@ pub fn icon_data_url(name: &str, dirs: &[PathBuf]) -> Option<String> {
             "png" => "image/png",
             _ => continue,
         };
-        return Some(format!("data:{mime};base64,{}", base64_encode(&bytes)));
+        let encoded = if mime == "image/png" {
+            base64_encode(&downscale_png_if_needed(&bytes, UI_ICON_MAX_PX))
+        } else {
+            base64_encode(&bytes)
+        };
+        return Some(format!("data:{mime};base64,{encoded}"));
     }
     None
 }
@@ -245,7 +276,7 @@ fn run_to_temp_png(prefix: &str, build_cmd: impl FnOnce(&Path) -> std::process::
 fn sips_icns_to_png(path: &Path) -> Option<Vec<u8>> {
     run_to_temp_png("sandbox-it-icon", |tmp_png| {
         let mut cmd = std::process::Command::new("/usr/bin/sips");
-        cmd.args(["-s", "format", "png", "-z", "128", "128"])
+        cmd.args(["-s", "format", "png", "-z", "64", "64"])
             .arg(path)
             .arg("--out")
             .arg(tmp_png);
@@ -305,7 +336,7 @@ fn render_app_bundle_png(app_path: &Path) -> Option<Vec<u8>> {
         "sandbox-it-appicon-{}-{seq}.png",
         std::process::id()
     ));
-    let bytes = if render_app_bundle_png_to(app_path, &tmp_png, 128) {
+    let bytes = if render_app_bundle_png_to(app_path, &tmp_png, 64) {
         std::fs::read(&tmp_png).ok()
     } else {
         None
@@ -367,7 +398,7 @@ pub(crate) fn export_app_bundle_icns(app_path: &Path, dst_icns: &Path) -> bool {
 
 #[allow(dead_code)]
 fn extract_icns_png(path: &Path, bytes: &[u8]) -> Option<Vec<u8>> {
-    let png = extract_largest_png(bytes);
+    let png = extract_largest_png(bytes).map(|tile| downscale_png_if_needed(&tile, UI_ICON_MAX_PX));
     #[cfg(target_os = "macos")]
     let png = png.or_else(|| sips_icns_to_png(path));
     #[cfg(not(target_os = "macos"))]
@@ -580,7 +611,7 @@ pub async fn get_app_icon(name: String) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::{
-        base64_decode, base64_encode, disk_cache_file, extract_largest_png, find_icon_file,
+        base64_decode, base64_encode, disk_cache_file, extract_largest_png,
         icns_data_url, icns_path_data_url, icon_data_url, name_lock, read_disk_cache,
         resolve_app_icon, resolve_app_icon_png, write_disk_cache, DiskCacheEntry, ICON_CACHE,
         PNG_MAGIC,
@@ -658,8 +689,8 @@ mod tests {
         std::fs::create_dir_all(dir.join("theme/scalable/apps")).unwrap();
         std::fs::write(dir.join("theme/48x48/apps/foo.png"), b"png").unwrap();
         std::fs::write(dir.join("theme/scalable/apps/foo.svg"), b"<svg/>").unwrap();
-        let found = find_icon_file("foo", &[dir]).expect("svg should be found");
-        assert!(found.to_string_lossy().ends_with("foo.svg"));
+        let url = icon_data_url("foo", &[dir]).expect("svg should be found");
+        assert!(url.starts_with("data:image/svg+xml;base64,"));
     }
 
     #[test]
@@ -667,8 +698,8 @@ mod tests {
         let dir = tmp_dir("png-only");
         std::fs::create_dir_all(dir.join("theme/48x48/apps")).unwrap();
         std::fs::write(dir.join("theme/48x48/apps/foo.png"), b"png").unwrap();
-        let found = find_icon_file("foo", &[dir]).expect("png should be found");
-        assert!(found.to_string_lossy().ends_with("foo.png"));
+        let url = icon_data_url("foo", &[dir]).expect("png should be found");
+        assert!(url.starts_with("data:image/png;base64,"));
     }
 
     #[test]
@@ -676,15 +707,15 @@ mod tests {
         let dir = tmp_dir("too-deep");
         std::fs::create_dir_all(dir.join("a/b/c/d")).unwrap();
         std::fs::write(dir.join("a/b/c/d/foo.svg"), b"<svg/>").unwrap();
-        assert!(find_icon_file("foo", &[dir]).is_none());
+        assert!(icon_data_url("foo", &[dir]).is_none());
     }
 
     #[test]
     fn rejects_path_traversal_names() {
         let dir = tmp_dir("traversal");
-        assert!(find_icon_file("../../etc/passwd", &[dir.clone()]).is_none());
-        assert!(find_icon_file("..", &[dir.clone()]).is_none());
-        assert!(find_icon_file("", &[dir]).is_none());
+        assert!(icon_data_url("../../etc/passwd", &[dir.clone()]).is_none());
+        assert!(icon_data_url("..", &[dir.clone()]).is_none());
+        assert!(icon_data_url("", &[dir]).is_none());
     }
 
     #[test]
@@ -692,7 +723,7 @@ mod tests {
         let dir = tmp_dir("unknown");
         std::fs::write(dir.join("other.svg"), b"<svg/>").unwrap();
         std::fs::write(dir.join("other.png"), b"png").unwrap();
-        assert!(find_icon_file("definitely-not-an-icon", &[dir]).is_none());
+        assert!(icon_data_url("definitely-not-an-icon", &[dir]).is_none());
     }
 
     #[test]
@@ -700,8 +731,8 @@ mod tests {
         let dir = tmp_dir("match-among-decoys");
         std::fs::write(dir.join("aaa.svg"), b"<svg/>").unwrap();
         std::fs::write(dir.join("foo.svg"), b"<svg/>").unwrap();
-        let found = find_icon_file("foo", &[dir]).expect("foo.svg");
-        assert!(found.to_string_lossy().ends_with("foo.svg"));
+        let url = icon_data_url("foo", &[dir]).expect("foo.svg");
+        assert!(url.starts_with("data:image/svg+xml;base64,"));
     }
 
     #[test]
@@ -856,5 +887,24 @@ mod tests {
         let a = std::thread::spawn(|| resolve_app_icon("concurrent-foo"));
         let b = std::thread::spawn(|| resolve_app_icon("concurrent-foo"));
         assert_eq!(a.join().unwrap(), b.join().unwrap());
+    }
+
+    #[test]
+    fn downscale_png_shrinks_large_and_keeps_small() {
+        let mk_png = |w: u32, h: u32| -> Vec<u8> {
+            let img = image::RgbaImage::from_pixel(w, h, image::Rgba([10, 20, 30, 255]));
+            let mut cur = std::io::Cursor::new(Vec::new());
+            img.write_to(&mut cur, image::ImageFormat::Png).unwrap();
+            cur.into_inner()
+        };
+
+        let large = mk_png(128, 128);
+        let shrunk = super::downscale_png_if_needed(&large, super::UI_ICON_MAX_PX);
+        let decoded = image::load_from_memory(&shrunk).unwrap();
+        assert!(decoded.width() <= 64 && decoded.height() <= 64);
+
+        let small = mk_png(32, 32);
+        let kept = super::downscale_png_if_needed(&small, super::UI_ICON_MAX_PX);
+        assert_eq!(kept, small);
     }
 }

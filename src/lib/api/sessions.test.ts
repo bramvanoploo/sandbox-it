@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { filterAndSortActivity } from './sessions';
+import { filterAndSortActivity, mergeActivityBatch } from './sessions';
 import type { ActivityEntry } from '$lib/types/session';
 
 const sample: ActivityEntry[] = [
@@ -61,5 +61,23 @@ describe('filterAndSortActivity', () => {
       newestFirst: false,
     });
     expect(networkSearch.map((e) => e.id)).toEqual([2]);
+  });
+});
+
+describe('mergeActivityBatch', () => {
+  it('replaces coalesced entries in place, appends new entries, and caps size', () => {
+    const updated: ActivityEntry = {
+      ...sample[0],
+      count: 4,
+      lastSeen: '2026-12-17T00:00:05.000Z',
+    };
+    const added: ActivityEntry = {
+      ...sample[2],
+      id: 4,
+      target: 'new.example.com:443',
+    };
+    const merged = mergeActivityBatch(sample, [updated, added], 3);
+    expect(merged.map((e) => e.id)).toEqual([2, 3, 4]);
+    expect(mergeActivityBatch(sample, [updated, added], 10).find((e) => e.id === 1)?.count).toBe(4);
   });
 });

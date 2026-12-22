@@ -1,26 +1,19 @@
 <script lang="ts">
   import { onMount } from 'svelte';
 
-  interface WaveGridOptions {
+  interface Props {
     tiltDeg?: number;
     fog?: number;
     angleDeg?: number;
     density?: number;
     frequency?: number;
     speed?: number;
-    cols?: number;
-    rows?: number;
-    spacing?: number;
-    camDist?: number;
-    focalScale?: number;
     maxAlphaDark?: number;
     maxAlphaLight?: number;
     crestMix?: number;
     hoverMix?: number;
     swellScale?: number;
-  }
-
-  interface Props extends WaveGridOptions {
+    staticMode?: boolean;
     class?: string;
   }
 
@@ -36,6 +29,7 @@
     crestMix = 0.16,
     hoverMix = 0.35,
     swellScale = 0.55,
+    staticMode = false,
     class: className = '',
   }: Props = $props();
 
@@ -45,7 +39,7 @@
     const api = (
       globalThis as unknown as {
         __SANDBOX_IT_WAVE_GRID__?: {
-          start: (el: HTMLCanvasElement, opts: WaveGridOptions) => () => void;
+          start: (el: HTMLCanvasElement, opts: Omit<Props, 'class'>) => () => void;
         };
       }
     ).__SANDBOX_IT_WAVE_GRID__;
@@ -62,6 +56,7 @@
       crestMix,
       hoverMix,
       swellScale,
+      staticMode,
     });
   });
 </script>

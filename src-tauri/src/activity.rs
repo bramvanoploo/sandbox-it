@@ -1,8 +1,8 @@
 use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, VecDeque};
-use std::fs::{self, OpenOptions};
-use std::io::Write;
-use std::path::Path;
+use std::fs::{self, File, OpenOptions};
+use std::io::{BufWriter, Write};
+use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
@@ -128,9 +128,8 @@ fn parse_iso_millis(ts: &str) -> Option<i64> {
 }
 
 fn format_host_port(host: Option<&str>, port: Option<u64>, fallback: &str) -> String {
-    match (host, port) {
-        (Some(h), Some(p)) if h.contains(':') && !h.starts_with('[') => format!("[{h}]:{p}"),
-        (Some(h), Some(p)) => format!("{h}:{p}"),
+    match (host, port.and_then(|p| u16::try_from(p).ok())) {
+        (Some(h), Some(p)) => crate::sessions::format_host_port(h, p),
         (Some(h), None) => h.to_string(),
         _ => fallback.to_string(),
     }
@@ -440,39 +439,96 @@ impl ActivityStore {
     }
 }
 
-pub fn append_rotated_jsonl(
-    path: &Path,
-    entry: &ActivityEntry,
-    max_bytes: u64,
-) -> Result<(), String> {
-    if let Some(parent) = path.parent() {
-        fs::create_dir_all(parent)
-            .map_err(|err| format!("Failed to create {}: {err}", parent.display()))?;
+struct OpenLog {
+    path: PathBuf,
+    writer: BufWriter<File>,
+    bytes_written: u64,
+}
+
+/// Keeps one buffered log file handle open per profile and tracks written bytes
+/// in memory so bursts avoid per-event `create_dir_all` + `metadata` + `open`.
+#[derive(Default)]
+pub struct RotatedLogWriter {
+    files: HashMap<String, OpenLog>,
+}
+
+fn rotate_log_file(path: &Path) -> Result<(), String> {
+    let rotated = PathBuf::from(format!("{}.1", path.display()));
+    let _ = fs::remove_file(&rotated);
+    fs::rename(path, &rotated)
+        .map_err(|err| format!("Failed rotating log {}: {err}", path.display()))
+}
+
+impl RotatedLogWriter {
+    pub fn append(
+        &mut self,
+        profile_id: &str,
+        path: &Path,
+        entry: &ActivityEntry,
+        max_bytes: u64,
+    ) -> Result<(), String> {
+        let mut line = serde_json::to_vec(entry)
+            .map_err(|err| format!("Failed serializing activity entry: {err}"))?;
+        line.push(b'\n');
+
+        let needs_reopen = self
+            .files
+            .get(profile_id)
+            .map(|log| log.path != path || log.bytes_written >= max_bytes)
+            .unwrap_or(true);
+
+        if needs_reopen {
+            if let Some(mut old) = self.files.remove(profile_id) {
+                let _ = old.writer.flush();
+                if old.path == path && old.bytes_written >= max_bytes {
+                    rotate_log_file(path)?;
+                }
+            }
+            if let Some(parent) = path.parent() {
+                fs::create_dir_all(parent)
+                    .map_err(|err| format!("Failed to create {}: {err}", parent.display()))?;
+            }
+            let existing_len = fs::metadata(path).map(|m| m.len()).unwrap_or(0);
+            let bytes_written = if existing_len >= max_bytes {
+                rotate_log_file(path)?;
+                0
+            } else {
+                existing_len
+            };
+            let file = OpenOptions::new()
+                .create(true)
+                .append(true)
+                .open(path)
+                .map_err(|err| format!("Failed opening {}: {err}", path.display()))?;
+            self.files.insert(
+                profile_id.to_string(),
+                OpenLog {
+                    path: path.to_path_buf(),
+                    writer: BufWriter::new(file),
+                    bytes_written,
+                },
+            );
+        }
+
+        let log = self.files.get_mut(profile_id).expect("log writer just inserted");
+        log.writer
+            .write_all(&line)
+            .map_err(|err| format!("Failed writing {}: {err}", path.display()))?;
+        log.bytes_written = log.bytes_written.saturating_add(line.len() as u64);
+        Ok(())
     }
 
-    if let Ok(meta) = fs::metadata(path) {
-        if meta.len() >= max_bytes {
-            let rotated = Path::new(&format!("{}.1", path.display())).to_path_buf();
-            let _ = fs::remove_file(&rotated);
-            fs::rename(path, &rotated)
-                .map_err(|err| format!("Failed rotating log {}: {err}", path.display()))?;
+    pub fn flush_all(&mut self) {
+        for log in self.files.values_mut() {
+            let _ = log.writer.flush();
         }
     }
 
-    let mut line = serde_json::to_vec(entry)
-        .map_err(|err| format!("Failed serializing activity entry: {err}"))?;
-    line.push(b'\n');
-
-    let mut file = OpenOptions::new()
-        .create(true)
-        .append(true)
-        .open(path)
-        .map_err(|err| format!("Failed opening {}: {err}", path.display()))?;
-
-    file.write_all(&line)
-        .map_err(|err| format!("Failed writing {}: {err}", path.display()))?;
-
-    Ok(())
+    pub fn remove(&mut self, profile_id: &str) {
+        if let Some(mut log) = self.files.remove(profile_id) {
+            let _ = log.writer.flush();
+        }
+    }
 }
 
 #[cfg(test)]
@@ -642,14 +698,15 @@ mod tests {
     }
 
     #[test]
-    fn test_append_rotated_jsonl_enforces_size_cap() {
+    fn test_rotated_log_writer_buffers_and_rotates() {
         let unique = SystemTime::now()
             .duration_since(UNIX_EPOCH)
             .unwrap()
             .as_nanos();
-        let dir = std::env::temp_dir().join(format!("sandbox-it-actlog-{unique}"));
+        let dir = std::env::temp_dir().join(format!("sandbox-it-buflog-{unique}"));
         fs::create_dir_all(&dir).unwrap();
         let log_path: PathBuf = dir.join("app1.jsonl");
+        let mut writer = RotatedLogWriter::default();
 
         for i in 0..10 {
             let entry = ActivityEntry {
@@ -665,8 +722,12 @@ mod tests {
                 rule: None,
                 raw_line: "raw".to_string(),
             };
-            append_rotated_jsonl(&log_path, &entry, 400).expect("append should succeed");
+            writer
+                .append("app1", &log_path, &entry, 400)
+                .expect("buffered append should succeed");
         }
+        writer.flush_all();
+        writer.remove("app1");
 
         let rotated = PathBuf::from(format!("{}.1", log_path.display()));
         assert!(log_path.is_file());

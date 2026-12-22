@@ -19,12 +19,15 @@
 
   type OutcomeFilter = 'all' | 'blocked' | 'allowed';
 
+  const VISIBLE_STEP = 200;
+
   let outcome = $state<OutcomeFilter>('all');
   let selectedTypes = $state<Set<ActivityKind>>(
     new Set(['network', 'files', 'system', 'session']),
   );
   let keyword = $state('');
   let newestFirst = $state(true);
+  let visibleLimit = $state(VISIBLE_STEP);
   let inFlightTarget = $state<string | null>(null);
   let actionMessage = $state<string | null>(null);
 
@@ -35,7 +38,7 @@
     return c.display || c.audioPlayback || c.audioCapture || c.desktopPortals;
   });
 
-  const visibleEntries = $derived(
+  const filteredEntries = $derived(
     filterAndSortActivity(entries, {
       outcome,
       kinds: selectedTypes,
@@ -43,6 +46,9 @@
       newestFirst,
     }),
   );
+
+  const visibleEntries = $derived(filteredEntries.slice(0, visibleLimit));
+  const remainingCount = $derived(Math.max(0, filteredEntries.length - visibleEntries.length));
 
   function toggleType(kind: ActivityKind) {
     const next = new Set(selectedTypes);
@@ -225,6 +231,18 @@
             {/if}
           </div>
         {/each}
+        {#if remainingCount > 0}
+          <div class="px-3 py-2 flex items-center justify-between gap-2 text-[11px] text-muted-foreground bg-card/50">
+            <span>Showing {visibleEntries.length} of {filteredEntries.length}</span>
+            <Button
+              variant="outline"
+              size="sm"
+              onclick={() => (visibleLimit += VISIBLE_STEP)}
+            >
+              Show more ({Math.min(VISIBLE_STEP, remainingCount)})
+            </Button>
+          </div>
+        {/if}
       </div>
     {/if}
   </Card>

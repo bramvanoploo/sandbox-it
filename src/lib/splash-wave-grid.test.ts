@@ -12,6 +12,9 @@ interface WaveGridApi {
     frequency: number;
     maxAlphaDark: number;
     maxAlphaLight: number;
+    maxFps: number;
+    maxDpr: number;
+    idleTimeoutMs: number;
   };
   parseCssColor: (raw: string, fallback: Rgb) => Rgb;
   blendRgb: (a: Rgb, b: Rgb, t: number) => Rgb;
@@ -49,6 +52,12 @@ describe('splash-wave-grid helpers', () => {
     expect(api.DEFAULTS.angleDeg).toBe(0);
     expect(api.DEFAULTS.density).toBe(1);
     expect(api.DEFAULTS.frequency).toBe(1);
+  });
+
+  it('uses lightweight 20 fps, dpr 1, and 10 s idle timeout defaults', () => {
+    expect(api.DEFAULTS.maxFps).toBe(20);
+    expect(api.DEFAULTS.maxDpr).toBe(1);
+    expect(api.DEFAULTS.idleTimeoutMs).toBe(10000);
   });
 
   it('parses hex, rgb, rgba, and falls back on invalid colors', () => {

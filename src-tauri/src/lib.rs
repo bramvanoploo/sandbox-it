@@ -16,10 +16,82 @@ pub mod sidecar;
 pub mod theme;
 pub mod tray;
 
-use tauri::Manager;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Mutex, OnceLock};
+use tauri::{Emitter, Manager};
+
+#[derive(Debug, Clone, serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PendingNavigation {
+    pub profile_id: String,
+    pub tab: String,
+}
+
+static TRAY_INIT_OK: AtomicBool = AtomicBool::new(false);
+static PENDING_NAVIGATE: OnceLock<Mutex<Option<PendingNavigation>>> = OnceLock::new();
 
 fn should_show_window(start_hidden: bool, tray_init_ok: bool) -> bool {
     !start_hidden || !tray_init_ok
+}
+
+pub fn apply_initial_window_bg(window: &tauri::WebviewWindow) {
+    // Paint the native window in the theme's background while the webview loads,
+    // so startup never flashes white. Detection is fast on macOS and omarchy/KDE
+    // hosts; slower hosts simply keep the default until the color lands.
+    let bg_window = window.clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        let settings = settings::load_settings();
+        let theme = theme::detect_system_theme();
+        let _ = bg_window.set_background_color(Some(theme::initial_window_background(
+            &settings.theme_mode,
+            &theme,
+        )));
+    });
+}
+
+/// Show the existing main window, or recreate it from config after it was
+/// destroyed by close-to-tray / start-hidden. Returns `true` when recreated.
+pub fn show_or_recreate_main_window(app: &tauri::AppHandle) -> bool {
+    if let Some(window) = app.get_webview_window("main") {
+        let _ = window.show();
+        let _ = window.unminimize();
+        let _ = window.emit("sandbox-it://window-visibility", true);
+        let _ = window.set_focus();
+        return false;
+    }
+
+    let Some(cfg) = app.config().app.windows.first() else {
+        return false;
+    };
+    match tauri::WebviewWindowBuilder::from_config(app, cfg) {
+        Ok(builder) => match builder.visible(true).build() {
+            Ok(window) => {
+                apply_initial_window_bg(&window);
+                let _ = window.show();
+                let _ = window.set_focus();
+                true
+            }
+            Err(err) => {
+                eprintln!("sandbox-it: failed to recreate main window: {err}");
+                false
+            }
+        },
+        Err(err) => {
+            eprintln!("sandbox-it: failed to configure recreated main window: {err}");
+            false
+        }
+    }
+}
+
+pub fn set_pending_navigation(profile_id: String, tab: String) {
+    let slot = PENDING_NAVIGATE.get_or_init(|| Mutex::new(None));
+    *slot.lock().unwrap_or_else(|e| e.into_inner()) = Some(PendingNavigation { profile_id, tab });
+}
+
+#[tauri::command]
+fn take_pending_navigation() -> Option<PendingNavigation> {
+    let slot = PENDING_NAVIGATE.get_or_init(|| Mutex::new(None));
+    slot.lock().unwrap_or_else(|e| e.into_inner()).take()
 }
 
 #[cfg(test)]
@@ -70,35 +142,15 @@ pub fn run() {
                 eprintln!("sandbox-it tray init warning: {err}");
             }
             let tray_ok = tray_result.is_ok();
+            TRAY_INIT_OK.store(tray_ok, Ordering::Relaxed);
 
             if let Some(window) = app.get_webview_window("main") {
-                // Paint the native window in the theme's background while the
-                // webview loads, so startup never flashes white. Detection is
-                // fast on macOS and omarchy/KDE hosts; slower hosts simply keep
-                // the default until the color lands.
-                let bg_window = window.clone();
-                tauri::async_runtime::spawn_blocking(move || {
-                    let settings = settings::load_settings();
-                    let theme = theme::detect_system_theme();
-                    let _ = bg_window.set_background_color(Some(theme::initial_window_background(
-                        &settings.theme_mode,
-                        &theme,
-                    )));
-                });
                 if should_show_window(settings::load_settings().start_hidden, tray_ok) {
+                    apply_initial_window_bg(&window);
                     let _ = window.show();
-                }
-                if tray_ok {
-                    // Without a tray there is no way back from a hidden window.
-                    let tray_window = window.clone();
-                    window.on_window_event(move |event| {
-                        if let tauri::WindowEvent::CloseRequested { api, .. } = event {
-                            if settings::load_settings().close_to_tray {
-                                api.prevent_close();
-                                let _ = tray_window.hide();
-                            }
-                        }
-                    });
+                } else {
+                    // Destroy the hidden webview so no WebKit processes linger at idle.
+                    let _ = window.destroy();
                 }
             }
             Ok(())
@@ -145,20 +197,26 @@ pub fn run() {
             settings::get_app_settings,
             settings::set_app_settings,
             icons::get_app_icon,
+            take_pending_navigation,
         ])
         .build(tauri::generate_context!())
         .expect("error while building sandbox-it")
         .run(|app_handle, event| {
+            if let tauri::RunEvent::ExitRequested { api, code, .. } = &event {
+                if code.is_none()
+                    && TRAY_INIT_OK.load(Ordering::Relaxed)
+                    && settings::load_settings().close_to_tray
+                {
+                    api.prevent_exit();
+                }
+            }
             #[cfg(target_os = "macos")]
             if let tauri::RunEvent::Reopen {
                 has_visible_windows: false,
                 ..
             } = event
             {
-                if let Some(window) = app_handle.get_webview_window("main") {
-                    let _ = window.show();
-                    let _ = window.set_focus();
-                }
+                let _ = show_or_recreate_main_window(app_handle);
             }
             if let tauri::RunEvent::Exit = event {
                 let manager = app_handle.state::<sessions::SessionManager>();
