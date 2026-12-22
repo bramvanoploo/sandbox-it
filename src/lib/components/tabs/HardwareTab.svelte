@@ -24,7 +24,7 @@
   let saveError = $state<string | null>(null);
   let newDevicePath = $state('');
 
-  const changed = $derived(diffSandbox(profile.sandbox, baseline, profile.inferenceServers));
+  const changed = $derived(diffSandbox({ sandbox: profile.sandbox, baseline, inference: profile.inferenceServers }));
 
   const capabilitiesMeta = $derived(
     (

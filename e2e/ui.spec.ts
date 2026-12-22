@@ -59,10 +59,9 @@ test('exact match activates the built-in preset and hides the save card', async 
 test('exact match with prompt overrides is not auto-applied', async ({ tauriPage, page }) => {
   await tauriPage.getByRole('button', { name: /E2E Prompt(?! Offline)/ }).click();
   // The apply commands clear the prompt allow-list; auto-activation must not
-  // destroy user data without confirmation: the match stays un-applied.
-  await expect(
-    tauriPage.getByRole('button', { name: /Safe Browsing/ }).getByText('Active'),
-  ).toBeVisible();
+  // destroy user data without confirmation: the match stays un-applied and is
+  // never claimed as Active.
+  await expect(tauriPage.getByText('Active')).toHaveCount(0);
   await expect(tauriPage.getByText('Save as custom preset')).toHaveCount(0);
   const calls = await getCapturedInvokes(page);
   expect(calls.some((c) => c.cmd === 'apply_preset_to_profile')).toBe(false);
@@ -72,10 +71,9 @@ test('exact match with prompt overrides is not auto-applied', async ({ tauriPage
 test('guard-suppressed match of another preset hides the save card', async ({ tauriPage, page }) => {
   await tauriPage.getByRole('button', { name: /E2E Prompt Offline/ }).click();
   // Matches offline-browsing (not its stored safe-browsing); the guard suppresses
-  // the apply, and the card must diff against the matched preset → hidden.
-  await expect(
-    tauriPage.getByRole('button', { name: /Offline Browsing/ }).getByText('Active'),
-  ).toBeVisible();
+  // the apply, the card diffs against the matched preset → hidden, and the
+  // un-applied match is never claimed as Active.
+  await expect(tauriPage.getByText('Active')).toHaveCount(0);
   await expect(tauriPage.getByText('Save as custom preset')).toHaveCount(0);
   const calls = await getCapturedInvokes(page);
   expect(calls.some((c) => c.cmd === 'apply_preset_to_profile')).toBe(false);

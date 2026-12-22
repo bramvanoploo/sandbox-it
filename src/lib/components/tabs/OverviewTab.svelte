@@ -10,6 +10,8 @@
   import { profilesApi } from '$lib/api/profiles';
   import { sessionsApi } from '$lib/api/sessions';
   import { describeChanges, matchingCustomPreset, matchingPresetId } from '$lib/preset-diff';
+  import type { SandboxCompare } from '$lib/preset-diff';
+  import ModifiedPill from '$lib/components/ModifiedPill.svelte';
   import type { ChangeArea } from '$lib/preset-diff';
   import type {
     AppCategory,
@@ -66,13 +68,13 @@
   let manageError = $state<string | null>(null);
 
   /** Exact match wins over the stored presetId; a custom preset hides the built-in selection. */
+  const compare = $derived<SandboxCompare>({
+    sandbox: profile.sandbox,
+    baseline,
+    inference: profile.inferenceServers,
+  });
   const matchedBuiltinId = $derived(
-    matchingPresetId(
-      category?.presets ?? [],
-      presetBaselines,
-      profile.sandbox,
-      profile.inferenceServers,
-    ),
+    matchingPresetId(category?.presets ?? [], presetBaselines, compare),
   );
   const selectedPresetId = $derived(
     matchedBuiltinId ?? (profile.customPresetId ? null : profile.presetId),
@@ -80,21 +82,28 @@
   // The pill counts changes against the selected entry's own config, so an exact match reads
   // "Active" (0) instead of "Modified · N" against the original baseline.
   const selectedChanges = $derived(
-    describeChanges(
-      profile.sandbox,
-      selectedPresetId ? presetBaselines[selectedPresetId] ?? baseline : baseline,
-      profile.inferenceServers,
-    ),
+    describeChanges({
+      sandbox: profile.sandbox,
+      baseline: selectedPresetId ? presetBaselines[selectedPresetId] ?? baseline : baseline,
+      inference: profile.inferenceServers,
+    }),
   );
+  /** Stored state of "this preset is actually applied" — what the badge may claim. The
+   * highlight shows the selected (matched-or-stored) entry; the badge only claims what was
+   * applied, so a guard-suppressed match is never presented as active. */
+  function isBuiltinActive(id: string): boolean {
+    return profile.presetId === id && !profile.customized && !profile.customPresetId;
+  }
+  function isCustomActive(id: string): boolean {
+    return profile.customPresetId === id && !profile.customized;
+  }
   const applicablePresets = $derived(
     customPresets.filter(
       (p) => p.scope === 'global' || (p.scope === 'category' && p.categoryId === profile.category),
     ),
   );
 
-  const matchedCustom = $derived(
-    matchingCustomPreset(applicablePresets, profile.sandbox, profile.inferenceServers),
-  );
+  const matchedCustom = $derived(matchingCustomPreset(applicablePresets, compare));
 
   // Exact match ⇒ that preset becomes active. Built-in wins over custom. An exact match changes
   // no config values, so even a running sandbox already equals the preset: activate directly,
@@ -116,14 +125,14 @@
     }
     const builtinId = matchedBuiltinId;
     if (builtinId) {
-      if (profile.presetId === builtinId && !profile.customized && !profile.customPresetId) return;
+      if (isBuiltinActive(builtinId)) return;
       const preset = category?.presets.find((p) => p.id === builtinId);
       if (preset) void applyPreset(preset, false);
       return;
     }
     const custom = matchedCustom;
     if (!custom) return;
-    if (profile.customPresetId === custom.id && !profile.customized) return;
+    if (isCustomActive(custom.id)) return;
     void applyCustom(custom, false);
   });
   const basedOn = $derived(customPresets.find((p) => p.id === profile.customPresetId) ?? null);
@@ -250,7 +259,7 @@
   }
 
   function handlePresetClick(preset: PresetDefinition) {
-    if (preset.id === profile.presetId && !profile.customized && !profile.customPresetId) return;
+    if (isBuiltinActive(preset.id)) return;
     if (profile.customized || profile.customPresetId || isRunning) {
       pendingPreset = preset;
     } else {
@@ -306,7 +315,7 @@
   }
 
   function handleCustomClick(preset: CustomPreset) {
-    if (preset.id === profile.customPresetId && !profile.customized) return;
+    if (isCustomActive(preset.id)) return;
     if (profile.customized || isRunning) {
       pendingCustom = preset;
     } else {
@@ -512,22 +521,16 @@
                   <Badge variant="success">Recommended</Badge>
                 {/if}
                 {#if isPrimary}
-                  {@const baselineKnown =
-                    selectedPresetId === null || presetBaselines[selectedPresetId] !== undefined}
-                  {#if baselineKnown}
-                    {#if selectedChanges.length > 0}
-                      <span
-                        class="rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-medium text-amber-600 dark:text-amber-400"
-                        title="This preset is selected, but the profile differs from it"
-                      >
-                        Modified · {selectedChanges.length}
-                      </span>
-                    {:else}
-                      <Badge variant="default">
-                        <Check class="size-3" />
-                        Active
-                      </Badge>
-                    {/if}
+                  {#if isBuiltinActive(preset.id)}
+                    <Badge variant="default">
+                      <Check class="size-3" />
+                      Active
+                    </Badge>
+                  {:else if selectedChanges.length > 0}
+                    <ModifiedPill
+                      count={selectedChanges.length}
+                      title="This preset is selected, but the profile differs from it"
+                    />
                   {/if}
                 {/if}
               </div>
@@ -645,7 +648,7 @@
       {#if applicablePresets.length > 0}
         <div class="space-y-2">
           {#each applicablePresets as preset (preset.id)}
-            {@const isActive = preset.id === profile.customPresetId && !profile.customized}
+            {@const isActive = isCustomActive(preset.id)}
             <button
               type="button"
               disabled={applying}

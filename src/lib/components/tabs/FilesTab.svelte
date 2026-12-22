@@ -26,7 +26,7 @@
   let saveError = $state<string | null>(null);
 
   const fs = $derived(profile.sandbox.filesystem);
-  const changed = $derived(diffSandbox(profile.sandbox, baseline, profile.inferenceServers));
+  const changed = $derived(diffSandbox({ sandbox: profile.sandbox, baseline, inference: profile.inferenceServers }));
 
   async function resetAction(key: SandboxFieldKey) {
     saving = true;

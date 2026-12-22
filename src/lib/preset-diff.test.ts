@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { baselineFor, describeChanges, diffSandbox, matchingCustomPreset, matchingPresetId, resetField } from './preset-diff';
+import {
+  baselineFor,
+  describeChanges,
+  diffSandbox,
+  matchingCustomPreset,
+  matchingPresetId,
+  resetField,
+} from './preset-diff';
 import { inferenceRules } from './inference';
 import type {
   AppProfile,
@@ -29,6 +36,9 @@ function baseSandbox(): SandboxRuntimeConfig {
   };
 }
 
+const cloneSandbox = (s: SandboxRuntimeConfig): SandboxRuntimeConfig =>
+  JSON.parse(JSON.stringify(s)) as SandboxRuntimeConfig;
+
 function sampleProfile(sandbox: SandboxRuntimeConfig): AppProfile {
   return {
     schemaVersion: 1,
@@ -56,11 +66,11 @@ function sampleProfile(sandbox: SandboxRuntimeConfig): AppProfile {
 describe('diffSandbox', () => {
   it('flags only changed fields', () => {
     const baseline = baseSandbox();
-    const current = JSON.parse(JSON.stringify(baseline)) as SandboxRuntimeConfig;
+    const current = cloneSandbox(baseline);
     current.capabilities!.gpu = true;
     current.network.allowedDomains.push('other.com:443');
 
-    const changed = diffSandbox(current, baseline);
+    const changed = diffSandbox({ sandbox: current, baseline });
     expect(changed).toEqual(new Set(['cap.gpu', 'net.allowed']));
   });
 
@@ -68,10 +78,10 @@ describe('diffSandbox', () => {
     const ollama = { serverId: 'ollama', host: '127.0.0.1', port: 11434 };
     const baseline = baseSandbox();
     baseline.network.allowedDomains = ['localhost:8080', '127.0.0.1:8080', '[::1]:8080'];
-    const current = JSON.parse(JSON.stringify(baseline)) as SandboxRuntimeConfig;
+    const current = cloneSandbox(baseline);
     current.network.allowedDomains = inferenceRules(ollama);
 
-    expect(diffSandbox(current, baseline, [ollama]).size).toBe(0);
+    expect(diffSandbox({ sandbox: current, baseline, inference: [ollama] }).size).toBe(0);
   });
 
   it('baselineFor falls back when the preset is missing', () => {
@@ -93,7 +103,7 @@ describe('diffSandbox', () => {
 
   it('resetField restores the baseline value', () => {
     const baseline = baseSandbox();
-    const current = JSON.parse(JSON.stringify(baseline)) as SandboxRuntimeConfig;
+    const current = cloneSandbox(baseline);
     current.capabilities!.gpu = true;
     current.network.allowedDomains.push('extra.com:443');
     const profile = sampleProfile(current);
@@ -103,14 +113,14 @@ describe('diffSandbox', () => {
 
     expect(profile.sandbox.capabilities!.gpu).toBe(false);
     expect(profile.sandbox.network.allowedDomains).toEqual(['example.com:443']);
-    expect(diffSandbox(profile.sandbox, baseline).size).toBe(0);
+    expect(diffSandbox({ sandbox: profile.sandbox, baseline }).size).toBe(0);
   });
 
   it('resetting net.allowed keeps inference server rules', () => {
     const ollama = { serverId: 'ollama', host: 'localhost', port: 11434 };
     const baseline = baseSandbox();
     baseline.network.allowedDomains = ['localhost:8080', '127.0.0.1:8080', '[::1]:8080'];
-    const current = JSON.parse(JSON.stringify(baseline)) as SandboxRuntimeConfig;
+    const current = cloneSandbox(baseline);
     current.network.allowedDomains = ['localhost:8080', 'user-added.com:443'];
     const profile = sampleProfile(current);
     profile.inferenceServers = [ollama];
@@ -119,19 +129,19 @@ describe('diffSandbox', () => {
 
     // Baseline loopback trio replaced by the selected server's rules, not dropped.
     expect(profile.sandbox.network.allowedDomains).toEqual(inferenceRules(ollama));
-    expect(diffSandbox(profile.sandbox, baseline, [ollama]).size).toBe(0);
+    expect(diffSandbox({ sandbox: profile.sandbox, baseline, inference: [ollama] }).size).toBe(0);
   });
 
   it('diffs and resets macOS Seatbelt flags and allowMachLookup', () => {
     const baseline = baseSandbox();
-    const current = JSON.parse(JSON.stringify(baseline)) as SandboxRuntimeConfig;
+    const current = cloneSandbox(baseline);
     current.allowBrowserProcess = true;
     current.allowAppleEvents = true;
     current.allowProcessSignals = true;
     current.enableWeakerNetworkIsolation = true;
     current.network.allowMachLookup = ['com.apple.pasteboard.1'];
 
-    const changed = diffSandbox(current, baseline);
+    const changed = diffSandbox({ sandbox: current, baseline });
     expect(changed.has('mac.allowBrowserProcess')).toBe(true);
     expect(changed.has('mac.allowAppleEvents')).toBe(true);
     expect(changed.has('mac.allowProcessSignals')).toBe(true);
@@ -148,18 +158,32 @@ describe('diffSandbox', () => {
     ] as const) {
       resetField(profile, key, baseline);
     }
-    expect(diffSandbox(profile.sandbox, baseline).size).toBe(0);
+    expect(diffSandbox({ sandbox: profile.sandbox, baseline }).size).toBe(0);
+  });
+
+  it('a plain→literal fs tweak is flagged and described', () => {
+    const baseline = baseSandbox();
+    const current = cloneSandbox(baseline);
+    current.filesystem.allowWrite = [{ path: '~/Music', literal: true }];
+
+    const changed = diffSandbox({ sandbox: current, baseline });
+    expect(changed.has('fs.allowWrite')).toBe(true);
+    const [only] = describeChanges({ sandbox: current, baseline }).filter(
+      (c) => c.label === 'Can edit',
+    );
+    expect(only.detail).toContain('+ ~/Music (literal)');
+    expect(only.detail).toContain('− ~/Music');
   });
 });
 
 describe('describeChanges', () => {
   it('describes toggle and list changes with values', () => {
     const baseline = baseSandbox();
-    const current = JSON.parse(JSON.stringify(baseline)) as SandboxRuntimeConfig;
+    const current = cloneSandbox(baseline);
     current.capabilities!.gpu = true;
     current.network.allowedDomains.push('other.com:443');
 
-    const changes = describeChanges(current, baseline);
+    const changes = describeChanges({ sandbox: current, baseline });
     expect(changes).toContainEqual({
       area: 'hardware',
       label: 'GPU Acceleration',
@@ -176,15 +200,15 @@ describe('describeChanges', () => {
     const ollama = { serverId: 'ollama', host: '127.0.0.1', port: 11434 };
     const baseline = baseSandbox();
     baseline.network.allowedDomains = ['localhost:8080', '127.0.0.1:8080', '[::1]:8080'];
-    const current = JSON.parse(JSON.stringify(baseline)) as SandboxRuntimeConfig;
+    const current = cloneSandbox(baseline);
     current.network.allowedDomains = inferenceRules(ollama);
 
-    expect(describeChanges(current, baseline, [ollama])).toEqual([]);
+    expect(describeChanges({ sandbox: current, baseline, inference: [ollama] })).toEqual([]);
   });
 
   it('caps list details at three entries', () => {
     const baseline = baseSandbox();
-    const current = JSON.parse(JSON.stringify(baseline)) as SandboxRuntimeConfig;
+    const current = cloneSandbox(baseline);
     current.network.allowedDomains = [
       ...baseline.network.allowedDomains,
       'a.com:443',
@@ -194,8 +218,21 @@ describe('describeChanges', () => {
       'e.com:443',
     ];
 
-    const [only] = describeChanges(current, baseline).filter((c) => c.label === 'Allowed websites');
+    const [only] = describeChanges({ sandbox: current, baseline }).filter(
+      (c) => c.label === 'Allowed websites',
+    );
     expect(only.detail).toBe('+ a.com:443, + b.com:443, + c.com:443, +2 more');
+  });
+
+  it('describes credential entries as path/name: mode', () => {
+    const baseline = baseSandbox();
+    const current = cloneSandbox(baseline);
+    current.credentials = { files: [{ path: '~/.aws/credentials', mode: 'mask' }] };
+
+    const [only] = describeChanges({ sandbox: current, baseline }).filter(
+      (c) => c.label === 'Credential files',
+    );
+    expect(only.detail).toBe('+ ~/.aws/credentials: mask');
   });
 });
 
@@ -207,51 +244,66 @@ describe('matchingPresetId', () => {
 
   it('returns the preset the config equals exactly', () => {
     const a = baseSandbox();
-    const b = JSON.parse(JSON.stringify(a)) as SandboxRuntimeConfig;
+    const b = cloneSandbox(a);
     b.network.allowedDomains = ['example.com:443', 'extra.com:443'];
 
-    expect(matchingPresetId(presets, { a, b }, b)).toBe('b');
-    expect(matchingPresetId(presets, { a, b }, a)).toBe('a');
-    expect(matchingPresetId(presets, { a }, b)).toBeNull();
+    expect(matchingPresetId(presets, { a, b }, { sandbox: b, baseline: b })).toBe('b');
+    expect(matchingPresetId(presets, { a, b }, { sandbox: a, baseline: a })).toBe('a');
+    expect(matchingPresetId(presets, { a }, { sandbox: b, baseline: b })).toBeNull();
+  });
+
+  it('ignores inference-derived loopback rules', () => {
+    const ollama = { serverId: 'ollama', host: '127.0.0.1', port: 11434 };
+    const a = baseSandbox();
+    a.network.allowedDomains = ['localhost:8080', '127.0.0.1:8080', '[::1]:8080'];
+    const current = cloneSandbox(a);
+    current.network.allowedDomains = inferenceRules(ollama);
+
+    expect(
+      matchingPresetId(presets, { a }, { sandbox: current, baseline: current, inference: [ollama] }),
+    ).toBe('a');
   });
 });
 
 describe('matchingCustomPreset', () => {
   it('returns the preset the config equals exactly', () => {
     const a = baseSandbox();
-    const b = JSON.parse(JSON.stringify(a)) as SandboxRuntimeConfig;
+    const b = cloneSandbox(a);
     b.network.allowedDomains = ['example.com:443', 'extra.com:443'];
     const pa: CustomPreset = { id: 'a', name: 'A', scope: 'global', config: a };
     const pb: CustomPreset = { id: 'b', name: 'B', scope: 'global', config: b };
 
-    expect(matchingCustomPreset([pa, pb], b)?.id).toBe('b');
-    expect(matchingCustomPreset([pb, pa], a)?.id).toBe('a');
-    expect(matchingCustomPreset([pa], b)).toBeNull();
+    expect(matchingCustomPreset([pa, pb], { sandbox: b, baseline: b })?.id).toBe('b');
+    expect(matchingCustomPreset([pb, pa], { sandbox: a, baseline: a })?.id).toBe('a');
+    expect(matchingCustomPreset([pa], { sandbox: b, baseline: b })).toBeNull();
   });
 
   it('returns null for an empty list', () => {
-    expect(matchingCustomPreset([], baseSandbox())).toBeNull();
+    expect(matchingCustomPreset([], { sandbox: baseSandbox(), baseline: baseSandbox() })).toBeNull();
   });
 
   it('inference-derived loopback rules are not modifications', () => {
     const ollama = { serverId: 'ollama', host: '127.0.0.1', port: 11434 };
     const presetConfig = baseSandbox();
     presetConfig.network.allowedDomains = [];
-    const current = JSON.parse(JSON.stringify(presetConfig)) as SandboxRuntimeConfig;
+    const current = cloneSandbox(presetConfig);
     current.network.allowedDomains = inferenceRules(ollama);
     const preset: CustomPreset = { id: 'mine', name: 'Mine', scope: 'global', config: presetConfig };
 
-    expect(matchingCustomPreset([preset], current, [ollama])?.id).toBe('mine');
+    expect(
+      matchingCustomPreset([preset], { sandbox: current, baseline: current, inference: [ollama] })
+        ?.id,
+    ).toBe('mine');
   });
 });
 
 describe('describeChanges details', () => {
   it('describes toggle directions, inverted protection, removals and truncation', () => {
-    const current = JSON.parse(JSON.stringify(baseSandbox())) as SandboxRuntimeConfig;
+    const current = cloneSandbox(baseSandbox());
     current.network.disabled = true;
     current.filesystem.disabled = true;
     current.network.allowedDomains = [`${'a'.repeat(45)}.com:443`];
-    const descriptions = describeChanges(current, baseSandbox());
+    const descriptions = describeChanges({ sandbox: current, baseline: baseSandbox() });
 
     expect(descriptions.find((d) => d.label === 'Open internet')?.detail).toBe('off → on');
     // fs.disabled is inverted: protection on (baseline) → off (current).

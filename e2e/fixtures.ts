@@ -31,121 +31,77 @@ const prompts = {
   alwaysAllowedFilesystem: [],
 };
 
+const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
+
+function makeProfile(id: string, name: string, extra: Record<string, unknown> = {}) {
+  return {
+    schemaVersion: 1,
+    id,
+    name,
+    appType: 'gui',
+    category: 'web-browser',
+    presetId: 'safe-browsing',
+    customized: true,
+    target: { command: '/bin/true', parameters: [], args: [], chromiumProxyHint: false },
+    launcher: { installed: true, path: '/bin/true' },
+    prompts,
+    ...extra,
+  };
+}
+
 // safe-browsing + extra site + extra writable folder → 2 modifications.
-const browserProfile = {
-  schemaVersion: 1,
-  id: 'e2e-ui-browser',
-  name: 'E2E Browser',
-  appType: 'gui',
-  category: 'web-browser',
-  presetId: 'safe-browsing',
-  customized: true,
-  target: { command: '/bin/true', parameters: [], args: [], chromiumProxyHint: false },
-  launcher: { installed: true, path: '/bin/true' },
-  prompts,
+const browserProfile = makeProfile('e2e-ui-browser', 'E2E Browser', {
   sandbox: {
     network: { allowedDomains: ['example.com:443', 'other.com:443'], deniedDomains: [] },
     filesystem: { denyRead: [], allowWrite: ['~/Downloads', '~/Projects'], denyWrite: [] },
   },
-};
+});
 
 // Based on the custom preset "mine"; tuned past it by one site, matches no
 // built-in preset exactly → no built-in entry highlighted.
-const customProfile = {
-  schemaVersion: 1,
-  id: 'e2e-custom',
-  name: 'E2E Custom',
-  appType: 'gui',
-  category: 'web-browser',
-  presetId: 'safe-browsing',
-  customized: true,
+const customProfile = makeProfile('e2e-custom', 'E2E Custom', {
   customPresetId: 'mine',
-  target: { command: '/bin/true', parameters: [], args: [], chromiumProxyHint: false },
-  launcher: { installed: true, path: '/bin/true' },
-  prompts,
   sandbox: {
     network: { allowedDomains: ['example.com:443', 'extra.com:443'], deniedDomains: [] },
     filesystem: { denyRead: [], allowWrite: ['~/Downloads'], denyWrite: [] },
   },
-};
+});
 
 // Tuned to equal offline-browsing exactly → that preset auto-activates.
-const matchProfile = {
-  schemaVersion: 1,
-  id: 'e2e-match',
-  name: 'E2E Match',
-  appType: 'gui',
-  category: 'web-browser',
-  presetId: 'safe-browsing',
-  customized: true,
-  target: { command: '/bin/true', parameters: [], args: [], chromiumProxyHint: false },
-  launcher: { installed: true, path: '/bin/true' },
-  prompts,
-  sandbox: JSON.parse(JSON.stringify(offlineBrowsing)),
-};
+const matchProfile = makeProfile('e2e-match', 'E2E Match', { sandbox: clone(offlineBrowsing) });
 
 // Tuned to equal the custom preset "mine" exactly → it auto-activates.
-const customMatchProfile = {
-  schemaVersion: 1,
-  id: 'e2e-custom-match',
-  name: 'E2E Custom Match',
-  appType: 'gui',
-  category: 'web-browser',
-  presetId: 'safe-browsing',
-  customized: true,
-  target: { command: '/bin/true', parameters: [], args: [], chromiumProxyHint: false },
-  launcher: { installed: true, path: '/bin/true' },
-  prompts,
-  sandbox: JSON.parse(JSON.stringify(mineConfig)),
-};
+const customMatchProfile = makeProfile('e2e-custom-match', 'E2E Custom Match', {
+  sandbox: clone(mineConfig),
+});
 
 // Tuned back onto safe-browsing (its own preset) → customization clears.
-const revertProfile = {
-  schemaVersion: 1,
-  id: 'e2e-revert',
-  name: 'E2E Revert',
-  appType: 'gui',
-  category: 'web-browser',
-  presetId: 'safe-browsing',
-  customized: true,
-  target: { command: '/bin/true', parameters: [], args: [], chromiumProxyHint: false },
-  launcher: { installed: true, path: '/bin/true' },
-  prompts,
-  sandbox: JSON.parse(JSON.stringify(safeBrowsing)),
-};
+const revertProfile = makeProfile('e2e-revert', 'E2E Revert', { sandbox: clone(safeBrowsing) });
 
 // Equal to safe-browsing but carries prompt overrides: auto-apply must NOT fire,
 // because the apply commands clear the allow-list without a confirm banner.
-const promptProfile = {
-  schemaVersion: 1,
-  id: 'e2e-prompt',
-  name: 'E2E Prompt',
-  appType: 'gui',
-  category: 'web-browser',
-  presetId: 'safe-browsing',
-  customized: true,
-  target: { command: '/bin/true', parameters: [], args: [], chromiumProxyHint: false },
-  launcher: { installed: true, path: '/bin/true' },
+const promptProfile = makeProfile('e2e-prompt', 'E2E Prompt', {
   prompts: { ...prompts, alwaysAllowedNetwork: ['allowed.com:443'] },
-  sandbox: JSON.parse(JSON.stringify(safeBrowsing)),
-};
+  sandbox: clone(safeBrowsing),
+});
 
 // Equal to offline-browsing (a different built-in than its stored safe-browsing)
 // with prompt overrides: auto-apply suppressed, and the save card must diff
 // against the matched preset (empty → hidden), not the stored one.
-const promptOfflineProfile = {
-  schemaVersion: 1,
-  id: 'e2e-prompt-offline',
-  name: 'E2E Prompt Offline',
-  appType: 'gui',
-  category: 'web-browser',
-  presetId: 'safe-browsing',
-  customized: true,
-  target: { command: '/bin/true', parameters: [], args: [], chromiumProxyHint: false },
-  launcher: { installed: true, path: '/bin/true' },
+const promptOfflineProfile = makeProfile('e2e-prompt-offline', 'E2E Prompt Offline', {
   prompts: { ...prompts, alwaysAllowedNetwork: ['allowed.com:443'] },
-  sandbox: JSON.parse(JSON.stringify(offlineBrowsing)),
-};
+  sandbox: clone(offlineBrowsing),
+});
+
+const profiles = [
+  browserProfile,
+  customProfile,
+  matchProfile,
+  customMatchProfile,
+  revertProfile,
+  promptProfile,
+  promptOfflineProfile,
+];
 
 const customPresets = [
   { id: 'mine', name: 'Mine', scope: 'global', categoryId: null, config: mineConfig },
@@ -210,6 +166,7 @@ export const { test, expect } = createTauriTest({
     E2E_REVERT: revertProfile,
     E2E_PROMPT: promptProfile,
     E2E_PROMPT_OFFLINE: promptOfflineProfile,
+    E2E_PROFILES: profiles,
     E2E_SESSION: session,
     E2E_ACTIVITY: activity,
     E2E_SAFE: safeBrowsing,
@@ -262,24 +219,22 @@ export const { test, expect } = createTauriTest({
         ],
       },
     ],
-    list_profiles: () => [
-      E2E_BROWSER,
-      E2E_CUSTOM,
-      E2E_MATCH,
-      E2E_CUSTOM_MATCH,
-      E2E_REVERT,
-      E2E_PROMPT,
-      E2E_PROMPT_OFFLINE,
-    ],
+    list_profiles: () => E2E_PROFILES,
     list_sessions: () => [],
     list_activity: () => E2E_ACTIVITY,
     get_preset_baseline: (args) =>
       args?.presetId === 'offline-browsing' ? E2E_OFFLINE : E2E_SAFE,
-    apply_preset_to_profile: (args) =>
-      args?.id === 'e2e-match'
-        ? { ...E2E_MATCH, presetId: 'offline-browsing', customized: false }
-        : { ...E2E_REVERT, customized: false },
-    apply_custom_preset_to_profile: () => ({ ...E2E_CUSTOM_MATCH, customPresetId: 'mine', customized: false }),
+    // Generic: the named profile comes back with the requested preset/custom preset applied.
+    apply_preset_to_profile: (args) => ({
+      ...E2E_PROFILES.find((p) => p.id === args?.id),
+      presetId: args?.presetId,
+      customized: false,
+    }),
+    apply_custom_preset_to_profile: (args) => ({
+      ...E2E_PROFILES.find((p) => p.id === args?.id),
+      customPresetId: args?.presetId,
+      customized: false,
+    }),
     // Plugin-internal invoke fired by the webview; harmless, keep the trace clean.
     'plugin:webview|set_webview_zoom': () => null,
     list_pending_asks: () => [],
