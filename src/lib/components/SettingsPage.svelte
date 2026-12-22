@@ -5,7 +5,7 @@
   import Card from '$lib/components/ui/card/Card.svelte';
   import Select from '$lib/components/ui/select/Select.svelte';
   import Switch from '$lib/components/ui/switch/Switch.svelte';
-  import { MAX_SCALE, MIN_SCALE } from '$lib/settings';
+  import { MAX_SCALE, MIN_SCALE, type BackgroundAnimationMode } from '$lib/settings';
   import { settingsStore } from '$lib/settings.svelte';
   import { themeStore } from '$lib/theme.svelte';
   import type { ThemeMode } from '$lib/types/sandbox';
@@ -15,6 +15,12 @@
     { value: 'system-accent', label: 'System (Accent)' },
     { value: 'light', label: 'Light' },
     { value: 'dark', label: 'Dark' },
+  ];
+
+  const backgroundOptions: Array<{ value: BackgroundAnimationMode; label: string }> = [
+    { value: 'animated', label: 'Animated' },
+    { value: 'static', label: 'Static' },
+    { value: 'off', label: 'Off' },
   ];
 
   function handleScaleInput(e: Event) {
@@ -83,6 +89,24 @@
         />
       </div>
       <Badge variant="outline">{themeStore.sourceLabel}</Badge>
+    </div>
+
+    <div class="flex items-center justify-between gap-3 pt-1">
+      <div class="min-w-0">
+        <p class="text-xs font-medium">Background</p>
+        <p class="text-xs text-muted-foreground">
+          Wave grid behind application pages. The loading screen stays animated.
+        </p>
+      </div>
+      <label class="sr-only" for="background-animation-select">Background animation</label>
+      <Select
+        id="background-animation-select"
+        class="w-36 shrink-0"
+        options={backgroundOptions}
+        value={settingsStore.appSettings.background_animation}
+        onchange={(v) =>
+          void settingsStore.setAppSetting('background_animation', v as BackgroundAnimationMode)}
+      />
     </div>
   </Card>
 

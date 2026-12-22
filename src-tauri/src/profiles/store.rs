@@ -3,10 +3,30 @@ use std::fs;
 use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::{Mutex, OnceLock};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 // Pid alone collides when two threads of one process write the same profile at once.
 static TMP_SEQ: AtomicU64 = AtomicU64::new(0);
+static PROFILES_CACHE: OnceLock<Mutex<Option<Vec<AppProfile>>>> = OnceLock::new();
+
+pub fn cached_profiles() -> Vec<AppProfile> {
+    let cache = PROFILES_CACHE.get_or_init(|| Mutex::new(None));
+    if let Some(hit) = cache.lock().unwrap_or_else(|e| e.into_inner()).as_ref() {
+        return hit.clone();
+    }
+    let loaded = ProfileStore::from_default_paths()
+        .and_then(|s| s.list())
+        .unwrap_or_default();
+    *cache.lock().unwrap_or_else(|e| e.into_inner()) = Some(loaded.clone());
+    loaded
+}
+
+pub fn invalidate_profiles_cache() {
+    if let Some(cache) = PROFILES_CACHE.get() {
+        *cache.lock().unwrap_or_else(|e| e.into_inner()) = None;
+    }
+}
 
 use super::custom_presets::{CustomPreset, CustomPresetStore, PresetScope};
 use super::presets::build_preset_sandbox;
@@ -243,6 +263,35 @@ pub fn ensure_runtime_app_data_allow_write(
     }
 }
 
+/// Build the resolved runtime config written to `<id>.sandbox.json` and sent
+/// over `--control-fd` during live updates so both paths stay in lockstep.
+pub fn runtime_config_for(
+    profile: &AppProfile,
+    seccomp_apply_path: Option<&Path>,
+) -> super::schema::SandboxRuntimeConfig {
+    let mut runtime_cfg = profile.sandbox.clone();
+    ensure_runtime_app_data_allow_write(profile, &mut runtime_cfg);
+    // Chromium sends unauthenticated proxy requests; the runtime blocks
+    // plain HTTP otherwise (407/403). Only for the runtime config, never
+    // the stored profile.
+    if profile.target.chromium_proxy_hint && runtime_cfg.network.disabled != Some(true) {
+        runtime_cfg.network.allow_unauthenticated_http_proxy = Some(true);
+    }
+    if let Some(seccomp_path) = seccomp_apply_path {
+        let has_custom = runtime_cfg
+            .seccomp
+            .as_ref()
+            .and_then(|s| s.apply_path.as_ref())
+            .is_some();
+        if !has_custom {
+            runtime_cfg.seccomp = Some(SeccompConfig {
+                apply_path: Some(seccomp_path.to_string_lossy().into_owned()),
+            });
+        }
+    }
+    runtime_cfg
+}
+
 impl ProfileStore {
     pub fn new(profiles_dir: PathBuf, runtime_dir: PathBuf) -> Self {
         Self {
@@ -312,10 +361,20 @@ impl ProfileStore {
                 continue;
             }
 
-            let raw = fs::read_to_string(&path)
-                .map_err(|err| format!("Failed reading {}: {err}", path.display()))?;
-            let profile: AppProfile = serde_json::from_str(&raw)
-                .map_err(|err| format!("Invalid profile JSON in {}: {err}", path.display()))?;
+            let raw = match fs::read_to_string(&path) {
+                Ok(raw) => raw,
+                Err(err) => {
+                    eprintln!("sandbox-it: skipping unreadable profile {}: {err}", path.display());
+                    continue;
+                }
+            };
+            let profile: AppProfile = match serde_json::from_str(&raw) {
+                Ok(profile) => profile,
+                Err(err) => {
+                    eprintln!("sandbox-it: skipping invalid profile {}: {err}", path.display());
+                    continue;
+                }
+            };
             profiles.push(profile);
         }
 
@@ -387,6 +446,7 @@ impl ProfileStore {
         atomic_write_json(&profile_path, profile)?;
 
         self.write_runtime_only(profile, seccomp_apply_path)?;
+        invalidate_profiles_cache();
 
         Ok(profile.clone())
     }
@@ -400,26 +460,7 @@ impl ProfileStore {
         seccomp_apply_path: Option<&Path>,
     ) -> Result<(), String> {
         let runtime_path = self.runtime_path(&profile.id)?;
-        let mut runtime_cfg = profile.sandbox.clone();
-        ensure_runtime_app_data_allow_write(profile, &mut runtime_cfg);
-        // Chromium sends unauthenticated proxy requests; the runtime blocks
-        // plain HTTP otherwise (407/403). Only for the runtime config, never
-        // the stored profile.
-        if profile.target.chromium_proxy_hint && runtime_cfg.network.disabled != Some(true) {
-            runtime_cfg.network.allow_unauthenticated_http_proxy = Some(true);
-        }
-        if let Some(seccomp_path) = seccomp_apply_path {
-            let has_custom = runtime_cfg
-                .seccomp
-                .as_ref()
-                .and_then(|s| s.apply_path.as_ref())
-                .is_some();
-            if !has_custom {
-                runtime_cfg.seccomp = Some(SeccompConfig {
-                    apply_path: Some(seccomp_path.to_string_lossy().into_owned()),
-                });
-            }
-        }
+        let runtime_cfg = runtime_config_for(profile, seccomp_apply_path);
         atomic_write_json(&runtime_path, &runtime_cfg)
     }
 
@@ -726,6 +767,7 @@ impl ProfileStore {
     pub fn delete(&self, id: &str) -> Result<(), String> {
         let profile_path = self.profile_path(id)?;
         let runtime_path = self.runtime_path(id)?;
+        let wrapper_path = self.runtime_dir.join(format!("{id}.contain.sh"));
 
         fs::remove_file(&profile_path).map_err(|err| {
             if err.kind() == ErrorKind::NotFound {
@@ -735,13 +777,29 @@ impl ProfileStore {
             }
         })?;
 
-        match fs::remove_file(&runtime_path) {
-            Ok(()) => Ok(()),
-            Err(err) if err.kind() == ErrorKind::NotFound => Ok(()),
-            Err(err) => Err(format!(
-                "Deleted profile '{id}', but failed removing runtime config {}: {err}",
+        let wrapper_err = match fs::remove_file(&wrapper_path) {
+            Ok(()) => None,
+            Err(err) if err.kind() == ErrorKind::NotFound => None,
+            Err(err) => Some(format!(
+                "failed removing backend wrapper {}: {err}",
+                wrapper_path.display()
+            )),
+        };
+
+        let runtime_err = match fs::remove_file(&runtime_path) {
+            Ok(()) => None,
+            Err(err) if err.kind() == ErrorKind::NotFound => None,
+            Err(err) => Some(format!(
+                "failed removing runtime config {}: {err}",
                 runtime_path.display()
             )),
+        };
+        invalidate_profiles_cache();
+        match (runtime_err, wrapper_err) {
+            (None, None) => Ok(()),
+            (Some(r), None) => Err(format!("Deleted profile '{id}', but {r}")),
+            (None, Some(w)) => Err(format!("Deleted profile '{id}', but {w}")),
+            (Some(r), Some(w)) => Err(format!("Deleted profile '{id}', but {r}; {w}")),
         }
     }
 }
@@ -1012,6 +1070,7 @@ mod tests {
             .expect("create audacity");
         fs::write(store.profiles_dir.join("audacity.json.tmp.999"), b"junk").unwrap();
         fs::write(store.profiles_dir.join("README.txt"), b"ignore").unwrap();
+        fs::write(store.profiles_dir.join("corrupt.json"), b"{not valid json").unwrap();
 
         let listed = store.list().expect("list should succeed");
         let names: Vec<_> = listed.iter().map(|p| p.name.as_str()).collect();
@@ -1019,19 +1078,23 @@ mod tests {
     }
 
     #[test]
-    fn test_delete_removes_both_profile_and_runtime_files() {
+    fn test_delete_removes_profile_runtime_and_wrapper_files() {
         let tmp = TempStoreDir::new("delete");
         let store = tmp.store();
 
         store
             .create_from_preset(make_input("Audacity"), None)
             .expect("create");
+        let wrapper_path = store.runtime_dir.join("audacity.contain.sh");
+        fs::write(&wrapper_path, "#!/usr/bin/env bash\n").unwrap();
         assert!(store.profiles_dir.join("audacity.json").is_file());
         assert!(store.runtime_dir.join("audacity.sandbox.json").is_file());
+        assert!(wrapper_path.is_file());
 
         store.delete("audacity").expect("delete should succeed");
         assert!(!store.profiles_dir.join("audacity.json").exists());
         assert!(!store.runtime_dir.join("audacity.sandbox.json").exists());
+        assert!(!wrapper_path.exists());
         assert!(store.delete("audacity").is_err());
     }
 

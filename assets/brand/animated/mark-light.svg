@@ -1,0 +1,36 @@
+<svg width="256" height="256" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    @keyframes vault-hex-orbit {
+      0% { stroke-dashoffset: 155; }
+      48% { stroke-dashoffset: 0; }
+      84% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -155; }
+    }
+    @keyframes vault-cube-float {
+      0%, 100% { transform: translateY(1.2px) scale(0.98); }
+      50% { transform: translateY(-2.4px) scale(1.02); }
+    }
+    .vault-hex-trace {
+      stroke-dasharray: 155;
+      animation: vault-hex-orbit 2.8s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+    }
+    .vault-cube-float {
+      transform-origin: 32px 32px;
+      animation: vault-cube-float 2.8s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .vault-hex-trace { animation: none; stroke-dashoffset: 0; }
+      .vault-cube-float { animation: none; transform: none; }
+    }
+  </style>
+  
+  
+    <polygon points="32,7 53.65,19.5 53.65,44.5 32,57 10.35,44.5 10.35,19.5" stroke="#18181b" stroke-opacity="0.2" stroke-width="3.9" stroke-linejoin="round"/>
+    <polygon class="vault-hex-trace" points="32,7 53.65,19.5 53.65,44.5 32,57 10.35,44.5 10.35,19.5" stroke="#18181b" stroke-width="3.9" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M32 7V19.5M53.65 44.5L42.8 38.25M10.35 44.5L21.2 38.25" stroke="#18181b" stroke-opacity="0.28" stroke-width="2.1" stroke-linecap="round"/>
+    <g class="vault-cube-float">
+      <polygon points="32,19.5 42.8,25.75 32,32 21.2,25.75" fill="#2563eb" fill-opacity="0.9"/>
+      <polygon points="21.2,25.75 32,32 32,44.5 21.2,38.25" fill="#2563eb" fill-opacity="0.6"/>
+      <polygon points="42.8,25.75 32,32 32,44.5 42.8,38.25" fill="#2563eb"/>
+    </g>
+</svg>

@@ -11,7 +11,10 @@ class SettingsStore {
 
   async init(): Promise<void> {
     try {
-      this.appSettings = await invoke<AppSettings>('get_app_settings');
+      this.appSettings = {
+        ...DEFAULT_APP_SETTINGS,
+        ...(await invoke<Partial<AppSettings>>('get_app_settings')),
+      };
     } catch {
       // Keep defaults outside Tauri or when loading fails.
     }

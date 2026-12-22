@@ -145,3 +145,124 @@ test('overview does not flag deny rules when filesystem protection is off', asyn
   await tauriPage.getByRole('button', { name: /E2E FS Disabled/ }).click();
   await expect(tauriPage.getByText("This app can't run as configured")).toHaveCount(0);
 });
+
+test('brand logo renders in the sidebar header and on the About page', async ({ tauriPage }) => {
+  const sidebarLogo = tauriPage.locator('aside [data-testid="brand-logo"]');
+  await expect(sidebarLogo).toBeVisible();
+  await expect(sidebarLogo).toContainText('Sandbox-It');
+  await expect(sidebarLogo.locator('svg polygon')).toHaveCount(4); // outer hex + 3-face cube
+
+  // Splash should be dismissed once profiles have loaded.
+  await expect(tauriPage.getByTestId('app-loading-splash')).toHaveCount(0);
+
+  await tauriPage.getByRole('button', { name: 'About' }).click();
+  await expect(tauriPage.locator('main [data-testid="brand-logo"]')).toBeVisible();
+});
+
+test('animated loading splash stays centered while profiles are pending', async ({ page }) => {
+  // Stub __TAURI_INTERNALS__.invoke before boot so list_profiles stays pending
+  // long enough to assert the splash, wave-grid canvas, and pointer interaction.
+  await page.addInitScript(() => {
+    (window as unknown as Record<string, unknown>).__TAURI_INTERNALS__ = {
+      transformCallback: () => 0,
+      invoke: (cmd: string) => {
+        if (cmd === 'list_profiles') {
+          return new Promise((resolve) => setTimeout(() => resolve([]), 700));
+        }
+        if (cmd === 'list_categories' || cmd === 'list_sessions' || cmd === 'list_pending_asks' || cmd === 'list_custom_presets') {
+          return Promise.resolve([]);
+        }
+        return Promise.resolve(null);
+      },
+    };
+  });
+
+  await page.goto('http://localhost:1420/');
+  const splash = page.getByTestId('app-loading-splash');
+  await expect(splash).toBeVisible();
+  await expect(splash).toContainText('Sandbox-It');
+  await expect(page.getByTestId('app-splash-version')).toHaveText(/^v\d+\.\d+\.\d+/);
+  await expect(splash.locator('svg')).toHaveAttribute('width', '192');
+  await expect(splash.locator('svg')).toHaveAttribute('height', '192');
+
+  const vp = page.viewportSize()!;
+  const box = await splash.boundingBox();
+  expect(box).not.toBeNull();
+  expect(Math.abs(box!.x + box!.width / 2 - vp.width / 2)).toBeLessThan(2);
+  expect(Math.abs(box!.y + box!.height / 2 - vp.height / 2)).toBeLessThan(2);
+
+  const canvas = page.getByTestId('app-splash-wave-grid');
+  await expect(canvas).toBeVisible();
+  const mode = await page.evaluate(() =>
+    (window as unknown as { __SANDBOX_IT_SPLASH_MODE__?: string }).__SANDBOX_IT_SPLASH_MODE__,
+  );
+  expect(['worker', 'main']).toContain(mode);
+  const sized = await canvas.evaluate((el) => {
+    const c = el as HTMLCanvasElement;
+    return c.width > 0 && c.height > 0;
+  });
+  expect(sized).toBe(true);
+
+  // Move pointer across the interactive wave grid with no runtime errors.
+  const errors: string[] = [];
+  page.on('pageerror', (err) => errors.push(err.message));
+  await page.mouse.move(320, 420);
+  await page.mouse.move(640, 380);
+  expect(errors).toEqual([]);
+
+  // Splash should remain visible for at least 4s even after list_profiles resolves at 700ms.
+  await page.waitForTimeout(1200);
+  await expect(splash).toBeVisible();
+
+  await expect(splash).toHaveCount(0, { timeout: 7000 });
+  const stopCleanedUp = await page.evaluate(
+    () => (window as unknown as { __SANDBOX_IT_STOP_SPLASH_BG__?: unknown }).__SANDBOX_IT_STOP_SPLASH_BG__ === undefined,
+  );
+  expect(stopCleanedUp).toBe(true);
+});
+
+test('splash wave grid adapts to custom bootstrap theme colors', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'sandbox-it-theme-bootstrap',
+      JSON.stringify({ dark: true, bg: '#2e3440', fg: '#eceff4', primary: '#88c0d0' }),
+    );
+    // Keep list_profiles pending so Svelte's themeStore.init() doesn't reset the
+    // bootstrapped Nord colors before we assert them on the splash screen.
+    (window as unknown as Record<string, unknown>).__TAURI_INTERNALS__ = {
+      transformCallback: () => 0,
+      invoke: (cmd: string) => {
+        if (cmd === 'list_profiles') {
+          return new Promise((resolve) => setTimeout(() => resolve([]), 700));
+        }
+        if (cmd === 'get_app_settings') {
+          return Promise.resolve({ theme_mode: 'system-full', scale: 1 });
+        }
+        if (cmd === 'get_system_theme') {
+          return Promise.resolve({
+            colorScheme: 'dark',
+            accentColor: '#88c0d0',
+            source: 'test',
+            palette: { background: '#2e3440', foreground: '#eceff4', card: null, border: null, muted: null },
+          });
+        }
+        return Promise.resolve([]);
+      },
+    };
+  });
+  await page.goto('http://localhost:1420/');
+  const splash = page.getByTestId('app-loading-splash');
+  await expect(splash).toBeVisible();
+  const bgVar = await page.evaluate(() =>
+    getComputedStyle(document.documentElement).getPropertyValue('--background').trim(),
+  );
+  expect(bgVar).toBe('#2e3440');
+  const fgVar = await page.evaluate(() =>
+    getComputedStyle(document.documentElement).getPropertyValue('--foreground').trim(),
+  );
+  expect(fgVar).toBe('#eceff4');
+  const primaryVar = await page.evaluate(() =>
+    getComputedStyle(document.documentElement).getPropertyValue('--primary').trim(),
+  );
+  expect(primaryVar).toBe('#88c0d0');
+});

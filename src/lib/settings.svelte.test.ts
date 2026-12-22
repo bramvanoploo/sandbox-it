@@ -105,6 +105,7 @@ describe('app settings', () => {
           per_app_tray_icons: true,
           scale: 1.5,
           theme_mode: 'light',
+          background_animation: 'static',
         };
       }
       throw new Error(`unexpected command ${cmd}`);
@@ -119,6 +120,7 @@ describe('app settings', () => {
       per_app_tray_icons: true,
       scale: 1.5,
       theme_mode: 'light',
+      background_animation: 'static',
     });
   });
 
@@ -142,6 +144,7 @@ describe('app settings', () => {
         per_app_tray_icons: false,
         scale: 1,
         theme_mode: 'system-full',
+        background_animation: 'static',
       },
     });
   });
@@ -181,6 +184,28 @@ describe('app settings', () => {
     await settingsStore.setAppSetting('theme_mode', 'dark');
 
     expect(settingsStore.appSettings).toEqual(DEFAULT_APP_SETTINGS);
+  });
+
+  it('setAppSetting persists background_animation and reverts on failure', async () => {
+    const calls: Array<{ cmd: string; args?: Record<string, unknown> }> = [];
+    invokeImpl = async (cmd, args) => {
+      calls.push({ cmd, args });
+      if (cmd === 'set_app_settings') return undefined;
+      throw new Error(`unexpected command ${cmd}`);
+    };
+
+    await settingsStore.setAppSetting('background_animation', 'animated');
+    expect(settingsStore.appSettings.background_animation).toBe('animated');
+    const call = calls.find((c) => c.cmd === 'set_app_settings');
+    expect(
+      (call?.args as { settings: Record<string, unknown> }).settings.background_animation,
+    ).toBe('animated');
+
+    invokeImpl = async () => {
+      throw new Error('invoke failed');
+    };
+    await settingsStore.setAppSetting('background_animation', 'off');
+    expect(settingsStore.appSettings.background_animation).toBe('animated');
   });
 
   it('reverts only the failed key when a concurrent call persists another', async () => {

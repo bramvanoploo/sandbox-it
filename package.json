@@ -1,7 +1,7 @@
 {
   "name": "sandbox-it",
   "private": true,
-  "version": "0.4.0",
+  "version": "0.4.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,6 +12,7 @@
     "test:catalog": "bun test scripts/",
     "catalog:build": "bun scripts/build-catalog.ts",
     "catalog:validate": "bun scripts/build-catalog.ts --validate-only",
+    "brand:build": "bun scripts/generate-brand-assets.ts",
     "tauri": "tauri",
     "test:e2e": "playwright test --config playwright.browser.config.ts",
     "test:e2e:gui": "playwright test --config playwright.gui.config.ts",

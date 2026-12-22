@@ -181,3 +181,141 @@ fn headless_run_starts_backend_and_reaps_it_on_exit() {
     }
     assert!(find_backend_log(&id).is_none(), "backend log survived cleanup");
 }
+
+#[cfg(unix)]
+#[test]
+fn control_fd_live_update_succeeds_with_chromium_proxy_hint() {
+    use std::fs::File;
+    use std::io::{BufRead, BufReader, Write};
+    use std::os::unix::io::FromRawFd;
+    use std::os::unix::process::CommandExt;
+
+    if !sidecar_available() {
+        eprintln!("skip: srt-sidecar binary not built (run `pnpm build:sidecar`)");
+        return;
+    }
+
+    let sidecar_path = sandbox_it_lib::sidecar::resolve_sidecar_path_headless()
+        .expect("sidecar path resolved");
+
+    let mut profile: sandbox_it_lib::profiles::schema::AppProfile = serde_json::from_value(
+        serde_json::json!({
+            "schemaVersion": 1,
+            "id": format!("e2e-ctrl-{}", std::process::id()),
+            "name": "Chromium Control E2E",
+            "appType": "gui",
+            "category": "web-browser",
+            "presetId": "safe-browsing",
+            "target": {
+                "command": "/bin/sleep",
+                "parameters": [{ "flag": "5" }],
+                "chromiumProxyHint": true,
+            },
+            "sandbox": {
+                "network": {
+                    "allowedDomains": ["example.com:443"],
+                    "deniedDomains": [],
+                },
+                "filesystem": {
+                    "denyRead": [],
+                    "allowWrite": [],
+                    "denyWrite": [],
+                },
+            },
+        }),
+    )
+    .expect("deserialize throwaway profile");
+
+    let tmp_path = std::env::temp_dir().join(format!(
+        "sandbox-it-e2e-ctrl-{}.sandbox.json",
+        std::process::id()
+    ));
+    let initial_cfg = sandbox_it_lib::profiles::store::runtime_config_for(&profile, None);
+    assert_eq!(
+        initial_cfg.network.allow_unauthenticated_http_proxy,
+        Some(true)
+    );
+    std::fs::write(&tmp_path, serde_json::to_vec(&initial_cfg).unwrap())
+        .expect("write runtime settings");
+    let _guard = CleanupGuard(vec![tmp_path.clone()]);
+
+    let (events_r, events_w) =
+        sandbox_it_lib::sessions::create_pipe_pair().expect("create events pipe");
+    let (control_r, control_w) =
+        sandbox_it_lib::sessions::create_pipe_pair().expect("create control pipe");
+
+    let mut cmd = Command::new(&sidecar_path);
+    cmd.args([
+        "--settings",
+        &tmp_path.to_string_lossy(),
+        "--events-fd",
+        "3",
+        "--control-fd",
+        "4",
+        "--",
+        "/bin/sleep",
+        "5",
+    ])
+    .stdin(std::process::Stdio::null())
+    .stdout(std::process::Stdio::null())
+    .stderr(std::process::Stdio::null());
+
+    unsafe {
+        cmd.pre_exec(sandbox_it_lib::sessions::sidecar_pipe_preexec(
+            events_w, control_r, events_r, control_w, true,
+        ));
+    }
+
+    let mut child = cmd.spawn().expect("spawn srt-sidecar");
+    unsafe {
+        libc::close(events_w);
+        libc::close(control_r);
+    }
+
+    let mut events = BufReader::new(unsafe { File::from_raw_fd(events_r) });
+    let mut control = unsafe { File::from_raw_fd(control_w) };
+
+    let mut saw_ready = false;
+    let mut saw_config_updated = false;
+    let mut line = String::new();
+    while events.read_line(&mut line).unwrap_or(0) > 0 {
+        let trimmed = line.trim();
+        if let Ok(val) = serde_json::from_str::<serde_json::Value>(trimmed) {
+            match val.get("type").and_then(|v| v.as_str()) {
+                Some("ready") if !saw_ready => {
+                    saw_ready = true;
+                    profile
+                        .sandbox
+                        .network
+                        .allowed_domains
+                        .push("allowed.example:443".to_string());
+                    let next_cfg =
+                        sandbox_it_lib::profiles::store::runtime_config_for(&profile, None);
+                    writeln!(control, "{}", serde_json::to_string(&next_cfg).unwrap())
+                        .expect("write control-fd config update");
+                    control.flush().expect("flush control-fd");
+                }
+                Some("config_updated") => {
+                    saw_config_updated = true;
+                    break;
+                }
+                Some("config_error") => {
+                    let _ = child.kill();
+                    let _ = child.wait();
+                    panic!("sidecar rejected live control-fd update: {trimmed}");
+                }
+                _ => {}
+            }
+        }
+        line.clear();
+    }
+
+    let _ = child.kill();
+    let _ = child.wait();
+
+    assert!(saw_ready, "sidecar never emitted ready event");
+    assert!(
+        saw_config_updated,
+        "sidecar never emitted config_updated after live control-fd update"
+    );
+}

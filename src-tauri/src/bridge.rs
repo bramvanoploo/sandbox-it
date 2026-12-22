@@ -18,7 +18,7 @@ use std::os::unix::process::CommandExt;
 use crate::profiles::store::ProfileStore;
 use crate::sessions::{
     build_sidecar_args, create_pipe_pair, expand_tilde_working_dir, prepare_app_data_env,
-    sidecar_pipe_preexec, SessionManager,
+    sidecar_pipe_preexec, BridgeCommand, SessionManager,
 };
 use crate::sidecar::resolve_sidecar_path_headless;
 
@@ -90,33 +90,30 @@ fn handle_bridge_client(app: AppHandle, stream: UnixStream) {
         return;
     };
 
-    let (send_line_tx, send_line_rx) = mpsc::channel::<String>();
-    let (stop_tx, stop_rx) = mpsc::channel::<()>();
+    let (cmd_tx, cmd_rx) = mpsc::channel::<BridgeCommand>();
 
     let manager = app.state::<SessionManager>();
-    let session_id = manager.register_bridge_session(&app, profile, pid, send_line_tx, stop_tx);
+    let session_id = manager.register_bridge_session(&app, profile, pid, cmd_tx);
 
     // Writer thread pushing ControlLine / Stop messages back to `--run` client
     std::thread::spawn(move || {
         let mut out = writer_stream;
-        loop {
-            if stop_rx.try_recv().is_ok() {
-                if let Ok(raw) = serde_json::to_string(&BridgeServerMsg::Stop) {
-                    let _ = writeln!(out, "{raw}");
-                    let _ = out.flush();
-                }
-                break;
-            }
-            match send_line_rx.recv_timeout(std::time::Duration::from_millis(100)) {
-                Ok(line) => {
+        while let Ok(cmd) = cmd_rx.recv() {
+            match cmd {
+                BridgeCommand::ControlLine(line) => {
                     if let Ok(raw) = serde_json::to_string(&BridgeServerMsg::ControlLine { line }) {
                         if writeln!(out, "{raw}").is_err() || out.flush().is_err() {
                             break;
                         }
                     }
                 }
-                Err(mpsc::RecvTimeoutError::Timeout) => continue,
-                Err(mpsc::RecvTimeoutError::Disconnected) => break,
+                BridgeCommand::Stop => {
+                    if let Ok(raw) = serde_json::to_string(&BridgeServerMsg::Stop) {
+                        let _ = writeln!(out, "{raw}");
+                        let _ = out.flush();
+                    }
+                    break;
+                }
             }
         }
     });

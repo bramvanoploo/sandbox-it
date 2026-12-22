@@ -1,4 +1,5 @@
 use std::path::{Path, PathBuf};
+use std::sync::{Mutex, OnceLock};
 
 use serde::{Deserialize, Serialize};
 
@@ -13,6 +14,7 @@ pub struct AppSettings {
     pub per_app_tray_icons: bool,
     pub scale: f64,
     pub theme_mode: String,
+    pub background_animation: String,
 }
 
 impl Default for AppSettings {
@@ -24,6 +26,7 @@ impl Default for AppSettings {
             per_app_tray_icons: false,
             scale: 1.0,
             theme_mode: "system-full".to_string(),
+            background_animation: "static".to_string(),
         }
     }
 }
@@ -36,16 +39,30 @@ fn sanitize(settings: &mut AppSettings) {
     ) {
         settings.theme_mode = "system-full".to_string();
     }
+    if !matches!(
+        settings.background_animation.as_str(),
+        "animated" | "static" | "off"
+    ) {
+        settings.background_animation = "static".to_string();
+    }
 }
 
 fn settings_path() -> Result<PathBuf, String> {
     Ok(paths::config_dir()?.join("settings.json"))
 }
 
+static SETTINGS_CACHE: OnceLock<Mutex<Option<AppSettings>>> = OnceLock::new();
+
 pub fn load_settings() -> AppSettings {
-    settings_path()
+    let cache = SETTINGS_CACHE.get_or_init(|| Mutex::new(None));
+    if let Some(hit) = cache.lock().unwrap_or_else(|e| e.into_inner()).as_ref() {
+        return hit.clone();
+    }
+    let loaded = settings_path()
         .map(|p| load_settings_from(&p))
-        .unwrap_or_default()
+        .unwrap_or_default();
+    *cache.lock().unwrap_or_else(|e| e.into_inner()) = Some(loaded.clone());
+    loaded
 }
 
 pub fn load_settings_from(path: &Path) -> AppSettings {
@@ -55,10 +72,6 @@ pub fn load_settings_from(path: &Path) -> AppSettings {
         .unwrap_or_default();
     sanitize(&mut settings);
     settings
-}
-
-pub fn save_settings(settings: &AppSettings) -> Result<(), String> {
-    save_settings_to(&settings_path()?, settings)
 }
 
 pub fn save_settings_to(path: &Path, settings: &AppSettings) -> Result<(), String> {
@@ -74,8 +87,9 @@ pub fn save_settings_to(path: &Path, settings: &AppSettings) -> Result<(), Strin
 }
 
 pub fn render_autostart_entry(exec: &str) -> String {
+    let escaped = crate::launcher::escape_desktop_exec_arg(exec);
     format!(
-        "[Desktop Entry]\nType=Application\nName=Sandbox-It\nExec=\"{exec}\"\nComment=Sandbox-It\nX-GNOME-Autostart-enabled=true\nHidden=false\n"
+        "[Desktop Entry]\nType=Application\nName=Sandbox-It\nExec={escaped}\nComment=Sandbox-It\nX-GNOME-Autostart-enabled=true\nHidden=false\n"
     )
 }
 
@@ -180,9 +194,14 @@ pub fn set_app_settings(app: tauri::AppHandle, mut settings: AppSettings) -> Res
     // Side effect first; if persisting fails, revert it so stored settings stay truthful.
     let path = settings_path()?;
     let prev = load_settings();
-    apply_autostart(settings.start_on_login)?;
+    let autostart_changed = settings.start_on_login != prev.start_on_login;
+    if autostart_changed {
+        apply_autostart(settings.start_on_login)?;
+    }
     match sanitize_and_save(&mut settings, &path) {
         Ok(()) => {
+            let cache = SETTINGS_CACHE.get_or_init(|| Mutex::new(None));
+            *cache.lock().unwrap_or_else(|e| e.into_inner()) = Some(settings.clone());
             // Only the tray flag affects the tray; other settings don't. Tray
             // sync can shell out for icon resolution, and sync commands run on
             // the main thread, so hand it to a background thread.
@@ -193,7 +212,9 @@ pub fn set_app_settings(app: tauri::AppHandle, mut settings: AppSettings) -> Res
             Ok(())
         }
         Err(err) => {
-            let _ = apply_autostart(prev.start_on_login);
+            if autostart_changed {
+                let _ = apply_autostart(prev.start_on_login);
+            }
             Err(err)
         }
     }
@@ -233,6 +254,7 @@ mod tests {
             per_app_tray_icons: true,
             scale: 1.25,
             theme_mode: "dark".to_string(),
+            background_animation: "static".to_string(),
         };
         save_settings_to(&path, &settings).unwrap();
         assert_eq!(load_settings_from(&path), settings);
@@ -255,6 +277,13 @@ mod tests {
     }
 
     #[test]
+    fn invalid_background_animation_falls_back_to_default() {
+        let path = tmp_path("bg-anim-invalid");
+        std::fs::write(&path, r#"{"background_animation": "warp"}"#).unwrap();
+        assert_eq!(load_settings_from(&path).background_animation, "static");
+    }
+
+    #[test]
     fn partial_file_gets_sane_defaults() {
         let path = tmp_path("partial-sane");
         std::fs::write(
@@ -265,6 +294,7 @@ mod tests {
         let loaded = load_settings_from(&path);
         assert_eq!(loaded.scale, 1.0);
         assert_eq!(loaded.theme_mode, "system-full");
+        assert_eq!(loaded.background_animation, "static");
     }
 
     #[test]
@@ -287,11 +317,13 @@ mod tests {
             per_app_tray_icons: false,
             scale: 9.0,
             theme_mode: "neon".to_string(),
+            background_animation: "invalid".to_string(),
         };
         sanitize_and_save(&mut settings, &path).unwrap();
         let loaded = load_settings_from(&path);
         assert_eq!(loaded.scale, 1.5);
         assert_eq!(loaded.theme_mode, "system-full");
+        assert_eq!(loaded.background_animation, "static");
     }
 
     #[test]
@@ -316,5 +348,8 @@ mod tests {
         assert!(entry.contains("Name=Sandbox-It"));
         assert!(entry.contains("X-GNOME-Autostart-enabled=true"));
         assert!(entry.contains("Type=Application"));
+
+        let escaped = render_autostart_entry("/opt/$HOME/\"quoted\"/sandbox-it");
+        assert!(escaped.contains("Exec=\"/opt/\\$HOME/\\\"quoted\\\"/sandbox-it\""));
     }
 }

@@ -1,8 +1,11 @@
 use rusqlite::{params, Connection, OptionalExtension};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
-use std::path::Path;
+use std::path::{Path, PathBuf};
+use std::sync::{Mutex, OnceLock};
 use tauri::Manager;
+
+static CATALOG_CONN: OnceLock<Mutex<Option<(PathBuf, Connection)>>> = OnceLock::new();
 
 use crate::profiles::schema::{AppCategory, AppType, CapabilitiesConfig};
 
@@ -185,8 +188,18 @@ pub async fn lookup_catalog_app(
                 db_path.display()
             ));
         }
-        let conn = open_catalog_db(&db_path)?;
-        Ok(lookup_in_db(&conn, &query))
+        let cache = CATALOG_CONN.get_or_init(|| Mutex::new(None));
+        let mut guard = cache.lock().unwrap_or_else(|e| e.into_inner());
+        let needs_open = guard
+            .as_ref()
+            .map(|(cached_path, _)| cached_path != &db_path)
+            .unwrap_or(true);
+        if needs_open {
+            let conn = open_catalog_db(&db_path)?;
+            *guard = Some((db_path, conn));
+        }
+        let (_, conn) = guard.as_ref().expect("catalog connection initialized");
+        Ok(lookup_in_db(conn, &query))
     })
     .await
     .map_err(|err| format!("lookup_catalog_app worker panicked: {err}"))?

@@ -206,42 +206,66 @@ pub fn parse_macos_app_bundle(bundle_dir: &Path) -> Option<DiscoveredApp> {
 
 pub fn scan_macos_app_dirs(
     dirs: &[PathBuf],
-    mut on_progress: impl FnMut(usize, usize),
+    mut on_progress: impl FnMut(usize, usize) + Send,
 ) -> Vec<DiscoveredApp> {
-    let mut seen_ids = HashSet::new();
-    let mut apps = Vec::new();
-    let total = dirs
-        .iter()
-        .filter_map(|dir| fs::read_dir(dir).ok())
-        .flatten()
-        .filter(|entry| {
-            entry
-                .as_ref()
-                .map(|e| e.path().is_dir() && e.path().extension().and_then(|x| x.to_str()) == Some("app"))
-                .unwrap_or(false)
-        })
-        .count();
-    let mut done = 0;
+    use std::sync::atomic::{AtomicUsize, Ordering};
 
+    let mut bundles: Vec<PathBuf> = Vec::new();
     for dir in dirs {
         let Ok(entries) = fs::read_dir(dir) else {
             continue;
         };
-        let mut bundles: Vec<PathBuf> = entries
+        let mut dir_bundles: Vec<PathBuf> = entries
             .filter_map(Result::ok)
             .map(|e| e.path())
             .filter(|p| p.is_dir() && p.extension().and_then(|e| e.to_str()) == Some("app"))
             .collect();
-        bundles.sort();
+        dir_bundles.sort();
+        bundles.extend(dir_bundles);
+    }
 
-        for bundle in bundles {
-            if let Some(app) = parse_macos_app_bundle(&bundle) {
-                if seen_ids.insert(app.id.clone()) {
-                    apps.push(app);
+    let total = bundles.len();
+    if total == 0 {
+        return Vec::new();
+    }
+
+    let next_idx = AtomicUsize::new(0);
+    let results: Mutex<Vec<(usize, DiscoveredApp)>> = Mutex::new(Vec::new());
+    let progress_cb: Mutex<(usize, &mut (dyn FnMut(usize, usize) + Send))> =
+        Mutex::new((0, &mut on_progress));
+    let worker_count = total.min(4);
+
+    std::thread::scope(|scope| {
+        for _ in 0..worker_count {
+            let bundles = &bundles;
+            let next_idx = &next_idx;
+            let results = &results;
+            let progress_cb = &progress_cb;
+            scope.spawn(move || loop {
+                let idx = next_idx.fetch_add(1, Ordering::Relaxed);
+                if idx >= total {
+                    break;
                 }
-            }
-            done += 1;
-            on_progress(done, total);
+                if let Some(app) = parse_macos_app_bundle(&bundles[idx]) {
+                    results.lock().unwrap_or_else(|e| e.into_inner()).push((idx, app));
+                }
+                if let Ok(mut guard) = progress_cb.lock() {
+                    guard.0 += 1;
+                    let done = guard.0;
+                    (guard.1)(done, total);
+                }
+            });
+        }
+    });
+
+    let mut indexed = results.into_inner().unwrap_or_else(|e| e.into_inner());
+    indexed.sort_by_key(|(idx, _)| *idx);
+
+    let mut seen_ids = HashSet::new();
+    let mut apps = Vec::new();
+    for (_, app) in indexed {
+        if seen_ids.insert(app.id.clone()) {
+            apps.push(app);
         }
     }
 
