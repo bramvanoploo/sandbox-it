@@ -57,9 +57,10 @@ process) got flagged as an escape. Chrome should declare the relay as a backend.
   `launch_sandboxed_with_target`. The stored profile is never mutated (runtime-only write). Wrapper
   machinery (`render_contain_script`, `shell_quote`, `prepare_backend_wrapper`) lives in
   `sessions.rs` — it is launch machinery now, not escape machinery. The wrapper backgrounds each
-  backend (recording its PID), runs the frontend, and `wait`s, with a `trap cleanup EXIT TERM INT`
-  that kills the backends on every teardown path (natural exit, Stop, app quit) — no orphans on
-  macOS Seatbelt. Backend stdout/stderr append to `$TMPDIR/sandbox-it-<id>.backend.log` (truncated
+  backend as its own process group (`set -m`, recording the group leader PID), runs the frontend,
+  and `wait`s, with a `trap cleanup EXIT TERM INT` that kills each backend's whole group on every
+  teardown path (natural exit, Stop, app quit) — no orphans on macOS Seatbelt, including backends
+  that fork children. Backend stdout/stderr append to `$TMPDIR/sandbox-it-<id>.backend.log` (truncated
   per launch, `/dev/null` fallback if the path is unwritable); the runtime overrides TMPDIR to a
   granted write path on every platform, so the log always lands somewhere writable.
 - **Deletion:** escape detection (`detect`, `detect_sorted`, `detect_backend_escape`), one-click
