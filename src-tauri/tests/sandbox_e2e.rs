@@ -98,11 +98,22 @@ fn headless_run_starts_backend_and_reaps_it_on_exit() {
         "backends": [
             {
                 "name": "sleeper",
-                "command": ["/bin/bash", "-c", "echo e2e-backend-started; sleep 300"],
+                // argv[0] carries the unique test id so the orphan scan can
+                // match this backend's sleep process and nothing else.
+                "command": [
+                    "/bin/bash",
+                    "-c",
+                    format!("echo e2e-backend-started; exec -a srt-e2e-sleeper-{id} sleep 300"),
+                ],
             }
         ],
         "sandbox": { "network": {}, "filesystem": { "allowWrite": [tmpdir] } },
     });
+    assert!(
+        !profile_path.exists(),
+        "refusing to overwrite an existing profile: {}",
+        profile_path.display()
+    );
     std::fs::write(&profile_path, profile.to_string()).expect("write throwaway profile");
 
     let mut guard_paths = vec![
@@ -142,9 +153,10 @@ fn headless_run_starts_backend_and_reaps_it_on_exit() {
     );
 
     // Orphan check: backend AND its children are gone (the bug hand-testing
-    // found: leader-only kill orphans descendants).
+    // found: leader-only kill orphans descendants). The needle is the unique
+    // argv[0] of the backend's sleep, so unrelated processes can't match.
     assert!(
-        wait_no_processes("sleep 300"),
+        wait_no_processes(&format!("srt-e2e-sleeper-{id}")),
         "backend process tree survived the run (orphaned)"
     );
 

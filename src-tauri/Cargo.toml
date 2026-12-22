@@ -25,7 +25,10 @@ toml = "0.8"
 plist = "1"
 rusqlite = { version = "0.44", features = ["bundled"] }
 tauri-plugin-mcp-bridge = { version = "0.13.3", optional = true }
-tauri-plugin-playwright = { version = "0.4.1", optional = true }
+# 0.4.x pins webkit2gtk "2" (links=web_kit2), which conflicts with tauri 2.13's
+# webkit2gtk "3" and forces the whole production graph to downgrade. 0.2.2 has
+# no such pin and speaks the same wire protocol the npm harness uses.
+tauri-plugin-playwright = { version = "0.2.2", optional = true }
 
 [features]
 mcp-bridge = ["dep:tauri-plugin-mcp-bridge"]

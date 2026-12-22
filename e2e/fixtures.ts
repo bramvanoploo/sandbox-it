@@ -37,6 +37,36 @@ const session = {
   pendingAskCount: 0,
 };
 
+// Two blocked entries (counts 2 + 1) so the Activity tab badge must sum to 3.
+const activity = [
+  {
+    id: 1,
+    profileId: profile.id,
+    timestamp: new Date().toISOString(),
+    lastSeen: new Date().toISOString(),
+    count: 2,
+    outcome: 'blocked',
+    kind: 'network',
+    target: 'example.com',
+    reason: 'domain not allowed',
+    rule: null,
+    rawLine: 'blocked example.com',
+  },
+  {
+    id: 2,
+    profileId: profile.id,
+    timestamp: new Date().toISOString(),
+    lastSeen: new Date().toISOString(),
+    count: 1,
+    outcome: 'blocked',
+    kind: 'files',
+    target: '/etc/shadow',
+    reason: 'read denied',
+    rule: null,
+    rawLine: 'blocked /etc/shadow',
+  },
+];
+
 export const { test, expect } = createTauriTest({
   devUrl: 'http://localhost:1420',
   tauriCommand: 'pnpm tauri dev',
@@ -44,7 +74,7 @@ export const { test, expect } = createTauriTest({
   startTimeout: 300,
   // Mock handlers are stringified into the page; closures don't survive, so
   // shared fixtures ride in ipcContext as globals.
-  ipcContext: { E2E_PROFILE: profile, E2E_SESSION: session },
+  ipcContext: { E2E_PROFILE: profile, E2E_SESSION: session, E2E_ACTIVITY: activity },
   ipcMocks: {
     get_app_settings: () => ({
       start_on_login: false,
@@ -77,6 +107,13 @@ export const { test, expect } = createTauriTest({
     ],
     list_profiles: () => [E2E_PROFILE],
     list_sessions: () => [],
+    list_activity: () => E2E_ACTIVITY,
+    get_preset_baseline: () => ({
+      network: { allowedDomains: [], deniedDomains: [] },
+      filesystem: { denyRead: [], allowWrite: [], denyWrite: [] },
+    }),
+    // Plugin-internal invoke fired by the webview; harmless, keep the trace clean.
+    'plugin:webview|set_webview_zoom': () => null,
     list_pending_asks: () => [],
     list_custom_presets: () => [],
     check_launch_conflicts: () => [],

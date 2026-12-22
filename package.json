@@ -13,8 +13,8 @@
     "catalog:build": "bun scripts/build-catalog.ts",
     "catalog:validate": "bun scripts/build-catalog.ts --validate-only",
     "tauri": "tauri",
-    "test:e2e": "playwright test --config playwright.gui.config.ts",
-    "test:e2e:ui": "playwright test --config playwright.browser.config.ts",
+    "test:e2e": "playwright test --config playwright.browser.config.ts",
+    "test:e2e:gui": "playwright test --config playwright.gui.config.ts",
     "build:sidecar": "./scripts/build-sidecar.sh"
   },
   "dependencies": {

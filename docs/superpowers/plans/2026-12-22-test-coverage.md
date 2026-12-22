@@ -134,7 +134,7 @@ Assertions, in order:
 - Consumes: browser mode (`devUrl: 'http://localhost:1420'`, `ipcMocks` keyed by exact command names from `src/lib/api/*`); playwright `webServer` to start vite.
 - Produces: headless UI tests runnable in CI without the native app.
 
-- [ ] **Step 1: Add the browser project** — `webServer: { command: 'pnpm dev', url: 'http://localhost:1420' }`, mode `browser`, `ipcMocks` for the commands the flow under test invokes (profiles list, launch session, session list). Mock values are fixture data. Add npm scripts: `"test:e2e": "playwright test --project=gui"`, `"test:e2e:ui": "playwright test --project=browser"`.
+- [ ] **Step 1: Add the browser project** — `webServer: { command: 'pnpm dev', url: 'http://localhost:1420' }`, mode `browser`, `ipcMocks` for the commands the flow under test invokes (profiles list, launch session, session list). Mock values are fixture data. Add npm scripts per spec Goal 4: `"test:e2e"` (browser config), `"test:e2e:gui"` (gui config).
 - [ ] **Step 2: Write the tests** — app shell renders profiles from mocked data; clicking Launch on a profile produces a session row (mocked invoke resolves); activity/tray count label reflects mocked session counts. Assert against the exact DOM the UI renders (read the component for selectors; prefer roles/text).
 - [ ] **Step 3: Run** `pnpm exec playwright test --project=browser` — headless, passes.
 - [ ] **Step 4: Run the full suite** — `pnpm exec playwright test` (both projects) and `cargo test` + `pnpm vitest run` all green.

@@ -15,4 +15,11 @@ test('shell renders mocked profiles and launch flips to Stop', async ({ tauriPag
 
   const calls = await getCapturedInvokes(page);
   expect(calls).toContainEqual(expect.objectContaining({ cmd: 'launch_app', args: { id: 'e2e-ui-browser' } }));
+
+  // Tray counts are native; per the spec the webview asserts the same state:
+  // the Activity tab badge must sum blocked counts across entries (2 + 1 = 3).
+  await tauriPage.getByRole('button', { name: /Activity/ }).first().click();
+  await expect(tauriPage.getByRole('button', { name: 'Activity 3' })).toBeVisible();
+  await expect(tauriPage.getByText('example.com')).toBeVisible();
+  await expect(tauriPage.getByText('×2')).toBeVisible();
 });
