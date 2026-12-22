@@ -36,7 +36,7 @@ Each profile carries an **expert mode** switch (default off) that reveals advanc
 - **From the GUI** — the Launch button starts the app as a monitored session; live status (Protected / Unprotected · PID) shows in the header and sidebar.
 - **From your app menu** — install a native launcher (`.desktop` on Linux/WSL2, wrapper `.app` on macOS) to run the app sandboxed without opening Sandbox-It. The launcher calls the headless sidecar directly. On macOS, TUI/CLI wrappers open in Terminal by default; set `SANDBOX_IT_TERMINAL` to use another terminal app.
 - **Single-instance launch** — if the app is already running outside the sandbox, Sandbox-It prompts you to stop the running copy and start the sandboxed session; the headless launcher enforces the same rule.
-- **Backend escape detection & containment** — on both Linux and macOS, when a sandboxed session talks to a host loopback service owned by a non-descendant process, a warning banner appears above the Overview cards with a one-click action to stop the external backend and relaunch the session with it contained inside the sandbox.
+- **Declared backends** — a profile can declare backends (Overview → Backends card) that launch **inside** the app's sandbox at launch time, sharing one sandbox with the app. There is no mid-run warning or containment prompt.
 - **Test/learn mode** — GUI-launched sessions stream events live so you can watch what the app *would* have done and tighten the profile.
 
 ## Tray & windows

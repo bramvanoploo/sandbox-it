@@ -10,6 +10,7 @@ pub struct AppSettings {
     pub start_on_login: bool,
     pub start_hidden: bool,
     pub close_to_tray: bool,
+    pub per_app_tray_icons: bool,
     pub scale: f64,
     pub theme_mode: String,
 }
@@ -20,6 +21,7 @@ impl Default for AppSettings {
             start_on_login: false,
             start_hidden: false,
             close_to_tray: false,
+            per_app_tray_icons: false,
             scale: 1.0,
             theme_mode: "system-full".to_string(),
         }
@@ -64,7 +66,11 @@ pub fn save_settings_to(path: &Path, settings: &AppSettings) -> Result<(), Strin
         std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
     }
     let json = serde_json::to_string_pretty(settings).map_err(|e| e.to_string())?;
-    std::fs::write(path, json).map_err(|e| e.to_string())
+    // Atomic replace: tray sync reads this file from background threads and
+    // must never observe a half-written one.
+    let tmp = path.with_extension("tmp");
+    std::fs::write(&tmp, json).map_err(|e| e.to_string())?;
+    std::fs::rename(&tmp, path).map_err(|e| e.to_string())
 }
 
 pub fn render_autostart_entry(exec: &str) -> String {
@@ -170,15 +176,24 @@ fn sanitize_and_save(settings: &mut AppSettings, path: &Path) -> Result<(), Stri
 }
 
 #[tauri::command]
-pub fn set_app_settings(mut settings: AppSettings) -> Result<(), String> {
+pub fn set_app_settings(app: tauri::AppHandle, mut settings: AppSettings) -> Result<(), String> {
     // Side effect first; if persisting fails, revert it so stored settings stay truthful.
     let path = settings_path()?;
-    let prev_autostart = load_settings().start_on_login;
+    let prev = load_settings();
     apply_autostart(settings.start_on_login)?;
     match sanitize_and_save(&mut settings, &path) {
-        Ok(()) => Ok(()),
+        Ok(()) => {
+            // Only the tray flag affects the tray; other settings don't. Tray
+            // sync can shell out for icon resolution, and sync commands run on
+            // the main thread, so hand it to a background thread.
+            if settings.per_app_tray_icons != prev.per_app_tray_icons {
+                let app_c = app.clone();
+                std::thread::spawn(move || crate::tray::sync_app_trays(&app_c));
+            }
+            Ok(())
+        }
         Err(err) => {
-            let _ = apply_autostart(prev_autostart);
+            let _ = apply_autostart(prev.start_on_login);
             Err(err)
         }
     }
@@ -215,6 +230,7 @@ mod tests {
             start_on_login: true,
             start_hidden: false,
             close_to_tray: true,
+            per_app_tray_icons: true,
             scale: 1.25,
             theme_mode: "dark".to_string(),
         };
@@ -268,6 +284,7 @@ mod tests {
             start_on_login: false,
             start_hidden: false,
             close_to_tray: false,
+            per_app_tray_icons: false,
             scale: 9.0,
             theme_mode: "neon".to_string(),
         };

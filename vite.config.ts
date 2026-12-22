@@ -32,6 +32,7 @@ export default defineConfig({
   test: {
     // Catalog scripts run under Bun (bun:sqlite, TOML loader), not vitest/node.
     // runtime/ is the sandbox-runtime CI checkout; its tests are Bun-only.
-    exclude: ['**/node_modules/**', '**/dist/**', 'scripts/**', 'runtime/**'],
+    // e2e/ holds Playwright specs, which vitest must not collect as unit tests.
+    exclude: ['**/node_modules/**', '**/dist/**', 'scripts/**', 'runtime/**', 'e2e/**'],
   },
 });

@@ -43,14 +43,14 @@ Sandbox-It gives each app a minimal, explicit policy — the files it may write,
 ### AI Agent Protection
 
 - **Inference-server selection** — for `ai-agent` profiles, probe known local/remote servers (Ollama, LM Studio, llama.cpp, vLLM, Strata, …), allow only the chosen endpoints, and hint when a server is installed but not running.
-- **Backend escape detection & containment** — on both Linux and macOS, if a sandboxed app talks to a host loopback service outside its sandbox, Sandbox-It surfaces a warning and lets you stop the external backend and relaunch the session with it contained inside the sandbox.
 
 ### Runtime & Desktop Integration
 
+- **Declared backends** — a profile can declare backend services (Overview → Backends card) that launch **inside** the app's sandbox alongside the app, sharing one sandbox; no mid-run warning or containment prompt.
 - **Live sessions** — launch from the GUI, watch blocked activity in real time, allow or deny individual domains on the fly, and answer runtime permission prompts from sandboxed apps.
 - **Native launchers** — install a `.desktop` entry (Linux/WSL2) or wrapper `.app` bundle (macOS) that runs the app sandboxed directly from your app menu.
 - **Single-instance launch guard** — launching an app that is already running outside the sandbox prompts you to stop the running copy and start the sandboxed one; the headless launcher enforces the same rule.
-- **System tray, autostart & diagnostics** — active sessions at a glance, optional login start, and an environment check reporting missing sandbox dependencies and platform caveats.
+- **System tray, autostart & diagnostics** — active sessions at a glance (optional per-app icons), optional login start, and an environment check reporting missing sandbox dependencies and platform caveats.
 
 ## Supported Platforms
 
@@ -84,7 +84,7 @@ pnpm tauri dev          # run the app
 | Guide | Contents |
 | --- | --- |
 | [docs/architecture.md](docs/architecture.md) | Tech stack, sidecar protocol, process model, platform adapters, data layout |
-| [docs/usage.md](docs/usage.md) | Using the app: wizard, presets, tabs, launching, escape containment, tray, diagnostics |
+| [docs/usage.md](docs/usage.md) | Using the app: wizard, presets, tabs, launching, declared backends, tray, diagnostics |
 | [docs/profiles.md](docs/profiles.md) | Profile schema, categories, presets, custom presets, `SandboxRuntimeConfig` mapping |
 | [docs/catalog.md](docs/catalog.md) | Catalog format, matching precedence, curated vs. generated entries, build pipeline |
 | [docs/development.md](docs/development.md) | Dev setup, scripts, tests, CI, verification commands |

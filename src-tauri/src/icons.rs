@@ -1,8 +1,10 @@
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
-use std::sync::{Mutex, OnceLock};
+use std::sync::{Arc, Mutex, OnceLock};
+use std::time::Duration;
 
 const MAX_ICON_BYTES: u64 = 2 * 1024 * 1024;
+const CACHE_TTL: Duration = Duration::from_secs(30 * 86400);
 const B64: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
 pub fn base64_encode(bytes: &[u8]) -> String {
@@ -28,6 +30,52 @@ pub fn base64_encode(bytes: &[u8]) -> String {
         }
     }
     out
+}
+
+/// Strict inverse of [base64_encode]: '=' only allowed trailing in the final
+/// chunk. Used for the tray's PNG data URLs, which we produce ourselves.
+pub(crate) fn base64_decode(input: &str) -> Option<Vec<u8>> {
+    if !input.is_empty() && input.len() % 4 != 0 {
+        return None;
+    }
+    let bytes = input.as_bytes();
+    let mut out = Vec::with_capacity(input.len() / 4 * 3);
+    for (i, chunk) in bytes.chunks(4).enumerate() {
+        let last = i == bytes.len() / 4 - 1;
+        if chunk[0] == b'=' {
+            return None; // all-pad chunk is not canonical
+        }
+        let mut vals = [0u64; 4];
+        for (j, &c) in chunk.iter().enumerate() {
+            if c == b'=' {
+                if !last || chunk[j..].iter().any(|&x| x != b'=') {
+                    return None;
+                }
+            } else {
+                vals[j] = B64.iter().position(|&b| b == c)? as u64;
+            }
+        }
+        // Trailing '=' count: two pads → 1 byte, one pad → 2, none → 3.
+        // Three pads are never canonical.
+        if last && chunk[1] == b'=' && chunk[2] == b'=' {
+            return None;
+        }
+        let n = if !last || (chunk[2] != b'=' && chunk[3] != b'=') {
+            3
+        } else if chunk[2] == b'=' {
+            1
+        } else {
+            2
+        };
+        out.push(((vals[0] << 2) | (vals[1] >> 4)) as u8);
+        if n >= 2 {
+            out.push(((vals[1] << 4) | (vals[2] >> 2)) as u8);
+        }
+        if n == 3 {
+            out.push(((vals[2] << 6) | vals[3]) as u8);
+        }
+    }
+    Some(out)
 }
 
 fn is_valid_icon_name(name: &str) -> bool {
@@ -402,14 +450,122 @@ fn platform_icon_data_url(_name: &str) -> Option<String> {
     None
 }
 
+// FNV-1a: stable across toolchains, unlike DefaultHasher — cache keys must not
+// change when Rust is upgraded, or existing files orphan forever (no eviction).
+fn cache_key(name: &str) -> u64 {
+    let mut h: u64 = 0xcbf29ce484222325;
+    for b in name.as_bytes() {
+        h ^= u64::from(*b);
+        h = h.wrapping_mul(0x00000100000001b3);
+    }
+    h
+}
+
+// Icon names may contain '/' and '.' (macOS stores absolute .app/.icns paths),
+// so filenames are hashed, never derived from the name.
+fn disk_cache_file(dir: &Path, name: &str) -> PathBuf {
+    dir.join(format!("{:016x}", cache_key(name)))
+}
+
+#[derive(PartialEq, Debug)]
+enum DiskCacheEntry {
+    Hit(String),
+    Miss,
+    Absent,
+}
+
+fn read_disk_cache(dir: &Path, name: &str) -> DiskCacheEntry {
+    let path = disk_cache_file(dir, name);
+    let mtime = match std::fs::metadata(&path).ok().and_then(|m| m.modified().ok()) {
+        Some(m) => m,
+        None => return DiskCacheEntry::Absent,
+    };
+    if mtime.elapsed().map_or(true, |elapsed| elapsed > CACHE_TTL) {
+        return DiskCacheEntry::Absent;
+    }
+    match std::fs::read_to_string(&path) {
+        Ok(contents) if contents.is_empty() => DiskCacheEntry::Miss,
+        Ok(contents) => DiskCacheEntry::Hit(contents),
+        Err(_) => DiskCacheEntry::Absent,
+    }
+}
+
+// Atomic rename so a partial write never sticks as a cached miss; the pid+seq
+// tmp name keeps concurrent resolves of the same icon from interleaving writes.
+// An empty file encodes a miss — data URLs are never empty.
+fn write_disk_cache(dir: &Path, name: &str, value: Option<&str>) {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static SEQ: AtomicU64 = AtomicU64::new(0);
+    let key = format!("{:016x}", cache_key(name));
+    let path = dir.join(&key);
+    let tmp = dir.join(format!(
+        "{key}-{}-{}.tmp",
+        std::process::id(),
+        SEQ.fetch_add(1, Ordering::Relaxed)
+    ));
+    if std::fs::create_dir_all(dir).is_err() {
+        return;
+    }
+    if std::fs::write(&tmp, value.unwrap_or("")).is_err() {
+        let _ = std::fs::remove_file(&tmp);
+        return;
+    }
+    if std::fs::rename(&tmp, &path).is_err() {
+        let _ = std::fs::remove_file(&tmp);
+    }
+}
+
+static NAME_LOCKS: OnceLock<Mutex<HashMap<String, Arc<Mutex<()>>>>> = OnceLock::new();
+
+fn name_lock(name: &str) -> Arc<Mutex<()>> {
+    NAME_LOCKS
+        .get_or_init(Default::default)
+        .lock()
+        .unwrap()
+        .entry(name.to_string())
+        .or_default()
+        .clone()
+}
+
 fn resolve_app_icon(name: &str) -> Option<String> {
     let cache = ICON_CACHE.get_or_init(Default::default);
     if let Some(hit) = cache.lock().unwrap().get(name) {
         return hit.clone();
     }
+    // Single-flight: concurrent first-time callers for one name wait here, so
+    // the platform resolve and the disk write happen at most once per launch.
+    let lock = name_lock(name);
+    let _guard = lock.lock().unwrap();
+    if let Some(hit) = cache.lock().unwrap().get(name) {
+        return hit.clone();
+    }
+    let dir = crate::paths::icon_cache_dir().ok();
+    if let Some(dir) = &dir {
+        match read_disk_cache(dir, name) {
+            DiskCacheEntry::Hit(url) => {
+                cache.lock().unwrap().insert(name.to_string(), Some(url.clone()));
+                return Some(url);
+            }
+            DiskCacheEntry::Miss => {
+                cache.lock().unwrap().insert(name.to_string(), None);
+                return None;
+            }
+            DiskCacheEntry::Absent => {}
+        }
+    }
     let result = platform_icon_data_url(name);
+    if let Some(dir) = &dir {
+        write_disk_cache(dir, name, result.as_deref());
+    }
     cache.lock().unwrap().insert(name.to_string(), result.clone());
     result
+}
+
+/// Decoded PNG bytes of a resolved app icon; SVG-only or unresolved icons
+/// yield None (callers fall back to the shield-only tray icon).
+pub(crate) fn resolve_app_icon_png(name: &str) -> Option<Vec<u8>> {
+    let url = resolve_app_icon(name)?;
+    base64_decode(url.strip_prefix("data:image/png;base64,")?)
 }
 
 // Async so the icon-tree walk never runs on Tauri's main thread (sync commands
@@ -424,10 +580,13 @@ pub async fn get_app_icon(name: String) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::{
-        base64_encode, extract_largest_png, find_icon_file, icns_data_url, icns_path_data_url,
-        icon_data_url, PNG_MAGIC,
+        base64_decode, base64_encode, disk_cache_file, extract_largest_png, find_icon_file,
+        icns_data_url, icns_path_data_url, icon_data_url, name_lock, read_disk_cache,
+        resolve_app_icon, resolve_app_icon_png, write_disk_cache, DiskCacheEntry, ICON_CACHE,
+        PNG_MAGIC,
     };
     use std::path::PathBuf;
+    use std::sync::Arc;
 
     fn tmp_dir(name: &str) -> PathBuf {
         let dir = std::env::temp_dir().join(format!("srt-icons-test-{name}"));
@@ -443,6 +602,53 @@ mod tests {
         assert_eq!(base64_encode(b"fo"), "Zm8=");
         assert_eq!(base64_encode(b"foobar"), "Zm9vYmFy");
         assert_eq!(base64_encode(&[0xff, 0xd8, 0xff]), "/9j/");
+    }
+
+    #[test]
+    fn base64_decode_inverts_encode_and_rejects_garbage() {
+        assert_eq!(base64_decode("").as_deref(), Some(&b""[..]));
+        assert_eq!(base64_decode("Zg==").as_deref(), Some(&b"f"[..]));
+        assert_eq!(base64_decode("Zm8=").as_deref(), Some(&b"fo"[..]));
+        assert_eq!(base64_decode("Zm9vYmFy").as_deref(), Some(&b"foobar"[..]));
+        assert_eq!(
+            base64_decode("/9j/").as_deref(),
+            Some(&[0xffu8, 0xd8, 0xff][..])
+        );
+        assert_eq!(base64_decode("Zg"), None); // length not a multiple of 4
+        assert_eq!(base64_decode("Z!=="), None); // invalid char
+        assert_eq!(base64_decode("Zg=A"), None); // '=' not trailing
+        assert_eq!(base64_decode("===="), None); // all-pad chunk
+        assert_eq!(base64_decode("A==="), None); // three pads are never canonical
+    }
+
+    #[test]
+    fn resolve_app_icon_png_only_accepts_png_data_urls() {
+        ICON_CACHE
+            .get_or_init(Default::default)
+            .lock()
+            .unwrap()
+            .insert(
+                "tray-svg-icon".to_string(),
+                Some("data:image/svg+xml;base64,PHN2Zy8+".to_string()),
+            );
+        ICON_CACHE
+            .get_or_init(Default::default)
+            .lock()
+            .unwrap()
+            .insert(
+                "tray-png-icon".to_string(),
+                Some(format!(
+                    "data:image/png;base64,{}",
+                    base64_encode(&[1, 2, 3])
+                )),
+            );
+        assert_eq!(resolve_app_icon_png("tray-svg-icon"), None);
+        assert_eq!(resolve_app_icon_png("tray-png-icon"), Some(vec![1, 2, 3]));
+        assert_eq!(resolve_app_icon_png("tray-missing-icon"), None);
+        // Don't leak keys into the process-global cache for other tests.
+        let mut cache = ICON_CACHE.get_or_init(Default::default).lock().unwrap();
+        cache.remove("tray-svg-icon");
+        cache.remove("tray-png-icon");
     }
 
     #[test]
@@ -575,5 +781,80 @@ mod tests {
         std::fs::write(dir.join("foo.svg"), b"<svg/>").unwrap();
         let url = icon_data_url("foo", &[dir]).expect("data url");
         assert!(url.starts_with("data:image/svg+xml;base64,"));
+    }
+
+    #[test]
+    fn cache_roundtrip_returns_cached_url() {
+        let dir = tmp_dir("cache-hit");
+        write_disk_cache(&dir, "foo", Some("data:image/png;base64,AA"));
+        assert_eq!(
+            read_disk_cache(&dir, "foo"),
+            DiskCacheEntry::Hit("data:image/png;base64,AA".to_string())
+        );
+    }
+
+    #[test]
+    fn cache_stores_miss_as_empty_file() {
+        let dir = tmp_dir("cache-miss");
+        write_disk_cache(&dir, "gone", None);
+        assert_eq!(read_disk_cache(&dir, "gone"), DiskCacheEntry::Miss);
+    }
+
+    #[test]
+    fn write_cache_creates_missing_dir() {
+        let dir = tmp_dir("cache-new-dir").join("nested");
+        write_disk_cache(&dir, "foo", Some("data:image/svg+xml;base64,AA"));
+        assert_eq!(
+            read_disk_cache(&dir, "foo"),
+            DiskCacheEntry::Hit("data:image/svg+xml;base64,AA".to_string())
+        );
+    }
+
+    #[test]
+    fn cache_filename_is_hashed_and_stays_inside_dir() {
+        let dir = tmp_dir("cache-names");
+        for name in ["../../etc/passwd", "/Applications/Foo.app"] {
+            let file = disk_cache_file(&dir, name);
+            assert!(file.starts_with(&dir));
+            let file_name = file.file_name().unwrap().to_string_lossy();
+            assert_eq!(file_name.len(), 16);
+            assert!(file_name.chars().all(|c| c.is_ascii_hexdigit()));
+        }
+        assert_ne!(disk_cache_file(&dir, "foo"), disk_cache_file(&dir, "bar"));
+    }
+
+    #[test]
+    fn expired_cache_entry_is_ignored() {
+        // set_times is inherent on File (no platform trait needed).
+        use std::fs::FileTimes;
+        let dir = tmp_dir("cache-expired");
+        write_disk_cache(&dir, "old", Some("data:image/png;base64,AA"));
+        let stale = std::time::SystemTime::now() - std::time::Duration::from_secs(31 * 86400);
+        let times = FileTimes::new().set_modified(stale);
+        std::fs::File::options()
+            .write(true)
+            .open(disk_cache_file(&dir, "old"))
+            .unwrap()
+            .set_times(times)
+            .unwrap();
+        assert_eq!(read_disk_cache(&dir, "old"), DiskCacheEntry::Absent);
+        write_disk_cache(&dir, "fresh", Some("data:image/png;base64,BB"));
+        assert!(matches!(
+            read_disk_cache(&dir, "fresh"),
+            DiskCacheEntry::Hit(_)
+        ));
+    }
+
+    #[test]
+    fn name_lock_is_shared_per_name() {
+        assert!(Arc::ptr_eq(&name_lock("foo"), &name_lock("foo")));
+        assert!(!Arc::ptr_eq(&name_lock("foo"), &name_lock("bar")));
+    }
+
+    #[test]
+    fn concurrent_resolve_of_same_name_is_consistent() {
+        let a = std::thread::spawn(|| resolve_app_icon("concurrent-foo"));
+        let b = std::thread::spawn(|| resolve_app_icon("concurrent-foo"));
+        assert_eq!(a.join().unwrap(), b.join().unwrap());
     }
 }

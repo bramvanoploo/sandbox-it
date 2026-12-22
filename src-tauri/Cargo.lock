@@ -3045,9 +3045,10 @@ dependencies = [
 
 [[package]]
 name = "sandbox-it"
-version = "0.3.2"
+version = "0.3.3"
 dependencies = [
  "dirs 6.0.0",
+ "image",
  "libc",
  "plist",
  "rusqlite",
@@ -3058,6 +3059,7 @@ dependencies = [
  "tauri-plugin-dialog",
  "tauri-plugin-mcp-bridge",
  "tauri-plugin-opener",
+ "tauri-plugin-playwright",
  "toml 0.8.23",
 ]
 
@@ -3774,6 +3776,20 @@ dependencies = [
  "url",
  "windows",
  "zbus",
+]
+
+[[package]]
+name = "tauri-plugin-playwright"
+version = "0.2.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2de803dd4ac54e9457e45f5e3f1f654eab2581d8cd60a14defc18d66725fcea5"
+dependencies = [
+ "log",
+ "serde",
+ "serde_json",
+ "tauri",
+ "tauri-plugin",
+ "tokio",
 ]
 
 [[package]]

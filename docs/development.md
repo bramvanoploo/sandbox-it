@@ -4,7 +4,7 @@
 
 - **pnpm** (frontend), **bun** (sidecar + catalog scripts), **Rust toolchain** (Tauri backend)
 - A sibling checkout of the sandbox engine: `../sandbox-runtime` (override with `SANDBOX_RUNTIME_DIR`)
-- On Linux: `bwrap` and `socat` for running sandboxed apps
+- On Linux: `bwrap` and `socat` for running sandboxed apps; `xdotool` (with `wmctrl` as fallback) for the per-app tray "Focus window" on X11/WSLg
 
 ## Commands
 
@@ -17,7 +17,9 @@
 | `pnpm check` | `svelte-check` type checking |
 | `pnpm test` | Vitest (frontend, `src/lib/*.test.ts`) |
 | `pnpm test:catalog` | Bun tests for catalog scripts (`scripts/`) |
-| `cd src-tauri && cargo test` | Rust unit tests (paths, settings, presets, catalog, sessions/pipe protocol, bridge, window logic) |
+| `pnpm test:e2e` | Browser-mode GUI e2e: headless Chromium + mocked IPC (CI-fast) |
+| `pnpm test:e2e:gui` | Tauri-mode GUI e2e: real webview via socket bridge (needs a display; local only) |
+| `cd src-tauri && cargo test` | Rust unit tests + headless sandbox e2e harness (real sidecar + Seatbelt/bwrap; skips when the sidecar is not built) |
 
 `pnpm tauri build` runs `catalog:build && build` first (configured as `beforeBuildCommand`).
 

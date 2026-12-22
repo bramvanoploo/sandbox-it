@@ -22,6 +22,8 @@ jobs:
           # Switch to self-hosted if hosted macOS runner queue timeouts recur.
           - os: macos-15-intel
             runner: macos-15-intel
+          - os: macos-26
+            runner: macos-26
 
     steps:
       - uses: actions/checkout@v4
@@ -42,7 +44,11 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - name: Install Linux dependencies
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev socat bubblewrap
+      - name: Allow unprivileged user namespaces
+        if: runner.os == 'Linux'
+        # Ubuntu 24.04's AppArmor blocks the userns bwrap needs (RTM_NEWADDR EPERM).
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - run: pnpm install --frozen-lockfile
       - name: Install runtime dependencies
         run: npm ci --no-audit --no-fund
@@ -65,3 +71,7 @@ jobs:
       - name: Rust tests
         run: cargo test
         working-directory: src-tauri
+      - name: Browser e2e
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm test:e2e

@@ -415,6 +415,26 @@ impl ActivityStore {
             .unwrap_or(0)
     }
 
+    /// (allowed, blocked) sums of `count` across all kinds — matches the
+    /// Activity tab badge, which reduces entry counts by outcome.
+    pub fn outcome_sums(&self, profile_id: &str) -> (usize, usize) {
+        self.entries
+            .get(profile_id)
+            .map(|q| {
+                let mut allowed = 0;
+                let mut blocked = 0;
+                for e in q.iter() {
+                    match e.outcome {
+                        ActivityOutcome::Allowed => allowed += e.count as usize,
+                        ActivityOutcome::Blocked => blocked += e.count as usize,
+                        ActivityOutcome::Info => {}
+                    }
+                }
+                (allowed, blocked)
+            })
+            .unwrap_or((0, 0))
+    }
+
     pub fn clear(&mut self, profile_id: &str) {
         self.entries.remove(profile_id);
     }
@@ -543,6 +563,55 @@ mod tests {
         // Outside 5000ms window creates a new entry
         store.push(mk("2026-12-17T00:00:10.000Z"));
         assert_eq!(store.list("app1").len(), 2);
+    }
+
+    #[test]
+    fn test_outcome_sums_count_all_kind_entries() {
+        let mut store = ActivityStore::new(100, 5000);
+        let mk = |outcome: ActivityOutcome, kind: ActivityKind, target: &str, count: u32| {
+            ActivityEntry {
+                id: 0,
+                profile_id: "app1".to_string(),
+                timestamp: "2026-12-17T00:00:00.000Z".to_string(),
+                last_seen: "2026-12-17T00:00:00.000Z".to_string(),
+                count,
+                outcome,
+                kind,
+                target: target.to_string(),
+                reason: None,
+                rule: None,
+                raw_line: "line".to_string(),
+            }
+        };
+
+        store.push(mk(
+            ActivityOutcome::Allowed,
+            ActivityKind::Network,
+            "api.openai.com:443",
+            2,
+        ));
+        store.push(mk(
+            ActivityOutcome::Blocked,
+            ActivityKind::Network,
+            "evil.example:443",
+            1,
+        ));
+        store.push(mk(
+            ActivityOutcome::Blocked,
+            ActivityKind::Files,
+            "/etc/hosts",
+            5,
+        ));
+        store.push(mk(
+            ActivityOutcome::Info,
+            ActivityKind::Session,
+            "Launched",
+            1,
+        ));
+
+        // Sums of `count`, not rows, and every kind — matching the Activity
+        // tab badge (which reduces entry counts by outcome).
+        assert_eq!(store.outcome_sums("app1"), (2, 6));
     }
 
     #[test]

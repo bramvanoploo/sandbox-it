@@ -212,6 +212,14 @@ pub struct InferenceServerEntry {
     pub port: u16,
 }
 
+/// A backend launched inside this app's sandbox at launch time: a label and its argv.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct BackendDecl {
+    pub name: String,
+    pub command: Vec<String>,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct AppProfile {
@@ -238,6 +246,9 @@ pub struct AppProfile {
     /// in `network.allowedDomains`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub inference_servers: Option<Vec<InferenceServerEntry>>,
+    /// Backends launched inside this app's sandbox at launch time.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub backends: Vec<BackendDecl>,
     pub target: AppTarget,
     #[serde(default)]
     pub launcher: LauncherState,
@@ -347,6 +358,7 @@ mod tests {
             custom_preset_id: None,
             expert_mode: false,
             inference_servers: None,
+            backends: vec![],
             icon: None,
             app_id: None,
             target: AppTarget {
@@ -464,6 +476,25 @@ mod tests {
             vec!["api.openai.com:443"]
         );
         assert_eq!(profile.prompts.always_allowed_filesystem, vec!["~/Projects"]);
+    }
+
+    #[test]
+    fn test_backends_round_trip_and_default_empty() {
+        let mut profile = sample_profile();
+        profile.backends = vec![BackendDecl {
+            name: "relay".to_string(),
+            command: vec!["browse".to_string(), "serve".to_string()],
+        }];
+        let json = serde_json::to_value(&profile).unwrap();
+        assert!(json.as_object().unwrap().contains_key("backends"));
+        let back: AppProfile = serde_json::from_value(json).unwrap();
+        assert_eq!(back.backends, profile.backends);
+
+        // A profile saved before backends existed (no key) deserializes to empty.
+        let mut without = serde_json::to_value(&profile).unwrap();
+        without.as_object_mut().unwrap().remove("backends");
+        let old: AppProfile = serde_json::from_value(without).unwrap();
+        assert!(old.backends.is_empty());
     }
 
     #[test]

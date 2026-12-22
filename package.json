@@ -1,7 +1,7 @@
 {
   "name": "sandbox-it",
   "private": true,
-  "version": "0.3.2",
+  "version": "0.3.3",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -13,6 +13,8 @@
     "catalog:build": "bun scripts/build-catalog.ts",
     "catalog:validate": "bun scripts/build-catalog.ts --validate-only",
     "tauri": "tauri",
+    "test:e2e": "playwright test --config playwright.browser.config.ts",
+    "test:e2e:gui": "playwright test --config playwright.gui.config.ts",
     "build:sidecar": "./scripts/build-sidecar.sh"
   },
   "dependencies": {
@@ -26,6 +28,8 @@
     "tailwind-variants": "^4.1.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@srsholmes/tauri-playwright": "^0.4.1",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@tailwindcss/vite": "^4.3.5",
     "@tauri-apps/cli": "^2.13.1",

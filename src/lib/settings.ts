@@ -11,6 +11,7 @@ export interface AppSettings {
   start_on_login: boolean;
   start_hidden: boolean;
   close_to_tray: boolean;
+  per_app_tray_icons: boolean;
   scale: number;
   theme_mode: ThemeMode;
 }
@@ -19,6 +20,7 @@ export const DEFAULT_APP_SETTINGS: AppSettings = {
   start_on_login: false,
   start_hidden: false,
   close_to_tray: false,
+  per_app_tray_icons: false,
   scale: 1,
   theme_mode: 'system-full',
 };

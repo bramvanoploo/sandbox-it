@@ -2,13 +2,13 @@ pub mod activity;
 pub mod bridge;
 pub mod catalog;
 pub mod discovery;
-pub mod escape;
 pub mod icons;
 pub mod inference;
 pub mod launcher;
 pub mod macos_discovery;
 pub mod macos_launcher;
 pub mod paths;
+pub mod proc_tree;
 pub mod profiles;
 pub mod sessions;
 pub mod settings;
@@ -49,6 +49,16 @@ pub fn run() {
         );
     }
 
+    #[cfg(feature = "e2e-testing")]
+    {
+        // Control server for @srsholmes/tauri-playwright e2e tests. Only active
+        // when the app is built with --features e2e-testing; listens on
+        // /tmp/tauri-playwright.sock (the plugin ignores socket env overrides).
+        builder = builder.plugin(tauri_plugin_playwright::init_with_config(
+            tauri_plugin_playwright::PluginConfig::new(),
+        ));
+    }
+
     builder
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
@@ -86,9 +96,6 @@ pub fn run() {
             inference::inference_probe_server,
             inference::inference_scan_ports,
             inference::inference_is_server_installed,
-            escape::detect_backend_escape,
-            escape::list_sandbox_processes,
-            escape::contain_backend,
             profiles::list_categories,
             profiles::list_profiles,
             profiles::get_profile,

@@ -1,6 +1,6 @@
 # Backend Escape Detection & Containment — Design
 
-Date: 2026-12-19 · Status: implemented & verified on Linux and macOS
+Date: 2026-12-19 · Status: superseded by `2026-12-22-per-app-backends-design.md` — the mid-run detection/containment flow was removed; backends are declared per app and launch inside the sandbox from the first launch.
 
 ## Intent & why
 
