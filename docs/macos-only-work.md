@@ -5,6 +5,10 @@ Status updated after live verification on **Intel x86_64 macOS 15.8.4 (Sequoia)*
 Repos: `sandbox-it` (this repo, Tauri GUI) and `../sandbox-runtime` (the `srt` engine).
 Design doc: `docs/superpowers/specs/2026-12-19-backend-escape-design.md`.
 
+> Note: the escape-detection flow described below was later replaced by
+> declared backends (see `docs/usage.md`); this log records the original
+> implementation and its hardware verification.
+
 ---
 
 ## Completed & verified on hardware

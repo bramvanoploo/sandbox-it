@@ -1,6 +1,6 @@
 [package]
 name = "sandbox-it"
-version = "0.3.2"
+version = "0.3.3"
 description = "Cross-platform desktop GUI and launcher for @bramvanoploo/sandbox-runtime"
 authors = ["Bram van Oploo"]
 edition = "2021"
