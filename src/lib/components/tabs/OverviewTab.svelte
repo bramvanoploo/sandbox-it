@@ -9,7 +9,8 @@
   import { customPresetsApi } from '$lib/api/custom-presets';
   import { profilesApi } from '$lib/api/profiles';
   import { sessionsApi } from '$lib/api/sessions';
-  import { diffSandbox } from '$lib/preset-diff';
+  import { describeChanges, matchingPresetId } from '$lib/preset-diff';
+  import type { ChangeArea } from '$lib/preset-diff';
   import type {
     AppCategory,
     AppProfile,
@@ -31,6 +32,7 @@
     isRunning: boolean;
     customPresets: CustomPreset[];
     baseline: SandboxRuntimeConfig;
+    presetBaselines: Record<string, SandboxRuntimeConfig>;
     onUpdated: (profile: AppProfile) => void;
     onNavigateTab: (tab: 'files' | 'prompts' | 'activity' | 'launch') => void;
     onCustomPresetsChanged: () => void;
@@ -44,6 +46,7 @@
     isRunning,
     customPresets,
     baseline,
+    presetBaselines,
     onUpdated,
     onNavigateTab,
     onCustomPresetsChanged,
@@ -62,7 +65,16 @@
   let deleteConfirmId = $state<string | null>(null);
   let manageError = $state<string | null>(null);
 
-  const changed = $derived(diffSandbox(profile.sandbox, baseline, profile.inferenceServers));
+  const changes = $derived(describeChanges(profile.sandbox, baseline, profile.inferenceServers));
+  /** Exact match wins over the stored presetId; a custom preset hides the built-in selection. */
+  const selectedPresetId = $derived(
+    matchingPresetId(
+      category?.presets ?? [],
+      presetBaselines,
+      profile.sandbox,
+      profile.inferenceServers,
+    ) ?? (profile.customPresetId ? null : profile.presetId),
+  );
   const applicablePresets = $derived(
     customPresets.filter(
       (p) => p.scope === 'global' || (p.scope === 'category' && p.categoryId === profile.category),
@@ -73,6 +85,13 @@
     { value: 'category', label: 'This category' },
     { value: 'global', label: 'Global' },
   ];
+  const AREA_ORDER: ChangeArea[] = ['files', 'network', 'hardware', 'credentials'];
+  const AREA_LABELS: Record<ChangeArea, string> = {
+    files: 'Files',
+    network: 'Network',
+    hardware: 'Hardware',
+    credentials: 'Credentials',
+  };
 
   // Switching profiles must not carry over the previous profile's save/demote state.
   $effect(() => {
@@ -431,12 +450,12 @@
 
       <div class="space-y-2">
         {#each category.presets as preset (preset.id)}
-          {@const isActive = profile.presetId === preset.id && !profile.customized && !profile.customPresetId}
+          {@const isPrimary = selectedPresetId === preset.id}
           <button
             type="button"
             disabled={applying}
             onclick={() => handlePresetClick(preset)}
-            class="w-full text-left rounded-lg border p-3 space-y-1 transition-colors cursor-pointer disabled:opacity-60 {isActive
+            class="w-full text-left rounded-lg border p-3 space-y-1 transition-colors cursor-pointer disabled:opacity-60 {isPrimary
               ? 'border-primary bg-primary/10'
               : 'border-border bg-background/50 hover:bg-accent/50'}"
           >
@@ -446,11 +465,20 @@
                 {#if preset.recommended}
                   <Badge variant="success">Recommended</Badge>
                 {/if}
-                {#if isActive}
-                  <Badge variant="default">
-                    <Check class="size-3" />
-                    Active
-                  </Badge>
+                {#if isPrimary}
+                  {#if changes.length > 0}
+                    <span
+                      class="rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-medium text-amber-600 dark:text-amber-400"
+                      title="This preset is selected, but the profile differs from it"
+                    >
+                      Modified · {changes.length}
+                    </span>
+                  {:else}
+                    <Badge variant="default">
+                      <Check class="size-3" />
+                      Active
+                    </Badge>
+                  {/if}
                 {/if}
               </div>
               <Badge variant="outline" class="capitalize">{preset.protectionLevel}</Badge>
@@ -463,7 +491,7 @@
   {/if}
 
   <!-- Save Offer -->
-  {#if changed.size > 0}
+  {#if changes.length > 0}
     <Card class="p-4 space-y-3">
       <div>
         <h3 class="text-sm font-semibold">Save as custom preset</h3>
@@ -479,6 +507,26 @@
           {saveError}
         </div>
       {/if}
+      <div class="space-y-2.5">
+        {#each AREA_ORDER as area (area)}
+          {@const rows = changes.filter((c) => c.area === area)}
+          {#if rows.length > 0}
+            <div class="space-y-1">
+              <p class="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                {AREA_LABELS[area]}
+              </p>
+              {#each rows as row (row.label)}
+                <div class="flex items-baseline justify-between gap-3 text-xs">
+                  <span class="shrink-0">{row.label}</span>
+                  <span class="text-right font-mono text-[11px] text-muted-foreground">
+                    {row.detail}
+                  </span>
+                </div>
+              {/each}
+            </div>
+          {/if}
+        {/each}
+      </div>
       <div class="flex flex-col sm:flex-row gap-2">
         <Input bind:value={saveName} placeholder="Preset name" class="flex-1" />
         <Select bind:value={saveScope} options={scopeOptions} class="w-auto shrink-0" />
