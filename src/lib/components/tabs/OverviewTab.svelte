@@ -10,6 +10,7 @@
   import { profilesApi } from '$lib/api/profiles';
   import { sessionsApi } from '$lib/api/sessions';
   import { describeChanges, matchingCustomPreset, matchingPresetId } from '$lib/preset-diff';
+  import { ownFileConflict, requiredCapabilities } from '$lib/app-compat';
   import type { SandboxCompare } from '$lib/preset-diff';
   import ModifiedPill from '$lib/components/ModifiedPill.svelte';
   import type { ChangeArea } from '$lib/preset-diff';
@@ -242,6 +243,22 @@
     return c.audioPlayback !== c.audioCapture;
   });
 
+  /** Profiles already broken by earlier edits: prevention only guards new changes. */
+  const brokenReasons = $derived.by(() => {
+    const reasons: string[] = [];
+    const caps = profile.sandbox.capabilities;
+    for (const req of requiredCapabilities(profile)) {
+      if (caps?.[req.key] !== true) reasons.push(req.reason);
+    }
+    if (profile.sandbox.filesystem.denyRead.some((e) => ownFileConflict(profile, 'denyRead', e))) {
+      reasons.push("A hidden path covers this app's own files.");
+    }
+    if (profile.sandbox.filesystem.denyWrite.some((e) => ownFileConflict(profile, 'denyWrite', e))) {
+      reasons.push("A blocked path covers this app's own files.");
+    }
+    return reasons;
+  });
+
   async function applyPreset(preset: PresetDefinition, restart = isRunning) {
     applying = true;
     applyError = null;
@@ -356,6 +373,22 @@
 </script>
 
 <div class="space-y-4">
+  {#if brokenReasons.length > 0}
+    <div
+      class="rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive flex items-start gap-2"
+    >
+      <AlertTriangle class="size-4 shrink-0 mt-0.5" />
+      <div>
+        <p class="font-medium">This app can't run as configured</p>
+        <ul class="opacity-90 mt-0.5 space-y-0.5 list-disc pl-4">
+          {#each brokenReasons as reason (reason)}
+            <li>{reason}</li>
+          {/each}
+        </ul>
+      </div>
+    </div>
+  {/if}
+
   <!-- Plain-English Summary -->
   <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
     <Card class="p-3 space-y-1">
