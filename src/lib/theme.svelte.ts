@@ -7,6 +7,10 @@ import { contrastForeground, isDarkHexColor, normalizeHexColor } from './theme-c
 // bootstrap so the first frame matches the last known theme.
 const LIGHT_BACKGROUND = '#f4f4f5';
 const DARK_BACKGROUND = '#0b0e12';
+const LIGHT_FOREGROUND = '#18181b';
+const DARK_FOREGROUND = '#f4f4f5';
+const LIGHT_PRIMARY = '#2563eb';
+const DARK_PRIMARY = '#3b82f6';
 const BOOTSTRAP_KEY = 'sandbox-it-theme-bootstrap';
 
 const OVERRIDE_VARS = [
@@ -75,6 +79,24 @@ class ThemeStore {
     return this.effectiveScheme === 'dark' ? DARK_BACKGROUND : LIGHT_BACKGROUND;
   }
 
+  /** Foreground text color for the pre-paint loading splash. */
+  initialForeground(): string {
+    if (this.mode === 'system-full') {
+      const fg = normalizeHexColor(this.systemTheme?.palette?.foreground);
+      if (fg) return fg;
+    }
+    return this.effectiveScheme === 'dark' ? DARK_FOREGROUND : LIGHT_FOREGROUND;
+  }
+
+  /** Primary accent color for the pre-paint loading splash. */
+  initialPrimary(): string {
+    if (this.mode === 'system-accent' || this.mode === 'system-full') {
+      const accent = normalizeHexColor(this.systemTheme?.accentColor);
+      if (accent) return accent;
+    }
+    return this.effectiveScheme === 'dark' ? DARK_PRIMARY : LIGHT_PRIMARY;
+  }
+
   async init() {
     if (this.initialized || typeof window === 'undefined') return;
     this.initialized = true;
@@ -112,7 +134,12 @@ class ThemeStore {
     try {
       localStorage.setItem(
         BOOTSTRAP_KEY,
-        JSON.stringify({ dark: isDark, bg: this.initialBackground() }),
+        JSON.stringify({
+          dark: isDark,
+          bg: this.initialBackground(),
+          fg: this.initialForeground(),
+          primary: this.initialPrimary(),
+        }),
       );
     } catch {
       // Storage unavailable (tests, private mode): the bootstrap is best-effort.

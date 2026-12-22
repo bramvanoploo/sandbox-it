@@ -33,20 +33,15 @@ fn blend_pixel(buf: &mut [u8], x: i32, y: i32, rgba: [u8; 4]) {
     buf[idx..idx + 4].copy_from_slice(&rgba);
 }
 
-fn inside_shield(nx: f32, ny: f32) -> bool {
-    if !(-0.68..=0.72).contains(&ny) {
-        return false;
-    }
-    let half_w = if ny < -0.15 {
-        0.52
-    } else {
-        let t = (ny + 0.15) / 0.87;
-        0.52 * (1.0 - t * t).max(0.0)
-    };
-    nx.abs() <= half_w
+/// Pointy-top regular hexagon distance metric (circumradius = 1 at edges along Y,
+/// scaled by 2/sqrt(3) along X so all 6 sides are equidistant from the origin).
+fn hex_radius(dx: f32, dy: f32) -> f32 {
+    (dx.abs() * 1.1547005).max(dx.abs() * 0.57735027 + dy.abs())
 }
 
-const SHIELD_FG: [u8; 4] = [235, 238, 245, 255];
+const VAULT_FG: [u8; 4] = [235, 238, 245, 255];
+const VAULT_FG_TOP: [u8; 4] = [215, 224, 240, 255];
+const VAULT_FG_LEFT: [u8; 4] = [170, 180, 198, 255];
 const DOT_OUTLINE: [u8; 4] = [18, 20, 26, 255];
 
 fn state_dot_color(state: TrayState) -> Option<[u8; 4]> {
@@ -74,57 +69,85 @@ fn draw_status_dot(buf: &mut [u8], color: [u8; 4], cx: f32, cy: f32, r: f32, out
     }
 }
 
-pub fn render_tray_icon_rgba(state: TrayState) -> (Vec<u8>, u32, u32) {
-    let mut buf = vec![0u8; 32 * 32 * 4];
+fn sample_vault_pixel(px: f32, py: f32, state: TrayState) -> Option<[u8; 4]> {
+    let dx = px - 15.5;
+    let dy = py - 15.5;
+    let r = hex_radius(dx, dy);
 
-    for y in 0..32i32 {
-        let ny = (y as f32 - 15.5) / 15.5;
-        for x in 0..32i32 {
-            let nx = (x as f32 - 15.5) / 15.5;
-            if !inside_shield(nx, ny) {
-                continue;
-            }
-            let is_border = !inside_shield(nx - 0.14, ny)
-                || !inside_shield(nx + 0.14, ny)
-                || !inside_shield(nx, ny - 0.14)
-                || !inside_shield(nx, ny + 0.14);
-
-            match state {
-                TrayState::Idle => {
-                    if is_border {
-                        blend_pixel(&mut buf, x, y, SHIELD_FG);
-                    }
-                }
-                TrayState::Bypassed => {
-                    // Slashed shield
-                    let on_slash = (nx - ny).abs() < 0.11;
-                    if !on_slash {
-                        blend_pixel(&mut buf, x, y, SHIELD_FG);
-                    }
-                }
-                TrayState::Strict | TrayState::Balanced | TrayState::Attention => {
-                    blend_pixel(&mut buf, x, y, SHIELD_FG);
-                }
-            }
-        }
+    // Diagonal slash across the vault when bypassed
+    if state == TrayState::Bypassed && (dx - dy).abs() < 1.8 && r <= 12.8 {
+        return None;
     }
 
-    // Inner glyph to differentiate Strict (lock notch) vs Balanced (check) even without color
+    // Outer hexagonal chamber ring
+    if (10.0..=12.6).contains(&r) {
+        return Some(VAULT_FG);
+    }
+
+    // Inner vault cube/hex
     match state {
+        TrayState::Idle => {
+            if (4.4..=6.2).contains(&r) {
+                return Some(VAULT_FG);
+            }
+        }
         TrayState::Strict => {
-            for y in 12..19 {
-                for x in 13..19 {
-                    blend_pixel(&mut buf, x, y, [24, 24, 27, 255]);
+            if r <= 6.2 {
+                // Dark lock notch inside the core so Strict is distinct without color
+                if dx.abs() <= 1.8 && dy.abs() <= 1.8 {
+                    return Some([24, 24, 27, 255]);
                 }
+                return Some(VAULT_FG);
             }
         }
         TrayState::Balanced => {
-            for (dx, dy) in [(-3, 1), (-2, 2), (-1, 3), (0, 2), (1, 1), (2, 0), (3, -1)] {
-                blend_pixel(&mut buf, 16 + dx, 15 + dy, [24, 24, 27, 255]);
-                blend_pixel(&mut buf, 16 + dx, 16 + dy, [24, 24, 27, 255]);
+            if r <= 6.2 {
+                // Subtle isometric 3-face shading cue
+                if dy < 0.0 && dx.abs() * 0.57735027 < -dy {
+                    return Some(VAULT_FG_TOP);
+                } else if dx < 0.0 {
+                    return Some(VAULT_FG_LEFT);
+                }
+                return Some(VAULT_FG);
             }
         }
-        _ => {}
+        TrayState::Attention => {
+            if r <= 6.2 {
+                return Some(VAULT_FG);
+            }
+        }
+        TrayState::Bypassed => {}
+    }
+
+    None
+}
+
+pub fn render_tray_icon_rgba(state: TrayState) -> (Vec<u8>, u32, u32) {
+    let mut buf = vec![0u8; 32 * 32 * 4];
+    const SUBSAMPLES: [(f32, f32); 4] = [(-0.25, -0.25), (0.25, -0.25), (-0.25, 0.25), (0.25, 0.25)];
+
+    for y in 0..32i32 {
+        for x in 0..32i32 {
+            let mut r_sum = 0f32;
+            let mut g_sum = 0f32;
+            let mut b_sum = 0f32;
+            let mut a_sum = 0f32;
+            for (ox, oy) in SUBSAMPLES {
+                if let Some(px) = sample_vault_pixel(x as f32 + ox, y as f32 + oy, state) {
+                    r_sum += px[0] as f32;
+                    g_sum += px[1] as f32;
+                    b_sum += px[2] as f32;
+                    a_sum += 1.0;
+                }
+            }
+            if a_sum > 0.0 {
+                let idx = ((y as usize) * 32 + (x as usize)) * 4;
+                buf[idx] = (r_sum / a_sum).round() as u8;
+                buf[idx + 1] = (g_sum / a_sum).round() as u8;
+                buf[idx + 2] = (b_sum / a_sum).round() as u8;
+                buf[idx + 3] = ((a_sum / 4.0) * 255.0).round() as u8;
+            }
+        }
     }
 
     // Status dot in bottom-right corner
@@ -136,8 +159,8 @@ pub fn render_tray_icon_rgba(state: TrayState) -> (Vec<u8>, u32, u32) {
 }
 
 /// Per-app tray icon: the app's icon scaled to 32×32 with the Sandbox-It
-/// shield badge (state-colored dot) in the lower-right corner. No decodable
-/// app icon → the plain shield icon.
+/// Isometric Vault hex badge (state-colored dot) in the lower-right corner.
+/// No decodable app icon → the plain vault tray icon.
 pub(crate) fn render_app_tray_icon(app_png: Option<&[u8]>, state: TrayState) -> (Vec<u8>, u32, u32) {
     let Some(img) = app_png.and_then(|b| image::load_from_memory(b).ok()) else {
         return render_tray_icon_rgba(state);
@@ -149,22 +172,16 @@ pub(crate) fn render_app_tray_icon(app_png: Option<&[u8]>, state: TrayState) -> 
     image::imageops::overlay(&mut canvas, &scaled, ((32 - iw) / 2) as i64, ((32 - ih) / 2) as i64);
     let mut buf = canvas.into_raw();
 
-    // Shield badge, center (25, 25), half-size 8 px — reuses the global
-    // shield's normalized geometry. Dark outline keeps it readable on any icon.
+    // Isometric Vault hex badge, center (25, 25), outer radius 6.5 px with dark outline.
     const CX: f32 = 25.0;
     const CY: f32 = 25.0;
-    const S: f32 = 8.0;
     for y in 15..32i32 {
         for x in 15..32i32 {
-            let nx = (x as f32 - CX) / S;
-            let ny = (y as f32 - CY) / S;
-            if inside_shield(nx, ny) {
-                blend_pixel(&mut buf, x, y, SHIELD_FG);
-            } else {
-                let on = inside_shield((x as f32 - CX) / (S + 2.0), (y as f32 - CY) / (S + 2.0));
-                if on {
-                    blend_pixel(&mut buf, x, y, DOT_OUTLINE);
-                }
+            let r = hex_radius(x as f32 - CX, y as f32 - CY);
+            if r <= 6.5 {
+                blend_pixel(&mut buf, x, y, VAULT_FG);
+            } else if r <= 8.0 {
+                blend_pixel(&mut buf, x, y, DOT_OUTLINE);
             }
         }
     }
@@ -1224,8 +1241,16 @@ mod tests {
             assert_eq!((w, h), (32, 32));
             assert_eq!(rgba.len(), 32 * 32 * 4);
             assert!(rgba.iter().any(|&b| b > 0));
+            // Top-left corner stays transparent outside the Isometric Vault hex
+            assert_eq!(rgba[3], 0, "top-left corner should be transparent");
             rendered.push(rgba);
         }
+        // Center pixel is hollow on Idle, filled on Attention, empty on Bypassed
+        let center = (16 * 32 + 16) * 4;
+        assert_eq!(rendered[0][center + 3], 0, "Idle center should be hollow");
+        assert!(rendered[3][center + 3] > 0, "Attention center should be solid");
+        assert_eq!(rendered[4][center + 3], 0, "Bypassed center should be empty");
+
         for i in 0..rendered.len() {
             for j in (i + 1)..rendered.len() {
                 assert_ne!(rendered[i], rendered[j], "states {i} and {j} look identical");

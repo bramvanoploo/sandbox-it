@@ -84,3 +84,37 @@ describe('themeStore.initialBackground', () => {
     expect(themeStore.initialBackground()).toBe('#0b0e12');
   });
 });
+
+describe('themeStore bootstrap colors', () => {
+  beforeEach(() => {
+    settingsStore.appSettings = { ...DEFAULT_APP_SETTINGS };
+    themeStore.systemTheme = null;
+  });
+
+  it('returns foreground and primary defaults for manual modes', () => {
+    settingsStore.appSettings = { ...DEFAULT_APP_SETTINGS, theme_mode: 'dark' };
+    expect(themeStore.initialForeground()).toBe('#f4f4f5');
+    expect(themeStore.initialPrimary()).toBe('#3b82f6');
+
+    settingsStore.appSettings = { ...DEFAULT_APP_SETTINGS, theme_mode: 'light' };
+    expect(themeStore.initialForeground()).toBe('#18181b');
+    expect(themeStore.initialPrimary()).toBe('#2563eb');
+  });
+
+  it('uses system accent and foreground in system-full mode', () => {
+    settingsStore.appSettings = { ...DEFAULT_APP_SETTINGS, theme_mode: 'system-full' };
+    themeStore.systemTheme = systemTheme({
+      colorScheme: 'dark',
+      accentColor: '#88c0d0',
+      palette: {
+        background: '#2e3440',
+        foreground: '#eceff4',
+        card: null,
+        border: null,
+        muted: null,
+      },
+    });
+    expect(themeStore.initialForeground()).toBe('#eceff4');
+    expect(themeStore.initialPrimary()).toBe('#88c0d0');
+  });
+});
