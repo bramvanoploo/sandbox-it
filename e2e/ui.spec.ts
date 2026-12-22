@@ -53,6 +53,17 @@ test('exact match activates the built-in preset and hides the save card', async 
   expect(calls.filter((c) => c.cmd === 'apply_preset_to_profile')).toHaveLength(1);
 });
 
+test('exact match with prompt overrides is not auto-applied', async ({ tauriPage, page }) => {
+  await tauriPage.getByRole('button', { name: /E2E Prompt/ }).click();
+  // The apply commands clear the prompt allow-list; auto-activation must not
+  // destroy user data without confirmation: the tweak stays visible as a diff.
+  await expect(tauriPage.getByText('Modified · 1')).toBeVisible();
+  await expect(tauriPage.getByText('Save as custom preset')).toBeVisible();
+  const calls = await getCapturedInvokes(page);
+  expect(calls.some((c) => c.cmd === 'apply_preset_to_profile')).toBe(false);
+  expect(calls.some((c) => c.cmd === 'apply_custom_preset_to_profile')).toBe(false);
+});
+
 test('exact match activates the custom preset', async ({ tauriPage }) => {
   await tauriPage.getByRole('button', { name: /E2E Custom Match/ }).click();
   await expect(tauriPage.getByRole('button', { name: /Mine/ }).getByText('Active')).toBeVisible();

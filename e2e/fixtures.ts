@@ -28,6 +28,7 @@ const prompts = {
   mutedNetwork: [],
   mutedFilesystem: [],
   alwaysAllowedNetwork: [],
+  alwaysAllowedFilesystem: [],
 };
 
 // safe-browsing + extra site + extra writable folder → 2 modifications.
@@ -113,6 +114,25 @@ const revertProfile = {
   sandbox: JSON.parse(JSON.stringify(safeBrowsing)),
 };
 
+// Matches safe-browsing but carries prompt overrides: auto-apply must NOT fire,
+// because the apply commands clear the allow-list without a confirm banner.
+const promptProfile = {
+  schemaVersion: 1,
+  id: 'e2e-prompt',
+  name: 'E2E Prompt',
+  appType: 'gui',
+  category: 'web-browser',
+  presetId: 'safe-browsing',
+  customized: true,
+  target: { command: '/bin/true', parameters: [], args: [], chromiumProxyHint: false },
+  launcher: { installed: true, path: '/bin/true' },
+  prompts: { ...prompts, alwaysAllowedNetwork: ['allowed.com:443'] },
+  sandbox: {
+    network: { allowedDomains: ['example.com:443', 'other.com:443'], deniedDomains: [] },
+    filesystem: { denyRead: [], allowWrite: ['~/Downloads'], denyWrite: [] },
+  },
+};
+
 const customPresets = [
   { id: 'mine', name: 'Mine', scope: 'global', categoryId: null, config: mineConfig },
 ];
@@ -171,6 +191,7 @@ export const { test, expect } = createTauriTest({
     E2E_MATCH: matchProfile,
     E2E_CUSTOM_MATCH: customMatchProfile,
     E2E_REVERT: revertProfile,
+    E2E_PROMPT: promptProfile,
     E2E_SESSION: session,
     E2E_ACTIVITY: activity,
     E2E_SAFE: safeBrowsing,
@@ -223,7 +244,14 @@ export const { test, expect } = createTauriTest({
         ],
       },
     ],
-    list_profiles: () => [E2E_BROWSER, E2E_CUSTOM, E2E_MATCH, E2E_CUSTOM_MATCH, E2E_REVERT],
+    list_profiles: () => [
+      E2E_BROWSER,
+      E2E_CUSTOM,
+      E2E_MATCH,
+      E2E_CUSTOM_MATCH,
+      E2E_REVERT,
+      E2E_PROMPT,
+    ],
     list_sessions: () => [],
     list_activity: () => E2E_ACTIVITY,
     get_preset_baseline: (args) =>

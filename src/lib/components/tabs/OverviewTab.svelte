@@ -100,6 +100,14 @@
   // apply must not re-trigger this effect.
   $effect(() => {
     if (pendingPreset || pendingCustom) return;
+    // The apply commands clear the prompt allow-list; auto-activation must not
+    // destroy user data without confirmation, so leave prompt-override profiles alone.
+    if (
+      profile.prompts.alwaysAllowedNetwork.length > 0 ||
+      profile.prompts.alwaysAllowedFilesystem.length > 0
+    ) {
+      return;
+    }
     const builtinId = matchingPresetId(
       category?.presets ?? [],
       presetBaselines,
