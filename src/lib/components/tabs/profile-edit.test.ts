@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const { saveProfile } = vi.hoisted(() => ({ saveProfile: vi.fn() }));
 vi.mock('$lib/api/profiles', () => ({ profilesApi: { saveProfile } }));
 
-import { appendPathEntry, persistProfile, saveExpertMode } from './profile-edit';
+import { appendPathEntry, persistProfile, saveBackends, saveExpertMode } from './profile-edit';
 import type { AppProfile } from '$lib/types/profile';
 
 function sampleProfile(): AppProfile {
@@ -54,6 +54,13 @@ describe('profile edit helpers', () => {
   it('persistProfile override clears customized when nothing differs', async () => {
     const saved = await persistProfile(sampleProfile(), false);
     expect(saved.customized).toBe(false);
+  });
+
+  it('saveBackends marks the profile customized and passes backends through', async () => {
+    const next = [{ name: 'browse', command: ['browse', 'serve'] }];
+    const saved = await saveBackends(sampleProfile(), next);
+    expect(saved.customized).toBe(true);
+    expect(saved.backends).toEqual(next);
   });
 
   it('appendPathEntry dedupes across entry forms', () => {

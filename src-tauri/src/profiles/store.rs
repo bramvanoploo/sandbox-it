@@ -367,6 +367,16 @@ impl ProfileStore {
                 }
             }
         }
+        for backend in &profile.backends {
+            if backend.name.trim().is_empty()
+                || backend.command.is_empty()
+                || backend.command.iter().any(|arg| arg.trim().is_empty())
+            {
+                return Err(
+                    "Backends need a name and a command with no empty arguments".to_string()
+                );
+            }
+        }
         sync_profile_invariants(profile);
 
         // shortcut: profile and runtime writes aren't atomic as a pair; a failed
@@ -379,8 +389,8 @@ impl ProfileStore {
     }
 
     /// Write only the resolved runtime `<id>.sandbox.json` without modifying the persisted
-    /// profile JSON (used by containment relaunches that need ephemeral runtime flags such
-    /// as `allowLocalBinding: true` on macOS).
+    /// profile JSON (used by declared-backend launches that need ephemeral runtime flags such
+    /// as `allowLocalBinding` on macOS).
     pub fn write_runtime_only(
         &self,
         profile: &AppProfile,
@@ -707,6 +717,7 @@ impl ProfileStore {
 mod tests {
     use super::*;
     use crate::profiles::custom_presets::SaveCustomPresetInput;
+    use crate::profiles::schema::BackendDecl;
     use std::fs;
     use std::time::{SystemTime, UNIX_EPOCH};
 
@@ -988,6 +999,39 @@ mod tests {
         assert!(!store.profiles_dir.join("audacity.json").exists());
         assert!(!store.runtime_dir.join("audacity.sandbox.json").exists());
         assert!(store.delete("audacity").is_err());
+    }
+
+    #[test]
+    fn test_save_rejects_blank_backends() {
+        let tmp = TempStoreDir::new("backends");
+        let store = tmp.store();
+        let mut profile = store
+            .create_from_preset(make_input("Audacity"), None)
+            .expect("create");
+
+        profile.backends = vec![BackendDecl {
+            name: "  ".to_string(),
+            command: vec!["x".to_string()],
+        }];
+        assert!(store.save(&mut profile, None).is_err(), "blank name rejected");
+
+        profile.backends = vec![BackendDecl {
+            name: "relay".to_string(),
+            command: vec![],
+        }];
+        assert!(store.save(&mut profile, None).is_err(), "empty command rejected");
+
+        profile.backends = vec![BackendDecl {
+            name: "relay".to_string(),
+            command: vec!["browse".to_string(), " ".to_string()],
+        }];
+        assert!(store.save(&mut profile, None).is_err(), "blank argv entry rejected");
+
+        profile.backends = vec![BackendDecl {
+            name: "relay".to_string(),
+            command: vec!["browse".to_string(), "serve".to_string()],
+        }];
+        assert!(store.save(&mut profile, None).is_ok(), "valid backend accepted");
     }
 
     #[test]

@@ -1,7 +1,7 @@
 import { profilesApi } from '$lib/api/profiles';
 import { diffSandbox, resetField } from '$lib/preset-diff';
 import type { SandboxFieldKey } from '$lib/preset-diff';
-import type { AppProfile, SandboxRuntimeConfig } from '$lib/types/profile';
+import type { AppProfile, BackendDecl, SandboxRuntimeConfig } from '$lib/types/profile';
 import { entryPath } from '$lib/utils';
 
 export type PathListField = 'allowWrite' | 'denyWrite' | 'denyRead' | 'allowRead';
@@ -41,6 +41,11 @@ export async function resetSandboxField(
     next,
     diffSandbox(next.sandbox, baseline, profile.inferenceServers).size > 0,
   );
+}
+
+/** Backend list edits: policy edits, so mark the profile customized. */
+export async function saveBackends(profile: AppProfile, next: BackendDecl[]): Promise<AppProfile> {
+  return persistProfile({ ...profile, backends: next });
 }
 
 /** UI-only toggle: never marks the profile customized. */

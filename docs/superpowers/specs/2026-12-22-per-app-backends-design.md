@@ -25,8 +25,8 @@ process) got flagged as an escape. Chrome should declare the relay as a backend.
 ## Non-goals
 
 - No port discovery or readiness probing for declared backends (the frontend discovers the backend
-  itself, e.g. via a state file — the wrapper's port-wait stays available but declared backends pass
-  no ports).
+  itself, e.g. via a state file). The wrapper has no port-wait: declared backends are started
+  fire-and-forget and pass no ports.
 - No catalog/preset pre-filled backends (user adds the command themselves).
 - `restart_unprotected` ignores declared backends (no sandbox at all, so nothing to contain).
 
@@ -51,11 +51,12 @@ process) got flagged as an escape. Chrome should declare the relay as a backend.
 - **Schema:** `AppProfile.backends: Vec<BackendDecl>` with `BackendDecl { name, command: Vec<String> }`
   (camelCase JSON, `skip_serializing_if` empty). `command` is an argv array — no shell parsing. Frontend
   type mirrors it; the UI edits one text line, joined/split on whitespace.
-- **Launch:** `launch_sandboxed` checks `profile.backends`; if non-empty it renders the containment
-  wrapper (backend + app in one sandbox, `allow_local_binding: true` on macOS), writes
-  `runtime/<id>.contain.sh` at 0700, and launches via `launch_sandboxed_with_target`. The stored profile
-  is never mutated (runtime-only write). Wrapper machinery (`render_contain_script`, `shell_quote`,
-  `BackendSpec`) moves to `sessions.rs` — it is launch machinery now, not escape machinery.
+- **Launch:** `launch_sandboxed` checks `profile.backends`; if non-empty it renders the
+  declared-backends wrapper (backend + app in one sandbox, `allowLocalBinding` defaulted to `true`
+  on macOS unless the profile set it), writes `runtime/<id>.contain.sh` at 0700, and launches via
+  `launch_sandboxed_with_target`. The stored profile is never mutated (runtime-only write). Wrapper
+  machinery (`render_contain_script`, `shell_quote`, `prepare_backend_wrapper`) lives in
+  `sessions.rs` — it is launch machinery now, not escape machinery.
 - **Deletion:** escape detection (`detect`, `detect_sorted`, `detect_backend_escape`), one-click
   containment (`contain_backend`, `stop_external`, `restore_external`, `ExternalStop`, `fail_containment`,
   `verify_contained`), the launchd/systemd stop helpers, `list_sandbox_processes`, the frontend
@@ -63,7 +64,8 @@ process) got flagged as an escape. Chrome should declare the relay as a backend.
   contain state/effects. `escape.rs` shrinks to process-tree helpers and is renamed `proc_tree.rs`
   (imports updated in `tray.rs`, `sessions.rs`).
 - **UI:** a "Backends" card in OverviewTab (where the banner was): list entries, add (name + command
-  line), remove; saves via `profilesApi.saveProfile`. Always visible (not expert-gated).
+  line), remove; saves via `persistProfile` (marks the profile customized). Always visible (not
+  expert-gated).
 - **Docs:** update `architecture.md`, `usage.md`, `profiles.md`; mark the 2026-12-19 escape spec
   superseded.
 

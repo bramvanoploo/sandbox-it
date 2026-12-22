@@ -21,6 +21,7 @@
     SandboxRuntimeConfig,
   } from '$lib/types/profile';
   import { entryPath } from '$lib/utils';
+  import { saveBackends } from './profile-edit';
 
   interface Props {
     profile: AppProfile;
@@ -85,6 +86,7 @@
       deleteConfirmId = null;
       newBackendName = '';
       newBackendCommand = '';
+      backendsBusy = false;
       backendsError = null;
     });
   });
@@ -96,19 +98,21 @@
 
   const backends = $derived(profile.backends ?? []);
 
-  async function saveBackends(next: BackendDecl[]) {
+  async function persistBackends(next: BackendDecl[]): Promise<boolean> {
     backendsBusy = true;
     backendsError = null;
     try {
-      onUpdated(await profilesApi.saveProfile({ ...profile, backends: next }));
+      onUpdated(await saveBackends(profile, next));
+      return true;
     } catch (err) {
       backendsError = err instanceof Error ? err.message : String(err);
+      return false;
     } finally {
       backendsBusy = false;
     }
   }
 
-  function addBackend() {
+  async function addBackend() {
     const name = newBackendName.trim();
     // shortcut: whitespace split only — no quoted args; add a real argv split
     // if a backend command ever needs arguments containing spaces.
@@ -117,13 +121,14 @@
       backendsError = 'Name and command are required.';
       return;
     }
-    newBackendName = '';
-    newBackendCommand = '';
-    void saveBackends([...backends, { name, command }]);
+    if (await persistBackends([...backends, { name, command }])) {
+      newBackendName = '';
+      newBackendCommand = '';
+    }
   }
 
   function removeBackend(index: number) {
-    void saveBackends(backends.filter((_, i) => i !== index));
+    void persistBackends(backends.filter((_, i) => i !== index));
   }
 
   const networkSummary = $derived.by(() => {
@@ -314,14 +319,11 @@
     </div>
     {#if backends.length > 0}
       <div class="space-y-1.5">
-        {#each backends as backend, i (i)}
+        {#each backends as backend, i (backend)}
           <div class="flex items-center justify-between gap-2 rounded-md border border-border bg-muted/40 px-3 py-2">
             <div class="min-w-0">
               <p class="text-xs font-medium truncate">{backend.name}</p>
-              <p
-                class="text-xs font-mono text-muted-foreground truncate"
-                title={backend.command.join(' ')}
-              >
+              <p class="text-xs font-mono text-muted-foreground truncate">
                 {backend.command.join(' ')}
               </p>
             </div>
