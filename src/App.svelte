@@ -26,6 +26,9 @@
   import LaunchConflictModal from '$lib/components/LaunchConflictModal.svelte';
   import AddAppWizard from '$lib/components/wizard/AddAppWizard.svelte';
   import AppIcon from '$lib/components/AppIcon.svelte';
+  import BrandLogo from '$lib/components/BrandLogo.svelte';
+  import WaveGridBackground from '$lib/components/WaveGridBackground.svelte';
+  import { dismissAppSplash } from '$lib/brand-splash';
   import OverviewTab from '$lib/components/tabs/OverviewTab.svelte';
   import FilesTab from '$lib/components/tabs/FilesTab.svelte';
   import NetworkTab from '$lib/components/tabs/NetworkTab.svelte';
@@ -114,6 +117,12 @@
   let profiles = $state<AppProfile[]>([]);
   let loadingProfiles = $state(true);
   let loadError = $state<string | null>(null);
+
+  // Keep the pre-mount animated Isometric Vault splash visible until initial
+  // profiles/state have loaded so the app never flashes an empty shell.
+  $effect(() => {
+    if (!loadingProfiles) dismissAppSplash();
+  });
 
   let sessions = $state<SessionSummary[]>([]);
   let pendingAsks = $state<PendingAsk[]>([]);
@@ -500,14 +509,7 @@
   <!-- Left Sidebar (Master) -->
   <aside class="w-64 shrink-0 border-r border-border bg-card/50 flex flex-col">
     <div class="h-12 px-3 border-b border-border flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2 min-w-0">
-        <div
-          class="size-7 rounded-md bg-primary text-primary-foreground flex items-center justify-center shrink-0"
-        >
-          <ShieldCheck class="size-4" />
-        </div>
-        <span class="text-sm font-semibold truncate">Sandbox-It</span>
-      </div>
+      <BrandLogo variant="horizontal" size={26} />
 
       <Button size="sm" onclick={() => (mainView = 'wizard')}>
         <Plus class="size-3.5" />
@@ -643,8 +645,11 @@
         <header class="h-12 px-5 border-b border-border bg-card/50 flex items-center shrink-0">
           <h2 class="text-sm font-semibold">Settings</h2>
         </header>
-        <div class="flex-1 min-h-0 overflow-auto p-5">
-          <SettingsPage />
+        <div class="relative flex-1 min-h-0 overflow-hidden">
+          <WaveGridBackground />
+          <div class="relative z-10 h-full overflow-auto p-5">
+            <SettingsPage />
+          </div>
         </div>
       {:else if mainView === 'about'}
         <header class="h-12 px-5 border-b border-border bg-card/50 flex items-center shrink-0">
@@ -666,9 +671,9 @@
       <div class="flex-1 flex items-center justify-center p-6">
         <div class="max-w-md text-center space-y-3">
           <div
-            class="size-12 rounded-xl bg-primary/10 text-primary mx-auto flex items-center justify-center"
+            class="size-12 rounded-xl bg-primary/10 mx-auto flex items-center justify-center"
           >
-            <ShieldCheck class="size-6" />
+            <BrandLogo variant="mark" size={34} />
           </div>
           <div class="space-y-1">
             <h2 class="text-base font-semibold">Protect your apps in a few clicks</h2>
@@ -798,8 +803,10 @@
         </div>
       </header>
 
-      <div class="flex-1 min-h-0 overflow-auto p-5">
-        <div class="max-w-3xl mx-auto">
+      <div class="relative flex-1 min-h-0 overflow-hidden">
+        <WaveGridBackground />
+        <div class="relative z-10 h-full overflow-auto p-5">
+          <div class="max-w-3xl mx-auto">
           {#key selectedProfile.id}
             {#if activeTab === 'overview'}
             <OverviewTab
@@ -873,6 +880,7 @@
             />
           {/if}
           {/key}
+        </div>
         </div>
       </div>
     {/if}

@@ -4,9 +4,221 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sandbox-It</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" href="/favicon.ico" />
+    <style>
+      :root {
+        --background: #f4f4f5;
+        --foreground: #18181b;
+        --primary: #2563eb;
+      }
+      html.dark {
+        --background: #0b0e12;
+        --foreground: #f4f4f5;
+        --primary: #3b82f6;
+      }
+      html,
+      body {
+        margin: 0;
+        background: var(--background);
+        color: var(--foreground);
+      }
+      #app-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        background: var(--background);
+        color: var(--foreground);
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+        opacity: 1;
+        transition: opacity 200ms ease-out;
+      }
+      #app-splash.splash-leaving {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #app-splash-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+        animation: vault-splash-in 200ms ease-out both;
+      }
+      #app-splash .splash-content {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        padding: 40px 56px;
+        border-radius: 9999px;
+        background: radial-gradient(
+          circle,
+          var(--background) 0%,
+          color-mix(in srgb, var(--background) 88%, transparent) 54%,
+          transparent 82%
+        );
+        animation: vault-splash-in 200ms ease-out both;
+      }
+      @keyframes vault-splash-in {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      #app-splash .splash-wordmark {
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1;
+        user-select: none;
+      }
+      #app-splash .splash-version {
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.02em;
+        opacity: 0.55;
+        margin-top: -10px;
+        line-height: 1;
+        user-select: none;
+      }
+      #app-splash .splash-hyphen {
+        color: var(--primary);
+      }
+      #app-splash .splash-caption {
+        font-size: 12px;
+        opacity: 0.65;
+        animation: vault-text-pulse 2.2s ease-in-out infinite;
+      }
+      @keyframes vault-hex-orbit {
+        0% {
+          stroke-dashoffset: 155;
+        }
+        48% {
+          stroke-dashoffset: 0;
+        }
+        84% {
+          stroke-dashoffset: 0;
+        }
+        100% {
+          stroke-dashoffset: -155;
+        }
+      }
+      @keyframes vault-cube-float {
+        0%,
+        100% {
+          transform: translateY(1.2px) scale(0.98);
+        }
+        50% {
+          transform: translateY(-2.4px) scale(1.02);
+        }
+      }
+      @keyframes vault-text-pulse {
+        0%,
+        100% {
+          opacity: 0.45;
+        }
+        50% {
+          opacity: 0.85;
+        }
+      }
+      #app-splash .vault-hex-trace {
+        stroke-dasharray: 155;
+        will-change: stroke-dashoffset;
+        animation: vault-hex-orbit 2.8s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+      }
+      #app-splash .vault-cube-float {
+        transform-origin: 32px 32px;
+        will-change: transform;
+        animation: vault-cube-float 2.8s ease-in-out infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #app-splash {
+          transition: none;
+        }
+        #app-splash-bg,
+        #app-splash .splash-content {
+          animation: none;
+          opacity: 1;
+        }
+        #app-splash .vault-hex-trace {
+          animation: none;
+          stroke-dashoffset: 0;
+        }
+        #app-splash .vault-cube-float {
+          animation: none;
+          transform: none;
+        }
+        #app-splash .splash-caption {
+          animation: none;
+          opacity: 0.72;
+        }
+      }
+    </style>
     <script src="/theme-bootstrap.js"></script>
   </head>
   <body class="bg-background text-foreground antialiased selection:bg-primary/20">
+    <div
+      id="app-splash"
+      data-testid="app-loading-splash"
+      role="status"
+      aria-live="polite"
+      aria-label="Loading Sandbox-It"
+    >
+      <canvas id="app-splash-bg" data-testid="app-splash-wave-grid" aria-hidden="true"></canvas>
+      <div class="splash-content">
+        <svg width="192" height="192" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polygon
+            points="32,7 53.65,19.5 53.65,44.5 32,57 10.35,44.5 10.35,19.5"
+            stroke="currentColor"
+            stroke-opacity="0.2"
+            stroke-width="3.9"
+            stroke-linejoin="round"
+          />
+          <polygon
+            class="vault-hex-trace"
+            points="32,7 53.65,19.5 53.65,44.5 32,57 10.35,44.5 10.35,19.5"
+            stroke="currentColor"
+            stroke-width="3.9"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          />
+          <path
+            d="M32 7V19.5M53.65 44.5L42.8 38.25M10.35 44.5L21.2 38.25"
+            stroke="currentColor"
+            stroke-opacity="0.28"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <g class="vault-cube-float">
+            <polygon points="32,19.5 42.8,25.75 32,32 21.2,25.75" fill="var(--primary)" fill-opacity="0.9" />
+            <polygon points="21.2,25.75 32,32 32,44.5 21.2,38.25" fill="var(--primary)" fill-opacity="0.6" />
+            <polygon points="42.8,25.75 32,32 32,44.5 42.8,38.25" fill="var(--primary)" />
+          </g>
+        </svg>
+        <span class="splash-wordmark">Sandbox<span class="splash-hyphen">-</span>It</span>
+        <span class="splash-version" data-testid="app-splash-version">v%APP_VERSION%</span>
+        <span class="splash-caption">Loading sandboxes…</span>
+      </div>
+    </div>
+    <script src="/splash-wave-grid.js"></script>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

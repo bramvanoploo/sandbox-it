@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { ExternalLink, ShieldCheck } from '@lucide/svelte';
+  import { ExternalLink } from '@lucide/svelte';
+  import BrandLogo from '$lib/components/BrandLogo.svelte';
   import { isTauri } from '@tauri-apps/api/core';
   import { getVersion } from '@tauri-apps/api/app';
   import { openUrl } from '@tauri-apps/plugin-opener';
@@ -27,9 +28,9 @@
   <Card class="p-6">
     <div class="flex items-center gap-3">
       <div
-        class="size-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0"
+        class="size-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0"
       >
-        <ShieldCheck class="size-6" />
+        <BrandLogo variant="mark" size={34} />
       </div>
       <div class="min-w-0">
         <h3 class="text-base font-semibold truncate">Sandbox-It</h3>
