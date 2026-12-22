@@ -25,8 +25,8 @@ process) got flagged as an escape. Chrome should declare the relay as a backend.
 ## Non-goals
 
 - No port discovery or readiness probing for declared backends (the frontend discovers the backend
-  itself, e.g. via a state file). The wrapper has no port-wait: declared backends are started
-  fire-and-forget and pass no ports.
+  itself, e.g. via a state file). The wrapper has no port-wait: declared backends are started in
+  the background (killed with the app via the wrapper's trap) and pass no ports.
 - No catalog/preset pre-filled backends (user adds the command themselves).
 - `restart_unprotected` ignores declared backends (no sandbox at all, so nothing to contain).
 
@@ -56,9 +56,12 @@ process) got flagged as an escape. Chrome should declare the relay as a backend.
   on macOS unless the profile set it), writes `runtime/<id>.contain.sh` at 0700, and launches via
   `launch_sandboxed_with_target`. The stored profile is never mutated (runtime-only write). Wrapper
   machinery (`render_contain_script`, `shell_quote`, `prepare_backend_wrapper`) lives in
-  `sessions.rs` — it is launch machinery now, not escape machinery. Backend stdout/stderr append to
-  `$TMPDIR/sandbox-it-<id>.backend.log`; the runtime overrides TMPDIR to a granted write path on
-  every platform, so the log always lands somewhere writable.
+  `sessions.rs` — it is launch machinery now, not escape machinery. The wrapper backgrounds each
+  backend (recording its PID), runs the frontend, and `wait`s, with a `trap cleanup EXIT TERM INT`
+  that kills the backends on every teardown path (natural exit, Stop, app quit) — no orphans on
+  macOS Seatbelt. Backend stdout/stderr append to `$TMPDIR/sandbox-it-<id>.backend.log` (truncated
+  per launch, `/dev/null` fallback if the path is unwritable); the runtime overrides TMPDIR to a
+  granted write path on every platform, so the log always lands somewhere writable.
 - **Deletion:** escape detection (`detect`, `detect_sorted`, `detect_backend_escape`), one-click
   containment (`contain_backend`, `stop_external`, `restore_external`, `ExternalStop`, `fail_containment`,
   `verify_contained`), the launchd/systemd stop helpers, `list_sandbox_processes`, the frontend

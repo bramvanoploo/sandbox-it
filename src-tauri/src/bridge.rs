@@ -171,8 +171,12 @@ pub fn run_headless_profile(profile_id: &str) -> i32 {
         .and_then(|cfg| cfg.seccomp)
         .and_then(|s| s.apply_path)
         .map(std::path::PathBuf::from);
-    if let Ok(updated) = store.save(&mut profile, existing_seccomp.as_deref()) {
-        profile = updated;
+    match store.save(&mut profile, existing_seccomp.as_deref()) {
+        Ok(updated) => profile = updated,
+        Err(err) => {
+            eprintln!("sandbox-it: {err}");
+            return 1;
+        }
     }
 
     if profile.backends.is_empty() {
