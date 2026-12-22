@@ -1,0 +1,13 @@
+<svg width="1024" height="1024" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="vault-tile-bg" x1="12" y1="4" x2="52" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1a1f2c"/>
+      <stop offset="1" stop-color="#0d1017"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#vault-tile-bg)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+  <g transform="translate(8,8) scale(0.75)">
+    <polygon points="32,7 53.65,19.5 53.65,44.5 32,57 10.35,44.5 10.35,19.5" stroke="#f4f4f5" stroke-width="4.2" stroke-linejoin="round"/>
+    <path d="M32 7V19.5M53.65 44.5L42.8 38.25M10.35 44.5L21.2 38.25" stroke="#f4f4f5" stroke-opacity="0.28" stroke-width="2.1" stroke-linecap="round"/><g><polygon points="32,19.5 42.8,25.75 32,32 21.2,25.75" fill="#60a5fa" fill-opacity="0.9"/><polygon points="21.2,25.75 32,32 32,44.5 21.2,38.25" fill="#60a5fa" fill-opacity="0.6"/><polygon points="42.8,25.75 32,32 32,44.5 42.8,38.25" fill="#60a5fa"/></g>
+  </g>
+</svg>
