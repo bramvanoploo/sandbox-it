@@ -13,7 +13,9 @@ env:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest (26.04) breaks runtime 0.9.6 apply-seccomp
+    # ("nested userns is capability-restricted"); 24.04 is the verified runner.
+    runs-on: ubuntu-24.04
     env:
       SANDBOX_RUNTIME_DIR: ${{ github.workspace }}/runtime
     steps:
