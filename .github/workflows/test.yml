@@ -72,14 +72,14 @@ jobs:
           pnpm exec playwright install --with-deps chromium
           pnpm test:e2e
 
-  # Best-effort coverage: the queue wait is bounded by timeout-minutes
-  # (~3 queue cycles of ~15min), and any failure here — including never
-  # getting a worker — must not block the pipeline.
+  # Best-effort coverage: bounded wait for a worker (25min ≈ ~17min run plus
+  # ~8min queue grace); any failure here — including never getting a worker —
+  # must not block the pipeline.
   test-macos-26:
     name: Tests (macos-26)
     runs-on: macos-26
     continue-on-error: true
-    timeout-minutes: 45
+    timeout-minutes: 25
     env:
       SANDBOX_RUNTIME_DIR: ${{ github.workspace }}/runtime
       RUNTIME_VERSION: '0.9.6'
