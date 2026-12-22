@@ -72,6 +72,19 @@ pub fn run() {
             let tray_ok = tray_result.is_ok();
 
             if let Some(window) = app.get_webview_window("main") {
+                // Paint the native window in the theme's background while the
+                // webview loads, so startup never flashes white. Detection is
+                // fast on macOS and omarchy/KDE hosts; slower hosts simply keep
+                // the default until the color lands.
+                let bg_window = window.clone();
+                tauri::async_runtime::spawn_blocking(move || {
+                    let settings = settings::load_settings();
+                    let theme = theme::detect_system_theme();
+                    let _ = bg_window.set_background_color(Some(theme::initial_window_background(
+                        &settings.theme_mode,
+                        &theme,
+                    )));
+                });
                 if should_show_window(settings::load_settings().start_hidden, tray_ok) {
                     let _ = window.show();
                 }

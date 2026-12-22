@@ -1,9 +1,16 @@
 use serde::Serialize;
+use std::str::FromStr;
 #[cfg(not(target_os = "macos"))]
 use std::fs;
 use std::io::Read;
 use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
+use tauri::utils::config::Color;
+
+// Mirror the light/dark defaults in src/app.css so the native window and the
+// webview agree before the page paints.
+const LIGHT_WINDOW_BACKGROUND: Color = Color(244, 244, 245, 255);
+const DARK_WINDOW_BACKGROUND: Color = Color(11, 14, 18, 255);
 
 #[derive(Debug, Clone, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
@@ -309,7 +316,7 @@ pub fn parse_macos_accent_color(raw: Option<&str>) -> String {
     .to_string()
 }
 
-fn detect_system_theme() -> SystemTheme {
+pub fn detect_system_theme() -> SystemTheme {
     #[cfg(target_os = "macos")]
     {
         let dark = run_cmd_with_timeout(
@@ -405,6 +412,38 @@ fn detect_system_theme() -> SystemTheme {
             source: source.to_string(),
             palette: None,
         }
+    }
+}
+
+/// Background color for the native window while the webview loads, mirroring
+/// the frontend's `--background` resolution so startup never flashes white.
+pub fn initial_window_background(theme_mode: &str, theme: &SystemTheme) -> Color {
+    let palette_background = if theme_mode == "system-full" {
+        theme
+            .palette
+            .as_ref()
+            .and_then(|p| p.background.as_deref())
+            .and_then(normalize_hex_color)
+    } else {
+        None
+    };
+    if let Some(hex) = palette_background.as_deref() {
+        if let Ok(color) = Color::from_str(hex) {
+            return color;
+        }
+    }
+    let is_dark = match theme_mode {
+        "light" => false,
+        "dark" => true,
+        _ => palette_background
+            .as_deref()
+            .map(hex_is_dark)
+            .unwrap_or(theme.color_scheme == "dark"),
+    };
+    if is_dark {
+        DARK_WINDOW_BACKGROUND
+    } else {
+        LIGHT_WINDOW_BACKGROUND
     }
 }
 
@@ -518,6 +557,68 @@ BackgroundAlternate=49,54,59
             None,
         );
         assert_eq!(light_scheme, "light");
+    }
+
+    #[test]
+    fn test_initial_window_background_follows_theme_mode() {
+        let plain = SystemTheme {
+            color_scheme: "light".to_string(),
+            accent_color: None,
+            source: "test".to_string(),
+            palette: None,
+        };
+        assert_eq!(
+            initial_window_background("light", &plain),
+            Color(244, 244, 245, 255)
+        );
+        assert_eq!(
+            initial_window_background("dark", &plain),
+            Color(11, 14, 18, 255)
+        );
+
+        let dark_scheme = SystemTheme {
+            color_scheme: "dark".to_string(),
+            ..plain.clone()
+        };
+        // system-full without a palette falls back to the reported scheme.
+        assert_eq!(
+            initial_window_background("system-full", &dark_scheme),
+            Color(11, 14, 18, 255)
+        );
+        // system-accent never overrides the background, only the scheme default applies.
+        assert_eq!(
+            initial_window_background("system-accent", &dark_scheme),
+            Color(11, 14, 18, 255)
+        );
+    }
+
+    #[test]
+    fn test_initial_window_background_uses_palette_background_for_system_full() {
+        let with_palette = |background: &str| SystemTheme {
+            color_scheme: "light".to_string(),
+            accent_color: None,
+            source: "test".to_string(),
+            palette: Some(ThemePalette {
+                background: Some(background.to_string()),
+                foreground: None,
+                card: None,
+                border: None,
+                muted: None,
+            }),
+        };
+        assert_eq!(
+            initial_window_background("system-full", &with_palette("#1a1b26")),
+            Color(26, 27, 38, 255)
+        );
+        assert_eq!(
+            initial_window_background("system-full", &with_palette("#fafafa")),
+            Color(250, 250, 250, 255)
+        );
+        // An invalid palette hex must not panic and must fall back to the scheme.
+        assert_eq!(
+            initial_window_background("system-full", &with_palette("not-a-color")),
+            Color(244, 244, 245, 255)
+        );
     }
 
     #[test]
