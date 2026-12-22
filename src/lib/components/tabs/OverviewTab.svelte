@@ -560,14 +560,16 @@
               <p class="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
                 {AREA_LABELS[area]}
               </p>
-              {#each rows as row (row.label)}
-                <div class="flex items-baseline justify-between gap-3 text-xs">
-                  <span class="shrink-0">{row.label}</span>
-                  <span class="text-right font-mono text-[11px] text-muted-foreground">
-                    {row.detail}
-                  </span>
-                </div>
-              {/each}
+              <div class="divide-y divide-border rounded-md border border-border bg-muted/60">
+                {#each rows as row (row.label)}
+                  <div class="flex items-center justify-between gap-4 px-3 py-2">
+                    <p class="text-xs font-medium">{row.label}</p>
+                    <span class="text-right font-mono text-[11px] text-muted-foreground truncate">
+                      {row.detail}
+                    </span>
+                  </div>
+                {/each}
+              </div>
             </div>
           {/if}
         {/each}
