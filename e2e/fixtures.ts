@@ -114,7 +114,7 @@ const revertProfile = {
   sandbox: JSON.parse(JSON.stringify(safeBrowsing)),
 };
 
-// Matches safe-browsing but carries prompt overrides: auto-apply must NOT fire,
+// Equal to safe-browsing but carries prompt overrides: auto-apply must NOT fire,
 // because the apply commands clear the allow-list without a confirm banner.
 const promptProfile = {
   schemaVersion: 1,
@@ -127,14 +127,31 @@ const promptProfile = {
   target: { command: '/bin/true', parameters: [], args: [], chromiumProxyHint: false },
   launcher: { installed: true, path: '/bin/true' },
   prompts: { ...prompts, alwaysAllowedNetwork: ['allowed.com:443'] },
-  sandbox: {
-    network: { allowedDomains: ['example.com:443', 'other.com:443'], deniedDomains: [] },
-    filesystem: { denyRead: [], allowWrite: ['~/Downloads'], denyWrite: [] },
-  },
+  sandbox: JSON.parse(JSON.stringify(safeBrowsing)),
+};
+
+// Equal to offline-browsing (a different built-in than its stored safe-browsing)
+// with prompt overrides: auto-apply suppressed, and the save card must diff
+// against the matched preset (empty → hidden), not the stored one.
+const promptOfflineProfile = {
+  schemaVersion: 1,
+  id: 'e2e-prompt-offline',
+  name: 'E2E Prompt Offline',
+  appType: 'gui',
+  category: 'web-browser',
+  presetId: 'safe-browsing',
+  customized: true,
+  target: { command: '/bin/true', parameters: [], args: [], chromiumProxyHint: false },
+  launcher: { installed: true, path: '/bin/true' },
+  prompts: { ...prompts, alwaysAllowedNetwork: ['allowed.com:443'] },
+  sandbox: JSON.parse(JSON.stringify(offlineBrowsing)),
 };
 
 const customPresets = [
   { id: 'mine', name: 'Mine', scope: 'global', categoryId: null, config: mineConfig },
+  // Equals offline-browsing exactly: a profile matching both must take the
+  // built-in, never this custom preset (pins the built-in-wins race fix).
+  { id: 'twin', name: 'Twin', scope: 'global', categoryId: null, config: offlineBrowsing },
 ];
 
 const session = {
@@ -192,6 +209,7 @@ export const { test, expect } = createTauriTest({
     E2E_CUSTOM_MATCH: customMatchProfile,
     E2E_REVERT: revertProfile,
     E2E_PROMPT: promptProfile,
+    E2E_PROMPT_OFFLINE: promptOfflineProfile,
     E2E_SESSION: session,
     E2E_ACTIVITY: activity,
     E2E_SAFE: safeBrowsing,
@@ -251,6 +269,7 @@ export const { test, expect } = createTauriTest({
       E2E_CUSTOM_MATCH,
       E2E_REVERT,
       E2E_PROMPT,
+      E2E_PROMPT_OFFLINE,
     ],
     list_sessions: () => [],
     list_activity: () => E2E_ACTIVITY,

@@ -177,16 +177,15 @@
       ids.map((id) =>
         profilesApi
           .presetBaseline(profile.category, id, profile.appType, profile.target.workingDir)
-          .then((cfg) => [id, cfg] as const),
+          .then((cfg) => [id, cfg] as const)
+          .catch(() => null),
       ),
-    )
-      .then((pairs) => {
-        if (cancelled) return;
-        const byId: Record<string, SandboxRuntimeConfig> = {};
-        for (const [id, cfg] of pairs) byId[id] = cfg;
-        presetBaselines = byId;
-      })
-      .catch(() => {});
+    ).then((pairs) => {
+      if (cancelled) return;
+      const byId: Record<string, SandboxRuntimeConfig> = {};
+      for (const pair of pairs) if (pair) byId[pair[0]] = pair[1];
+      presetBaselines = byId;
+    });
     return () => {
       cancelled = true;
     };

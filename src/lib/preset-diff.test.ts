@@ -244,3 +244,21 @@ describe('matchingCustomPreset', () => {
     expect(matchingCustomPreset([preset], current, [ollama])?.id).toBe('mine');
   });
 });
+
+describe('describeChanges details', () => {
+  it('describes toggle directions, inverted protection, removals and truncation', () => {
+    const current = JSON.parse(JSON.stringify(baseSandbox())) as SandboxRuntimeConfig;
+    current.network.disabled = true;
+    current.filesystem.disabled = true;
+    current.network.allowedDomains = [`${'a'.repeat(45)}.com:443`];
+    const descriptions = describeChanges(current, baseSandbox());
+
+    expect(descriptions.find((d) => d.label === 'Open internet')?.detail).toBe('off → on');
+    // fs.disabled is inverted: protection on (baseline) → off (current).
+    expect(descriptions.find((d) => d.label === 'Filesystem protection')?.detail).toBe('on → off');
+    const allowed = descriptions.find((d) => d.label === 'Allowed websites')?.detail ?? '';
+    expect(allowed).toContain('+');
+    expect(allowed).toContain('− example.com:443');
+    expect(allowed).toContain('…');
+  });
+});

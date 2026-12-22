@@ -65,15 +65,17 @@
   let deleteConfirmId = $state<string | null>(null);
   let manageError = $state<string | null>(null);
 
-  const changes = $derived(describeChanges(profile.sandbox, baseline, profile.inferenceServers));
   /** Exact match wins over the stored presetId; a custom preset hides the built-in selection. */
-  const selectedPresetId = $derived(
+  const matchedBuiltinId = $derived(
     matchingPresetId(
       category?.presets ?? [],
       presetBaselines,
       profile.sandbox,
       profile.inferenceServers,
-    ) ?? (profile.customPresetId ? null : profile.presetId),
+    ),
+  );
+  const selectedPresetId = $derived(
+    matchedBuiltinId ?? (profile.customPresetId ? null : profile.presetId),
   );
   // The pill counts changes against the selected entry's own config, so an exact match reads
   // "Active" (0) instead of "Modified · N" against the original baseline.
@@ -100,6 +102,10 @@
   // apply must not re-trigger this effect.
   $effect(() => {
     if (pendingPreset || pendingCustom) return;
+    // Baselines load async; until they land no built-in match is visible, so a
+    // profile matching both a built-in and a custom preset would take the custom
+    // one. Wait for the baselines before auto-applying.
+    if ((category?.presets.length ?? 0) > 0 && Object.keys(presetBaselines).length === 0) return;
     // The apply commands clear the prompt allow-list; auto-activation must not
     // destroy user data without confirmation, so leave prompt-override profiles alone.
     if (
@@ -108,12 +114,7 @@
     ) {
       return;
     }
-    const builtinId = matchingPresetId(
-      category?.presets ?? [],
-      presetBaselines,
-      profile.sandbox,
-      profile.inferenceServers,
-    );
+    const builtinId = matchedBuiltinId;
     if (builtinId) {
       if (profile.presetId === builtinId && !profile.customized && !profile.customPresetId) return;
       const preset = category?.presets.find((p) => p.id === builtinId);
@@ -511,18 +512,22 @@
                   <Badge variant="success">Recommended</Badge>
                 {/if}
                 {#if isPrimary}
-                  {#if selectedChanges.length > 0}
-                    <span
-                      class="rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-medium text-amber-600 dark:text-amber-400"
-                      title="This preset is selected, but the profile differs from it"
-                    >
-                      Modified · {selectedChanges.length}
-                    </span>
-                  {:else}
-                    <Badge variant="default">
-                      <Check class="size-3" />
-                      Active
-                    </Badge>
+                  {@const baselineKnown =
+                    selectedPresetId === null || presetBaselines[selectedPresetId] !== undefined}
+                  {#if baselineKnown}
+                    {#if selectedChanges.length > 0}
+                      <span
+                        class="rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-medium text-amber-600 dark:text-amber-400"
+                        title="This preset is selected, but the profile differs from it"
+                      >
+                        Modified · {selectedChanges.length}
+                      </span>
+                    {:else}
+                      <Badge variant="default">
+                        <Check class="size-3" />
+                        Active
+                      </Badge>
+                    {/if}
                   {/if}
                 {/if}
               </div>
@@ -536,7 +541,7 @@
   {/if}
 
   <!-- Save Offer -->
-  {#if changes.length > 0}
+  {#if selectedChanges.length > 0}
     <Card class="p-4 space-y-3">
       <div>
         <h3 class="text-sm font-semibold">Save as custom preset</h3>
@@ -554,7 +559,7 @@
       {/if}
       <div class="space-y-2.5">
         {#each AREA_ORDER as area (area)}
-          {@const rows = changes.filter((c) => c.area === area)}
+          {@const rows = selectedChanges.filter((c) => c.area === area)}
           {#if rows.length > 0}
             <div class="space-y-1">
               <p class="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">

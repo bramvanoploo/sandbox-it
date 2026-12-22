@@ -131,7 +131,7 @@ $effect(() => {
 **Files:**
 - Modify: `docs/architecture.md`
 
-- [ ] **Step 1:** Extend the Overview-tab sentence in the Frontend section: the tab auto-activates the preset the profile matches exactly (built-in before custom); a running app confirms the restart via the existing banner.
+- [ ] **Step 1:** Extend the Overview-tab sentence in the Frontend section: the tab auto-activates the preset the profile matches exactly (built-in before custom); a running app is updated directly with no restart prompt.
 
 - [ ] **Step 2:** Gate — `pnpm check`, `pnpm test`, `pnpm test:e2e`, `pnpm test:catalog`, all green. No Rust change → no `cargo test`.
 
