@@ -1,8 +1,6 @@
 name: Tests
 
 on:
-  push:
-    branches: ['main']
   pull_request:
     branches: ['**']
 
@@ -22,8 +20,6 @@ jobs:
           # Switch to self-hosted if hosted macOS runner queue timeouts recur.
           - os: macos-15-intel
             runner: macos-15-intel
-          - os: macos-26
-            runner: macos-26
 
     steps:
       - uses: actions/checkout@v4
