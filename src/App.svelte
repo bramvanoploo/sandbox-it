@@ -124,7 +124,7 @@
 
   let selectedId = $state<string | null>(null);
   let customPresets = $state<CustomPreset[]>([]);
-  let builtinBaseline = $state<SandboxRuntimeConfig | null>(null);
+  let presetBaselines = $state<Record<string, SandboxRuntimeConfig>>({});
   let mainView = $state<MainView>('app');
   let activeTab = $state<AppTab>('overview');
   let sidebarSearch = $state('');
@@ -150,27 +150,42 @@
   );
 
   /** Sandbox config the selected profile is based on: custom preset config when set, else the
-   * built-in preset baseline (its own sandbox until the baseline command resolves). */
+   * built-in preset baseline (its own sandbox until the baseline commands resolve). */
   const sandboxBaseline = $derived(
     selectedProfile
-      ? baselineFor(selectedProfile, customPresets, builtinBaseline ?? selectedProfile.sandbox)
+      ? baselineFor(
+          selectedProfile,
+          customPresets,
+          presetBaselines[selectedProfile.presetId] ?? selectedProfile.sandbox,
+        )
       : null,
   );
 
+  // Every preset config of the selected profile's category: the Overview tab marks the profile's
+  // own preset and detects tweaks that equal another preset exactly.
   $effect(() => {
     const profile = selectedProfile;
+    const presets = categories.find((c) => c.id === profile?.category)?.presets ?? [];
     if (!profile) {
-      builtinBaseline = null;
+      presetBaselines = {};
       return;
     }
     let cancelled = false;
-    builtinBaseline = null;
-    profilesApi
-      .presetBaseline(profile.category, profile.presetId, profile.appType, profile.target.workingDir)
-      .then((cfg) => {
-        if (!cancelled) builtinBaseline = cfg;
-      })
-      .catch(() => {});
+    presetBaselines = {};
+    const ids = presets.length > 0 ? presets.map((p) => p.id) : [profile.presetId];
+    Promise.all(
+      ids.map((id) =>
+        profilesApi
+          .presetBaseline(profile.category, id, profile.appType, profile.target.workingDir)
+          .then((cfg) => [id, cfg] as const)
+          .catch(() => null),
+      ),
+    ).then((pairs) => {
+      if (cancelled) return;
+      const byId: Record<string, SandboxRuntimeConfig> = {};
+      for (const pair of pairs) if (pair) byId[pair[0]] = pair[1];
+      presetBaselines = byId;
+    });
     return () => {
       cancelled = true;
     };
@@ -795,6 +810,7 @@
               isRunning={Boolean(selectedSession)}
               customPresets={customPresets}
               baseline={sandboxBaseline ?? selectedProfile.sandbox}
+              presetBaselines={presetBaselines}
               onUpdated={handleProfileUpdated}
               onNavigateTab={selectTab}
               onCustomPresetsChanged={refreshCustomPresets}

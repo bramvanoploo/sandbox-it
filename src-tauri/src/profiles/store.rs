@@ -44,6 +44,9 @@ pub struct CreateProfileInput {
     pub extra_allowed_domains: Vec<String>,
     #[serde(default)]
     pub extra_capabilities: Option<super::schema::CapabilitiesConfig>,
+    /// App's own data/config dirs; seeded into allowWrite (non-custom only), recorded for protection.
+    #[serde(default)]
+    pub own_data_dirs: Vec<String>,
     /// Inference server selection (ai-agent); rules are merged into allowedDomains.
     #[serde(default)]
     pub inference_servers: Option<Vec<InferenceServerEntry>>,
@@ -522,6 +525,19 @@ impl ProfileStore {
                         sandbox.filesystem.allow_write.push(trimmed.into());
                     }
                 }
+                // Own data/config dirs stay writable (seeded) and are recorded for protection.
+                for dir in &input.own_data_dirs {
+                    let trimmed = dir.trim();
+                    if !trimmed.is_empty()
+                        && !sandbox
+                            .filesystem
+                            .allow_write
+                            .iter()
+                            .any(|e| entry_path(e) == trimmed)
+                    {
+                        sandbox.filesystem.allow_write.push(trimmed.into());
+                    }
+                }
                 for domain in &input.extra_allowed_domains {
                     let trimmed = domain.trim();
                     if trimmed.is_empty() || trimmed.contains('*') || trimmed.contains(' ') {
@@ -557,6 +573,21 @@ impl ProfileStore {
             }
         }
 
+        let own_data_dirs: Vec<String> = input
+            .own_data_dirs
+            .iter()
+            .map(|s| s.trim().to_string())
+            .filter(|s| !s.is_empty())
+            .collect();
+        // Absolute copies for the UI guard: folder pickers yield absolute paths that
+        // would not string-match the declared `~` forms.
+        let home = dirs::home_dir();
+        let own_data_dirs_resolved: Vec<String> = own_data_dirs
+            .iter()
+            .filter_map(|d| crate::sessions::expand_tilde_working_dir(Some(d), home.as_deref()))
+            .map(|p| p.to_string_lossy().into_owned())
+            .collect();
+
         let mut profile = AppProfile {
             schema_version: 1,
             id,
@@ -569,6 +600,8 @@ impl ProfileStore {
             expert_mode: false,
             inference_servers,
             backends: vec![],
+            own_data_dirs,
+            own_data_dirs_resolved,
             icon: input.icon.filter(|s| !s.trim().is_empty()),
             app_id: input
                 .app_id
@@ -766,6 +799,7 @@ mod tests {
             extra_allow_write: vec![],
             extra_allowed_domains: vec![],
             extra_capabilities: None,
+            own_data_dirs: vec![],
             inference_servers: None,
             custom_preset_id: None,
         }
@@ -1206,6 +1240,59 @@ mod tests {
                 .iter()
                 .any(|p| entry_path(p) == "~/.ssh"),
             "baseline deny list must survive the merge"
+        );
+    }
+
+    #[test]
+    fn test_own_data_dirs_seed_and_custom_skip() {
+        // Non-custom: seeded into allow_write and recorded on the profile.
+        let tmp = TempStoreDir::new("own-dirs");
+        let store = tmp.store();
+        let mut input = make_input("OwnDirs");
+        input.own_data_dirs = vec!["~/.config/App".to_string()];
+        let profile = store.create_from_preset(input, None).expect("create");
+        assert!(
+            profile
+                .sandbox
+                .filesystem
+                .allow_write
+                .iter()
+                .any(|p| entry_path(p) == "~/.config/App"),
+            "own_data_dirs must be seeded into allow_write"
+        );
+        assert_eq!(profile.own_data_dirs, vec!["~/.config/App".to_string()]);
+        let home = dirs::home_dir().expect("home dir");
+        assert_eq!(
+            profile.own_data_dirs_resolved,
+            vec![home.join(".config/App").to_string_lossy().into_owned()],
+            "own_data_dirs must carry absolute resolved copies"
+        );
+
+        // Custom preset: seeding skipped, identity still recorded for protection.
+        let tmp2 = TempStoreDir::new("own-dirs-custom");
+        let presets = custom_preset_store(&tmp2);
+        let preset = presets
+            .save(test_preset("Mine", PresetScope::Global, None))
+            .expect("save preset");
+        let store2 = store_with_presets(&tmp2);
+        let mut input2 = make_input("OwnDirs2");
+        input2.custom_preset_id = Some(preset.id.clone());
+        input2.own_data_dirs = vec!["~/.config/App".to_string()];
+        let created = store2.create_from_preset(input2, None).expect("create with preset");
+        assert!(
+            !created
+                .sandbox
+                .filesystem
+                .allow_write
+                .iter()
+                .any(|p| entry_path(p) == "~/.config/App"),
+            "custom preset must not seed own_data_dirs"
+        );
+        assert_eq!(created.own_data_dirs, vec!["~/.config/App".to_string()]);
+        assert_eq!(
+            created.own_data_dirs_resolved,
+            vec![home.join(".config/App").to_string_lossy().into_owned()],
+            "custom presets record resolved copies too"
         );
     }
 

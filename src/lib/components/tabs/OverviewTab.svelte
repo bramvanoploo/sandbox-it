@@ -9,7 +9,11 @@
   import { customPresetsApi } from '$lib/api/custom-presets';
   import { profilesApi } from '$lib/api/profiles';
   import { sessionsApi } from '$lib/api/sessions';
-  import { diffSandbox } from '$lib/preset-diff';
+  import { describeChanges, matchingCustomPreset, matchingPresetId } from '$lib/preset-diff';
+  import { ownFileConflict, requiredCapabilities } from '$lib/app-compat';
+  import type { SandboxCompare } from '$lib/preset-diff';
+  import ModifiedPill from '$lib/components/ModifiedPill.svelte';
+  import type { ChangeArea } from '$lib/preset-diff';
   import type {
     AppCategory,
     AppProfile,
@@ -31,6 +35,7 @@
     isRunning: boolean;
     customPresets: CustomPreset[];
     baseline: SandboxRuntimeConfig;
+    presetBaselines: Record<string, SandboxRuntimeConfig>;
     onUpdated: (profile: AppProfile) => void;
     onNavigateTab: (tab: 'files' | 'prompts' | 'activity' | 'launch') => void;
     onCustomPresetsChanged: () => void;
@@ -44,6 +49,7 @@
     isRunning,
     customPresets,
     baseline,
+    presetBaselines,
     onUpdated,
     onNavigateTab,
     onCustomPresetsChanged,
@@ -62,17 +68,86 @@
   let deleteConfirmId = $state<string | null>(null);
   let manageError = $state<string | null>(null);
 
-  const changed = $derived(diffSandbox(profile.sandbox, baseline, profile.inferenceServers));
+  /** Exact match wins over the stored presetId; a custom preset hides the built-in selection. */
+  const compare = $derived<SandboxCompare>({
+    sandbox: profile.sandbox,
+    baseline,
+    inference: profile.inferenceServers,
+  });
+  const matchedBuiltinId = $derived(
+    matchingPresetId(category?.presets ?? [], presetBaselines, compare),
+  );
+  const selectedPresetId = $derived(
+    matchedBuiltinId ?? (profile.customPresetId ? null : profile.presetId),
+  );
+  // The pill counts changes against the selected entry's own config, so an exact match reads
+  // "Active" (0) instead of "Modified · N" against the original baseline.
+  const selectedChanges = $derived(
+    describeChanges({
+      sandbox: profile.sandbox,
+      baseline: selectedPresetId ? presetBaselines[selectedPresetId] ?? baseline : baseline,
+      inference: profile.inferenceServers,
+    }),
+  );
+  /** Stored state of "this preset is actually applied" — what the badge may claim. The
+   * highlight shows the selected (matched-or-stored) entry; the badge only claims what was
+   * applied, so a guard-suppressed match is never presented as active. */
+  function isBuiltinActive(id: string): boolean {
+    return profile.presetId === id && !profile.customized && !profile.customPresetId;
+  }
+  function isCustomActive(id: string): boolean {
+    return profile.customPresetId === id && !profile.customized;
+  }
   const applicablePresets = $derived(
     customPresets.filter(
       (p) => p.scope === 'global' || (p.scope === 'category' && p.categoryId === profile.category),
     ),
   );
+
+  const matchedCustom = $derived(matchingCustomPreset(applicablePresets, compare));
+
+  // Exact match ⇒ that preset becomes active. Built-in wins over custom. An exact match changes
+  // no config values, so even a running sandbox already equals the preset: activate directly,
+  // never ask, never restart. Deliberately does not read `applying`/`applyError` — a failed
+  // apply must not re-trigger this effect.
+  $effect(() => {
+    if (pendingPreset || pendingCustom) return;
+    // Baselines load async; until they land no built-in match is visible, so a
+    // profile matching both a built-in and a custom preset would take the custom
+    // one. Wait for the baselines before auto-applying.
+    if ((category?.presets.length ?? 0) > 0 && Object.keys(presetBaselines).length === 0) return;
+    // The apply commands clear the prompt allow-list; auto-activation must not
+    // destroy user data without confirmation, so leave prompt-override profiles alone.
+    if (
+      profile.prompts.alwaysAllowedNetwork.length > 0 ||
+      profile.prompts.alwaysAllowedFilesystem.length > 0
+    ) {
+      return;
+    }
+    const builtinId = matchedBuiltinId;
+    if (builtinId) {
+      if (isBuiltinActive(builtinId)) return;
+      const preset = category?.presets.find((p) => p.id === builtinId);
+      if (preset) void applyPreset(preset, false);
+      return;
+    }
+    const custom = matchedCustom;
+    if (!custom) return;
+    if (isCustomActive(custom.id)) return;
+    void applyCustom(custom, false);
+  });
   const basedOn = $derived(customPresets.find((p) => p.id === profile.customPresetId) ?? null);
   const scopeOptions = [
     { value: 'category', label: 'This category' },
     { value: 'global', label: 'Global' },
   ];
+  const AREA_ORDER: ChangeArea[] = ['files', 'network', 'hardware', 'credentials'];
+  const AREA_LABELS: Record<ChangeArea, string> = {
+    files: 'Files',
+    network: 'Network',
+    hardware: 'Hardware',
+    credentials: 'Credentials',
+  };
 
   // Switching profiles must not carry over the previous profile's save/demote state.
   $effect(() => {
@@ -168,11 +243,29 @@
     return c.audioPlayback !== c.audioCapture;
   });
 
-  async function applyPreset(preset: PresetDefinition) {
+  /** Profiles already broken by earlier edits: prevention only guards new changes. */
+  const brokenReasons = $derived.by(() => {
+    const reasons: string[] = [];
+    const caps = profile.sandbox.capabilities;
+    for (const req of requiredCapabilities(profile)) {
+      if (caps?.[req.key] !== true) reasons.push(req.reason);
+    }
+    // filesystem.disabled turns off all deny rules, so they cannot break the app.
+    const fsOff = profile.sandbox.filesystem.disabled === true;
+    if (!fsOff && profile.sandbox.filesystem.denyRead.some((e) => ownFileConflict(profile, 'denyRead', e))) {
+      reasons.push("A hidden path covers this app's own files.");
+    }
+    if (!fsOff && profile.sandbox.filesystem.denyWrite.some((e) => ownFileConflict(profile, 'denyWrite', e))) {
+      reasons.push("A blocked path covers this app's own files.");
+    }
+    return reasons;
+  });
+
+  async function applyPreset(preset: PresetDefinition, restart = isRunning) {
     applying = true;
     applyError = null;
     try {
-      const updated = isRunning
+      const updated = restart
         ? await sessionsApi.restartWithPreset(profile.id, profile.category, preset.id)
         : await profilesApi.applyPreset(profile.id, profile.category, preset.id, false);
       pendingPreset = null;
@@ -185,7 +278,7 @@
   }
 
   function handlePresetClick(preset: PresetDefinition) {
-    if (preset.id === profile.presetId && !profile.customized && !profile.customPresetId) return;
+    if (isBuiltinActive(preset.id)) return;
     if (profile.customized || profile.customPresetId || isRunning) {
       pendingPreset = preset;
     } else {
@@ -224,11 +317,11 @@
     }
   }
 
-  async function applyCustom(preset: CustomPreset) {
+  async function applyCustom(preset: CustomPreset, restart = isRunning) {
     applying = true;
     applyError = null;
     try {
-      const updated = isRunning
+      const updated = restart
         ? await sessionsApi.restartWithCustomPreset(profile.id, preset.id)
         : await profilesApi.applyCustomPreset(profile.id, preset.id);
       pendingCustom = null;
@@ -241,7 +334,7 @@
   }
 
   function handleCustomClick(preset: CustomPreset) {
-    if (preset.id === profile.customPresetId && !profile.customized) return;
+    if (isCustomActive(preset.id)) return;
     if (profile.customized || isRunning) {
       pendingCustom = preset;
     } else {
@@ -282,6 +375,22 @@
 </script>
 
 <div class="space-y-4">
+  {#if brokenReasons.length > 0}
+    <div
+      class="rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive flex items-start gap-2"
+    >
+      <AlertTriangle class="size-4 shrink-0 mt-0.5" />
+      <div>
+        <p class="font-medium">This app can't run as configured</p>
+        <ul class="opacity-90 mt-0.5 space-y-0.5 list-disc pl-4">
+          {#each brokenReasons as reason (reason)}
+            <li>{reason}</li>
+          {/each}
+        </ul>
+      </div>
+    </div>
+  {/if}
+
   <!-- Plain-English Summary -->
   <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
     <Card class="p-3 space-y-1">
@@ -431,12 +540,12 @@
 
       <div class="space-y-2">
         {#each category.presets as preset (preset.id)}
-          {@const isActive = profile.presetId === preset.id && !profile.customized && !profile.customPresetId}
+          {@const isPrimary = selectedPresetId === preset.id}
           <button
             type="button"
             disabled={applying}
             onclick={() => handlePresetClick(preset)}
-            class="w-full text-left rounded-lg border p-3 space-y-1 transition-colors cursor-pointer disabled:opacity-60 {isActive
+            class="w-full text-left rounded-lg border p-3 space-y-1 transition-colors cursor-pointer disabled:opacity-60 {isPrimary
               ? 'border-primary bg-primary/10'
               : 'border-border bg-background/50 hover:bg-accent/50'}"
           >
@@ -446,11 +555,18 @@
                 {#if preset.recommended}
                   <Badge variant="success">Recommended</Badge>
                 {/if}
-                {#if isActive}
-                  <Badge variant="default">
-                    <Check class="size-3" />
-                    Active
-                  </Badge>
+                {#if isPrimary}
+                  {#if isBuiltinActive(preset.id)}
+                    <Badge variant="default">
+                      <Check class="size-3" />
+                      Active
+                    </Badge>
+                  {:else if selectedChanges.length > 0}
+                    <ModifiedPill
+                      count={selectedChanges.length}
+                      title="This preset is selected, but the profile differs from it"
+                    />
+                  {/if}
                 {/if}
               </div>
               <Badge variant="outline" class="capitalize">{preset.protectionLevel}</Badge>
@@ -463,7 +579,7 @@
   {/if}
 
   <!-- Save Offer -->
-  {#if changed.size > 0}
+  {#if selectedChanges.length > 0}
     <Card class="p-4 space-y-3">
       <div>
         <h3 class="text-sm font-semibold">Save as custom preset</h3>
@@ -479,6 +595,28 @@
           {saveError}
         </div>
       {/if}
+      <div class="space-y-2.5">
+        {#each AREA_ORDER as area (area)}
+          {@const rows = selectedChanges.filter((c) => c.area === area)}
+          {#if rows.length > 0}
+            <div class="space-y-1">
+              <p class="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                {AREA_LABELS[area]}
+              </p>
+              <div class="divide-y divide-border rounded-md border border-border bg-muted/60">
+                {#each rows as row (row.label)}
+                  <div class="flex items-center justify-between gap-4 px-3 py-2">
+                    <p class="text-xs font-medium">{row.label}</p>
+                    <span class="text-right font-mono text-[11px] text-muted-foreground truncate">
+                      {row.detail}
+                    </span>
+                  </div>
+                {/each}
+              </div>
+            </div>
+          {/if}
+        {/each}
+      </div>
       <div class="flex flex-col sm:flex-row gap-2">
         <Input bind:value={saveName} placeholder="Preset name" class="flex-1" />
         <Select bind:value={saveScope} options={scopeOptions} class="w-auto shrink-0" />
@@ -545,7 +683,7 @@
       {#if applicablePresets.length > 0}
         <div class="space-y-2">
           {#each applicablePresets as preset (preset.id)}
-            {@const isActive = preset.id === profile.customPresetId && !profile.customized}
+            {@const isActive = isCustomActive(preset.id)}
             <button
               type="button"
               disabled={applying}

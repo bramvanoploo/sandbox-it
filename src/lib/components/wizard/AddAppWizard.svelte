@@ -290,6 +290,7 @@
         extraAllowWrite: catalogHit?.defaults.extraAllowWrite,
         extraAllowedDomains: catalogHit?.defaults.extraAllowedDomains,
         extraCapabilities: catalogHit?.defaults.extraCapabilities ?? undefined,
+        ownDataDirs: catalogHit?.defaults.ownDataDirs,
         inferenceServers: inferenceEntries.length ? inferenceEntries : undefined,
       });
       onCreated(profile);

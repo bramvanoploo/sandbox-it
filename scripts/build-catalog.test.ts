@@ -29,6 +29,10 @@ describe('validateEntry', () => {
     expect(validateEntry(base)).toEqual([]);
   });
 
+  it('accepts own_data_dirs in defaults', () => {
+    expect(validateEntry({ ...base, defaults: { own_data_dirs: ['~/.config/App'] } })).toEqual([]);
+  });
+
   it('rejects an unknown category', () => {
     expect(validateEntry({ ...base, category: 'games' }).length).toBeGreaterThan(0);
   });
@@ -116,6 +120,15 @@ describe('resolveEntryConfigs', () => {
     const entry = { ...base, defaults: { extra_allowed_domains: ['*'] } };
     const { errors } = resolveEntryConfigs(entry);
     expect(errors.length).toBeGreaterThan(0);
+  });
+
+  it('merges own_data_dirs into allowWrite', () => {
+    const entry = { ...base, defaults: { own_data_dirs: ['~/config/App'] } };
+    const { configs, errors } = resolveEntryConfigs(entry);
+    expect(errors).toEqual([]);
+    const projectOnly = configs.find((c) => c.presetId === 'project-only')!;
+    const cfg = projectOnly.config as Record<string, any>;
+    expect(cfg.filesystem.allowWrite).toContain('~/config/App');
   });
 
   it('keeps open-internet presets on network.disabled = true', () => {

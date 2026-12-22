@@ -1039,6 +1039,8 @@ mod tests {
             custom_preset_id: None,
             inference_servers: None,
             backends: vec![],
+            own_data_dirs: vec![],
+            own_data_dirs_resolved: vec![],
             expert_mode: false,
             icon: None,
             app_id: None,
