@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { baselineFor, describeChanges, diffSandbox, matchingPresetId, resetField } from './preset-diff';
+import { baselineFor, describeChanges, diffSandbox, matchingCustomPreset, matchingPresetId, resetField } from './preset-diff';
 import { inferenceRules } from './inference';
 import type {
   AppProfile,
@@ -213,5 +213,34 @@ describe('matchingPresetId', () => {
     expect(matchingPresetId(presets, { a, b }, b)).toBe('b');
     expect(matchingPresetId(presets, { a, b }, a)).toBe('a');
     expect(matchingPresetId(presets, { a }, b)).toBeNull();
+  });
+});
+
+describe('matchingCustomPreset', () => {
+  it('returns the preset the config equals exactly', () => {
+    const a = baseSandbox();
+    const b = JSON.parse(JSON.stringify(a)) as SandboxRuntimeConfig;
+    b.network.allowedDomains = ['example.com:443', 'extra.com:443'];
+    const pa: CustomPreset = { id: 'a', name: 'A', scope: 'global', config: a };
+    const pb: CustomPreset = { id: 'b', name: 'B', scope: 'global', config: b };
+
+    expect(matchingCustomPreset([pa, pb], b)?.id).toBe('b');
+    expect(matchingCustomPreset([pb, pa], a)?.id).toBe('a');
+    expect(matchingCustomPreset([pa], b)).toBeNull();
+  });
+
+  it('returns null for an empty list', () => {
+    expect(matchingCustomPreset([], baseSandbox())).toBeNull();
+  });
+
+  it('inference-derived loopback rules are not modifications', () => {
+    const ollama = { serverId: 'ollama', host: '127.0.0.1', port: 11434 };
+    const presetConfig = baseSandbox();
+    presetConfig.network.allowedDomains = [];
+    const current = JSON.parse(JSON.stringify(presetConfig)) as SandboxRuntimeConfig;
+    current.network.allowedDomains = inferenceRules(ollama);
+    const preset: CustomPreset = { id: 'mine', name: 'Mine', scope: 'global', config: presetConfig };
+
+    expect(matchingCustomPreset([preset], current, [ollama])?.id).toBe('mine');
   });
 });

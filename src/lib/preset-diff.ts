@@ -477,3 +477,16 @@ export function matchingPresetId(
   }
   return null;
 }
+
+/** First custom preset whose config the profile matches exactly, else null.
+ * Pass the scope-filtered list (global or the profile's own category). */
+export function matchingCustomPreset(
+  presets: CustomPreset[],
+  current: SandboxRuntimeConfig,
+  inferenceEntries?: InferenceServerEntry[],
+): CustomPreset | null {
+  for (const preset of presets) {
+    if (diffSandbox(current, preset.config, inferenceEntries).size === 0) return preset;
+  }
+  return null;
+}
