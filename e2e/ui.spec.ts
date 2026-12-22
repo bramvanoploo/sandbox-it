@@ -106,3 +106,28 @@ test('running app activates the match without restarting', async ({ tauriPage, p
   expect(calls.some((c) => c.cmd === 'restart_with_preset')).toBe(false);
   expect(calls.some((c) => c.cmd === 'restart_with_custom_preset')).toBe(false);
 });
+
+test('hardware tab warns when a required capability is off and locks it when on', async ({
+  tauriPage,
+}) => {
+  // Display off: warn, and keep the switch usable so the user can fix it.
+  await tauriPage.getByRole('button', { name: /E2E No Display/ }).click();
+  await tauriPage.getByRole('button', { name: /Hardware/ }).click();
+  await expect(tauriPage.getByText('Breaks this app')).toBeVisible();
+  await expect(tauriPage.getByRole('switch', { name: 'Display & Windows' })).toBeEnabled();
+
+  // Display on: the switch is locked so it cannot be turned off.
+  await tauriPage.getByRole('button', { name: /E2E Compat/ }).click();
+  await tauriPage.getByRole('button', { name: /Hardware/ }).click();
+  await expect(tauriPage.getByRole('switch', { name: 'Display & Windows' })).toBeDisabled();
+});
+
+test('files tab blocks a deny rule that hides the app own files', async ({ tauriPage }) => {
+  await tauriPage.getByRole('button', { name: /E2E Compat/ }).click();
+  await tauriPage.getByRole('button', { name: /Files/ }).click();
+  const denyRead = tauriPage.getByPlaceholder('~/.ssh, ~/.aws/*');
+  await denyRead.fill('~/.config/E2E');
+  await denyRead.locator('xpath=following-sibling::button').click();
+  await expect(tauriPage.getByText(/covers the app's own files/)).toBeVisible();
+  await expect(tauriPage.getByText('Nothing is hidden.')).toBeVisible();
+});

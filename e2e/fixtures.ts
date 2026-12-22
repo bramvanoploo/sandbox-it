@@ -6,17 +6,33 @@ import { createTauriTest } from '@srsholmes/tauri-playwright';
 // Baselines for the two web-browser presets. E2E Browser is tuned past
 // safe-browsing (one extra site + one extra writable folder); E2E Custom is
 // based on a custom preset ("mine") and tuned past it (one extra site).
+// Healthy GUI capabilities shared by fixtures and baselines so preset diffs stay
+// clean (a capability-less gui profile reads as "broken": display required).
+const caps = {
+  display: true,
+  gpu: true,
+  audioPlayback: true,
+  audioCapture: true,
+  videoCapture: false,
+  desktopPortals: true,
+  clipboard: true,
+  pty: false,
+};
+
 const safeBrowsing = {
+  capabilities: caps,
   network: { allowedDomains: ['example.com:443'], deniedDomains: [] },
   filesystem: { denyRead: [], allowWrite: ['~/Downloads'], denyWrite: [] },
 };
 
 const offlineBrowsing = {
+  capabilities: caps,
   network: { allowedDomains: [], deniedDomains: [] },
   filesystem: { denyRead: [], allowWrite: [], denyWrite: [] },
 };
 
 const mineConfig = {
+  capabilities: caps,
   network: { allowedDomains: ['example.com:443', 'example.org:443'], deniedDomains: [] },
   filesystem: { denyRead: [], allowWrite: ['~/Downloads'], denyWrite: [] },
 };
@@ -52,6 +68,7 @@ function makeProfile(id: string, name: string, extra: Record<string, unknown> = 
 // safe-browsing + extra site + extra writable folder → 2 modifications.
 const browserProfile = makeProfile('e2e-ui-browser', 'E2E Browser', {
   sandbox: {
+    capabilities: caps,
     network: { allowedDomains: ['example.com:443', 'other.com:443'], deniedDomains: [] },
     filesystem: { denyRead: [], allowWrite: ['~/Downloads', '~/Projects'], denyWrite: [] },
   },
@@ -62,6 +79,7 @@ const browserProfile = makeProfile('e2e-ui-browser', 'E2E Browser', {
 const customProfile = makeProfile('e2e-custom', 'E2E Custom', {
   customPresetId: 'mine',
   sandbox: {
+    capabilities: caps,
     network: { allowedDomains: ['example.com:443', 'extra.com:443'], deniedDomains: [] },
     filesystem: { denyRead: [], allowWrite: ['~/Downloads'], denyWrite: [] },
   },
@@ -93,6 +111,26 @@ const promptOfflineProfile = makeProfile('e2e-prompt-offline', 'E2E Prompt Offli
   sandbox: clone(offlineBrowsing),
 });
 
+// GUI with display granted: required capability on → Hardware switch locked.
+// Declares an own data dir so the Files-tab deny guard has something to protect.
+const compatProfile = makeProfile('e2e-compat', 'E2E Compat', {
+  ownDataDirs: ['~/.config/E2E'],
+  sandbox: {
+    capabilities: caps,
+    network: { allowedDomains: [], deniedDomains: [] },
+    filesystem: { denyRead: [], allowWrite: ['~/.config/E2E'], denyWrite: [] },
+  },
+});
+
+// GUI with display missing: required capability off → Hardware warns, Overview flags broken.
+const displayOffProfile = makeProfile('e2e-no-display', 'E2E No Display', {
+  sandbox: {
+    capabilities: { ...caps, display: false },
+    network: { allowedDomains: [], deniedDomains: [] },
+    filesystem: { denyRead: [], allowWrite: [], denyWrite: [] },
+  },
+});
+
 const profiles = [
   browserProfile,
   customProfile,
@@ -101,6 +139,8 @@ const profiles = [
   revertProfile,
   promptProfile,
   promptOfflineProfile,
+  compatProfile,
+  displayOffProfile,
 ];
 
 const customPresets = [
