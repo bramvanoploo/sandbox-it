@@ -5,6 +5,7 @@
   import Input from '$lib/components/ui/input/Input.svelte';
   import Switch from '$lib/components/ui/switch/Switch.svelte';
   import ModifiedField from '$lib/components/ModifiedField.svelte';
+  import { ownFileConflict } from '$lib/app-compat';
   import { discoveryApi } from '$lib/api/discovery';
   import { diffSandbox } from '$lib/preset-diff';
   import type { SandboxFieldKey } from '$lib/preset-diff';
@@ -73,6 +74,13 @@
           ? await discoveryApi.pickFolder(title)
           : await discoveryApi.pickFile(title);
     if (!path) return;
+    if (field === 'denyRead' || field === 'denyWrite') {
+      const conflict = ownFileConflict(profile, field, path);
+      if (conflict) {
+        saveError = conflict;
+        return;
+      }
+    }
     const next = cloneProfile(profile);
     if (!appendPathEntry(next, field, path)) {
       saveError = `${path} is already in this list.`;
@@ -262,8 +270,14 @@
       {:else}
         <div class="divide-y divide-border rounded-md border border-border bg-muted/60">
           {#each currentList('denyWrite') as entry (entryPath(entry) + (typeof entry === 'string' ? '' : '!'))}
+            {@const conflict = ownFileConflict(profile, 'denyWrite', entry)}
             <div class="flex items-center justify-between gap-2 px-3 py-2">
-              <span class="text-xs font-mono truncate min-w-0">{entryPath(entry)}</span>
+              <div class="min-w-0 flex items-center gap-1.5">
+                <span class="text-xs font-mono truncate min-w-0" title={conflict}>{entryPath(entry)}</span>
+                {#if conflict}
+                  <span class="size-1.5 rounded-full bg-destructive shrink-0" title={conflict}></span>
+                {/if}
+              </div>
               <div class="flex items-center gap-2 shrink-0">
                 {#if expertMode}
                   <Switch
@@ -339,8 +353,14 @@
       {:else}
         <div class="divide-y divide-border rounded-md border border-border bg-muted/60">
           {#each currentList('denyRead') as entry (entryPath(entry) + (typeof entry === 'string' ? '' : '!'))}
+            {@const conflict = ownFileConflict(profile, 'denyRead', entry)}
             <div class="flex items-center justify-between gap-2 px-3 py-2">
-              <span class="text-xs font-mono truncate min-w-0">{entryPath(entry)}</span>
+              <div class="min-w-0 flex items-center gap-1.5">
+                <span class="text-xs font-mono truncate min-w-0" title={conflict}>{entryPath(entry)}</span>
+                {#if conflict}
+                  <span class="size-1.5 rounded-full bg-destructive shrink-0" title={conflict}></span>
+                {/if}
+              </div>
               <div class="flex items-center gap-2 shrink-0">
                 {#if expertMode}
                   <Switch
