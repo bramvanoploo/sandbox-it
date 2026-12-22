@@ -47,6 +47,6 @@ Frontend commands are registered in `lib.rs` (`invoke_handler`): profiles CRUD, 
 
 ## Frontend
 
-`src/` — Svelte 5 runes, shadcn-svelte UI. `App.svelte` is a master–detail layout: sidebar with the app list, search (Ctrl+F), and views for the add-app wizard, diagnostics, settings, about. Selected apps show eight tabs: **Overview**, **Files & folders**, **Network**, **Hardware & devices**, **Credentials**, **Prompts**, **Activity**, **Launch**. State lives in `src/lib/*.svelte.ts` stores; typed API wrappers in `src/lib/api/`.
+`src/` — Svelte 5 runes, shadcn-svelte UI. `App.svelte` is a master–detail layout: sidebar with the app list, search (Ctrl+F), and views for the add-app wizard, diagnostics, settings, about. Selected apps show eight tabs: **Overview**, **Files & folders**, **Network**, **Hardware & devices**, **Credentials**, **Prompts**, **Activity**, **Launch**. The Overview tab keeps the selected preset highlighted (an exact config match wins over the stored `presetId`), marks it modified when the profile differs, and lists each change in the "Save as custom preset" card. State lives in `src/lib/*.svelte.ts` stores; typed API wrappers in `src/lib/api/`.
 
 For the full engine-side specification, see `../sandbox-runtime/specs/sandbox-runtime-spec.md`; design specs for this repo live in `docs/superpowers/specs/`.
