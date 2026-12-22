@@ -38,7 +38,9 @@ Sandbox-It gives each app a minimal, explicit policy — the files it may write,
 - **Per-app sandbox profiles** — filesystem paths, hardware capabilities (display, GPU, audio, camera, clipboard, PTY, plus macOS Seatbelt options), network rules (domains, wildcards, IPv4/IPv6, `host:port`, ports), and credential hiding.
 - **9 app categories & 23 built-in presets** — AI agent, web browser, audio/video production, chat, CLI tools, services, and more; start from one click and fine-tune every detail afterwards.
 - **Custom presets** — save any tuned configuration as a reusable category-scoped or global preset, and apply, promote, demote, or delete it from the wizard or Overview tab.
+- **Preset modification indication** — the Overview tab marks a tuned preset as modified and lists exactly what changed, and auto-activates a built-in or custom preset once the configuration matches it exactly.
 - **App catalog with recognition** — ~21,500 known Linux and macOS apps map straight to a category and preset; unknown commands fall back to a heuristic wizard.
+- **Crash prevention** — toggles that would break the app are locked or warned (capabilities its app type requires), the app's own data/config dirs stay writable and protected from deny rules, and an already-broken profile is flagged on Overview.
 
 ### AI Agent Protection
 

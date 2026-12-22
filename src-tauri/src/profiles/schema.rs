@@ -249,6 +249,14 @@ pub struct AppProfile {
     /// Backends launched inside this app's sandbox at launch time.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub backends: Vec<BackendDecl>,
+    /// App's own data/config directories (identity): seeded into allowWrite at creation
+    /// and used by the UI to protect them from deny rules.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub own_data_dirs: Vec<String>,
+    /// Absolute copies of `own_data_dirs` (home-expanded at creation), so the UI guard
+    /// also matches folder-picker deny entries that come back absolute.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub own_data_dirs_resolved: Vec<String>,
     pub target: AppTarget,
     #[serde(default)]
     pub launcher: LauncherState,
@@ -359,6 +367,8 @@ mod tests {
             expert_mode: false,
             inference_servers: None,
             backends: vec![],
+            own_data_dirs: vec![],
+            own_data_dirs_resolved: vec![],
             icon: None,
             app_id: None,
             target: AppTarget {

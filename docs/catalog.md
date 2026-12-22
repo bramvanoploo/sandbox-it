@@ -29,9 +29,10 @@ chromium_proxy_hint = true
 working_dir = "~/Projects"
 extra_allow_write = ["~/.config/Antigravity"]
 extra_allowed_domains = ["generativelanguage.googleapis.com:443"]
+own_data_dirs = ["~/.local/share/Antigravity"]
 ```
 
-Entries inherit the category preset and specify only deltas (`extra_allow_write`, `extra_allowed_domains`, `extra_capabilities`, `chromium_proxy_hint`, per-preset summaries). Only canonical upstream identifiers are allowed — never distro-specific wrapper IDs.
+Entries inherit the category preset and specify only deltas (`extra_allow_write`, `extra_allowed_domains`, `own_data_dirs`, `extra_capabilities`, `chromium_proxy_hint`, per-preset summaries). The declared own data/config dirs (`own_data_dirs`) are seeded as writable and protected from deny rules in the UI. Only canonical upstream identifiers are allowed — never distro-specific wrapper IDs.
 
 ## Build & lookup
 

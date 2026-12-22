@@ -12,6 +12,7 @@ export interface CatalogDefaults {
   workingDir?: string | null;
   extraAllowWrite: string[];
   extraAllowedDomains: string[];
+  ownDataDirs: string[];
   note?: string | null;
   extraCapabilities?: CapabilitiesConfig | null;
 }

@@ -2,9 +2,11 @@ import { inferenceRules, isLoopbackRule, rebuildInferenceDomains } from './infer
 import type {
   AppProfile,
   CapabilitiesConfig,
+  CredentialsConfig,
   CustomPreset,
   FilesystemPathEntry,
   InferenceServerEntry,
+  PresetDefinition,
   SandboxRuntimeConfig,
 } from '$lib/types/profile';
 import { entryPath } from './utils';
@@ -43,21 +45,12 @@ export type SandboxFieldKey =
   | 'mac.allowProcessSignals'
   | 'mac.enableWeakerNetworkIsolation';
 
-const CAP_KEYS = [
-  'display',
-  'gpu',
-  'audioPlayback',
-  'audioCapture',
-  'videoCapture',
-  'desktopPortals',
-  'clipboard',
-  'pty',
-] as const;
-
-function fsKey(entries: FilesystemPathEntry[] | undefined): string[] {
-  return (entries ?? [])
-    .map((e) => entryPath(e) + (typeof e === 'object' ? '|literal' : ''))
-    .sort();
+/** The three inputs every comparison needs: the profile's config, the config it is
+ * measured against, and the inference servers whose loopback picks are not changes. */
+export interface SandboxCompare {
+  sandbox: SandboxRuntimeConfig;
+  baseline: SandboxRuntimeConfig;
+  inference?: InferenceServerEntry[];
 }
 
 function domainsKey(domains: string[], inferenceEntries?: InferenceServerEntry[]): string[] {
@@ -70,7 +63,18 @@ function domainsKey(domains: string[], inferenceEntries?: InferenceServerEntry[]
   return [...out].sort();
 }
 
-function sameList(a: (string | number)[], b: (string | number)[]): boolean {
+/** Display form of fs entries; keeps the literal marker so a plain→literal tweak is visible. */
+function fsDisplay(entries: FilesystemPathEntry[] | undefined): string[] {
+  return (entries ?? [])
+    .map((e) => entryPath(e) + (typeof e === 'object' ? ' (literal)' : ''))
+    .sort();
+}
+
+function portsKey(ports: number[] | undefined): string[] {
+  return [...(ports ?? [])].sort((a, b) => a - b).map(String);
+}
+
+function sameList(a: string[], b: string[]): boolean {
   return a.length === b.length && a.every((v, i) => v === b[i]);
 }
 
@@ -78,81 +82,353 @@ function clone<T>(value: T): T {
   return JSON.parse(JSON.stringify(value)) as T;
 }
 
-/** Fields of `current` that differ from `baseline`. List order and inference-derived loopback
- * rules are not treated as modifications. */
-export function diffSandbox(
-  current: SandboxRuntimeConfig,
-  baseline: SandboxRuntimeConfig,
-  inferenceEntries?: InferenceServerEntry[],
-): Set<SandboxFieldKey> {
+function capsOf(profile: AppProfile): CapabilitiesConfig {
+  return (profile.sandbox.capabilities ??= {
+    display: false,
+    gpu: false,
+    audioPlayback: false,
+    audioCapture: false,
+    videoCapture: false,
+    desktopPortals: false,
+    clipboard: false,
+    pty: false,
+  });
+}
+
+function credOf(profile: AppProfile): CredentialsConfig {
+  return (profile.sandbox.credentials ??= {});
+}
+
+export type ChangeArea = 'files' | 'network' | 'hardware' | 'credentials';
+
+export interface ChangeDescription {
+  area: ChangeArea;
+  label: string;
+  detail: string;
+}
+
+type FieldMeta = {
+  key: SandboxFieldKey;
+  area: ChangeArea;
+  label: string;
+  /** Comparable display value: a flag, or the list's entries as sorted strings. */
+  read: (cfg: SandboxRuntimeConfig, inference?: InferenceServerEntry[]) => boolean | string[];
+  /** Restores the baseline value of this field in the profile, in place. */
+  reset: (profile: AppProfile, baseline: SandboxRuntimeConfig) => void;
+};
+
+/** One entry per sandbox field — the single source for diffing, describing and
+ * restoring. Adding a field means adding one row here plus its tab control. */
+const FIELD_META: FieldMeta[] = [
+  {
+    key: 'fs.allowWrite',
+    area: 'files',
+    label: 'Can edit',
+    read: (c) => fsDisplay(c.filesystem.allowWrite),
+    reset: (p, b) => {
+      p.sandbox.filesystem.allowWrite = clone(b.filesystem.allowWrite);
+    },
+  },
+  {
+    key: 'fs.denyWrite',
+    area: 'files',
+    label: "Can't edit",
+    read: (c) => fsDisplay(c.filesystem.denyWrite),
+    reset: (p, b) => {
+      p.sandbox.filesystem.denyWrite = clone(b.filesystem.denyWrite);
+    },
+  },
+  {
+    key: 'fs.denyRead',
+    area: 'files',
+    label: 'Hidden',
+    read: (c) => fsDisplay(c.filesystem.denyRead),
+    reset: (p, b) => {
+      p.sandbox.filesystem.denyRead = clone(b.filesystem.denyRead);
+    },
+  },
+  {
+    key: 'fs.allowRead',
+    area: 'files',
+    label: 'Visible even if hidden',
+    read: (c) => fsDisplay(c.filesystem.allowRead),
+    reset: (p, b) => {
+      p.sandbox.filesystem.allowRead = b.filesystem.allowRead ? clone(b.filesystem.allowRead) : undefined;
+    },
+  },
+  {
+    key: 'fs.disabled',
+    area: 'files',
+    label: 'Filesystem protection',
+    read: (c) => !(c.filesystem.disabled ?? false),
+    reset: (p, b) => {
+      p.sandbox.filesystem.disabled = b.filesystem.disabled;
+    },
+  },
+  {
+    key: 'fs.allowGitConfig',
+    area: 'files',
+    label: 'Allow .git/config writes',
+    read: (c) => c.filesystem.allowGitConfig ?? false,
+    reset: (p, b) => {
+      p.sandbox.filesystem.allowGitConfig = b.filesystem.allowGitConfig;
+    },
+  },
+  {
+    key: 'fs.allowDevices',
+    area: 'files',
+    label: 'Device paths',
+    read: (c) => [...(c.filesystem.allowDevices ?? [])].sort(),
+    reset: (p, b) => {
+      p.sandbox.filesystem.allowDevices = b.filesystem.allowDevices
+        ? [...b.filesystem.allowDevices]
+        : undefined;
+    },
+  },
+  {
+    key: 'net.disabled',
+    area: 'network',
+    label: 'Open internet',
+    read: (c) => c.network.disabled ?? false,
+    reset: (p, b) => {
+      p.sandbox.network.disabled = b.network.disabled;
+    },
+  },
+  {
+    key: 'net.allowed',
+    area: 'network',
+    label: 'Allowed websites',
+    read: (c, inference) => domainsKey(c.network.allowedDomains, inference),
+    reset: (p, b) => {
+      // Inference picks rewrite loopback rules; keep them in sync with the reset.
+      const entries = p.inferenceServers ?? [];
+      p.sandbox.network.allowedDomains =
+        entries.length > 0
+          ? rebuildInferenceDomains([...b.network.allowedDomains], [], entries)
+          : [...b.network.allowedDomains];
+    },
+  },
+  {
+    key: 'net.denied',
+    area: 'network',
+    label: 'Blocked websites',
+    read: (c) => [...c.network.deniedDomains].sort(),
+    reset: (p, b) => {
+      p.sandbox.network.deniedDomains = [...b.network.deniedDomains];
+    },
+  },
+  {
+    key: 'net.allowedPorts',
+    area: 'network',
+    label: 'Allowed ports',
+    read: (c) => portsKey(c.network.allowedPorts),
+    reset: (p, b) => {
+      p.sandbox.network.allowedPorts = b.network.allowedPorts ? [...b.network.allowedPorts] : undefined;
+    },
+  },
+  {
+    key: 'net.deniedPorts',
+    area: 'network',
+    label: 'Blocked ports',
+    read: (c) => portsKey(c.network.deniedPorts),
+    reset: (p, b) => {
+      p.sandbox.network.deniedPorts = b.network.deniedPorts ? [...b.network.deniedPorts] : undefined;
+    },
+  },
+  {
+    key: 'net.allowLocalBinding',
+    area: 'network',
+    label: 'Allow apps to listen on local ports',
+    read: (c) => c.network.allowLocalBinding ?? false,
+    reset: (p, b) => {
+      p.sandbox.network.allowLocalBinding = b.network.allowLocalBinding;
+    },
+  },
+  {
+    key: 'net.allowAllUnixSockets',
+    area: 'network',
+    label: 'All unix sockets',
+    read: (c) => c.network.allowAllUnixSockets ?? false,
+    reset: (p, b) => {
+      p.sandbox.network.allowAllUnixSockets = b.network.allowAllUnixSockets;
+    },
+  },
+  {
+    key: 'net.allowUnixSockets',
+    area: 'network',
+    label: 'Specific unix sockets',
+    read: (c) => [...(c.network.allowUnixSockets ?? [])].sort(),
+    reset: (p, b) => {
+      p.sandbox.network.allowUnixSockets = b.network.allowUnixSockets
+        ? [...b.network.allowUnixSockets]
+        : undefined;
+    },
+  },
+  {
+    key: 'net.allowUnauthenticatedHttpProxy',
+    area: 'network',
+    label: 'Allow unauthenticated proxy',
+    read: (c) => c.network.allowUnauthenticatedHttpProxy ?? false,
+    reset: (p, b) => {
+      p.sandbox.network.allowUnauthenticatedHttpProxy = b.network.allowUnauthenticatedHttpProxy;
+    },
+  },
+  {
+    key: 'net.allowMachLookup',
+    area: 'network',
+    label: 'Mach / XPC services',
+    read: (c) => [...(c.network.allowMachLookup ?? [])].sort(),
+    reset: (p, b) => {
+      p.sandbox.network.allowMachLookup = b.network.allowMachLookup ? [...b.network.allowMachLookup] : undefined;
+    },
+  },
+  {
+    key: 'cap.display',
+    area: 'hardware',
+    label: 'Display & Windows',
+    read: (c) => c.capabilities?.display ?? false,
+    reset: (p, b) => {
+      capsOf(p).display = b.capabilities?.display ?? false;
+    },
+  },
+  {
+    key: 'cap.gpu',
+    area: 'hardware',
+    label: 'GPU Acceleration',
+    read: (c) => c.capabilities?.gpu ?? false,
+    reset: (p, b) => {
+      capsOf(p).gpu = b.capabilities?.gpu ?? false;
+    },
+  },
+  {
+    key: 'cap.audioPlayback',
+    area: 'hardware',
+    label: 'Audio Output (Speakers)',
+    read: (c) => c.capabilities?.audioPlayback ?? false,
+    reset: (p, b) => {
+      capsOf(p).audioPlayback = b.capabilities?.audioPlayback ?? false;
+    },
+  },
+  {
+    key: 'cap.audioCapture',
+    area: 'hardware',
+    label: 'Microphone (Audio Input)',
+    read: (c) => c.capabilities?.audioCapture ?? false,
+    reset: (p, b) => {
+      capsOf(p).audioCapture = b.capabilities?.audioCapture ?? false;
+    },
+  },
+  {
+    key: 'cap.videoCapture',
+    area: 'hardware',
+    label: 'Camera (Video Input)',
+    read: (c) => c.capabilities?.videoCapture ?? false,
+    reset: (p, b) => {
+      capsOf(p).videoCapture = b.capabilities?.videoCapture ?? false;
+    },
+  },
+  {
+    key: 'cap.desktopPortals',
+    area: 'hardware',
+    label: 'Desktop Portals & File Pickers',
+    read: (c) => c.capabilities?.desktopPortals ?? false,
+    reset: (p, b) => {
+      capsOf(p).desktopPortals = b.capabilities?.desktopPortals ?? false;
+    },
+  },
+  {
+    key: 'cap.clipboard',
+    area: 'hardware',
+    label: 'Clipboard',
+    read: (c) => c.capabilities?.clipboard ?? false,
+    reset: (p, b) => {
+      capsOf(p).clipboard = b.capabilities?.clipboard ?? false;
+    },
+  },
+  {
+    key: 'cap.pty',
+    area: 'hardware',
+    label: 'Terminal (PTY)',
+    read: (c) => c.capabilities?.pty ?? false,
+    reset: (p, b) => {
+      capsOf(p).pty = b.capabilities?.pty ?? false;
+    },
+  },
+  {
+    key: 'mac.allowBrowserProcess',
+    area: 'hardware',
+    label: 'Browser / Electron process support',
+    read: (c) => c.allowBrowserProcess ?? false,
+    reset: (p, b) => {
+      p.sandbox.allowBrowserProcess = b.allowBrowserProcess;
+    },
+  },
+  {
+    key: 'mac.allowAppleEvents',
+    area: 'hardware',
+    label: 'Apple Events & open links',
+    read: (c) => c.allowAppleEvents ?? false,
+    reset: (p, b) => {
+      p.sandbox.allowAppleEvents = b.allowAppleEvents;
+    },
+  },
+  {
+    key: 'mac.enableWeakerNetworkIsolation',
+    area: 'hardware',
+    label: 'System TLS / configd lookup',
+    read: (c) => c.enableWeakerNetworkIsolation ?? false,
+    reset: (p, b) => {
+      p.sandbox.enableWeakerNetworkIsolation = b.enableWeakerNetworkIsolation;
+    },
+  },
+  {
+    key: 'mac.allowProcessSignals',
+    area: 'hardware',
+    label: 'Cross-sandbox process signals',
+    read: (c) => c.allowProcessSignals ?? false,
+    reset: (p, b) => {
+      p.sandbox.allowProcessSignals = b.allowProcessSignals;
+    },
+  },
+  {
+    key: 'cred.files',
+    area: 'credentials',
+    label: 'Credential files',
+    read: (c) => (c.credentials?.files ?? []).map((f) => `${f.path}: ${f.mode}`).sort(),
+    reset: (p, b) => {
+      credOf(p).files = b.credentials?.files ? clone(b.credentials.files) : undefined;
+    },
+  },
+  {
+    key: 'cred.envVars',
+    area: 'credentials',
+    label: 'Environment variables',
+    read: (c) => (c.credentials?.envVars ?? []).map((v) => `${v.name}: ${v.mode}`).sort(),
+    reset: (p, b) => {
+      credOf(p).envVars = b.credentials?.envVars ? clone(b.credentials.envVars) : undefined;
+    },
+  },
+  {
+    key: 'cred.allowPlaintextInject',
+    area: 'credentials',
+    label: 'Plaintext injection',
+    read: (c) => c.credentials?.allowPlaintextInject ?? false,
+    reset: (p, b) => {
+      credOf(p).allowPlaintextInject = b.credentials?.allowPlaintextInject;
+    },
+  },
+];
+
+/** Fields of `current` that differ from `baseline`. List order and inference-derived
+ * loopback rules are not treated as modifications. */
+export function diffSandbox(ctx: SandboxCompare): Set<SandboxFieldKey> {
   const changed = new Set<SandboxFieldKey>();
-
-  for (const key of CAP_KEYS) {
-    if ((current.capabilities?.[key] ?? false) !== (baseline.capabilities?.[key] ?? false)) {
-      changed.add(`cap.${key}` as SandboxFieldKey);
-    }
+  for (const field of FIELD_META) {
+    const before = field.read(ctx.baseline, ctx.inference);
+    const after = field.read(ctx.sandbox, ctx.inference);
+    const differs = Array.isArray(before) ? !sameList(before, after as string[]) : before !== after;
+    if (differs) changed.add(field.key);
   }
-
-  const net = current.network;
-  const baseNet = baseline.network;
-  if ((net.disabled ?? false) !== (baseNet.disabled ?? false)) changed.add('net.disabled');
-  if (!sameList(domainsKey(net.allowedDomains, inferenceEntries), domainsKey(baseNet.allowedDomains, inferenceEntries))) {
-    changed.add('net.allowed');
-  }
-  if (!sameList([...net.deniedDomains].sort(), [...baseNet.deniedDomains].sort())) changed.add('net.denied');
-  if (!sameList([...(net.allowedPorts ?? [])].sort((a, b) => a - b), [...(baseNet.allowedPorts ?? [])].sort((a, b) => a - b))) {
-    changed.add('net.allowedPorts');
-  }
-  if (!sameList([...(net.deniedPorts ?? [])].sort((a, b) => a - b), [...(baseNet.deniedPorts ?? [])].sort((a, b) => a - b))) {
-    changed.add('net.deniedPorts');
-  }
-  if ((net.allowLocalBinding ?? false) !== (baseNet.allowLocalBinding ?? false)) changed.add('net.allowLocalBinding');
-  if ((net.allowAllUnixSockets ?? false) !== (baseNet.allowAllUnixSockets ?? false)) changed.add('net.allowAllUnixSockets');
-  if (!sameList([...(net.allowUnixSockets ?? [])].sort(), [...(baseNet.allowUnixSockets ?? [])].sort())) changed.add('net.allowUnixSockets');
-  if ((net.allowUnauthenticatedHttpProxy ?? false) !== (baseNet.allowUnauthenticatedHttpProxy ?? false)) {
-    changed.add('net.allowUnauthenticatedHttpProxy');
-  }
-  if (!sameList([...(net.allowMachLookup ?? [])].sort(), [...(baseNet.allowMachLookup ?? [])].sort())) {
-    changed.add('net.allowMachLookup');
-  }
-
-  const fs = current.filesystem;
-  const baseFs = baseline.filesystem;
-  if ((fs.disabled ?? false) !== (baseFs.disabled ?? false)) changed.add('fs.disabled');
-  if (!sameList(fsKey(fs.denyRead), fsKey(baseFs.denyRead))) changed.add('fs.denyRead');
-  if (!sameList(fsKey(fs.allowRead), fsKey(baseFs.allowRead))) changed.add('fs.allowRead');
-  if (!sameList(fsKey(fs.allowWrite), fsKey(baseFs.allowWrite))) changed.add('fs.allowWrite');
-  if (!sameList(fsKey(fs.denyWrite), fsKey(baseFs.denyWrite))) changed.add('fs.denyWrite');
-  if ((fs.allowGitConfig ?? false) !== (baseFs.allowGitConfig ?? false)) changed.add('fs.allowGitConfig');
-  if (!sameList([...(fs.allowDevices ?? [])].sort(), [...(baseFs.allowDevices ?? [])].sort())) changed.add('fs.allowDevices');
-
-  const cred = current.credentials;
-  const baseCred = baseline.credentials;
-  const credJson = (c: typeof baseCred, key: 'files' | 'envVars') =>
-    JSON.stringify(
-      [...(c?.[key] ?? [])].sort((a, b) =>
-        ('path' in a ? a.path : a.name).localeCompare('path' in b ? b.path : b.name),
-      ),
-    );
-  if (credJson(cred, 'files') !== credJson(baseCred, 'files')) changed.add('cred.files');
-  if (credJson(cred, 'envVars') !== credJson(baseCred, 'envVars')) changed.add('cred.envVars');
-  if ((cred?.allowPlaintextInject ?? false) !== (baseCred?.allowPlaintextInject ?? false)) {
-    changed.add('cred.allowPlaintextInject');
-  }
-
-  if ((current.allowBrowserProcess ?? false) !== (baseline.allowBrowserProcess ?? false)) {
-    changed.add('mac.allowBrowserProcess');
-  }
-  if ((current.allowAppleEvents ?? false) !== (baseline.allowAppleEvents ?? false)) {
-    changed.add('mac.allowAppleEvents');
-  }
-  if ((current.allowProcessSignals ?? false) !== (baseline.allowProcessSignals ?? false)) {
-    changed.add('mac.allowProcessSignals');
-  }
-  if ((current.enableWeakerNetworkIsolation ?? false) !== (baseline.enableWeakerNetworkIsolation ?? false)) {
-    changed.add('mac.enableWeakerNetworkIsolation');
-  }
-
   return changed;
 }
 
@@ -162,125 +438,7 @@ export function resetField(
   key: SandboxFieldKey,
   baseline: SandboxRuntimeConfig,
 ): void {
-  const sandbox = profile.sandbox;
-  if (key.startsWith('cap.')) {
-    const caps: CapabilitiesConfig = sandbox.capabilities ?? {
-      display: false,
-      gpu: false,
-      audioPlayback: false,
-      audioCapture: false,
-      videoCapture: false,
-      desktopPortals: false,
-      clipboard: false,
-      pty: false,
-    };
-    sandbox.capabilities = caps;
-    const field = key.slice(4) as keyof CapabilitiesConfig;
-    caps[field] = baseline.capabilities?.[field] ?? false;
-    return;
-  }
-  if (key.startsWith('net.')) {
-    const net = sandbox.network;
-    const base = baseline.network;
-    switch (key) {
-      case 'net.disabled':
-        net.disabled = base.disabled;
-        break;
-      case 'net.allowed': {
-        // Inference picks rewrite loopback rules; keep them in sync with the reset.
-        const entries = profile.inferenceServers ?? [];
-        net.allowedDomains =
-          entries.length > 0
-            ? rebuildInferenceDomains([...base.allowedDomains], [], entries)
-            : [...base.allowedDomains];
-        break;
-      }
-      case 'net.denied':
-        net.deniedDomains = [...base.deniedDomains];
-        break;
-      case 'net.allowedPorts':
-        net.allowedPorts = base.allowedPorts ? [...base.allowedPorts] : undefined;
-        break;
-      case 'net.deniedPorts':
-        net.deniedPorts = base.deniedPorts ? [...base.deniedPorts] : undefined;
-        break;
-      case 'net.allowLocalBinding':
-        net.allowLocalBinding = base.allowLocalBinding;
-        break;
-      case 'net.allowAllUnixSockets':
-        net.allowAllUnixSockets = base.allowAllUnixSockets;
-        break;
-      case 'net.allowUnixSockets':
-        net.allowUnixSockets = base.allowUnixSockets ? [...base.allowUnixSockets] : undefined;
-        break;
-      case 'net.allowUnauthenticatedHttpProxy':
-        net.allowUnauthenticatedHttpProxy = base.allowUnauthenticatedHttpProxy;
-        break;
-      case 'net.allowMachLookup':
-        net.allowMachLookup = base.allowMachLookup ? [...base.allowMachLookup] : undefined;
-        break;
-    }
-    return;
-  }
-  if (key.startsWith('fs.')) {
-    const fs = sandbox.filesystem;
-    const base = baseline.filesystem;
-    switch (key) {
-      case 'fs.disabled':
-        fs.disabled = base.disabled;
-        break;
-      case 'fs.denyRead':
-        fs.denyRead = clone(base.denyRead);
-        break;
-      case 'fs.allowRead':
-        fs.allowRead = base.allowRead ? clone(base.allowRead) : undefined;
-        break;
-      case 'fs.allowWrite':
-        fs.allowWrite = clone(base.allowWrite);
-        break;
-      case 'fs.denyWrite':
-        fs.denyWrite = clone(base.denyWrite);
-        break;
-      case 'fs.allowGitConfig':
-        fs.allowGitConfig = base.allowGitConfig;
-        break;
-      case 'fs.allowDevices':
-        fs.allowDevices = base.allowDevices ? [...base.allowDevices] : undefined;
-        break;
-    }
-    return;
-  }
-  const cred = sandbox.credentials;
-  const base = baseline.credentials;
-  switch (key) {
-    case 'cred.files': {
-      const target = cred ?? (sandbox.credentials = {});
-      target.files = base?.files ? clone(base.files) : undefined;
-      break;
-    }
-    case 'cred.envVars': {
-      const target = cred ?? (sandbox.credentials = {});
-      target.envVars = base?.envVars ? clone(base.envVars) : undefined;
-      break;
-    }
-    case 'cred.allowPlaintextInject': {
-      const target = cred ?? (sandbox.credentials = {});
-      target.allowPlaintextInject = base?.allowPlaintextInject;
-      break;
-    }
-    case 'mac.allowBrowserProcess':
-      sandbox.allowBrowserProcess = baseline.allowBrowserProcess;
-      break;
-    case 'mac.allowAppleEvents':
-      sandbox.allowAppleEvents = baseline.allowAppleEvents;
-      break;
-    case 'mac.allowProcessSignals':
-      sandbox.allowProcessSignals = baseline.allowProcessSignals;
-      break;
-    case 'mac.enableWeakerNetworkIsolation':
-      sandbox.enableWeakerNetworkIsolation = baseline.enableWeakerNetworkIsolation;
-      break;
-  }
+  FIELD_META.find((field) => field.key === key)?.reset(profile, baseline);
 }
 
 /** Config the profile is based on: its custom preset when present, else the built-in baseline
@@ -293,4 +451,72 @@ export function baselineFor(
   if (!profile.customPresetId) return builtinBaseline;
   const preset = presets.find((p) => p.id === profile.customPresetId);
   return preset ? preset.config : builtinBaseline;
+}
+
+const MAX_DETAIL_ENTRIES = 3;
+const MAX_VALUE_LENGTH = 40;
+
+function truncate(value: string): string {
+  return value.length > MAX_VALUE_LENGTH ? `${value.slice(0, MAX_VALUE_LENGTH - 1)}…` : value;
+}
+
+function listDetail(before: string[], after: string[]): string {
+  const parts = [
+    ...after.filter((v) => !before.includes(v)).map((v) => `+ ${truncate(v)}`),
+    ...before.filter((v) => !after.includes(v)).map((v) => `− ${truncate(v)}`),
+  ];
+  const shown = parts.slice(0, MAX_DETAIL_ENTRIES);
+  if (parts.length > shown.length) shown.push(`+${parts.length - shown.length} more`);
+  return shown.join(', ');
+}
+
+/** Human-readable description of every field that differs, grouped by area. */
+export function describeChanges(ctx: SandboxCompare): ChangeDescription[] {
+  const changed = diffSandbox(ctx);
+  const out: ChangeDescription[] = [];
+  for (const meta of FIELD_META) {
+    if (!changed.has(meta.key)) continue;
+    const before = meta.read(ctx.baseline, ctx.inference);
+    const after = meta.read(ctx.sandbox, ctx.inference);
+    const detail = Array.isArray(before)
+      ? listDetail(before, after as string[])
+      : `${before ? 'on' : 'off'} → ${after ? 'on' : 'off'}`;
+    out.push({ area: meta.area, label: meta.label, detail });
+  }
+  return out;
+}
+
+/** First preset whose config the profile matches exactly, else null. */
+export function matchingPresetId(
+  presets: PresetDefinition[],
+  configs: Record<string, SandboxRuntimeConfig>,
+  ctx: SandboxCompare,
+): string | null {
+  for (const preset of presets) {
+    const config = configs[preset.id];
+    if (
+      config &&
+      diffSandbox({ sandbox: ctx.sandbox, baseline: config, inference: ctx.inference }).size === 0
+    ) {
+      return preset.id;
+    }
+  }
+  return null;
+}
+
+/** First custom preset whose config the profile matches exactly, else null.
+ * Pass the scope-filtered list (global or the profile's own category). */
+export function matchingCustomPreset(
+  presets: CustomPreset[],
+  ctx: SandboxCompare,
+): CustomPreset | null {
+  for (const preset of presets) {
+    if (
+      diffSandbox({ sandbox: ctx.sandbox, baseline: preset.config, inference: ctx.inference })
+        .size === 0
+    ) {
+      return preset;
+    }
+  }
+  return null;
 }

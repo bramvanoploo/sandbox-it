@@ -1971,6 +1971,8 @@ mod tests {
             expert_mode: false,
             inference_servers: None,
             backends: vec![],
+            own_data_dirs: vec![],
+            own_data_dirs_resolved: vec![],
             icon: None,
             app_id: None,
             target: AppTarget {

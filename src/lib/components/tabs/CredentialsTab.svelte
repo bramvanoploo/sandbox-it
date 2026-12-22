@@ -34,7 +34,7 @@
   let saving = $state(false);
   let saveError = $state<string | null>(null);
 
-  const changed = $derived(diffSandbox(profile.sandbox, baseline, profile.inferenceServers));
+  const changed = $derived(diffSandbox({ sandbox: profile.sandbox, baseline, inference: profile.inferenceServers }));
 
   let credentialFiles = $state<CredentialFileConfig[]>(
     untrack(() => (profile.sandbox.credentials?.files ?? []).map((file) => ({ ...file }))),

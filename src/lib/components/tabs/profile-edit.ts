@@ -39,7 +39,7 @@ export async function resetSandboxField(
   resetField(next, key, baseline);
   return persistProfile(
     next,
-    diffSandbox(next.sandbox, baseline, profile.inferenceServers).size > 0,
+    diffSandbox({ sandbox: next.sandbox, baseline, inference: profile.inferenceServers }).size > 0,
   );
 }
 
