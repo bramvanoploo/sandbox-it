@@ -2,36 +2,82 @@ import { createTauriTest } from '@srsholmes/tauri-playwright';
 
 // Mocked IPC for browser mode; tauri mode ignores these (the real app answers).
 // Keys are the exact command strings from src/lib/api/*.
-const profile = {
+//
+// Baselines for the two web-browser presets. E2E Browser is tuned past
+// safe-browsing (one extra site + one extra writable folder); E2E Custom is
+// based on a custom preset ("mine") and tuned past it (one extra site).
+const safeBrowsing = {
+  network: { allowedDomains: ['example.com:443'], deniedDomains: [] },
+  filesystem: { denyRead: [], allowWrite: ['~/Downloads'], denyWrite: [] },
+};
+
+const offlineBrowsing = {
+  network: { allowedDomains: [], deniedDomains: [] },
+  filesystem: { denyRead: [], allowWrite: [], denyWrite: [] },
+};
+
+const mineConfig = {
+  network: { allowedDomains: ['example.com:443'], deniedDomains: [] },
+  filesystem: { denyRead: [], allowWrite: ['~/Downloads'], denyWrite: [] },
+};
+
+const prompts = {
+  enabled: false,
+  network: false,
+  filesystem: false,
+  mutedNetwork: [],
+  mutedFilesystem: [],
+  alwaysAllowedNetwork: [],
+};
+
+// safe-browsing + extra site + extra writable folder → 2 modifications.
+const browserProfile = {
   schemaVersion: 1,
   id: 'e2e-ui-browser',
   name: 'E2E Browser',
   appType: 'gui',
   category: 'web-browser',
-  presetId: 'standard',
-  customized: false,
+  presetId: 'safe-browsing',
+  customized: true,
   target: { command: '/bin/true', parameters: [], args: [], chromiumProxyHint: false },
   launcher: { installed: true, path: '/bin/true' },
-  prompts: {
-    enabled: false,
-    network: false,
-    filesystem: false,
-    mutedNetwork: [],
-    mutedFilesystem: [],
-    alwaysAllowedNetwork: [],
-  },
+  prompts,
   sandbox: {
-    network: { allowedDomains: [], deniedDomains: [] },
-    filesystem: { denyRead: [], allowWrite: [], denyWrite: [] },
+    network: { allowedDomains: ['example.com:443', 'other.com:443'], deniedDomains: [] },
+    filesystem: { denyRead: [], allowWrite: ['~/Downloads', '~/Projects'], denyWrite: [] },
   },
 };
 
+// Based on the custom preset "mine"; tuned past it by one site, matches no
+// built-in preset exactly → no built-in entry highlighted.
+const customProfile = {
+  schemaVersion: 1,
+  id: 'e2e-custom',
+  name: 'E2E Custom',
+  appType: 'gui',
+  category: 'web-browser',
+  presetId: 'safe-browsing',
+  customized: true,
+  customPresetId: 'mine',
+  target: { command: '/bin/true', parameters: [], args: [], chromiumProxyHint: false },
+  launcher: { installed: true, path: '/bin/true' },
+  prompts,
+  sandbox: {
+    network: { allowedDomains: ['example.com:443', 'extra.com:443'], deniedDomains: [] },
+    filesystem: { denyRead: [], allowWrite: ['~/Downloads'], denyWrite: [] },
+  },
+};
+
+const customPresets = [
+  { id: 'mine', name: 'Mine', scope: 'global', categoryId: null, config: mineConfig },
+];
+
 const session = {
-  profileId: profile.id,
-  profileName: profile.name,
+  profileId: browserProfile.id,
+  profileName: browserProfile.name,
   pid: 4242,
   mode: 'sandboxed',
-  presetId: 'standard',
+  presetId: 'safe-browsing',
   startedAt: new Date().toISOString(),
   blockedCount: 0,
   pendingAskCount: 0,
@@ -41,7 +87,7 @@ const session = {
 const activity = [
   {
     id: 1,
-    profileId: profile.id,
+    profileId: browserProfile.id,
     timestamp: new Date().toISOString(),
     lastSeen: new Date().toISOString(),
     count: 2,
@@ -54,7 +100,7 @@ const activity = [
   },
   {
     id: 2,
-    profileId: profile.id,
+    profileId: browserProfile.id,
     timestamp: new Date().toISOString(),
     lastSeen: new Date().toISOString(),
     count: 1,
@@ -74,7 +120,15 @@ export const { test, expect } = createTauriTest({
   startTimeout: 300,
   // Mock handlers are stringified into the page; closures don't survive, so
   // shared fixtures ride in ipcContext as globals.
-  ipcContext: { E2E_PROFILE: profile, E2E_SESSION: session, E2E_ACTIVITY: activity },
+  ipcContext: {
+    E2E_BROWSER: browserProfile,
+    E2E_CUSTOM: customProfile,
+    E2E_SESSION: session,
+    E2E_ACTIVITY: activity,
+    E2E_SAFE: safeBrowsing,
+    E2E_OFFLINE: offlineBrowsing,
+    E2E_CUSTOM_PRESETS: customPresets,
+  },
   ipcMocks: {
     get_app_settings: () => ({
       start_on_login: false,
@@ -101,21 +155,35 @@ export const { test, expect } = createTauriTest({
         label: 'Web browser',
         description: 'Web browsers',
         defaultAppType: 'gui',
-        folderPromptLabel: 'Profile folder',
-        presets: [],
+        folderPromptLabel: 'Downloads folder',
+        defaultFolders: ['~/Downloads'],
+        presets: [
+          {
+            id: 'safe-browsing',
+            label: 'Safe Browsing',
+            summary: 'Full web access and Downloads folder.',
+            protectionLevel: 'balanced',
+            recommended: true,
+          },
+          {
+            id: 'offline-browsing',
+            label: 'Offline Browsing',
+            summary: 'No internet access.',
+            protectionLevel: 'strict',
+            recommended: false,
+          },
+        ],
       },
     ],
-    list_profiles: () => [E2E_PROFILE],
+    list_profiles: () => [E2E_BROWSER, E2E_CUSTOM],
     list_sessions: () => [],
     list_activity: () => E2E_ACTIVITY,
-    get_preset_baseline: () => ({
-      network: { allowedDomains: [], deniedDomains: [] },
-      filesystem: { denyRead: [], allowWrite: [], denyWrite: [] },
-    }),
+    get_preset_baseline: (args) =>
+      args?.presetId === 'offline-browsing' ? E2E_OFFLINE : E2E_SAFE,
     // Plugin-internal invoke fired by the webview; harmless, keep the trace clean.
     'plugin:webview|set_webview_zoom': () => null,
     list_pending_asks: () => [],
-    list_custom_presets: () => [],
+    list_custom_presets: () => E2E_CUSTOM_PRESETS,
     check_launch_conflicts: () => [],
     launch_app: () => E2E_SESSION,
   },
