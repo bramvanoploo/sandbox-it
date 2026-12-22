@@ -65,3 +65,7 @@ jobs:
       - name: Rust tests
         run: cargo test
         working-directory: src-tauri
+      - name: Browser e2e
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm test:e2e
