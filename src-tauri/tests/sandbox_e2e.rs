@@ -91,9 +91,19 @@ fn headless_run_starts_backend_and_reaps_it_on_exit() {
         "category": "cli-tool",
         "presetId": "strict",
         // target.args is derived from target.parameters on save (sync_profile_invariants).
+        // The frontend waits for the backend's marker (bounded ~3s) before
+        // exiting: an instant `exit 7` races backend startup — the teardown
+        // trap can kill the backend before its echo lands (lost on macos-26
+        // arm64 CI). If the backend never starts, the wait expires and the
+        // log assertion below fails exactly as before.
         "target": {
             "command": "/bin/bash",
-            "parameters": [{ "flag": "-c", "value": "exit 7" }],
+            "parameters": [{
+                "flag": "-c",
+                "value": format!(
+                    "for i in $(seq 1 60); do grep -q e2e-backend-started \"${{TMPDIR:-/tmp}}/sandbox-it-{id}.backend.log\" 2>/dev/null && break; sleep 0.05; done; exit 7"
+                ),
+            }],
         },
         "backends": [
             {
