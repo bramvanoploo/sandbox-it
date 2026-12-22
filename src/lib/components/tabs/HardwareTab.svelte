@@ -5,6 +5,7 @@
   import Input from '$lib/components/ui/input/Input.svelte';
   import Switch from '$lib/components/ui/switch/Switch.svelte';
   import ModifiedField from '$lib/components/ModifiedField.svelte';
+  import { degradedCapabilities, requiredCapabilities } from '$lib/app-compat';
   import { diffSandbox } from '$lib/preset-diff';
   import type { SandboxFieldKey } from '$lib/preset-diff';
   import type { AppProfile, CapabilitiesConfig, SandboxRuntimeConfig } from '$lib/types/profile';
@@ -25,6 +26,11 @@
   let newDevicePath = $state('');
 
   const changed = $derived(diffSandbox({ sandbox: profile.sandbox, baseline, inference: profile.inferenceServers }));
+
+  /** Capabilities that outright break this app when off (locked while on; warned when off). */
+  const required = $derived(new Map(requiredCapabilities(profile).map((r) => [r.key, r.reason])));
+  /** Degrade-only capabilities currently off (advisory note, never locked). */
+  const degraded = $derived(new Map(degradedCapabilities(profile).map((d) => [d.key, d.note])));
 
   const capabilitiesMeta = $derived(
     (
@@ -224,10 +230,17 @@
       {#each capabilitiesMeta as item (item.key)}
         {@const checked = profile.sandbox.capabilities?.[item.key] ?? false}
         {@const fieldKey = `cap.${item.key}` as SandboxFieldKey}
+        {@const lock = checked ? required.get(item.key) : undefined}
+        {@const note = checked ? undefined : degraded.get(item.key)}
         <div class="flex items-center justify-between gap-4 px-3 py-2.5">
           <div class="min-w-0">
             <p class="text-xs font-medium">{item.label}</p>
             <p class="text-[11px] text-muted-foreground">{item.subtitle}</p>
+            {#if required.has(item.key) && !checked}
+              <p class="text-[11px] text-destructive">Breaks this app — enable it.</p>
+            {:else if note}
+              <p class="text-[11px] text-muted-foreground">{note}</p>
+            {/if}
           </div>
           <div class="flex items-center gap-2 shrink-0">
             {#if changed.has(fieldKey)}
@@ -236,7 +249,8 @@
             <Switch
               aria-label={item.label}
               {checked}
-              disabled={saving}
+              disabled={saving || lock !== undefined}
+              title={lock}
               onchange={(nextVal) => toggleCapability(item.key, nextVal)}
             />
           </div>
