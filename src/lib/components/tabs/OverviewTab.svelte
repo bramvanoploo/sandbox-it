@@ -110,6 +110,8 @@
 
   function addBackend() {
     const name = newBackendName.trim();
+    // shortcut: whitespace split only — no quoted args; add a real argv split
+    // if a backend command ever needs arguments containing spaces.
     const command = newBackendCommand.trim().split(/\s+/).filter(Boolean);
     if (!name || command.length === 0) {
       backendsError = 'Name and command are required.';

@@ -175,14 +175,54 @@ pub fn run_headless_profile(profile_id: &str) -> i32 {
         profile = updated;
     }
 
-    let (cmd_str, cmd_args) = crate::sessions::apply_chromium_proxy_hint(
-        &profile.target.command,
-        &profile.target.args,
-        profile.target.chromium_proxy_hint,
-        profile.sandbox.network.disabled != Some(true),
-    );
-    profile.target.command = cmd_str;
-    profile.target.args = cmd_args;
+    if profile.backends.is_empty() {
+        let (cmd_str, cmd_args) = crate::sessions::apply_chromium_proxy_hint(
+            &profile.target.command,
+            &profile.target.args,
+            profile.target.chromium_proxy_hint,
+            profile.sandbox.network.disabled != Some(true),
+        );
+        profile.target.command = cmd_str;
+        profile.target.args = cmd_args;
+    } else {
+        // Declared backends: the sidecar runs the wrapper that starts them inside
+        // this sandbox and execs the app (same as the GUI path). The proxy hint
+        // is applied inside the wrapper's exec, not here.
+        let backends: Vec<Vec<String>> =
+            profile.backends.iter().map(|b| b.command.clone()).collect();
+        let script = crate::sessions::render_contain_script(
+            &backends,
+            &profile.target.command,
+            &profile.target.args,
+            profile.target.chromium_proxy_hint,
+            profile.sandbox.network.disabled == Some(true),
+        );
+        let script_path = match runtime_path.parent() {
+            Some(dir) => dir.join(format!("{}.contain.sh", profile.id)),
+            None => {
+                eprintln!("sandbox-it: no runtime dir for {}", profile.id);
+                return 1;
+            }
+        };
+        if let Err(err) = crate::sessions::write_wrapper_script(&script_path, &script) {
+            eprintln!("sandbox-it: {err}");
+            return 1;
+        }
+        profile.target.command = script_path.display().to_string();
+        profile.target.args = Vec::new();
+        // The wrapper's backend binds loopback; Seatbelt needs allowLocalBinding.
+        // Runtime config only — the stored profile stays untouched.
+        if cfg!(target_os = "macos") {
+            let mut with_binding = profile.clone();
+            with_binding.sandbox.network.allow_local_binding = Some(true);
+            if let Err(err) =
+                store.write_runtime_only(&with_binding, existing_seccomp.as_deref())
+            {
+                eprintln!("sandbox-it: {err}");
+                return 1;
+            }
+        }
+    }
 
     let work_dir = expand_tilde_working_dir(
         profile.target.working_dir.as_deref(),
