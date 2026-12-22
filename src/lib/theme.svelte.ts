@@ -3,6 +3,12 @@ import { settingsStore } from './settings.svelte';
 import type { SystemTheme, ThemeMode } from './types/sandbox';
 import { contrastForeground, isDarkHexColor, normalizeHexColor } from './theme-color';
 
+// Mirror the light/dark defaults in src/app.css; used for the pre-paint
+// bootstrap so the first frame matches the last known theme.
+const LIGHT_BACKGROUND = '#f4f4f5';
+const DARK_BACKGROUND = '#0b0e12';
+const BOOTSTRAP_KEY = 'sandbox-it-theme-bootstrap';
+
 const OVERRIDE_VARS = [
   '--primary',
   '--primary-foreground',
@@ -59,6 +65,16 @@ class ThemeStore {
     return this.mode === 'system-accent' ? `${src} (Accent only)` : src;
   }
 
+  /** Background the UI will show for the current theme; persisted so the
+   * pre-paint bootstrap can paint it before the first frame. */
+  initialBackground(): string {
+    if (this.mode === 'system-full') {
+      const bg = normalizeHexColor(this.systemTheme?.palette?.background);
+      if (bg) return bg;
+    }
+    return this.effectiveScheme === 'dark' ? DARK_BACKGROUND : LIGHT_BACKGROUND;
+  }
+
   async init() {
     if (this.initialized || typeof window === 'undefined') return;
     this.initialized = true;
@@ -92,6 +108,17 @@ class ThemeStore {
     this.apply();
   }
 
+  private persistBootstrap(isDark: boolean) {
+    try {
+      localStorage.setItem(
+        BOOTSTRAP_KEY,
+        JSON.stringify({ dark: isDark, bg: this.initialBackground() }),
+      );
+    } catch {
+      // Storage unavailable (tests, private mode): the bootstrap is best-effort.
+    }
+  }
+
   apply() {
     if (typeof document === 'undefined') return;
     const root = document.documentElement;
@@ -99,6 +126,7 @@ class ThemeStore {
 
     const isDark = this.effectiveScheme === 'dark';
     root.classList.toggle('dark', isDark);
+    this.persistBootstrap(isDark);
 
     if (this.mode === 'light' || this.mode === 'dark' || !this.systemTheme) {
       return;

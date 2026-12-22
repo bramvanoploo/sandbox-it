@@ -2,6 +2,21 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { themeStore } from './theme.svelte';
 import { settingsStore } from './settings.svelte';
 import { DEFAULT_APP_SETTINGS } from './settings';
+import type { SystemTheme, ThemePalette } from './types/sandbox';
+
+function systemTheme(overrides: Partial<SystemTheme> = {}): SystemTheme {
+  return {
+    colorScheme: 'light',
+    accentColor: null,
+    source: 'test',
+    palette: null,
+    ...overrides,
+  };
+}
+
+function palette(background: string | null): ThemePalette {
+  return { background, foreground: null, card: null, border: null, muted: null };
+}
 
 let invokeImpl: (cmd: string, args?: Record<string, unknown>) => Promise<unknown> = async (cmd) => {
   if (cmd === 'set_app_settings') return undefined;
@@ -37,5 +52,35 @@ describe('themeStore mode', () => {
   it('reflects a mode loaded from settings', () => {
     settingsStore.appSettings = { ...DEFAULT_APP_SETTINGS, theme_mode: 'light' };
     expect(themeStore.mode).toBe('light');
+  });
+});
+
+describe('themeStore.initialBackground', () => {
+  beforeEach(() => {
+    settingsStore.appSettings = { ...DEFAULT_APP_SETTINGS };
+    themeStore.systemTheme = null;
+  });
+
+  it('falls back to the light default without a system theme', () => {
+    expect(themeStore.initialBackground()).toBe('#f4f4f5');
+  });
+
+  it('uses the fixed defaults for manual modes', () => {
+    settingsStore.appSettings = { ...DEFAULT_APP_SETTINGS, theme_mode: 'dark' };
+    expect(themeStore.initialBackground()).toBe('#0b0e12');
+    settingsStore.appSettings = { ...DEFAULT_APP_SETTINGS, theme_mode: 'light' };
+    expect(themeStore.initialBackground()).toBe('#f4f4f5');
+  });
+
+  it('uses the palette background for system-full', () => {
+    themeStore.systemTheme = systemTheme({ palette: palette('#1a1b26') });
+    expect(themeStore.initialBackground()).toBe('#1a1b26');
+    themeStore.systemTheme = systemTheme({ palette: palette('#fafafa') });
+    expect(themeStore.initialBackground()).toBe('#fafafa');
+  });
+
+  it('falls back to the scheme for system-accent', () => {
+    themeStore.systemTheme = systemTheme({ colorScheme: 'dark', accentColor: '#3b82f6' });
+    expect(themeStore.initialBackground()).toBe('#0b0e12');
   });
 });
