@@ -1,4 +1,5 @@
 import { emitMockEvent, getCapturedInvokes } from '@srsholmes/tauri-playwright';
+import { homedir } from 'node:os';
 import { test, expect, session } from './fixtures';
 
 test('overview marks the selected preset modified and lists its changes', async ({ tauriPage }) => {
@@ -127,6 +128,11 @@ test('files tab blocks a deny rule that hides the app own files', async ({ tauri
   await tauriPage.getByRole('button', { name: /Files/ }).click();
   const denyRead = tauriPage.getByPlaceholder('~/.ssh, ~/.aws/*');
   await denyRead.fill('~/.config/E2E');
+  await denyRead.locator('xpath=..').getByRole('button', { name: 'Add' }).click();
+  await expect(tauriPage.getByText(/covers the app's own files/)).toBeVisible();
+
+  // An absolute (picker-style) path covering the resolved own dir is caught too.
+  await denyRead.fill(`${homedir()}/.config/E2E`);
   await denyRead.locator('xpath=..').getByRole('button', { name: 'Add' }).click();
   await expect(tauriPage.getByText(/covers the app's own files/)).toBeVisible();
   await expect(tauriPage.getByText('Nothing is hidden.')).toBeVisible();

@@ -141,6 +141,8 @@ export interface AppProfile {
   backends?: BackendDecl[];
   /** App's own data/config dirs (identity): kept writable and protected from deny rules. */
   ownDataDirs?: string[];
+  /** Absolute (home-expanded) copies of ownDataDirs, resolved by the backend at creation. */
+  ownDataDirsResolved?: string[];
   icon?: string | null;
   appId?: string | null;
   target: AppTarget;

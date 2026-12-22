@@ -27,6 +27,7 @@ function profile(opts: {
   command?: string;
   caps?: CapabilitiesConfig;
   ownDataDirs?: string[];
+  ownDataDirsResolved?: string[];
 } = {}): AppProfile {
   return {
     schemaVersion: 1,
@@ -37,6 +38,7 @@ function profile(opts: {
     presetId: 'strict',
     customized: false,
     ownDataDirs: opts.ownDataDirs,
+    ownDataDirsResolved: opts.ownDataDirsResolved,
     target: {
       command: opts.command ?? '/usr/bin/app',
       parameters: [],
@@ -123,6 +125,15 @@ describe('ownFileConflict', () => {
 
   it('denyWrite covering an own dir conflicts', () => {
     expect(ownFileConflict(profile({ ownDataDirs: ['~/.config/App'] }), 'denyWrite', '~/.config')).not.toBeNull();
+  });
+
+  it('an absolute deny matching a resolved own dir conflicts', () => {
+    const p = profile({
+      ownDataDirs: ['~/.config/App'],
+      ownDataDirsResolved: ['/home/u/.config/App'],
+    });
+    expect(ownFileConflict(p, 'denyWrite', '/home/u/.config/App')).not.toBeNull();
+    expect(ownFileConflict(p, 'denyRead', '/home/u/.config/App')).not.toBeNull();
   });
 
   it('an unrelated denyRead is allowed', () => {

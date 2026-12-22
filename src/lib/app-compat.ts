@@ -58,15 +58,18 @@ function binaryDir(command: string): string {
   return '';
 }
 
-/** Paths the app owns: its binary location (read) and declared data/config dirs (read+write). */
+/** Declared own dirs plus their absolute resolved copies (normalized, deduped). */
+function ownDirs(profile: AppProfile): string[] {
+  const dirs = [...(profile.ownDataDirs ?? []), ...(profile.ownDataDirsResolved ?? [])];
+  return [...new Set(dirs.map(normalize).filter((p) => p !== ''))];
+}
+
+/** Paths the app owns: its binary location (read) and its own data/config dirs (read+write). */
 export function protectedOwnPaths(profile: AppProfile): string[] {
   const paths: string[] = [];
   const bin = normalize(binaryDir(profile.target.command));
   if (bin) paths.push(bin);
-  for (const dir of profile.ownDataDirs ?? []) {
-    const n = normalize(dir);
-    if (n) paths.push(n);
-  }
+  paths.push(...ownDirs(profile));
   return [...new Set(paths)];
 }
 
@@ -78,7 +81,7 @@ function covers(deny: string, own: string): boolean {
 /**
  * Whether a deny entry would hide the app's own files. Conservative: globs are not proven
  * (allowed), so this errs toward allowing and never falsely blocks. Binary dir is read-only
- * by design, so denyWrite only checks declared own dirs.
+ * by design, so denyWrite only checks own data dirs.
  */
 export function ownFileConflict(
   profile: AppProfile,
@@ -88,9 +91,7 @@ export function ownFileConflict(
   const deny = normalize(entryPath(entry));
   if (deny === '' || /[*?[\]{}]/.test(deny)) return null;
   const ownPaths =
-    field === 'denyRead'
-      ? protectedOwnPaths(profile)
-      : (profile.ownDataDirs ?? []).map(normalize).filter((p) => p !== '');
+    field === 'denyRead' ? protectedOwnPaths(profile) : ownDirs(profile);
   for (const own of ownPaths) {
     if (covers(deny, own)) {
       return field === 'denyRead'

@@ -573,6 +573,21 @@ impl ProfileStore {
             }
         }
 
+        let own_data_dirs: Vec<String> = input
+            .own_data_dirs
+            .iter()
+            .map(|s| s.trim().to_string())
+            .filter(|s| !s.is_empty())
+            .collect();
+        // Absolute copies for the UI guard: folder pickers yield absolute paths that
+        // would not string-match the declared `~` forms.
+        let home = dirs::home_dir();
+        let own_data_dirs_resolved: Vec<String> = own_data_dirs
+            .iter()
+            .filter_map(|d| crate::sessions::expand_tilde_working_dir(Some(d), home.as_deref()))
+            .map(|p| p.to_string_lossy().into_owned())
+            .collect();
+
         let mut profile = AppProfile {
             schema_version: 1,
             id,
@@ -585,12 +600,8 @@ impl ProfileStore {
             expert_mode: false,
             inference_servers,
             backends: vec![],
-            own_data_dirs: input
-                .own_data_dirs
-                .iter()
-                .map(|s| s.trim().to_string())
-                .filter(|s| !s.is_empty())
-                .collect(),
+            own_data_dirs,
+            own_data_dirs_resolved,
             icon: input.icon.filter(|s| !s.trim().is_empty()),
             app_id: input
                 .app_id
@@ -1250,6 +1261,12 @@ mod tests {
             "own_data_dirs must be seeded into allow_write"
         );
         assert_eq!(profile.own_data_dirs, vec!["~/.config/App".to_string()]);
+        let home = dirs::home_dir().expect("home dir");
+        assert_eq!(
+            profile.own_data_dirs_resolved,
+            vec![home.join(".config/App").to_string_lossy().into_owned()],
+            "own_data_dirs must carry absolute resolved copies"
+        );
 
         // Custom preset: seeding skipped, identity still recorded for protection.
         let tmp2 = TempStoreDir::new("own-dirs-custom");
@@ -1272,6 +1289,11 @@ mod tests {
             "custom preset must not seed own_data_dirs"
         );
         assert_eq!(created.own_data_dirs, vec!["~/.config/App".to_string()]);
+        assert_eq!(
+            created.own_data_dirs_resolved,
+            vec![home.join(".config/App").to_string_lossy().into_owned()],
+            "custom presets record resolved copies too"
+        );
     }
 
     #[test]

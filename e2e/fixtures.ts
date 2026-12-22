@@ -1,3 +1,4 @@
+import { homedir } from 'node:os';
 import { createTauriTest } from '@srsholmes/tauri-playwright';
 
 // Mocked IPC for browser mode; tauri mode ignores these (the real app answers).
@@ -115,6 +116,7 @@ const promptOfflineProfile = makeProfile('e2e-prompt-offline', 'E2E Prompt Offli
 // Declares an own data dir so the Files-tab deny guard has something to protect.
 const compatProfile = makeProfile('e2e-compat', 'E2E Compat', {
   ownDataDirs: ['~/.config/E2E'],
+  ownDataDirsResolved: [`${homedir()}/.config/E2E`],
   sandbox: {
     capabilities: caps,
     network: { allowedDomains: [], deniedDomains: [] },
