@@ -56,7 +56,9 @@ process) got flagged as an escape. Chrome should declare the relay as a backend.
   on macOS unless the profile set it), writes `runtime/<id>.contain.sh` at 0700, and launches via
   `launch_sandboxed_with_target`. The stored profile is never mutated (runtime-only write). Wrapper
   machinery (`render_contain_script`, `shell_quote`, `prepare_backend_wrapper`) lives in
-  `sessions.rs` — it is launch machinery now, not escape machinery.
+  `sessions.rs` — it is launch machinery now, not escape machinery. Backend stdout/stderr append to
+  `$TMPDIR/sandbox-it-<id>.backend.log`; the runtime overrides TMPDIR to a granted write path on
+  every platform, so the log always lands somewhere writable.
 - **Deletion:** escape detection (`detect`, `detect_sorted`, `detect_backend_escape`), one-click
   containment (`contain_backend`, `stop_external`, `restore_external`, `ExternalStop`, `fail_containment`,
   `verify_contained`), the launchd/systemd stop helpers, `list_sandbox_processes`, the frontend
