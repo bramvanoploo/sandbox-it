@@ -51,7 +51,7 @@ describe('presetSummaryFor', () => {
     category: 'ai-agent',
     appType: 'tui',
     tier: 'curated',
-    defaults: { extraAllowWrite: [], extraAllowedDomains: [] },
+    defaults: { extraAllowWrite: [], extraAllowedDomains: [], ownDataDirs: [] },
     presets: {},
   } satisfies ResolvedCatalogApp;
   const catalog = { ...base, presets: { 'project-only': { summary: 'catalog summary' } } };

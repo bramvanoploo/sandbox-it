@@ -27,6 +27,7 @@ pub struct CatalogDefaults {
     pub working_dir: Option<String>,
     pub extra_allow_write: Vec<String>,
     pub extra_allowed_domains: Vec<String>,
+    pub own_data_dirs: Vec<String>,
     pub note: Option<String>,
     pub extra_capabilities: Option<CapabilitiesConfig>,
 }
@@ -42,6 +43,8 @@ struct CatalogPayloadDefaults {
     extra_allow_write: Vec<String>,
     #[serde(default)]
     extra_allowed_domains: Vec<String>,
+    #[serde(default)]
+    own_data_dirs: Vec<String>,
     #[serde(default)]
     note: Option<String>,
     #[serde(default)]
@@ -131,6 +134,7 @@ fn find_by_matcher(conn: &Connection, kind: &str, value: &str) -> Option<Resolve
             working_dir: payload.defaults.working_dir,
             extra_allow_write: payload.defaults.extra_allow_write,
             extra_allowed_domains: payload.defaults.extra_allowed_domains,
+            own_data_dirs: payload.defaults.own_data_dirs,
             note: payload.defaults.note,
             extra_capabilities: payload.defaults.extra_capabilities,
         },
@@ -217,7 +221,7 @@ mod tests {
             conn.execute(
                 "INSERT INTO apps VALUES ('firefox', 'Firefox', 'web-browser', 'gui', 'curated', ?1)",
                 params![serde_json::json!({
-                    "defaults": { "extra_allow_write": [], "extra_allowed_domains": [] },
+                    "defaults": { "extra_allow_write": [], "extra_allowed_domains": [], "own_data_dirs": ["~/.config/Firefox"] },
                     "presets": {},
                 })
                 .to_string()],
@@ -292,6 +296,26 @@ mod tests {
             },
         );
         assert!(miss.is_none(), "basename of unrelated path must not match");
+    }
+
+    #[test]
+    fn test_own_data_dirs_flows_through_lookup() {
+        let db = TempDb::new();
+        let hit = lookup_in_db(
+            &db.conn(),
+            &CatalogLookupQuery {
+                desktop_id: Some("firefox".into()),
+                flatpak_id: None,
+                bundle_id: None,
+                binary: None,
+            },
+        )
+        .expect("firefox hit");
+        assert!(hit
+            .defaults
+            .own_data_dirs
+            .iter()
+            .any(|p| p == "~/.config/Firefox"));
     }
 
     #[test]

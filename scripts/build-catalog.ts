@@ -59,6 +59,7 @@ const defaultsSchema = z
     working_dir: z.string().optional(),
     extra_allow_write: z.array(z.string().min(1)).default([]),
     extra_allowed_domains: z.array(z.string().min(1)).default([]),
+    own_data_dirs: z.array(z.string().min(1)).default([]),
     note: z.string().optional(),
     extra_capabilities: z.record(z.enum(CAPABILITY_KEYS), z.boolean()).optional(),
   })
@@ -402,6 +403,7 @@ function pushUnique(list: string[], value: string): void {
 function applyDeltas(cfg: RuntimeConfig, defaults: CatalogEntry['defaults']): void {
   if (!defaults) return;
   for (const path of defaults.extra_allow_write ?? []) pushUnique(cfg.filesystem.allowWrite, path);
+  for (const path of defaults.own_data_dirs ?? []) pushUnique(cfg.filesystem.allowWrite, path);
   for (const domain of defaults.extra_allowed_domains ?? []) pushUnique(cfg.network.allowedDomains, domain);
   if (defaults.extra_capabilities) {
     cfg.capabilities ??= {};
@@ -441,7 +443,7 @@ export function compileRows(entries: CatalogEntry[]): {
     app_type: entry.app_type,
     tier: entry.tier,
     payload_json: JSON.stringify({
-      defaults: entry.defaults ?? { extra_allow_write: [], extra_allowed_domains: [] },
+      defaults: entry.defaults ?? { extra_allow_write: [], extra_allowed_domains: [], own_data_dirs: [] },
       presets: entry.presets ?? {},
     }),
   }));
