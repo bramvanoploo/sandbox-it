@@ -49,6 +49,16 @@ pub fn run() {
         );
     }
 
+    #[cfg(feature = "e2e-testing")]
+    {
+        // Control server for @srsholmes/tauri-playwright e2e tests. Only active
+        // when the app is built with --features e2e-testing; listens on
+        // /tmp/tauri-playwright.sock (the plugin ignores socket env overrides).
+        builder = builder.plugin(tauri_plugin_playwright::init_with_config(
+            tauri_plugin_playwright::PluginConfig::new(),
+        ));
+    }
+
     builder
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
