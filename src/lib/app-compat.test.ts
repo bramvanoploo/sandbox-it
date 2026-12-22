@@ -106,6 +106,10 @@ describe('protectedOwnPaths', () => {
   it('includes ownDataDirs', () => {
     expect(protectedOwnPaths(profile({ ownDataDirs: ['~/.config/App'] }))).toContain('~/.config/App');
   });
+
+  it('a command that is itself a .app bundle yields the bundle', () => {
+    expect(protectedOwnPaths(profile({ command: '/Applications/Foo.app' }))).toEqual(['/Applications/Foo.app']);
+  });
 });
 
 describe('ownFileConflict', () => {
@@ -127,6 +131,11 @@ describe('ownFileConflict', () => {
 
   it('a glob deny is not proven (allowed)', () => {
     expect(ownFileConflict(profile({ ownDataDirs: ['~/.config/App'] }), 'denyRead', '~/.config/*')).toBeNull();
+  });
+
+  it('bracket and brace globs are not proven (allowed)', () => {
+    expect(ownFileConflict(profile({ ownDataDirs: ['~/.config/App'] }), 'denyRead', '~/.config/[Aa]pp')).toBeNull();
+    expect(ownFileConflict(profile({ ownDataDirs: ['~/.config/App'] }), 'denyRead', '~/.config/{App,x}')).toBeNull();
   });
 
   it('denyWrite on the binary dir is not a conflict (read-only by design)', () => {

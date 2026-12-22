@@ -250,10 +250,12 @@
     for (const req of requiredCapabilities(profile)) {
       if (caps?.[req.key] !== true) reasons.push(req.reason);
     }
-    if (profile.sandbox.filesystem.denyRead.some((e) => ownFileConflict(profile, 'denyRead', e))) {
+    // filesystem.disabled turns off all deny rules, so they cannot break the app.
+    const fsOff = profile.sandbox.filesystem.disabled === true;
+    if (!fsOff && profile.sandbox.filesystem.denyRead.some((e) => ownFileConflict(profile, 'denyRead', e))) {
       reasons.push("A hidden path covers this app's own files.");
     }
-    if (profile.sandbox.filesystem.denyWrite.some((e) => ownFileConflict(profile, 'denyWrite', e))) {
+    if (!fsOff && profile.sandbox.filesystem.denyWrite.some((e) => ownFileConflict(profile, 'denyWrite', e))) {
       reasons.push("A blocked path covers this app's own files.");
     }
     return reasons;

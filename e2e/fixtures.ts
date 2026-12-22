@@ -131,6 +131,17 @@ const displayOffProfile = makeProfile('e2e-no-display', 'E2E No Display', {
   },
 });
 
+// Filesystem enforcement off: a deny covering an own dir has no effect, so Overview
+// must NOT flag it (guards against a false "can't run" warning).
+const fsDisabledProfile = makeProfile('e2e-fs-disabled', 'E2E FS Disabled', {
+  ownDataDirs: ['~/.config/E2E'],
+  sandbox: {
+    capabilities: caps,
+    network: { allowedDomains: [], deniedDomains: [] },
+    filesystem: { disabled: true, denyRead: ['~/.config/E2E'], allowWrite: ['~/.config/E2E'], denyWrite: [] },
+  },
+});
+
 const profiles = [
   browserProfile,
   customProfile,
@@ -141,6 +152,7 @@ const profiles = [
   promptOfflineProfile,
   compatProfile,
   displayOffProfile,
+  fsDisabledProfile,
 ];
 
 const customPresets = [

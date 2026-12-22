@@ -127,7 +127,15 @@ test('files tab blocks a deny rule that hides the app own files', async ({ tauri
   await tauriPage.getByRole('button', { name: /Files/ }).click();
   const denyRead = tauriPage.getByPlaceholder('~/.ssh, ~/.aws/*');
   await denyRead.fill('~/.config/E2E');
-  await denyRead.locator('xpath=following-sibling::button').click();
+  await denyRead.locator('xpath=..').getByRole('button', { name: 'Add' }).click();
   await expect(tauriPage.getByText(/covers the app's own files/)).toBeVisible();
   await expect(tauriPage.getByText('Nothing is hidden.')).toBeVisible();
+});
+
+test('overview does not flag deny rules when filesystem protection is off', async ({
+  tauriPage,
+}) => {
+  // Deny covers an own dir, but filesystem.disabled means it has no effect → no banner.
+  await tauriPage.getByRole('button', { name: /E2E FS Disabled/ }).click();
+  await expect(tauriPage.getByText("This app can't run as configured")).toHaveCount(0);
 });

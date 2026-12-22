@@ -50,6 +50,7 @@ function normalize(path: string): string {
 
 /** The app's own program location: a macOS bundle root, or the binary's directory. */
 function binaryDir(command: string): string {
+  if (command.endsWith('.app')) return command;
   const appIdx = command.lastIndexOf('.app/');
   if (appIdx !== -1) return command.slice(0, appIdx + '.app'.length);
   const slash = command.lastIndexOf('/');
@@ -85,7 +86,7 @@ export function ownFileConflict(
   entry: FilesystemPathEntry,
 ): string | null {
   const deny = normalize(entryPath(entry));
-  if (deny === '' || deny.includes('*') || deny.includes('?')) return null;
+  if (deny === '' || /[*?[\]{}]/.test(deny)) return null;
   const ownPaths =
     field === 'denyRead'
       ? protectedOwnPaths(profile)
