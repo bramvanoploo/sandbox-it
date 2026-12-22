@@ -1,0 +1,61 @@
+name: Optional macos-26 coverage
+
+# Separate workflow on purpose: GitHub can evict a queued arm64 job at any
+# time, and a cancelled job fails its workflow run even with
+# continue-on-error — so keeping macos-26 out of test.yml means its outcome
+# can never taint the blocking Tests run. Best-effort: bounded queue wait,
+# and the pipeline proceeds without it.
+
+on:
+  pull_request:
+    branches: ['**']
+
+permissions:
+  contents: read
+
+jobs:
+  macos-26:
+    name: macos-26 (optional)
+    runs-on: macos-26
+    continue-on-error: true
+    timeout-minutes: 25
+    env:
+      SANDBOX_RUNTIME_DIR: ${{ github.workspace }}/runtime
+      RUNTIME_VERSION: '0.9.6'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: bramvanoploo/sandbox-runtime
+          ref: v${{ env.RUNTIME_VERSION }}
+          path: runtime
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - uses: dtolnay/rust-toolchain@stable
+      - run: pnpm install --frozen-lockfile
+      - name: Install runtime dependencies
+        run: npm ci --no-audit --no-fund
+        working-directory: runtime
+      - name: Build sidecar
+        run: SANDBOX_RUNTIME_DIR="$GITHUB_WORKSPACE/runtime" ./scripts/build-sidecar.sh
+      - name: Frontend tests & build
+        run: |
+          pnpm catalog:validate
+          pnpm check
+          pnpm test
+          pnpm test:catalog
+          pnpm build
+      - name: Rust tests
+        run: cargo test
+        working-directory: src-tauri
+      - name: Browser e2e
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm test:e2e
