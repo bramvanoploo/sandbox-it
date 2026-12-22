@@ -227,8 +227,10 @@ pub fn build_sidecar_args(
     if profile.sandbox.allow_browser_process == Some(true) {
         // Chrome's child processes each open their own nested sandbox, which
         // seatbelt forbids; --no-sandbox skips that (the outer seatbelt profile
-        // still sandboxes them).
+        // still sandboxes them). --test-type (what ChromeDriver passes) hides
+        // the resulting "unsupported command-line flag" infobar.
         args.push("--no-sandbox".to_string());
+        args.push("--test-type".to_string());
     }
     args
 }
@@ -420,7 +422,9 @@ pub fn render_contain_script(profile: &AppProfile) -> String {
         // seatbelt forbids; --no-sandbox skips that (the outer seatbelt profile
         // still sandboxes them). The sidecar's own --no-sandbox flag lands on
         // this wrapper and is ignored, so it must be rendered here too.
+        // --test-type hides the resulting unsupported-flag infobar.
         frontend.push("--no-sandbox".to_string());
+        frontend.push("--test-type".to_string());
     }
     let need_hint = needs_chromium_proxy_hint(
         profile.target.chromium_proxy_hint,
@@ -1860,7 +1864,7 @@ mod tests {
         );
         #[cfg(not(target_os = "macos"))]
         assert!(
-            script.contains("'--proxy-server=http://127.0.0.1:3128' &"),
+            script.contains("--proxy-server=http://127.0.0.1:3128 &"),
             "{script}"
         );
     }
@@ -1872,8 +1876,10 @@ mod tests {
         let script = render_contain_script(&profile);
         assert!(!script.contains("--proxy-server"), "{script}");
         // Browsers skip their nested sandbox only on macOS, where Seatbelt forbids it.
+        // --test-type (what ChromeDriver passes) suppresses the resulting
+        // "unsupported command-line flag: --no-sandbox" infobar.
         #[cfg(target_os = "macos")]
-        assert!(script.contains("--no-sandbox"), "{script}");
+        assert!(script.contains("--no-sandbox --test-type"), "{script}");
         #[cfg(not(target_os = "macos"))]
         assert!(!script.contains("--no-sandbox"), "{script}");
     }
@@ -2089,7 +2095,7 @@ mod tests {
         browser.category = AppCategory::WebBrowser;
         browser.sandbox.allow_browser_process = Some(true);
         let args = build_sidecar_args(cfg, &browser, None, None);
-        assert!(args.ends_with(&["--no-sandbox".to_string()]));
+        assert!(args.ends_with(&["--no-sandbox".to_string(), "--test-type".to_string()]));
 
         let mut plain = dummy_profile(false, None);
         plain.app_type = AppType::Gui;
