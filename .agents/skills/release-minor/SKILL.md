@@ -1,6 +1,6 @@
 ---
 name: release-minor
-description: Use when the user asks to cut a minor release or tag a minor version. Ensures changes are committed and pushed on a feature or bugfix/patch branch, bumps the minor version, then enforces the order branch → docs → merge into development → MR to main → green pipelines → explicit confirmation → tag and release.
+description: Use when the user asks to cut a minor release or tag a minor version. Ensures changes are committed and pushed on a feature or bugfix/patch branch, bumps the minor version, then enforces the order branch → docs → merge into development → MR to main → green pipelines → explicit confirmation → tag and release with complete notes. Every release must have full release notes; the body is verified after the pipeline publishes.
 ---
 
 # Minor release flow
@@ -35,7 +35,7 @@ Ask the user explicitly (using your question tool if available): release vX.Y.Z 
 
 ## 6. Tag and release
 
-Tag the `main` tip, not development: `git tag vX.Y.Z && git push origin vX.Y.Z`. Create the release with notes right after (`gh release create vX.Y.Z --title vX.Y.Z --notes ...`) so the tag-triggered `release.yml` pipeline finds it and attaches assets: deb/rpm/AppImage (x86_64), deb/rpm (arm64), universal app/dmg (macOS). Watch it finish with `gh run watch`. AUR is manual (`docs/aur.md`) — remind the user, do not do it.
+Tag the `main` tip, not development: `git tag vX.Y.Z && git push origin vX.Y.Z`. Create the release with full notes right after (`gh release create vX.Y.Z --title vX.Y.Z --notes-file <notes>`) so the tag-triggered `release.yml` pipeline finds it and attaches assets: deb/rpm/AppImage (x86_64), deb/rpm (arm64), universal app/dmg (macOS). Every release must carry complete release notes — summarize what changed (`git log <prev-tag>..<tag>`), never ship an empty body. `tauri-action` overwrites the body on publish, so after `gh run watch` finishes, verify the notes survived: `gh release view vX.Y.Z --json body --jq .body` — if empty, restore with `gh release edit vX.Y.Z --notes-file <notes>`. AUR is manual (`docs/aur.md`) — remind the user, do not do it.
 
 ## Common mistakes
 
@@ -43,3 +43,4 @@ Tag the `main` tip, not development: `git tag vX.Y.Z && git push origin vX.Y.Z`.
 - Tagging `development` before the MR merge — the tag must land on `main` so the release matches released code.
 - Releasing without the step-5 confirmation question.
 - Bumping without confirming the version number with the user.
+- Shipping a release with an empty body: `tauri-action` overwrites the notes on publish — verify the body after the pipeline finishes and restore it if empty.
