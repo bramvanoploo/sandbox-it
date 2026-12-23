@@ -1,6 +1,7 @@
 <script lang="ts">
   import { openUrl } from '@tauri-apps/plugin-opener';
   import Button from '$lib/components/ui/button/Button.svelte';
+  import { renderNotes } from '$lib/markdown';
   import { updatesStore } from '$lib/updates.svelte';
 
   const post = $derived(updatesStore.postUpdate);
@@ -16,9 +17,9 @@
     <div class="w-full max-w-md rounded-lg border border-border bg-background p-5 space-y-3">
       <h2 class="text-sm font-semibold">Sandbox-It updated to {post.version}</h2>
       {#if post.notes}
-        <p class="text-xs text-muted-foreground whitespace-pre-wrap max-h-64 overflow-auto">
-          {post.notes}
-        </p>
+        <div class="release-notes text-xs text-muted-foreground max-h-64 overflow-auto">
+          {@html renderNotes(post.notes)}
+        </div>
       {/if}
       <div class="flex items-center justify-between gap-2 pt-1">
         <button
@@ -33,3 +34,24 @@
     </div>
   </div>
 {/if}
+
+<style>
+  /* {@html} content gets no scoped styles, so target it via :global under .release-notes. */
+  .release-notes :global(h2),
+  .release-notes :global(h3) {
+    font-weight: 600;
+    color: var(--foreground);
+    margin: 0.75rem 0 0.25rem;
+  }
+  .release-notes :global(h2) { font-size: 0.875rem; }
+  .release-notes :global(h3) { font-size: 0.8125rem; }
+  .release-notes :global(p) { margin: 0.375rem 0; }
+  .release-notes :global(ul) { list-style: disc; padding-left: 1.25rem; margin: 0.25rem 0; }
+  .release-notes :global(li) { margin: 0.125rem 0; }
+  .release-notes :global(code) {
+    background: var(--muted);
+    padding: 0.05rem 0.3rem;
+    border-radius: 0.25rem;
+  }
+  .release-notes :global(a) { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
+</style>
