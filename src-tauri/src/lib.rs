@@ -147,8 +147,10 @@ pub fn run() {
     builder
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(sessions::SessionManager::default())
         .setup(|app| {
+            updates::spawn_update_poller(app.handle().clone());
             bridge::start_daemon_socket_server(app.handle().clone());
             let tray_result = tray::init_tray(app.handle());
             if let Err(err) = &tray_result {
@@ -211,6 +213,9 @@ pub fn run() {
             sessions::stop_launch_conflicts,
             settings::get_app_settings,
             settings::set_app_settings,
+            updates::get_update_state,
+            updates::start_update,
+            updates::dismiss_update,
             icons::get_app_icon,
             take_pending_navigation,
         ])

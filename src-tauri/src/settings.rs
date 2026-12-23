@@ -200,6 +200,17 @@ fn sanitize_and_save(settings: &mut AppSettings, path: &Path) -> Result<(), Stri
     save_settings_to(path, settings)
 }
 
+/// Sanitize + persist + refresh the cache, for non-command callers (updates).
+pub fn persist_settings(settings: &AppSettings) -> Result<(), String> {
+    let path = settings_path()?;
+    let mut owned = settings.clone();
+    sanitize(&mut owned);
+    save_settings_to(&path, &owned)?;
+    let cache = SETTINGS_CACHE.get_or_init(|| Mutex::new(None));
+    *cache.lock().unwrap_or_else(|e| e.into_inner()) = Some(owned);
+    Ok(())
+}
+
 #[tauri::command]
 pub fn set_app_settings(app: tauri::AppHandle, mut settings: AppSettings) -> Result<(), String> {
     // Side effect first; if persisting fails, revert it so stored settings stay truthful.
