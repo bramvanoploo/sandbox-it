@@ -240,6 +240,9 @@ async fn run_check(app: &tauri::AppHandle) {
         },
     );
     let mut state = state_from_check(&current, check_for_release(app).await);
+    if demo_active() {
+        return;
+    }
     state.dismissed =
         !state.self_update && dismissed_covers(state.latest.as_deref(), &s.dismissed_update_version);
     set_and_emit(app, state);
