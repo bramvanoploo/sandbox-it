@@ -90,4 +90,35 @@ describe('updatesStore', () => {
     expect(updatesStore.postUpdate).toBeNull();
     expect(calls).toContain('invoke:mark_notes_seen');
   });
+
+  it('demo applies the injected state', async () => {
+    invokeImpl = async (cmd) => {
+      if (cmd === 'demo_update') {
+        return { ...IDLE, status: 'available', current: '0.4.1', latest: '0.4.9' };
+      }
+      throw new Error(`unexpected command ${cmd}`);
+    };
+    await updatesStore.demo('available');
+    expect(updatesStore.state.status).toBe('available');
+    expect(updatesStore.state.latest).toBe('0.4.9');
+  });
+
+  it('stopDemo resumes the real check', async () => {
+    invokeImpl = async (cmd) => {
+      if (cmd === 'demo_update') return { ...IDLE, status: 'checking' };
+      throw new Error(`unexpected command ${cmd}`);
+    };
+    await updatesStore.stopDemo();
+    expect(calls).toContain('invoke:demo_update');
+    expect(updatesStore.state.status).toBe('checking');
+  });
+
+  it('showDemoNotes arms the overlay without persisting', async () => {
+    updatesStore.state = { ...IDLE, current: '0.4.1' };
+    updatesStore.showDemoNotes();
+    expect(updatesStore.postUpdate?.needsOverlay).toBe(true);
+    expect(updatesStore.postUpdate?.version).toBe('0.4.1');
+    expect(updatesStore.postUpdate?.notes.length).toBeGreaterThan(0);
+    expect(calls.length).toBe(0);
+  });
 });

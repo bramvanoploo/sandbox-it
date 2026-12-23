@@ -1,5 +1,6 @@
 import { listen } from '@tauri-apps/api/event';
 import {
+  demoUpdate,
   dismissUpdate,
   getPostUpdateState,
   getUpdateState,
@@ -78,6 +79,34 @@ class UpdatesStore {
     } catch (err) {
       console.warn('Failed to mark release notes seen', err);
     }
+  }
+
+  /** Dev-only: inject a mock state through the real emit path. */
+  async demo(kind: 'available' | 'error'): Promise<void> {
+    try {
+      this.state = await demoUpdate(kind);
+    } catch (err) {
+      this.state = { ...this.state, error: String(err) };
+    }
+  }
+
+  /** Dev-only: clear the mock and resume the real check. */
+  async stopDemo(): Promise<void> {
+    try {
+      this.state = await demoUpdate(null);
+    } catch (err) {
+      this.state = { ...this.state, error: String(err) };
+    }
+  }
+
+  /** Dev-only: arm the release-notes overlay with mock content. */
+  showDemoNotes(): void {
+    this.postUpdate = {
+      needsOverlay: true,
+      version: this.state.current || '0.4.1',
+      notes: 'Demo release notes:\n- Mock change one\n- Mock change two',
+      htmlUrl: 'https://github.com/bramvanoploo/sandbox-it/releases',
+    };
   }
 }
 

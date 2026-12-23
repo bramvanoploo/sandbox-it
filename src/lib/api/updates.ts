@@ -20,3 +20,7 @@ export function getPostUpdateState(): Promise<PostUpdateState> {
 export function markNotesSeen(): Promise<void> {
   return invoke('mark_notes_seen');
 }
+
+export function demoUpdate(kind: 'available' | 'error' | null): Promise<UpdateState> {
+  return invoke('demo_update', { kind });
+}
