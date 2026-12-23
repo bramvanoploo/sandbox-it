@@ -3,6 +3,7 @@
   import Badge from '$lib/components/ui/badge/Badge.svelte';
   import Button from '$lib/components/ui/button/Button.svelte';
   import Card from '$lib/components/ui/card/Card.svelte';
+  import DevSettingsCard from '$lib/components/DevSettingsCard.svelte';
   import Select from '$lib/components/ui/select/Select.svelte';
   import Switch from '$lib/components/ui/switch/Switch.svelte';
   import { MAX_SCALE, MIN_SCALE, type BackgroundAnimationMode } from '$lib/settings';
@@ -199,4 +200,6 @@
       />
     </div>
   </Card>
+
+  <DevSettingsCard />
 </div>
