@@ -1,4 +1,5 @@
 use serde::Serialize;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, OnceLock};
 
 use tauri::Emitter;
@@ -214,6 +215,9 @@ async fn check_for_release(app: &tauri::AppHandle) -> Result<Option<ReleaseInfo>
 }
 
 async fn run_check(app: &tauri::AppHandle) {
+    if demo_active() {
+        return;
+    }
     let current = app.package_info().version.to_string();
     let s = settings::load_settings();
     if !s.update_checks {
@@ -279,6 +283,74 @@ pub async fn dismiss_update(app: tauri::AppHandle) -> Result<(), String> {
 #[tauri::command]
 pub async fn start_update(app: tauri::AppHandle) -> Result<(), String> {
     run_update_flow(app).await
+}
+
+#[derive(Debug, Clone, Copy)]
+pub enum DemoKind {
+    Available,
+    Error,
+}
+
+const DEMO_VERSION: &str = "0.4.9";
+const DEMO_ERROR: &str = "Demo install failed (mock)";
+const RELEASES_URL: &str = "https://github.com/bramvanoploo/sandbox-it/releases";
+
+fn demo_state(kind: DemoKind, current: &str) -> UpdateState {
+    match kind {
+        DemoKind::Available => UpdateState {
+            status: UpdateStatus::Available,
+            current: current.to_string(),
+            latest: Some(DEMO_VERSION.to_string()),
+            self_update: false,
+            html_url: Some(RELEASES_URL.to_string()),
+            ..Default::default()
+        },
+        DemoKind::Error => UpdateState {
+            status: UpdateStatus::Error,
+            current: current.to_string(),
+            error: Some(DEMO_ERROR.to_string()),
+            ..Default::default()
+        },
+    }
+}
+
+static DEMO_ACTIVE: AtomicBool = AtomicBool::new(false);
+
+fn demo_active() -> bool {
+    DEMO_ACTIVE.load(Ordering::Relaxed)
+}
+
+fn set_demo(active: bool) {
+    DEMO_ACTIVE.store(active, Ordering::Relaxed);
+}
+
+/// Dev-only: inject a mock update state through the normal emit path, or clear
+/// it and resume the real check. Refused in release builds.
+#[tauri::command]
+pub async fn demo_update(app: tauri::AppHandle, kind: Option<String>) -> Result<UpdateState, String> {
+    if !cfg!(debug_assertions) {
+        return Err("demo unavailable in release builds".to_string());
+    }
+    match kind.as_deref() {
+        None => {
+            set_demo(false);
+            run_check(&app).await;
+            Ok(current_state())
+        }
+        Some("available") | Some("error") => {
+            set_demo(true);
+            let current = app.package_info().version.to_string();
+            let kind = if kind.as_deref() == Some("available") {
+                DemoKind::Available
+            } else {
+                DemoKind::Error
+            };
+            let state = demo_state(kind, &current);
+            set_and_emit(&app, state.clone());
+            Ok(state)
+        }
+        Some(_) => Err("unknown demo kind".to_string()),
+    }
 }
 
 #[derive(serde::Serialize)]
@@ -406,6 +478,25 @@ mod tests {
         assert!(needs_notes_overlay("0.4.1", "0.4.2"));
         // Already seen this version: hidden.
         assert!(!needs_notes_overlay("0.4.2", "0.4.2"));
+    }
+
+    #[test]
+    fn demo_state_cases() {
+        let available = demo_state(DemoKind::Available, "0.4.1");
+        assert_eq!(available.status, UpdateStatus::Available);
+        assert_eq!(available.latest.as_deref(), Some("0.4.9"));
+        assert!(!available.self_update);
+        assert_eq!(
+            available.html_url.as_deref(),
+            Some("https://github.com/bramvanoploo/sandbox-it/releases")
+        );
+        assert_eq!(available.current, "0.4.1");
+        assert!(!available.dismissed);
+
+        let errored = demo_state(DemoKind::Error, "0.4.1");
+        assert_eq!(errored.status, UpdateStatus::Error);
+        assert!(errored.error.is_some());
+        assert!(!errored.dismissed);
     }
 
     #[test]
