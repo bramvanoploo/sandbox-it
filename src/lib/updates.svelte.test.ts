@@ -22,7 +22,7 @@ vi.mock('@tauri-apps/api/event', () => ({
   },
 }));
 
-import { updatesStore, type UpdateState } from './updates.svelte';
+import { bannerVisible, updatesStore, type UpdateState } from './updates.svelte';
 
 const IDLE: UpdateState = {
   status: 'idle',
@@ -34,6 +34,26 @@ const IDLE: UpdateState = {
   dismissed: false,
 };
 const POST = { needsOverlay: false, version: '0.4.1', notes: '', htmlUrl: 'https://example.com' };
+
+describe('bannerVisible', () => {
+  it('hides the banner while idle', () => {
+    expect(bannerVisible(true, IDLE)).toBe(false);
+  });
+
+  it('shows the banner for available, downloading and error states', () => {
+    expect(bannerVisible(true, { ...IDLE, status: 'available' })).toBe(true);
+    expect(bannerVisible(true, { ...IDLE, status: 'downloading' })).toBe(true);
+    expect(bannerVisible(true, { ...IDLE, status: 'error' })).toBe(true);
+  });
+
+  it('hides a dismissed update even when available', () => {
+    expect(bannerVisible(true, { ...IDLE, status: 'available', dismissed: true })).toBe(false);
+  });
+
+  it('hides the banner when update checks are disabled', () => {
+    expect(bannerVisible(false, { ...IDLE, status: 'available' })).toBe(false);
+  });
+});
 
 describe('updatesStore', () => {
   beforeEach(() => {

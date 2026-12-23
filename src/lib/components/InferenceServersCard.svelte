@@ -5,7 +5,7 @@
   import Input from '$lib/components/ui/input/Input.svelte';
   import Select from '$lib/components/ui/select/Select.svelte';
   import { inferenceApi, type ProbeResult } from '$lib/api/inference';
-  import { KNOWN_INFERENCE_SERVERS } from '$lib/inference';
+  import { KNOWN_INFERENCE_SERVERS, probeAll } from '$lib/inference';
   import type { InferenceServerEntry } from '$lib/types/profile';
 
   interface Props {
@@ -31,9 +31,7 @@
     for (const e of snapshot) next[entryKey(e)] = { probing: true };
     statuses = next;
     void (async () => {
-      const results = await Promise.all(
-        snapshot.map((e) => inferenceApi.probe(e.host, e.port).catch(() => ({ reachable: false }))),
-      );
+      const results = await probeAll(snapshot, inferenceApi.probe);
       if (seq !== probeSeq) return;
       snapshot.forEach((e, i) => {
         statuses[entryKey(e)] = { probing: false, result: results[i] };

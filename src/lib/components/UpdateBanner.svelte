@@ -2,16 +2,12 @@
   import { openUrl } from '@tauri-apps/plugin-opener';
   import Button from '$lib/components/ui/button/Button.svelte';
   import { settingsStore } from '$lib/settings.svelte';
-  import { updatesStore } from '$lib/updates.svelte';
+  import { bannerVisible, updatesStore } from '$lib/updates.svelte';
 
   let busy = $state(false);
 
   const upd = $derived(updatesStore.state);
-  const visible = $derived(
-    settingsStore.appSettings.update_checks &&
-      !upd.dismissed &&
-      (upd.status === 'available' || upd.status === 'downloading' || upd.status === 'error'),
-  );
+  const visible = $derived(bannerVisible(settingsStore.appSettings.update_checks, upd));
 
   async function start() {
     busy = true;

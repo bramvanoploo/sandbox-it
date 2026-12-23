@@ -3,6 +3,11 @@
   import Button from '$lib/components/ui/button/Button.svelte';
   import Input from '$lib/components/ui/input/Input.svelte';
   import { serializeParameters } from '$lib/api/profiles';
+  import {
+    addParameterRow,
+    removeParameterRow,
+    updateParameterRow,
+  } from '$lib/components/parameters-editor';
   import type { CommandParameter } from '$lib/types/profile';
 
   interface Props {
@@ -15,19 +20,19 @@
   const serializedPreview = $derived(serializeParameters(parameters));
 
   function updateRow(index: number, patch: Partial<CommandParameter>) {
-    const next = parameters.map((row, idx) => (idx === index ? { ...row, ...patch } : row));
+    const next = updateParameterRow(parameters, index, patch);
     parameters = next;
     onchange?.(next);
   }
 
   function addRow() {
-    const next = [...parameters, { flag: '', value: null }];
+    const next = addParameterRow(parameters);
     parameters = next;
     onchange?.(next);
   }
 
   function removeRow(index: number) {
-    const next = parameters.filter((_, idx) => idx !== index);
+    const next = removeParameterRow(parameters, index);
     parameters = next;
     onchange?.(next);
   }

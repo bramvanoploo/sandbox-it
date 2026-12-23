@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addInferenceRules, inferenceRules, rebuildInferenceDomains } from './inference';
+import { addInferenceRules, inferenceRules, probeAll, rebuildInferenceDomains } from './inference';
 import type { InferenceServerEntry } from './types/profile';
 
 const ollamaLocal: InferenceServerEntry = { serverId: 'ollama', host: 'localhost', port: 11434 };
@@ -45,6 +45,26 @@ describe('addInferenceRules', () => {
       'api.openai.com:443',
       '127.0.0.1:11434',
       '[::1]:11434',
+    ]);
+  });
+});
+
+describe('probeAll', () => {
+  it('preserves entry order and rejects become unreachable while others keep their results', async () => {
+    const entries: InferenceServerEntry[] = [
+      { serverId: 'ollama', host: 'localhost', port: 11434 },
+      { serverId: 'vllm', host: '192.168.1.50', port: 8000 },
+      { serverId: 'custom', host: 'host.local', port: 9000 },
+    ];
+    const results = await probeAll(entries, async (host, port) => {
+      if (port === 8000) throw new Error('probe failed');
+      if (port === 11434) return { reachable: true, detail: 'ollama' };
+      return { reachable: false, detail: 'refused' };
+    });
+    expect(results).toEqual([
+      { reachable: true, detail: 'ollama' },
+      { reachable: false },
+      { reachable: false, detail: 'refused' },
     ]);
   });
 });

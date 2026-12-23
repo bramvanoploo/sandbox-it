@@ -27,6 +27,15 @@ export interface PostUpdateState {
   htmlUrl: string;
 }
 
+/** Whether the update banner should render for the given settings flag and state. */
+export function bannerVisible(updateChecks: boolean, state: UpdateState): boolean {
+  return (
+    updateChecks &&
+    !state.dismissed &&
+    (state.status === 'available' || state.status === 'downloading' || state.status === 'error')
+  );
+}
+
 const IDLE_STATE: UpdateState = {
   status: 'idle',
   current: '',
