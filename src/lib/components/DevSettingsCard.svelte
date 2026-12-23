@@ -4,10 +4,7 @@
   import Switch from '$lib/components/ui/switch/Switch.svelte';
   import { updatesStore } from '$lib/updates.svelte';
 
-  let demo = $state<'available' | 'error' | null>(null);
-
   function setDemo(kind: 'available' | 'error', checked: boolean) {
-    demo = checked ? kind : null;
     if (checked) {
       void updatesStore.demo(kind);
     } else {
@@ -31,7 +28,7 @@
         <p class="text-xs text-muted-foreground">Emit a mock available update state.</p>
       </div>
       <Switch
-        checked={demo === 'available'}
+        checked={updatesStore.demoKind === 'available'}
         aria-label="Simulate update available"
         onchange={(checked) => setDemo('available', checked)}
       />
@@ -43,7 +40,7 @@
         <p class="text-xs text-muted-foreground">Emit a mock update error state.</p>
       </div>
       <Switch
-        checked={demo === 'error'}
+        checked={updatesStore.demoKind === 'error'}
         aria-label="Simulate update error"
         onchange={(checked) => setDemo('error', checked)}
       />

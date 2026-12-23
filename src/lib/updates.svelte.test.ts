@@ -1,16 +1,18 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const calls: string[] = [];
-let invokeImpl: (cmd: string) => Promise<unknown> = async () => undefined;
+const invokeArgs: { cmd: string; args?: unknown }[] = [];
+let invokeImpl: (cmd: string, args?: unknown) => Promise<unknown> = async () => undefined;
 let listenImpl: (
   event: string,
   cb: (ev: { payload: unknown }) => void,
 ) => Promise<() => void> = async () => () => {};
 
 vi.mock('@tauri-apps/api/core', () => ({
-  invoke: (cmd: string) => {
+  invoke: (cmd: string, args?: unknown) => {
     calls.push(`invoke:${cmd}`);
-    return invokeImpl(cmd);
+    invokeArgs.push({ cmd, args });
+    return invokeImpl(cmd, args);
   },
 }));
 vi.mock('@tauri-apps/api/event', () => ({
@@ -36,8 +38,10 @@ const POST = { needsOverlay: false, version: '0.4.1', notes: '', htmlUrl: 'https
 describe('updatesStore', () => {
   beforeEach(() => {
     calls.length = 0;
+    invokeArgs.length = 0;
     updatesStore.state = { ...IDLE };
     updatesStore.postUpdate = null;
+    updatesStore.demoKind = null;
     invokeImpl = async (cmd) => {
       if (cmd === 'get_update_state') {
         return { ...IDLE, status: 'available', current: '0.4.1', latest: '0.4.2' };
@@ -101,6 +105,26 @@ describe('updatesStore', () => {
     await updatesStore.demo('available');
     expect(updatesStore.state.status).toBe('available');
     expect(updatesStore.state.latest).toBe('0.4.9');
+    expect(updatesStore.demoKind).toBe('available');
+  });
+
+  it('serializes demo transitions in call order', async () => {
+    invokeImpl = async (cmd, args) => {
+      if (cmd === 'demo_update') {
+        const kind = (args as { kind: 'available' | 'error' | null }).kind;
+        if (kind === 'error') return { ...IDLE, status: 'error', error: 'demo' };
+        return { ...IDLE, status: 'available' };
+      }
+      throw new Error(`unexpected command ${cmd}`);
+    };
+    const first = updatesStore.demo('available');
+    const second = updatesStore.demo('error');
+    await Promise.all([first, second]);
+    expect(updatesStore.state.status).toBe('error');
+    const kinds = invokeArgs
+      .filter((call) => call.cmd === 'demo_update')
+      .map((call) => (call.args as { kind: string | null }).kind);
+    expect(kinds).toEqual(['available', 'error']);
   });
 
   it('stopDemo resumes the real check', async () => {
@@ -120,5 +144,16 @@ describe('updatesStore', () => {
     expect(updatesStore.postUpdate?.version).toBe('0.4.1');
     expect(updatesStore.postUpdate?.notes.length).toBeGreaterThan(0);
     expect(calls.length).toBe(0);
+  });
+
+  it('demo release notes overlay never persists', async () => {
+    updatesStore.showDemoNotes();
+    await updatesStore.markNotesSeen();
+    expect(updatesStore.postUpdate).toBeNull();
+    expect(calls.length).toBe(0);
+
+    updatesStore.postUpdate = { needsOverlay: true, version: '9.9.9', notes: 'x', htmlUrl: 'y' };
+    await updatesStore.markNotesSeen();
+    expect(calls).toContain('invoke:mark_notes_seen');
   });
 });
