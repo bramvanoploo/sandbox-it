@@ -39,4 +39,13 @@ test('settings toggles persist through set_app_settings', async ({ tauriPage, pa
   expect(
     calls.some((c) => c.cmd === 'set_app_settings' && c.args?.settings?.theme_mode === 'dark'),
   ).toBe(true);
+  // Range inputs don't accept fill(); set the value and dispatch change (the persisting event).
+  await tauriPage.getByLabel('Interface scale').evaluate((el) => {
+    (el as HTMLInputElement).value = '1.2';
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  calls = await getCapturedInvokes(page);
+  expect(
+    calls.some((c) => c.cmd === 'set_app_settings' && c.args?.settings?.scale === 1.2),
+  ).toBe(true);
 });
