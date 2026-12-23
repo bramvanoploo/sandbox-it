@@ -273,6 +273,13 @@ pub async fn dismiss_update(app: tauri::AppHandle) -> Result<(), String> {
     if state.self_update {
         return Err("dismissal only applies to installs that cannot self-update".to_string());
     }
+    if demo_active() {
+        // Demo dismissal stays in memory: never persist the mock version.
+        let mut state = current_state();
+        state.dismissed = true;
+        set_and_emit(&app, state);
+        return Ok(());
+    }
     let latest = state.latest.ok_or("no update available")?;
     let mut s = settings::load_settings();
     s.dismissed_update_version = latest;
@@ -294,16 +301,26 @@ pub enum DemoKind {
     Error,
 }
 
-const DEMO_VERSION: &str = "0.4.9";
 const DEMO_ERROR: &str = "Demo install failed (mock)";
 const RELEASES_URL: &str = "https://github.com/bramvanoploo/sandbox-it/releases";
+
+/// Mock "latest" one minor above current, so the demo never shows a downgrade.
+fn demo_latest(current: &str) -> String {
+    let parts: Vec<&str> = current.split('.').collect();
+    if parts.len() >= 2 {
+        if let (Ok(major), Ok(minor)) = (parts[0].parse::<u32>(), parts[1].parse::<u32>()) {
+            return format!("{major}.{}.0", minor + 1);
+        }
+    }
+    current.to_string()
+}
 
 fn demo_state(kind: DemoKind, current: &str) -> UpdateState {
     match kind {
         DemoKind::Available => UpdateState {
             status: UpdateStatus::Available,
             current: current.to_string(),
-            latest: Some(DEMO_VERSION.to_string()),
+            latest: Some(demo_latest(current)),
             self_update: false,
             html_url: Some(RELEASES_URL.to_string()),
             ..Default::default()
@@ -487,7 +504,7 @@ mod tests {
     fn demo_state_cases() {
         let available = demo_state(DemoKind::Available, "0.4.1");
         assert_eq!(available.status, UpdateStatus::Available);
-        assert_eq!(available.latest.as_deref(), Some("0.4.9"));
+        assert_eq!(available.latest.as_deref(), Some("0.5.0"));
         assert!(!available.self_update);
         assert_eq!(
             available.html_url.as_deref(),
@@ -500,6 +517,21 @@ mod tests {
         assert_eq!(errored.status, UpdateStatus::Error);
         assert!(errored.error.is_some());
         assert!(!errored.dismissed);
+    }
+
+    #[test]
+    fn demo_latest_bumps_minor_and_falls_back() {
+        assert_eq!(demo_latest("0.4.1"), "0.5.0");
+        assert_eq!(demo_latest("1.9.3"), "1.10.0");
+        assert_eq!(demo_latest("garbage"), "garbage");
+    }
+
+    #[test]
+    fn demo_flag_set_clear() {
+        set_demo(true);
+        assert!(demo_active());
+        set_demo(false);
+        assert!(!demo_active());
     }
 
     #[test]
