@@ -11,6 +11,9 @@ use tauri::utils::config::Color;
 // webview agree before the page paints.
 const LIGHT_WINDOW_BACKGROUND: Color = Color(244, 244, 245, 255);
 const DARK_WINDOW_BACKGROUND: Color = Color(11, 14, 18, 255);
+const SUDO_SYSTEMS_LIGHT_WINDOW_BACKGROUND: Color = Color(242, 242, 243, 255);
+const SUDO_SYSTEMS_DARK_WINDOW_BACKGROUND: Color = Color(24, 25, 27, 255);
+const SUDO_SYSTEMS_ORANGE: [u8; 3] = [238, 127, 0];
 
 #[derive(Debug, Clone, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
@@ -418,6 +421,11 @@ pub fn detect_system_theme() -> SystemTheme {
 /// Background color for the native window while the webview loads, mirroring
 /// the frontend's `--background` resolution so startup never flashes white.
 pub fn initial_window_background(theme_mode: &str, theme: &SystemTheme) -> Color {
+    match theme_mode {
+        "sudo-systems-dark" => return SUDO_SYSTEMS_DARK_WINDOW_BACKGROUND,
+        "sudo-systems-light" => return SUDO_SYSTEMS_LIGHT_WINDOW_BACKGROUND,
+        _ => {}
+    }
     let palette_background = if theme_mode == "system-full" {
         theme
             .palette
@@ -445,6 +453,129 @@ pub fn initial_window_background(theme_mode: &str, theme: &SystemTheme) -> Color
     } else {
         LIGHT_WINDOW_BACKGROUND
     }
+}
+
+/// Center-box accent color for themed app/tray logos, if the theme overrides it.
+pub fn theme_logo_accent(theme_mode: &str) -> Option<[u8; 3]> {
+    match theme_mode {
+        "sudo-systems-dark" | "sudo-systems-light" => Some(SUDO_SYSTEMS_ORANGE),
+        _ => None,
+    }
+}
+
+fn hex_radius(dx: f32, dy: f32) -> f32 {
+    (dx.abs() * 1.1547005).max(dx.abs() * 0.57735027 + dy.abs())
+}
+
+fn rounded_rect_sdf(px: f32, py: f32, half: f32, radius: f32) -> f32 {
+    let qx = (px - 63.5).abs() - (half - radius);
+    let qy = (py - 63.5).abs() - (half - radius);
+    let ox = qx.max(0.0);
+    let oy = qy.max(0.0);
+    (ox * ox + oy * oy).sqrt() + qx.max(qy).min(0.0) - radius
+}
+
+fn shade_rgb(rgb: [u8; 3], factor: f32) -> [u8; 3] {
+    [
+        (rgb[0] as f32 * factor).round().clamp(0.0, 255.0) as u8,
+        (rgb[1] as f32 * factor).round().clamp(0.0, 255.0) as u8,
+        (rgb[2] as f32 * factor).round().clamp(0.0, 255.0) as u8,
+    ]
+}
+
+fn lerp_rgb(a: [u8; 3], b: [u8; 3], t: f32) -> [u8; 3] {
+    let t = t.clamp(0.0, 1.0);
+    [
+        (a[0] as f32 + (b[0] as f32 - a[0] as f32) * t).round() as u8,
+        (a[1] as f32 + (b[1] as f32 - a[1] as f32) * t).round() as u8,
+        (a[2] as f32 + (b[2] as f32 - a[2] as f32) * t).round() as u8,
+    ]
+}
+
+/// Renders a 128×128 RGBA app icon for built-in named themes so the native
+/// window/dock icon matches the in-app Isometric Vault logo. Returns `None`
+/// for non-themed modes so callers restore the bundled default icon.
+pub fn render_themed_app_icon_rgba(theme_mode: &str) -> Option<(Vec<u8>, u32, u32)> {
+    let (tile_top, tile_bottom, border, frame, primary) = match theme_mode {
+        "sudo-systems-dark" => (
+            [34u8, 35, 38],
+            [20u8, 21, 23],
+            Some([74u8, 75, 77]),
+            [241u8, 242, 243],
+            SUDO_SYSTEMS_ORANGE,
+        ),
+        "sudo-systems-light" => (
+            [255u8, 255, 255],
+            [230u8, 231, 232],
+            Some([177u8, 178, 180]),
+            [38u8, 39, 41],
+            SUDO_SYSTEMS_ORANGE,
+        ),
+        _ => return None,
+    };
+
+    const SIZE: usize = 128;
+    const SUBSAMPLES: [(f32, f32); 4] = [(-0.25, -0.25), (0.25, -0.25), (-0.25, 0.25), (0.25, 0.25)];
+    let mut buf = vec![0u8; SIZE * SIZE * 4];
+
+    for y in 0..SIZE {
+        for x in 0..SIZE {
+            let mut r_sum = 0f32;
+            let mut g_sum = 0f32;
+            let mut b_sum = 0f32;
+            let mut a_sum = 0f32;
+
+            for (ox, oy) in SUBSAMPLES {
+                let px = x as f32 + ox;
+                let py = y as f32 + oy;
+                let sdf = rounded_rect_sdf(px, py, 58.0, 26.0);
+                if sdf > 0.0 {
+                    continue;
+                }
+
+                let t = ((py - 5.5) / 116.0).clamp(0.0, 1.0);
+                let mut color = lerp_rgb(tile_top, tile_bottom, t);
+                if let Some(border_rgb) = border {
+                    if sdf > -2.5 {
+                        color = border_rgb;
+                    }
+                }
+
+                let dx = px - 63.5;
+                let dy = py - 63.5;
+                let hr = hex_radius(dx, dy);
+
+                // Outer hexagon ring (mirrors 64×64 viewBox scaled inside the squircle).
+                if (36.5..=44.5).contains(&hr) {
+                    color = frame;
+                } else if hr <= 21.5 {
+                    // 3-face isometric cube: top 0.9, left 0.6, right 1.0.
+                    color = if dy < 0.0 && dx.abs() * 0.57735027 < -dy {
+                        shade_rgb(primary, 0.9)
+                    } else if dx < 0.0 {
+                        shade_rgb(primary, 0.6)
+                    } else {
+                        primary
+                    };
+                }
+
+                r_sum += color[0] as f32;
+                g_sum += color[1] as f32;
+                b_sum += color[2] as f32;
+                a_sum += 1.0;
+            }
+
+            if a_sum > 0.0 {
+                let idx = (y * SIZE + x) * 4;
+                buf[idx] = (r_sum / a_sum).round() as u8;
+                buf[idx + 1] = (g_sum / a_sum).round() as u8;
+                buf[idx + 2] = (b_sum / a_sum).round() as u8;
+                buf[idx + 3] = ((a_sum / 4.0) * 255.0).round() as u8;
+            }
+        }
+    }
+
+    Some((buf, SIZE as u32, SIZE as u32))
 }
 
 #[tauri::command]
@@ -575,6 +706,14 @@ BackgroundAlternate=49,54,59
             initial_window_background("dark", &plain),
             Color(11, 14, 18, 255)
         );
+        assert_eq!(
+            initial_window_background("sudo-systems-dark", &plain),
+            Color(24, 25, 27, 255)
+        );
+        assert_eq!(
+            initial_window_background("sudo-systems-light", &plain),
+            Color(242, 242, 243, 255)
+        );
 
         let dark_scheme = SystemTheme {
             color_scheme: "dark".to_string(),
@@ -643,5 +782,30 @@ color8 = "#71717a"
             Some("#15161e"),
             "dark ANSI color0 must not be used as muted surface on a light theme"
         );
+    }
+
+    #[test]
+    fn test_theme_logo_accent_for_sudo_systems() {
+        assert_eq!(theme_logo_accent("sudo-systems-dark"), Some([238, 127, 0]));
+        assert_eq!(theme_logo_accent("sudo-systems-light"), Some([238, 127, 0]));
+        assert_eq!(theme_logo_accent("dark"), None);
+        assert_eq!(theme_logo_accent("light"), None);
+        assert_eq!(theme_logo_accent("system-full"), None);
+    }
+
+    #[test]
+    fn test_render_themed_app_icon_rgba_for_sudo_systems() {
+        assert!(render_themed_app_icon_rgba("dark").is_none());
+        assert!(render_themed_app_icon_rgba("system-full").is_none());
+
+        for mode in ["sudo-systems-dark", "sudo-systems-light"] {
+            let (rgba, w, h) =
+                render_themed_app_icon_rgba(mode).expect("themed icon should render");
+            assert_eq!((w, h), (128, 128));
+            assert_eq!(rgba.len(), 128 * 128 * 4);
+            // Right face of the center isometric box should be pure Sudo Systems orange (#ee7f00).
+            let idx = (68 * 128 + 70) * 4;
+            assert_eq!(&rgba[idx..idx + 4], &[238, 127, 0, 255]);
+        }
     }
 }
