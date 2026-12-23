@@ -15,6 +15,9 @@ pub struct AppSettings {
     pub scale: f64,
     pub theme_mode: String,
     pub background_animation: String,
+    pub update_checks: bool,
+    pub dismissed_update_version: String,
+    pub notes_seen_version: String,
 }
 
 impl Default for AppSettings {
@@ -27,6 +30,9 @@ impl Default for AppSettings {
             scale: 1.0,
             theme_mode: "system-full".to_string(),
             background_animation: "static".to_string(),
+            update_checks: true,
+            dismissed_update_version: String::new(),
+            notes_seen_version: String::new(),
         }
     }
 }
@@ -265,6 +271,9 @@ mod tests {
             scale: 1.25,
             theme_mode: "dark".to_string(),
             background_animation: "static".to_string(),
+            update_checks: true,
+            dismissed_update_version: "0.4.0".to_string(),
+            notes_seen_version: "0.4.1".to_string(),
         };
         save_settings_to(&path, &settings).unwrap();
         assert_eq!(load_settings_from(&path), settings);
@@ -341,6 +350,9 @@ mod tests {
             scale: 9.0,
             theme_mode: "neon".to_string(),
             background_animation: "invalid".to_string(),
+            update_checks: true,
+            dismissed_update_version: String::new(),
+            notes_seen_version: String::new(),
         };
         sanitize_and_save(&mut settings, &path).unwrap();
         let loaded = load_settings_from(&path);

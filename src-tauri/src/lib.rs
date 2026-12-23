@@ -15,6 +15,7 @@ pub mod settings;
 pub mod sidecar;
 pub mod theme;
 pub mod tray;
+pub mod updates;
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, OnceLock};
