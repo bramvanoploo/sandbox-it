@@ -31,17 +31,21 @@ pub(crate) fn needs_notes_overlay(seen: &str, current: &str) -> bool {
     !seen.is_empty() && seen != current
 }
 
-/// Hidden when the toggle is off, nothing newer exists, or the dismissed
-/// version covers `latest` (equals it or is newer).
-pub(crate) fn notification_visible(
-    update_checks: bool,
-    current: &str,
-    latest: Option<&str>,
-    dismissed: &str,
-) -> bool {
-    update_checks
-        && latest.is_some_and(|l| is_newer(l, current))
-        && latest.is_some_and(|l| dismissed != l && !is_newer(dismissed, l))
+/// Pins the seen marker to `current` when empty (fresh install or upgrade from
+/// before this feature), so no overlay shows that launch. Returns true when it
+/// changed and the caller must persist.
+pub(crate) fn ensure_notes_seen(s: &mut settings::AppSettings, current: &str) -> bool {
+    if s.notes_seen_version.is_empty() {
+        s.notes_seen_version = current.to_string();
+        return true;
+    }
+    false
+}
+
+/// Hidden when the dismissed setting covers `latest` (equals it or is newer).
+/// An empty dismissed setting covers nothing.
+pub(crate) fn dismissed_covers(latest: Option<&str>, dismissed: &str) -> bool {
+    latest.is_some_and(|l| dismissed == l || is_newer(dismissed, l))
 }
 
 /// What a check found: the newer version, where to view it, its notes, and
@@ -54,16 +58,24 @@ pub(crate) struct ReleaseInfo {
     pub self_update: bool,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum UpdateStatus {
+    Idle,
+    Checking,
+    Available,
+    Downloading,
+    Error,
+}
+
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct UpdateState {
-    /// idle | checking | available | downloading | error
-    pub status: String,
+    pub status: UpdateStatus,
     pub current: String,
     pub latest: Option<String>,
     pub self_update: bool,
     pub html_url: Option<String>,
-    pub notes: Option<String>,
     pub error: Option<String>,
     pub dismissed: bool,
 }
@@ -71,12 +83,11 @@ pub struct UpdateState {
 impl Default for UpdateState {
     fn default() -> Self {
         Self {
-            status: "idle".to_string(),
+            status: UpdateStatus::Idle,
             current: String::new(),
             latest: None,
             self_update: false,
             html_url: None,
-            notes: None,
             error: None,
             dismissed: false,
         }
@@ -95,22 +106,21 @@ pub(crate) fn state_from_check(
 ) -> UpdateState {
     match result {
         Ok(Some(info)) if is_newer(&info.version, current) => UpdateState {
-            status: "available".to_string(),
+            status: UpdateStatus::Available,
             current: current.to_string(),
             latest: Some(info.version),
             self_update: info.self_update,
             html_url: Some(info.html_url),
-            notes: (!info.body.is_empty()).then_some(info.body),
             error: None,
             dismissed: false,
         },
         Ok(_) => UpdateState {
-            status: "idle".to_string(),
+            status: UpdateStatus::Idle,
             current: current.to_string(),
             ..Default::default()
         },
         Err(err) => UpdateState {
-            status: "error".to_string(),
+            status: UpdateStatus::Error,
             current: current.to_string(),
             error: Some(err),
             ..Default::default()
@@ -133,21 +143,9 @@ pub(crate) fn self_update_supported() -> bool {
     false
 }
 
-struct GhRelease {
-    tag_name: String,
-    html_url: String,
-    body: String,
-}
-
-async fn gh_release(latest: bool, tag: Option<&str>) -> Result<GhRelease, String> {
-    let url = if latest {
-        format!("{GH_API_ROOT}/releases/latest")
-    } else {
-        let tag = tag.ok_or("missing release tag")?;
-        format!("{GH_API_ROOT}/releases/tags/{tag}")
-    };
+async fn gh_release_json(url: &str) -> Result<serde_json::Value, String> {
     let resp = reqwest::Client::new()
-        .get(&url)
+        .get(url)
         .header("User-Agent", "sandbox-it")
         .send()
         .await
@@ -155,18 +153,32 @@ async fn gh_release(latest: bool, tag: Option<&str>) -> Result<GhRelease, String
     if !resp.status().is_success() {
         return Err(format!("GitHub API returned {}", resp.status()));
     }
-    let json: serde_json::Value = resp.json().await.map_err(|e| e.to_string())?;
+    resp.json().await.map_err(|e| e.to_string())
+}
+
+fn gh_release_info(json: &serde_json::Value) -> ReleaseInfo {
     let pick = |key: &str| {
         json.get(key)
             .and_then(|v| v.as_str())
             .unwrap_or_default()
             .to_string()
     };
-    Ok(GhRelease {
-        tag_name: pick("tag_name"),
+    ReleaseInfo {
+        version: strip_tag_prefix(&pick("tag_name")).to_string(),
         html_url: pick("html_url"),
         body: pick("body"),
-    })
+        self_update: false,
+    }
+}
+
+async fn gh_latest_release() -> Result<ReleaseInfo, String> {
+    let json = gh_release_json(&format!("{GH_API_ROOT}/releases/latest")).await?;
+    Ok(gh_release_info(&json))
+}
+
+async fn gh_release_by_tag(tag: &str) -> Result<ReleaseInfo, String> {
+    let json = gh_release_json(&format!("{GH_API_ROOT}/releases/tags/{tag}")).await?;
+    Ok(gh_release_info(&json))
 }
 
 fn set_and_emit(app: &tauri::AppHandle, state: UpdateState) {
@@ -190,7 +202,7 @@ async fn check_for_release(app: &tauri::AppHandle) -> Result<Option<ReleaseInfo>
                         "https://github.com/bramvanoploo/sandbox-it/releases/tag/v{}",
                         update.version
                     ),
-                    body: update.body.clone().unwrap_or_default(),
+                    body: String::new(),
                     self_update: true,
                 }));
             }
@@ -198,13 +210,7 @@ async fn check_for_release(app: &tauri::AppHandle) -> Result<Option<ReleaseInfo>
             Ok(None) | Err(_) => {}
         }
     }
-    let release = gh_release(true, None).await?;
-    Ok(Some(ReleaseInfo {
-        version: strip_tag_prefix(&release.tag_name).to_string(),
-        html_url: release.html_url,
-        body: release.body,
-        self_update: false,
-    }))
+    Ok(Some(gh_latest_release().await?))
 }
 
 async fn run_check(app: &tauri::AppHandle) {
@@ -214,20 +220,24 @@ async fn run_check(app: &tauri::AppHandle) {
         set_and_emit(
             app,
             UpdateState {
-                status: "idle".to_string(),
+                status: UpdateStatus::Idle,
                 current,
                 ..Default::default()
             },
         );
         return;
     }
+    set_and_emit(
+        app,
+        UpdateState {
+            status: UpdateStatus::Checking,
+            current: current.clone(),
+            ..Default::default()
+        },
+    );
     let mut state = state_from_check(&current, check_for_release(app).await);
-    let dismissed = s.dismissed_update_version.clone();
-    state.dismissed = !state.self_update
-        && state
-            .latest
-            .as_deref()
-            .is_some_and(|l| dismissed == l || is_newer(&dismissed, l));
+    state.dismissed =
+        !state.self_update && dismissed_covers(state.latest.as_deref(), &s.dismissed_update_version);
     set_and_emit(app, state);
 }
 
@@ -251,7 +261,12 @@ pub fn get_update_state() -> UpdateState {
 
 #[tauri::command]
 pub async fn dismiss_update(app: tauri::AppHandle) -> Result<(), String> {
-    let latest = current_state().latest.ok_or("no update available")?;
+    let state = current_state();
+    // Dismissal only applies to installs that cannot self-update (spec).
+    if state.self_update {
+        return Err("dismissal only applies to installs that cannot self-update".to_string());
+    }
+    let latest = state.latest.ok_or("no update available")?;
     let mut s = settings::load_settings();
     s.dismissed_update_version = latest;
     settings::persist_settings(&s)?;
@@ -280,12 +295,15 @@ pub struct PostUpdateState {
 #[tauri::command]
 pub async fn get_post_update_state(app: tauri::AppHandle) -> PostUpdateState {
     let current = app.package_info().version.to_string();
-    let s = settings::load_settings();
+    let mut s = settings::load_settings();
+    if ensure_notes_seen(&mut s, &current) {
+        let _ = settings::persist_settings(&s);
+    }
     let needs = needs_notes_overlay(&s.notes_seen_version, &current);
     let mut notes = String::new();
     let mut html_url = "https://github.com/bramvanoploo/sandbox-it/releases".to_string();
     if needs {
-        if let Ok(release) = gh_release(false, Some(&format!("v{current}"))).await {
+        if let Ok(release) = gh_release_by_tag(&format!("v{current}")).await {
             notes = release.body;
             html_url = release.html_url;
         }
@@ -309,7 +327,7 @@ pub async fn mark_notes_seen(app: tauri::AppHandle) -> Result<(), String> {
 /// One flow for banner and tray: self-update installs after confirmation and
 /// restarts; anything else opens the release page.
 pub(crate) async fn run_update_flow(app: tauri::AppHandle) -> Result<(), String> {
-    let state = state_store().lock().unwrap_or_else(|e| e.into_inner()).clone();
+    let state = current_state();
     if !state.self_update {
         let url = state.html_url.unwrap_or_else(|| {
             "https://github.com/bramvanoploo/sandbox-it/releases".to_string()
@@ -332,11 +350,11 @@ pub(crate) async fn run_update_flow(app: tauri::AppHandle) -> Result<(), String>
     }
 
     let mut downloading = state.clone();
-    downloading.status = "downloading".to_string();
+    downloading.status = UpdateStatus::Downloading;
     set_and_emit(&app, downloading);
     if let Err(err) = install_update(&app).await {
         let mut errored = state.clone();
-        errored.status = "error".to_string();
+        errored.status = UpdateStatus::Error;
         errored.error = Some(err.clone());
         set_and_emit(&app, errored);
         return Err(err);
@@ -363,21 +381,21 @@ mod tests {
     use super::*;
 
     #[test]
-    fn notification_visible_truth_table() {
-        // Toggle off hides everything.
-        assert!(!notification_visible(false, "0.4.1", Some("0.4.2"), ""));
-        // No latest known hides the banner.
-        assert!(!notification_visible(true, "0.4.1", None, ""));
-        // Latest must be newer than current.
-        assert!(!notification_visible(true, "0.4.2", Some("0.4.2"), ""));
-        assert!(!notification_visible(true, "0.4.2", Some("0.4.1"), ""));
-        // A dismissed version stays hidden for itself and for anything older.
-        assert!(!notification_visible(true, "0.4.1", Some("0.4.2"), "0.4.2"));
-        assert!(!notification_visible(true, "0.4.1", Some("0.4.2"), "0.4.3"));
-        // Nothing dismissed, newer available: visible.
-        assert!(notification_visible(true, "0.4.1", Some("0.4.2"), ""));
+    fn dismissed_covers_cases() {
+        // Dismissed version equals or is newer than latest: covered (hidden).
+        assert!(dismissed_covers(Some("0.4.2"), "0.4.2"));
+        assert!(dismissed_covers(Some("0.4.2"), "0.4.3"));
         // Dismissed an older version: the newer one shows again.
-        assert!(notification_visible(true, "0.4.1", Some("0.4.3"), "0.4.2"));
+        assert!(!dismissed_covers(Some("0.4.3"), "0.4.2"));
+        // No latest known: nothing to cover.
+        assert!(!dismissed_covers(None, "0.4.2"));
+        // Empty dismissed setting covers nothing (fresh installs see updates).
+        assert!(!dismissed_covers(Some("0.4.2"), ""));
+    }
+
+    #[test]
+    fn default_state_is_idle() {
+        assert_eq!(UpdateState::default().status, UpdateStatus::Idle);
     }
 
     #[test]
@@ -388,6 +406,16 @@ mod tests {
         assert!(needs_notes_overlay("0.4.1", "0.4.2"));
         // Already seen this version: hidden.
         assert!(!needs_notes_overlay("0.4.2", "0.4.2"));
+    }
+
+    #[test]
+    fn ensure_notes_seen_pins_empty_marker() {
+        let mut s = settings::AppSettings::default();
+        assert!(ensure_notes_seen(&mut s, "0.4.1"));
+        assert_eq!(s.notes_seen_version, "0.4.1");
+        // Already pinned: untouched, nothing to persist.
+        assert!(!ensure_notes_seen(&mut s, "0.4.2"));
+        assert_eq!(s.notes_seen_version, "0.4.1");
     }
 
     #[test]
@@ -412,25 +440,23 @@ mod tests {
         };
 
         let newer = state_from_check("0.4.1", Ok(Some(info("0.4.2", true))));
-        assert_eq!(newer.status, "available");
+        assert_eq!(newer.status, UpdateStatus::Available);
         assert_eq!(newer.latest.as_deref(), Some("0.4.2"));
         assert_eq!(newer.html_url.as_deref(), Some("https://example.com/r"));
         assert!(newer.self_update);
         assert!(newer.error.is_none());
-        // Empty body yields no notes, not an empty string.
-        assert!(newer.notes.is_none());
 
         let none = state_from_check("0.4.1", Ok(None));
-        assert_eq!(none.status, "idle");
+        assert_eq!(none.status, UpdateStatus::Idle);
         assert!(none.latest.is_none());
 
         let err = state_from_check("0.4.1", Err("network".to_string()));
-        assert_eq!(err.status, "error");
+        assert_eq!(err.status, UpdateStatus::Error);
         assert_eq!(err.error.as_deref(), Some("network"));
         assert!(err.latest.is_none());
 
         // Not newer than current: stays idle, never "available".
         let same = state_from_check("0.4.2", Ok(Some(info("0.4.1", false))));
-        assert_eq!(same.status, "idle");
+        assert_eq!(same.status, UpdateStatus::Idle);
     }
 }

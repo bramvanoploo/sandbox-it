@@ -1,5 +1,11 @@
-import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
+import {
+  dismissUpdate,
+  getPostUpdateState,
+  getUpdateState,
+  markNotesSeen,
+  startUpdate,
+} from '$lib/api/updates';
 
 export type UpdateStatus = 'idle' | 'checking' | 'available' | 'downloading' | 'error';
 
@@ -9,7 +15,6 @@ export interface UpdateState {
   latest: string | null;
   selfUpdate: boolean;
   htmlUrl: string | null;
-  notes: string | null;
   error: string | null;
   dismissed: boolean;
 }
@@ -27,7 +32,6 @@ const IDLE_STATE: UpdateState = {
   latest: null,
   selfUpdate: false,
   htmlUrl: null,
-  notes: null,
   error: null,
   dismissed: false,
 };
@@ -36,22 +40,23 @@ class UpdatesStore {
   state = $state<UpdateState>({ ...IDLE_STATE });
   postUpdate = $state<PostUpdateState | null>(null);
 
-  /** Loads the current state and subscribes to updates; returns the unlisten fn. */
+  /** Subscribes first, then loads the current state; returns the unlisten fn. */
   async init(): Promise<() => void> {
+    const unlisten = await listen<UpdateState>('sandbox-it://update-state', (event) => {
+      this.state = event.payload;
+    }).catch(() => () => {});
     try {
-      this.state = await invoke<UpdateState>('get_update_state');
-      this.postUpdate = await invoke<PostUpdateState>('get_post_update_state');
+      this.state = await getUpdateState();
+      this.postUpdate = await getPostUpdateState();
     } catch {
       // Keep idle defaults outside Tauri or when loading fails.
     }
-    return listen<UpdateState>('sandbox-it://update-state', (event) => {
-      this.state = event.payload;
-    }).catch(() => () => {});
+    return unlisten;
   }
 
   async startUpdate(): Promise<void> {
     try {
-      await invoke('start_update');
+      await startUpdate();
     } catch (err) {
       this.state = { ...this.state, error: String(err) };
     }
@@ -59,7 +64,7 @@ class UpdatesStore {
 
   async dismiss(): Promise<void> {
     try {
-      await invoke('dismiss_update');
+      await dismissUpdate();
     } catch (err) {
       this.state = { ...this.state, error: String(err) };
     }
@@ -69,7 +74,7 @@ class UpdatesStore {
   async markNotesSeen(): Promise<void> {
     this.postUpdate = null;
     try {
-      await invoke('mark_notes_seen');
+      await markNotesSeen();
     } catch (err) {
       console.warn('Failed to mark release notes seen', err);
     }

@@ -570,28 +570,15 @@ fn sandbox_toggle_item(
     MenuItemBuilder::with_id(id, label).build(app).map_err(|e| e.to_string())
 }
 
-/// Tray label for the update notice when the notification surface should show:
-/// an update is available, the toggle is on, and it isn't dismissed. `None`
-/// hides both the badge dot and the menu item. Dismissal only applies to
-/// non-self-update installs, so a self-update state ignores the dismissed
-/// version.
-fn update_notice() -> Option<String> {
+/// Tray label when the update surface should show: an update is available,
+/// the toggle is on, and the notice isn't dismissed. `None` hides both the
+/// badge dot and the menu item.
+fn update_menu_label() -> Option<String> {
     let state = crate::updates::current_state();
-    if state.status != "available" {
+    if state.status != crate::updates::UpdateStatus::Available || state.dismissed {
         return None;
     }
-    let s = crate::settings::load_settings();
-    let dismissed = if state.self_update {
-        ""
-    } else {
-        s.dismissed_update_version.as_str()
-    };
-    if !crate::updates::notification_visible(
-        s.update_checks,
-        &state.current,
-        state.latest.as_deref(),
-        dismissed,
-    ) {
+    if !crate::settings::load_settings().update_checks {
         return None;
     }
     Some(format!(
@@ -610,7 +597,7 @@ fn build_tray_menu(
 ) -> Result<Menu<tauri::Wry>, String> {
     let mut builder = MenuBuilder::new(app);
 
-    if let Some(label) = update_notice() {
+    if let Some(label) = update_menu_label() {
         builder = builder.text("update-start", label).separator();
     }
 
@@ -823,7 +810,7 @@ fn handle_tray_menu_event(app: &AppHandle, id: &str) {
 
 pub fn init_tray(app: &AppHandle) -> Result<(), String> {
     let accent = crate::theme::theme_logo_accent(&crate::settings::load_settings().theme_mode);
-    let (rgba, w, h) = render_tray_icon_rgba_with_accent(TrayState::Idle, accent, update_notice().is_some());
+    let (rgba, w, h) = render_tray_icon_rgba_with_accent(TrayState::Idle, accent, update_menu_label().is_some());
     let icon = Image::new_owned(rgba, w, h);
 
     let manager = app.state::<SessionManager>();
@@ -1171,7 +1158,7 @@ fn refresh_tray_inner(app: &AppHandle, force_menu: bool) {
             })
             .collect(),
         idle_profiles,
-        update: update_notice(),
+        update: update_menu_label(),
     };
 
     let accent = crate::theme::theme_logo_accent(&crate::settings::load_settings().theme_mode);

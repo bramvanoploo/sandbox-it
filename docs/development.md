@@ -34,6 +34,6 @@ pnpm catalog:validate && pnpm check && pnpm test && pnpm test:catalog \
 
 - Generated catalog TOMLs are committed source (see `.gitignore`); only intermediates (`catalog/cache/`, `candidates.json`, quarantine/classification logs) are ignored.
 - The sidecar binary and vendored seccomp helper are gitignored; rebuild them with `pnpm build:sidecar` after changing the runtime checkout.
-- Profile/settings shapes live in `src-tauri/src/profiles/` (Rust, source of truth for validation) and `src/lib/types/` (TypeScript mirrors).
+- Profile/settings shapes live in `src-tauri/src/profiles/` (Rust, source of truth for validation) and `src/lib/types/` (TypeScript mirrors); the app-settings mirror lives in `src/lib/settings.ts`.
 - CI runs in `.github/workflows/test.yml` across Ubuntu and `macos-15-intel`.
 - For local MCP debugging, enable the optional `mcp-bridge` Cargo feature (`--features mcp-bridge`).
