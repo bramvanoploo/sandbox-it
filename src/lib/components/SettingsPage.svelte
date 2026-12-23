@@ -184,5 +184,19 @@
         onchange={(checked) => void settingsStore.setAppSetting('per_app_tray_icons', checked)}
       />
     </div>
+
+    <div class="flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <p class="text-xs font-medium">Check for updates</p>
+        <p class="text-xs text-muted-foreground">
+          Check GitHub for new releases periodically and notify when one is available.
+        </p>
+      </div>
+      <Switch
+        checked={settingsStore.appSettings.update_checks}
+        aria-label="Check for updates"
+        onchange={(checked) => void settingsStore.setAppSetting('update_checks', checked)}
+      />
+    </div>
   </Card>
 </div>
