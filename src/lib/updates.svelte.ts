@@ -14,6 +14,13 @@ export interface UpdateState {
   dismissed: boolean;
 }
 
+export interface PostUpdateState {
+  needsOverlay: boolean;
+  version: string;
+  notes: string;
+  htmlUrl: string;
+}
+
 const IDLE_STATE: UpdateState = {
   status: 'idle',
   current: '',
@@ -27,11 +34,13 @@ const IDLE_STATE: UpdateState = {
 
 class UpdatesStore {
   state = $state<UpdateState>({ ...IDLE_STATE });
+  postUpdate = $state<PostUpdateState | null>(null);
 
   /** Loads the current state and subscribes to updates; returns the unlisten fn. */
   async init(): Promise<() => void> {
     try {
       this.state = await invoke<UpdateState>('get_update_state');
+      this.postUpdate = await invoke<PostUpdateState>('get_post_update_state');
     } catch {
       // Keep idle defaults outside Tauri or when loading fails.
     }
@@ -53,6 +62,16 @@ class UpdatesStore {
       await invoke('dismiss_update');
     } catch (err) {
       this.state = { ...this.state, error: String(err) };
+    }
+  }
+
+  /** Closes the release-notes overlay and pins the version so it shows once. */
+  async markNotesSeen(): Promise<void> {
+    this.postUpdate = null;
+    try {
+      await invoke('mark_notes_seen');
+    } catch (err) {
+      console.warn('Failed to mark release notes seen', err);
     }
   }
 }

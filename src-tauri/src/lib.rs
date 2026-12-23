@@ -216,6 +216,8 @@ pub fn run() {
             updates::get_update_state,
             updates::start_update,
             updates::dismiss_update,
+            updates::get_post_update_state,
+            updates::mark_notes_seen,
             icons::get_app_icon,
             take_pending_navigation,
         ])

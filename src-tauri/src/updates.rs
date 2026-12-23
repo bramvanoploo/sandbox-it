@@ -266,6 +266,46 @@ pub async fn start_update(app: tauri::AppHandle) -> Result<(), String> {
     run_update_flow(app).await
 }
 
+#[derive(serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PostUpdateState {
+    pub needs_overlay: bool,
+    pub version: String,
+    pub notes: String,
+    pub html_url: String,
+}
+
+/// Overlay data for the first launch after an update; notes come from the
+/// tagged release, with a fallback URL when the fetch fails.
+#[tauri::command]
+pub async fn get_post_update_state(app: tauri::AppHandle) -> PostUpdateState {
+    let current = app.package_info().version.to_string();
+    let s = settings::load_settings();
+    let needs = needs_notes_overlay(&s.notes_seen_version, &current);
+    let mut notes = String::new();
+    let mut html_url = "https://github.com/bramvanoploo/sandbox-it/releases".to_string();
+    if needs {
+        if let Ok(release) = gh_release(false, Some(&format!("v{current}"))).await {
+            notes = release.body;
+            html_url = release.html_url;
+        }
+    }
+    PostUpdateState {
+        needs_overlay: needs,
+        version: current,
+        notes,
+        html_url,
+    }
+}
+
+#[tauri::command]
+pub async fn mark_notes_seen(app: tauri::AppHandle) -> Result<(), String> {
+    let current = app.package_info().version.to_string();
+    let mut s = settings::load_settings();
+    s.notes_seen_version = current;
+    settings::persist_settings(&s)
+}
+
 /// One flow for banner and tray: self-update installs after confirmation and
 /// restarts; anything else opens the release page.
 pub(crate) async fn run_update_flow(app: tauri::AppHandle) -> Result<(), String> {

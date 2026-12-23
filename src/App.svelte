@@ -24,6 +24,7 @@
   import HostDiagnosticsCard from '$lib/components/HostDiagnosticsCard.svelte';
   import SettingsPage from '$lib/components/SettingsPage.svelte';
   import UpdateBanner from '$lib/components/UpdateBanner.svelte';
+  import ReleaseNotesOverlay from '$lib/components/ReleaseNotesOverlay.svelte';
   import AboutPage from '$lib/components/AboutPage.svelte';
   import AskPromptModal from '$lib/components/AskPromptModal.svelte';
   import LaunchConflictModal from '$lib/components/LaunchConflictModal.svelte';
@@ -961,4 +962,5 @@
     {/if}
     </div>
   </main>
+  <ReleaseNotesOverlay />
 </div>
