@@ -69,7 +69,28 @@ fn draw_status_dot(buf: &mut [u8], color: [u8; 4], cx: f32, cy: f32, r: f32, out
     }
 }
 
-fn sample_vault_pixel(px: f32, py: f32, state: TrayState) -> Option<[u8; 4]> {
+fn isometric_accent_color(accent: [u8; 3], dx: f32, dy: f32) -> [u8; 4] {
+    let factor = if dy < 0.0 && dx.abs() * 0.57735027 < -dy {
+        0.9
+    } else if dx < 0.0 {
+        0.65
+    } else {
+        1.0
+    };
+    [
+        (accent[0] as f32 * factor).round().clamp(0.0, 255.0) as u8,
+        (accent[1] as f32 * factor).round().clamp(0.0, 255.0) as u8,
+        (accent[2] as f32 * factor).round().clamp(0.0, 255.0) as u8,
+        255,
+    ]
+}
+
+fn sample_vault_pixel(
+    px: f32,
+    py: f32,
+    state: TrayState,
+    accent: Option<[u8; 3]>,
+) -> Option<[u8; 4]> {
     let dx = px - 15.5;
     let dy = py - 15.5;
     let r = hex_radius(dx, dy);
@@ -87,7 +108,11 @@ fn sample_vault_pixel(px: f32, py: f32, state: TrayState) -> Option<[u8; 4]> {
     // Inner vault cube/hex
     match state {
         TrayState::Idle => {
-            if (4.4..=6.2).contains(&r) {
+            if let Some(rgb) = accent {
+                if r <= 6.2 {
+                    return Some(isometric_accent_color(rgb, dx, dy));
+                }
+            } else if (4.4..=6.2).contains(&r) {
                 return Some(VAULT_FG);
             }
         }
@@ -97,11 +122,17 @@ fn sample_vault_pixel(px: f32, py: f32, state: TrayState) -> Option<[u8; 4]> {
                 if dx.abs() <= 1.8 && dy.abs() <= 1.8 {
                     return Some([24, 24, 27, 255]);
                 }
-                return Some(VAULT_FG);
+                return Some(match accent {
+                    Some(rgb) => isometric_accent_color(rgb, dx, dy),
+                    None => VAULT_FG,
+                });
             }
         }
         TrayState::Balanced => {
             if r <= 6.2 {
+                if let Some(rgb) = accent {
+                    return Some(isometric_accent_color(rgb, dx, dy));
+                }
                 // Subtle isometric 3-face shading cue
                 if dy < 0.0 && dx.abs() * 0.57735027 < -dy {
                     return Some(VAULT_FG_TOP);
@@ -113,7 +144,10 @@ fn sample_vault_pixel(px: f32, py: f32, state: TrayState) -> Option<[u8; 4]> {
         }
         TrayState::Attention => {
             if r <= 6.2 {
-                return Some(VAULT_FG);
+                return Some(match accent {
+                    Some(rgb) => isometric_accent_color(rgb, dx, dy),
+                    None => VAULT_FG,
+                });
             }
         }
         TrayState::Bypassed => {}
@@ -123,6 +157,13 @@ fn sample_vault_pixel(px: f32, py: f32, state: TrayState) -> Option<[u8; 4]> {
 }
 
 pub fn render_tray_icon_rgba(state: TrayState) -> (Vec<u8>, u32, u32) {
+    render_tray_icon_rgba_with_accent(state, None)
+}
+
+pub fn render_tray_icon_rgba_with_accent(
+    state: TrayState,
+    accent: Option<[u8; 3]>,
+) -> (Vec<u8>, u32, u32) {
     let mut buf = vec![0u8; 32 * 32 * 4];
     const SUBSAMPLES: [(f32, f32); 4] = [(-0.25, -0.25), (0.25, -0.25), (-0.25, 0.25), (0.25, 0.25)];
 
@@ -133,7 +174,7 @@ pub fn render_tray_icon_rgba(state: TrayState) -> (Vec<u8>, u32, u32) {
             let mut b_sum = 0f32;
             let mut a_sum = 0f32;
             for (ox, oy) in SUBSAMPLES {
-                if let Some(px) = sample_vault_pixel(x as f32 + ox, y as f32 + oy, state) {
+                if let Some(px) = sample_vault_pixel(x as f32 + ox, y as f32 + oy, state, accent) {
                     r_sum += px[0] as f32;
                     g_sum += px[1] as f32;
                     b_sum += px[2] as f32;
@@ -163,7 +204,8 @@ pub fn render_tray_icon_rgba(state: TrayState) -> (Vec<u8>, u32, u32) {
 /// No decodable app icon → the plain vault tray icon.
 pub(crate) fn render_app_tray_icon(app_png: Option<&[u8]>, state: TrayState) -> (Vec<u8>, u32, u32) {
     let Some(img) = app_png.and_then(|b| image::load_from_memory(b).ok()) else {
-        return render_tray_icon_rgba(state);
+        let accent = crate::theme::theme_logo_accent(&crate::settings::load_settings().theme_mode);
+        return render_tray_icon_rgba_with_accent(state, accent);
     };
     // Preserve aspect: fit inside 32×32, centered on a transparent canvas.
     let scaled = img.thumbnail(32, 32).to_rgba8();
@@ -726,7 +768,8 @@ fn handle_tray_menu_event(app: &AppHandle, id: &str) {
 }
 
 pub fn init_tray(app: &AppHandle) -> Result<(), String> {
-    let (rgba, w, h) = render_tray_icon_rgba(TrayState::Idle);
+    let accent = crate::theme::theme_logo_accent(&crate::settings::load_settings().theme_mode);
+    let (rgba, w, h) = render_tray_icon_rgba_with_accent(TrayState::Idle, accent);
     let icon = Image::new_owned(rgba, w, h);
 
     let manager = app.state::<SessionManager>();
@@ -779,7 +822,7 @@ struct GlobalMenuKey {
 /// and native menu rebuilds during blocked-event bursts.
 #[derive(Default)]
 struct GlobalTrayCache {
-    state: Option<TrayState>,
+    icon_key: Option<(TrayState, Option<[u8; 3]>)>,
     menu_key: Option<GlobalMenuKey>,
 }
 static LAST_GLOBAL_TRAY: OnceLock<Mutex<GlobalTrayCache>> = OnceLock::new();
@@ -1075,19 +1118,21 @@ fn refresh_tray_inner(app: &AppHandle, force_menu: bool) {
         idle_profiles,
     };
 
+    let accent = crate::theme::theme_logo_accent(&crate::settings::load_settings().theme_mode);
+    let icon_key = (state, accent);
     let global_cache = LAST_GLOBAL_TRAY.get_or_init(Default::default);
     let (needs_icon, needs_menu) = {
         let guard = global_cache.lock().unwrap();
         (
-            guard.state != Some(state),
+            guard.icon_key != Some(icon_key),
             force_menu || guard.menu_key.as_ref() != Some(&menu_key),
         )
     };
 
     if needs_icon {
-        let (rgba, w, h) = render_tray_icon_rgba(state);
+        let (rgba, w, h) = render_tray_icon_rgba_with_accent(state, accent);
         if tray.set_icon(Some(Image::new_owned(rgba, w, h))).is_ok() {
-            global_cache.lock().unwrap().state = Some(state);
+            global_cache.lock().unwrap().icon_key = Some(icon_key);
         }
     }
 
@@ -1348,5 +1393,18 @@ mod tests {
         // Invalid PNG bytes fall back to the shield-only icon.
         let (garbage, _, _) = render_app_tray_icon(Some(b"not a png"), TrayState::Strict);
         assert_eq!(garbage, render_tray_icon_rgba(TrayState::Strict).0);
+    }
+
+    #[test]
+    fn test_render_tray_icon_rgba_with_accent_colors_center_box() {
+        let (rgba, w, h) = render_tray_icon_rgba_with_accent(TrayState::Idle, Some([238, 127, 0]));
+        assert_eq!((w, h), (32, 32));
+        // Center-right pixel inside the cube should carry the orange accent.
+        let center_idx = (17 * 32 + 17) * 4;
+        assert_eq!(&rgba[center_idx..center_idx + 4], &[238, 127, 0, 255]);
+        // Outer hexagon ring pixel should stay neutral VAULT_FG.
+        let outer_idx = (16 * 32 + 6) * 4;
+        assert_eq!(&rgba[outer_idx..outer_idx + 3], &VAULT_FG[..3]);
+        assert!(rgba[outer_idx + 3] > 0);
     }
 }

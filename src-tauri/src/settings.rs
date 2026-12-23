@@ -35,7 +35,12 @@ fn sanitize(settings: &mut AppSettings) {
     settings.scale = settings.scale.clamp(0.8, 1.5);
     if !matches!(
         settings.theme_mode.as_str(),
-        "system-full" | "system-accent" | "light" | "dark"
+        "system-full"
+            | "system-accent"
+            | "light"
+            | "dark"
+            | "sudo-systems-dark"
+            | "sudo-systems-light"
     ) {
         settings.theme_mode = "system-full".to_string();
     }
@@ -205,7 +210,12 @@ pub fn set_app_settings(app: tauri::AppHandle, mut settings: AppSettings) -> Res
             // Only the tray flag affects the tray; other settings don't. Tray
             // sync can shell out for icon resolution, and sync commands run on
             // the main thread, so hand it to a background thread.
-            if settings.per_app_tray_icons != prev.per_app_tray_icons {
+            if settings.per_app_tray_icons != prev.per_app_tray_icons
+                || settings.theme_mode != prev.theme_mode
+            {
+                if settings.theme_mode != prev.theme_mode {
+                    crate::apply_window_icon(&app, &settings.theme_mode);
+                }
                 let app_c = app.clone();
                 std::thread::spawn(move || crate::tray::sync_app_trays(&app_c));
             }
@@ -274,6 +284,19 @@ mod tests {
         let path = tmp_path("theme-invalid");
         std::fs::write(&path, r#"{"theme_mode": "neon"}"#).unwrap();
         assert_eq!(load_settings_from(&path).theme_mode, "system-full");
+    }
+
+    #[test]
+    fn sudo_systems_theme_modes_round_trip() {
+        for mode in ["sudo-systems-dark", "sudo-systems-light"] {
+            let path = tmp_path(mode);
+            let s = AppSettings {
+                theme_mode: mode.to_string(),
+                ..AppSettings::default()
+            };
+            save_settings_to(&path, &s).unwrap();
+            assert_eq!(load_settings_from(&path).theme_mode, mode);
+        }
     }
 
     #[test]

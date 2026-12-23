@@ -34,6 +34,17 @@ fn should_show_window(start_hidden: bool, tray_init_ok: bool) -> bool {
     !start_hidden || !tray_init_ok
 }
 
+pub fn apply_window_icon(app: &tauri::AppHandle, theme_mode: &str) {
+    let Some(window) = app.get_webview_window("main") else {
+        return;
+    };
+    if let Some((rgba, w, h)) = theme::render_themed_app_icon_rgba(theme_mode) {
+        let _ = window.set_icon(tauri::image::Image::new_owned(rgba, w, h));
+    } else if let Some(icon) = app.default_window_icon().cloned() {
+        let _ = window.set_icon(icon);
+    }
+}
+
 pub fn apply_initial_window_bg(window: &tauri::WebviewWindow) {
     // Paint the native window in the theme's background while the webview loads,
     // so startup never flashes white. Detection is fast on macOS and omarchy/KDE
@@ -67,6 +78,7 @@ pub fn show_or_recreate_main_window(app: &tauri::AppHandle) -> bool {
         Ok(builder) => match builder.visible(true).build() {
             Ok(window) => {
                 apply_initial_window_bg(&window);
+                apply_window_icon(app, &settings::load_settings().theme_mode);
                 let _ = window.show();
                 let _ = window.set_focus();
                 true
@@ -145,8 +157,10 @@ pub fn run() {
             TRAY_INIT_OK.store(tray_ok, Ordering::Relaxed);
 
             if let Some(window) = app.get_webview_window("main") {
-                if should_show_window(settings::load_settings().start_hidden, tray_ok) {
+                let app_settings = settings::load_settings();
+                if should_show_window(app_settings.start_hidden, tray_ok) {
                     apply_initial_window_bg(&window);
+                    apply_window_icon(app.handle(), &app_settings.theme_mode);
                     let _ = window.show();
                 } else {
                     // Destroy the hidden webview so no WebKit processes linger at idle.

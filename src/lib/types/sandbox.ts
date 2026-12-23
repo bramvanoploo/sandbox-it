@@ -50,4 +50,10 @@ export interface SystemTheme {
   palette: ThemePalette | null;
 }
 
-export type ThemeMode = 'system-full' | 'system-accent' | 'light' | 'dark';
+export type ThemeMode =
+  | 'system-full'
+  | 'system-accent'
+  | 'light'
+  | 'dark'
+  | 'sudo-systems-dark'
+  | 'sudo-systems-light';

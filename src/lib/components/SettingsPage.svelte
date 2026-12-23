@@ -10,12 +10,24 @@
   import { themeStore } from '$lib/theme.svelte';
   import type { ThemeMode } from '$lib/types/sandbox';
 
-  const themeOptions: Array<{ value: ThemeMode; label: string }> = [
-    { value: 'system-full', label: 'System (Full)' },
-    { value: 'system-accent', label: 'System (Accent)' },
+  const themeOptions = $derived<Array<{ value: ThemeMode; label: string }>>([
+    ...(themeStore.hasSystemPalette
+      ? [
+          { value: 'system-full' as ThemeMode, label: 'System (Full)' },
+          { value: 'system-accent' as ThemeMode, label: 'System (Accent)' },
+        ]
+      : [{ value: 'system-full' as ThemeMode, label: 'System' }]),
     { value: 'light', label: 'Light' },
     { value: 'dark', label: 'Dark' },
-  ];
+    { value: 'sudo-systems-dark', label: 'Sudo Systems (Dark)' },
+    { value: 'sudo-systems-light', label: 'Sudo Systems (Light)' },
+  ]);
+
+  const selectedThemeMode = $derived<ThemeMode>(
+    !themeStore.hasSystemPalette && themeStore.mode === 'system-accent'
+      ? 'system-full'
+      : themeStore.mode,
+  );
 
   const backgroundOptions: Array<{ value: BackgroundAnimationMode; label: string }> = [
     { value: 'animated', label: 'Animated' },
@@ -82,9 +94,9 @@
         <label class="sr-only" for="theme-mode-select">Theme mode</label>
         <Select
           id="theme-mode-select"
-          class="w-36"
+          class="w-48"
           options={themeOptions}
-          value={themeStore.mode}
+          value={selectedThemeMode}
           onchange={(v) => themeStore.setMode(v as ThemeMode)}
         />
       </div>
