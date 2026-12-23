@@ -312,6 +312,64 @@ mod tests {
     }
 
     #[test]
+    fn test_flatpak_and_bundle_matchers_and_full_miss() {
+        let db = TempDb::new();
+        // open_catalog_db is read-only; seed through a writable handle.
+        {
+            let seed = Connection::open(&db.path).unwrap();
+            seed.execute(
+                "INSERT INTO apps VALUES ('foo', 'Foo', 'web-browser', 'gui', 'curated', ?1)",
+                params![serde_json::json!({
+                    "defaults": { "extra_allow_write": [], "extra_allowed_domains": [], "own_data_dirs": [] },
+                    "presets": {},
+                })
+                .to_string()],
+            )
+            .unwrap();
+            seed.execute("INSERT INTO matchers VALUES ('flatpak_id', 'org.foo.app', 'foo')", params![])
+                .unwrap();
+            seed.execute("INSERT INTO matchers VALUES ('bundle_id', 'com.foo.app', 'foo')", params![])
+                .unwrap();
+        }
+        let conn = db.conn();
+
+        let by_flatpak = lookup_in_db(
+            &conn,
+            &CatalogLookupQuery {
+                desktop_id: None,
+                flatpak_id: Some("org.foo.app".into()),
+                bundle_id: None,
+                binary: None,
+            },
+        )
+        .expect("flatpak_id hit");
+        assert_eq!(by_flatpak.id, "foo");
+
+        let by_bundle = lookup_in_db(
+            &conn,
+            &CatalogLookupQuery {
+                desktop_id: None,
+                flatpak_id: None,
+                bundle_id: Some("com.foo.app".into()),
+                binary: None,
+            },
+        )
+        .expect("bundle_id hit");
+        assert_eq!(by_bundle.id, "foo");
+
+        let miss = lookup_in_db(
+            &conn,
+            &CatalogLookupQuery {
+                desktop_id: Some("unknown".into()),
+                flatpak_id: Some("org.unknown.app".into()),
+                bundle_id: Some("com.unknown.app".into()),
+                binary: Some("/usr/bin/unknown".into()),
+            },
+        );
+        assert!(miss.is_none(), "all matchers missing must return None");
+    }
+
+    #[test]
     fn test_own_data_dirs_flows_through_lookup() {
         let db = TempDb::new();
         let hit = lookup_in_db(
