@@ -5,7 +5,7 @@ import { defineConfig } from '@playwright/test';
 // `tauri dev` (which starts vite itself) cannot coexist with a webServer.
 export default defineConfig({
   testDir: './e2e',
-  testMatch: 'ui.spec.ts',
+  testMatch: ['ui.spec.ts', 'updates.spec.ts'],
   projects: [{ name: 'browser', use: { mode: 'browser' } }],
   webServer: {
     command: 'pnpm dev',
