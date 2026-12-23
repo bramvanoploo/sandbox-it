@@ -172,6 +172,8 @@ async fn gh_release(latest: bool, tag: Option<&str>) -> Result<GhRelease, String
 fn set_and_emit(app: &tauri::AppHandle, state: UpdateState) {
     *state_store().lock().unwrap_or_else(|e| e.into_inner()) = state.clone();
     let _ = app.emit(UPDATE_EVENT, &state);
+    // The tray badge dot and menu item mirror this state.
+    crate::tray::refresh_for_update(app);
 }
 
 /// Plugin manifest first when self-update is possible; on a missing manifest
@@ -238,22 +240,24 @@ pub fn spawn_update_poller(app: tauri::AppHandle) {
     });
 }
 
-#[tauri::command]
-pub fn get_update_state() -> UpdateState {
+pub fn current_state() -> UpdateState {
     state_store().lock().unwrap_or_else(|e| e.into_inner()).clone()
 }
 
 #[tauri::command]
+pub fn get_update_state() -> UpdateState {
+    current_state()
+}
+
+#[tauri::command]
 pub async fn dismiss_update(app: tauri::AppHandle) -> Result<(), String> {
-    let mut guard = state_store().lock().unwrap_or_else(|e| e.into_inner());
-    let latest = guard.latest.clone().ok_or("no update available")?;
+    let latest = current_state().latest.ok_or("no update available")?;
     let mut s = settings::load_settings();
     s.dismissed_update_version = latest;
     settings::persist_settings(&s)?;
-    guard.dismissed = true;
-    let state = guard.clone();
-    drop(guard);
-    let _ = app.emit(UPDATE_EVENT, &state);
+    let mut state = current_state();
+    state.dismissed = true;
+    set_and_emit(&app, state);
     Ok(())
 }
 

@@ -43,6 +43,7 @@ const VAULT_FG: [u8; 4] = [235, 238, 245, 255];
 const VAULT_FG_TOP: [u8; 4] = [215, 224, 240, 255];
 const VAULT_FG_LEFT: [u8; 4] = [170, 180, 198, 255];
 const DOT_OUTLINE: [u8; 4] = [18, 20, 26, 255];
+const UPDATE_BADGE_COLOR: [u8; 4] = [59, 130, 246, 255]; // Blue
 
 fn state_dot_color(state: TrayState) -> Option<[u8; 4]> {
     match state {
@@ -157,12 +158,13 @@ fn sample_vault_pixel(
 }
 
 pub fn render_tray_icon_rgba(state: TrayState) -> (Vec<u8>, u32, u32) {
-    render_tray_icon_rgba_with_accent(state, None)
+    render_tray_icon_rgba_with_accent(state, None, false)
 }
 
 pub fn render_tray_icon_rgba_with_accent(
     state: TrayState,
     accent: Option<[u8; 3]>,
+    update_badge: bool,
 ) -> (Vec<u8>, u32, u32) {
     let mut buf = vec![0u8; 32 * 32 * 4];
     const SUBSAMPLES: [(f32, f32); 4] = [(-0.25, -0.25), (0.25, -0.25), (-0.25, 0.25), (0.25, 0.25)];
@@ -196,6 +198,11 @@ pub fn render_tray_icon_rgba_with_accent(
         draw_status_dot(&mut buf, dot, 25.0, 25.0, 4.3, 5.5);
     }
 
+    // Update badge in the top-right corner; the state dot stays bottom-right.
+    if update_badge {
+        draw_status_dot(&mut buf, UPDATE_BADGE_COLOR, 25.5, 6.5, 3.0, 4.0);
+    }
+
     (buf, 32, 32)
 }
 
@@ -205,7 +212,7 @@ pub fn render_tray_icon_rgba_with_accent(
 pub(crate) fn render_app_tray_icon(app_png: Option<&[u8]>, state: TrayState) -> (Vec<u8>, u32, u32) {
     let Some(img) = app_png.and_then(|b| image::load_from_memory(b).ok()) else {
         let accent = crate::theme::theme_logo_accent(&crate::settings::load_settings().theme_mode);
-        return render_tray_icon_rgba_with_accent(state, accent);
+        return render_tray_icon_rgba_with_accent(state, accent, false);
     };
     // Preserve aspect: fit inside 32×32, centered on a transparent canvas.
     let scaled = img.thumbnail(32, 32).to_rgba8();
@@ -563,6 +570,37 @@ fn sandbox_toggle_item(
     MenuItemBuilder::with_id(id, label).build(app).map_err(|e| e.to_string())
 }
 
+/// Tray label for the update notice when the notification surface should show:
+/// an update is available, the toggle is on, and it isn't dismissed. `None`
+/// hides both the badge dot and the menu item. Dismissal only applies to
+/// non-self-update installs, so a self-update state ignores the dismissed
+/// version.
+fn update_notice() -> Option<String> {
+    let state = crate::updates::current_state();
+    if state.status != "available" {
+        return None;
+    }
+    let s = crate::settings::load_settings();
+    let dismissed = if state.self_update {
+        ""
+    } else {
+        s.dismissed_update_version.as_str()
+    };
+    if !crate::updates::notification_visible(
+        s.update_checks,
+        &state.current,
+        state.latest.as_deref(),
+        dismissed,
+    ) {
+        return None;
+    }
+    Some(format!(
+        "Update available: {} → {}",
+        state.current,
+        state.latest.unwrap_or_default()
+    ))
+}
+
 fn build_tray_menu(
     app: &AppHandle,
     sessions: &[SessionSummary],
@@ -571,6 +609,10 @@ fn build_tray_menu(
     categories: &[CategoryDefinition],
 ) -> Result<Menu<tauri::Wry>, String> {
     let mut builder = MenuBuilder::new(app);
+
+    if let Some(label) = update_notice() {
+        builder = builder.text("update-start", label).separator();
+    }
 
     if let Some(active) = sessions.first() {
         let status_label = match active.mode {
@@ -648,6 +690,7 @@ fn build_tray_menu(
 enum TrayMenuAction {
     OpenMain,
     Quit,
+    Update,
     OpenApp(String),
     OpenActivity(String),
     OpenPrompts(String),
@@ -667,6 +710,9 @@ fn parse_tray_menu_id(id: &str) -> TrayMenuAction {
     }
     if id == "quit-tray" {
         return TrayMenuAction::Quit;
+    }
+    if id == "update-start" {
+        return TrayMenuAction::Update;
     }
     if let Some(pid) = id.strip_prefix("open-app:") {
         return TrayMenuAction::OpenApp(pid.to_string());
@@ -713,6 +759,14 @@ fn handle_tray_menu_event(app: &AppHandle, id: &str) {
             // Intentionally exits UI/tray without killing detached/sidecar processes.
             app.state::<SessionManager>().set_keep_sessions_on_exit(true);
             app.exit(0);
+        }
+        TrayMenuAction::Update => {
+            let app_c = app.clone();
+            tauri::async_runtime::spawn(async move {
+                if let Err(e) = crate::updates::run_update_flow(app_c).await {
+                    eprintln!("sandbox-it: update flow failed: {e}");
+                }
+            });
         }
         TrayMenuAction::OpenApp(pid) => focus_and_navigate(app, Some(pid.as_str()), "overview"),
         TrayMenuAction::OpenActivity(pid) => focus_and_navigate(app, Some(pid.as_str()), "activity"),
@@ -769,7 +823,7 @@ fn handle_tray_menu_event(app: &AppHandle, id: &str) {
 
 pub fn init_tray(app: &AppHandle) -> Result<(), String> {
     let accent = crate::theme::theme_logo_accent(&crate::settings::load_settings().theme_mode);
-    let (rgba, w, h) = render_tray_icon_rgba_with_accent(TrayState::Idle, accent);
+    let (rgba, w, h) = render_tray_icon_rgba_with_accent(TrayState::Idle, accent, update_notice().is_some());
     let icon = Image::new_owned(rgba, w, h);
 
     let manager = app.state::<SessionManager>();
@@ -816,13 +870,14 @@ struct GlobalMenuKey {
     pending_asks: usize,
     sessions: Vec<SessionMenuKey>,
     idle_profiles: Vec<(String, String)>,
+    update: Option<String>,
 }
 
 /// Cached state of the global tray icon so unchanged refreshes skip rendering
 /// and native menu rebuilds during blocked-event bursts.
 #[derive(Default)]
 struct GlobalTrayCache {
-    icon_key: Option<(TrayState, Option<[u8; 3]>)>,
+    icon_key: Option<(TrayState, Option<[u8; 3]>, bool)>,
     menu_key: Option<GlobalMenuKey>,
 }
 static LAST_GLOBAL_TRAY: OnceLock<Mutex<GlobalTrayCache>> = OnceLock::new();
@@ -1116,10 +1171,12 @@ fn refresh_tray_inner(app: &AppHandle, force_menu: bool) {
             })
             .collect(),
         idle_profiles,
+        update: update_notice(),
     };
 
     let accent = crate::theme::theme_logo_accent(&crate::settings::load_settings().theme_mode);
-    let icon_key = (state, accent);
+    let update_badge = menu_key.update.is_some();
+    let icon_key = (state, accent, update_badge);
     let global_cache = LAST_GLOBAL_TRAY.get_or_init(Default::default);
     let (needs_icon, needs_menu) = {
         let guard = global_cache.lock().unwrap();
@@ -1130,7 +1187,7 @@ fn refresh_tray_inner(app: &AppHandle, force_menu: bool) {
     };
 
     if needs_icon {
-        let (rgba, w, h) = render_tray_icon_rgba_with_accent(state, accent);
+        let (rgba, w, h) = render_tray_icon_rgba_with_accent(state, accent, update_badge);
         if tray.set_icon(Some(Image::new_owned(rgba, w, h))).is_ok() {
             global_cache.lock().unwrap().icon_key = Some(icon_key);
         }
@@ -1143,6 +1200,11 @@ fn refresh_tray_inner(app: &AppHandle, force_menu: bool) {
             }
         }
     }
+}
+
+/// Refresh the global tray after an update-state change (badge + menu item).
+pub fn refresh_for_update(app: &AppHandle) {
+    refresh_tray_inner(app, false);
 }
 
 #[cfg(test)]
@@ -1397,7 +1459,7 @@ mod tests {
 
     #[test]
     fn test_render_tray_icon_rgba_with_accent_colors_center_box() {
-        let (rgba, w, h) = render_tray_icon_rgba_with_accent(TrayState::Idle, Some([238, 127, 0]));
+        let (rgba, w, h) = render_tray_icon_rgba_with_accent(TrayState::Idle, Some([238, 127, 0]), false);
         assert_eq!((w, h), (32, 32));
         // Center-right pixel inside the cube should carry the orange accent.
         let center_idx = (17 * 32 + 17) * 4;
@@ -1406,5 +1468,16 @@ mod tests {
         let outer_idx = (16 * 32 + 6) * 4;
         assert_eq!(&rgba[outer_idx..outer_idx + 3], &VAULT_FG[..3]);
         assert!(rgba[outer_idx + 3] > 0);
+    }
+
+    #[test]
+    fn test_update_menu_id_and_badge_pixel() {
+        assert_eq!(parse_tray_menu_id("update-start"), TrayMenuAction::Update);
+        // Badge dot sits top-right (25.5, 6.5); pixel (25, 6) is inside it.
+        let idx = (6 * 32 + 25) * 4 + 3;
+        let (badge, _, _) = render_tray_icon_rgba_with_accent(TrayState::Idle, None, true);
+        assert!(badge[idx] > 0, "update badge pixel should be painted");
+        let (plain, _, _) = render_tray_icon_rgba_with_accent(TrayState::Idle, None, false);
+        assert_eq!(plain[idx], 0, "no badge when update_badge is false");
     }
 }

@@ -229,6 +229,7 @@ pub fn set_app_settings(app: tauri::AppHandle, mut settings: AppSettings) -> Res
             // the main thread, so hand it to a background thread.
             if settings.per_app_tray_icons != prev.per_app_tray_icons
                 || settings.theme_mode != prev.theme_mode
+                || settings.update_checks != prev.update_checks
             {
                 if settings.theme_mode != prev.theme_mode {
                     crate::apply_window_icon(&app, &settings.theme_mode);
