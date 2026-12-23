@@ -33,6 +33,10 @@ tauri-plugin-mcp-bridge = { version = "0.13.3", optional = true }
 # no such pin and speaks the same wire protocol the npm harness uses.
 tauri-plugin-playwright = { version = "0.2.2", optional = true }
 
+[dev-dependencies]
+# Test-only: the timeout test drives an async request on a current-thread runtime.
+tokio = { version = "1", features = ["rt"] }
+
 [features]
 mcp-bridge = ["dep:tauri-plugin-mcp-bridge"]
 e2e-testing = ["dep:tauri-plugin-playwright"]

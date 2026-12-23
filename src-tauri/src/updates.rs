@@ -144,8 +144,21 @@ pub(crate) fn self_update_supported() -> bool {
     false
 }
 
+/// Shared client with hard timeouts: a stalled GitHub connection must yield an
+/// error state, not hang the sequential poller.
+fn http_client() -> &'static reqwest::Client {
+    static CLIENT: OnceLock<reqwest::Client> = OnceLock::new();
+    CLIENT.get_or_init(|| {
+        reqwest::Client::builder()
+            .connect_timeout(std::time::Duration::from_secs(5))
+            .timeout(std::time::Duration::from_secs(15))
+            .build()
+            .expect("reqwest client should build")
+    })
+}
+
 async fn gh_release_json(url: &str) -> Result<serde_json::Value, String> {
-    let resp = reqwest::Client::new()
+    let resp = http_client()
         .get(url)
         .header("User-Agent", "sandbox-it")
         .send()
@@ -524,6 +537,28 @@ mod tests {
         assert_eq!(demo_latest("0.4.1"), "0.5.0");
         assert_eq!(demo_latest("1.9.3"), "1.10.0");
         assert_eq!(demo_latest("garbage"), "garbage");
+    }
+
+    #[test]
+    fn gh_release_json_times_out_on_stalled_server() {
+        // Server accepts and never answers: the client must time out, not hang.
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let addr = listener.local_addr().unwrap();
+        std::thread::spawn(move || {
+            for stream in listener.incoming() {
+                std::mem::forget(stream.unwrap());
+            }
+        });
+        let (tx, rx) = std::sync::mpsc::channel();
+        std::thread::spawn(move || {
+            let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+            let _ = tx.send(rt.block_on(gh_release_json(&format!("http://{}/latest", addr))));
+        });
+        match rx.recv_timeout(std::time::Duration::from_secs(20)) {
+            Ok(Err(_)) => {}
+            Ok(Ok(_)) => panic!("stalled server must not yield a response"),
+            Err(_) => panic!("request never completed: no HTTP timeout configured"),
+        }
     }
 
     #[test]
