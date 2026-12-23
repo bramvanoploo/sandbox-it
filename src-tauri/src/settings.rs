@@ -15,6 +15,9 @@ pub struct AppSettings {
     pub scale: f64,
     pub theme_mode: String,
     pub background_animation: String,
+    pub update_checks: bool,
+    pub dismissed_update_version: String,
+    pub notes_seen_version: String,
 }
 
 impl Default for AppSettings {
@@ -27,6 +30,9 @@ impl Default for AppSettings {
             scale: 1.0,
             theme_mode: "system-full".to_string(),
             background_animation: "static".to_string(),
+            update_checks: true,
+            dismissed_update_version: String::new(),
+            notes_seen_version: String::new(),
         }
     }
 }
@@ -35,7 +41,12 @@ fn sanitize(settings: &mut AppSettings) {
     settings.scale = settings.scale.clamp(0.8, 1.5);
     if !matches!(
         settings.theme_mode.as_str(),
-        "system-full" | "system-accent" | "light" | "dark"
+        "system-full"
+            | "system-accent"
+            | "light"
+            | "dark"
+            | "sudo-systems-dark"
+            | "sudo-systems-light"
     ) {
         settings.theme_mode = "system-full".to_string();
     }
@@ -189,6 +200,20 @@ fn sanitize_and_save(settings: &mut AppSettings, path: &Path) -> Result<(), Stri
     save_settings_to(path, settings)
 }
 
+fn refresh_cache(settings: AppSettings) {
+    let cache = SETTINGS_CACHE.get_or_init(|| Mutex::new(None));
+    *cache.lock().unwrap_or_else(|e| e.into_inner()) = Some(settings);
+}
+
+/// Sanitize + persist + refresh the cache, for non-command callers (updates).
+pub fn persist_settings(settings: &AppSettings) -> Result<(), String> {
+    let path = settings_path()?;
+    let mut owned = settings.clone();
+    sanitize_and_save(&mut owned, &path)?;
+    refresh_cache(owned);
+    Ok(())
+}
+
 #[tauri::command]
 pub fn set_app_settings(app: tauri::AppHandle, mut settings: AppSettings) -> Result<(), String> {
     // Side effect first; if persisting fails, revert it so stored settings stay truthful.
@@ -200,12 +225,18 @@ pub fn set_app_settings(app: tauri::AppHandle, mut settings: AppSettings) -> Res
     }
     match sanitize_and_save(&mut settings, &path) {
         Ok(()) => {
-            let cache = SETTINGS_CACHE.get_or_init(|| Mutex::new(None));
-            *cache.lock().unwrap_or_else(|e| e.into_inner()) = Some(settings.clone());
-            // Only the tray flag affects the tray; other settings don't. Tray
-            // sync can shell out for icon resolution, and sync commands run on
-            // the main thread, so hand it to a background thread.
-            if settings.per_app_tray_icons != prev.per_app_tray_icons {
+            refresh_cache(settings.clone());
+            // Tray-affecting settings (per-app icons, theme, update checks)
+            // trigger a tray sync; others don't. Tray sync can shell out for
+            // icon resolution, and sync commands run on the main thread, so
+            // hand it to a background thread.
+            if settings.per_app_tray_icons != prev.per_app_tray_icons
+                || settings.theme_mode != prev.theme_mode
+                || settings.update_checks != prev.update_checks
+            {
+                if settings.theme_mode != prev.theme_mode {
+                    crate::apply_window_icon(&app, &settings.theme_mode);
+                }
                 let app_c = app.clone();
                 std::thread::spawn(move || crate::tray::sync_app_trays(&app_c));
             }
@@ -255,6 +286,9 @@ mod tests {
             scale: 1.25,
             theme_mode: "dark".to_string(),
             background_animation: "static".to_string(),
+            update_checks: true,
+            dismissed_update_version: "0.4.0".to_string(),
+            notes_seen_version: "0.4.1".to_string(),
         };
         save_settings_to(&path, &settings).unwrap();
         assert_eq!(load_settings_from(&path), settings);
@@ -274,6 +308,19 @@ mod tests {
         let path = tmp_path("theme-invalid");
         std::fs::write(&path, r#"{"theme_mode": "neon"}"#).unwrap();
         assert_eq!(load_settings_from(&path).theme_mode, "system-full");
+    }
+
+    #[test]
+    fn sudo_systems_theme_modes_round_trip() {
+        for mode in ["sudo-systems-dark", "sudo-systems-light"] {
+            let path = tmp_path(mode);
+            let s = AppSettings {
+                theme_mode: mode.to_string(),
+                ..AppSettings::default()
+            };
+            save_settings_to(&path, &s).unwrap();
+            assert_eq!(load_settings_from(&path).theme_mode, mode);
+        }
     }
 
     #[test]
@@ -318,6 +365,9 @@ mod tests {
             scale: 9.0,
             theme_mode: "neon".to_string(),
             background_animation: "invalid".to_string(),
+            update_checks: true,
+            dismissed_update_version: String::new(),
+            notes_seen_version: String::new(),
         };
         sanitize_and_save(&mut settings, &path).unwrap();
         let loaded = load_settings_from(&path);

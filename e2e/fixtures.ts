@@ -205,6 +205,16 @@ const activity = [
   },
 ];
 
+const updateAvailable = {
+  status: 'available',
+  current: '0.4.1',
+  latest: '0.4.2',
+  selfUpdate: false,
+  htmlUrl: 'https://github.com/bramvanoploo/sandbox-it/releases',
+  error: null,
+  dismissed: false,
+};
+
 export const { test, expect } = createTauriTest({
   devUrl: 'http://localhost:1420',
   tauriCommand: 'pnpm tauri dev',
@@ -226,6 +236,7 @@ export const { test, expect } = createTauriTest({
     E2E_SAFE: safeBrowsing,
     E2E_OFFLINE: offlineBrowsing,
     E2E_CUSTOM_PRESETS: customPresets,
+    E2E_UPDATE: updateAvailable,
   },
   ipcMocks: {
     get_app_settings: () => ({
@@ -236,6 +247,7 @@ export const { test, expect } = createTauriTest({
       scale: 1,
       theme_mode: 'system-full',
       background_animation: 'static',
+      update_checks: true,
     }),
     get_system_theme: () => ({
       colorScheme: 'light',
@@ -296,6 +308,15 @@ export const { test, expect } = createTauriTest({
     list_custom_presets: () => E2E_CUSTOM_PRESETS,
     check_launch_conflicts: () => [],
     launch_app: () => E2E_SESSION,
+    get_update_state: () => E2E_UPDATE,
+    dismiss_update: () => undefined,
+    get_post_update_state: () => ({
+      needsOverlay: false,
+      version: '0.4.1',
+      notes: '',
+      htmlUrl: 'https://github.com/bramvanoploo/sandbox-it/releases',
+    }),
+    set_app_settings: () => undefined,
   },
 });
 

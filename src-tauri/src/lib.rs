@@ -15,6 +15,7 @@ pub mod settings;
 pub mod sidecar;
 pub mod theme;
 pub mod tray;
+pub mod updates;
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, OnceLock};
@@ -32,6 +33,17 @@ static PENDING_NAVIGATE: OnceLock<Mutex<Option<PendingNavigation>>> = OnceLock::
 
 fn should_show_window(start_hidden: bool, tray_init_ok: bool) -> bool {
     !start_hidden || !tray_init_ok
+}
+
+pub fn apply_window_icon(app: &tauri::AppHandle, theme_mode: &str) {
+    let Some(window) = app.get_webview_window("main") else {
+        return;
+    };
+    if let Some((rgba, w, h)) = theme::render_themed_app_icon_rgba(theme_mode) {
+        let _ = window.set_icon(tauri::image::Image::new_owned(rgba, w, h));
+    } else if let Some(icon) = app.default_window_icon().cloned() {
+        let _ = window.set_icon(icon);
+    }
 }
 
 pub fn apply_initial_window_bg(window: &tauri::WebviewWindow) {
@@ -67,6 +79,7 @@ pub fn show_or_recreate_main_window(app: &tauri::AppHandle) -> bool {
         Ok(builder) => match builder.visible(true).build() {
             Ok(window) => {
                 apply_initial_window_bg(&window);
+                apply_window_icon(app, &settings::load_settings().theme_mode);
                 let _ = window.show();
                 let _ = window.set_focus();
                 true
@@ -134,8 +147,10 @@ pub fn run() {
     builder
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(sessions::SessionManager::default())
         .setup(|app| {
+            updates::spawn_update_poller(app.handle().clone());
             bridge::start_daemon_socket_server(app.handle().clone());
             let tray_result = tray::init_tray(app.handle());
             if let Err(err) = &tray_result {
@@ -145,8 +160,10 @@ pub fn run() {
             TRAY_INIT_OK.store(tray_ok, Ordering::Relaxed);
 
             if let Some(window) = app.get_webview_window("main") {
-                if should_show_window(settings::load_settings().start_hidden, tray_ok) {
+                let app_settings = settings::load_settings();
+                if should_show_window(app_settings.start_hidden, tray_ok) {
                     apply_initial_window_bg(&window);
+                    apply_window_icon(app.handle(), &app_settings.theme_mode);
                     let _ = window.show();
                 } else {
                     // Destroy the hidden webview so no WebKit processes linger at idle.
@@ -196,6 +213,12 @@ pub fn run() {
             sessions::stop_launch_conflicts,
             settings::get_app_settings,
             settings::set_app_settings,
+            updates::get_update_state,
+            updates::start_update,
+            updates::dismiss_update,
+            updates::get_post_update_state,
+            updates::mark_notes_seen,
+            updates::demo_update,
             icons::get_app_icon,
             take_pending_navigation,
         ])

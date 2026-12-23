@@ -23,6 +23,8 @@
   import Switch from '$lib/components/ui/switch/Switch.svelte';
   import HostDiagnosticsCard from '$lib/components/HostDiagnosticsCard.svelte';
   import SettingsPage from '$lib/components/SettingsPage.svelte';
+  import UpdateBanner from '$lib/components/UpdateBanner.svelte';
+  import ReleaseNotesOverlay from '$lib/components/ReleaseNotesOverlay.svelte';
   import AboutPage from '$lib/components/AboutPage.svelte';
   import AskPromptModal from '$lib/components/AskPromptModal.svelte';
   import LaunchConflictModal from '$lib/components/LaunchConflictModal.svelte';
@@ -46,6 +48,7 @@
   import { baselineFor } from '$lib/preset-diff';
   import { themeStore } from '$lib/theme.svelte';
   import { settingsStore } from '$lib/settings.svelte';
+  import { updatesStore } from '$lib/updates.svelte';
   import type {
     AppProfile,
     CategoryDefinition,
@@ -468,6 +471,7 @@
 
   onMount(() => {
     void settingsStore.init().then(() => themeStore.init());
+    void updatesStore.init().then((u) => unlisteners.push(u));
     void runCheckEnv();
     void loadInitialData();
 
@@ -646,6 +650,7 @@
     </nav>
 
     <div class="p-2 border-t border-border space-y-1">
+      <UpdateBanner />
       <button
         type="button"
         onclick={() => (mainView = 'diagnostics')}
@@ -957,4 +962,5 @@
     {/if}
     </div>
   </main>
+  <ReleaseNotesOverlay />
 </div>

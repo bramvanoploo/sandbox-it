@@ -121,6 +121,9 @@ describe('app settings', () => {
       scale: 1.5,
       theme_mode: 'light',
       background_animation: 'static',
+      update_checks: true,
+      dismissed_update_version: '',
+      notes_seen_version: '',
     });
   });
 
@@ -145,6 +148,9 @@ describe('app settings', () => {
         scale: 1,
         theme_mode: 'system-full',
         background_animation: 'static',
+        update_checks: true,
+        dismissed_update_version: '',
+        notes_seen_version: '',
       },
     });
   });

@@ -43,6 +43,7 @@ const VAULT_FG: [u8; 4] = [235, 238, 245, 255];
 const VAULT_FG_TOP: [u8; 4] = [215, 224, 240, 255];
 const VAULT_FG_LEFT: [u8; 4] = [170, 180, 198, 255];
 const DOT_OUTLINE: [u8; 4] = [18, 20, 26, 255];
+const UPDATE_BADGE_COLOR: [u8; 4] = [59, 130, 246, 255]; // Blue
 
 fn state_dot_color(state: TrayState) -> Option<[u8; 4]> {
     match state {
@@ -69,7 +70,28 @@ fn draw_status_dot(buf: &mut [u8], color: [u8; 4], cx: f32, cy: f32, r: f32, out
     }
 }
 
-fn sample_vault_pixel(px: f32, py: f32, state: TrayState) -> Option<[u8; 4]> {
+fn isometric_accent_color(accent: [u8; 3], dx: f32, dy: f32) -> [u8; 4] {
+    let factor = if dy < 0.0 && dx.abs() * 0.57735027 < -dy {
+        0.9
+    } else if dx < 0.0 {
+        0.65
+    } else {
+        1.0
+    };
+    [
+        (accent[0] as f32 * factor).round().clamp(0.0, 255.0) as u8,
+        (accent[1] as f32 * factor).round().clamp(0.0, 255.0) as u8,
+        (accent[2] as f32 * factor).round().clamp(0.0, 255.0) as u8,
+        255,
+    ]
+}
+
+fn sample_vault_pixel(
+    px: f32,
+    py: f32,
+    state: TrayState,
+    accent: Option<[u8; 3]>,
+) -> Option<[u8; 4]> {
     let dx = px - 15.5;
     let dy = py - 15.5;
     let r = hex_radius(dx, dy);
@@ -87,7 +109,11 @@ fn sample_vault_pixel(px: f32, py: f32, state: TrayState) -> Option<[u8; 4]> {
     // Inner vault cube/hex
     match state {
         TrayState::Idle => {
-            if (4.4..=6.2).contains(&r) {
+            if let Some(rgb) = accent {
+                if r <= 6.2 {
+                    return Some(isometric_accent_color(rgb, dx, dy));
+                }
+            } else if (4.4..=6.2).contains(&r) {
                 return Some(VAULT_FG);
             }
         }
@@ -97,11 +123,17 @@ fn sample_vault_pixel(px: f32, py: f32, state: TrayState) -> Option<[u8; 4]> {
                 if dx.abs() <= 1.8 && dy.abs() <= 1.8 {
                     return Some([24, 24, 27, 255]);
                 }
-                return Some(VAULT_FG);
+                return Some(match accent {
+                    Some(rgb) => isometric_accent_color(rgb, dx, dy),
+                    None => VAULT_FG,
+                });
             }
         }
         TrayState::Balanced => {
             if r <= 6.2 {
+                if let Some(rgb) = accent {
+                    return Some(isometric_accent_color(rgb, dx, dy));
+                }
                 // Subtle isometric 3-face shading cue
                 if dy < 0.0 && dx.abs() * 0.57735027 < -dy {
                     return Some(VAULT_FG_TOP);
@@ -113,7 +145,10 @@ fn sample_vault_pixel(px: f32, py: f32, state: TrayState) -> Option<[u8; 4]> {
         }
         TrayState::Attention => {
             if r <= 6.2 {
-                return Some(VAULT_FG);
+                return Some(match accent {
+                    Some(rgb) => isometric_accent_color(rgb, dx, dy),
+                    None => VAULT_FG,
+                });
             }
         }
         TrayState::Bypassed => {}
@@ -123,6 +158,14 @@ fn sample_vault_pixel(px: f32, py: f32, state: TrayState) -> Option<[u8; 4]> {
 }
 
 pub fn render_tray_icon_rgba(state: TrayState) -> (Vec<u8>, u32, u32) {
+    render_tray_icon_rgba_with_accent(state, None, false)
+}
+
+pub fn render_tray_icon_rgba_with_accent(
+    state: TrayState,
+    accent: Option<[u8; 3]>,
+    update_badge: bool,
+) -> (Vec<u8>, u32, u32) {
     let mut buf = vec![0u8; 32 * 32 * 4];
     const SUBSAMPLES: [(f32, f32); 4] = [(-0.25, -0.25), (0.25, -0.25), (-0.25, 0.25), (0.25, 0.25)];
 
@@ -133,7 +176,7 @@ pub fn render_tray_icon_rgba(state: TrayState) -> (Vec<u8>, u32, u32) {
             let mut b_sum = 0f32;
             let mut a_sum = 0f32;
             for (ox, oy) in SUBSAMPLES {
-                if let Some(px) = sample_vault_pixel(x as f32 + ox, y as f32 + oy, state) {
+                if let Some(px) = sample_vault_pixel(x as f32 + ox, y as f32 + oy, state, accent) {
                     r_sum += px[0] as f32;
                     g_sum += px[1] as f32;
                     b_sum += px[2] as f32;
@@ -155,6 +198,11 @@ pub fn render_tray_icon_rgba(state: TrayState) -> (Vec<u8>, u32, u32) {
         draw_status_dot(&mut buf, dot, 25.0, 25.0, 4.3, 5.5);
     }
 
+    // Update badge in the top-right corner; the state dot stays bottom-right.
+    if update_badge {
+        draw_status_dot(&mut buf, UPDATE_BADGE_COLOR, 25.5, 6.5, 3.0, 4.0);
+    }
+
     (buf, 32, 32)
 }
 
@@ -163,7 +211,8 @@ pub fn render_tray_icon_rgba(state: TrayState) -> (Vec<u8>, u32, u32) {
 /// No decodable app icon → the plain vault tray icon.
 pub(crate) fn render_app_tray_icon(app_png: Option<&[u8]>, state: TrayState) -> (Vec<u8>, u32, u32) {
     let Some(img) = app_png.and_then(|b| image::load_from_memory(b).ok()) else {
-        return render_tray_icon_rgba(state);
+        let accent = crate::theme::theme_logo_accent(&crate::settings::load_settings().theme_mode);
+        return render_tray_icon_rgba_with_accent(state, accent, false);
     };
     // Preserve aspect: fit inside 32×32, centered on a transparent canvas.
     let scaled = img.thumbnail(32, 32).to_rgba8();
@@ -521,6 +570,24 @@ fn sandbox_toggle_item(
     MenuItemBuilder::with_id(id, label).build(app).map_err(|e| e.to_string())
 }
 
+/// Tray label when the update surface should show: an update is available,
+/// the toggle is on, and the notice isn't dismissed. `None` hides both the
+/// badge dot and the menu item.
+fn update_menu_label() -> Option<String> {
+    let state = crate::updates::current_state();
+    if state.status != crate::updates::UpdateStatus::Available || state.dismissed {
+        return None;
+    }
+    if !crate::settings::load_settings().update_checks {
+        return None;
+    }
+    Some(format!(
+        "Update available: {} → {}",
+        state.current,
+        state.latest.unwrap_or_default()
+    ))
+}
+
 fn build_tray_menu(
     app: &AppHandle,
     sessions: &[SessionSummary],
@@ -529,6 +596,10 @@ fn build_tray_menu(
     categories: &[CategoryDefinition],
 ) -> Result<Menu<tauri::Wry>, String> {
     let mut builder = MenuBuilder::new(app);
+
+    if let Some(label) = update_menu_label() {
+        builder = builder.text("update-start", label).separator();
+    }
 
     if let Some(active) = sessions.first() {
         let status_label = match active.mode {
@@ -606,6 +677,7 @@ fn build_tray_menu(
 enum TrayMenuAction {
     OpenMain,
     Quit,
+    Update,
     OpenApp(String),
     OpenActivity(String),
     OpenPrompts(String),
@@ -625,6 +697,9 @@ fn parse_tray_menu_id(id: &str) -> TrayMenuAction {
     }
     if id == "quit-tray" {
         return TrayMenuAction::Quit;
+    }
+    if id == "update-start" {
+        return TrayMenuAction::Update;
     }
     if let Some(pid) = id.strip_prefix("open-app:") {
         return TrayMenuAction::OpenApp(pid.to_string());
@@ -671,6 +746,14 @@ fn handle_tray_menu_event(app: &AppHandle, id: &str) {
             // Intentionally exits UI/tray without killing detached/sidecar processes.
             app.state::<SessionManager>().set_keep_sessions_on_exit(true);
             app.exit(0);
+        }
+        TrayMenuAction::Update => {
+            let app_c = app.clone();
+            tauri::async_runtime::spawn(async move {
+                if let Err(e) = crate::updates::run_update_flow(app_c).await {
+                    eprintln!("sandbox-it: update flow failed: {e}");
+                }
+            });
         }
         TrayMenuAction::OpenApp(pid) => focus_and_navigate(app, Some(pid.as_str()), "overview"),
         TrayMenuAction::OpenActivity(pid) => focus_and_navigate(app, Some(pid.as_str()), "activity"),
@@ -726,7 +809,8 @@ fn handle_tray_menu_event(app: &AppHandle, id: &str) {
 }
 
 pub fn init_tray(app: &AppHandle) -> Result<(), String> {
-    let (rgba, w, h) = render_tray_icon_rgba(TrayState::Idle);
+    let accent = crate::theme::theme_logo_accent(&crate::settings::load_settings().theme_mode);
+    let (rgba, w, h) = render_tray_icon_rgba_with_accent(TrayState::Idle, accent, update_menu_label().is_some());
     let icon = Image::new_owned(rgba, w, h);
 
     let manager = app.state::<SessionManager>();
@@ -773,13 +857,14 @@ struct GlobalMenuKey {
     pending_asks: usize,
     sessions: Vec<SessionMenuKey>,
     idle_profiles: Vec<(String, String)>,
+    update: Option<String>,
 }
 
 /// Cached state of the global tray icon so unchanged refreshes skip rendering
 /// and native menu rebuilds during blocked-event bursts.
 #[derive(Default)]
 struct GlobalTrayCache {
-    state: Option<TrayState>,
+    icon_key: Option<(TrayState, Option<[u8; 3]>, bool)>,
     menu_key: Option<GlobalMenuKey>,
 }
 static LAST_GLOBAL_TRAY: OnceLock<Mutex<GlobalTrayCache>> = OnceLock::new();
@@ -1073,21 +1158,25 @@ fn refresh_tray_inner(app: &AppHandle, force_menu: bool) {
             })
             .collect(),
         idle_profiles,
+        update: update_menu_label(),
     };
 
+    let accent = crate::theme::theme_logo_accent(&crate::settings::load_settings().theme_mode);
+    let update_badge = menu_key.update.is_some();
+    let icon_key = (state, accent, update_badge);
     let global_cache = LAST_GLOBAL_TRAY.get_or_init(Default::default);
     let (needs_icon, needs_menu) = {
         let guard = global_cache.lock().unwrap();
         (
-            guard.state != Some(state),
+            guard.icon_key != Some(icon_key),
             force_menu || guard.menu_key.as_ref() != Some(&menu_key),
         )
     };
 
     if needs_icon {
-        let (rgba, w, h) = render_tray_icon_rgba(state);
+        let (rgba, w, h) = render_tray_icon_rgba_with_accent(state, accent, update_badge);
         if tray.set_icon(Some(Image::new_owned(rgba, w, h))).is_ok() {
-            global_cache.lock().unwrap().state = Some(state);
+            global_cache.lock().unwrap().icon_key = Some(icon_key);
         }
     }
 
@@ -1098,6 +1187,11 @@ fn refresh_tray_inner(app: &AppHandle, force_menu: bool) {
             }
         }
     }
+}
+
+/// Refresh the global tray after an update-state change (badge + menu item).
+pub fn refresh_for_update(app: &AppHandle) {
+    refresh_tray_inner(app, false);
 }
 
 #[cfg(test)]
@@ -1348,5 +1442,29 @@ mod tests {
         // Invalid PNG bytes fall back to the shield-only icon.
         let (garbage, _, _) = render_app_tray_icon(Some(b"not a png"), TrayState::Strict);
         assert_eq!(garbage, render_tray_icon_rgba(TrayState::Strict).0);
+    }
+
+    #[test]
+    fn test_render_tray_icon_rgba_with_accent_colors_center_box() {
+        let (rgba, w, h) = render_tray_icon_rgba_with_accent(TrayState::Idle, Some([238, 127, 0]), false);
+        assert_eq!((w, h), (32, 32));
+        // Center-right pixel inside the cube should carry the orange accent.
+        let center_idx = (17 * 32 + 17) * 4;
+        assert_eq!(&rgba[center_idx..center_idx + 4], &[238, 127, 0, 255]);
+        // Outer hexagon ring pixel should stay neutral VAULT_FG.
+        let outer_idx = (16 * 32 + 6) * 4;
+        assert_eq!(&rgba[outer_idx..outer_idx + 3], &VAULT_FG[..3]);
+        assert!(rgba[outer_idx + 3] > 0);
+    }
+
+    #[test]
+    fn test_update_menu_id_and_badge_pixel() {
+        assert_eq!(parse_tray_menu_id("update-start"), TrayMenuAction::Update);
+        // Badge dot sits top-right (25.5, 6.5); pixel (25, 6) is inside it.
+        let idx = (6 * 32 + 25) * 4 + 3;
+        let (badge, _, _) = render_tray_icon_rgba_with_accent(TrayState::Idle, None, true);
+        assert!(badge[idx] > 0, "update badge pixel should be painted");
+        let (plain, _, _) = render_tray_icon_rgba_with_accent(TrayState::Idle, None, false);
+        assert_eq!(plain[idx], 0, "no badge when update_badge is false");
     }
 }

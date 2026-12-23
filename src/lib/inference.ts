@@ -1,3 +1,4 @@
+import type { ProbeResult } from './api/inference';
 import type { InferenceServerEntry } from './types/profile';
 
 export interface KnownInferenceServer {
@@ -40,6 +41,15 @@ export const LOCKED_INFERENCE_APP_IDS = new Set([
 ]);
 
 const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '::1']);
+
+export function probeAll(
+  entries: InferenceServerEntry[],
+  probe: (host: string, port: number) => Promise<ProbeResult>,
+): Promise<ProbeResult[]> {
+  return Promise.all(
+    entries.map((e) => probe(e.host, e.port).catch(() => ({ reachable: false }))),
+  );
+}
 
 export function inferenceRules(entry: InferenceServerEntry): string[] {
   const bare = entry.host.trim().replace(/^\[/, '').replace(/\]$/, '');

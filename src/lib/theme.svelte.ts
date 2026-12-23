@@ -13,6 +13,45 @@ const LIGHT_PRIMARY = '#2563eb';
 const DARK_PRIMARY = '#3b82f6';
 const BOOTSTRAP_KEY = 'sandbox-it-theme-bootstrap';
 
+interface NamedThemeMeta {
+  scheme: 'light' | 'dark';
+  label: string;
+  background: string;
+  foreground: string;
+  primary: string;
+}
+
+const NAMED_THEMES: Partial<Record<ThemeMode, NamedThemeMeta>> = {
+  'sudo-systems-dark': {
+    scheme: 'dark',
+    label: 'Sudo Systems (Dark)',
+    background: '#18191b',
+    foreground: '#f1f2f3',
+    primary: '#ee7f00',
+  },
+  'sudo-systems-light': {
+    scheme: 'light',
+    label: 'Sudo Systems (Light)',
+    background: '#f2f2f3',
+    foreground: '#262729',
+    primary: '#ee7f00',
+  },
+};
+
+function updateFavicon(frame: string, primary: string) {
+  if (typeof document === 'undefined') return;
+  const link = document.querySelector<HTMLLinkElement>('link[rel="icon"][type="image/svg+xml"]');
+  if (!link) return;
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">` +
+    `<polygon points="32,7 53.65,19.5 53.65,44.5 32,57 10.35,44.5 10.35,19.5" stroke="${frame}" stroke-width="3.9" stroke-linejoin="round"/>` +
+    `<polygon points="32,19.5 42.8,25.75 32,32 21.2,25.75" fill="${primary}" fill-opacity="0.9"/>` +
+    `<polygon points="21.2,25.75 32,32 32,44.5 21.2,38.25" fill="${primary}" fill-opacity="0.6"/>` +
+    `<polygon points="42.8,25.75 32,32 32,44.5 42.8,38.25" fill="${primary}"/>` +
+    `</svg>`;
+  link.href = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+}
+
 const OVERRIDE_VARS = [
   '--primary',
   '--primary-foreground',
@@ -52,6 +91,8 @@ class ThemeStore {
   }
 
   get effectiveScheme(): 'light' | 'dark' {
+    const named = NAMED_THEMES[this.mode];
+    if (named) return named.scheme;
     if (this.mode === 'light' || this.mode === 'dark') {
       return this.mode;
     }
@@ -62,16 +103,32 @@ class ThemeStore {
     return this.systemTheme?.colorScheme ?? (this.prefersDark ? 'dark' : 'light');
   }
 
+  get hasSystemPalette(): boolean {
+    const p = this.systemTheme?.palette;
+    if (!p) return false;
+    return Boolean(
+      normalizeHexColor(p.background) ||
+        normalizeHexColor(p.foreground) ||
+        normalizeHexColor(p.card) ||
+        normalizeHexColor(p.border) ||
+        normalizeHexColor(p.muted),
+    );
+  }
+
   get sourceLabel(): string {
+    const named = NAMED_THEMES[this.mode];
+    if (named) return named.label;
     if (this.mode === 'light') return 'Manual (Light)';
     if (this.mode === 'dark') return 'Manual (Dark)';
     const src = this.systemTheme?.source ?? 'system';
-    return this.mode === 'system-accent' ? `${src} (Accent only)` : src;
+    return this.mode === 'system-accent' && this.hasSystemPalette ? `${src} (Accent only)` : src;
   }
 
   /** Background the UI will show for the current theme; persisted so the
    * pre-paint bootstrap can paint it before the first frame. */
   initialBackground(): string {
+    const named = NAMED_THEMES[this.mode];
+    if (named) return named.background;
     if (this.mode === 'system-full') {
       const bg = normalizeHexColor(this.systemTheme?.palette?.background);
       if (bg) return bg;
@@ -81,6 +138,8 @@ class ThemeStore {
 
   /** Foreground text color for the pre-paint loading splash. */
   initialForeground(): string {
+    const named = NAMED_THEMES[this.mode];
+    if (named) return named.foreground;
     if (this.mode === 'system-full') {
       const fg = normalizeHexColor(this.systemTheme?.palette?.foreground);
       if (fg) return fg;
@@ -90,6 +149,8 @@ class ThemeStore {
 
   /** Primary accent color for the pre-paint loading splash. */
   initialPrimary(): string {
+    const named = NAMED_THEMES[this.mode];
+    if (named) return named.primary;
     if (this.mode === 'system-accent' || this.mode === 'system-full') {
       const accent = normalizeHexColor(this.systemTheme?.accentColor);
       if (accent) return accent;
@@ -151,11 +212,19 @@ class ThemeStore {
     const root = document.documentElement;
     clearOverrides(root);
 
+    const named = NAMED_THEMES[this.mode];
+    if (named) {
+      root.dataset.theme = this.mode;
+    } else {
+      delete root.dataset.theme;
+    }
+
     const isDark = this.effectiveScheme === 'dark';
     root.classList.toggle('dark', isDark);
     this.persistBootstrap(isDark);
+    updateFavicon(this.initialForeground(), this.initialPrimary());
 
-    if (this.mode === 'light' || this.mode === 'dark' || !this.systemTheme) {
+    if (named || this.mode === 'light' || this.mode === 'dark' || !this.systemTheme) {
       return;
     }
 

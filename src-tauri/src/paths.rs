@@ -137,4 +137,18 @@ mod tests {
             "unexpected socket path: {socket:?}"
         );
     }
+
+    #[test]
+    fn test_xdg_app_data_matches_platform_rule() {
+        use crate::profiles::schema::AppType;
+        if cfg!(target_os = "linux") {
+            assert!(uses_xdg_app_data(AppType::Gui), "linux isolates gui via XDG");
+            assert!(uses_xdg_app_data(AppType::Tui), "linux isolates tui via XDG");
+            assert!(uses_xdg_app_data(AppType::Cli), "linux isolates cli via XDG");
+        } else if cfg!(target_os = "macos") {
+            assert!(uses_xdg_app_data(AppType::Cli), "macos isolates cli via XDG");
+            assert!(uses_xdg_app_data(AppType::Tui), "macos isolates tui via XDG");
+            assert!(!uses_xdg_app_data(AppType::Gui), "macos gui keeps ~/Library");
+        }
+    }
 }

@@ -17,6 +17,9 @@ export interface AppSettings {
   scale: number;
   theme_mode: ThemeMode;
   background_animation: BackgroundAnimationMode;
+  update_checks: boolean;
+  dismissed_update_version: string;
+  notes_seen_version: string;
 }
 
 export const DEFAULT_APP_SETTINGS: AppSettings = {
@@ -27,4 +30,7 @@ export const DEFAULT_APP_SETTINGS: AppSettings = {
   scale: 1,
   theme_mode: 'system-full',
   background_animation: 'static',
+  update_checks: true,
+  dismissed_update_version: '',
+  notes_seen_version: '',
 };

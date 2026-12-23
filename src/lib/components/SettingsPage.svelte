@@ -3,6 +3,7 @@
   import Badge from '$lib/components/ui/badge/Badge.svelte';
   import Button from '$lib/components/ui/button/Button.svelte';
   import Card from '$lib/components/ui/card/Card.svelte';
+  import DevSettingsCard from '$lib/components/DevSettingsCard.svelte';
   import Select from '$lib/components/ui/select/Select.svelte';
   import Switch from '$lib/components/ui/switch/Switch.svelte';
   import { MAX_SCALE, MIN_SCALE, type BackgroundAnimationMode } from '$lib/settings';
@@ -10,12 +11,24 @@
   import { themeStore } from '$lib/theme.svelte';
   import type { ThemeMode } from '$lib/types/sandbox';
 
-  const themeOptions: Array<{ value: ThemeMode; label: string }> = [
-    { value: 'system-full', label: 'System (Full)' },
-    { value: 'system-accent', label: 'System (Accent)' },
+  const themeOptions = $derived<Array<{ value: ThemeMode; label: string }>>([
+    ...(themeStore.hasSystemPalette
+      ? [
+          { value: 'system-full' as ThemeMode, label: 'System (Full)' },
+          { value: 'system-accent' as ThemeMode, label: 'System (Accent)' },
+        ]
+      : [{ value: 'system-full' as ThemeMode, label: 'System' }]),
     { value: 'light', label: 'Light' },
     { value: 'dark', label: 'Dark' },
-  ];
+    { value: 'sudo-systems-dark', label: 'Sudo Systems (Dark)' },
+    { value: 'sudo-systems-light', label: 'Sudo Systems (Light)' },
+  ]);
+
+  const selectedThemeMode = $derived<ThemeMode>(
+    !themeStore.hasSystemPalette && themeStore.mode === 'system-accent'
+      ? 'system-full'
+      : themeStore.mode,
+  );
 
   const backgroundOptions: Array<{ value: BackgroundAnimationMode; label: string }> = [
     { value: 'animated', label: 'Animated' },
@@ -82,9 +95,9 @@
         <label class="sr-only" for="theme-mode-select">Theme mode</label>
         <Select
           id="theme-mode-select"
-          class="w-36"
+          class="w-48"
           options={themeOptions}
-          value={themeStore.mode}
+          value={selectedThemeMode}
           onchange={(v) => themeStore.setMode(v as ThemeMode)}
         />
       </div>
@@ -172,5 +185,21 @@
         onchange={(checked) => void settingsStore.setAppSetting('per_app_tray_icons', checked)}
       />
     </div>
+
+    <div class="flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <p class="text-xs font-medium">Check for updates</p>
+        <p class="text-xs text-muted-foreground">
+          Check GitHub for new releases periodically and notify when one is available.
+        </p>
+      </div>
+      <Switch
+        checked={settingsStore.appSettings.update_checks}
+        aria-label="Check for updates"
+        onchange={(checked) => void settingsStore.setAppSetting('update_checks', checked)}
+      />
+    </div>
   </Card>
+
+  <DevSettingsCard />
 </div>

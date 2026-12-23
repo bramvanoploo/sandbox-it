@@ -85,6 +85,8 @@ jobs:
     runs-on: ${{ matrix.runner }}
     env:
       SANDBOX_RUNTIME_DIR: ${{ github.workspace }}/runtime
+      # Signs updater artifacts (latest.json + .sig) so macOS/AppImage self-update works.
+      TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
     strategy:
       fail-fast: false
       matrix:

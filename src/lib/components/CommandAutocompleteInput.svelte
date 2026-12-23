@@ -3,6 +3,7 @@
   import Button from '$lib/components/ui/button/Button.svelte';
   import Input from '$lib/components/ui/input/Input.svelte';
   import { discoveryApi } from '$lib/api/discovery';
+  import { autocompleteKeyAction } from '$lib/components/command-autocomplete';
 
   interface Props {
     value: string;
@@ -57,11 +58,11 @@
   }
 
   function handleKeydown(e: KeyboardEvent) {
-    if (e.key === 'Tab' && suggestions.length > 0) {
+    const action = autocompleteKeyAction(e.key, suggestions);
+    if (action.kind === 'accept') {
       e.preventDefault();
-      const first = suggestions[0];
-      applyValue(first, first.endsWith('/'));
-    } else if (e.key === 'Escape') {
+      applyValue(action.value, action.keepOpen);
+    } else if (action.kind === 'close') {
       open = false;
     }
   }
