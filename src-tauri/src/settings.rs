@@ -1,5 +1,11 @@
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Mutex, OnceLock};
+
+static SETTINGS_TMP_SEQ: AtomicU64 = AtomicU64::new(0);
+// Serializes settings writes so set_app_settings and persist_settings
+// (update checker) cannot interleave autostart + file + cache updates.
+static SETTINGS_WRITE_LOCK: Mutex<()> = Mutex::new(());
 
 use serde::{Deserialize, Serialize};
 
@@ -91,8 +97,19 @@ pub fn save_settings_to(path: &Path, settings: &AppSettings) -> Result<(), Strin
     }
     let json = serde_json::to_string_pretty(settings).map_err(|e| e.to_string())?;
     // Atomic replace: tray sync reads this file from background threads and
-    // must never observe a half-written one.
-    let tmp = path.with_extension("tmp");
+    // must never observe a half-written one. Unique temp name so concurrent
+    // saves cannot truncate each other's temp file before the rename.
+    let nanos = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_nanos())
+        .unwrap_or(0);
+    let tmp = path.with_file_name(format!(
+        "{}.tmp.{}.{}.{}",
+        path.file_stem().and_then(|s| s.to_str()).unwrap_or("settings"),
+        std::process::id(),
+        nanos,
+        SETTINGS_TMP_SEQ.fetch_add(1, Ordering::Relaxed)
+    ));
     std::fs::write(&tmp, json).map_err(|e| e.to_string())?;
     std::fs::rename(&tmp, path).map_err(|e| e.to_string())
 }
@@ -207,6 +224,7 @@ fn refresh_cache(settings: AppSettings) {
 
 /// Sanitize + persist + refresh the cache, for non-command callers (updates).
 pub fn persist_settings(settings: &AppSettings) -> Result<(), String> {
+    let _guard = SETTINGS_WRITE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let path = settings_path()?;
     let mut owned = settings.clone();
     sanitize_and_save(&mut owned, &path)?;
@@ -216,6 +234,7 @@ pub fn persist_settings(settings: &AppSettings) -> Result<(), String> {
 
 #[tauri::command]
 pub fn set_app_settings(app: tauri::AppHandle, mut settings: AppSettings) -> Result<(), String> {
+    let _guard = SETTINGS_WRITE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     // Side effect first; if persisting fails, revert it so stored settings stay truthful.
     let path = settings_path()?;
     let prev = load_settings();

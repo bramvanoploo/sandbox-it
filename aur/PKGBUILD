@@ -13,8 +13,7 @@ source=(
   "sandbox-runtime-${_runtimever}.tar.gz::https://github.com/bramvanoploo/sandbox-runtime/archive/refs/tags/v${_runtimever}.tar.gz"
   "bramvanoploo-sandbox-runtime-${_runtimever}.tgz::https://registry.npmjs.org/@bramvanoploo/sandbox-runtime/-/sandbox-runtime-${_runtimever}.tgz"
 )
-# shortcut: app tarball sum is SKIP until the first v$pkgver release exists; compute and fill before AUR submission
-sha256sums=('SKIP' '194bb1ef88f5ddc4e87a463cb9055809943484f916e91e4e34a7a537095ff491' 'bcfa476167693601b8baf16b3cebe16c373224c77967d22025e8ddcef9c8c02f')
+sha256sums=('df103eb8030ee4918f1c953399fad5278fa24dd488d494c90c266ff3cc9a8243' '194bb1ef88f5ddc4e87a463cb9055809943484f916e91e4e34a7a537095ff491' 'bcfa476167693601b8baf16b3cebe16c373224c77967d22025e8ddcef9c8c02f')
 
 build() {
   # makepkg's -flto=auto makes cc compile sqlite3.c into fat LTO objects that rust-lld cannot link (undefined sqlite3 symbols)

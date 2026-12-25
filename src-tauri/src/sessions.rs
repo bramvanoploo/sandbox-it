@@ -71,6 +71,10 @@ pub struct ActiveSession {
     pub control: Option<SessionControl>,
     pub runtime_profile: AppProfile,
     pub session_id: u64,
+    /// Start stamp captured at registration, so stop_session can tell a reused
+    /// PID apart from the process it launched. `None` on platforms without
+    /// a reliable stamp.
+    pub pid_stamp: Option<String>,
 }
 
 #[derive(Default)]
@@ -148,6 +152,43 @@ fn session_summary(profile: &AppProfile, pid: u32) -> SessionSummary {
         blocked_count: 0,
         pending_ask_count: 0,
     }
+}
+
+/// Identity stamp for a PID, so a reused PID is never mistaken for the
+/// process we launched. Linux: /proc/<pid>/stat starttime (field 22).
+/// macOS: `ps` start time (minute resolution — `etime` ticks every second,
+/// so it would falsely flag a still-running process as reused).
+#[cfg(target_os = "linux")]
+fn process_start_stamp(pid: u32) -> Option<String> {
+    let stat = std::fs::read_to_string(format!("/proc/{pid}/stat")).ok()?;
+    let close = stat.rfind(')')?;
+    let fields: Vec<&str> = stat[close + 1..].split_whitespace().collect();
+    fields.get(19).map(|s| s.to_string())
+}
+
+#[cfg(target_os = "macos")]
+fn process_start_stamp(pid: u32) -> Option<String> {
+    let out = std::process::Command::new("ps")
+        .args(["-o", "start=", "-p", &pid.to_string()])
+        .output()
+        .ok()?;
+    let stamp = String::from_utf8_lossy(&out.stdout).trim().to_string();
+    if stamp.is_empty() {
+        None
+    } else {
+        Some(stamp)
+    }
+}
+
+#[cfg(not(any(target_os = "linux", target_os = "macos")))]
+fn process_start_stamp(_pid: u32) -> Option<String> {
+    None
+}
+
+#[cfg(unix)]
+fn pid_alive(pid: u32) -> bool {
+    let rc = unsafe { libc::kill(pid as libc::pid_t, 0) };
+    rc == 0
 }
 
 pub fn format_ask_response_json(
@@ -794,6 +835,7 @@ impl SessionManager {
                 control: Some(SessionControl::Bridge(cmd_tx)),
                 runtime_profile: profile,
                 session_id,
+                pid_stamp: process_start_stamp(pid),
             },
         );
         self.emit_sessions_and_refresh_trays(app, false);
@@ -862,6 +904,7 @@ impl SessionManager {
                     control: None,
                     runtime_profile: profile.clone(),
                     session_id,
+                    pid_stamp: None,
                 },
             );
         }
@@ -1044,6 +1087,7 @@ impl SessionManager {
                     control: Some(SessionControl::Pipe(ctrl_tx)),
                     runtime_profile: profile.clone(),
                     session_id,
+                    pid_stamp: process_start_stamp(pid),
                 },
             );
             std::mem::forget(_reservation);
@@ -1066,7 +1110,7 @@ impl SessionManager {
     }
 
     pub fn stop_session(&self, app: &AppHandle, profile_id: &str) -> Result<(), String> {
-        let (pid, bridge_stop) = {
+        let (pid, pid_stamp, session_id, bridge_stop) = {
             let sessions = self.sessions.lock().unwrap();
             let Some(s) = sessions.get(profile_id) else {
                 return Ok(());
@@ -1075,51 +1119,92 @@ impl SessionManager {
                 Some(SessionControl::Bridge(tx)) => Some(tx.clone()),
                 _ => None,
             };
-            (s.summary.pid, stop_tx)
+            (s.summary.pid, s.pid_stamp.clone(), s.session_id, stop_tx)
         };
 
         if let Some(tx) = bridge_stop {
             let _ = tx.send(BridgeCommand::Stop);
         }
 
-        // Backends are children of the wrapper (reparented under the app), so a
-        // stop must kill the whole session tree, not just the sidecar pid — on
-        // macOS Seatbelt there is no container teardown to reap orphans.
         #[cfg(unix)]
-        let tree = if pid > 0 {
-            session_tree(pid)
-        } else {
-            HashSet::new()
-        };
-        #[cfg(unix)]
-        for p in &tree {
-            unsafe {
-                libc::kill(*p as libc::pid_t, libc::SIGTERM);
-            }
-        }
-
-        // Wait briefly for clean exit, otherwise escalate to SIGKILL and drop from map
-        for _ in 0..20 {
-            if !self.sessions.lock().unwrap().contains_key(profile_id) {
+        {
+            // Never signal a PID whose identity no longer matches the process
+            // launched: the OS may have reused it for an unrelated process.
+            let still_ours = pid == 0
+                || pid_stamp.is_none()
+                || process_start_stamp(pid) == pid_stamp;
+            if !still_ours {
+                self.remove_session_if_id(app, profile_id, session_id);
                 return Ok(());
             }
-            std::thread::sleep(std::time::Duration::from_millis(50));
-        }
-
-        #[cfg(unix)]
-        for p in &tree {
-            unsafe {
-                libc::kill(*p as libc::pid_t, libc::SIGKILL);
+            if pid > 0 {
+                // Backends are children of the wrapper (reparented under the
+                // app), so a stop must kill the whole session tree, not just
+                // the sidecar pid — on macOS Seatbelt there is no container
+                // teardown to reap orphans. Re-derive the tree before each
+                // signal round so a stale snapshot is never killed.
+                for p in &session_tree(pid) {
+                    unsafe {
+                        libc::kill(*p as libc::pid_t, libc::SIGTERM);
+                    }
+                }
+                for _ in 0..20 {
+                    let gone = {
+                        let sessions = self.sessions.lock().unwrap();
+                        sessions
+                            .get(profile_id)
+                            .map(|s| s.session_id != session_id)
+                            .unwrap_or(true)
+                    };
+                    if gone || !pid_alive(pid) {
+                        self.remove_session_if_id(app, profile_id, session_id);
+                        return Ok(());
+                    }
+                    std::thread::sleep(std::time::Duration::from_millis(50));
+                }
+                // Still present: re-verify identity, then escalate on a fresh tree.
+                if pid_stamp.is_some() && process_start_stamp(pid) != pid_stamp {
+                    self.remove_session_if_id(app, profile_id, session_id);
+                    return Ok(());
+                }
+                for p in &session_tree(pid) {
+                    unsafe {
+                        libc::kill(*p as libc::pid_t, libc::SIGKILL);
+                    }
+                }
+                for _ in 0..20 {
+                    if !pid_alive(pid) {
+                        break;
+                    }
+                    std::thread::sleep(std::time::Duration::from_millis(50));
+                }
+                if pid_alive(pid) {
+                    return Err(format!(
+                        "{} did not stop after SIGKILL — close it manually and retry",
+                        profile_id
+                    ));
+                }
             }
+            self.remove_session_if_id(app, profile_id, session_id);
+            return Ok(());
         }
 
-        self.sessions.lock().unwrap().remove(profile_id);
-        self.pending_asks
-            .lock()
-            .unwrap()
-            .retain(|_, ask| ask.profile_id != profile_id);
-        self.emit_sessions_and_refresh_trays(app, false);
-        Ok(())
+        #[cfg(not(unix))]
+        {
+            for _ in 0..20 {
+                if !self.sessions.lock().unwrap().contains_key(profile_id) {
+                    return Ok(());
+                }
+                std::thread::sleep(std::time::Duration::from_millis(50));
+            }
+            self.sessions.lock().unwrap().remove(profile_id);
+            self.pending_asks
+                .lock()
+                .unwrap()
+                .retain(|_, ask| ask.profile_id != profile_id);
+            self.emit_sessions_and_refresh_trays(app, false);
+            Ok(())
+        }
     }
 
     pub fn stop_all_gui_sessions(&self, app: &AppHandle) {
@@ -1183,6 +1268,7 @@ impl SessionManager {
                 control: None,
                 runtime_profile: profile.clone(),
                 session_id,
+                pid_stamp: process_start_stamp(pid),
             },
         );
 
@@ -1621,9 +1707,9 @@ fn session_tree(root: u32) -> HashSet<u32> {
 
 /// Processes whose executable is the profile's target, excluding everything
 /// sandbox-it owns. On macOS there is no /proc: `ps` gives pid + executable,
-/// matched by full path, with a basename fallback for bare-name launches —
-/// shortcut: basename match can collide across same-named binaries, upgrade
-/// to lsof-based path resolution if that ever matters.
+/// matched by full path, with a basename fallback only when `ps` reported a
+/// bare name (no slash) — a full path from another directory never matches
+/// by basename alone.
 #[cfg(target_os = "linux")]
 fn find_external_instances(proc_root: &str, exe: &Path, exclude: &HashSet<u32>) -> Vec<LaunchConflict> {
     let name = exe
@@ -1668,7 +1754,11 @@ fn find_external_instances_in_table(
             continue;
         }
         let comm_path = Path::new(comm);
-        if comm_path == exe || comm_path.file_name().is_some_and(|n| n == name.as_str()) {
+        // Basename fallback only when `ps` reported a bare name (no slash):
+        // a full path from another directory must not match by basename alone.
+        if comm_path == exe
+            || (!comm.contains('/') && comm_path.file_name().is_some_and(|n| n == name.as_str()))
+        {
             conflicts.push(LaunchConflict {
                 pid: *pid,
                 name: name.clone(),
@@ -1719,9 +1809,9 @@ fn stop_external_instances(app: &AppHandle, id: &str) -> Result<(), String> {
 
 /// Conflict scan for the headless `--run` path: no AppHandle, so the session
 /// manager can't be consulted — sandboxed copies are recognised by a
-/// sandbox-it/srt-sidecar/bwrap ancestor instead.
-/// shortcut: a daemonised backend that reparents to init loses that ancestry
-/// and would be reported as a conflict; rare enough to live with.
+/// sandbox-it/srt-sidecar/bwrap ancestor instead. A daemonised backend that
+/// reparents to init (ppid 1) loses that ancestry, so ppid-1 matches are
+/// suppressed while a sandbox process is running.
 pub fn headless_launch_conflicts(profile_id: &str) -> Result<Vec<LaunchConflict>, String> {
     let profile = ProfileStore::from_default_paths()?.get(profile_id)?;
     let Some(exe) = resolve_target_exe(&profile.target.command) else {
@@ -1747,11 +1837,15 @@ pub fn headless_launch_conflicts(profile_id: &str) -> Result<Vec<LaunchConflict>
             .unwrap_or_default();
         let mut parentage = HashMap::new();
         let mut conflicts = Vec::new();
+        let mut any_sandboxed_process = false;
         if let Ok(entries) = std::fs::read_dir("/proc") {
             for entry in entries.flatten() {
                 let Ok(pid) = entry.file_name().to_string_lossy().parse::<u32>() else {
                     continue;
                 };
+                if is_sandboxed_comm(&crate::proc_tree::comm_of("/proc", pid)) {
+                    any_sandboxed_process = true;
+                }
                 if let Ok(stat) = std::fs::read_to_string(entry.path().join("stat")) {
                     if let Some(close) = stat.rfind(')') {
                         if let Some(ppid) = stat[close + 1..]
@@ -1776,6 +1870,12 @@ pub fn headless_launch_conflicts(profile_id: &str) -> Result<Vec<LaunchConflict>
             }
         }
         conflicts.retain(|c| !has_sandboxed_ancestor_in_linux(&parentage, c.pid));
+        // A daemonised backend reparents to init (ppid 1) and loses its
+        // sandboxed ancestry; when a sandbox process is running, a ppid-1
+        // match is more likely that backend than a genuine external instance.
+        if any_sandboxed_process {
+            conflicts.retain(|c| parentage.get(&c.pid).copied() != Some(1));
+        }
         conflicts.sort_by_key(|c| c.pid);
         Ok(conflicts)
     }

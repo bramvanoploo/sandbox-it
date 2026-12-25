@@ -11,6 +11,7 @@
   import { profilesApi } from '$lib/api/profiles';
   import { sessionsApi } from '$lib/api/sessions';
   import type { AppProfile, AppType, CommandParameter } from '$lib/types/profile';
+  import { cloneProfile } from './profile-edit';
 
   interface Props {
     profile: AppProfile;
@@ -78,7 +79,7 @@
     saving = true;
     saveError = null;
     try {
-      const next = JSON.parse(JSON.stringify(profile)) as AppProfile;
+      const next = cloneProfile(profile);
       next.name = name.trim();
       next.appType = appType;
       next.target.command = command.trim();

@@ -29,10 +29,71 @@ enum BridgeClientMsg {
         #[serde(rename = "profileId")]
         profile_id: String,
         pid: u32,
+        token: String,
     },
     SidecarEvent {
         line: String,
     },
+}
+
+#[cfg(unix)]
+static BRIDGE_TOKEN: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+
+#[cfg(unix)]
+fn bridge_token_path() -> Option<std::path::PathBuf> {
+    crate::paths::daemon_socket_path()
+        .ok()
+        .and_then(|p| p.parent().map(|d| d.join("bridge-token")))
+}
+
+#[cfg(unix)]
+fn read_bridge_token() -> Option<String> {
+    bridge_token_path()
+        .and_then(|p| fs::read_to_string(p).ok())
+        .map(|s| s.trim().to_string())
+        .filter(|s| !s.is_empty())
+}
+
+#[cfg(unix)]
+fn generate_bridge_token() -> String {
+    let mut bytes = [0u8; 16];
+    let mut read = 0;
+    if let Ok(mut f) = File::open("/dev/urandom") {
+        use std::io::Read;
+        while read < bytes.len() {
+            match f.read(&mut bytes[read..]) {
+                Ok(0) => break,
+                Ok(n) => read += n,
+                Err(_) => break,
+            }
+        }
+    }
+    if read < bytes.len() {
+        // Fallback: time + pid — still unpredictable enough for a local socket.
+        let nanos = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_nanos())
+            .unwrap_or(0);
+        bytes = [
+            (nanos >> 56) as u8,
+            (nanos >> 48) as u8,
+            (nanos >> 40) as u8,
+            (nanos >> 32) as u8,
+            (nanos >> 24) as u8,
+            (nanos >> 16) as u8,
+            (nanos >> 8) as u8,
+            nanos as u8,
+            (std::process::id() >> 8) as u8,
+            std::process::id() as u8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+        ];
+    }
+    bytes.iter().map(|b| format!("{b:02x}")).collect()
 }
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -50,6 +111,13 @@ pub fn start_daemon_socket_server(app: AppHandle) {
     if let Some(parent) = sock_path.parent() {
         let _ = fs::create_dir_all(parent);
         let _ = fs::set_permissions(parent, fs::Permissions::from_mode(0o700));
+    }
+    // Per-daemon token: --run clients must present it in Hello, so a stray
+    // local process cannot register a session or inject sidecar events.
+    let token = BRIDGE_TOKEN.get_or_init(generate_bridge_token).clone();
+    if let Some(token_path) = bridge_token_path() {
+        let _ = fs::write(&token_path, &token);
+        let _ = fs::set_permissions(&token_path, fs::Permissions::from_mode(0o600));
     }
     let _ = fs::remove_file(&sock_path);
 
@@ -82,9 +150,17 @@ fn handle_bridge_client(app: AppHandle, stream: UnixStream) {
     let Some(Ok(first_line)) = lines.next() else {
         return;
     };
-    let Ok(BridgeClientMsg::Hello { profile_id, pid }) = serde_json::from_str(&first_line) else {
+    let Ok(BridgeClientMsg::Hello {
+        profile_id,
+        pid,
+        token,
+    }) = serde_json::from_str(&first_line)
+    else {
         return;
     };
+    if pid == 0 || BRIDGE_TOKEN.get().map(|t| t.as_str()) != Some(token.as_str()) {
+        return;
+    }
 
     let Ok(profile) = ProfileStore::from_default_paths().and_then(|s| s.get(&profile_id)) else {
         return;
@@ -255,6 +331,10 @@ fn run_with_tray_bridge(
     work_dir: Option<&Path>,
     mut stream: UnixStream,
 ) -> i32 {
+    let Some(token) = read_bridge_token() else {
+        eprintln!("sandbox-it: daemon bridge token missing; refusing to register session");
+        return 1;
+    };
     let Ok((events_r, events_w)) = create_pipe_pair() else {
         return 1;
     };
@@ -304,6 +384,7 @@ fn run_with_tray_bridge(
     if let Ok(hello) = serde_json::to_string(&BridgeClientMsg::Hello {
         profile_id: profile.id.clone(),
         pid,
+        token,
     }) {
         let _ = writeln!(stream, "{hello}");
         let _ = stream.flush();
@@ -369,9 +450,13 @@ mod tests {
         let hello = serde_json::to_string(&BridgeClientMsg::Hello {
             profile_id: "opencode".to_string(),
             pid: 4242,
+            token: "tok".to_string(),
         })
         .unwrap();
-        assert_eq!(hello, r#"{"type":"hello","profileId":"opencode","pid":4242}"#);
+        assert_eq!(
+            hello,
+            r#"{"type":"hello","profileId":"opencode","pid":4242,"token":"tok"}"#
+        );
         assert!(matches!(
             serde_json::from_str::<BridgeClientMsg>(&hello).unwrap(),
             BridgeClientMsg::Hello { pid: 4242, .. }

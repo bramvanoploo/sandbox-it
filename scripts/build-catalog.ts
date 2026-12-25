@@ -159,13 +159,14 @@ export function checkCollisions(entries: CatalogEntry[]): string[] {
 
 // ---------------------------------------------------------------------------
 // Mirror of src-tauri/src/profiles/presets.rs (build_preset_sandbox).
-// Rust stays the runtime authority; Task 4's sidecar tests catch drift.
+// Rust stays the runtime authority; scripts/presets-parity.test.ts checks
+// that this mirror's preset ids match the Rust definitions.
 // ---------------------------------------------------------------------------
 
 const BASELINE_DENY_READ = ['~/.ssh', '~/.aws', '~/.gnupg', '~/.config/gcloud', '~/.kube'];
 const BASELINE_DENY_WRITE = ['.env'];
 
-const PRESET_IDS: Record<Category, string[]> = {
+export const PRESET_IDS: Record<Category, string[]> = {
   'ai-agent': ['project-only', 'local-offline', 'full-dev'],
   'web-browser': ['safe-browsing', 'meetings-ready', 'offline-browsing', 'mic-only-browsing'],
   'audio-production': ['offline-studio', 'connected-studio'],
@@ -214,7 +215,7 @@ function aiAgentCapabilities(appType: string): RuntimeConfig {
     : { pty: true };
 }
 
-function buildPresetConfig(
+export function buildPresetConfig(
   category: Category,
   presetId: string,
   appType: string,

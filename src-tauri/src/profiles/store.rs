@@ -8,6 +8,9 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 // Pid alone collides when two threads of one process write the same profile at once.
 static TMP_SEQ: AtomicU64 = AtomicU64::new(0);
+// Serializes profile saves: two tabs saving whole-profile clones at once
+// must not interleave, or one edit silently overwrites the other.
+static SAVE_LOCK: Mutex<()> = Mutex::new(());
 static PROFILES_CACHE: OnceLock<Mutex<Option<Vec<AppProfile>>>> = OnceLock::new();
 
 pub fn cached_profiles() -> Vec<AppProfile> {
@@ -441,11 +444,21 @@ impl ProfileStore {
         }
         sync_profile_invariants(profile);
 
-        // shortcut: profile and runtime writes aren't atomic as a pair; a failed
-        // runtime write leaves the stored profile newer — self-heals on next save.
-        atomic_write_json(&profile_path, profile)?;
-
+        // Hold the save lock across both writes so concurrent saves cannot
+        // interleave. Runtime first: if the profile write then fails, roll
+        // the runtime back to the previously stored profile so the two files
+        // never disagree.
+        let _save_guard = SAVE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let previous = self.get(&profile.id).ok();
         self.write_runtime_only(profile, seccomp_apply_path)?;
+        if let Err(err) = atomic_write_json(&profile_path, profile) {
+            if let Some(old) = previous {
+                let _ = self.write_runtime_only(&old, seccomp_apply_path);
+            } else if let Ok(runtime_path) = self.runtime_path(&profile.id) {
+                let _ = fs::remove_file(runtime_path);
+            }
+            return Err(err);
+        }
         invalidate_profiles_cache();
 
         Ok(profile.clone())
@@ -769,23 +782,9 @@ impl ProfileStore {
         let runtime_path = self.runtime_path(id)?;
         let wrapper_path = self.runtime_dir.join(format!("{id}.contain.sh"));
 
-        fs::remove_file(&profile_path).map_err(|err| {
-            if err.kind() == ErrorKind::NotFound {
-                format!("Profile '{id}' not found")
-            } else {
-                format!("Failed deleting profile '{id}': {err}")
-            }
-        })?;
-
-        let wrapper_err = match fs::remove_file(&wrapper_path) {
-            Ok(()) => None,
-            Err(err) if err.kind() == ErrorKind::NotFound => None,
-            Err(err) => Some(format!(
-                "failed removing backend wrapper {}: {err}",
-                wrapper_path.display()
-            )),
-        };
-
+        // Derived files first, profile last: a failure leaves the profile
+        // (and its retry) intact instead of orphaning runtime/wrapper files.
+        let mut errors: Vec<String> = Vec::new();
         let runtime_err = match fs::remove_file(&runtime_path) {
             Ok(()) => None,
             Err(err) if err.kind() == ErrorKind::NotFound => None,
@@ -794,12 +793,32 @@ impl ProfileStore {
                 runtime_path.display()
             )),
         };
+        if let Some(e) = runtime_err {
+            errors.push(e);
+        }
+        let wrapper_err = match fs::remove_file(&wrapper_path) {
+            Ok(()) => None,
+            Err(err) if err.kind() == ErrorKind::NotFound => None,
+            Err(err) => Some(format!(
+                "failed removing backend wrapper {}: {err}",
+                wrapper_path.display()
+            )),
+        };
+        if let Some(e) = wrapper_err {
+            errors.push(e);
+        }
+        match fs::remove_file(&profile_path) {
+            Ok(()) => {}
+            Err(err) if err.kind() == ErrorKind::NotFound => {
+                return Err(format!("Profile '{id}' not found"));
+            }
+            Err(err) => errors.push(format!("Failed deleting profile '{id}': {err}")),
+        }
         invalidate_profiles_cache();
-        match (runtime_err, wrapper_err) {
-            (None, None) => Ok(()),
-            (Some(r), None) => Err(format!("Deleted profile '{id}', but {r}")),
-            (None, Some(w)) => Err(format!("Deleted profile '{id}', but {w}")),
-            (Some(r), Some(w)) => Err(format!("Deleted profile '{id}', but {r}; {w}")),
+        if errors.is_empty() {
+            Ok(())
+        } else {
+            Err(errors.join("; "))
         }
     }
 }
