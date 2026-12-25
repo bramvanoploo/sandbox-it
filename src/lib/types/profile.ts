@@ -82,6 +82,11 @@ export interface SeccompConfig {
   applyPath?: string;
 }
 
+export interface TelemetryConfig {
+  /** Emit file-block events to the Activity log. Default true; false opts out. */
+  filesystem?: boolean;
+}
+
 export type CredentialMode = 'deny' | 'mask';
 
 export interface CredentialFileConfig {
@@ -106,6 +111,7 @@ export interface SandboxRuntimeConfig {
   filesystem: FilesystemConfig;
   credentials?: CredentialsConfig;
   seccomp?: SeccompConfig;
+  telemetry?: TelemetryConfig;
   allowBrowserProcess?: boolean;
   allowAppleEvents?: boolean;
   allowProcessSignals?: boolean;

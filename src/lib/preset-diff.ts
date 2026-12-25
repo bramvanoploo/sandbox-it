@@ -37,6 +37,7 @@ export type SandboxFieldKey =
   | 'fs.denyWrite'
   | 'fs.allowGitConfig'
   | 'fs.allowDevices'
+  | 'telemetry.filesystem'
   | 'cred.files'
   | 'cred.envVars'
   | 'cred.allowPlaintextInject'
@@ -183,6 +184,15 @@ const FIELD_META: FieldMeta[] = [
       p.sandbox.filesystem.allowDevices = b.filesystem.allowDevices
         ? [...b.filesystem.allowDevices]
         : undefined;
+    },
+  },
+  {
+    key: 'telemetry.filesystem',
+    area: 'hardware',
+    label: 'File-block telemetry',
+    read: (c) => c.telemetry?.filesystem ?? true,
+    reset: (p, b) => {
+      p.sandbox.telemetry = b.telemetry ? { ...b.telemetry } : undefined;
     },
   },
   {

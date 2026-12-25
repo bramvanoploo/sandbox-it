@@ -27,6 +27,9 @@
 
   const changed = $derived(diffSandbox({ sandbox: profile.sandbox, baseline, inference: profile.inferenceServers }));
 
+  /** File-block telemetry in the Activity log (default on; runtime telemetry.filesystem). */
+  const telemetryOn = $derived(profile.sandbox.telemetry?.filesystem ?? true);
+
   /** Capabilities that outright break this app when off (locked while on; warned when off). */
   const required = $derived(new Map(requiredCapabilities(profile).map((r) => [r.key, r.reason])));
   /** Degrade-only capabilities currently off (advisory note, never locked). */
@@ -139,6 +142,12 @@
     } else {
       delete next.sandbox[key];
     }
+    await persist(next);
+  }
+
+  async function toggleFileTelemetry(checked: boolean) {
+    const next = cloneProfile(profile);
+    next.sandbox.telemetry = { filesystem: checked };
     await persist(next);
   }
 
@@ -338,6 +347,35 @@
           {/each}
         </div>
       {/if}
+    </Card>
+  {/if}
+
+  {#if expertMode && !isMacOS}
+    <Card class="p-4 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-sm font-semibold">File activity telemetry</h3>
+        {#if changed.has('telemetry.filesystem')}
+          <ModifiedField onReset={() => resetAction('telemetry.filesystem')} disabled={saving} />
+        {/if}
+      </div>
+      <div class="flex items-center justify-between gap-4 rounded-md border border-border bg-muted/60 px-3 py-2.5">
+        <div class="min-w-0">
+          <p class="text-xs font-medium">Log file-block events</p>
+          <p class="text-[11px] text-muted-foreground">
+            {telemetryOn
+              ? 'Show blocked file reads and writes from this app in the Activity log.'
+              : 'Off — file-block events are hidden from the Activity log; network and session events still appear.'}
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <Switch
+            aria-label="Log file-block events"
+            checked={telemetryOn}
+            disabled={saving}
+            onchange={(nextVal) => toggleFileTelemetry(nextVal)}
+          />
+        </div>
+      </div>
     </Card>
   {/if}
 </div>
