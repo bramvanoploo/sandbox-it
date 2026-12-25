@@ -941,7 +941,6 @@
             <ActivityTab
               profile={selectedProfile}
               entries={selectedActivity}
-              {isLinux}
               onCleared={() => {
                 if (selectedProfile) {
                   activityByProfile = { ...activityByProfile, [selectedProfile.id]: [] };

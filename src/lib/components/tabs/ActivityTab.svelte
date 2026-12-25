@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ArrowDownUp, Ban, Check, Info, Search, Trash2 } from '@lucide/svelte';
+  import { ArrowDownUp, Ban, Check, Search, Trash2 } from '@lucide/svelte';
   import Badge from '$lib/components/ui/badge/Badge.svelte';
   import Button from '$lib/components/ui/button/Button.svelte';
   import Card from '$lib/components/ui/card/Card.svelte';
@@ -11,11 +11,10 @@
   interface Props {
     profile: AppProfile;
     entries: ActivityEntry[];
-    isLinux: boolean;
     onCleared: () => void;
   }
 
-  let { profile, entries, isLinux, onCleared }: Props = $props();
+  let { profile, entries, onCleared }: Props = $props();
 
   type OutcomeFilter = 'all' | 'blocked' | 'allowed';
 
@@ -30,13 +29,6 @@
   let visibleLimit = $state(VISIBLE_STEP);
   let inFlightTarget = $state<string | null>(null);
   let actionMessage = $state<string | null>(null);
-
-  const linuxFilesTelemetryLimited = $derived.by(() => {
-    if (!isLinux) return false;
-    const c = profile.sandbox.capabilities;
-    if (!c) return false;
-    return c.display || c.audioPlayback || c.audioCapture || c.desktopPortals;
-  });
 
   const filteredEntries = $derived(
     filterAndSortActivity(entries, {
@@ -155,16 +147,6 @@
         <Input bind:value={keyword} placeholder="Filter by domain, path…" class="pl-8" />
       </div>
     </div>
-
-    {#if linuxFilesTelemetryLimited && selectedTypes.has('files')}
-      <div
-        class="rounded-md border border-border bg-muted/50 px-3 py-2 text-[11px] text-muted-foreground flex items-center gap-2"
-      >
-        <Info class="size-3.5 shrink-0" />
-        File blocking is enforced by the sandbox, though live file-block telemetry is unavailable on
-        Linux while Display or Audio capabilities are active.
-      </div>
-    {/if}
 
     {#if actionMessage}
       <div class="rounded-md border border-border bg-muted/50 px-3 py-2 text-xs">
