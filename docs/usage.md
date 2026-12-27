@@ -27,7 +27,7 @@ ai-agent profiles end with an **Inference** step in the wizard (and the Inferenc
 - **Credentials** — hide files and env vars (deny or mask); unknown credential keys the GUI doesn't model are preserved on save. On macOS, file masking degrades to deny.
 - **Prompts** — let the sandboxed app ask for permission at runtime instead of pre-approving everything: network and filesystem prompts, per-item mute, and "always allow" lists.
 - **Activity** — live log of blocked and allowed events; one-click **allow/deny** for blocked domains, which hot-swaps into the running session without restarting it.
-- **Launch** — working directory, extra command parameters/args, and native launcher install/remove.
+- **Launch** — working directory, extra command parameters/args, declared backends, and native launcher install/remove.
 
 Each profile carries an **expert mode** switch (default off) that reveals advanced controls — git-config access, device nodes, local binding, unauthenticated proxy, Unix sockets. It is UI-only: toggling it never marks the profile customized and never reaches the runtime config.
 
@@ -36,7 +36,7 @@ Each profile carries an **expert mode** switch (default off) that reveals advanc
 - **From the GUI** — the Launch button starts the app as a monitored session; live status (Protected / Unprotected · PID) shows in the header and sidebar.
 - **From your app menu** — install a native launcher (`.desktop` on Linux/WSL2, wrapper `.app` on macOS) to run the app sandboxed without opening Sandbox-It. The launcher calls the headless sidecar directly. On macOS, TUI/CLI wrappers open in Terminal by default; set `SANDBOX_IT_TERMINAL` to use another terminal app.
 - **Single-instance launch** — if the app is already running outside the sandbox, Sandbox-It prompts you to stop the running copy and start the sandboxed session; the headless launcher enforces the same rule.
-- **Declared backends** — a profile can declare backends (Overview → Backends card) that launch **inside** the app's sandbox at launch time, sharing one sandbox with the app. There is no mid-run warning or containment prompt.
+- **Declared backends** — a profile can declare backends (Launch → Backends card) that launch **inside** the app's sandbox at launch time, sharing one sandbox with the app. There is no mid-run warning or containment prompt.
 - **Test/learn mode** — GUI-launched sessions stream events live so you can watch what the app *would* have done and tighten the profile.
 
 ## Tray & windows

@@ -172,7 +172,7 @@
         },
         {
           label: 'Declared backends',
-          text: 'Backends declared on Overview → Backends launch inside the same sandbox as the app at start time.',
+          text: 'Backends declared on Launch → Backends launch inside the same sandbox as the app at start time.',
         },
         {
           label: 'Live monitoring',
