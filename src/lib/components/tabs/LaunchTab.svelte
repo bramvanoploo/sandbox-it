@@ -11,7 +11,7 @@
   import { profilesApi } from '$lib/api/profiles';
   import { sessionsApi } from '$lib/api/sessions';
   import type { AppProfile, AppType, BackendDecl, CommandParameter } from '$lib/types/profile';
-  import { cloneProfile, saveBackends } from './profile-edit';
+  import { cloneProfile, saveBackends, splitCommandArgs } from './profile-edit';
 
   interface Props {
     profile: AppProfile;
@@ -42,20 +42,41 @@
   let deleting = $state(false);
 
   const backends = $derived(profile.backends ?? []);
+  let lastLaunchKey = '';
+  let lastProfileId = '';
 
   $effect(() => {
-    name = profile.name;
-    command = profile.target.command;
-    parameters = profile.target.parameters.map((p) => ({ ...p }));
-    workingDir = profile.target.workingDir ?? '';
-    appType = profile.appType;
-    chromiumProxyHint = profile.target.chromiumProxyHint;
-    useHostAppData = profile.useHostAppData ?? false;
-    confirmDelete = false;
-    saveError = null;
-    newBackendName = '';
-    newBackendCommand = '';
-    backendsError = null;
+    const launchKey = JSON.stringify([
+      profile.id,
+      profile.name,
+      profile.target.command,
+      profile.target.parameters,
+      profile.target.workingDir ?? '',
+      profile.appType,
+      profile.target.chromiumProxyHint,
+      profile.useHostAppData ?? false,
+    ]);
+    if (launchKey !== lastLaunchKey) {
+      lastLaunchKey = launchKey;
+      name = profile.name;
+      command = profile.target.command;
+      parameters = profile.target.parameters.map((p) => ({ ...p }));
+      workingDir = profile.target.workingDir ?? '';
+      appType = profile.appType;
+      chromiumProxyHint = profile.target.chromiumProxyHint;
+      useHostAppData = profile.useHostAppData ?? false;
+      saveError = null;
+    }
+  });
+
+  $effect(() => {
+    if (profile.id !== lastProfileId) {
+      lastProfileId = profile.id;
+      confirmDelete = false;
+      newBackendName = '';
+      newBackendCommand = '';
+      backendsError = null;
+    }
   });
 
   async function browseCommand() {
@@ -124,15 +145,19 @@
   }
 
   async function addBackend() {
-    const name = newBackendName.trim();
-    // shortcut: whitespace split only — no quoted args; add a real argv split
-    // if a backend command ever needs arguments containing spaces.
-    const command = newBackendCommand.trim().split(/\s+/).filter(Boolean);
-    if (!name || command.length === 0) {
+    const backendName = newBackendName.trim();
+    let backendCommand: string[];
+    try {
+      backendCommand = splitCommandArgs(newBackendCommand);
+    } catch (err) {
+      backendsError = err instanceof Error ? err.message : String(err);
+      return;
+    }
+    if (!backendName || backendCommand.length === 0) {
       backendsError = 'Name and command are required.';
       return;
     }
-    if (await persistBackends([...backends, { name, command }])) {
+    if (await persistBackends([...backends, { name: backendName, command: backendCommand }])) {
       newBackendName = '';
       newBackendCommand = '';
     }

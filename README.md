@@ -53,6 +53,7 @@ Sandbox-It gives each app a minimal, explicit policy — the files it may write,
 - **Native launchers** — install a `.desktop` entry (Linux/WSL2) or wrapper `.app` bundle (macOS) that runs the app sandboxed directly from your app menu.
 - **Single-instance launch guard** — launching an app that is already running outside the sandbox prompts you to stop the running copy and start the sandboxed one; the headless launcher enforces the same rule.
 - **System tray, autostart & diagnostics** — active sessions at a glance (optional per-app icons), optional login start, and an environment check reporting missing sandbox dependencies and platform caveats.
+- **Update notifications** — periodic GitHub release checks with an in-app banner and tray indicator; signed self-update on macOS `.app` and Linux AppImage, dismissible notices elsewhere, release notes shown once after updating.
 
 ## Supported Platforms
 

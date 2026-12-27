@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount, untrack } from 'svelte';
+  import { SvelteSet } from 'svelte/reactivity';
   import { invoke, isTauri } from '@tauri-apps/api/core';
   import { listen } from '@tauri-apps/api/event';
   import { getCurrentWindow } from '@tauri-apps/api/window';
@@ -135,7 +136,16 @@
 
   let sessions = $state<SessionSummary[]>([]);
   let activityByProfile = $state<Record<string, ActivityEntry[]>>({});
+  let restartPendingProfiles = new SvelteSet<string>();
   let sessionError = $state<string | null>(null);
+
+  // Drop restart offers once an app stops (it picks up new rules on next launch).
+  $effect(() => {
+    const activeIds = new Set(sessions.map((s) => s.profileId));
+    for (const id of [...restartPendingProfiles]) {
+      if (!activeIds.has(id)) restartPendingProfiles.delete(id);
+    }
+  });
   let launching = $state(false);
   let launchConflicts = $state<LaunchConflict[] | null>(null);
 
@@ -892,6 +902,13 @@
               profile={selectedProfile}
               entries={selectedActivity}
               isRunning={Boolean(selectedSession)}
+              restartPending={restartPendingProfiles.has(selectedProfile.id)}
+              onMarkRestartPending={() => {
+                if (selectedProfile) restartPendingProfiles.add(selectedProfile.id);
+              }}
+              onClearRestartPending={() => {
+                if (selectedProfile) restartPendingProfiles.delete(selectedProfile.id);
+              }}
               onCleared={() => {
                 if (selectedProfile) {
                   activityByProfile = { ...activityByProfile, [selectedProfile.id]: [] };

@@ -61,7 +61,6 @@ function makeProfile(id: string, name: string, extra: Record<string, unknown> = 
     customized: true,
     target: { command: '/bin/true', parameters: [], args: [], chromiumProxyHint: false },
     launcher: { installed: true, path: '/bin/true' },
-    prompts,
     ...extra,
   };
 }

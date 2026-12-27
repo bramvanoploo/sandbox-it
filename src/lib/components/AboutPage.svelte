@@ -115,7 +115,7 @@
     {
       id: 'per-app-tabs',
       title: 'Per-app tabs',
-      paragraphs: ['Every configured app has eight tabs for inspecting and adjusting its sandbox:'],
+      paragraphs: ['Every configured app has seven tabs for inspecting and adjusting its sandbox:'],
       bullets: [
         {
           label: 'Overview',
@@ -143,7 +143,7 @@
         },
         {
           label: 'Launch',
-          text: 'Working directory, extra command parameters/arguments, and native launcher install/remove.',
+          text: 'Working directory, extra command parameters/arguments, declared backends, and native launcher install/remove.',
         },
       ],
       footer:
@@ -160,7 +160,7 @@
         },
         {
           label: 'Native launchers',
-          text: 'Install a .desktop entry (Linux/WSL2) or wrapper .app bundle (macOS) to launch via the headless sidecar directly. On macOS, TUI/CLI wrappers open in Terminal (override with SANDBOX_IT_TERMINAL).',
+          text: 'Install a .desktop entry (Linux/WSL2) or wrapper .app bundle (macOS) that runs sandbox-it --run, bridging through the hidden tray host and falling back to the headless sidecar directly if unavailable. On macOS, TUI/CLI wrappers open in Terminal (override with SANDBOX_IT_TERMINAL).',
         },
         {
           label: 'Single-instance guard',

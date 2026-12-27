@@ -82,9 +82,7 @@ sandboxed app is running.
   at startup, after a short grace period so a launch in flight is not killed) and its window was
   never shown.
 - Tray Quit is unavailable while any session is running.
-- Known limit: a tray *host* can be missing on Linux (GNOME without AppIndicator, WSLg). Tray init
-  succeeds but no icon appears. `should_show_window` covers init failure only; this case is not
-  detectable, so the guarantee is "reachable", not "visible".
+- Known limit: a tray *host* can be missing on Linux (GNOME without AppIndicator, WSLg). Linux/WSLg tray-host probing checks WSL environment indicators and `org.kde.StatusNotifierWatcher` (`IsStatusNotifierHostRegistered`), falling back to showing the window when no tray host is registered; when the probe tooling or session bus itself is unavailable, it fails open.
 
 ### 3. Activity as the review surface
 
@@ -92,7 +90,12 @@ sandboxed app is running.
   `denyRead`), and the button is shown for them.
 - seccomp rows stay display-only — no grantable rule exists for them.
 - Add a search box over targets.
-- The tray already badges on `blocked_count > 0`; surface the count in the tray menu text.
+- The tray already badges on `blocked_count > 0`; surface the count in the tray menu text
+  (including secondary sessions in the "Other Running Apps" submenu).
+- After a filesystem grant while an app is running, Activity offers **Restart**. GUI-launched
+  sessions stop and relaunch; bridged `--run` sessions advertising `canRestart` receive
+  `BridgeServerMsg::Restart` so the owning CLI process restarts the sidecar in place with
+  its TTY still attached.
 
 ## Left to the builder
 

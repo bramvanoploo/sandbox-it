@@ -26,7 +26,7 @@ export interface ActivityEntry {
   count: number;
   outcome: ActivityOutcome;
   kind: ActivityKind;
-  /** macOS read denials arrive as filesystem events; Allow grants writes only. */
+  /** Read denial (e.g. macOS Seatbelt file-read-*); the Allow action grants read access for these and write access otherwise. */
   readBlocked?: boolean;
   target: string;
   reason?: string | null;

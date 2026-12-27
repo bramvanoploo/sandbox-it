@@ -74,7 +74,8 @@ export function groupActivity(entries: ActivityEntry[], newestFirst: boolean): A
     if (group) {
       group.entries.push(entry);
       group.count += entry.count;
-      if (entry.lastSeen.localeCompare(group.lastSeen) > 0) {
+      const cmp = entry.lastSeen.localeCompare(group.lastSeen);
+      if (cmp > 0 || (cmp === 0 && entry.id > group.representative.id)) {
         group.lastSeen = entry.lastSeen;
         group.representative = entry;
       }

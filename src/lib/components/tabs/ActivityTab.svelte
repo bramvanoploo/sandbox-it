@@ -14,7 +14,7 @@
   import Button from '$lib/components/ui/button/Button.svelte';
   import Card from '$lib/components/ui/card/Card.svelte';
   import Input from '$lib/components/ui/input/Input.svelte';
-  import { filterAndSortActivity, groupActivity, sessionsApi } from '$lib/api/sessions';
+  import { filterAndSortActivity, groupActivity, sessionsApi, type ActivityGroup } from '$lib/api/sessions';
   import type { AppProfile } from '$lib/types/profile';
   import type { ActivityEntry, ActivityKind } from '$lib/types/session';
 
@@ -22,10 +22,21 @@
     profile: AppProfile;
     entries: ActivityEntry[];
     isRunning: boolean;
+    restartPending?: boolean;
+    onMarkRestartPending?: () => void;
+    onClearRestartPending?: () => void;
     onCleared: () => void;
   }
 
-  let { profile, entries, isRunning, onCleared }: Props = $props();
+  let {
+    profile,
+    entries,
+    isRunning,
+    restartPending = false,
+    onMarkRestartPending,
+    onClearRestartPending,
+    onCleared,
+  }: Props = $props();
 
   type OutcomeFilter = 'all' | 'blocked' | 'allowed';
 
@@ -40,15 +51,6 @@
   let inFlightTarget = $state<string | null>(null);
   let restarting = $state(false);
   let actionMessage = $state<string | null>(null);
-  // Filesystem rules are fixed at exec, so a grant only lands on the next
-  // launch — offer a restart while the app is still running. Keyed by profile
-  // so switching apps does not carry the offer over.
-  let restartPendingFor = $state<string | null>(null);
-
-  // A stopped app picked up the rules on its next launch; drop the stale offer.
-  $effect(() => {
-    if (!isRunning) restartPendingFor = null;
-  });
 
   const filteredEntries = $derived(
     filterAndSortActivity(entries, {
@@ -110,7 +112,7 @@
       // Filesystem enforcement (bwrap binds / Seatbelt) is fixed at launch —
       // unlike network rules, this grant only takes effect on the next launch.
       actionMessage = `Allowed ${entry.target} in ${profile.name}'s rules — applies on next launch.`;
-      restartPendingFor = profile.id;
+      onMarkRestartPending?.();
     } catch (err) {
       actionMessage = err instanceof Error ? err.message : String(err);
     } finally {
@@ -123,7 +125,7 @@
     actionMessage = null;
     try {
       await sessionsApi.restartApp(profile.id);
-      restartPendingFor = null;
+      onClearRestartPending?.();
       actionMessage = `${profile.name} restarted with the new rules.`;
     } catch (err) {
       actionMessage = err instanceof Error ? err.message : String(err);
@@ -163,7 +165,7 @@
       </div>
 
       <div class="flex items-center gap-1.5">
-        {#if isRunning && restartPendingFor === profile.id}
+        {#if isRunning && restartPending}
           <Button
             variant="outline"
             size="sm"
@@ -241,52 +243,61 @@
       </div>
     {:else}
       <div class="max-h-96 overflow-auto divide-y divide-border rounded-md border border-border bg-muted/60">
+        {#snippet groupContent(group: ActivityGroup, rep: ActivityEntry, multi: boolean)}
+          {#if multi}
+            {#if expanded.has(group.key)}
+              <ChevronDown class="size-3.5 shrink-0 mt-0.5 text-muted-foreground" />
+            {:else}
+              <ChevronRight class="size-3.5 shrink-0 mt-0.5 text-muted-foreground" />
+            {/if}
+          {/if}
+          <span class="min-w-0 space-y-0.5">
+            <span class="flex items-center gap-1.5 flex-wrap">
+              {#if rep.kind !== 'backend'}
+                {#if rep.outcome === 'blocked'}
+                  <Badge variant="destructive">Blocked</Badge>
+                {:else if rep.outcome === 'allowed'}
+                  <Badge variant="success">Allowed</Badge>
+                {:else}
+                  <Badge variant="secondary">Session</Badge>
+                {/if}
+              {/if}
+              <Badge variant="outline" class="capitalize">{rep.kind}</Badge>
+              {#if group.count > 1}
+                <Badge variant="secondary">×{group.count}</Badge>
+              {/if}
+              <span class="font-mono font-medium truncate">{rep.target}</span>
+            </span>
+            <span class="block text-[11px] text-muted-foreground truncate">
+              {new Date(rep.lastSeen).toLocaleTimeString()}
+              {#if rep.reason}
+                · {rep.reason}
+              {/if}
+              {#if rep.rule}
+                · rule: <span class="font-mono">{rep.rule}</span>
+              {/if}
+            </span>
+          </span>
+        {/snippet}
         {#each visibleGroups as group (group.key)}
           {@const rep = group.representative}
           {@const multi = group.entries.length > 1}
           <div>
             <div class="flex items-center justify-between gap-3 px-3 py-2 text-xs">
-              <button
-                type="button"
-                class="flex min-w-0 flex-1 items-start gap-1.5 text-left cursor-pointer"
-                aria-expanded={expanded.has(group.key)}
-                onclick={() => toggleExpanded(group.key)}
-              >
-                {#if multi}
-                  {#if expanded.has(group.key)}
-                    <ChevronDown class="size-3.5 shrink-0 mt-0.5 text-muted-foreground" />
-                  {:else}
-                    <ChevronRight class="size-3.5 shrink-0 mt-0.5 text-muted-foreground" />
-                  {/if}
-                {/if}
-                <span class="min-w-0 space-y-0.5">
-                  <span class="flex items-center gap-1.5 flex-wrap">
-                    {#if rep.kind !== 'backend'}
-                      {#if rep.outcome === 'blocked'}
-                        <Badge variant="destructive">Blocked</Badge>
-                      {:else if rep.outcome === 'allowed'}
-                        <Badge variant="success">Allowed</Badge>
-                      {:else}
-                        <Badge variant="secondary">Session</Badge>
-                      {/if}
-                    {/if}
-                    <Badge variant="outline" class="capitalize">{rep.kind}</Badge>
-                    {#if group.count > 1}
-                      <Badge variant="secondary">×{group.count}</Badge>
-                    {/if}
-                    <span class="font-mono font-medium truncate">{rep.target}</span>
-                  </span>
-                  <span class="block text-[11px] text-muted-foreground truncate">
-                    {new Date(rep.lastSeen).toLocaleTimeString()}
-                    {#if rep.reason}
-                      · {rep.reason}
-                    {/if}
-                    {#if rep.rule}
-                      · rule: <span class="font-mono">{rep.rule}</span>
-                    {/if}
-                  </span>
-                </span>
-              </button>
+              {#if multi}
+                <button
+                  type="button"
+                  class="flex min-w-0 flex-1 items-start gap-1.5 text-left cursor-pointer"
+                  aria-expanded={expanded.has(group.key)}
+                  onclick={() => toggleExpanded(group.key)}
+                >
+                  {@render groupContent(group, rep, true)}
+                </button>
+              {:else}
+                <div class="flex min-w-0 flex-1 items-start gap-1.5 text-left">
+                  {@render groupContent(group, rep, false)}
+                </div>
+              {/if}
 
               {#if rep.kind === 'network' && (rep.outcome === 'blocked' || rep.outcome === 'allowed')}
                 <Button

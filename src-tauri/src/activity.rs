@@ -542,7 +542,7 @@ mod tests {
     use std::time::{SystemTime, UNIX_EPOCH};
 
     #[test]
-    fn test_parse_sidecar_events_violation_allowed_ask_and_lifecycle() {
+    fn test_parse_sidecar_events_violation_allowed_and_lifecycle() {
         let net_block = r#"{"type":"violation","kind":"network","host":"evil.example","port":443,"reason":"allowlist","line":"blocked evil.example:443","timestamp":"2026-12-17T00:00:00.000Z"}"#;
         match parse_sidecar_event("app1", net_block) {
             ParsedSidecarEvent::Activity(e) => {

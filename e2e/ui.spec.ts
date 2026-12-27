@@ -65,6 +65,44 @@ test('blocked file entry offers an Allow action that records the path rule', asy
   );
 });
 
+test('single-entry activity rows are not expandable and restart offer persists across tab switches', async ({
+  tauriPage,
+  page,
+}) => {
+  await expect(tauriPage.getByText('Sandbox-It').first()).toBeVisible();
+  await emitMockEvent(page, 'sandbox-it://sessions-changed', [session]);
+  await tauriPage.getByRole('button', { name: /Activity/ }).first().click();
+  await expect(tauriPage.getByText('example.com')).toBeVisible();
+  await emitMockEvent(page, 'sandbox-it://activity-batch', [
+    {
+      id: 3,
+      profileId: 'e2e-ui-browser',
+      timestamp: new Date().toISOString(),
+      lastSeen: new Date().toISOString(),
+      count: 1,
+      outcome: 'blocked',
+      kind: 'network',
+      target: 'example.com',
+      reason: 'domain not allowed',
+      rule: null,
+      rawLine: 'blocked example.com',
+    },
+  ]);
+
+  // Only the multi-entry example.com group should render an aria-expanded button;
+  // the single-entry /etc/shadow row must not.
+  const expandable = tauriPage.locator('button[aria-expanded]');
+  await expect(expandable).toHaveCount(1);
+  await expect(expandable).toContainText('example.com');
+
+  await tauriPage.getByRole('button', { name: 'Allow write', exact: true }).click();
+  await expect(tauriPage.getByRole('button', { name: 'Restart E2E Browser' })).toBeVisible();
+
+  await tauriPage.getByRole('button', { name: 'Overview', exact: true }).click();
+  await tauriPage.getByRole('button', { name: /Activity/ }).first().click();
+  await expect(tauriPage.getByRole('button', { name: 'Restart E2E Browser' })).toBeVisible();
+});
+
 test('exact match activates the built-in preset and hides the save card', async ({ tauriPage, page }) => {
   await tauriPage.getByRole('button', { name: /E2E Match/ }).click();
   await expect(

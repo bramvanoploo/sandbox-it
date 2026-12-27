@@ -1311,6 +1311,18 @@ mod tests {
         assert!(store.save(&mut profile, None).is_err(), "blank argv entry rejected");
 
         profile.backends = vec![BackendDecl {
+            name: "foo\nbar".to_string(),
+            command: vec!["x".to_string()],
+        }];
+        assert!(store.save(&mut profile, None).is_err(), "newline in name rejected");
+
+        profile.backends = vec![BackendDecl {
+            name: "foo\x01bar".to_string(),
+            command: vec!["x".to_string()],
+        }];
+        assert!(store.save(&mut profile, None).is_err(), "control char in name rejected");
+
+        profile.backends = vec![BackendDecl {
             name: "relay".to_string(),
             command: vec!["browse".to_string(), "serve".to_string()],
         }];

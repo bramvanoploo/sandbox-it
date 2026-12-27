@@ -38,7 +38,7 @@
 - Consumes: `ActivityEntry` from `$lib/types/session`, `filterAndSortActivity` from this file.
 - Produces: `ActivityGroup` interface and `groupActivity(entries: ActivityEntry[], newestFirst: boolean): ActivityGroup[]`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 In `sessions.test.ts`, add a `dup` fixture of three network entries sharing `target: 'ads.example.com:443'` and `kind: 'network'` — ids 1 and 2 with `reason: 'allowlist'`, `count: 2` and `count: 3`, lastSeen `00:00:01` / `00:00:03`; id 3 with `reason: 'denylist'`, `count: 1`, lastSeen `00:00:01`. Then:
 
@@ -74,12 +74,12 @@ describe('groupActivity', () => {
 });
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `npm test -- src/lib/api/sessions.test.ts`
 Expected: FAIL — `groupActivity` is not exported.
 
-- [ ] **Step 3: Implement `ActivityGroup` and `groupActivity` in `sessions.ts`**
+- [x] **Step 3: Implement `ActivityGroup` and `groupActivity` in `sessions.ts`**
 
 ```ts
 export interface ActivityGroup {
@@ -95,12 +95,12 @@ export function groupActivity(entries: ActivityEntry[], newestFirst: boolean): A
 
 Approach: bucket entries into a `Map` keyed by `${outcome}|${kind}|${target}|${reason ?? ''}|${readBlocked === true}`; `count` is the sum of member `count`s; `lastSeen` and `representative` come from the member with the greatest `lastSeen`. Sort the result by `lastSeen` descending when `newestFirst`, ascending otherwise. Members keep their input order.
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `npm test -- src/lib/api/sessions.test.ts`
 Expected: PASS
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/lib/api/sessions.ts src/lib/api/sessions.test.ts
@@ -118,7 +118,7 @@ git commit -m "group identical activity entries in the API layer"
 - Consumes: `groupActivity` and `ActivityGroup` from Task 1.
 - Produces: nothing for other tasks (leaf change).
 
-- [ ] **Step 1: Render group rows with expandable children**
+- [x] **Step 1: Render group rows with expandable children**
 
 In `ActivityTab.svelte`:
 
@@ -129,12 +129,12 @@ In `ActivityTab.svelte`:
 - Footer: "Showing {visibleGroups.length} of {groups.length}" with the same Show-more button incrementing `visibleLimit`.
 - Empty-state check uses `visibleGroups.length === 0` (keep `entries.length === 0` for the "no events recorded" copy).
 
-- [ ] **Step 2: Verify**
+- [x] **Step 2: Verify**
 
 Run: `npm run check && npm test`
 Expected: PASS; no references to the old per-entry row loop remain.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/lib/components/tabs/ActivityTab.svelte

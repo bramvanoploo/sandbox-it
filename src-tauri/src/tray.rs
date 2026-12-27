@@ -393,8 +393,9 @@ fn build_app_tray_menu(
     builder = builder.item(&sandbox_toggle_item(app, &session.profile_id, session.mode)?);
     builder = builder.text(format!("close:{}", session.profile_id), "Close Application");
 
-    let quit = MenuItemBuilder::with_id("quit-tray", "Quit Sandbox-It (keeps running apps alive)")
-        .enabled(tray_quit_available(app.state::<SessionManager>().list_sessions().len()))
+    let quit_enabled = tray_quit_available(app.state::<SessionManager>().list_sessions().len());
+    let quit = MenuItemBuilder::with_id("quit-tray", tray_quit_label(true, quit_enabled))
+        .enabled(quit_enabled)
         .build(app)
         .map_err(|e| e.to_string())?;
 
@@ -586,6 +587,130 @@ fn tray_quit_available(session_count: usize) -> bool {
     session_count == 0
 }
 
+fn tray_quit_label(app_tray: bool, available: bool) -> &'static str {
+    match (app_tray, available) {
+        (true, true) => "Quit Sandbox-It",
+        (true, false) => "Quit Sandbox-It (stop running apps first)",
+        (false, true) => "Quit Tray",
+        (false, false) => "Quit Tray (stop running apps first)",
+    }
+}
+
+#[cfg(target_os = "linux")]
+fn parse_sni_host_registered(stdout: &str, stderr: &str, success: bool) -> Option<bool> {
+    if success {
+        let trimmed = stdout.trim();
+        if trimmed == "b true" || stdout.contains("boolean true") {
+            return Some(true);
+        }
+        if trimmed == "b false" || stdout.contains("boolean false") {
+            return Some(false);
+        }
+        return None;
+    }
+    if stderr.contains("ServiceUnknown")
+        || stderr.contains("NameHasNoOwner")
+        || stderr.contains("UnknownObject")
+        || stderr.contains("not provided by any .service")
+    {
+        return Some(false);
+    }
+    None
+}
+
+/// Detect whether a visible system tray host exists so `--hidden` /
+/// `start_hidden` can fall back to showing the window instead of vanishing.
+/// Fail-open (`true`) when the probe tooling or bus is unavailable.
+pub fn tray_host_available() -> bool {
+    #[cfg(not(target_os = "linux"))]
+    {
+        true
+    }
+    #[cfg(target_os = "linux")]
+    {
+        if std::env::var_os("WSL_DISTRO_NAME").is_some()
+            || std::env::var_os("WSL_INTEROP").is_some()
+        {
+            return false;
+        }
+        let default_bus = std::env::var_os("XDG_RUNTIME_DIR")
+            .map(std::path::PathBuf::from)
+            .map(|d| d.join("bus"));
+        let has_bus = std::env::var_os("DBUS_SESSION_BUS_ADDRESS").is_some()
+            || default_bus.as_deref().is_some_and(|p| p.exists());
+        if !has_bus {
+            return true;
+        }
+        let probes: [(&str, &[&str]); 2] = [
+            (
+                "busctl",
+                &[
+                    "--user",
+                    "get-property",
+                    "org.kde.StatusNotifierWatcher",
+                    "/StatusNotifierWatcher",
+                    "org.kde.StatusNotifierWatcher",
+                    "IsStatusNotifierHostRegistered",
+                ],
+            ),
+            (
+                "dbus-send",
+                &[
+                    "--session",
+                    "--print-reply",
+                    "--dest=org.kde.StatusNotifierWatcher",
+                    "/StatusNotifierWatcher",
+                    "org.freedesktop.DBus.Properties.Get",
+                    "string:org.kde.StatusNotifierWatcher",
+                    "string:IsStatusNotifierHostRegistered",
+                ],
+            ),
+        ];
+        for (cmd, args) in probes {
+            if let Ok(out) = crate::sidecar::run_command_with_timeout(
+                std::path::Path::new(cmd),
+                args,
+                Duration::from_secs(1),
+            ) {
+                if let Some(present) = parse_sni_host_registered(
+                    &String::from_utf8_lossy(&out.stdout),
+                    &String::from_utf8_lossy(&out.stderr),
+                    out.status.success(),
+                ) {
+                    return present;
+                }
+            }
+        }
+        true
+    }
+}
+
+fn other_sessions_submenu_label(others: &[SessionSummary]) -> String {
+    let blocked: usize = others.iter().map(|s| s.blocked_count).sum();
+    if blocked > 0 {
+        format!("Other Running Apps ({} · {blocked} blocked)", others.len())
+    } else {
+        format!("Other Running Apps ({})", others.len())
+    }
+}
+
+fn other_session_menu_item(session: &SessionSummary) -> (String, String) {
+    if session.blocked_count > 0 {
+        (
+            format!("open-activity:{}", session.profile_id),
+            format!(
+                "{} — {} ({} blocked)",
+                session.profile_name, session.preset_id, session.blocked_count
+            ),
+        )
+    } else {
+        (
+            format!("open-app:{}", session.profile_id),
+            format!("{} — {}", session.profile_name, session.preset_id),
+        )
+    }
+}
+
 fn build_tray_menu(
     app: &AppHandle,
     sessions: &[SessionSummary],
@@ -630,12 +755,12 @@ fn build_tray_menu(
         );
 
         if sessions.len() > 1 {
-            let mut others = SubmenuBuilder::new(app, format!("Other Running Apps ({})", sessions.len() - 1));
-            for other in sessions.iter().skip(1) {
-                others = others.text(
-                    format!("open-app:{}", other.profile_id),
-                    format!("{} — {}", other.profile_name, other.preset_id),
-                );
+            let other_sessions = &sessions[1..];
+            let mut others =
+                SubmenuBuilder::new(app, other_sessions_submenu_label(other_sessions));
+            for other in other_sessions {
+                let (id, label) = other_session_menu_item(other);
+                others = others.text(id, label);
             }
             builder = builder
                 .separator()
@@ -657,8 +782,9 @@ fn build_tray_menu(
         }
     }
 
-    let quit = MenuItemBuilder::with_id("quit-tray", "Quit Tray (keeps running apps alive)")
-        .enabled(tray_quit_available(sessions.len()))
+    let quit_enabled = tray_quit_available(sessions.len());
+    let quit = MenuItemBuilder::with_id("quit-tray", tray_quit_label(false, quit_enabled))
+        .enabled(quit_enabled)
         .build(app)
         .map_err(|e| e.to_string())?;
 
@@ -735,7 +861,11 @@ fn handle_tray_menu_event(app: &AppHandle, id: &str) {
     match parse_tray_menu_id(id) {
         TrayMenuAction::OpenMain => focus_and_navigate(app, None, "overview"),
         TrayMenuAction::Quit => {
-            // Intentionally exits UI/tray without killing detached/sidecar processes.
+            // Re-check at click time in case a session bridged in while the
+            // menu was already open.
+            if !tray_quit_available(app.state::<SessionManager>().list_sessions().len()) {
+                return;
+            }
             app.state::<SessionManager>().set_keep_sessions_on_exit(true);
             app.exit(0);
         }
@@ -779,9 +909,8 @@ fn handle_tray_menu_event(app: &AppHandle, id: &str) {
                         // the running app.
                         match store.apply_preset(&pid, existing.category, &preset_id, seccomp.as_deref()) {
                             Ok(updated) => {
-                                let _ = mgr.stop_session(&app_c, &pid);
                                 let _ = app_c.emit("sandbox-it://profile-updated", &updated);
-                                let _ = mgr.launch_sandboxed(&app_c, updated);
+                                let _ = mgr.restart_session(&app_c, &pid);
                             }
                             Err(e) => eprintln!("sandbox-it: preset switch failed: {e}"),
                         }
@@ -1307,9 +1436,72 @@ mod tests {
     }
 
     #[test]
+    fn test_other_sessions_blocked_counts_in_menu() {
+        let clean = mk_session("firefox", "safe-browsing", SessionMode::Sandboxed, 0);
+        let blocked = mk_session("audacity", "offline-studio", SessionMode::Sandboxed, 3);
+        assert_eq!(
+            other_sessions_submenu_label(std::slice::from_ref(&clean)),
+            "Other Running Apps (1)"
+        );
+        assert_eq!(
+            other_sessions_submenu_label(&[clean.clone(), blocked.clone()]),
+            "Other Running Apps (2 · 3 blocked)"
+        );
+        assert_eq!(
+            other_session_menu_item(&clean),
+            ("open-app:firefox".to_string(), "firefox — safe-browsing".to_string())
+        );
+        assert_eq!(
+            other_session_menu_item(&blocked),
+            (
+                "open-activity:audacity".to_string(),
+                "audacity — offline-studio (3 blocked)".to_string()
+            )
+        );
+    }
+
+    #[test]
     fn test_tray_quit_available() {
         assert!(tray_quit_available(0));
         assert!(!tray_quit_available(1));
+    }
+
+    #[test]
+    fn test_tray_quit_label() {
+        for app_tray in [false, true] {
+            for available in [false, true] {
+                let label = tray_quit_label(app_tray, available);
+                assert!(!label.contains("keeps running apps alive"), "{label}");
+            }
+        }
+        assert_eq!(tray_quit_label(false, true), "Quit Tray");
+        assert_eq!(tray_quit_label(false, false), "Quit Tray (stop running apps first)");
+        assert_eq!(tray_quit_label(true, true), "Quit Sandbox-It");
+        assert_eq!(tray_quit_label(true, false), "Quit Sandbox-It (stop running apps first)");
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn test_parse_sni_host_registered() {
+        assert_eq!(parse_sni_host_registered("b true\n", "", true), Some(true));
+        assert_eq!(parse_sni_host_registered("b false\n", "", true), Some(false));
+        assert_eq!(
+            parse_sni_host_registered("   variant       boolean true\n", "", true),
+            Some(true)
+        );
+        assert_eq!(
+            parse_sni_host_registered("   variant       boolean false\n", "", true),
+            Some(false)
+        );
+        assert_eq!(
+            parse_sni_host_registered("", "Error org.freedesktop.DBus.Error.ServiceUnknown: missing", false),
+            Some(false)
+        );
+        assert_eq!(
+            parse_sni_host_registered("", "Error org.freedesktop.DBus.Error.NameHasNoOwner", false),
+            Some(false)
+        );
+        assert_eq!(parse_sni_host_registered("", "command not found", false), None);
     }
 
     #[test]

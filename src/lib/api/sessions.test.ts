@@ -167,4 +167,19 @@ describe('groupActivity', () => {
     expect(groupActivity(shuffled, false)[0].entries.map((e) => e.id)).toEqual([1, 2]);
     expect(groupActivity(shuffled, true)[0].entries.map((e) => e.id)).toEqual([2, 1]);
   });
+
+  it('picks the highest id as representative on equal lastSeen regardless of input order', () => {
+    const a: ActivityEntry = {
+      ...dup[0],
+      id: 4,
+      lastSeen: '2026-12-17T00:00:05.000Z',
+    };
+    const b: ActivityEntry = {
+      ...dup[0],
+      id: 9,
+      lastSeen: '2026-12-17T00:00:05.000Z',
+    };
+    expect(groupActivity([a, b], true)[0].representative.id).toBe(9);
+    expect(groupActivity([b, a], true)[0].representative.id).toBe(9);
+  });
 });
