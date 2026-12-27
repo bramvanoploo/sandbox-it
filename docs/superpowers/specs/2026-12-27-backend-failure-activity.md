@@ -6,8 +6,8 @@ Date: 2026-12-27 · Status: implemented on branch `backend-failure-activity`
 
 Declared backends (Launch tab → Backends card) are started by the
 declared-backends wrapper (`render_contain_script` in `src-tauri/src/sessions.rs`)
-as background jobs inside the app's sandbox. Their output goes to a log inside
-the sandbox TMPDIR (`$TMPDIR/sandbox-it-<id>.backend.log`) by design, so a
+as background jobs inside the app's sandbox. Their output goes to a log in the
+sandbox temp dir (`<tmpdir>/sandbox-it-<id>.backend.log`) by design, so a
 broken declaration is silent: the app launches without the backend and nothing
 tells the user. A backend's *violations* already surface in Activity, but
 mixed indistinguishably with the app's own (activity entries carry no process
@@ -29,17 +29,21 @@ instant crash, fast exit), the backend's **name** is appended — one line,
 shell-quoted — to a sentinel file next to the log:
 
 ```
-$TMPDIR/sandbox-it-<id>.backend.log.fails
+<tmpdir>/sandbox-it-<id>.backend.log.fails
 ```
 
-TMPDIR is the runtime's sandbox temp dir (`/tmp/agents`, or
-`CLAUDE_CODE_TMPDIR` when set — sandbox-it never sets it, so in practice
-`/tmp/agents`). That directory exists on the **host** (the runtime creates it
-and includes it in default write paths on both bwrap and seatbelt), so the
-sentinel is host-readable without any runtime change. The wrapper truncates
-the sentinel at startup; if TMPDIR is somehow unwritable the check fails
-silently (`|| true`) and the backend still starts — same fallback philosophy
-as the existing log redirect.
+The temp dir is resolved once, on the host, the same way the runtime resolves
+it: `CLAUDE_CODE_TMPDIR`, then `CLAUDE_TMPDIR`, then `/tmp/agents` (the
+runtime reads those from the sidecar's inherited env, and the GUI spawns the
+sidecar with that same env — so resolving identically here keeps host and
+wrapper in step even when a shell exports those vars; trusting `$TMPDIR` alone
+in the script would diverge). The wrapper embeds the resolved dir for its log
+and sentinel. That directory exists on the **host** (the runtime creates it and
+includes it in default write paths on both bwrap and seatbelt), so the sentinel
+is host-readable without any runtime change. The wrapper truncates the sentinel
+at startup; if the dir is somehow unwritable the check fails silently
+(`|| true`) and the backend still starts — same fallback philosophy as the
+existing log redirect.
 
 Detection window: ~1 s after launch. This covers the common failure modes
 (missing command, immediate crash). A backend that dies minutes later is not
@@ -49,19 +53,29 @@ entry is informational, so the user just sees it and ignores it.
 
 ### Host side (watcher thread)
 
-`launch_sandboxed` (the single launch funnel — GUI, tray relaunch, headless
-`--run`) removes any stale sentinel before launching (so a previous run's
-entries cannot be re-reported) and, when the profile has backends, spawns a
-watch thread:
+Two launch entry points wire the watch, both removing any stale sentinel first
+(so a previous run's entries cannot be re-reported) and spawning a watch thread
+when the profile has backends:
 
-- every 1 s, read the sentinel; each line whose name matches a **declared
-  backend** → one `record_synthetic_activity` entry: outcome `info`, kind
-  `backend`, target = backend name, reason pointing at the Launch tab's
-  Backends card. Lines with other names are dropped — the sentinel is
-  writable from inside the sandbox, so it is not a trusted source (truncation
-  of the sentinel by the sandbox remains an accepted best-effort limit).
+- `launch_sandboxed` — GUI launch and tray relaunch.
+- `register_bridge_session` — headless `--run` launched through the GUI daemon
+  (it bypasses `launch_sandboxed`; the standalone no-GUI fallback has no
+  Activity store, so nothing is reportable there).
+
+The watcher:
+
+- every 1 s, read the sentinel (byte-bounded, lossy UTF-8, truncated
+  unconditionally — the file is writable from inside the sandbox); each line
+  whose name matches a **declared backend** (both sides sanitized the same way)
+  → one `record_synthetic_activity` entry: outcome `info`, kind `backend`,
+  target = backend name, reason pointing at the Launch tab's Backends card.
+  Lines with other names are dropped — the sentinel is not a trusted source
+  (truncation of the sentinel by the sandbox remains an accepted best-effort
+  limit).
 - the sentinel is truncated after each read (consume-once).
-- the thread exits when the profile leaves the sessions map (stop or exit).
+- the thread is keyed on the **session id**, not the profile id, so a
+  stop+relaunch inside the poll window ends the old watcher at once instead of
+  leaking it with a stale name list.
 
 No polling of the main backend log; the sentinel is the only channel.
 
@@ -84,5 +98,7 @@ No polling of the main backend log; the sentinel is the only channel.
 
 - Only startup failures within ~1 s are detected.
 - No per-process attribution for violations (out of scope, see above).
-- Sentinel is best-effort: if `/tmp/agents` is unwritable for any reason,
+- Sentinel is best-effort: if the temp dir is unwritable for any reason,
   failures stay invisible (same as today).
+- The standalone headless fallback (no GUI running) has no Activity store, so
+  backend failures are not reported there.

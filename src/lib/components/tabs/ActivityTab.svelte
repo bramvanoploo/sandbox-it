@@ -222,12 +222,14 @@
           <div class="flex items-center justify-between gap-3 px-3 py-2 text-xs">
             <div class="min-w-0 space-y-0.5">
               <div class="flex items-center gap-1.5 flex-wrap">
-                {#if entry.outcome === 'blocked'}
-                  <Badge variant="destructive">Blocked</Badge>
-                {:else if entry.outcome === 'allowed'}
-                  <Badge variant="success">Allowed</Badge>
-                {:else}
-                  <Badge variant="secondary">Session</Badge>
+                {#if entry.kind !== 'backend'}
+                  {#if entry.outcome === 'blocked'}
+                    <Badge variant="destructive">Blocked</Badge>
+                  {:else if entry.outcome === 'allowed'}
+                    <Badge variant="success">Allowed</Badge>
+                  {:else}
+                    <Badge variant="secondary">Session</Badge>
+                  {/if}
                 {/if}
                 <Badge variant="outline" class="capitalize">{entry.kind}</Badge>
                 {#if entry.count > 1}
