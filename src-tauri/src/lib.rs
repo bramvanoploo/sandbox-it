@@ -205,8 +205,6 @@ pub fn run() {
             sessions::list_sessions,
             sessions::list_activity,
             sessions::clear_activity,
-            sessions::list_pending_asks,
-            sessions::respond_to_ask,
             sessions::allow_blocked_domain,
             sessions::allow_blocked_path,
             sessions::deny_blocked_domain,

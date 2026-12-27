@@ -244,7 +244,6 @@ pub(crate) fn render_app_tray_icon(app_png: Option<&[u8]>, state: TrayState) -> 
 
 fn compute_tray_state(
     sessions: &[SessionSummary],
-    pending_asks: usize,
     profiles: &[AppProfile],
     categories: &[CategoryDefinition],
 ) -> TrayState {
@@ -252,7 +251,7 @@ fn compute_tray_state(
         return TrayState::Bypassed;
     }
 
-    if pending_asks > 0 || sessions.iter().any(|s| s.blocked_count > 0) {
+    if sessions.iter().any(|s| s.blocked_count > 0) {
         return TrayState::Attention;
     }
 
@@ -282,7 +281,7 @@ fn session_tray_state(
     if session.mode == SessionMode::Bypassed {
         return TrayState::Bypassed;
     }
-    if session.pending_ask_count > 0 || session.blocked_count > 0 {
+    if session.blocked_count > 0 {
         return TrayState::Attention;
     }
     let profile = profiles.iter().find(|p| p.id == session.profile_id);
@@ -377,15 +376,6 @@ fn build_app_tray_menu(
         .item(&activity_item)
         .separator();
 
-    if session.pending_ask_count > 0 {
-        builder = builder.text(
-            format!("open-prompts:{}", session.profile_id),
-            format!(
-                "{} permission prompt(s) waiting…",
-                session.pending_ask_count
-            ),
-        );
-    }
     builder = builder
         .text(format!("focus:{}", session.profile_id), "Focus window")
         .text(
@@ -591,7 +581,6 @@ fn update_menu_label() -> Option<String> {
 fn build_tray_menu(
     app: &AppHandle,
     sessions: &[SessionSummary],
-    pending_asks: usize,
     profiles: &[AppProfile],
     categories: &[CategoryDefinition],
 ) -> Result<Menu<tauri::Wry>, String> {
@@ -620,12 +609,6 @@ fn build_tray_menu(
 
         builder = builder.separator();
 
-        if pending_asks > 0 {
-            builder = builder.text(
-                format!("open-prompts:{}", active.profile_id),
-                format!("{pending_asks} permission prompt(s) waiting…"),
-            );
-        }
         if active.blocked_count > 0 {
             builder = builder.text(
                 format!("open-activity:{}", active.profile_id),
@@ -680,7 +663,6 @@ enum TrayMenuAction {
     Update,
     OpenApp(String),
     OpenActivity(String),
-    OpenPrompts(String),
     Launch(String),
     Disable(String),
     Reenable(String),
@@ -706,9 +688,6 @@ fn parse_tray_menu_id(id: &str) -> TrayMenuAction {
     }
     if let Some(pid) = id.strip_prefix("open-activity:") {
         return TrayMenuAction::OpenActivity(pid.to_string());
-    }
-    if let Some(pid) = id.strip_prefix("open-prompts:") {
-        return TrayMenuAction::OpenPrompts(pid.to_string());
     }
     if let Some(pid) = id.strip_prefix("launch:") {
         return TrayMenuAction::Launch(pid.to_string());
@@ -757,7 +736,6 @@ fn handle_tray_menu_event(app: &AppHandle, id: &str) {
         }
         TrayMenuAction::OpenApp(pid) => focus_and_navigate(app, Some(pid.as_str()), "overview"),
         TrayMenuAction::OpenActivity(pid) => focus_and_navigate(app, Some(pid.as_str()), "activity"),
-        TrayMenuAction::OpenPrompts(pid) => focus_and_navigate(app, Some(pid.as_str()), "prompts"),
         TrayMenuAction::Launch(pid) => spawn_session_action(app, &pid, |app, pid| {
             if let Ok(profile) = ProfileStore::from_default_paths().and_then(|s| s.get(&pid)) {
                 let _ = app.state::<SessionManager>().launch_sandboxed(&app, profile);
@@ -786,13 +764,7 @@ fn handle_tray_menu_event(app: &AppHandle, id: &str) {
                     if let Ok(existing) = store.get(&pid) {
                         // Apply before stopping: a failed apply must not kill
                         // the running app.
-                        match store.apply_preset(
-                            &pid,
-                            existing.category,
-                            &preset_id,
-                            false,
-                            seccomp.as_deref(),
-                        ) {
+                        match store.apply_preset(&pid, existing.category, &preset_id, seccomp.as_deref()) {
                             Ok(updated) => {
                                 let _ = mgr.stop_session(&app_c, &pid);
                                 let _ = app_c.emit("sandbox-it://profile-updated", &updated);
@@ -815,10 +787,9 @@ pub fn init_tray(app: &AppHandle) -> Result<(), String> {
 
     let manager = app.state::<SessionManager>();
     let sessions = manager.list_sessions();
-    let asks = manager.list_pending_asks().len();
     let profiles = crate::profiles::store::cached_profiles();
     let cats = list_categories();
-    let menu = build_tray_menu(app, &sessions, asks, &profiles, &cats)?;
+    let menu = build_tray_menu(app, &sessions, &profiles, &cats)?;
 
     TrayIconBuilder::with_id(TRAY_ID)
         .icon(icon)
@@ -854,7 +825,6 @@ struct SessionMenuKey {
 
 #[derive(PartialEq, Eq)]
 struct GlobalMenuKey {
-    pending_asks: usize,
     sessions: Vec<SessionMenuKey>,
     idle_profiles: Vec<(String, String)>,
     update: Option<String>,
@@ -1132,11 +1102,10 @@ fn refresh_tray_inner(app: &AppHandle, force_menu: bool) {
     if crate::settings::load_settings().per_app_tray_icons && !sessions.is_empty() {
         return;
     }
-    let asks = manager.list_pending_asks().len();
     let profiles = crate::profiles::store::cached_profiles();
     let cats = list_categories();
 
-    let state = compute_tray_state(&sessions, asks, &profiles, &cats);
+    let state = compute_tray_state(&sessions, &profiles, &cats);
     let idle_profiles = if sessions.is_empty() {
         profiles
             .iter()
@@ -1147,7 +1116,6 @@ fn refresh_tray_inner(app: &AppHandle, force_menu: bool) {
         Vec::new()
     };
     let menu_key = GlobalMenuKey {
-        pending_asks: asks,
         sessions: sessions
             .iter()
             .map(|s| SessionMenuKey {
@@ -1181,7 +1149,7 @@ fn refresh_tray_inner(app: &AppHandle, force_menu: bool) {
     }
 
     if needs_menu {
-        if let Ok(menu) = build_tray_menu(app, &sessions, asks, &profiles, &cats) {
+        if let Ok(menu) = build_tray_menu(app, &sessions, &profiles, &cats) {
             if tray.set_menu(Some(menu)).is_ok() {
                 global_cache.lock().unwrap().menu_key = Some(menu_key);
             }
@@ -1200,7 +1168,7 @@ mod tests {
     use crate::profiles::presets::list_categories;
     use crate::profiles::schema::{
         AppCategory, AppTarget, AppType, FilesystemConfig, LauncherState, NetworkConfig,
-        PromptsConfig, SandboxRuntimeConfig,
+        SandboxRuntimeConfig,
     };
     use crate::sessions::SessionMode;
 
@@ -1230,7 +1198,6 @@ mod tests {
                 chromium_proxy_hint: false,
             },
             launcher: LauncherState::default(),
-            prompts: PromptsConfig::default(),
             sandbox: SandboxRuntimeConfig {
                 capabilities: None,
                 network: NetworkConfig::default(),
@@ -1251,7 +1218,6 @@ mod tests {
             preset_id: preset_id.to_string(),
             started_at: "2026-12-17T00:00:00.000Z".to_string(),
             blocked_count: blocked,
-            pending_ask_count: 0,
         }
     }
 
@@ -1263,33 +1229,29 @@ mod tests {
             mk_profile("firefox", AppCategory::WebBrowser, "safe-browsing", false),
         ];
 
-        assert_eq!(compute_tray_state(&[], 0, &profiles, &cats), TrayState::Idle);
+        assert_eq!(compute_tray_state(&[], &profiles, &cats), TrayState::Idle);
 
         let strict_session = vec![mk_session("audacity", "offline-studio", SessionMode::Sandboxed, 0)];
         assert_eq!(
-            compute_tray_state(&strict_session, 0, &profiles, &cats),
+            compute_tray_state(&strict_session, &profiles, &cats),
             TrayState::Strict
         );
 
         let balanced_session = vec![mk_session("firefox", "safe-browsing", SessionMode::Sandboxed, 0)];
         assert_eq!(
-            compute_tray_state(&balanced_session, 0, &profiles, &cats),
+            compute_tray_state(&balanced_session, &profiles, &cats),
             TrayState::Balanced
         );
 
         let attention_session = vec![mk_session("audacity", "offline-studio", SessionMode::Sandboxed, 2)];
         assert_eq!(
-            compute_tray_state(&attention_session, 0, &profiles, &cats),
-            TrayState::Attention
-        );
-        assert_eq!(
-            compute_tray_state(&strict_session, 1, &profiles, &cats),
+            compute_tray_state(&attention_session, &profiles, &cats),
             TrayState::Attention
         );
 
         let bypassed_session = vec![mk_session("audacity", "offline-studio", SessionMode::Bypassed, 0)];
         assert_eq!(
-            compute_tray_state(&bypassed_session, 1, &profiles, &cats),
+            compute_tray_state(&bypassed_session, &profiles, &cats),
             TrayState::Bypassed
         );
     }
@@ -1320,7 +1282,7 @@ mod tests {
             TrayState::Attention
         );
         let mut asked = mk_session("audacity", "offline-studio", SessionMode::Sandboxed, 0);
-        asked.pending_ask_count = 2;
+        asked.blocked_count = 2;
         assert_eq!(
             session_tray_state(&asked, "offline-studio", &profiles, &cats),
             TrayState::Attention
@@ -1337,7 +1299,7 @@ mod tests {
         assert_eq!(parse_tray_menu_id("quit-tray"), TrayMenuAction::Quit);
         assert_eq!(parse_tray_menu_id("open-app:firefox"), TrayMenuAction::OpenApp("firefox".into()));
         assert_eq!(parse_tray_menu_id("open-activity:firefox"), TrayMenuAction::OpenActivity("firefox".into()));
-        assert_eq!(parse_tray_menu_id("open-prompts:firefox"), TrayMenuAction::OpenPrompts("firefox".into()));
+        assert_eq!(parse_tray_menu_id("open-prompts:firefox"), TrayMenuAction::Unknown);
         assert_eq!(parse_tray_menu_id("launch:firefox"), TrayMenuAction::Launch("firefox".into()));
         assert_eq!(parse_tray_menu_id("disable:firefox"), TrayMenuAction::Disable("firefox".into()));
         assert_eq!(parse_tray_menu_id("reenable:firefox"), TrayMenuAction::Reenable("firefox".into()));

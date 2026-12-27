@@ -16,7 +16,7 @@ use std::os::unix::process::CommandExt;
 
 use crate::activity::{
     now_iso_timestamp, parse_sidecar_event, ActivityEntry, ActivityKind, ActivityOutcome,
-    ActivityStore, ParsedSidecarEvent, PendingAsk, RotatedLogWriter,
+    ActivityStore, ParsedSidecarEvent, RotatedLogWriter,
 };
 use crate::profiles::custom_presets::CustomPresetStore;
 use crate::profiles::schema::{
@@ -45,17 +45,6 @@ pub struct SessionSummary {
     pub preset_id: String,
     pub started_at: String,
     pub blocked_count: usize,
-    pub pending_ask_count: usize,
-}
-
-#[derive(Debug, Clone, Copy, Deserialize, PartialEq, Eq)]
-#[serde(rename_all = "snake_case")]
-pub enum AskDecision {
-    AllowOnce,
-    AllowSession,
-    AlwaysAllow,
-    NeverAsk,
-    Deny,
 }
 
 pub enum BridgeCommand {
@@ -91,7 +80,6 @@ pub struct SessionManager {
     activity: Arc<Mutex<ActivityStore>>,
     log_writers: Arc<Mutex<RotatedLogWriter>>,
     pending_activity: Arc<Mutex<PendingActivityFlush>>,
-    pending_asks: Arc<Mutex<HashMap<String, PendingAsk>>>,
     next_session_id: Arc<Mutex<u64>>,
     keep_sessions_on_exit: Arc<std::sync::atomic::AtomicBool>,
 }
@@ -103,7 +91,6 @@ impl Default for SessionManager {
             activity: Arc::new(Mutex::new(ActivityStore::default())),
             log_writers: Arc::new(Mutex::new(RotatedLogWriter::default())),
             pending_activity: Arc::new(Mutex::new(PendingActivityFlush::default())),
-            pending_asks: Arc::new(Mutex::new(HashMap::new())),
             next_session_id: Arc::new(Mutex::new(1)),
             keep_sessions_on_exit: Arc::new(std::sync::atomic::AtomicBool::new(false)),
         }
@@ -152,7 +139,6 @@ fn session_summary(profile: &AppProfile, pid: u32) -> SessionSummary {
         preset_id: profile.preset_id.clone(),
         started_at: now_iso_timestamp(),
         blocked_count: 0,
-        pending_ask_count: 0,
     }
 }
 
@@ -191,22 +177,6 @@ fn process_start_stamp(_pid: u32) -> Option<String> {
 fn pid_alive(pid: u32) -> bool {
     let rc = unsafe { libc::kill(pid as libc::pid_t, 0) };
     rc == 0
-}
-
-pub fn format_ask_response_json(
-    request_id: &str,
-    allow: bool,
-    reason: Option<&str>,
-) -> Result<String, String> {
-    let mut obj = serde_json::json!({
-        "type": "ask_response",
-        "requestId": request_id,
-        "allow": allow,
-    });
-    if let Some(r) = reason {
-        obj["reason"] = serde_json::Value::String(r.to_string());
-    }
-    serde_json::to_string(&obj).map_err(|e| format!("Failed serializing ask_response: {e}"))
 }
 
 pub fn expand_tilde_working_dir(raw: Option<&str>, home_dir: Option<&Path>) -> Option<PathBuf> {
@@ -265,16 +235,6 @@ pub fn build_sidecar_args(
     if let Some(fd) = control_fd {
         args.push("--control-fd".to_string());
         args.push(fd.to_string());
-    }
-
-    let ask_network_active = events_fd.is_some()
-        && control_fd.is_some()
-        && profile.prompts.enabled
-        && profile.prompts.network
-        && profile.sandbox.network.disabled != Some(true);
-
-    if ask_network_active {
-        args.push("--ask-network".to_string());
     }
 
     args.push("--".to_string());
@@ -580,17 +540,12 @@ impl SessionManager {
     pub fn list_sessions(&self) -> Vec<SessionSummary> {
         let sessions = self.sessions.lock().unwrap();
         let activity = self.activity.lock().unwrap();
-        let asks = self.pending_asks.lock().unwrap();
 
         let mut list: Vec<SessionSummary> = sessions
             .values()
             .map(|s| {
                 let mut summary = s.summary.clone();
                 summary.blocked_count = activity.blocked_count(&summary.profile_id);
-                summary.pending_ask_count = asks
-                    .values()
-                    .filter(|a| a.profile_id == summary.profile_id)
-                    .count();
                 summary
             })
             .collect();
@@ -618,13 +573,6 @@ impl SessionManager {
             .unwrap()
             .batch
             .retain(|entry| entry.profile_id != profile_id);
-    }
-
-    pub fn list_pending_asks(&self) -> Vec<PendingAsk> {
-        let asks = self.pending_asks.lock().unwrap();
-        let mut items: Vec<PendingAsk> = asks.values().cloned().collect();
-        items.sort_by(|a, b| a.timestamp.cmp(&b.timestamp));
-        items
     }
 
     fn emit_sessions_and_refresh_trays(&self, app: &AppHandle, per_app_throttled: bool) {
@@ -732,38 +680,6 @@ impl SessionManager {
                 let is_blocked = pushed.outcome == ActivityOutcome::Blocked;
                 self.enqueue_activity_emit(app, pushed, is_blocked);
             }
-            ParsedSidecarEvent::Ask(ask) => {
-                let host_port = format_host_port(&ask.host, ask.port);
-                let is_muted = {
-                    let sessions = self.sessions.lock().unwrap();
-                    sessions
-                        .get(profile_id)
-                        .map(|s| {
-                            s.runtime_profile
-                                .prompts
-                                .muted_network
-                                .iter()
-                                .any(|m| m == &host_port || m == &ask.host)
-                        })
-                        .unwrap_or(false)
-                };
-
-                if is_muted {
-                    if let Ok(resp) =
-                        format_ask_response_json(&ask.request_id, false, Some("muted-by-user"))
-                    {
-                        self.send_control_line(profile_id, resp);
-                    }
-                    return;
-                }
-
-                self.pending_asks
-                    .lock()
-                    .unwrap()
-                    .insert(ask.request_id.clone(), ask.clone());
-                let _ = app.emit("sandbox-it://ask-prompt", &ask);
-                self.emit_sessions_and_refresh_trays(app, false);
-            }
             ParsedSidecarEvent::Exit { code, signal } => {
                 let msg = match (code, signal) {
                     (Some(c), _) => format!("Exited (code {c})"),
@@ -814,10 +730,6 @@ impl SessionManager {
         };
 
         if removed {
-            self.pending_asks
-                .lock()
-                .unwrap()
-                .retain(|_, ask| ask.profile_id != profile_id);
             self.emit_sessions_and_refresh_trays(app, false);
         }
     }
@@ -1214,10 +1126,6 @@ impl SessionManager {
                 std::thread::sleep(std::time::Duration::from_millis(50));
             }
             self.sessions.lock().unwrap().remove(profile_id);
-            self.pending_asks
-                .lock()
-                .unwrap()
-                .retain(|_, ask| ask.profile_id != profile_id);
             self.emit_sessions_and_refresh_trays(app, false);
             Ok(())
         }
@@ -1274,7 +1182,6 @@ impl SessionManager {
             preset_id: profile.preset_id.clone(),
             started_at: now_iso_timestamp(),
             blocked_count: 0,
-            pending_ask_count: 0,
         };
 
         self.sessions.lock().unwrap().insert(
@@ -1327,92 +1234,6 @@ impl SessionManager {
         live.sandbox.network.disabled = launch_net_disabled;
         s.runtime_profile = live.clone();
         Some(live)
-    }
-
-    pub fn respond_to_ask(
-        &self,
-        app: &AppHandle,
-        request_id: &str,
-        decision: AskDecision,
-    ) -> Result<(), String> {
-        let ask = self
-            .pending_asks
-            .lock()
-            .unwrap()
-            .remove(request_id)
-            .ok_or_else(|| format!("Pending ask '{request_id}' not found or already resolved"))?;
-
-        let host_port = format_host_port(&ask.host, ask.port);
-
-        match decision {
-            AskDecision::AllowOnce => {
-                let msg = format_ask_response_json(&ask.request_id, true, None)?;
-                self.send_control_line(&ask.profile_id, msg);
-            }
-            AskDecision::AllowSession => {
-                let seccomp = resolve_seccomp_path(app);
-                let updated_cfg_line = {
-                    let mut sessions = self.sessions.lock().unwrap();
-                    sessions.get_mut(&ask.profile_id).and_then(|s| {
-                        apply_domain_rule(&mut s.runtime_profile.sandbox.network, &host_port, true);
-                        serialize_runtime_control_config(&s.runtime_profile, seccomp.as_deref())
-                    })
-                };
-                if let Some(cfg_line) = updated_cfg_line {
-                    self.send_control_line(&ask.profile_id, cfg_line);
-                }
-                let msg = format_ask_response_json(&ask.request_id, true, None)?;
-                self.send_control_line(&ask.profile_id, msg);
-            }
-            AskDecision::AlwaysAllow => {
-                let seccomp = resolve_seccomp_path(app);
-                let store = ProfileStore::from_default_paths()?;
-                let saved = store.update(&ask.profile_id, seccomp.as_deref(), |profile| {
-                    apply_domain_rule(&mut profile.sandbox.network, &host_port, true);
-                    profile.customized = true;
-                    if !profile
-                        .prompts
-                        .always_allowed_network
-                        .contains(&host_port)
-                    {
-                        profile.prompts.always_allowed_network.push(host_port.clone());
-                    }
-                    Ok(())
-                })?;
-                if let Some(live) = self.sync_running_session_profile(&ask.profile_id, &saved) {
-                    if let Some(cfg_line) =
-                        serialize_runtime_control_config(&live, seccomp.as_deref())
-                    {
-                        self.send_control_line(&ask.profile_id, cfg_line);
-                    }
-                }
-                let msg = format_ask_response_json(&ask.request_id, true, None)?;
-                self.send_control_line(&ask.profile_id, msg);
-                let _ = app.emit("sandbox-it://profile-updated", &saved);
-            }
-            AskDecision::NeverAsk => {
-                let seccomp = resolve_seccomp_path(app);
-                let store = ProfileStore::from_default_paths()?;
-                let saved = store.update(&ask.profile_id, seccomp.as_deref(), |profile| {
-                    if !profile.prompts.muted_network.contains(&host_port) {
-                        profile.prompts.muted_network.push(host_port.clone());
-                    }
-                    Ok(())
-                })?;
-                self.sync_running_session_profile(&ask.profile_id, &saved);
-                let msg =
-                    format_ask_response_json(&ask.request_id, false, Some("muted-by-user"))?;
-                self.send_control_line(&ask.profile_id, msg);
-                let _ = app.emit("sandbox-it://profile-updated", &saved);
-            }
-            AskDecision::Deny => {
-                let msg = format_ask_response_json(&ask.request_id, false, Some("denied-by-user"))?;
-                self.send_control_line(&ask.profile_id, msg);
-            }
-        }
-
-        self.emit_sessions_and_refresh_trays(app, false);
-        Ok(())
     }
 
     fn set_domain_rule(
@@ -1691,7 +1512,6 @@ pub async fn restart_with_preset(
             &id,
             category,
             &preset_id,
-            false,
             seccomp.as_deref(),
         )?;
         let _ = app.emit("sandbox-it://profile-updated", &updated);
@@ -1765,25 +1585,6 @@ pub fn clear_activity(app: AppHandle, profile_id: String) -> Result<(), String> 
     }
     crate::tray::sync_app_trays(&app);
     Ok(())
-}
-
-#[tauri::command]
-pub fn list_pending_asks(app: AppHandle) -> Vec<PendingAsk> {
-    app.state::<SessionManager>().list_pending_asks()
-}
-
-#[tauri::command]
-pub async fn respond_to_ask(
-    app: AppHandle,
-    request_id: String,
-    decision: AskDecision,
-) -> Result<(), String> {
-    tauri::async_runtime::spawn_blocking(move || {
-        app.state::<SessionManager>()
-            .respond_to_ask(&app, &request_id, decision)
-    })
-    .await
-    .map_err(|e| format!("respond_to_ask worker panicked: {e}"))?
 }
 
 #[tauri::command]
@@ -2222,7 +2023,7 @@ mod tests {
     use super::*;
     use crate::profiles::schema::{
         AppCategory, AppTarget, AppType, BackendDecl, FilesystemConfig, LauncherState,
-        NetworkConfig, PromptsConfig, SandboxRuntimeConfig,
+        NetworkConfig, SandboxRuntimeConfig,
     };
 
     #[test]
@@ -2276,7 +2077,7 @@ mod tests {
 
     #[test]
     fn wrapper_script_quotes_and_waits() {
-        let mut profile = dummy_profile(false, None);
+        let mut profile = dummy_profile(None);
         profile.backends = vec![BackendDecl {
             name: "b".to_string(),
             command: vec!["backend".to_string(), "it's".to_string()],
@@ -2316,7 +2117,7 @@ mod tests {
 
     #[test]
     fn wrapper_script_skips_hint_when_unwanted() {
-        let mut profile = dummy_profile(false, None);
+        let mut profile = dummy_profile(None);
         profile.sandbox.allow_browser_process = Some(true);
         let script = render_contain_script(&profile);
         assert!(!script.contains("--proxy-server"), "{script}");
@@ -2334,7 +2135,7 @@ mod tests {
         let dir = std::env::temp_dir().join("backend-wrapper-test");
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
-        let mut profile = dummy_profile(false, None);
+        let mut profile = dummy_profile(None);
         profile.backends = vec![BackendDecl {
             name: "relay".to_string(),
             command: vec!["browse".to_string(), "serve".to_string()],
@@ -2364,7 +2165,7 @@ mod tests {
         let dir = std::env::temp_dir().join("backend-binding-test");
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
-        let mut profile = dummy_profile(false, None);
+        let mut profile = dummy_profile(None);
         profile.backends = vec![BackendDecl {
             name: "relay".to_string(),
             command: vec!["browse".to_string()],
@@ -2405,7 +2206,7 @@ mod tests {
 
     #[test]
     fn test_apply_path_allow_rule_records_identity() {
-        let mut profile = dummy_profile(false, None);
+        let mut profile = dummy_profile(None);
         apply_path_allow_rule(&mut profile, "/home/u/.config/App");
         apply_path_allow_rule(&mut profile, "/home/u/.config/App");
         assert!(profile
@@ -2479,7 +2280,7 @@ mod tests {
 
     #[test]
     fn test_apply_path_allow_rule_uses_literal_for_glob_metachars() {
-        let mut profile = dummy_profile(false, None);
+        let mut profile = dummy_profile(None);
         apply_path_allow_rule(&mut profile, "/tmp/dir[1]");
         assert!(matches!(
             profile.sandbox.filesystem.allow_write.last(),
@@ -2490,7 +2291,7 @@ mod tests {
     #[test]
     fn test_sync_running_session_profile_preserves_launch_fixed_fields() {
         let manager = SessionManager::default();
-        let mut launch_profile = dummy_profile(false, None);
+        let mut launch_profile = dummy_profile(None);
         launch_profile.id = "firefox".to_string();
         launch_profile.sandbox.telemetry = None;
         launch_profile.sandbox.network.disabled = None;
@@ -2506,7 +2307,7 @@ mod tests {
             },
         );
 
-        let mut saved = dummy_profile(false, Some(true));
+        let mut saved = dummy_profile(Some(true));
         saved.id = "firefox".to_string();
         saved.sandbox.telemetry = Some(crate::profiles::schema::TelemetryConfig {
             filesystem: Some(false),
@@ -2614,7 +2415,7 @@ mod tests {
 
     #[test]
     fn test_apply_path_allow_rule_expands_tilde_in_resolved() {
-        let mut profile = dummy_profile(false, None);
+        let mut profile = dummy_profile(None);
         apply_path_allow_rule(&mut profile, "~/dotdir");
         let home = dirs::home_dir().expect("home dir");
         assert_eq!(profile.own_data_dirs, vec!["~/dotdir".to_string()]);
@@ -2624,7 +2425,7 @@ mod tests {
         );
     }
 
-    fn dummy_profile(prompts_enabled: bool, network_disabled: Option<bool>) -> AppProfile {
+    fn dummy_profile(network_disabled: Option<bool>) -> AppProfile {
         AppProfile {
             schema_version: 1,
             id: "opencode".to_string(),
@@ -2650,11 +2451,6 @@ mod tests {
                 chromium_proxy_hint: false,
             },
             launcher: LauncherState::default(),
-            prompts: PromptsConfig {
-                enabled: prompts_enabled,
-                network: prompts_enabled,
-                ..Default::default()
-            },
             sandbox: SandboxRuntimeConfig {
                 capabilities: None,
                 network: NetworkConfig {
@@ -2669,20 +2465,6 @@ mod tests {
                 ..Default::default()
             },
         }
-    }
-
-    #[test]
-    fn test_format_ask_response_json_allow_and_deny() {
-        let allow = format_ask_response_json("req-1", true, None).unwrap();
-        let allow_val: serde_json::Value = serde_json::from_str(&allow).unwrap();
-        assert_eq!(allow_val["type"], "ask_response");
-        assert_eq!(allow_val["requestId"], "req-1");
-        assert_eq!(allow_val["allow"], true);
-
-        let deny = format_ask_response_json("req-2", false, Some("user-denied")).unwrap();
-        let deny_val: serde_json::Value = serde_json::from_str(&deny).unwrap();
-        assert_eq!(deny_val["allow"], false);
-        assert_eq!(deny_val["reason"], "user-denied");
     }
 
     #[test]
@@ -2729,29 +2511,22 @@ mod tests {
     }
 
     #[test]
-    fn test_build_sidecar_args_includes_ask_network_only_when_enabled_and_network_active() {
+    fn test_build_sidecar_args_never_passes_ask_network() {
         let cfg = Path::new("/cfg/opencode.sandbox.json");
 
-        let with_ask = dummy_profile(true, None);
-        let args_ask = build_sidecar_args(cfg, &with_ask, Some(3), Some(4));
-        assert!(args_ask.contains(&"--ask-network".to_string()));
-        assert!(args_ask.windows(2).any(|w| w == ["--events-fd", "3"]));
-        assert!(args_ask.windows(2).any(|w| w == ["--control-fd", "4"]));
-        assert!(args_ask.ends_with(&[
+        let args = build_sidecar_args(cfg, &dummy_profile(None), Some(3), Some(4));
+        assert!(!args.contains(&"--ask-network".to_string()));
+        assert!(!args.contains(&"--ask-timeout-ms".to_string()));
+        assert!(args.windows(2).any(|w| w == ["--events-fd", "3"]));
+        assert!(args.ends_with(&[
             "--".to_string(),
             "/usr/bin/opencode".to_string(),
             "--model".to_string(),
             "gpt".to_string()
         ]));
 
-        let net_disabled = dummy_profile(true, Some(true));
-        let args_no_ask = build_sidecar_args(cfg, &net_disabled, Some(3), Some(4));
-        assert!(!args_no_ask.contains(&"--ask-network".to_string()));
-
-        let standalone = dummy_profile(false, None);
-        let args_standalone = build_sidecar_args(cfg, &standalone, None, None);
-        assert!(!args_standalone.contains(&"--events-fd".to_string()));
-        assert!(!args_standalone.contains(&"--ask-network".to_string()));
+        let standalone = build_sidecar_args(cfg, &dummy_profile(None), None, None);
+        assert!(!standalone.contains(&"--events-fd".to_string()));
     }
 
     #[test]
@@ -2759,14 +2534,14 @@ mod tests {
     fn test_build_sidecar_args_appends_no_sandbox_for_browser() {
         let cfg = Path::new("/cfg/opencode.sandbox.json");
 
-        let mut browser = dummy_profile(false, None);
+        let mut browser = dummy_profile(None);
         browser.app_type = AppType::Gui;
         browser.category = AppCategory::WebBrowser;
         browser.sandbox.allow_browser_process = Some(true);
         let args = build_sidecar_args(cfg, &browser, None, None);
         assert!(args.ends_with(&["--no-sandbox".to_string(), "--test-type".to_string()]));
 
-        let mut plain = dummy_profile(false, None);
+        let mut plain = dummy_profile(None);
         plain.app_type = AppType::Gui;
         plain.category = AppCategory::WebBrowser;
         plain.sandbox.allow_browser_process = None;
@@ -2865,7 +2640,7 @@ mod tests {
 
     #[test]
     fn test_serialize_runtime_control_config_preserves_chromium_proxy_flag() {
-        let mut profile = dummy_profile(false, None);
+        let mut profile = dummy_profile(None);
         profile.target.chromium_proxy_hint = true;
         assert_eq!(profile.sandbox.network.allow_unauthenticated_http_proxy, None);
 

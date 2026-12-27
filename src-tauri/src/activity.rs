@@ -44,20 +44,9 @@ pub struct ActivityEntry {
     pub raw_line: String,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-#[serde(rename_all = "camelCase")]
-pub struct PendingAsk {
-    pub request_id: String,
-    pub profile_id: String,
-    pub host: String,
-    pub port: u16,
-    pub timestamp: String,
-}
-
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum ParsedSidecarEvent {
     Activity(ActivityEntry),
-    Ask(PendingAsk),
     Exit {
         code: Option<i32>,
         signal: Option<String>,
@@ -260,27 +249,6 @@ pub fn parse_sidecar_event(profile_id: &str, line: &str) -> ParsedSidecarEvent {
                 reason,
                 rule,
                 raw_line: trimmed.to_string(),
-            })
-        }
-        "ask_network" => {
-            let Some(request_id) = obj.get("requestId").and_then(|v| v.as_str()) else {
-                return ParsedSidecarEvent::Ignore;
-            };
-            let Some(host) = obj.get("host").and_then(|v| v.as_str()) else {
-                return ParsedSidecarEvent::Ignore;
-            };
-            let port = obj
-                .get("port")
-                .and_then(|v| v.as_u64())
-                .and_then(|p| u16::try_from(p).ok())
-                .unwrap_or(0);
-
-            ParsedSidecarEvent::Ask(PendingAsk {
-                request_id: request_id.to_string(),
-                profile_id: profile_id.to_string(),
-                host: host.to_string(),
-                port,
-                timestamp,
             })
         }
         "ready" => {
@@ -621,16 +589,6 @@ mod tests {
                 assert_eq!(e.kind, ActivityKind::Network);
                 assert_eq!(e.target, "api.openai.com:443");
                 assert_eq!(e.rule.as_deref(), Some("api.openai.com:443"));
-            }
-            other => panic!("unexpected: {other:?}"),
-        }
-
-        let ask = r#"{"type":"ask_network","requestId":"req-123","host":"crates.io","port":443,"timestamp":"2026-12-17T00:00:03.000Z"}"#;
-        match parse_sidecar_event("app1", ask) {
-            ParsedSidecarEvent::Ask(a) => {
-                assert_eq!(a.request_id, "req-123");
-                assert_eq!(a.host, "crates.io");
-                assert_eq!(a.port, 443);
             }
             other => panic!("unexpected: {other:?}"),
         }

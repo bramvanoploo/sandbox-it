@@ -65,7 +65,6 @@ pub async fn apply_preset_to_profile(
     id: String,
     category: AppCategory,
     preset_id: String,
-    keep_prompt_overrides: bool,
 ) -> Result<AppProfile, String> {
     let seccomp = resolve_seccomp_path(&app);
     tauri::async_runtime::spawn_blocking(move || {
@@ -73,7 +72,6 @@ pub async fn apply_preset_to_profile(
             &id,
             category,
             &preset_id,
-            keep_prompt_overrides,
             seccomp.as_deref(),
         )?;
         crate::tray::sync_app_trays(&app);

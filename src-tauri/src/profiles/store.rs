@@ -36,7 +36,7 @@ use super::presets::build_preset_sandbox;
 use super::schema::{
     entry_path, literal_if_glob, slugify_profile_id, sync_profile_invariants, validate_profile_id,
     AppCategory, AppProfile, AppTarget, AppType, CommandParameter, InferenceServerEntry,
-    LauncherState, PromptsConfig, SeccompConfig,
+    LauncherState, SeccompConfig,
 };
 
 #[derive(Debug, Clone, Deserialize)]
@@ -856,7 +856,6 @@ impl ProfileStore {
                 chromium_proxy_hint: input.chromium_proxy_hint,
             },
             launcher: LauncherState::default(),
-            prompts: PromptsConfig::default(),
             sandbox,
         };
 
@@ -868,7 +867,6 @@ impl ProfileStore {
         id: &str,
         category: AppCategory,
         preset_id: &str,
-        keep_prompt_overrides: bool,
         seccomp_apply_path: Option<&Path>,
     ) -> Result<AppProfile, String> {
         self.update(id, seccomp_apply_path, |profile| {
@@ -878,29 +876,6 @@ impl ProfileStore {
                 profile.app_type,
                 profile.target.working_dir.as_deref(),
             )?;
-
-            if keep_prompt_overrides {
-                if next_sandbox.network.disabled != Some(true) {
-                    for domain in &profile.prompts.always_allowed_network {
-                        if !next_sandbox.network.allowed_domains.contains(domain) {
-                            next_sandbox.network.allowed_domains.push(domain.clone());
-                        }
-                    }
-                }
-                for path in &profile.prompts.always_allowed_filesystem {
-                    if !next_sandbox
-                        .filesystem
-                        .allow_write
-                        .iter()
-                        .any(|e| entry_path(e) == path)
-                    {
-                        next_sandbox.filesystem.allow_write.push(path.clone().into());
-                    }
-                }
-            } else {
-                profile.prompts.always_allowed_network.clear();
-                profile.prompts.always_allowed_filesystem.clear();
-            }
 
             profile.category = category;
             profile.preset_id = preset_id.to_string();
@@ -959,8 +934,6 @@ impl ProfileStore {
             profile.custom_preset_id = Some(preset.id.clone());
             // The applied config IS the new baseline, so nothing differs from it.
             profile.customized = false;
-            profile.prompts.always_allowed_network.clear();
-            profile.prompts.always_allowed_filesystem.clear();
 
             // Keep the marker and its rules in sync (same as apply_preset): the preset
             // config may carry loopback rules that don't match this profile's picks.
@@ -1191,14 +1164,6 @@ mod tests {
 
         let store = store_with_presets(&tmp);
         store.create_from_preset(make_input("Audacity"), None).expect("create");
-        let profile = store.get("audacity").expect("get");
-        let mut prompts = profile.prompts.clone();
-        prompts.always_allowed_network = vec!["example.com:443".to_string()];
-        prompts.always_allowed_filesystem = vec!["~/Music".to_string()];
-        let mut profile = profile;
-        profile.prompts = prompts;
-        store.save(&mut profile, None).expect("save prompts");
-
         let applied = store
             .apply_custom_preset("audacity", &preset, None)
             .expect("apply custom preset");
@@ -1206,8 +1171,6 @@ mod tests {
         assert_eq!(applied.custom_preset_id.as_deref(), Some(preset.id.as_str()));
         // Applied config is the new baseline → nothing differs from it.
         assert!(!applied.customized);
-        assert!(applied.prompts.always_allowed_network.is_empty());
-        assert!(applied.prompts.always_allowed_filesystem.is_empty());
     }
 
     #[test]
@@ -1367,7 +1330,7 @@ mod tests {
     }
 
     #[test]
-    fn test_apply_preset_resets_sandbox_and_clears_prompt_overrides() {
+    fn test_apply_preset_resets_sandbox() {
         let tmp = TempStoreDir::new("apply");
         let store = tmp.store();
 
@@ -1380,26 +1343,14 @@ mod tests {
             .network
             .allowed_domains
             .push("custom.example.com:443".to_string());
-        profile
-            .prompts
-            .always_allowed_network
-            .push("custom.example.com:443".to_string());
         store.save(&mut profile, None).expect("save customized");
 
         let reset = store
-            .apply_preset(
-                "audacity",
-                AppCategory::AudioProduction,
-                "connected-studio",
-                false,
-                None,
-            )
+            .apply_preset("audacity", AppCategory::AudioProduction, "connected-studio", None)
             .expect("apply_preset");
         assert!(!reset.customized);
         assert_eq!(reset.preset_id, "connected-studio");
         assert_eq!(reset.sandbox.network.disabled, Some(true));
-        assert!(reset.prompts.always_allowed_network.is_empty());
-        assert!(reset.prompts.always_allowed_filesystem.is_empty());
     }
 
     #[test]
@@ -1411,13 +1362,7 @@ mod tests {
         let created = store.create_from_preset(input, None).expect("create");
 
         let reset = store
-            .apply_preset(
-                &created.id,
-                AppCategory::AudioProduction,
-                "connected-studio",
-                false,
-                None,
-            )
+            .apply_preset(&created.id, AppCategory::AudioProduction, "connected-studio", None)
             .expect("apply_preset");
         assert!(
             reset
@@ -1728,7 +1673,7 @@ mod tests {
 
         fs::create_dir_all(home.join(&rel)).unwrap();
         let applied = store
-            .apply_preset(&created.id, AppCategory::AudioProduction, "offline-studio", false, None)
+            .apply_preset(&created.id, AppCategory::AudioProduction, "offline-studio", None)
             .expect("apply");
         fs::remove_dir_all(home.join(&rel)).unwrap();
 
@@ -1746,7 +1691,7 @@ mod tests {
         input.own_data_dirs = vec!["/tmp/dir[1]".to_string()];
         let created = store.create_from_preset(input, None).expect("create");
         let applied = store
-            .apply_preset(&created.id, AppCategory::AudioProduction, "offline-studio", false, None)
+            .apply_preset(&created.id, AppCategory::AudioProduction, "offline-studio", None)
             .expect("apply");
         assert!(
             applied.sandbox.filesystem.allow_write.iter().any(|e| matches!(
@@ -1797,7 +1742,7 @@ mod tests {
         fs::create_dir_all(home.join(&rel)).unwrap();
 
         let applied = store
-            .apply_preset(&created.id, AppCategory::AudioProduction, "offline-studio", false, None)
+            .apply_preset(&created.id, AppCategory::AudioProduction, "offline-studio", None)
             .expect("apply");
         assert!(
             applied.own_data_dirs.iter().any(|d| d == &format!("~/{rel}")),
@@ -2240,13 +2185,7 @@ mod tests {
 
         let created = store.create_from_preset(input, None).expect("create");
         let reset = store
-            .apply_preset(
-                &created.id,
-                AppCategory::AiAgent,
-                "project-only",
-                false,
-                None,
-            )
+            .apply_preset(&created.id, AppCategory::AiAgent, "project-only", None)
             .expect("apply_preset");
         let domains = &reset.sandbox.network.allowed_domains;
         for rule in ["localhost:11434", "127.0.0.1:11434", "[::1]:11434", "192.168.1.50:8000"] {
@@ -2268,7 +2207,7 @@ mod tests {
         let created = store.create_from_preset(input, None).expect("create");
 
         let reset = store
-            .apply_preset(&created.id, AppCategory::CliTool, "connected-tool", false, None)
+            .apply_preset(&created.id, AppCategory::CliTool, "connected-tool", None)
             .expect("apply_preset");
         assert_eq!(reset.inference_servers, None);
     }
