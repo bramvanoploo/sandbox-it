@@ -8,7 +8,6 @@ export interface SessionSummary {
   presetId: string;
   startedAt: string;
   blockedCount: number;
-  pendingAskCount: number;
 }
 
 export interface LaunchConflict {
