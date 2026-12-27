@@ -8,6 +8,9 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 // Pid alone collides when two threads of one process write the same profile at once.
 static TMP_SEQ: AtomicU64 = AtomicU64::new(0);
+// Serializes profile saves: two tabs saving whole-profile clones at once
+// must not interleave, or one edit silently overwrites the other.
+static SAVE_LOCK: Mutex<()> = Mutex::new(());
 static PROFILES_CACHE: OnceLock<Mutex<Option<Vec<AppProfile>>>> = OnceLock::new();
 
 pub fn cached_profiles() -> Vec<AppProfile> {
@@ -31,9 +34,9 @@ pub fn invalidate_profiles_cache() {
 use super::custom_presets::{CustomPreset, CustomPresetStore, PresetScope};
 use super::presets::build_preset_sandbox;
 use super::schema::{
-    entry_path, slugify_profile_id, sync_profile_invariants, validate_profile_id, AppCategory,
-    AppProfile, AppTarget, AppType, CommandParameter, InferenceServerEntry, LauncherState,
-    PromptsConfig, SeccompConfig,
+    entry_path, literal_if_glob, slugify_profile_id, sync_profile_invariants, validate_profile_id,
+    AppCategory, AppProfile, AppTarget, AppType, CommandParameter, InferenceServerEntry,
+    LauncherState, PromptsConfig, SeccompConfig,
 };
 
 #[derive(Debug, Clone, Deserialize)]
@@ -64,9 +67,14 @@ pub struct CreateProfileInput {
     pub extra_allowed_domains: Vec<String>,
     #[serde(default)]
     pub extra_capabilities: Option<super::schema::CapabilitiesConfig>,
-    /// App's own data/config dirs; seeded into allowWrite (non-custom only), recorded for protection.
+    /// App's own data/config dirs; seeded into allowWrite at creation and
+    /// re-merged on every preset apply, recorded for protection.
     #[serde(default)]
     pub own_data_dirs: Vec<String>,
+    /// Skip the per-profile XDG app-data redirect: the app uses its host data
+    /// dirs as-is (e.g. pi-gui keeping its real ~/.pi config).
+    #[serde(default)]
+    pub use_host_app_data: bool,
     /// Inference server selection (ai-agent); rules are merged into allowedDomains.
     #[serde(default)]
     pub inference_servers: Option<Vec<InferenceServerEntry>>,
@@ -130,9 +138,41 @@ fn valid_inference_host(host: &str) -> bool {
         && (!host.contains(':') || host.parse::<std::net::Ipv6Addr>().is_ok())
 }
 
-fn command_basename(cmd: &str) -> String {
-    let trimmed = cmd.trim().trim_end_matches('/');
-    trimmed.rsplit('/').next().unwrap_or(trimmed).to_lowercase()
+/// Identity token of a command: the Flatpak app id for `flatpak run <id>`,
+/// else the lowercased basename of the executable (preserving spaces inside
+/// macOS `.app` bundle paths and stripping trailing CLI flags).
+fn command_identity(cmd: &str) -> String {
+    let trimmed = cmd.trim();
+    if trimmed.is_empty() {
+        return String::new();
+    }
+    let mut tokens = trimmed.split_whitespace();
+    let wrapper = tokens.next().unwrap_or("").trim_end_matches('/');
+    let wrapper_name = wrapper.rsplit('/').next().unwrap_or(wrapper).to_lowercase();
+    if wrapper_name == "flatpak" && tokens.next() == Some("run") {
+        // Skip flatpak flags (--user, --branch, …) to reach the app id.
+        return tokens.find(|t| !t.starts_with('-')).unwrap_or("").to_string();
+    }
+
+    let exe = if let Some(idx) = trimmed.find(".app/").or_else(|| {
+        if trimmed.ends_with(".app") {
+            Some(trimmed.len() - 4)
+        } else {
+            None
+        }
+    }) {
+        let after = idx + 4;
+        let exe_end = trimmed[after..]
+            .find(" -")
+            .map(|rel| after + rel)
+            .unwrap_or(trimmed.len());
+        trimmed[..exe_end].trim_end_matches('/')
+    } else if trimmed.starts_with('/') && !trimmed.contains(" -") && Path::new(trimmed).exists() {
+        trimmed.trim_end_matches('/')
+    } else {
+        wrapper
+    };
+    exe.rsplit('/').next().unwrap_or(exe).to_lowercase()
 }
 
 fn preset_applies_to(preset: &CustomPreset, category: AppCategory) -> bool {
@@ -142,7 +182,109 @@ fn preset_applies_to(preset: &CustomPreset, category: AppCategory) -> bool {
     }
 }
 
-#[cfg(any(target_os = "macos", test))]
+/// The app's identity dirs (own_data_dirs) are preset-independent: re-merge them
+/// into a freshly built sandbox's allowWrite so preset switches don't strip them.
+fn merge_own_data_dirs(sandbox: &mut super::schema::SandboxRuntimeConfig, dirs: &[String]) {
+    for dir in dirs {
+        let trimmed = dir.trim();
+        if !trimmed.is_empty()
+            && !sandbox
+                .filesystem
+                .allow_write
+                .iter()
+                .any(|e| entry_path(e) == trimmed)
+        {
+            sandbox.filesystem.allow_write.push(literal_if_glob(trimmed));
+        }
+    }
+}
+
+// The identity layer wins over preset denies: drop deny entries that exactly
+// cover an own dir, so the re-merged allow actually takes effect (deny beats
+// allow at launch on both platforms).
+// shortcut: only exact matches are dropped; ancestor globs stay and the Files
+// tab's ownFileConflict guard surfaces those instead.
+fn strip_deny_covering_own_dirs(
+    sandbox: &mut super::schema::SandboxRuntimeConfig,
+    forms: &[&[String]],
+) {
+    for list in [&mut sandbox.filesystem.deny_read, &mut sandbox.filesystem.deny_write] {
+        list.retain(|e| {
+            let p = entry_path(e);
+            !forms.iter().any(|f| f.iter().any(|d| d == p))
+        });
+    }
+}
+
+/// Existence-checked own-data dirs derived from the app's identity: XDG
+/// config/data dirs named after the app (or its flatpak id) that already exist
+/// on the host. Candidates that don't exist are dropped, so derivation never
+/// grants write access to a dir that isn't there.
+fn derive_own_data_dirs(name: &str, command: &str, app_id: Option<&str>, home: &Path) -> Vec<String> {
+    let exact_name = name.trim();
+    let identity = command_identity(command);
+    let mut out: Vec<String> = vec![];
+    // XDG forms: exact profile name and the lowercased binary identity. A dotted
+    // identity is a flatpak/bundle id (handled below), not a dir name.
+    // shortcut: candidates match case-sensitively; mixed-case dirs like
+    // ~/.config/Code depend on the catalog's own_data_dirs. Upgrade to a
+    // case-insensitive scan of existing entries if users report misses.
+    for n in [exact_name.to_string(), identity.clone()] {
+        if n.is_empty() || n.contains('.') || !is_safe_path_component(&n) {
+            continue;
+        }
+        for rel in [format!(".config/{n}"), format!(".local/share/{n}")] {
+            push_existing_home_dir(&mut out, &rel, home);
+        }
+    }
+    // Flatpak/bundle ids: ~/.var/app/<id>.
+    for id in [identity, app_id.map(str::trim).unwrap_or("").to_string()] {
+        if id.contains('.')
+            && !id.starts_with('.')
+            && !id.ends_with('.')
+            && !id.contains("..")
+            && is_safe_path_component(&id)
+        {
+            push_existing_home_dir(&mut out, &format!(".var/app/{id}"), home);
+        }
+    }
+    // macOS: ~/Library forms (Application Support/Caches/Preferences, vendor nesting).
+    for rel in macos_gui_app_data_paths(command, exact_name, app_id) {
+        if let Some(rel) = rel.strip_prefix("~/") {
+            push_existing_home_dir(&mut out, rel, home);
+        }
+    }
+    out
+}
+
+/// Upgrade path: profiles saved before ownDataDirs existed get their identity
+/// layer derived now (existence-checked, same rules as at creation), so a
+/// preset switch doesn't silently drop their data-dir grants.
+fn backfill_own_data_dirs(profile: &mut AppProfile) {
+    let Some(home) = dirs::home_dir() else {
+        return;
+    };
+    for dir in derive_own_data_dirs(&profile.name, &profile.target.command, profile.app_id.as_deref(), &home) {
+        if profile.own_data_dirs.iter().any(|d| d == &dir) {
+            continue;
+        }
+        let resolved = crate::sessions::expand_tilde_working_dir(Some(&dir), Some(&home))
+            .map(|p| p.to_string_lossy().into_owned())
+            .unwrap_or_else(|| dir.clone());
+        profile.own_data_dirs.push(dir);
+        profile.own_data_dirs_resolved.push(resolved);
+    }
+}
+
+fn push_existing_home_dir(out: &mut Vec<String>, rel: &str, home: &Path) {
+    if home.join(rel).is_dir() {
+        let display = format!("~/{}", rel);
+        if !out.contains(&display) {
+            out.push(display);
+        }
+    }
+}
+
 fn is_safe_path_component(s: &str) -> bool {
     !s.is_empty()
         && s != "."
@@ -152,7 +294,8 @@ fn is_safe_path_component(s: &str) -> bool {
         && !s.contains('\0')
 }
 
-#[cfg(any(target_os = "macos", test))]
+// macOS data-dir forms under ~/Library. Pure string logic; on Linux the
+// existence check in derivation simply never matches.
 fn macos_gui_app_data_paths(command: &str, name: &str, app_id: Option<&str>) -> Vec<String> {
     let mut paths = Vec::new();
     let stem = command
@@ -213,6 +356,9 @@ pub fn ensure_runtime_app_data_allow_write(
     }
 
     if crate::paths::uses_xdg_app_data(profile.app_type) {
+        if profile.use_host_app_data {
+            return;
+        }
         if let Ok(app_data) = crate::paths::app_data_dir(&profile.id) {
             let path_str = app_data.to_string_lossy().into_owned();
             if !runtime_cfg
@@ -276,6 +422,16 @@ pub fn runtime_config_for(
     // the stored profile.
     if profile.target.chromium_proxy_hint && runtime_cfg.network.disabled != Some(true) {
         runtime_cfg.network.allow_unauthenticated_http_proxy = Some(true);
+    }
+    if runtime_cfg
+        .telemetry
+        .as_ref()
+        .and_then(|t| t.filesystem)
+        != Some(false)
+    {
+        // Omit redundant default telemetry block so older runtimes with strict
+        // config schemas still accept default-enabled profiles.
+        runtime_cfg.telemetry = None;
     }
     if let Some(seccomp_path) = seccomp_apply_path {
         let has_custom = runtime_cfg
@@ -401,11 +557,7 @@ impl ProfileStore {
             .map_err(|err| format!("Invalid profile JSON in {}: {err}", path.display()))
     }
 
-    pub fn save(
-        &self,
-        profile: &mut AppProfile,
-        seccomp_apply_path: Option<&Path>,
-    ) -> Result<AppProfile, String> {
+    fn validate_profile_before_save(&self, profile: &AppProfile) -> Result<PathBuf, String> {
         let profile_path = self.profile_path(&profile.id)?;
         if profile.category != AppCategory::AiAgent && profile.inference_servers.is_some() {
             return Err("Inference servers are only valid for ai-agent profiles".to_string());
@@ -439,16 +591,61 @@ impl ProfileStore {
                 );
             }
         }
-        sync_profile_invariants(profile);
+        Ok(profile_path)
+    }
 
-        // shortcut: profile and runtime writes aren't atomic as a pair; a failed
-        // runtime write leaves the stored profile newer — self-heals on next save.
-        atomic_write_json(&profile_path, profile)?;
-
+    fn save_locked(
+        &self,
+        profile: &mut AppProfile,
+        profile_path: &Path,
+        seccomp_apply_path: Option<&Path>,
+    ) -> Result<AppProfile, String> {
+        // Caller must hold SAVE_LOCK. Runtime first: if the profile write then
+        // fails, roll the runtime back to the previously stored profile so the
+        // two files never disagree.
+        let previous = self.get(&profile.id).ok();
         self.write_runtime_only(profile, seccomp_apply_path)?;
+        if let Err(err) = atomic_write_json(profile_path, profile) {
+            if let Some(old) = previous {
+                let _ = self.write_runtime_only(&old, seccomp_apply_path);
+            } else if let Ok(runtime_path) = self.runtime_path(&profile.id) {
+                let _ = fs::remove_file(runtime_path);
+            }
+            return Err(err);
+        }
         invalidate_profiles_cache();
 
         Ok(profile.clone())
+    }
+
+    pub fn save(
+        &self,
+        profile: &mut AppProfile,
+        seccomp_apply_path: Option<&Path>,
+    ) -> Result<AppProfile, String> {
+        let profile_path = self.validate_profile_before_save(profile)?;
+        sync_profile_invariants(profile);
+        let _save_guard = SAVE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        self.save_locked(profile, &profile_path, seccomp_apply_path)
+    }
+
+    /// Perform a read-modify-write update under SAVE_LOCK so concurrent edits
+    /// (preset switches, prompt approvals, Activity path grants) never lose updates.
+    pub fn update<F>(
+        &self,
+        id: &str,
+        seccomp_apply_path: Option<&Path>,
+        mutate: F,
+    ) -> Result<AppProfile, String>
+    where
+        F: FnOnce(&mut AppProfile) -> Result<(), String>,
+    {
+        let _save_guard = SAVE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut profile = self.get(id)?;
+        mutate(&mut profile)?;
+        let profile_path = self.validate_profile_before_save(&profile)?;
+        sync_profile_invariants(&mut profile);
+        self.save_locked(&mut profile, &profile_path, seccomp_apply_path)
     }
 
     /// Write only the resolved runtime `<id>.sandbox.json` without modifying the persisted
@@ -469,12 +666,12 @@ impl ProfileStore {
         app_id: Option<&str>,
         command: &str,
     ) -> Result<Option<AppProfile>, String> {
-        let basename = command_basename(command);
+        let identity = command_identity(command);
         for profile in self.list()? {
             if app_id.is_some() && app_id == profile.app_id.as_deref() {
                 return Ok(Some(profile));
             }
-            if !basename.is_empty() && command_basename(&profile.target.command) == basename {
+            if !identity.is_empty() && command_identity(&profile.target.command) == identity {
                 return Ok(Some(profile));
             }
         }
@@ -517,6 +714,23 @@ impl ProfileStore {
             .working_dir
             .map(|w| w.trim().to_string())
             .filter(|w| !w.is_empty());
+
+        // Identity: catalog-provided dirs plus existence-checked dirs derived
+        // from the app's name/binary/flatpak id (preset-independent).
+        let home = dirs::home_dir();
+        let mut own_data_dirs: Vec<String> = input
+            .own_data_dirs
+            .iter()
+            .map(|s| s.trim().to_string())
+            .filter(|s| !s.is_empty())
+            .collect();
+        if let Some(h) = home.as_ref() {
+            for derived in derive_own_data_dirs(&input.name, &input.command, input.app_id.as_deref(), h) {
+                if !own_data_dirs.iter().any(|d| d == &derived) {
+                    own_data_dirs.push(derived);
+                }
+            }
+        }
 
         let custom_preset = match input
             .custom_preset_id
@@ -563,20 +777,7 @@ impl ProfileStore {
                             .iter()
                             .any(|e| entry_path(e) == trimmed)
                     {
-                        sandbox.filesystem.allow_write.push(trimmed.into());
-                    }
-                }
-                // Own data/config dirs stay writable (seeded) and are recorded for protection.
-                for dir in &input.own_data_dirs {
-                    let trimmed = dir.trim();
-                    if !trimmed.is_empty()
-                        && !sandbox
-                            .filesystem
-                            .allow_write
-                            .iter()
-                            .any(|e| entry_path(e) == trimmed)
-                    {
-                        sandbox.filesystem.allow_write.push(trimmed.into());
+                        sandbox.filesystem.allow_write.push(literal_if_glob(trimmed));
                     }
                 }
                 for domain in &input.extra_allowed_domains {
@@ -614,20 +815,18 @@ impl ProfileStore {
             }
         }
 
-        let own_data_dirs: Vec<String> = input
-            .own_data_dirs
-            .iter()
-            .map(|s| s.trim().to_string())
-            .filter(|s| !s.is_empty())
-            .collect();
         // Absolute copies for the UI guard: folder pickers yield absolute paths that
         // would not string-match the declared `~` forms.
-        let home = dirs::home_dir();
         let own_data_dirs_resolved: Vec<String> = own_data_dirs
             .iter()
             .filter_map(|d| crate::sessions::expand_tilde_working_dir(Some(d), home.as_deref()))
             .map(|p| p.to_string_lossy().into_owned())
             .collect();
+
+        // Own data/config dirs stay writable for both builtin and custom presets;
+        // a preset deny that exactly covers one is dropped (identity layer wins).
+        merge_own_data_dirs(&mut sandbox, &own_data_dirs);
+        strip_deny_covering_own_dirs(&mut sandbox, &[&own_data_dirs, &own_data_dirs_resolved]);
 
         let mut profile = AppProfile {
             schema_version: 1,
@@ -643,6 +842,7 @@ impl ProfileStore {
             backends: vec![],
             own_data_dirs,
             own_data_dirs_resolved,
+            use_host_app_data: input.use_host_app_data,
             icon: input.icon.filter(|s| !s.trim().is_empty()),
             app_id: input
                 .app_id
@@ -671,59 +871,67 @@ impl ProfileStore {
         keep_prompt_overrides: bool,
         seccomp_apply_path: Option<&Path>,
     ) -> Result<AppProfile, String> {
-        let mut profile = self.get(id)?;
-        let mut next_sandbox = build_preset_sandbox(
-            category,
-            preset_id,
-            profile.app_type,
-            profile.target.working_dir.as_deref(),
-        )?;
+        self.update(id, seccomp_apply_path, |profile| {
+            let mut next_sandbox = build_preset_sandbox(
+                category,
+                preset_id,
+                profile.app_type,
+                profile.target.working_dir.as_deref(),
+            )?;
 
-        if keep_prompt_overrides {
-            if next_sandbox.network.disabled != Some(true) {
-                for domain in &profile.prompts.always_allowed_network {
-                    if !next_sandbox.network.allowed_domains.contains(domain) {
-                        next_sandbox.network.allowed_domains.push(domain.clone());
+            if keep_prompt_overrides {
+                if next_sandbox.network.disabled != Some(true) {
+                    for domain in &profile.prompts.always_allowed_network {
+                        if !next_sandbox.network.allowed_domains.contains(domain) {
+                            next_sandbox.network.allowed_domains.push(domain.clone());
+                        }
                     }
                 }
-            }
-            for path in &profile.prompts.always_allowed_filesystem {
-                if !next_sandbox
-                    .filesystem
-                    .allow_write
-                    .iter()
-                    .any(|e| entry_path(e) == path)
-                {
-                    next_sandbox.filesystem.allow_write.push(path.clone().into());
-                }
-            }
-        } else {
-            profile.prompts.always_allowed_network.clear();
-            profile.prompts.always_allowed_filesystem.clear();
-        }
-
-        profile.category = category;
-        profile.preset_id = preset_id.to_string();
-        profile.customized = false;
-        profile.custom_preset_id = None;
-        profile.sandbox = next_sandbox;
-
-        // Keep the marker and its rules in sync: re-merge on ai-agent, drop
-        // the marker elsewhere (save() rejects markers on other categories).
-        if category == AppCategory::AiAgent {
-            if let Some(entries) = profile.inference_servers.clone().filter(|e| !e.is_empty()) {
-                super::presets::strip_loopback_rules(&mut profile.sandbox.network);
-                for entry in entries {
-                    for rule in super::presets::inference_rules(&entry) {
-                        super::presets::push_unique(&mut profile.sandbox.network.allowed_domains, &rule);
+                for path in &profile.prompts.always_allowed_filesystem {
+                    if !next_sandbox
+                        .filesystem
+                        .allow_write
+                        .iter()
+                        .any(|e| entry_path(e) == path)
+                    {
+                        next_sandbox.filesystem.allow_write.push(path.clone().into());
                     }
                 }
+            } else {
+                profile.prompts.always_allowed_network.clear();
+                profile.prompts.always_allowed_filesystem.clear();
             }
-        } else {
-            profile.inference_servers = None;
-        }
 
-        self.save(&mut profile, seccomp_apply_path)
+            profile.category = category;
+            profile.preset_id = preset_id.to_string();
+            profile.customized = false;
+            profile.custom_preset_id = None;
+            if profile.own_data_dirs.is_empty() {
+                backfill_own_data_dirs(profile);
+            }
+            merge_own_data_dirs(&mut next_sandbox, &profile.own_data_dirs);
+            strip_deny_covering_own_dirs(
+                &mut next_sandbox,
+                &[&profile.own_data_dirs, &profile.own_data_dirs_resolved],
+            );
+            profile.sandbox = next_sandbox;
+
+            // Keep the marker and its rules in sync: re-merge on ai-agent, drop
+            // the marker elsewhere (save() rejects markers on other categories).
+            if category == AppCategory::AiAgent {
+                if let Some(entries) = profile.inference_servers.clone().filter(|e| !e.is_empty()) {
+                    super::presets::strip_loopback_rules(&mut profile.sandbox.network);
+                    for entry in entries {
+                        for rule in super::presets::inference_rules(&entry) {
+                            super::presets::push_unique(&mut profile.sandbox.network.allowed_domains, &rule);
+                        }
+                    }
+                }
+            } else {
+                profile.inference_servers = None;
+            }
+            Ok(())
+        })
     }
 
     pub fn apply_custom_preset(
@@ -732,36 +940,44 @@ impl ProfileStore {
         preset: &CustomPreset,
         seccomp_apply_path: Option<&Path>,
     ) -> Result<AppProfile, String> {
-        let mut profile = self.get(id)?;
-        if !preset_applies_to(&preset, profile.category) {
-            return Err(format!(
-                "Preset \"{}\" is not available for this application",
-                preset.name
-            ));
-        }
-        profile.sandbox = preset.config.clone();
-        profile.custom_preset_id = Some(preset.id.clone());
-        // The applied config IS the new baseline, so nothing differs from it.
-        profile.customized = false;
-        profile.prompts.always_allowed_network.clear();
-        profile.prompts.always_allowed_filesystem.clear();
+        self.update(id, seccomp_apply_path, |profile| {
+            if !preset_applies_to(&preset, profile.category) {
+                return Err(format!(
+                    "Preset \"{}\" is not available for this application",
+                    preset.name
+                ));
+            }
+            profile.sandbox = preset.config.clone();
+            if profile.own_data_dirs.is_empty() {
+                backfill_own_data_dirs(profile);
+            }
+            merge_own_data_dirs(&mut profile.sandbox, &profile.own_data_dirs);
+            strip_deny_covering_own_dirs(
+                &mut profile.sandbox,
+                &[&profile.own_data_dirs, &profile.own_data_dirs_resolved],
+            );
+            profile.custom_preset_id = Some(preset.id.clone());
+            // The applied config IS the new baseline, so nothing differs from it.
+            profile.customized = false;
+            profile.prompts.always_allowed_network.clear();
+            profile.prompts.always_allowed_filesystem.clear();
 
-        // Keep the marker and its rules in sync (same as apply_preset): the preset
-        // config may carry loopback rules that don't match this profile's picks.
-        if profile.category == AppCategory::AiAgent {
-            if let Some(entries) = profile.inference_servers.clone().filter(|e| !e.is_empty()) {
-                super::presets::strip_loopback_rules(&mut profile.sandbox.network);
-                for entry in entries {
-                    for rule in super::presets::inference_rules(&entry) {
-                        super::presets::push_unique(&mut profile.sandbox.network.allowed_domains, &rule);
+            // Keep the marker and its rules in sync (same as apply_preset): the preset
+            // config may carry loopback rules that don't match this profile's picks.
+            if profile.category == AppCategory::AiAgent {
+                if let Some(entries) = profile.inference_servers.clone().filter(|e| !e.is_empty()) {
+                    super::presets::strip_loopback_rules(&mut profile.sandbox.network);
+                    for entry in entries {
+                        for rule in super::presets::inference_rules(&entry) {
+                            super::presets::push_unique(&mut profile.sandbox.network.allowed_domains, &rule);
+                        }
                     }
                 }
+            } else {
+                profile.inference_servers = None;
             }
-        } else {
-            profile.inference_servers = None;
-        }
-
-        self.save(&mut profile, seccomp_apply_path)
+            Ok(())
+        })
     }
 
     pub fn delete(&self, id: &str) -> Result<(), String> {
@@ -769,23 +985,9 @@ impl ProfileStore {
         let runtime_path = self.runtime_path(id)?;
         let wrapper_path = self.runtime_dir.join(format!("{id}.contain.sh"));
 
-        fs::remove_file(&profile_path).map_err(|err| {
-            if err.kind() == ErrorKind::NotFound {
-                format!("Profile '{id}' not found")
-            } else {
-                format!("Failed deleting profile '{id}': {err}")
-            }
-        })?;
-
-        let wrapper_err = match fs::remove_file(&wrapper_path) {
-            Ok(()) => None,
-            Err(err) if err.kind() == ErrorKind::NotFound => None,
-            Err(err) => Some(format!(
-                "failed removing backend wrapper {}: {err}",
-                wrapper_path.display()
-            )),
-        };
-
+        // Derived files first, profile last: a failure leaves the profile
+        // (and its retry) intact instead of orphaning runtime/wrapper files.
+        let mut errors: Vec<String> = Vec::new();
         let runtime_err = match fs::remove_file(&runtime_path) {
             Ok(()) => None,
             Err(err) if err.kind() == ErrorKind::NotFound => None,
@@ -794,13 +996,32 @@ impl ProfileStore {
                 runtime_path.display()
             )),
         };
-        invalidate_profiles_cache();
-        match (runtime_err, wrapper_err) {
-            (None, None) => Ok(()),
-            (Some(r), None) => Err(format!("Deleted profile '{id}', but {r}")),
-            (None, Some(w)) => Err(format!("Deleted profile '{id}', but {w}")),
-            (Some(r), Some(w)) => Err(format!("Deleted profile '{id}', but {r}; {w}")),
+        if let Some(e) = runtime_err {
+            errors.push(e);
         }
+        let wrapper_err = match fs::remove_file(&wrapper_path) {
+            Ok(()) => None,
+            Err(err) if err.kind() == ErrorKind::NotFound => None,
+            Err(err) => Some(format!(
+                "failed removing backend wrapper {}: {err}",
+                wrapper_path.display()
+            )),
+        };
+        if let Some(e) = wrapper_err {
+            errors.push(e);
+        }
+        if !errors.is_empty() {
+            return Err(errors.join("; "));
+        }
+        match fs::remove_file(&profile_path) {
+            Ok(()) => {}
+            Err(err) if err.kind() == ErrorKind::NotFound => {
+                return Err(format!("Profile '{id}' not found"));
+            }
+            Err(err) => return Err(format!("Failed deleting profile '{id}': {err}")),
+        }
+        invalidate_profiles_cache();
+        Ok(())
     }
 }
 
@@ -858,6 +1079,7 @@ mod tests {
             extra_allowed_domains: vec![],
             extra_capabilities: None,
             own_data_dirs: vec![],
+            use_host_app_data: false,
             inference_servers: None,
             custom_preset_id: None,
         }
@@ -1181,6 +1403,34 @@ mod tests {
     }
 
     #[test]
+    fn test_apply_preset_remerges_own_data_dirs() {
+        let tmp = TempStoreDir::new("apply-identity");
+        let store = tmp.store();
+        let mut input = make_input("Audacity");
+        input.own_data_dirs = vec!["~/.config/App".to_string()];
+        let created = store.create_from_preset(input, None).expect("create");
+
+        let reset = store
+            .apply_preset(
+                &created.id,
+                AppCategory::AudioProduction,
+                "connected-studio",
+                false,
+                None,
+            )
+            .expect("apply_preset");
+        assert!(
+            reset
+                .sandbox
+                .filesystem
+                .allow_write
+                .iter()
+                .any(|p| entry_path(p) == "~/.config/App"),
+            "preset switch must re-merge own_data_dirs into allow_write"
+        );
+    }
+
+    #[test]
     fn test_create_rejects_duplicate_app_id() {
         let tmp = TempStoreDir::new("dup-appid");
         let store = tmp.store();
@@ -1307,11 +1557,13 @@ mod tests {
     }
 
     #[test]
-    fn test_own_data_dirs_seed_and_custom_skip() {
+    fn test_own_data_dirs_seed_for_all_presets() {
         // Non-custom: seeded into allow_write and recorded on the profile.
         let tmp = TempStoreDir::new("own-dirs");
         let store = tmp.store();
         let mut input = make_input("OwnDirs");
+        input.name = "OwnDirsNoExist".to_string();
+        input.command = "/usr/bin/owntest-noexist".to_string();
         input.own_data_dirs = vec!["~/.config/App".to_string()];
         let profile = store.create_from_preset(input, None).expect("create");
         assert!(
@@ -1331,7 +1583,8 @@ mod tests {
             "own_data_dirs must carry absolute resolved copies"
         );
 
-        // Custom preset: seeding skipped, identity still recorded for protection.
+        // Custom preset: identity is seeded into allow_write too (spec: every
+        // preset gets the app's identity layer at creation).
         let tmp2 = TempStoreDir::new("own-dirs-custom");
         let presets = custom_preset_store(&tmp2);
         let preset = presets
@@ -1339,23 +1592,307 @@ mod tests {
             .expect("save preset");
         let store2 = store_with_presets(&tmp2);
         let mut input2 = make_input("OwnDirs2");
+        input2.name = "OwnDirs2NoExist".to_string();
+        input2.command = "/usr/bin/owntest2-noexist".to_string();
         input2.custom_preset_id = Some(preset.id.clone());
         input2.own_data_dirs = vec!["~/.config/App".to_string()];
         let created = store2.create_from_preset(input2, None).expect("create with preset");
         assert!(
-            !created
+            created
                 .sandbox
                 .filesystem
                 .allow_write
                 .iter()
                 .any(|p| entry_path(p) == "~/.config/App"),
-            "custom preset must not seed own_data_dirs"
+            "custom preset creation must seed identity dirs into allow_write"
         );
         assert_eq!(created.own_data_dirs, vec!["~/.config/App".to_string()]);
         assert_eq!(
             created.own_data_dirs_resolved,
             vec![home.join(".config/App").to_string_lossy().into_owned()],
             "custom presets record resolved copies too"
+        );
+    }
+
+    #[test]
+    fn test_derive_own_data_dirs_existence_checked() {
+        let unique = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos();
+        let root = std::env::temp_dir().join(format!("sandbox-it-derive-{unique}"));
+        fs::create_dir_all(root.join(".config/TestApp")).unwrap();
+        fs::create_dir_all(root.join(".var/app/com.example.App")).unwrap();
+        fs::create_dir_all(root.join("Library/Application Support/TestApp")).unwrap();
+        fs::create_dir_all(root.join("Library/Caches/TestApp")).unwrap();
+        fs::create_dir_all(root.join("Library/Application Support/com.example.App")).unwrap();
+
+        let derived = derive_own_data_dirs("TestApp", "/usr/bin/testapp", Some("com.example.App"), &root);
+        let mut expected = vec![
+            "~/.config/TestApp",
+            "~/.var/app/com.example.App",
+            "~/Library/Application Support/TestApp",
+            "~/Library/Caches/TestApp",
+            "~/Library/Application Support/com.example.App",
+        ];
+        // Case-insensitive filesystems resolve the lowercased identity too; check the fs, not the OS.
+        if root.join(".config/testapp").is_dir() {
+            expected.insert(1, "~/.config/testapp");
+        }
+        assert_eq!(derived, expected);
+
+        // Names with no existing dirs derive nothing — never a blind grant.
+        assert!(derive_own_data_dirs("ZzNoSuchApp", "/usr/bin/zznoexist", None, &root).is_empty());
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn test_derive_flatpak_command_uses_app_id_not_wrapper() {
+        let unique = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos();
+        let root = std::env::temp_dir().join(format!("sandbox-it-derive-fp-{unique}"));
+        fs::create_dir_all(root.join(".var/app/org.mozilla.firefox")).unwrap();
+        fs::create_dir_all(root.join(".config/flatpak")).unwrap();
+
+        let derived = derive_own_data_dirs("Firefox", "flatpak run org.mozilla.firefox", None, &root);
+        assert!(derived.contains(&"~/.var/app/org.mozilla.firefox".to_string()));
+        // The wrapper name must never become a candidate (global flatpak dirs).
+        assert!(!derived.iter().any(|d| d.contains("flatpak")));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn test_command_identity_handles_args_and_flatpak() {
+        assert_eq!(command_identity("/usr/bin/foo --flag"), "foo");
+        assert_eq!(command_identity("flatpak run org.example.App"), "org.example.App");
+        assert_eq!(command_identity("flatpak run --user org.example.App"), "org.example.App");
+        assert_eq!(command_identity("/Applications/Foo.app/Contents/MacOS/foo"), "foo");
+        assert_eq!(
+            command_identity("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"),
+            "google chrome"
+        );
+        assert_eq!(
+            command_identity("/Applications/Google Drive.app/Contents/MacOS/Google Drive"),
+            "google drive"
+        );
+        assert_eq!(
+            command_identity(
+                "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome --incognito"
+            ),
+            "google chrome"
+        );
+    }
+
+    #[test]
+    fn test_find_duplicate_app_distinguishes_macos_apps_with_spaces() {
+        let tmp = TempStoreDir::new("macos-spaces-dup");
+        let store = tmp.store();
+        let mut chrome = make_input("Google Chrome");
+        chrome.command =
+            "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome".to_string();
+        store.create_from_preset(chrome, None).expect("create chrome");
+
+        let mut drive = make_input("Google Drive");
+        drive.command = "/Applications/Google Drive.app/Contents/MacOS/Google Drive".to_string();
+        assert!(
+            store.create_from_preset(drive, None).is_ok(),
+            "Google Drive.app must not collide with Google Chrome.app"
+        );
+    }
+
+    #[test]
+    fn test_derive_own_data_dirs_rejects_unsafe_flatpak_ids() {
+        let unique = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos();
+        let root = std::env::temp_dir().join(format!("sandbox-it-derive-unsafe-{unique}"));
+        fs::create_dir_all(root.join(".var/app/.hidden")).unwrap();
+        for bad in [".", "..", ".hidden", "foo."] {
+            let derived = derive_own_data_dirs("App", "/usr/bin/nonexistent", Some(bad), &root);
+            assert!(
+                !derived.iter().any(|d| d.starts_with("~/.var/app/")),
+                "unsafe app_id {bad:?} must not match ~/.var/app: {derived:?}"
+            );
+        }
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn test_apply_preset_backfills_host_app_data_profiles() {
+        let unique = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos();
+        let name = format!("SbxHostBackfill{unique}");
+        let rel = format!(".config/{name}");
+        let home = dirs::home_dir().expect("home");
+
+        let tmp = TempStoreDir::new("host-backfill");
+        let store = tmp.store();
+        let mut input = make_input(&name);
+        input.command = "/usr/bin/sbxhostbackfill-noexist".to_string();
+        input.use_host_app_data = true;
+        let created = store.create_from_preset(input, None).expect("create");
+        assert!(created.own_data_dirs.is_empty());
+
+        fs::create_dir_all(home.join(&rel)).unwrap();
+        let applied = store
+            .apply_preset(&created.id, AppCategory::AudioProduction, "offline-studio", false, None)
+            .expect("apply");
+        fs::remove_dir_all(home.join(&rel)).unwrap();
+
+        assert!(
+            applied.own_data_dirs.iter().any(|d| d == &format!("~/{rel}")),
+            "use_host_app_data profile must backfill identity dirs on preset apply"
+        );
+    }
+
+    #[test]
+    fn test_merge_own_data_dirs_preserves_literal_for_glob_paths() {
+        let tmp = TempStoreDir::new("own-dirs-literal");
+        let store = tmp.store();
+        let mut input = make_input("GlobApp");
+        input.own_data_dirs = vec!["/tmp/dir[1]".to_string()];
+        let created = store.create_from_preset(input, None).expect("create");
+        let applied = store
+            .apply_preset(&created.id, AppCategory::AudioProduction, "offline-studio", false, None)
+            .expect("apply");
+        assert!(
+            applied.sandbox.filesystem.allow_write.iter().any(|e| matches!(
+                e,
+                crate::profiles::schema::FilesystemPathEntry::Literal { path, literal: true }
+                    if path == "/tmp/dir[1]"
+            )),
+            "glob own_data_dirs must remain literal: true after preset switch: {:?}",
+            applied.sandbox.filesystem.allow_write
+        );
+    }
+
+    #[test]
+    fn test_delete_preserves_profile_when_derived_removal_fails() {
+        let tmp = TempStoreDir::new("delete-preserve");
+        let store = tmp.store();
+        let created = store.create_from_preset(make_input("KeepOnFail"), None).expect("create");
+        let runtime_path = store.runtime_path(&created.id).expect("runtime path");
+        let profile_path = store.profile_path(&created.id).expect("profile path");
+
+        // Replace runtime file with a non-empty directory so fs::remove_file fails.
+        fs::remove_file(&runtime_path).unwrap();
+        fs::create_dir_all(runtime_path.join("blocker")).unwrap();
+
+        let err = store.delete(&created.id);
+        assert!(err.is_err(), "delete must fail when runtime removal fails");
+        assert!(
+            profile_path.exists(),
+            "profile JSON must remain intact when derived removal fails"
+        );
+        let _ = fs::remove_dir_all(&runtime_path);
+    }
+
+    #[test]
+    fn test_apply_preset_backfills_legacy_identity_dirs() {
+        let unique = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos();
+        let name = format!("SbxLegacy{unique}");
+        let rel = format!(".config/{name}");
+        let home = dirs::home_dir().expect("home");
+
+        let tmp = TempStoreDir::new("legacy-backfill");
+        let store = tmp.store();
+        let mut input = make_input(&name);
+        input.command = "/usr/bin/sbxlegacy-noexist".to_string();
+        // Dir absent at creation => own_data_dirs stays empty, like a legacy profile.
+        let created = store.create_from_preset(input, None).expect("create");
+        assert!(created.own_data_dirs.is_empty());
+        fs::create_dir_all(home.join(&rel)).unwrap();
+
+        let applied = store
+            .apply_preset(&created.id, AppCategory::AudioProduction, "offline-studio", false, None)
+            .expect("apply");
+        assert!(
+            applied.own_data_dirs.iter().any(|d| d == &format!("~/{rel}")),
+            "legacy profile must backfill its identity dirs on preset apply"
+        );
+        assert!(
+            applied
+                .sandbox
+                .filesystem
+                .allow_write
+                .iter()
+                .any(|e| entry_path(e) == &format!("~/{rel}")),
+            "backfilled dir must be writable"
+        );
+        fs::remove_dir_all(home.join(&rel)).unwrap();
+    }
+
+    #[test]
+    fn test_apply_custom_preset_drops_deny_covering_own_dirs() {
+        let tmp = TempStoreDir::new("custom-deny-strip");
+        let presets = custom_preset_store(&tmp);
+        let mut input = test_preset("DenyStrip", PresetScope::Global, None);
+        input.config.filesystem.deny_write.push("~/.config/App".into());
+        let preset = presets.save(input).expect("save preset");
+
+        let store = store_with_presets(&tmp);
+        let mut ci = make_input("DenyApp");
+        ci.own_data_dirs = vec!["~/.config/App".to_string()];
+        store.create_from_preset(ci, None).expect("create");
+
+        let applied = store.apply_custom_preset("denyapp", &preset, None).expect("apply");
+        assert!(
+            applied
+                .sandbox
+                .filesystem
+                .allow_write
+                .iter()
+                .any(|e| entry_path(e) == "~/.config/App"),
+            "identity dir must stay writable"
+        );
+        assert!(
+            !applied
+                .sandbox
+                .filesystem
+                .deny_write
+                .iter()
+                .any(|e| entry_path(e) == "~/.config/App"),
+            "preset deny exactly covering an identity dir must be dropped"
+        );
+    }
+
+    #[test]
+    fn test_create_honors_use_host_app_data() {
+        let tmp = TempStoreDir::new("host-app-data-create");
+        let store = tmp.store();
+        let mut input = make_input("HostFlagApp");
+        input.use_host_app_data = true;
+        let profile = store.create_from_preset(input, None).expect("create");
+        assert!(profile.use_host_app_data, "creation must carry useHostAppData");
+    }
+
+    #[test]
+    fn test_use_host_app_data_skips_redirect_grant() {
+        let tmp = TempStoreDir::new("host-app-data");
+        let store = tmp.store();
+        let mut input = make_input("HostApp");
+        // Cli uses the XDG app-data redirect on Linux and macOS alike.
+        input.app_type = AppType::Cli;
+        let mut profile = store.create_from_preset(input, None).expect("create");
+        let redirect = crate::paths::app_data_dir(&profile.id)
+            .expect("data dir")
+            .to_string_lossy()
+            .into_owned();
+
+        let mut cfg = crate::profiles::schema::SandboxRuntimeConfig::default();
+        ensure_runtime_app_data_allow_write(&profile, &mut cfg);
+        assert!(
+            cfg.filesystem
+                .allow_write
+                .iter()
+                .any(|p| entry_path(p) == redirect.as_str()),
+            "redirect dir should be granted by default: {:?}",
+            cfg.filesystem.allow_write
+        );
+
+        profile.use_host_app_data = true;
+        let mut cfg2 = crate::profiles::schema::SandboxRuntimeConfig::default();
+        ensure_runtime_app_data_allow_write(&profile, &mut cfg2);
+        assert!(
+            !cfg2
+                .filesystem
+                .allow_write
+                .iter()
+                .any(|p| entry_path(p) == redirect.as_str()),
+            "useHostAppData must suppress the redirect grant"
         );
     }
 

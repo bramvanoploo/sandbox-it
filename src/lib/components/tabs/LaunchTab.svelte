@@ -11,6 +11,7 @@
   import { profilesApi } from '$lib/api/profiles';
   import { sessionsApi } from '$lib/api/sessions';
   import type { AppProfile, AppType, CommandParameter } from '$lib/types/profile';
+  import { cloneProfile } from './profile-edit';
 
   interface Props {
     profile: AppProfile;
@@ -27,6 +28,7 @@
   let workingDir = $state('');
   let appType = $state<AppType>('gui');
   let chromiumProxyHint = $state(false);
+  let useHostAppData = $state(false);
 
   let saving = $state(false);
   let togglingLauncher = $state(false);
@@ -41,6 +43,7 @@
     workingDir = profile.target.workingDir ?? '';
     appType = profile.appType;
     chromiumProxyHint = profile.target.chromiumProxyHint;
+    useHostAppData = profile.useHostAppData ?? false;
     confirmDelete = false;
     saveError = null;
   });
@@ -78,13 +81,14 @@
     saving = true;
     saveError = null;
     try {
-      const next = JSON.parse(JSON.stringify(profile)) as AppProfile;
+      const next = cloneProfile(profile);
       next.name = name.trim();
       next.appType = appType;
       next.target.command = command.trim();
       next.target.parameters = parameters;
       next.target.workingDir = workingDir.trim() || null;
       next.target.chromiumProxyHint = chromiumProxyHint;
+      next.useHostAppData = !isMacOS || appType !== 'gui' ? useHostAppData : false;
 
       const saved = await profilesApi.saveProfile(next);
       onUpdated(saved);
@@ -235,6 +239,21 @@
         bind:checked={chromiumProxyHint}
       />
     </div>
+
+    {#if !isMacOS || appType !== 'gui'}
+      <div class="flex items-center justify-between gap-4 border-t border-border pt-3">
+        <div>
+          <p class="text-xs font-medium">Use the app's host data folders</p>
+          <p class="text-[11px] text-muted-foreground">
+            Skip the sandboxed config redirect so the app keeps using its real host data folders.
+          </p>
+        </div>
+        <Switch
+          aria-label="Use host app data"
+          bind:checked={useHostAppData}
+        />
+      </div>
+    {/if}
   </Card>
 
   <Card class="p-4 border-destructive/30 space-y-3">

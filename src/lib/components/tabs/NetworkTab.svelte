@@ -10,7 +10,7 @@
   import type { AppProfile, InferenceServerEntry, SandboxRuntimeConfig } from '$lib/types/profile';
   import { LOCKED_INFERENCE_APP_IDS, rebuildInferenceDomains } from '$lib/inference';
   import { parsePortList } from '$lib/utils';
-  import { diffSandbox } from '$lib/preset-diff';
+  import { diffSandbox, ownDirsOf } from '$lib/preset-diff';
   import type { SandboxFieldKey } from '$lib/preset-diff';
   import { cloneProfile, persistProfile, resetSandboxField } from './profile-edit';
 
@@ -35,7 +35,14 @@
   let saving = $state(false);
   let saveError = $state<string | null>(null);
 
-  const changed = $derived(diffSandbox({ sandbox: profile.sandbox, baseline, inference: profile.inferenceServers }));
+  const changed = $derived(
+    diffSandbox({
+      sandbox: profile.sandbox,
+      baseline,
+      inference: profile.inferenceServers,
+      ownDataDirs: ownDirsOf(profile),
+    }),
+  );
 
   async function resetAction(key: SandboxFieldKey) {
     saving = true;

@@ -32,6 +32,10 @@ pub struct ActivityEntry {
     pub count: u32,
     pub outcome: ActivityOutcome,
     pub kind: ActivityKind,
+    /// macOS Seatbelt labels read denials as filesystem events too; the
+    /// Allow action grants writes only, so the UI hides it for these.
+    #[serde(default)]
+    pub read_blocked: bool,
     pub target: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub reason: Option<String>,
@@ -135,6 +139,23 @@ fn format_host_port(host: Option<&str>, port: Option<u64>, fallback: &str) -> St
     }
 }
 
+/// Seatbelt emits lines like `bash(4242) deny(1) file-read-data /path`. Match
+/// the operation token immediately after `deny`/`deny(...)` so a blocked write
+/// whose path happens to contain `"file-read"` is never misclassified.
+fn is_seatbelt_read_denial(raw_line: &str) -> bool {
+    let mut tokens = raw_line.split_whitespace();
+    while let Some(tok) = tokens.next() {
+        if tok == "deny" || tok.starts_with("deny(") {
+            if let Some(op) = tokens.next() {
+                if op.starts_with("file-read") {
+                    return true;
+                }
+            }
+        }
+    }
+    false
+}
+
 pub fn parse_sidecar_event(profile_id: &str, line: &str) -> ParsedSidecarEvent {
     let trimmed = line.trim();
     if trimmed.is_empty() {
@@ -191,6 +212,12 @@ pub fn parse_sidecar_event(profile_id: &str, line: &str) -> ParsedSidecarEvent {
                 .get("reason")
                 .and_then(|v| v.as_str())
                 .map(ToString::to_string);
+            let op_is_read = obj
+                .get("operation")
+                .and_then(|v| v.as_str())
+                .is_some_and(|op| op.starts_with("file-read"));
+            let read_blocked =
+                kind == ActivityKind::Files && (op_is_read || is_seatbelt_read_denial(&raw_line));
 
             ParsedSidecarEvent::Activity(ActivityEntry {
                 id: 0,
@@ -204,6 +231,7 @@ pub fn parse_sidecar_event(profile_id: &str, line: &str) -> ParsedSidecarEvent {
                 reason,
                 rule: None,
                 raw_line,
+                read_blocked,
             })
         }
         "network_allowed" => {
@@ -227,6 +255,7 @@ pub fn parse_sidecar_event(profile_id: &str, line: &str) -> ParsedSidecarEvent {
                 count: 1,
                 outcome: ActivityOutcome::Allowed,
                 kind: ActivityKind::Network,
+                read_blocked: false,
                 target,
                 reason,
                 rule,
@@ -279,6 +308,7 @@ pub fn parse_sidecar_event(profile_id: &str, line: &str) -> ParsedSidecarEvent {
                 count: 1,
                 outcome: ActivityOutcome::Info,
                 kind: ActivityKind::Session,
+                read_blocked: false,
                 target,
                 reason,
                 rule: None,
@@ -293,6 +323,7 @@ pub fn parse_sidecar_event(profile_id: &str, line: &str) -> ParsedSidecarEvent {
             count: 1,
             outcome: ActivityOutcome::Allowed,
             kind: ActivityKind::Session,
+            read_blocked: false,
             target: "Rules updated live".to_string(),
             reason: None,
             rule: None,
@@ -311,6 +342,7 @@ pub fn parse_sidecar_event(profile_id: &str, line: &str) -> ParsedSidecarEvent {
                 count: 1,
                 outcome: ActivityOutcome::Blocked,
                 kind: ActivityKind::Session,
+                read_blocked: false,
                 target: "Config update failed".to_string(),
                 reason: message,
                 rule: None,
@@ -364,7 +396,8 @@ impl ActivityStore {
                 let same_signature = last.outcome == entry.outcome
                     && last.kind == entry.kind
                     && last.target == entry.target
-                    && last.reason == entry.reason;
+                    && last.reason == entry.reason
+                    && last.read_blocked == entry.read_blocked;
                 if same_signature {
                     let within_window = match (
                         parse_iso_millis(&last.last_seen),
@@ -557,6 +590,26 @@ mod tests {
                 assert_eq!(e.outcome, ActivityOutcome::Blocked);
                 assert_eq!(e.kind, ActivityKind::Files);
                 assert_eq!(e.target, "/home/user/.ssh/id_rsa");
+                assert!(!e.read_blocked, "Linux write-monitor events are not read denials");
+            }
+            other => panic!("unexpected: {other:?}"),
+        }
+
+        let fs_read = r#"{"type":"violation","kind":"filesystem","path":"/home/user/.ssh/id_rsa","line":"bash(4242) deny(1) file-read-data /home/user/.ssh/id_rsa","timestamp":"2026-12-17T00:00:01.500Z"}"#;
+        match parse_sidecar_event("app1", fs_read) {
+            ParsedSidecarEvent::Activity(e) => {
+                assert!(e.read_blocked, "macOS file-read denial must be flagged read-only");
+            }
+            other => panic!("unexpected: {other:?}"),
+        }
+
+        let fs_write_with_read_in_path = r#"{"type":"violation","kind":"filesystem","path":"/tmp/file-read-test.log","line":"write denied /tmp/file-read-test.log","timestamp":"2026-12-17T00:00:01.700Z"}"#;
+        match parse_sidecar_event("app1", fs_write_with_read_in_path) {
+            ParsedSidecarEvent::Activity(e) => {
+                assert!(
+                    !e.read_blocked,
+                    "write denial whose path contains 'file-read' must not be flagged read-only"
+                );
             }
             other => panic!("unexpected: {other:?}"),
         }
@@ -603,6 +656,7 @@ mod tests {
             count: 1,
             outcome: ActivityOutcome::Blocked,
             kind: ActivityKind::Network,
+            read_blocked: false,
             target: "telemetry.example:443".to_string(),
             reason: Some("allowlist".to_string()),
             rule: None,
@@ -622,6 +676,32 @@ mod tests {
     }
 
     #[test]
+    fn test_activity_store_does_not_coalesce_read_and_write_denials() {
+        let mut store = ActivityStore::new(100, 5000);
+        let mk = |ts: &str, read_blocked: bool| ActivityEntry {
+            id: 0,
+            profile_id: "app1".to_string(),
+            timestamp: ts.to_string(),
+            last_seen: ts.to_string(),
+            count: 1,
+            outcome: ActivityOutcome::Blocked,
+            kind: ActivityKind::Files,
+            read_blocked,
+            target: "/Users/u/.ssh/id_rsa".to_string(),
+            reason: None,
+            rule: None,
+            raw_line: "line".to_string(),
+        };
+
+        store.push(mk("2026-12-17T00:00:00.000Z", true));
+        store.push(mk("2026-12-17T00:00:01.000Z", false));
+        let list = store.list("app1");
+        assert_eq!(list.len(), 2, "read and write denials must stay distinct");
+        assert!(list[0].read_blocked);
+        assert!(!list[1].read_blocked);
+    }
+
+    #[test]
     fn test_outcome_sums_count_all_kind_entries() {
         let mut store = ActivityStore::new(100, 5000);
         let mk = |outcome: ActivityOutcome, kind: ActivityKind, target: &str, count: u32| {
@@ -633,6 +713,7 @@ mod tests {
                 count,
                 outcome,
                 kind,
+                read_blocked: false,
                 target: target.to_string(),
                 reason: None,
                 rule: None,
@@ -682,6 +763,7 @@ mod tests {
                 count: 1,
                 outcome: ActivityOutcome::Allowed,
                 kind: ActivityKind::Network,
+                read_blocked: false,
                 target: format!("host{i}.example:443"),
                 reason: None,
                 rule: None,
@@ -717,6 +799,7 @@ mod tests {
                 count: 1,
                 outcome: ActivityOutcome::Blocked,
                 kind: ActivityKind::Network,
+                read_blocked: false,
                 target: format!("blocked-{i}.example:443"),
                 reason: Some("allowlist".to_string()),
                 rule: None,

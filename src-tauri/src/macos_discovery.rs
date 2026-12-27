@@ -33,10 +33,36 @@ enum LaunchVerdict {
     Fine,
 }
 
-// shortcut: never invalidated, a bundle updated in place keeps its first verdict until app restart.
-static LAUNCH_INFO_CACHE: Mutex<Option<HashMap<PathBuf, LaunchVerdict>>> = Mutex::new(None);
+type BundleFingerprint = (
+    Option<std::time::SystemTime>,
+    Option<std::time::SystemTime>,
+    Option<std::time::SystemTime>,
+);
 
-fn launch_info_cache() -> std::sync::MutexGuard<'static, Option<HashMap<PathBuf, LaunchVerdict>>> {
+fn bundle_fingerprint(bundle_dir: &Path) -> Option<BundleFingerprint> {
+    let mtime = |p: &Path| fs::metadata(p).and_then(|m| m.modified()).ok();
+    let fp = (
+        mtime(bundle_dir),
+        mtime(&bundle_dir.join("Contents/Info.plist")),
+        mtime(&bundle_dir.join("Contents/_CodeSignature/CodeResources")),
+    );
+    if fp.0.is_none() && fp.1.is_none() && fp.2.is_none() {
+        None
+    } else {
+        Some(fp)
+    }
+}
+
+// Cached verdicts are keyed by bundle, Info.plist, and CodeResources
+// modification times, so an app updated in place is re-checked instead of
+// keeping its first verdict.
+static LAUNCH_INFO_CACHE: Mutex<Option<HashMap<PathBuf, (BundleFingerprint, LaunchVerdict)>>> =
+    Mutex::new(None);
+
+fn launch_info_cache() -> std::sync::MutexGuard<
+    'static,
+    Option<HashMap<PathBuf, (BundleFingerprint, LaunchVerdict)>>,
+> {
     LAUNCH_INFO_CACHE.lock().unwrap_or_else(|e| e.into_inner())
 }
 
@@ -46,9 +72,14 @@ fn launch_constraint_verdict(bundle_dir: &Path) -> LaunchVerdict {
     if bundle_dir.starts_with("/System/") {
         return LaunchVerdict::Blocked(SYSTEM_APP_REASON);
     }
+    let fingerprint = bundle_fingerprint(bundle_dir);
     let cached = launch_info_cache();
-    if let Some(hit) = cached.as_ref().and_then(|map| map.get(bundle_dir)) {
-        return hit.clone();
+    if let Some((_, verdict)) = cached
+        .as_ref()
+        .and_then(|map| map.get(bundle_dir))
+        .filter(|(cached_fp, _)| Some(*cached_fp) == fingerprint)
+    {
+        return verdict.clone();
     }
     drop(cached);
     // codesign writes its display output to stderr; both streams are checked.
@@ -65,9 +96,11 @@ fn launch_constraint_verdict(bundle_dir: &Path) -> LaunchVerdict {
         // codesign missing or broken: treat as fine, but cache it so we don't retry per app.
         Err(_) => LaunchVerdict::Fine,
     };
-    launch_info_cache()
-        .get_or_insert_with(HashMap::new)
-        .insert(bundle_dir.to_path_buf(), verdict.clone());
+    if let Some(fp) = fingerprint {
+        launch_info_cache()
+            .get_or_insert_with(HashMap::new)
+            .insert(bundle_dir.to_path_buf(), (fp, verdict.clone()));
+    }
     verdict
 }
 

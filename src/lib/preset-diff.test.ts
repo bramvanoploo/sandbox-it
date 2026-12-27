@@ -6,6 +6,7 @@ import {
   diffSandbox,
   matchingCustomPreset,
   matchingPresetId,
+  ownDirsOf,
   resetField,
 } from './preset-diff';
 import { inferenceRules } from './inference';
@@ -72,6 +73,19 @@ describe('diffSandbox', () => {
 
     const changed = diffSandbox({ sandbox: current, baseline });
     expect(changed).toEqual(new Set(['cap.gpu', 'net.allowed']));
+  });
+
+  it('flags and resets telemetry.filesystem', () => {
+    const baseline = baseSandbox();
+    const current = cloneSandbox(baseline);
+    current.telemetry = { filesystem: false };
+
+    expect(diffSandbox({ sandbox: current, baseline }).has('telemetry.filesystem')).toBe(true);
+
+    const profile = sampleProfile(current);
+    resetField(profile, 'telemetry.filesystem', baseline);
+    expect(profile.sandbox.telemetry).toBeUndefined();
+    expect(diffSandbox({ sandbox: profile.sandbox, baseline }).size).toBe(0);
   });
 
   it('inference picks are not modified', () => {
@@ -182,17 +196,23 @@ describe('describeChanges', () => {
     const current = cloneSandbox(baseline);
     current.capabilities!.gpu = true;
     current.network.allowedDomains.push('other.com:443');
+    current.telemetry = { filesystem: false };
 
     const changes = describeChanges({ sandbox: current, baseline });
     expect(changes).toContainEqual({
       area: 'hardware',
       label: 'GPU Acceleration',
-      detail: 'off → on',
+      detail: ['off → on'],
     });
     expect(changes).toContainEqual({
       area: 'network',
       label: 'Allowed websites',
-      detail: '+ other.com:443',
+      detail: ['+ other.com:443'],
+    });
+    expect(changes).toContainEqual({
+      area: 'hardware',
+      label: 'File-block telemetry',
+      detail: ['on → off'],
     });
   });
 
@@ -221,7 +241,7 @@ describe('describeChanges', () => {
     const [only] = describeChanges({ sandbox: current, baseline }).filter(
       (c) => c.label === 'Allowed websites',
     );
-    expect(only.detail).toBe('+ a.com:443, + b.com:443, + c.com:443, +2 more');
+    expect(only.detail).toEqual(['+ a.com:443', '+ b.com:443', '+ c.com:443', '+2 more']);
   });
 
   it('describes credential entries as path/name: mode', () => {
@@ -232,7 +252,7 @@ describe('describeChanges', () => {
     const [only] = describeChanges({ sandbox: current, baseline }).filter(
       (c) => c.label === 'Credential files',
     );
-    expect(only.detail).toBe('+ ~/.aws/credentials: mask');
+    expect(only.detail).toEqual(['+ ~/.aws/credentials: mask']);
   });
 });
 
@@ -297,6 +317,60 @@ describe('matchingCustomPreset', () => {
   });
 });
 
+describe('ownDataDirs handling', () => {
+  it('ignores ownDataDirs in diffSandbox, describeChanges, and preset matching', () => {
+    const baseline = baseSandbox();
+    baseline.filesystem.denyWrite = ['.env', '~/.config/MyApp'];
+    const current = cloneSandbox(baseline);
+    current.filesystem.allowWrite = [...baseline.filesystem.allowWrite, '~/.config/MyApp'];
+    current.filesystem.denyWrite = ['.env'];
+    const ownDataDirs = ownDirsOf({
+      ownDataDirs: ['~/.config/MyApp'],
+      ownDataDirsResolved: ['/home/u/.config/MyApp'],
+    });
+    const ctx = { sandbox: current, baseline, ownDataDirs };
+
+    expect(diffSandbox(ctx).size).toBe(0);
+    expect(describeChanges(ctx)).toEqual([]);
+    const presets: PresetDefinition[] = [
+      { id: 'a', label: 'A', summary: '', protectionLevel: 'balanced', recommended: false },
+    ];
+    expect(matchingPresetId(presets, { a: baseline }, ctx)).toBe('a');
+    const custom: CustomPreset = { id: 'c', name: 'C', scope: 'global', config: baseline };
+    expect(matchingCustomPreset([custom], ctx)?.id).toBe('c');
+  });
+
+  it('resetField preserves ownDataDirs in allowWrite and strips them from denyWrite/denyRead', () => {
+    const baseline = baseSandbox();
+    baseline.filesystem.denyWrite = ['.env', '~/.config/MyApp'];
+    baseline.filesystem.denyRead = ['~/.ssh', '/home/u/.config/MyApp'];
+    const current = cloneSandbox(baseline);
+    current.filesystem.allowWrite = [
+      ...baseline.filesystem.allowWrite,
+      '~/.config/MyApp',
+      { path: '/tmp/dir[1]', literal: true },
+      '/tmp/user-extra',
+    ];
+    const profile = sampleProfile(current);
+    profile.ownDataDirs = ['~/.config/MyApp', '/tmp/dir[1]'];
+    profile.ownDataDirsResolved = ['/home/u/.config/MyApp'];
+
+    resetField(profile, 'fs.allowWrite', baseline);
+    expect(profile.sandbox.filesystem.allowWrite).toContain('~/.config/MyApp');
+    expect(profile.sandbox.filesystem.allowWrite).toContainEqual({
+      path: '/tmp/dir[1]',
+      literal: true,
+    });
+    expect(profile.sandbox.filesystem.allowWrite).not.toContain('/tmp/user-extra');
+
+    resetField(profile, 'fs.denyWrite', baseline);
+    expect(profile.sandbox.filesystem.denyWrite).toEqual(['.env']);
+
+    resetField(profile, 'fs.denyRead', baseline);
+    expect(profile.sandbox.filesystem.denyRead).toEqual(['~/.ssh']);
+  });
+});
+
 describe('describeChanges details', () => {
   it('describes toggle directions, inverted protection, removals and truncation', () => {
     const current = cloneSandbox(baseSandbox());
@@ -305,12 +379,12 @@ describe('describeChanges details', () => {
     current.network.allowedDomains = [`${'a'.repeat(45)}.com:443`];
     const descriptions = describeChanges({ sandbox: current, baseline: baseSandbox() });
 
-    expect(descriptions.find((d) => d.label === 'Open internet')?.detail).toBe('off → on');
+    expect(descriptions.find((d) => d.label === 'Open internet')?.detail).toEqual(['off → on']);
     // fs.disabled is inverted: protection on (baseline) → off (current).
-    expect(descriptions.find((d) => d.label === 'Filesystem protection')?.detail).toBe('on → off');
-    const allowed = descriptions.find((d) => d.label === 'Allowed websites')?.detail ?? '';
-    expect(allowed).toContain('+');
+    expect(descriptions.find((d) => d.label === 'Filesystem protection')?.detail).toEqual(['on → off']);
+    const allowed = descriptions.find((d) => d.label === 'Allowed websites')?.detail ?? [];
+    expect(allowed.some((d) => d.startsWith('+'))).toBe(true);
     expect(allowed).toContain('− example.com:443');
-    expect(allowed).toContain('…');
+    expect(allowed.some((d) => d.endsWith('…'))).toBe(true);
   });
 });

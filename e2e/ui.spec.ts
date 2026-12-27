@@ -42,6 +42,28 @@ test('shell renders mocked profiles and launch flips to Stop', async ({ tauriPag
   await expect(tauriPage.getByText('×2')).toBeVisible();
 });
 
+test('blocked file entry offers an Allow action that records the path rule', async ({
+  tauriPage,
+  page,
+}) => {
+  await expect(tauriPage.getByText('Sandbox-It').first()).toBeVisible();
+  await tauriPage.getByRole('button', { name: /Activity/ }).first().click();
+  // Filter to the single files entry so exactly one Allow button is visible.
+  await tauriPage.getByPlaceholder('Filter by domain, path…').fill('/etc/shadow');
+  // Exact: the outcome-filter chip is also a button whose name contains "Allow".
+  const allow = tauriPage.getByRole('button', { name: 'Allow', exact: true });
+  await expect(allow).toHaveCount(1);
+  await allow.click();
+  await expect(tauriPage.getByText(/Allowed \/etc\/shadow/)).toBeVisible();
+  const calls = await getCapturedInvokes(page);
+  expect(calls).toContainEqual(
+    expect.objectContaining({
+      cmd: 'allow_blocked_path',
+      args: { profileId: 'e2e-ui-browser', path: '/etc/shadow' },
+    }),
+  );
+});
+
 test('exact match activates the built-in preset and hides the save card', async ({ tauriPage, page }) => {
   await tauriPage.getByRole('button', { name: /E2E Match/ }).click();
   await expect(
@@ -246,7 +268,7 @@ test('splash wave grid adapts to custom bootstrap theme colors', async ({ page }
             palette: { background: '#2e3440', foreground: '#eceff4', card: null, border: null, muted: null },
           });
         }
-        return Promise.resolve([]);
+        return Promise.resolve(null);
       },
     };
   });

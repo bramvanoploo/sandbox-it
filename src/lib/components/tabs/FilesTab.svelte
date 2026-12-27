@@ -7,7 +7,7 @@
   import ModifiedField from '$lib/components/ModifiedField.svelte';
   import { ownFileConflict } from '$lib/app-compat';
   import { discoveryApi } from '$lib/api/discovery';
-  import { diffSandbox } from '$lib/preset-diff';
+  import { diffSandbox, ownDirsOf } from '$lib/preset-diff';
   import type { SandboxFieldKey } from '$lib/preset-diff';
   import type { AppProfile, FilesystemPathEntry, SandboxRuntimeConfig } from '$lib/types/profile';
   import { entryPath } from '$lib/utils';
@@ -27,7 +27,14 @@
   let saveError = $state<string | null>(null);
 
   const fs = $derived(profile.sandbox.filesystem);
-  const changed = $derived(diffSandbox({ sandbox: profile.sandbox, baseline, inference: profile.inferenceServers }));
+  const changed = $derived(
+    diffSandbox({
+      sandbox: profile.sandbox,
+      baseline,
+      inference: profile.inferenceServers,
+      ownDataDirs: ownDirsOf(profile),
+    }),
+  );
 
   async function resetAction(key: SandboxFieldKey) {
     saving = true;

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ArrowDownUp, Ban, Check, Info, Search, Trash2 } from '@lucide/svelte';
+  import { ArrowDownUp, Ban, Check, Search, Trash2 } from '@lucide/svelte';
   import Badge from '$lib/components/ui/badge/Badge.svelte';
   import Button from '$lib/components/ui/button/Button.svelte';
   import Card from '$lib/components/ui/card/Card.svelte';
@@ -11,11 +11,10 @@
   interface Props {
     profile: AppProfile;
     entries: ActivityEntry[];
-    isLinux: boolean;
     onCleared: () => void;
   }
 
-  let { profile, entries, isLinux, onCleared }: Props = $props();
+  let { profile, entries, onCleared }: Props = $props();
 
   type OutcomeFilter = 'all' | 'blocked' | 'allowed';
 
@@ -30,13 +29,6 @@
   let visibleLimit = $state(VISIBLE_STEP);
   let inFlightTarget = $state<string | null>(null);
   let actionMessage = $state<string | null>(null);
-
-  const linuxFilesTelemetryLimited = $derived.by(() => {
-    if (!isLinux) return false;
-    const c = profile.sandbox.capabilities;
-    if (!c) return false;
-    return c.display || c.audioPlayback || c.audioCapture || c.desktopPortals;
-  });
 
   const filteredEntries = $derived(
     filterAndSortActivity(entries, {
@@ -72,6 +64,21 @@
         await sessionsApi.denyBlockedDomain(profile.id, entry.target, true);
         actionMessage = `Blocked ${entry.target} in ${profile.name}'s rules.`;
       }
+    } catch (err) {
+      actionMessage = err instanceof Error ? err.message : String(err);
+    } finally {
+      inFlightTarget = null;
+    }
+  }
+
+  async function allowPath(entry: ActivityEntry) {
+    inFlightTarget = entry.target;
+    actionMessage = null;
+    try {
+      await sessionsApi.allowBlockedPath(profile.id, entry.target);
+      // Filesystem enforcement (bwrap binds / Seatbelt) is fixed at launch —
+      // unlike network rules, this grant only takes effect on the next launch.
+      actionMessage = `Allowed ${entry.target} in ${profile.name}'s rules — applies on next launch.`;
     } catch (err) {
       actionMessage = err instanceof Error ? err.message : String(err);
     } finally {
@@ -156,16 +163,6 @@
       </div>
     </div>
 
-    {#if linuxFilesTelemetryLimited && selectedTypes.has('files')}
-      <div
-        class="rounded-md border border-border bg-muted/50 px-3 py-2 text-[11px] text-muted-foreground flex items-center gap-2"
-      >
-        <Info class="size-3.5 shrink-0" />
-        File blocking is enforced by the sandbox, though live file-block telemetry is unavailable on
-        Linux while Display or Audio capabilities are active.
-      </div>
-    {/if}
-
     {#if actionMessage}
       <div class="rounded-md border border-border bg-muted/50 px-3 py-2 text-xs">
         {actionMessage}
@@ -227,6 +224,18 @@
                   <Ban class="size-3" />
                   Block
                 {/if}
+              </Button>
+            {/if}
+
+            {#if entry.kind === 'files' && entry.outcome === 'blocked' && !entry.readBlocked}
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={inFlightTarget === entry.target}
+                onclick={() => allowPath(entry)}
+              >
+                <Check class="size-3" />
+                Allow
               </Button>
             {/if}
           </div>

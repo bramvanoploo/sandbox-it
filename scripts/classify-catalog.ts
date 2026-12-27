@@ -268,13 +268,28 @@ async function main(): Promise<void> {
   const chunks: Candidate[][] = [];
   for (let i = 0; i < batch.length; i += BATCH_SIZE) chunks.push(batch.slice(i, i + BATCH_SIZE));
 
+  // Classify in parallel against a per-chunk snapshot of the initial seen
+  // map, then merge sequentially: a shared `seen` mutated during parallel
+  // runs lets two chunks accept the same matcher. The sequential merge
+  // re-checks collisions in batch order and quarantines duplicates.
+  const chunkResults = await mapWithConcurrency(chunks, LLM_CONCURRENCY, async (chunk) => {
+    return classifyBatch(chunk, callLLMHttp, new Map(seen));
+  });
   let accepted = 0;
   let quarantined = 0;
-  let chunkNo = 0;
-  await mapWithConcurrency(chunks, LLM_CONCURRENCY, async (chunk) => {
-    const results = await classifyBatch(chunk, callLLMHttp, seen);
+  for (const results of chunkResults) {
     for (const result of results) {
+      const collision =
+        result.status === 'accepted' && result.entry
+          ? checkIncrementalCollision(result.entry, seen)
+          : null;
+      if (collision) {
+        result.status = 'quarantined';
+        result.entry = undefined;
+        result.errors = [collision];
+      }
       if (result.status === 'accepted' && result.entry) {
+        addSeen(result.entry, seen);
         writeFileSync(join(generatedDir, `${result.candidate.id}.toml`), entryToToml(result.entry));
         appendFileSync(logPath, JSON.stringify({ id: result.candidate.id, status: 'accepted' }) + '\n');
         accepted++;
@@ -287,9 +302,7 @@ async function main(): Promise<void> {
         quarantined++;
       }
     }
-    chunkNo++;
-    console.log(`chunk ${chunkNo}/${chunks.length} done (accepted ${accepted}, quarantined ${quarantined})`);
-  });
+  }
   console.log(`finished: accepted ${accepted}, quarantined ${quarantined}`);
 }
 

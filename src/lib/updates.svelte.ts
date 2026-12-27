@@ -28,9 +28,10 @@ export interface PostUpdateState {
 }
 
 /** Whether the update banner should render for the given settings flag and state. */
-export function bannerVisible(updateChecks: boolean, state: UpdateState): boolean {
+export function bannerVisible(updateChecks: boolean, state: UpdateState | null): boolean {
   return (
     updateChecks &&
+    state !== null &&
     !state.dismissed &&
     (state.status === 'available' || state.status === 'downloading' || state.status === 'error')
   );

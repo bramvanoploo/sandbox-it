@@ -37,6 +37,7 @@ export type SandboxFieldKey =
   | 'fs.denyWrite'
   | 'fs.allowGitConfig'
   | 'fs.allowDevices'
+  | 'telemetry.filesystem'
   | 'cred.files'
   | 'cred.envVars'
   | 'cred.allowPlaintextInject'
@@ -45,12 +46,21 @@ export type SandboxFieldKey =
   | 'mac.allowProcessSignals'
   | 'mac.enableWeakerNetworkIsolation';
 
-/** The three inputs every comparison needs: the profile's config, the config it is
- * measured against, and the inference servers whose loopback picks are not changes. */
+/** The inputs every comparison needs: the profile's config, the config it is
+ * measured against, the inference servers whose loopback picks are not changes,
+ * and the app's identity dirs (ownDataDirs) which stay out of shared presets. */
 export interface SandboxCompare {
   sandbox: SandboxRuntimeConfig;
   baseline: SandboxRuntimeConfig;
   inference?: InferenceServerEntry[];
+  ownDataDirs?: string[];
+}
+
+/** Raw and home-expanded forms of a profile's ownDataDirs for diff filtering. */
+export function ownDirsOf(
+  profile: Pick<AppProfile, 'ownDataDirs' | 'ownDataDirsResolved'>,
+): string[] {
+  return [...(profile.ownDataDirs ?? []), ...(profile.ownDataDirsResolved ?? [])];
 }
 
 function domainsKey(domains: string[], inferenceEntries?: InferenceServerEntry[]): string[] {
@@ -63,9 +73,18 @@ function domainsKey(domains: string[], inferenceEntries?: InferenceServerEntry[]
   return [...out].sort();
 }
 
+function literalIfGlob(path: string): FilesystemPathEntry {
+  return /[?[\]{}]/.test(path) ? { path, literal: true } : path;
+}
+
 /** Display form of fs entries; keeps the literal marker so a plain→literal tweak is visible. */
-function fsDisplay(entries: FilesystemPathEntry[] | undefined): string[] {
-  return (entries ?? [])
+function fsDisplay(entries: FilesystemPathEntry[] | undefined, ignorePaths?: string[]): string[] {
+  let list = entries ?? [];
+  if (ignorePaths && ignorePaths.length > 0) {
+    const ignored = new Set(ignorePaths);
+    list = list.filter((e) => !ignored.has(entryPath(e)));
+  }
+  return list
     .map((e) => entryPath(e) + (typeof e === 'object' ? ' (literal)' : ''))
     .sort();
 }
@@ -104,15 +123,18 @@ export type ChangeArea = 'files' | 'network' | 'hardware' | 'credentials';
 export interface ChangeDescription {
   area: ChangeArea;
   label: string;
-  detail: string;
+  /** One entry per line: list deltas (+/− path) or the single on→off flag line. */
+  detail: string[];
 }
+
+type CompareCtx = Pick<SandboxCompare, 'inference' | 'ownDataDirs'>;
 
 type FieldMeta = {
   key: SandboxFieldKey;
   area: ChangeArea;
   label: string;
   /** Comparable display value: a flag, or the list's entries as sorted strings. */
-  read: (cfg: SandboxRuntimeConfig, inference?: InferenceServerEntry[]) => boolean | string[];
+  read: (cfg: SandboxRuntimeConfig, ctx: CompareCtx) => boolean | string[];
   /** Restores the baseline value of this field in the profile, in place. */
   reset: (profile: AppProfile, baseline: SandboxRuntimeConfig) => void;
 };
@@ -124,27 +146,40 @@ const FIELD_META: FieldMeta[] = [
     key: 'fs.allowWrite',
     area: 'files',
     label: 'Can edit',
-    read: (c) => fsDisplay(c.filesystem.allowWrite),
+    read: (c, ctx) => fsDisplay(c.filesystem.allowWrite, ctx.ownDataDirs),
     reset: (p, b) => {
-      p.sandbox.filesystem.allowWrite = clone(b.filesystem.allowWrite);
+      const next = clone(b.filesystem.allowWrite);
+      for (const dir of p.ownDataDirs ?? []) {
+        const trimmed = dir.trim();
+        if (trimmed && !next.some((e) => entryPath(e) === trimmed)) {
+          next.push(literalIfGlob(trimmed));
+        }
+      }
+      p.sandbox.filesystem.allowWrite = next;
     },
   },
   {
     key: 'fs.denyWrite',
     area: 'files',
     label: "Can't edit",
-    read: (c) => fsDisplay(c.filesystem.denyWrite),
+    read: (c, ctx) => fsDisplay(c.filesystem.denyWrite, ctx.ownDataDirs),
     reset: (p, b) => {
-      p.sandbox.filesystem.denyWrite = clone(b.filesystem.denyWrite);
+      const own = new Set(ownDirsOf(p));
+      p.sandbox.filesystem.denyWrite = clone(b.filesystem.denyWrite).filter(
+        (e) => !own.has(entryPath(e)),
+      );
     },
   },
   {
     key: 'fs.denyRead',
     area: 'files',
     label: 'Hidden',
-    read: (c) => fsDisplay(c.filesystem.denyRead),
+    read: (c, ctx) => fsDisplay(c.filesystem.denyRead, ctx.ownDataDirs),
     reset: (p, b) => {
-      p.sandbox.filesystem.denyRead = clone(b.filesystem.denyRead);
+      const own = new Set(ownDirsOf(p));
+      p.sandbox.filesystem.denyRead = clone(b.filesystem.denyRead).filter(
+        (e) => !own.has(entryPath(e)),
+      );
     },
   },
   {
@@ -186,6 +221,15 @@ const FIELD_META: FieldMeta[] = [
     },
   },
   {
+    key: 'telemetry.filesystem',
+    area: 'hardware',
+    label: 'File-block telemetry',
+    read: (c) => c.telemetry?.filesystem ?? true,
+    reset: (p, b) => {
+      p.sandbox.telemetry = b.telemetry ? { ...b.telemetry } : undefined;
+    },
+  },
+  {
     key: 'net.disabled',
     area: 'network',
     label: 'Open internet',
@@ -198,7 +242,7 @@ const FIELD_META: FieldMeta[] = [
     key: 'net.allowed',
     area: 'network',
     label: 'Allowed websites',
-    read: (c, inference) => domainsKey(c.network.allowedDomains, inference),
+    read: (c, ctx) => domainsKey(c.network.allowedDomains, ctx.inference),
     reset: (p, b) => {
       // Inference picks rewrite loopback rules; keep them in sync with the reset.
       const entries = p.inferenceServers ?? [];
@@ -419,13 +463,13 @@ const FIELD_META: FieldMeta[] = [
   },
 ];
 
-/** Fields of `current` that differ from `baseline`. List order and inference-derived
- * loopback rules are not treated as modifications. */
+/** Fields of `current` that differ from `baseline`. List order, inference-derived
+ * loopback rules, and profile ownDataDirs are not treated as modifications. */
 export function diffSandbox(ctx: SandboxCompare): Set<SandboxFieldKey> {
   const changed = new Set<SandboxFieldKey>();
   for (const field of FIELD_META) {
-    const before = field.read(ctx.baseline, ctx.inference);
-    const after = field.read(ctx.sandbox, ctx.inference);
+    const before = field.read(ctx.baseline, ctx);
+    const after = field.read(ctx.sandbox, ctx);
     const differs = Array.isArray(before) ? !sameList(before, after as string[]) : before !== after;
     if (differs) changed.add(field.key);
   }
@@ -460,14 +504,14 @@ function truncate(value: string): string {
   return value.length > MAX_VALUE_LENGTH ? `${value.slice(0, MAX_VALUE_LENGTH - 1)}…` : value;
 }
 
-function listDetail(before: string[], after: string[]): string {
+function listDetail(before: string[], after: string[]): string[] {
   const parts = [
     ...after.filter((v) => !before.includes(v)).map((v) => `+ ${truncate(v)}`),
     ...before.filter((v) => !after.includes(v)).map((v) => `− ${truncate(v)}`),
   ];
   const shown = parts.slice(0, MAX_DETAIL_ENTRIES);
   if (parts.length > shown.length) shown.push(`+${parts.length - shown.length} more`);
-  return shown.join(', ');
+  return shown;
 }
 
 /** Human-readable description of every field that differs, grouped by area. */
@@ -476,11 +520,11 @@ export function describeChanges(ctx: SandboxCompare): ChangeDescription[] {
   const out: ChangeDescription[] = [];
   for (const meta of FIELD_META) {
     if (!changed.has(meta.key)) continue;
-    const before = meta.read(ctx.baseline, ctx.inference);
-    const after = meta.read(ctx.sandbox, ctx.inference);
+    const before = meta.read(ctx.baseline, ctx);
+    const after = meta.read(ctx.sandbox, ctx);
     const detail = Array.isArray(before)
       ? listDetail(before, after as string[])
-      : `${before ? 'on' : 'off'} → ${after ? 'on' : 'off'}`;
+      : [`${before ? 'on' : 'off'} → ${after ? 'on' : 'off'}`];
     out.push({ area: meta.area, label: meta.label, detail });
   }
   return out;
@@ -496,7 +540,12 @@ export function matchingPresetId(
     const config = configs[preset.id];
     if (
       config &&
-      diffSandbox({ sandbox: ctx.sandbox, baseline: config, inference: ctx.inference }).size === 0
+      diffSandbox({
+        sandbox: ctx.sandbox,
+        baseline: config,
+        inference: ctx.inference,
+        ownDataDirs: ctx.ownDataDirs,
+      }).size === 0
     ) {
       return preset.id;
     }
@@ -512,8 +561,12 @@ export function matchingCustomPreset(
 ): CustomPreset | null {
   for (const preset of presets) {
     if (
-      diffSandbox({ sandbox: ctx.sandbox, baseline: preset.config, inference: ctx.inference })
-        .size === 0
+      diffSandbox({
+        sandbox: ctx.sandbox,
+        baseline: preset.config,
+        inference: ctx.inference,
+        ownDataDirs: ctx.ownDataDirs,
+      }).size === 0
     ) {
       return preset;
     }

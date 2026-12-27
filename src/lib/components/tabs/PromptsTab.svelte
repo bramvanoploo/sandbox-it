@@ -7,6 +7,7 @@
   import { profilesApi } from '$lib/api/profiles';
   import type { AppProfile } from '$lib/types/profile';
   import { entryPath } from '$lib/utils';
+  import { cloneProfile } from './profile-edit';
 
   interface Props {
     profile: AppProfile;
@@ -34,10 +35,6 @@
       profile.prompts.mutedFilesystem.length > 0,
   );
 
-  function cloneProfile(): AppProfile {
-    return JSON.parse(JSON.stringify(profile)) as AppProfile;
-  }
-
   async function saveNext(next: AppProfile) {
     saving = true;
     saveError = null;
@@ -52,25 +49,25 @@
   }
 
   async function toggleMaster(enabled: boolean) {
-    const next = cloneProfile();
+    const next = cloneProfile(profile);
     next.prompts.enabled = enabled;
     await saveNext(next);
   }
 
   async function toggleNetworkPrompts(enabled: boolean) {
-    const next = cloneProfile();
+    const next = cloneProfile(profile);
     next.prompts.network = enabled;
     await saveNext(next);
   }
 
   async function toggleFilesystemPrompts(enabled: boolean) {
-    const next = cloneProfile();
+    const next = cloneProfile(profile);
     next.prompts.filesystem = enabled;
     await saveNext(next);
   }
 
   async function removeAlwaysAllowedNetwork(domain: string) {
-    const next = cloneProfile();
+    const next = cloneProfile(profile);
     next.prompts.alwaysAllowedNetwork = next.prompts.alwaysAllowedNetwork.filter(
       (d) => d !== domain,
     );
@@ -81,7 +78,7 @@
   }
 
   async function removeAlwaysAllowedFs(path: string) {
-    const next = cloneProfile();
+    const next = cloneProfile(profile);
     next.prompts.alwaysAllowedFilesystem = next.prompts.alwaysAllowedFilesystem.filter(
       (p) => p !== path,
     );
@@ -92,19 +89,19 @@
   }
 
   async function removeMutedNetwork(domain: string) {
-    const next = cloneProfile();
+    const next = cloneProfile(profile);
     next.prompts.mutedNetwork = next.prompts.mutedNetwork.filter((d) => d !== domain);
     await saveNext(next);
   }
 
   async function removeMutedFs(path: string) {
-    const next = cloneProfile();
+    const next = cloneProfile(profile);
     next.prompts.mutedFilesystem = next.prompts.mutedFilesystem.filter((p) => p !== path);
     await saveNext(next);
   }
 
   async function resetAllRemembered() {
-    const next = cloneProfile();
+    const next = cloneProfile(profile);
     const netToRemove = new Set(next.prompts.alwaysAllowedNetwork);
     const fsToRemove = new Set(next.prompts.alwaysAllowedFilesystem);
 

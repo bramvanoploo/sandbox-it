@@ -704,6 +704,7 @@
       <div class="flex-1 min-h-0 overflow-auto p-6">
         <AddAppWizard
           {categories}
+          {isMacOS}
           onCreated={handleProfileCreated}
           onCancel={() => (mainView = 'app')}
         />
@@ -941,7 +942,6 @@
             <ActivityTab
               profile={selectedProfile}
               entries={selectedActivity}
-              {isLinux}
               onCleared={() => {
                 if (selectedProfile) {
                   activityByProfile = { ...activityByProfile, [selectedProfile.id]: [] };

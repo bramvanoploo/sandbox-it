@@ -157,6 +157,20 @@ pub fn entry_path(entry: &FilesystemPathEntry) -> &str {
     }
 }
 
+/// Build a `FilesystemPathEntry` for a concrete path (e.g. an app's own data
+/// dir or Activity-approved path), wrapping glob metacharacters in `literal: true`
+/// so the runtime never expands them into wider grants.
+pub fn literal_if_glob(path: &str) -> FilesystemPathEntry {
+    if path.chars().any(|c| matches!(c, '?' | '[' | ']' | '{' | '}')) {
+        FilesystemPathEntry::Literal {
+            path: path.to_string(),
+            literal: true,
+        }
+    } else {
+        FilesystemPathEntry::Plain(path.to_string())
+    }
+}
+
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct FilesystemConfig {
@@ -183,6 +197,14 @@ pub struct SeccompConfig {
     pub apply_path: Option<String>,
 }
 
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct TelemetryConfig {
+    /// Emit file-block events to the Activity log. Default true; false opts out.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub filesystem: Option<bool>,
+}
+
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct SandboxRuntimeConfig {
@@ -194,6 +216,8 @@ pub struct SandboxRuntimeConfig {
     pub credentials: Option<serde_json::Value>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub seccomp: Option<SeccompConfig>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub telemetry: Option<TelemetryConfig>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub allow_browser_process: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -249,6 +273,10 @@ pub struct AppProfile {
     /// Backends launched inside this app's sandbox at launch time.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub backends: Vec<BackendDecl>,
+    /// Keep the app's real XDG dirs instead of the per-profile app-data redirect:
+    /// for apps that must share state with their unsandboxed install. Default false.
+    #[serde(default)]
+    pub use_host_app_data: bool,
     /// App's own data/config directories (identity): seeded into allowWrite at creation
     /// and used by the UI to protect them from deny rules.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -369,6 +397,7 @@ mod tests {
             backends: vec![],
             own_data_dirs: vec![],
             own_data_dirs_resolved: vec![],
+            use_host_app_data: false,
             icon: None,
             app_id: None,
             target: AppTarget {
@@ -515,6 +544,7 @@ mod tests {
 
         assert!(!obj.contains_key("credentials"));
         assert!(!obj.contains_key("seccomp"));
+        assert!(!obj.contains_key("telemetry"));
         let net = obj["network"].as_object().unwrap();
         assert!(!net.contains_key("disabled"));
         assert!(!net.contains_key("allowedPorts"));
@@ -564,6 +594,18 @@ mod tests {
         assert_eq!(
             json["sandbox"]["filesystem"]["allowGitConfig"],
             serde_json::json!(true)
+        );
+        assert_eq!(serde_json::from_value::<AppProfile>(json).unwrap(), p);
+    }
+
+    #[test]
+    fn test_telemetry_filesystem_roundtrip() {
+        let mut p = sample_profile();
+        p.sandbox.telemetry = Some(TelemetryConfig { filesystem: Some(false) });
+        let json = serde_json::to_value(&p).unwrap();
+        assert_eq!(
+            json["sandbox"]["telemetry"]["filesystem"],
+            serde_json::json!(false)
         );
         assert_eq!(serde_json::from_value::<AppProfile>(json).unwrap(), p);
     }

@@ -6,10 +6,10 @@
   import Switch from '$lib/components/ui/switch/Switch.svelte';
   import ModifiedField from '$lib/components/ModifiedField.svelte';
   import { degradedCapabilities, requiredCapabilities } from '$lib/app-compat';
-  import { diffSandbox } from '$lib/preset-diff';
+  import { diffSandbox, ownDirsOf } from '$lib/preset-diff';
   import type { SandboxFieldKey } from '$lib/preset-diff';
   import type { AppProfile, CapabilitiesConfig, SandboxRuntimeConfig } from '$lib/types/profile';
-  import { cloneProfile, persistProfile, resetSandboxField } from './profile-edit';
+  import { cloneProfile, persistProfile, resetSandboxField, withFileTelemetry } from './profile-edit';
 
   interface Props {
     profile: AppProfile;
@@ -25,7 +25,17 @@
   let saveError = $state<string | null>(null);
   let newDevicePath = $state('');
 
-  const changed = $derived(diffSandbox({ sandbox: profile.sandbox, baseline, inference: profile.inferenceServers }));
+  const changed = $derived(
+    diffSandbox({
+      sandbox: profile.sandbox,
+      baseline,
+      inference: profile.inferenceServers,
+      ownDataDirs: ownDirsOf(profile),
+    }),
+  );
+
+  /** File-block telemetry in the Activity log (default on; runtime telemetry.filesystem). */
+  const telemetryOn = $derived(profile.sandbox.telemetry?.filesystem ?? true);
 
   /** Capabilities that outright break this app when off (locked while on; warned when off). */
   const required = $derived(new Map(requiredCapabilities(profile).map((r) => [r.key, r.reason])));
@@ -140,6 +150,10 @@
       delete next.sandbox[key];
     }
     await persist(next);
+  }
+
+  async function toggleFileTelemetry(checked: boolean) {
+    await persist(withFileTelemetry(profile, checked));
   }
 
   async function persist(mutated: AppProfile) {
@@ -338,6 +352,37 @@
           {/each}
         </div>
       {/if}
+    </Card>
+  {/if}
+
+  {#if expertMode}
+    <Card class="p-4 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-sm font-semibold">File activity telemetry</h3>
+        {#if changed.has('telemetry.filesystem')}
+          <ModifiedField onReset={() => resetAction('telemetry.filesystem')} disabled={saving} />
+        {/if}
+      </div>
+      <div class="flex items-center justify-between gap-4 rounded-md border border-border bg-muted/60 px-3 py-2.5">
+        <div class="min-w-0">
+          <p class="text-xs font-medium">Log file-block events</p>
+          <p class="text-[11px] text-muted-foreground">
+            {telemetryOn
+              ? isMacOS
+                ? 'Show blocked file reads and writes from this app in the Activity log.'
+                : 'Show blocked file writes from this app in the Activity log.'
+              : 'Off — file-block events are hidden from the Activity log; network and session events still appear.'}
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <Switch
+            aria-label="Log file-block events"
+            checked={telemetryOn}
+            disabled={saving}
+            onchange={(nextVal) => toggleFileTelemetry(nextVal)}
+          />
+        </div>
+      </div>
     </Card>
   {/if}
 </div>
