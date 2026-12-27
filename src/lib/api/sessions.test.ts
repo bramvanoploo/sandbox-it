@@ -152,4 +152,19 @@ describe('groupActivity', () => {
     expect(groups[0].count).toBe(5);
     expect(groups[0].entries.map((e) => e.id)).toEqual([2, 1]);
   });
+
+  it('breaks lastSeen ties by representative id, reversed with direction', () => {
+    const tie: ActivityEntry[] = [
+      { ...dup[0], id: 10, reason: 'allowlist', lastSeen: '2026-12-17T00:00:05.000Z' },
+      { ...dup[0], id: 3, reason: 'denylist', lastSeen: '2026-12-17T00:00:05.000Z' },
+    ];
+    expect(groupActivity(tie, true).map((g) => g.representative.id)).toEqual([10, 3]);
+    expect(groupActivity(tie, false).map((g) => g.representative.id)).toEqual([3, 10]);
+  });
+
+  it('orders members by time within each group', () => {
+    const shuffled = [dup[1], dup[0]];
+    expect(groupActivity(shuffled, false)[0].entries.map((e) => e.id)).toEqual([1, 2]);
+    expect(groupActivity(shuffled, true)[0].entries.map((e) => e.id)).toEqual([2, 1]);
+  });
 });

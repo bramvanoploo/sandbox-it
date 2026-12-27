@@ -1,5 +1,14 @@
 <script lang="ts">
-  import { ArrowDownUp, Ban, Check, ChevronDown, ChevronRight, RotateCcw, Search, Trash2 } from '@lucide/svelte';
+  import {
+    ArrowDownUp,
+    Ban,
+    Check,
+    ChevronDown,
+    ChevronRight,
+    RotateCcw,
+    Search,
+    Trash2,
+  } from '@lucide/svelte';
   import { SvelteSet } from 'svelte/reactivity';
   import Badge from '$lib/components/ui/badge/Badge.svelte';
   import Button from '$lib/components/ui/button/Button.svelte';
@@ -61,6 +70,11 @@
     } else {
       selectedTypes.add(kind);
     }
+  }
+
+  function toggleExpanded(key: string) {
+    if (expanded.has(key)) expanded.delete(key);
+    else expanded.add(key);
   }
 
   async function applyRule(entry: ActivityEntry) {
@@ -221,14 +235,17 @@
     {:else}
       <div class="max-h-96 overflow-auto divide-y divide-border rounded-md border border-border bg-muted/60">
         {#each visibleGroups as group (group.key)}
+          {@const rep = group.representative}
+          {@const multi = group.entries.length > 1}
           <div>
             <div class="flex items-center justify-between gap-3 px-3 py-2 text-xs">
               <button
                 type="button"
                 class="flex min-w-0 flex-1 items-start gap-1.5 text-left cursor-pointer"
-                onclick={() => (expanded.has(group.key) ? expanded.delete(group.key) : expanded.add(group.key))}
+                aria-expanded={expanded.has(group.key)}
+                onclick={() => toggleExpanded(group.key)}
               >
-                {#if group.entries.length > 1}
+                {#if multi}
                   {#if expanded.has(group.key)}
                     <ChevronDown class="size-3.5 shrink-0 mt-0.5 text-muted-foreground" />
                   {:else}
@@ -237,41 +254,41 @@
                 {/if}
                 <span class="min-w-0 space-y-0.5">
                   <span class="flex items-center gap-1.5 flex-wrap">
-                    {#if group.representative.kind !== 'backend'}
-                      {#if group.representative.outcome === 'blocked'}
+                    {#if rep.kind !== 'backend'}
+                      {#if rep.outcome === 'blocked'}
                         <Badge variant="destructive">Blocked</Badge>
-                      {:else if group.representative.outcome === 'allowed'}
+                      {:else if rep.outcome === 'allowed'}
                         <Badge variant="success">Allowed</Badge>
                       {:else}
                         <Badge variant="secondary">Session</Badge>
                       {/if}
                     {/if}
-                    <Badge variant="outline" class="capitalize">{group.representative.kind}</Badge>
+                    <Badge variant="outline" class="capitalize">{rep.kind}</Badge>
                     {#if group.count > 1}
                       <Badge variant="secondary">×{group.count}</Badge>
                     {/if}
-                    <span class="font-mono font-medium truncate">{group.representative.target}</span>
+                    <span class="font-mono font-medium truncate">{rep.target}</span>
                   </span>
                   <span class="block text-[11px] text-muted-foreground truncate">
-                    {new Date(group.representative.lastSeen).toLocaleTimeString()}
-                    {#if group.representative.reason}
-                      · {group.representative.reason}
+                    {new Date(rep.lastSeen).toLocaleTimeString()}
+                    {#if rep.reason}
+                      · {rep.reason}
                     {/if}
-                    {#if group.representative.rule}
-                      · rule: <span class="font-mono">{group.representative.rule}</span>
+                    {#if rep.rule}
+                      · rule: <span class="font-mono">{rep.rule}</span>
                     {/if}
                   </span>
                 </span>
               </button>
 
-              {#if group.representative.kind === 'network' && (group.representative.outcome === 'blocked' || group.representative.outcome === 'allowed')}
+              {#if rep.kind === 'network' && (rep.outcome === 'blocked' || rep.outcome === 'allowed')}
                 <Button
                   variant="outline"
                   size="sm"
-                  disabled={inFlightTarget === group.representative.target}
-                  onclick={() => applyRule(group.representative)}
+                  disabled={inFlightTarget === rep.target}
+                  onclick={() => applyRule(rep)}
                 >
-                  {#if group.representative.outcome === 'blocked'}
+                  {#if rep.outcome === 'blocked'}
                     <Check class="size-3" />
                     Allow
                   {:else}
@@ -281,20 +298,20 @@
                 </Button>
               {/if}
 
-              {#if group.representative.kind === 'files' && group.representative.outcome === 'blocked'}
+              {#if rep.kind === 'files' && rep.outcome === 'blocked'}
                 <Button
                   variant="outline"
                   size="sm"
-                  disabled={inFlightTarget === group.representative.target}
-                  onclick={() => allowPath(group.representative)}
+                  disabled={inFlightTarget === rep.target}
+                  onclick={() => allowPath(rep)}
                 >
                   <Check class="size-3" />
-                  Allow {group.representative.readBlocked ? 'read' : 'write'}
+                  Allow {rep.readBlocked ? 'read' : 'write'}
                 </Button>
               {/if}
             </div>
 
-            {#if expanded.has(group.key) && group.entries.length > 1}
+            {#if expanded.has(group.key) && multi}
               <div class="border-t border-border/60 bg-muted/40">
                 {#each group.entries as entry (entry.id)}
                   <div class="flex items-center gap-2 py-1 pl-8 pr-3 text-[11px] text-muted-foreground">

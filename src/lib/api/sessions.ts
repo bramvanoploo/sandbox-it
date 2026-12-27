@@ -61,7 +61,15 @@ export interface ActivityGroup {
 export function groupActivity(entries: ActivityEntry[], newestFirst: boolean): ActivityGroup[] {
   const groups = new Map<string, ActivityGroup>();
   for (const entry of entries) {
-    const key = `${entry.outcome}|${entry.kind}|${entry.target}|${entry.reason ?? ''}|${entry.readBlocked === true}`;
+    // Mirrors the backend coalesce signature (activity.rs); a JSON array keeps
+    // `|` inside targets/reasons from colliding with field boundaries.
+    const key = JSON.stringify([
+      entry.outcome,
+      entry.kind,
+      entry.target,
+      entry.reason ?? '',
+      entry.readBlocked === true,
+    ]);
     const group = groups.get(key);
     if (group) {
       group.entries.push(entry);
@@ -82,11 +90,16 @@ export function groupActivity(entries: ActivityEntry[], newestFirst: boolean): A
   }
 
   const result = [...groups.values()];
-  result.sort((a, b) =>
-    newestFirst
-      ? b.lastSeen.localeCompare(a.lastSeen)
-      : a.lastSeen.localeCompare(b.lastSeen),
-  );
+  const byTime = (a: ActivityGroup, b: ActivityGroup) =>
+    a.lastSeen.localeCompare(b.lastSeen) || a.representative.id - b.representative.id;
+  result.sort((a, b) => (newestFirst ? -byTime(a, b) : byTime(a, b)));
+  for (const group of result) {
+    group.entries.sort((a, b) =>
+      newestFirst
+        ? b.lastSeen.localeCompare(a.lastSeen) || b.id - a.id
+        : a.lastSeen.localeCompare(b.lastSeen) || a.id - b.id,
+    );
+  }
   return result;
 }
 
