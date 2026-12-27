@@ -631,7 +631,7 @@ impl ProfileStore {
     }
 
     /// Perform a read-modify-write update under SAVE_LOCK so concurrent edits
-    /// (preset switches, prompt approvals, Activity path grants) never lose updates.
+    /// (preset switches, Activity grants) never lose updates.
     pub fn update<F>(
         &self,
         id: &str,

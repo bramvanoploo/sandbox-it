@@ -64,6 +64,12 @@
   const remainingCount = $derived(Math.max(0, groups.length - visibleGroups.length));
   let expanded = new SvelteSet<string>();
 
+  // Expansion belongs to the profile it was made in; a switch starts clean.
+  $effect(() => {
+    profile.id;
+    expanded.clear();
+  });
+
   function toggleType(kind: ActivityKind) {
     if (selectedTypes.has(kind)) {
       if (selectedTypes.size > 1) selectedTypes.delete(kind);
@@ -128,6 +134,7 @@
 
   async function clearLog() {
     await sessionsApi.clearActivity(profile.id);
+    expanded.clear();
     onCleared();
   }
 </script>
