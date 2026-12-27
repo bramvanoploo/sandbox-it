@@ -227,6 +227,40 @@ async fn check_for_release(app: &tauri::AppHandle) -> Result<Option<ReleaseInfo>
     Ok(Some(gh_latest_release().await?))
 }
 
+/// Give a flaky check (e.g. network not yet up after wake) several chances
+/// before the caller surfaces an error: up to `attempts` tries, `delay` between
+/// failures. Returns the first success or the last error.
+const CHECK_ATTEMPTS: usize = 10;
+const CHECK_RETRY_DELAY: std::time::Duration = std::time::Duration::from_secs(5);
+
+async fn retry_check<F, Fut>(
+    mut check: F,
+    attempts: usize,
+    delay: std::time::Duration,
+) -> Result<Option<ReleaseInfo>, String>
+where
+    F: FnMut() -> Fut,
+    Fut: std::future::Future<Output = Result<Option<ReleaseInfo>, String>>,
+{
+    let mut last = String::from("update check failed");
+    for attempt in 0..attempts {
+        match check().await {
+            Ok(value) => return Ok(value),
+            Err(err) => {
+                last = err;
+                if attempt + 1 < attempts {
+                    tokio::time::sleep(delay).await;
+                }
+            }
+        }
+    }
+    Err(last)
+}
+
+async fn check_with_retry(app: &tauri::AppHandle) -> Result<Option<ReleaseInfo>, String> {
+    retry_check(|| check_for_release(app), CHECK_ATTEMPTS, CHECK_RETRY_DELAY).await
+}
+
 async fn run_check(app: &tauri::AppHandle) {
     if demo_active() {
         return;
@@ -252,7 +286,7 @@ async fn run_check(app: &tauri::AppHandle) {
             ..Default::default()
         },
     );
-    let mut state = state_from_check(&current, check_for_release(app).await);
+    let mut state = state_from_check(&current, check_with_retry(app).await);
     if demo_active() {
         return;
     }
@@ -589,6 +623,55 @@ mod tests {
         assert!(is_newer("0.0.2", "garbage"));
         assert_eq!(strip_tag_prefix("v0.4.1"), "0.4.1");
         assert_eq!(strip_tag_prefix("0.4.1"), "0.4.1");
+    }
+
+    #[test]
+    fn retry_check_retries_until_success() {
+        use std::sync::Arc;
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        let count = Arc::new(AtomicUsize::new(0));
+        let seed = count.clone();
+        let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+        let result = rt.block_on(retry_check(
+            move || {
+                let counter = seed.clone();
+                async move {
+                    let n = counter.fetch_add(1, Ordering::SeqCst) + 1;
+                    if n < 3 {
+                        Err("network down".to_string())
+                    } else {
+                        Ok(None)
+                    }
+                }
+            },
+            5,
+            std::time::Duration::ZERO,
+        ));
+        assert!(result.is_ok());
+        assert_eq!(count.load(Ordering::SeqCst), 3);
+    }
+
+    #[test]
+    fn retry_check_gives_up_after_all_attempts() {
+        use std::sync::Arc;
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        let count = Arc::new(AtomicUsize::new(0));
+        let seed = count.clone();
+        let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+        let result = rt.block_on(retry_check(
+            move || {
+                let counter = seed.clone();
+                async move {
+                    counter.fetch_add(1, Ordering::SeqCst);
+                    Err("still down".to_string())
+                }
+            },
+            4,
+            std::time::Duration::ZERO,
+        ));
+        assert!(result.is_err());
+        assert_eq!(result.unwrap_err(), "still down");
+        assert_eq!(count.load(Ordering::SeqCst), 4);
     }
 
     #[test]
