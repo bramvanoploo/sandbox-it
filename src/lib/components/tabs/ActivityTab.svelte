@@ -24,7 +24,7 @@
 
   let outcome = $state<OutcomeFilter>('all');
   // SvelteSet is reactive without a $state wrapper.
-  let selectedTypes = new SvelteSet<ActivityKind>(['network', 'files', 'system', 'session']);
+  let selectedTypes = new SvelteSet<ActivityKind>(['network', 'files', 'system', 'session', 'backend']);
   let keyword = $state('');
   let newestFirst = $state(true);
   let visibleLimit = $state(VISIBLE_STEP);
@@ -176,6 +176,7 @@
           { id: 'files' as const, label: 'Files' },
           { id: 'system' as const, label: 'System & Devices' },
           { id: 'session' as const, label: 'Session & Rules' },
+          { id: 'backend' as const, label: 'Backend' },
         ] as chip (chip.id)}
           {@const active = selectedTypes.has(chip.id)}
           <button

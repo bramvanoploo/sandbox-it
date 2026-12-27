@@ -16,7 +16,7 @@ export interface LaunchConflict {
 }
 
 export type ActivityOutcome = 'blocked' | 'allowed' | 'info';
-export type ActivityKind = 'network' | 'files' | 'system' | 'session';
+export type ActivityKind = 'network' | 'files' | 'system' | 'session' | 'backend';
 
 export interface ActivityEntry {
   id: number;

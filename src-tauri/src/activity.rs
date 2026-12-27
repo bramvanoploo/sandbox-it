@@ -20,6 +20,8 @@ pub enum ActivityKind {
     Files,
     System,
     Session,
+    /// Declared backend failed to start (wrapper sentinel report).
+    Backend,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
