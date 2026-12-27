@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { ArrowDownUp, Ban, Check, RotateCcw, Search, Trash2 } from '@lucide/svelte';
+  import { ArrowDownUp, Ban, Check, ChevronDown, ChevronRight, RotateCcw, Search, Trash2 } from '@lucide/svelte';
   import { SvelteSet } from 'svelte/reactivity';
   import Badge from '$lib/components/ui/badge/Badge.svelte';
   import Button from '$lib/components/ui/button/Button.svelte';
   import Card from '$lib/components/ui/card/Card.svelte';
   import Input from '$lib/components/ui/input/Input.svelte';
-  import { filterAndSortActivity, sessionsApi } from '$lib/api/sessions';
+  import { filterAndSortActivity, groupActivity, sessionsApi } from '$lib/api/sessions';
   import type { AppProfile } from '$lib/types/profile';
   import type { ActivityEntry, ActivityKind } from '$lib/types/session';
 
@@ -50,8 +50,10 @@
     }),
   );
 
-  const visibleEntries = $derived(filteredEntries.slice(0, visibleLimit));
-  const remainingCount = $derived(Math.max(0, filteredEntries.length - visibleEntries.length));
+  const groups = $derived(groupActivity(filteredEntries, newestFirst));
+  const visibleGroups = $derived(groups.slice(0, visibleLimit));
+  const remainingCount = $derived(Math.max(0, groups.length - visibleGroups.length));
+  let expanded = new SvelteSet<string>();
 
   function toggleType(kind: ActivityKind) {
     if (selectedTypes.has(kind)) {
@@ -205,7 +207,7 @@
       </div>
     {/if}
 
-    {#if visibleEntries.length === 0}
+    {#if visibleGroups.length === 0}
       <div class="rounded-md border border-dashed border-border py-10 px-4 text-center space-y-1">
         <p class="text-xs font-medium">
           {entries.length === 0
@@ -218,69 +220,97 @@
       </div>
     {:else}
       <div class="max-h-96 overflow-auto divide-y divide-border rounded-md border border-border bg-muted/60">
-        {#each visibleEntries as entry (entry.id)}
-          <div class="flex items-center justify-between gap-3 px-3 py-2 text-xs">
-            <div class="min-w-0 space-y-0.5">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                {#if entry.kind !== 'backend'}
-                  {#if entry.outcome === 'blocked'}
-                    <Badge variant="destructive">Blocked</Badge>
-                  {:else if entry.outcome === 'allowed'}
-                    <Badge variant="success">Allowed</Badge>
+        {#each visibleGroups as group (group.key)}
+          <div>
+            <div class="flex items-center justify-between gap-3 px-3 py-2 text-xs">
+              <button
+                type="button"
+                class="flex min-w-0 flex-1 items-start gap-1.5 text-left cursor-pointer"
+                onclick={() => (expanded.has(group.key) ? expanded.delete(group.key) : expanded.add(group.key))}
+              >
+                {#if group.entries.length > 1}
+                  {#if expanded.has(group.key)}
+                    <ChevronDown class="size-3.5 shrink-0 mt-0.5 text-muted-foreground" />
                   {:else}
-                    <Badge variant="secondary">Session</Badge>
+                    <ChevronRight class="size-3.5 shrink-0 mt-0.5 text-muted-foreground" />
                   {/if}
                 {/if}
-                <Badge variant="outline" class="capitalize">{entry.kind}</Badge>
-                {#if entry.count > 1}
-                  <Badge variant="secondary">×{entry.count}</Badge>
-                {/if}
-                <span class="font-mono font-medium truncate">{entry.target}</span>
-              </div>
-              <p class="text-[11px] text-muted-foreground truncate">
-                {new Date(entry.lastSeen).toLocaleTimeString()}
-                {#if entry.reason}
-                  · {entry.reason}
-                {/if}
-                {#if entry.rule}
-                  · rule: <span class="font-mono">{entry.rule}</span>
-                {/if}
-              </p>
+                <span class="min-w-0 space-y-0.5">
+                  <span class="flex items-center gap-1.5 flex-wrap">
+                    {#if group.representative.kind !== 'backend'}
+                      {#if group.representative.outcome === 'blocked'}
+                        <Badge variant="destructive">Blocked</Badge>
+                      {:else if group.representative.outcome === 'allowed'}
+                        <Badge variant="success">Allowed</Badge>
+                      {:else}
+                        <Badge variant="secondary">Session</Badge>
+                      {/if}
+                    {/if}
+                    <Badge variant="outline" class="capitalize">{group.representative.kind}</Badge>
+                    {#if group.count > 1}
+                      <Badge variant="secondary">×{group.count}</Badge>
+                    {/if}
+                    <span class="font-mono font-medium truncate">{group.representative.target}</span>
+                  </span>
+                  <span class="block text-[11px] text-muted-foreground truncate">
+                    {new Date(group.representative.lastSeen).toLocaleTimeString()}
+                    {#if group.representative.reason}
+                      · {group.representative.reason}
+                    {/if}
+                    {#if group.representative.rule}
+                      · rule: <span class="font-mono">{group.representative.rule}</span>
+                    {/if}
+                  </span>
+                </span>
+              </button>
+
+              {#if group.representative.kind === 'network' && (group.representative.outcome === 'blocked' || group.representative.outcome === 'allowed')}
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={inFlightTarget === group.representative.target}
+                  onclick={() => applyRule(group.representative)}
+                >
+                  {#if group.representative.outcome === 'blocked'}
+                    <Check class="size-3" />
+                    Allow
+                  {:else}
+                    <Ban class="size-3" />
+                    Block
+                  {/if}
+                </Button>
+              {/if}
+
+              {#if group.representative.kind === 'files' && group.representative.outcome === 'blocked'}
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={inFlightTarget === group.representative.target}
+                  onclick={() => allowPath(group.representative)}
+                >
+                  <Check class="size-3" />
+                  Allow {group.representative.readBlocked ? 'read' : 'write'}
+                </Button>
+              {/if}
             </div>
 
-            {#if entry.kind === 'network' && (entry.outcome === 'blocked' || entry.outcome === 'allowed')}
-              <Button
-                variant="outline"
-                size="sm"
-                disabled={inFlightTarget === entry.target}
-                onclick={() => applyRule(entry)}
-              >
-                {#if entry.outcome === 'blocked'}
-                  <Check class="size-3" />
-                  Allow
-                {:else}
-                  <Ban class="size-3" />
-                  Block
-                {/if}
-              </Button>
-            {/if}
-
-            {#if entry.kind === 'files' && entry.outcome === 'blocked'}
-              <Button
-                variant="outline"
-                size="sm"
-                disabled={inFlightTarget === entry.target}
-                onclick={() => allowPath(entry)}
-              >
-                <Check class="size-3" />
-                Allow {entry.readBlocked ? 'read' : 'write'}
-              </Button>
+            {#if expanded.has(group.key) && group.entries.length > 1}
+              <div class="border-t border-border/60 bg-muted/40">
+                {#each group.entries as entry (entry.id)}
+                  <div class="flex items-center gap-2 py-1 pl-8 pr-3 text-[11px] text-muted-foreground">
+                    <span class="font-mono">{new Date(entry.lastSeen).toLocaleTimeString()}</span>
+                    {#if entry.count > 1}
+                      <span class="font-medium">×{entry.count}</span>
+                    {/if}
+                  </div>
+                {/each}
+              </div>
             {/if}
           </div>
         {/each}
         {#if remainingCount > 0}
           <div class="px-3 py-2 flex items-center justify-between gap-2 text-[11px] text-muted-foreground bg-card/50">
-            <span>Showing {visibleEntries.length} of {filteredEntries.length}</span>
+            <span>Showing {visibleGroups.length} of {groups.length}</span>
             <Button
               variant="outline"
               size="sm"
