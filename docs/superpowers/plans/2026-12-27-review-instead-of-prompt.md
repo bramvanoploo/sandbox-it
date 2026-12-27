@@ -42,40 +42,40 @@
 - Consumes: nothing.
 - Produces: `build_sidecar_args(settings_path, profile, events_fd, control_fd) -> Vec<String>` with no `--ask-network`; `SessionSummary` without `pending_ask_count`; `compute_tray_state(sessions, profiles, categories) -> TrayState` (the `pending_asks: usize` parameter is gone).
 
-- [ ] **Step 1: Rewrite the ask-network test so it fails**
+- [x] **Step 1: Rewrite the ask-network test so it fails**
 
 In `sessions.rs`, replace `test_build_sidecar_args_includes_ask_network_only_when_enabled_and_network_active` with `test_build_sidecar_args_never_passes_ask_network`: build args for a profile with `prompts`-equivalent flags enabled and both FDs present, and assert the result contains no `--ask-network` and no `--ask-timeout-ms`.
 
 Run: `cargo test test_build_sidecar_args_never_passes_ask_network`
 Expected: FAIL — `--ask-network` is still present.
 
-- [ ] **Step 2: Drop `PromptsConfig` from the schema**
+- [x] **Step 2: Drop `PromptsConfig` from the schema**
 
 Delete the `PromptsConfig` struct and the `prompts` field on `AppProfile`, plus the schema tests that assert `always_allowed_network` / `always_allowed_filesystem`. Add `test_profile_with_legacy_prompts_block_still_loads`: parse a JSON profile containing `"prompts": { "enabled": true, "mutedNetwork": ["x"] }` and assert it deserializes.
 
 Run: `cargo test test_profile_with_legacy_prompts_block_still_loads`
 Expected: PASS once the field is gone (no `deny_unknown_fields`).
 
-- [ ] **Step 3: Strip the ask path from `sessions.rs`**
+- [x] **Step 3: Strip the ask path from `sessions.rs`**
 
 Remove `AskDecision`, `respond_to_ask` (both the inherent method and the `#[tauri::command]`), `pending_asks`, `list_pending_asks`, `format_ask_response_json`, the `--ask-network` branch in `build_sidecar_args`, and the mute branch in `handle_sidecar_line`. Keep `send_control_line` — live Allow/Block still uses it. Delete `pending_asks` retention in `remove_session_if_id`.
 
-- [ ] **Step 4: Strip `PendingAsk` from `activity.rs`**
+- [x] **Step 4: Strip `PendingAsk` from `activity.rs`**
 
 Remove the `PendingAsk` struct, the `ParsedSidecarEvent::Ask` variant and the `"ask_network"` parse branch, and the test that asserts on it.
 
-- [ ] **Step 5: Unregister the commands in `lib.rs`**
+- [x] **Step 5: Unregister the commands in `lib.rs`**
 
 Remove `sessions::list_pending_asks` and `sessions::respond_to_ask` from `invoke_handler`.
 
-- [ ] **Step 6: Strip prompt state from `tray.rs`**
+- [x] **Step 6: Strip prompt state from `tray.rs`**
 
 Remove `pending_ask_count` from `SessionSummary` and the tray state structs, the `open-prompts:` menu ids and `TrayMenuAction::OpenPrompts`, and the "permission prompt(s) waiting" items. `compute_tray_state` and `session_tray_state` keep returning `TrayState::Attention` on `blocked_count > 0`. Add `test_tray_attention_requires_blocked_count`: a session with `blocked_count > 0` and no pending-ask field yields `TrayState::Attention`.
 
 Run: `cargo test`
 Expected: PASS, no compile errors.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add src-tauri/src && git commit -m "remove runtime permission prompts"
@@ -99,31 +99,31 @@ git add src-tauri/src && git commit -m "remove runtime permission prompts"
 - Consumes: Task 1's removed commands.
 - Produces: `sessionsApi` without `listPendingAsks`, `respondToAsk`, `onAskPrompt`; `App.svelte` tab list without `prompts`.
 
-- [ ] **Step 1: Rewrite the wrapper test so it fails**
+- [x] **Step 1: Rewrite the wrapper test so it fails**
 
 In `wrappers.test.ts`, drop the `respondToAsk` and `listPendingAsks` assertions and assert `sessionsApi` exposes neither key.
 
 Run: `npm test -- src/lib/api/wrappers.test.ts`
 Expected: FAIL while the keys still exist.
 
-- [ ] **Step 2: Strip the API and app state**
+- [x] **Step 2: Strip the API and app state**
 
 Remove `listPendingAsks`, `respondToAsk`, `onAskPrompt` and the `PendingAsk` / `AskDecision` imports from `sessions.ts`. In `App.svelte` remove `pendingAsks`, `activeAsk`, the respond handler, the ask listener, the `AskPromptModal` usage, the `prompts` tab id and label, and the `PromptsTab` import. Remove the always-allowed indicator from `OverviewTab.svelte` and its `prompts` navigation target. Replace the AboutPage "Prompts" entry with one describing review-and-grant from Activity.
 
-- [ ] **Step 3: Delete the two components**
+- [x] **Step 3: Delete the two components**
 
 Delete `PromptsTab.svelte` and `AskPromptModal.svelte`.
 
-- [ ] **Step 4: Update the docs**
+- [x] **Step 4: Update the docs**
 
 `profiles.md`: drop the `prompts` block from the example profile and any prose about prompts. `architecture.md`: drop the Prompts tab from the tab list and the ask plumbing from the sidecar/session description. `usage.md`: describe reviewing Activity and granting from there.
 
-- [ ] **Step 5: Verify**
+- [x] **Step 5: Verify**
 
 Run: `npm run check && npm test`
 Expected: PASS, no references to `prompts`, `PendingAsk` or `AskDecision` remain in `src/`.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add src docs && git commit -m "remove prompt UI, review from Activity instead"
@@ -142,27 +142,27 @@ git add src docs && git commit -m "remove prompt UI, review from Activity instea
 - Consumes: `run_with_tray_bridge(sidecar_path, runtime_path, profile, work_dir, stream) -> i32`.
 - Produces: `wait_for_daemon_socket(timeout: Duration) -> bool`; `spawn_hidden_gui(profile_id: &str) -> std::io::Result<std::process::Child>`; `main.rs` accepts `--run-hidden <id>`.
 
-- [ ] **Step 1: Write the failing test for socket waiting**
+- [x] **Step 1: Write the failing test for socket waiting**
 
 In `bridge.rs`, add `test_wait_for_daemon_socket`: create a listening `UnixStream` bound to a temp socket path and assert `wait_for_daemon_socket(Duration::from_millis(200))` is `true`; assert it is `false` for a path nothing binds within the timeout.
 
 Run: `cargo test test_wait_for_daemon_socket`
 Expected: FAIL — function does not exist.
 
-- [ ] **Step 2: Implement the fallback**
+- [x] **Step 2: Implement the fallback**
 
 In `run_headless_profile`, replace the standalone fallback with: `spawn_hidden_gui(&profile.id)`, then `wait_for_daemon_socket(Duration::from_secs(5))`; on `true` reconnect and `run_with_tray_bridge`, on `false` keep the existing standalone launch so the app always starts.
 
-- [ ] **Step 3: Add the hidden launch path**
+- [x] **Step 3: Add the hidden launch path**
 
 `main.rs`: parse `--run-hidden <id>` and call a new `sandbox_it_lib::run_hidden(profile_id)` that runs the Tauri app with a static `HIDDEN_LAUNCH` flag set. `lib.rs`: `should_show_window(start_hidden || HIDDEN_LAUNCH, tray_ok)` so the window is destroyed as today, and shown when tray init fails.
 
-- [ ] **Step 4: Verify**
+- [x] **Step 4: Verify**
 
 Run: `cargo test`
 Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src-tauri/src && git commit -m "start hidden GUI when a shortcut finds no tray host"
@@ -181,34 +181,34 @@ git add src-tauri/src && git commit -m "start hidden GUI when a shortcut finds n
 - Consumes: Task 3's `HIDDEN_LAUNCH`.
 - Produces: `tray_quit_available(session_count: usize) -> bool`; `should_exit_when_idle(hidden_launch: bool, window_shown: bool, session_count: usize) -> bool`.
 
-- [ ] **Step 1: Write the failing tray-gating test**
+- [x] **Step 1: Write the failing tray-gating test**
 
 In `tray.rs`, add `test_tray_quit_available`: `tray_quit_available(0)` is `true`, `tray_quit_available(1)` is `false`.
 
 Run: `cargo test test_tray_quit_available`
 Expected: FAIL — function does not exist.
 
-- [ ] **Step 2: Gate the Quit item**
+- [x] **Step 2: Gate the Quit item**
 
 Implement `tray_quit_available` and disable the `quit-tray` menu item in `build_tray_menu` when any session is running. Add the blocked count to the tray menu text where prompts used to be counted.
 
-- [ ] **Step 3: Write the failing lifecycle test**
+- [x] **Step 3: Write the failing lifecycle test**
 
 In `sessions.rs`, add `test_should_exit_when_idle`: true only when `hidden_launch` is true, `window_shown` is false and `session_count` is 0; false for a running session, a shown window, or a normal launch.
 
 Run: `cargo test test_should_exit_when_idle`
 Expected: FAIL — function does not exist.
 
-- [ ] **Step 4: Implement the lifecycle**
+- [x] **Step 4: Implement the lifecycle**
 
 Implement `should_exit_when_idle`. Track `window_shown` (set when the main window is shown or recreated) and, after a session is removed, exit the app when the predicate holds.
 
-- [ ] **Step 5: Verify**
+- [x] **Step 5: Verify**
 
 Run: `cargo test`
 Expected: PASS.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add src-tauri/src && git commit -m "keep the tray alive while apps run"
@@ -227,27 +227,27 @@ git add src-tauri/src && git commit -m "keep the tray alive while apps run"
 - Consumes: `ActivityEntry.read_blocked`.
 - Produces: `allow_blocked_path(profile_id, path, read: bool) -> Result<(), String>`; `apply_path_allow_rule(profile, path, read: bool)`.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 In `sessions.rs`, add `test_read_blocked_grant_writes_allow_read`: granting a read-blocked path pushes to `filesystem.allow_read` and leaves `filesystem.allow_write` untouched; a write grant still pushes to `allow_write`.
 
 Run: `cargo test test_read_blocked_grant_writes_allow_read`
 Expected: FAIL — the grant only writes `allow_write`.
 
-- [ ] **Step 2: Implement the read grant**
+- [x] **Step 2: Implement the read grant**
 
 Thread a `read` flag through `allow_blocked_path` and `apply_path_allow_rule`: when `read`, push to `allow_read` and skip the `own_data_dirs` addition. The existing deny-coverage checks stay.
 
-- [ ] **Step 3: Show the button**
+- [x] **Step 3: Show the button**
 
 In `ActivityTab.svelte`, show the Allow button for read-blocked file rows and pass `read: entry.readBlocked` through `sessionsApi.allowBlockedPath`.
 
-- [ ] **Step 4: Verify**
+- [x] **Step 4: Verify**
 
 Run: `cargo test && npm run check`
 Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src-tauri/src src && git commit -m "allow read-blocked paths from Activity"
@@ -256,6 +256,9 @@ git add src-tauri/src src && git commit -m "allow read-blocked paths from Activi
 ---
 
 ### Task 6: Search Activity
+
+> Already implemented on `development` (search input + `query` filter in
+> `filterAndSortActivity`); the steps below describe existing code, not new work.
 
 **Files:**
 - Modify: `src/lib/api/sessions.ts`
@@ -266,27 +269,27 @@ git add src-tauri/src src && git commit -m "allow read-blocked paths from Activi
 - Consumes: `filterAndSortActivity(entries, outcomeFilter)`.
 - Produces: `filterAndSortActivity(entries, outcomeFilter, query: string)`.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 In `sessions.test.ts`, extend the `filterAndSortActivity` tests with a `query` argument: a query matches case-insensitively on `target` and an empty query matches all.
 
 Run: `npm test -- src/lib/api/sessions.test.ts`
 Expected: FAIL — the parameter does not exist.
 
-- [ ] **Step 2: Implement the filter**
+- [x] **Step 2: Implement the filter**
 
 Add the `query` parameter to `filterAndSortActivity` and apply it before the outcome filter.
 
-- [ ] **Step 3: Add the input**
+- [x] **Step 3: Add the input**
 
 Add a search input above the list in `ActivityTab.svelte`, bound to the query, keeping the existing outcome filter and show-more pager.
 
-- [ ] **Step 4: Verify**
+- [x] **Step 4: Verify**
 
 Run: `npm test && npm run check`
 Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src && git commit -m "search Activity entries"

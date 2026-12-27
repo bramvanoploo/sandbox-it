@@ -54,10 +54,12 @@ fn should_exit_when_idle(hidden_launch: bool, window_shown: bool, session_count:
     hidden_launch && !window_shown && session_count == 0
 }
 
-/// How long the idle check waits before quitting. A launcher bridges within a
-/// second of starting the GUI (it allows 10 s for the socket to appear), so a
-/// launch arriving just as the last session ends is never killed mid-flight.
-const IDLE_GRACE: std::time::Duration = std::time::Duration::from_secs(15);
+/// How long the idle check waits before quitting. The launcher allows 10 s for
+/// the daemon socket to appear and bridges immediately after connecting, so a
+/// launch arriving just as the last session ends registers well inside this
+/// window. Generous margin: a stray orphan lingering 30 s beats cutting a
+/// slow launcher off mid-bridge.
+const IDLE_GRACE: std::time::Duration = std::time::Duration::from_secs(30);
 
 /// Quit when idle, after a grace period. Called on session removal and once at
 /// startup, so a hidden GUI that never receives a session (launcher failed, or
