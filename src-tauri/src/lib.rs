@@ -244,6 +244,7 @@ pub fn run() {
             sessions::stop_app,
             sessions::restart_with_preset,
             sessions::restart_with_custom_preset,
+            sessions::restart_app,
             sessions::restart_unprotected,
             sessions::list_sessions,
             sessions::list_activity,

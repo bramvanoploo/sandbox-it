@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ArrowDownUp, Ban, Check, Search, Trash2 } from '@lucide/svelte';
+  import { ArrowDownUp, Ban, Check, RotateCcw, Search, Trash2 } from '@lucide/svelte';
   import Badge from '$lib/components/ui/badge/Badge.svelte';
   import Button from '$lib/components/ui/button/Button.svelte';
   import Card from '$lib/components/ui/card/Card.svelte';
@@ -11,10 +11,11 @@
   interface Props {
     profile: AppProfile;
     entries: ActivityEntry[];
+    isRunning: boolean;
     onCleared: () => void;
   }
 
-  let { profile, entries, onCleared }: Props = $props();
+  let { profile, entries, isRunning, onCleared }: Props = $props();
 
   type OutcomeFilter = 'all' | 'blocked' | 'allowed';
 
@@ -29,6 +30,10 @@
   let visibleLimit = $state(VISIBLE_STEP);
   let inFlightTarget = $state<string | null>(null);
   let actionMessage = $state<string | null>(null);
+  // Filesystem rules are fixed at exec, so a grant only lands on the next
+  // launch — offer a restart while the app is still running. Keyed by profile
+  // so switching apps does not carry the offer over.
+  let restartPendingFor = $state<string | null>(null);
 
   const filteredEntries = $derived(
     filterAndSortActivity(entries, {
@@ -79,6 +84,21 @@
       // Filesystem enforcement (bwrap binds / Seatbelt) is fixed at launch —
       // unlike network rules, this grant only takes effect on the next launch.
       actionMessage = `Allowed ${entry.target} in ${profile.name}'s rules — applies on next launch.`;
+      restartPendingFor = profile.id;
+    } catch (err) {
+      actionMessage = err instanceof Error ? err.message : String(err);
+    } finally {
+      inFlightTarget = null;
+    }
+  }
+
+  async function restartApp() {
+    inFlightTarget = '__restart';
+    actionMessage = null;
+    try {
+      await sessionsApi.restartApp(profile.id);
+      restartPendingFor = null;
+      actionMessage = `${profile.name} restarted with the new rules.`;
     } catch (err) {
       actionMessage = err instanceof Error ? err.message : String(err);
     } finally {
@@ -116,6 +136,17 @@
       </div>
 
       <div class="flex items-center gap-1.5">
+        {#if isRunning && restartPendingFor === profile.id}
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={inFlightTarget === '__restart'}
+            onclick={restartApp}
+          >
+            <RotateCcw class="size-3.5" />
+            Restart {profile.name}
+          </Button>
+        {/if}
         <Button
           variant="outline"
           size="sm"

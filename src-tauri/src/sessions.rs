@@ -1568,6 +1568,23 @@ pub async fn restart_with_custom_preset(
     .map_err(|e| format!("restart_with_custom_preset worker panicked: {e}"))?
 }
 
+/// Relaunch the running app with its saved profile, picking up rules that are
+/// fixed at exec (filesystem grants) without touching the preset.
+#[tauri::command]
+pub async fn restart_app(app: AppHandle, id: String) -> Result<SessionSummary, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let manager = app.state::<SessionManager>();
+        if !manager.list_sessions().iter().any(|s| s.profile_id == id) {
+            return Err("Application is not running".to_string());
+        }
+        manager.stop_session(&app, &id)?;
+        let profile = ProfileStore::from_default_paths()?.get(&id)?;
+        manager.launch_sandboxed(&app, profile)
+    })
+    .await
+    .map_err(|e| format!("restart_app worker panicked: {e}"))?
+}
+
 #[tauri::command]
 pub async fn restart_unprotected(app: AppHandle, id: String) -> Result<SessionSummary, String> {
     tauri::async_runtime::spawn_blocking(move || {

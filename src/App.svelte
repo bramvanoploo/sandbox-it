@@ -891,6 +891,7 @@
             <ActivityTab
               profile={selectedProfile}
               entries={selectedActivity}
+              isRunning={Boolean(selectedSession)}
               onCleared={() => {
                 if (selectedProfile) {
                   activityByProfile = { ...activityByProfile, [selectedProfile.id]: [] };

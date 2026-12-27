@@ -88,6 +88,7 @@ export const sessionsApi = {
     invoke('restart_with_custom_preset', { id, presetId }),
   restartUnprotected: (id: string): Promise<SessionSummary> =>
     invoke('restart_unprotected', { id }),
+  restartApp: (id: string): Promise<SessionSummary> => invoke('restart_app', { id }),
   listSessions: (): Promise<SessionSummary[]> => invoke('list_sessions'),
   listActivity: (profileId: string): Promise<ActivityEntry[]> =>
     invoke('list_activity', { profileId }),
