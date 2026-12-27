@@ -1128,6 +1128,7 @@ impl SessionManager {
             }
             self.sessions.lock().unwrap().remove(profile_id);
             self.emit_sessions_and_refresh_trays(app, false);
+            crate::exit_if_idle(app);
             Ok(())
         }
     }
@@ -1316,32 +1317,22 @@ impl SessionManager {
         let saved = store.update(profile_id, seccomp.as_deref(), |profile| {
             // A deny rule beats an allow at launch, so a grant under a covered deny
             // entry would silently do nothing: refuse and point at the Files tab.
+            // Only the list this grant actually touches can cover it.
             let working_dir = expand_tilde_working_dir(
                 profile.target.working_dir.as_deref(),
                 dirs::home_dir().as_deref(),
             );
-            if let Some(entry) = deny_covering(
-                &profile.sandbox.filesystem.deny_write,
-                &trimmed,
-                working_dir.as_deref(),
-            ) {
+            let deny_list = deny_list_for(profile, read);
+            if let Some(entry) = deny_covering(deny_list, &trimmed, working_dir.as_deref()) {
                 return Err(format!(
-                    "Path is covered by a deny-write rule (\"{}\"); remove it in the Files & folders tab first.",
+                    "Path is covered by a deny-{} rule (\"{}\"); remove it in the Files & folders tab first.",
+                    if read { "read" } else { "write" },
                     entry
                 ));
             }
-            if let Some(entry) = deny_covering(
-                &profile.sandbox.filesystem.deny_read,
-                &trimmed,
-                working_dir.as_deref(),
-            ) {
-                return Err(format!(
-                    "Path is covered by a deny-read rule (\"{}\"); remove it in the Files & folders tab first.",
-                    entry
-                ));
+            if apply_path_allow_rule(profile, &trimmed, read) {
+                profile.customized = true;
             }
-            apply_path_allow_rule(profile, &trimmed, read);
-            profile.customized = true;
             Ok(())
         })?;
         self.sync_running_session_profile(profile_id, &saved);
@@ -1452,23 +1443,36 @@ fn deny_covering(
     None
 }
 
+/// The deny list a grant can actually collide with: denyWrite does not
+/// restrict reads, and denyRead does not restrict writes.
+fn deny_list_for(profile: &AppProfile, read: bool) -> &[FilesystemPathEntry] {
+    if read {
+        &profile.sandbox.filesystem.deny_read
+    } else {
+        &profile.sandbox.filesystem.deny_write
+    }
+}
+
 /// Record a user-approved blocked path. `read` grants read access only; write
 /// grants also remember the path as the app's own data dir (protected, re-merged
 /// on preset switch). Paths containing glob metacharacters (`?`, `[`, `]`, `{`,
 /// `}`) are stored as literal entries so the runtime never expands them into
-/// wider grants.
-fn apply_path_allow_rule(profile: &mut AppProfile, path: &str, read: bool) {
+/// wider grants. Returns whether anything changed, so a duplicate grant does not
+/// mark a clean profile customized.
+fn apply_path_allow_rule(profile: &mut AppProfile, path: &str, read: bool) -> bool {
     if read {
         let allow_read = profile
             .sandbox
             .filesystem
             .allow_read
             .get_or_insert_with(Vec::new);
-        if !allow_read.iter().any(|e| entry_path(e) == path) {
-            allow_read.push(literal_if_glob(path));
+        if allow_read.iter().any(|e| entry_path(e) == path) {
+            return false;
         }
-        return;
+        allow_read.push(literal_if_glob(path));
+        return true;
     }
+    let mut changed = false;
     if !profile
         .sandbox
         .filesystem
@@ -1477,6 +1481,7 @@ fn apply_path_allow_rule(profile: &mut AppProfile, path: &str, read: bool) {
         .any(|e| entry_path(e) == path)
     {
         profile.sandbox.filesystem.allow_write.push(literal_if_glob(path));
+        changed = true;
     }
     if !profile.own_data_dirs.iter().any(|d| d == path) {
         profile.own_data_dirs.push(path.to_string());
@@ -1485,7 +1490,9 @@ fn apply_path_allow_rule(profile: &mut AppProfile, path: &str, read: bool) {
             .map(|p| p.to_string_lossy().into_owned())
             .unwrap_or_else(|| path.to_string());
         profile.own_data_dirs_resolved.push(resolved);
+        changed = true;
     }
+    changed
 }
 
 #[tauri::command]
@@ -2257,6 +2264,8 @@ mod tests {
         // ownDataDirs re-merge into allowWrite on every preset apply, so a read
         // grant must never join them.
         assert!(profile.own_data_dirs.is_empty());
+        // A repeat grant changes nothing, so it must not mark the profile customized.
+        assert!(!apply_path_allow_rule(&mut profile, "/home/u/Secret", true));
 
         let mut write_profile = dummy_profile(None);
         apply_path_allow_rule(&mut write_profile, "/home/u/Secret", false);
@@ -2304,6 +2313,20 @@ mod tests {
             checked_allow_path("~/Library/Application Support/App").unwrap(),
             "~/Library/Application Support/App"
         );
+    }
+
+    #[test]
+    fn test_deny_list_for_picks_the_list_the_grant_touches() {
+        let mut profile = dummy_profile(None);
+        profile.sandbox.filesystem.deny_write = vec!["~/.ssh".into()];
+        profile.sandbox.filesystem.deny_read = vec!["~/.aws".into()];
+        // denyWrite does not restrict reads: a read grant under it is valid.
+        assert!(deny_covering(deny_list_for(&profile, true), "~/.ssh/id_rsa", None).is_none());
+        // denyRead does not restrict writes, and vice versa.
+        assert!(deny_covering(deny_list_for(&profile, false), "~/.aws/creds", None).is_none());
+        // The list the grant touches still blocks it.
+        assert!(deny_covering(deny_list_for(&profile, true), "~/.aws/creds", None).is_some());
+        assert!(deny_covering(deny_list_for(&profile, false), "~/.ssh/id_rsa", None).is_some());
     }
 
     #[test]

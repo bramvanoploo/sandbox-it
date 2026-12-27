@@ -181,6 +181,9 @@ describe('Tauri API wrappers', () => {
     });
     await sessionsApi.listSessions();
     expect(invoke).toHaveBeenLastCalledWith('list_sessions');
+    // The ask surface is gone: wrappers must not resurrect it.
+    expect('respondToAsk' in sessionsApi).toBe(false);
+    expect('listPendingAsks' in sessionsApi).toBe(false);
     await sessionsApi.listActivity('opencode');
     expect(invoke).toHaveBeenLastCalledWith('list_activity', { profileId: 'opencode' });
     await sessionsApi.clearActivity('opencode');

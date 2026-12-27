@@ -45,7 +45,7 @@ sandboxed app is running.
 - `prompts.alwaysAllowed*` are mirrored into `network.allowedDomains` / `filesystem.allowWrite`;
   `muted*` only suppress an ask that would deny anyway. Both collapse without losing anything.
 - Activity entries are already deduped with a `count` and `lastSeen`. Network rows get live
-  Allow/Block, file rows get Allow (next launch), read-blocked rows get no action.
+  Allow/Block, file rows get Allow (next launch, offered as a restart while the app runs), including read-blocked rows (Allow read).
 
 ## Approaches
 
@@ -74,10 +74,13 @@ sandboxed app is running.
 
 ### 2. Guarantee the surface
 
-- `--run` with no daemon answering starts the GUI hidden instead of falling back to a standalone
-  sidecar, then bridges as `run_with_tray_bridge` already does. The launcher keeps owning stdio,
+- `--run` with no daemon answering starts the GUI hidden and bridges through it as
+  `run_with_tray_bridge` already does; if the hidden GUI never answers, fall back to the
+  standalone sidecar so the app always starts. The launcher keeps owning stdio,
   so TTY apps are unaffected.
-- A GUI started this way exits when its last session ends and its window was never shown.
+- A GUI started this way exits once it holds no sessions (checked on session removal and once
+  at startup, after a short grace period so a launch in flight is not killed) and its window was
+  never shown.
 - Tray Quit is unavailable while any session is running.
 - Known limit: a tray *host* can be missing on Linux (GNOME without AppIndicator, WSLg). Tray init
   succeeds but no icon appears. `should_show_window` covers init failure only; this case is not

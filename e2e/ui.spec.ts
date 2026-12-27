@@ -191,7 +191,7 @@ test('animated loading splash stays centered while profiles are pending', async 
         if (cmd === 'list_profiles') {
           return new Promise((resolve) => setTimeout(() => resolve([]), 700));
         }
-        if (cmd === 'list_categories' || cmd === 'list_sessions' || cmd === 'list_pending_asks' || cmd === 'list_custom_presets') {
+        if (cmd === 'list_categories' || cmd === 'list_sessions' || cmd === 'list_custom_presets') {
           return Promise.resolve([]);
         }
         return Promise.resolve(null);

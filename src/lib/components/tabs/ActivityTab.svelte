@@ -1,5 +1,6 @@
 <script lang="ts">
   import { ArrowDownUp, Ban, Check, RotateCcw, Search, Trash2 } from '@lucide/svelte';
+  import { SvelteSet } from 'svelte/reactivity';
   import Badge from '$lib/components/ui/badge/Badge.svelte';
   import Button from '$lib/components/ui/button/Button.svelte';
   import Card from '$lib/components/ui/card/Card.svelte';
@@ -22,18 +23,23 @@
   const VISIBLE_STEP = 200;
 
   let outcome = $state<OutcomeFilter>('all');
-  let selectedTypes = $state<Set<ActivityKind>>(
-    new Set(['network', 'files', 'system', 'session']),
-  );
+  // SvelteSet is reactive without a $state wrapper.
+  let selectedTypes = new SvelteSet<ActivityKind>(['network', 'files', 'system', 'session']);
   let keyword = $state('');
   let newestFirst = $state(true);
   let visibleLimit = $state(VISIBLE_STEP);
   let inFlightTarget = $state<string | null>(null);
+  let restarting = $state(false);
   let actionMessage = $state<string | null>(null);
   // Filesystem rules are fixed at exec, so a grant only lands on the next
   // launch — offer a restart while the app is still running. Keyed by profile
   // so switching apps does not carry the offer over.
   let restartPendingFor = $state<string | null>(null);
+
+  // A stopped app picked up the rules on its next launch; drop the stale offer.
+  $effect(() => {
+    if (!isRunning) restartPendingFor = null;
+  });
 
   const filteredEntries = $derived(
     filterAndSortActivity(entries, {
@@ -48,13 +54,11 @@
   const remainingCount = $derived(Math.max(0, filteredEntries.length - visibleEntries.length));
 
   function toggleType(kind: ActivityKind) {
-    const next = new Set(selectedTypes);
-    if (next.has(kind)) {
-      if (next.size > 1) next.delete(kind);
+    if (selectedTypes.has(kind)) {
+      if (selectedTypes.size > 1) selectedTypes.delete(kind);
     } else {
-      next.add(kind);
+      selectedTypes.add(kind);
     }
-    selectedTypes = next;
   }
 
   async function applyRule(entry: ActivityEntry) {
@@ -93,7 +97,7 @@
   }
 
   async function restartApp() {
-    inFlightTarget = '__restart';
+    restarting = true;
     actionMessage = null;
     try {
       await sessionsApi.restartApp(profile.id);
@@ -102,7 +106,7 @@
     } catch (err) {
       actionMessage = err instanceof Error ? err.message : String(err);
     } finally {
-      inFlightTarget = null;
+      restarting = false;
     }
   }
 
@@ -140,7 +144,7 @@
           <Button
             variant="outline"
             size="sm"
-            disabled={inFlightTarget === '__restart'}
+            disabled={restarting}
             onclick={restartApp}
           >
             <RotateCcw class="size-3.5" />

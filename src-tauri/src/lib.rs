@@ -54,12 +54,24 @@ fn should_exit_when_idle(hidden_launch: bool, window_shown: bool, session_count:
     hidden_launch && !window_shown && session_count == 0
 }
 
+/// How long the idle check waits before quitting. A launcher bridges within a
+/// second of starting the GUI (it allows 10 s for the socket to appear), so a
+/// launch arriving just as the last session ends is never killed mid-flight.
+const IDLE_GRACE: std::time::Duration = std::time::Duration::from_secs(15);
+
+/// Quit when idle, after a grace period. Called on session removal and once at
+/// startup, so a hidden GUI that never receives a session (launcher failed, or
+/// gave up waiting for the socket) still exits instead of lingering.
 pub fn exit_if_idle(app: &tauri::AppHandle) {
-    let count = app.state::<sessions::SessionManager>().list_sessions().len();
-    if !should_exit_when_idle(is_hidden_launch(), WINDOW_SHOWN.load(Ordering::Relaxed), count) {
-        return;
-    }
-    app.exit(0);
+    let handle = app.clone();
+    std::thread::spawn(move || {
+        std::thread::sleep(IDLE_GRACE);
+        let count = handle.state::<sessions::SessionManager>().list_sessions().len();
+        if !should_exit_when_idle(is_hidden_launch(), WINDOW_SHOWN.load(Ordering::Relaxed), count) {
+            return;
+        }
+        handle.exit(0);
+    });
 }
 static PENDING_NAVIGATE: OnceLock<Mutex<Option<PendingNavigation>>> = OnceLock::new();
 
@@ -211,6 +223,9 @@ pub fn run() {
                 } else {
                     // Destroy the hidden webview so no WebKit processes linger at idle.
                     let _ = window.destroy();
+                    // Nothing will register a session for us unless the launcher
+                    // bridges in; if it does not, exit rather than linger.
+                    exit_if_idle(app.handle());
                 }
             }
             Ok(())

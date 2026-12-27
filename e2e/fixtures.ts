@@ -172,7 +172,6 @@ const session = {
   presetId: 'safe-browsing',
   startedAt: new Date().toISOString(),
   blockedCount: 0,
-  pendingAskCount: 0,
 };
 
 // Two blocked entries (counts 2 + 1) so the Activity tab badge must sum to 3.
@@ -304,7 +303,6 @@ export const { test, expect } = createTauriTest({
     }),
     // Plugin-internal invoke fired by the webview; harmless, keep the trace clean.
     'plugin:webview|set_webview_zoom': () => null,
-    list_pending_asks: () => [],
     list_custom_presets: () => E2E_CUSTOM_PRESETS,
     check_launch_conflicts: () => [],
     allow_blocked_path: () => undefined,

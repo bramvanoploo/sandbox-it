@@ -113,6 +113,12 @@ pub fn start_daemon_socket_server(app: AppHandle) {
         let _ = fs::create_dir_all(parent);
         let _ = fs::set_permissions(parent, fs::Permissions::from_mode(0o700));
     }
+    // A daemon already owns the socket. Binding would unlink its listener and
+    // overwrite its token, stranding that GUI's tray and session bridge, so
+    // leave it alone and let this process idle out instead.
+    if UnixStream::connect(&sock_path).is_ok() {
+        return;
+    }
     // Per-daemon token: --run clients must present it in Hello, so a stray
     // local process cannot register a session or inject sidecar events.
     let token = BRIDGE_TOKEN.get_or_init(generate_bridge_token).clone();
@@ -241,7 +247,8 @@ fn wait_for_daemon_socket(sock_path: &Path, timeout: std::time::Duration) -> boo
 #[cfg(unix)]
 /// Start the GUI hidden so the tray (and Activity) exists while the app runs.
 /// Detached into its own session: the launcher's TTY and its SIGHUP must not
-/// take the tray down with it.
+/// take the tray down with it. If detaching fails the spawn fails, so the
+/// caller falls back to the standalone sidecar instead of a tied-down GUI.
 fn spawn_hidden_gui() -> std::io::Result<Child> {
     let mut cmd = Command::new(std::env::current_exe()?);
     cmd.arg("--hidden")
@@ -250,7 +257,9 @@ fn spawn_hidden_gui() -> std::io::Result<Child> {
         .stderr(std::process::Stdio::null());
     unsafe {
         cmd.pre_exec(|| {
-            libc::setsid();
+            if libc::setsid() == -1 {
+                return Err(std::io::Error::last_os_error());
+            }
             Ok(())
         });
     }
@@ -358,9 +367,17 @@ pub fn run_headless_profile(profile_id: &str) -> i32 {
         }
         // No GUI running: start one hidden so the tray is reachable, then bridge
         // through it. Falls back to the standalone sidecar if it never answers.
-        if spawn_hidden_gui().is_ok() && wait_for_daemon_socket(&sock_path, std::time::Duration::from_secs(10)) {
-            if let Ok(stream) = UnixStream::connect(&sock_path) {
-                return run_with_tray_bridge(&sidecar_path, &runtime_path, &profile, work_dir.as_deref(), stream);
+        if let Ok(mut child) = spawn_hidden_gui() {
+            // Reap it in the background: the launcher may outlive the GUI (the
+            // standalone fallback runs to completion) and would otherwise leave
+            // a zombie behind.
+            std::thread::spawn(move || {
+                let _ = child.wait();
+            });
+            if wait_for_daemon_socket(&sock_path, std::time::Duration::from_secs(10)) {
+                if let Ok(stream) = UnixStream::connect(&sock_path) {
+                    return run_with_tray_bridge(&sidecar_path, &runtime_path, &profile, work_dir.as_deref(), stream);
+                }
             }
         }
     }
