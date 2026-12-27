@@ -6,6 +6,7 @@ import type {
   ActivityKind,
   LaunchConflict,
   NavigatePayload,
+  OwnDirAllowed,
   SessionSummary,
 } from '$lib/types/session';
 
@@ -172,6 +173,8 @@ export const sessionsApi = {
     listen<SessionSummary[]>('sandbox-it://sessions-changed', (ev) => cb(ev.payload)),
   onActivityBatch: (cb: (entries: ActivityEntry[]) => void): Promise<UnlistenFn> =>
     listen<ActivityEntry[]>('sandbox-it://activity-batch', (ev) => cb(ev.payload)),
+  onOwnDirAllowed: (cb: (allowed: OwnDirAllowed) => void): Promise<UnlistenFn> =>
+    listen<OwnDirAllowed>('sandbox-it://own-dir-allowed', (ev) => cb(ev.payload)),
   onProfileUpdated: (cb: (profile: AppProfile) => void): Promise<UnlistenFn> =>
     listen<AppProfile>('sandbox-it://profile-updated', (ev) => cb(ev.payload)),
   onNavigate: (cb: (nav: NavigatePayload) => void): Promise<UnlistenFn> =>

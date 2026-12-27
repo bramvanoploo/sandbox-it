@@ -34,6 +34,12 @@ export interface ActivityEntry {
   rawLine: string;
 }
 
+export interface OwnDirAllowed {
+  profileId: string;
+  appName: string;
+  path: string;
+}
+
 export interface NavigatePayload {
   profileId: string;
   tab: 'overview' | 'files' | 'network' | 'hardware' | 'credentials' | 'activity' | 'launch';

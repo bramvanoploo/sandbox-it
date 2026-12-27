@@ -141,7 +141,7 @@ fn valid_inference_host(host: &str) -> bool {
 /// Identity token of a command: the Flatpak app id for `flatpak run <id>`,
 /// else the lowercased basename of the executable (preserving spaces inside
 /// macOS `.app` bundle paths and stripping trailing CLI flags).
-fn command_identity(cmd: &str) -> String {
+pub(crate) fn command_identity(cmd: &str) -> String {
     let trimmed = cmd.trim();
     if trimmed.is_empty() {
         return String::new();
@@ -175,12 +175,34 @@ fn command_identity(cmd: &str) -> String {
     exe.rsplit('/').next().unwrap_or(exe).to_lowercase()
 }
 
+/// The name tokens that identify an app: its trimmed profile name and the
+/// lowercased binary identity, empties dropped. Shared by own-dir derivation and
+/// denial-driven auto-allow so the two never disagree on what the app is called.
+pub(crate) fn identity_names(name: &str, command: &str) -> Vec<String> {
+    [name.trim().to_string(), command_identity(command)]
+        .into_iter()
+        .filter(|n| !n.is_empty())
+        .collect()
+}
+
 fn preset_applies_to(preset: &CustomPreset, category: AppCategory) -> bool {
     match preset.scope {
         PresetScope::Global => true,
         PresetScope::Category => preset.category_id == Some(category),
     }
 }
+
+/// Home directories no app may claim as its own, however its name is spelled.
+pub(crate) const SENSITIVE_HOME_NAMES: &[&str] = &[
+    "ssh",
+    "aws",
+    "gnupg",
+    "kube",
+    "config",
+    "local",
+    "var",
+    "cache",
+];
 
 /// The app's identity dirs (own_data_dirs) are preset-independent: re-merge them
 /// into a freshly built sandbox's allowWrite so preset switches don't strip them.
@@ -229,11 +251,19 @@ fn derive_own_data_dirs(name: &str, command: &str, app_id: Option<&str>, home: &
     // shortcut: candidates match case-sensitively; mixed-case dirs like
     // ~/.config/Code depend on the catalog's own_data_dirs. Upgrade to a
     // case-insensitive scan of existing entries if users report misses.
-    for n in [exact_name.to_string(), identity.clone()] {
+    for n in identity_names(name, command) {
         if n.is_empty() || n.contains('.') || !is_safe_path_component(&n) {
             continue;
         }
-        for rel in [format!(".config/{n}"), format!(".local/share/{n}")] {
+        // A name colliding with a well-known home dir must never win it back.
+        if SENSITIVE_HOME_NAMES.iter().any(|s| s.eq_ignore_ascii_case(&n)) {
+            continue;
+        }
+        for rel in [
+            format!(".{n}"),
+            format!(".config/{n}"),
+            format!(".local/share/{n}"),
+        ] {
             push_existing_home_dir(&mut out, &rel, home);
         }
     }
@@ -882,9 +912,7 @@ impl ProfileStore {
             profile.preset_id = preset_id.to_string();
             profile.customized = false;
             profile.custom_preset_id = None;
-            if profile.own_data_dirs.is_empty() {
-                backfill_own_data_dirs(profile);
-            }
+            backfill_own_data_dirs(profile);
             merge_own_data_dirs(&mut next_sandbox, &profile.own_data_dirs);
             strip_deny_covering_own_dirs(
                 &mut next_sandbox,
@@ -924,9 +952,7 @@ impl ProfileStore {
                 ));
             }
             profile.sandbox = preset.config.clone();
-            if profile.own_data_dirs.is_empty() {
-                backfill_own_data_dirs(profile);
-            }
+            backfill_own_data_dirs(profile);
             merge_own_data_dirs(&mut profile.sandbox, &profile.own_data_dirs);
             strip_deny_covering_own_dirs(
                 &mut profile.sandbox,
@@ -1602,6 +1628,22 @@ mod tests {
     }
 
     #[test]
+    fn test_derive_own_data_dirs_includes_home_dot_form() {
+        let unique = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos();
+        let root = std::env::temp_dir().join(format!("sandbox-it-dotdir-{unique}"));
+        fs::create_dir_all(root.join(".TestApp")).unwrap();
+        fs::create_dir_all(root.join(".ssh")).unwrap();
+
+        let derived = derive_own_data_dirs("TestApp", "/usr/bin/testapp", None, &root);
+        assert!(derived.contains(&"~/.TestApp".to_string()));
+
+        // A name that collides with a sensitive dir must never be derived.
+        assert!(!derive_own_data_dirs("Ssh", "/usr/bin/ssh", None, &root)
+            .contains(&"~/.ssh".to_string()));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
     fn test_derive_flatpak_command_uses_app_id_not_wrapper() {
         let unique = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos();
         let root = std::env::temp_dir().join(format!("sandbox-it-derive-fp-{unique}"));
@@ -1635,6 +1677,18 @@ mod tests {
             ),
             "google chrome"
         );
+    }
+
+    #[test]
+    fn test_identity_names_trims_and_drops_empties() {
+        // Both own-dir derivation and denial-driven auto-allow share this helper,
+        // so its contract (trimmed name + identity, empties dropped) is load-bearing.
+        assert_eq!(
+            identity_names("  Foo  ", "/usr/bin/foo --flag"),
+            vec!["Foo".to_string(), "foo".to_string()]
+        );
+        assert_eq!(identity_names("", "/usr/bin/foo"), vec!["foo".to_string()]);
+        assert_eq!(identity_names("Foo", ""), vec!["Foo".to_string()]);
     }
 
     #[test]

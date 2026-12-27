@@ -83,6 +83,20 @@ describe('Tauri API wrappers', () => {
     expect(typeof unlisten).toBe('function');
   });
 
+  it('onOwnDirAllowed forwards the auto-allow payload', async () => {
+    let handler: ((ev: { payload: unknown }) => void) | undefined;
+    listen.mockImplementation((_name: string, cb: (ev: { payload: unknown }) => void) => {
+      handler = cb;
+      return () => {};
+    });
+
+    const seen: unknown[] = [];
+    await sessionsApi.onOwnDirAllowed((allowed) => seen.push(allowed));
+    expect(listen).toHaveBeenLastCalledWith('sandbox-it://own-dir-allowed', expect.any(Function));
+    handler?.({ payload: { profileId: 'pi', appName: 'Pi', path: '~/.pi-desktop' } });
+    expect(seen).toEqual([{ profileId: 'pi', appName: 'Pi', path: '~/.pi-desktop' }]);
+  });
+
   it('catalog lookup passes the resolved value through', async () => {
     const resolved = { id: 'code', name: 'VS Code' };
     invoke.mockResolvedValue(resolved);

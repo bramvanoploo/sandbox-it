@@ -610,6 +610,10 @@ impl SessionManager {
     pub fn handle_sidecar_line(&self, app: &AppHandle, profile_id: &str, line: &str) {
         match parse_sidecar_event(profile_id, line) {
             ParsedSidecarEvent::Activity(entry) => {
+                let denied_own_dir = entry.kind == ActivityKind::Files
+                    && !entry.read_blocked
+                    && entry.outcome == ActivityOutcome::Blocked;
+                let denied_target = entry.target.clone();
                 let pushed = self.activity.lock().unwrap().push(entry);
                 if let Ok(logs_dir) = crate::paths::logs_dir() {
                     let _ = self.log_writers.lock().unwrap().append(
@@ -621,6 +625,9 @@ impl SessionManager {
                 }
                 let is_blocked = pushed.outcome == ActivityOutcome::Blocked;
                 self.enqueue_activity_emit(app, pushed, is_blocked);
+                if denied_own_dir {
+                    self.auto_allow_own_home_dir(app, profile_id, &denied_target);
+                }
             }
             ParsedSidecarEvent::Exit { code, signal } => {
                 let msg = match (code, signal) {
@@ -1380,6 +1387,76 @@ impl SessionManager {
         let _ = app.emit("sandbox-it://profile-updated", &saved);
         Ok(())
     }
+
+    /// Grant the app its own home folder when a denied write names one. The folder
+    /// belongs to the app, so this needs no approval — the user is told afterwards.
+    fn auto_allow_own_home_dir(&self, app: &AppHandle, profile_id: &str, path: &str) {
+        let Some(home) = dirs::home_dir() else {
+            return;
+        };
+        let profile = self
+            .sessions
+            .lock()
+            .unwrap()
+            .get(profile_id)
+            .map(|s| s.runtime_profile.clone());
+        let Some(profile) = profile else {
+            return;
+        };
+        let names = crate::profiles::store::identity_names(&profile.name, &profile.target.command);
+        let Some(candidate) = app_home_dir_candidate(path, &home, &names) else {
+            return;
+        };
+        // Already granted: nothing to write and nothing new to report.
+        if profile.own_data_dirs.iter().any(|d| d == &candidate) {
+            return;
+        }
+        let target = home.join(candidate.trim_start_matches("~/"));
+        // A symlinked own-dir could redirect the grant elsewhere; only real dirs auto-allow.
+        if std::fs::symlink_metadata(&target)
+            .map(|m| m.file_type().is_symlink())
+            .unwrap_or(false)
+        {
+            return;
+        }
+        let Ok(store) = ProfileStore::from_default_paths() else {
+            return;
+        };
+        let mut changed = false;
+        let saved = match store.update(profile_id, resolve_seccomp_path(app).as_deref(), |p| {
+            // An explicit deny-write rule wins: never fight it.
+            changed = grant_blocked_path_on_profile(p, &candidate, PathGrant::Write).unwrap_or(false);
+            Ok(())
+        }) {
+            Ok(profile) => profile,
+            Err(_) => return,
+        };
+        if !changed {
+            return;
+        }
+        // Create the folder only once the grant is persisted, so a failed write
+        // leaves no orphan dir behind.
+        let _ = std::fs::create_dir_all(&target);
+        // Keep the running session and the UI in step, exactly as the manual Allow does.
+        self.sync_running_session_profile(profile_id, &saved);
+        let _ = app.emit("sandbox-it://profile-updated", &saved);
+        let _ = app.emit(
+            "sandbox-it://own-dir-allowed",
+            OwnDirAllowed {
+                profile_id: profile_id.to_string(),
+                app_name: profile.name.clone(),
+                path: candidate.clone(),
+            },
+        );
+        self.record_synthetic_activity(
+            app,
+            profile_id,
+            ActivityOutcome::Info,
+            ActivityKind::Files,
+            candidate,
+            Some("Allowed automatically — the app's own data folder".to_string()),
+        );
+    }
 }
 
 /// Add `target` to one domain list and remove it from the other, so the
@@ -1486,6 +1563,43 @@ fn deny_covering(
 enum PathGrant {
     Read,
     Write,
+}
+
+/// Emitted when the sandbox config changed on its own so the app can function.
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct OwnDirAllowed {
+    pub profile_id: String,
+    pub app_name: String,
+    pub path: String,
+}
+
+/// The app's own folder when a denied write names one: a direct child of `$HOME`
+/// whose name is the app's. Nothing deeper — granting a parent would open the
+/// whole tree — and nothing unrelated or sensitive.
+fn app_home_dir_candidate(path: &str, home: &Path, names: &[String]) -> Option<String> {
+    let mut rest = Path::new(path.trim()).strip_prefix(home).ok()?.components();
+    let dir = rest.next()?.as_os_str().to_str()?;
+    // Dot-directories are named after the app without its dot: `.pi-desktop` is
+    // the folder of `pi-desktop`.
+    let name = dir.strip_prefix('.').unwrap_or(dir);
+    if rest.next().is_some()
+        || name.contains('*')
+        || name.contains('?')
+        || name.contains('[')
+        || name.contains(']')
+        || name.contains('{')
+        || name.contains('}')
+        || crate::profiles::store::SENSITIVE_HOME_NAMES
+            .iter()
+            .any(|s| s.eq_ignore_ascii_case(name))
+    {
+        return None;
+    }
+    names
+        .iter()
+        .any(|n| n.eq_ignore_ascii_case(name))
+        .then(|| format!("~/{dir}"))
 }
 
 /// Apply a user-approved blocked-path grant to `profile`, refusing write grants
@@ -2127,6 +2241,41 @@ mod tests {
         AppCategory, AppTarget, AppType, FilesystemConfig, LauncherState, NetworkConfig,
         SandboxRuntimeConfig,
     };
+
+    #[test]
+    fn test_app_home_dir_candidate_matches_only_app_named_home_dirs() {
+        let home = Path::new("/home/u");
+        let names = vec!["pi-desktop".to_string()];
+        assert_eq!(
+            app_home_dir_candidate("/home/u/.pi-desktop", home, &names),
+            Some("~/.pi-desktop".to_string())
+        );
+        // Case-insensitive, and a dir that does not exist yet is still a candidate.
+        assert_eq!(
+            app_home_dir_candidate("/home/u/.Pi-Desktop", home, &names),
+            Some("~/.Pi-Desktop".to_string())
+        );
+        // Nested, sibling, unrelated, sensitive, traversal and glob forms are rejected.
+        for p in [
+            "/home/u/.config/pi-desktop",
+            "/home/u/other",
+            "/home/u/.ssh",
+            "/home/u/../etc",
+            "/home/u/.pi*",
+        ] {
+            assert_eq!(app_home_dir_candidate(p, home, &names), None, "{p}");
+        }
+    }
+
+    #[test]
+    fn test_regranting_the_same_own_dir_reports_no_change() {
+        let mut profile = dummy_profile(None);
+        assert!(apply_path_allow_rule(&mut profile, "~/.pi-desktop", PathGrant::Write));
+        assert!(
+            !apply_path_allow_rule(&mut profile, "~/.pi-desktop", PathGrant::Write),
+            "a repeated violation must not re-fire the notification"
+        );
+    }
 
     #[cfg(target_os = "linux")]
     #[test]

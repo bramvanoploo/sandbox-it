@@ -81,6 +81,8 @@
 
   let submitting = $state(false);
   let submitError = $state<string | null>(null);
+  // Set instead of closing when the backend added the app's own folders.
+  let createdProfile = $state<AppProfile | null>(null);
 
   const filteredApps = $derived.by(() => {
     const q = appSearch.trim().toLowerCase();
@@ -297,7 +299,11 @@
         useHostAppData: !isMacOS || appType !== 'gui' ? useHostAppData : false,
         inferenceServers: inferenceEntries.length ? inferenceEntries : undefined,
       });
-      onCreated(profile);
+      if ((profile.ownDataDirs ?? []).length > 0) {
+        createdProfile = profile;
+      } else {
+        onCreated(profile);
+      }
     } catch (err) {
       submitError = err instanceof Error ? err.message : String(err);
     } finally {
@@ -397,7 +403,28 @@
     {/each}
   </div>
 
-  {#if step === 1}
+  {#if createdProfile}
+    <Card class="p-4 space-y-4">
+      <div class="space-y-1">
+        <h3 class="text-sm font-semibold">Sandbox created for {createdProfile.name}</h3>
+        <p class="text-xs text-muted-foreground">
+          These folders belong to the app, so they are allowed to read and write. They stay allowed
+          when you switch presets.
+        </p>
+      </div>
+      <ul class="text-xs font-mono bg-muted/70 rounded px-2 py-1.5 space-y-0.5">
+        {#each createdProfile.ownDataDirs ?? [] as dir (dir)}
+          <li>{dir}</li>
+        {/each}
+      </ul>
+      <div class="flex justify-end">
+        <Button onclick={() => createdProfile && onCreated(createdProfile)}>
+          <Check class="size-3.5" />
+          Done
+        </Button>
+      </div>
+    </Card>
+  {:else if step === 1}
     <Card class="p-4 space-y-4">
       <div class="inline-flex rounded-md border border-border bg-muted/60 p-0.5">
         <button
