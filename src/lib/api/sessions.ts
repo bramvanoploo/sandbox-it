@@ -98,8 +98,8 @@ export const sessionsApi = {
     hostPort: string,
     permanent: boolean,
   ): Promise<void> => invoke('allow_blocked_domain', { profileId, hostPort, permanent }),
-  allowBlockedPath: (profileId: string, path: string): Promise<void> =>
-    invoke('allow_blocked_path', { profileId, path }),
+  allowBlockedPath: (profileId: string, path: string, read: boolean): Promise<void> =>
+    invoke('allow_blocked_path', { profileId, path, read }),
   denyBlockedDomain: (
     profileId: string,
     hostPort: string,

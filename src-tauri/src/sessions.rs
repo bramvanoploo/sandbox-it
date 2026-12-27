@@ -1308,6 +1308,7 @@ impl SessionManager {
         app: &AppHandle,
         profile_id: &str,
         path: &str,
+        read: bool,
     ) -> Result<(), String> {
         let trimmed = checked_allow_path(path)?;
         let seccomp = resolve_seccomp_path(app);
@@ -1339,7 +1340,7 @@ impl SessionManager {
                     entry
                 ));
             }
-            apply_path_allow_rule(profile, &trimmed);
+            apply_path_allow_rule(profile, &trimmed, read);
             profile.customized = true;
             Ok(())
         })?;
@@ -1451,11 +1452,23 @@ fn deny_covering(
     None
 }
 
-/// Record a user-approved blocked-write path: make it writable and remember it
-/// as the app's own data dir (protected, re-merged on preset switch). Paths
-/// containing glob metacharacters (`?`, `[`, `]`, `{`, `}`) are stored as
-/// literal entries so the runtime never expands them into wider grants.
-fn apply_path_allow_rule(profile: &mut AppProfile, path: &str) {
+/// Record a user-approved blocked path. `read` grants read access only; write
+/// grants also remember the path as the app's own data dir (protected, re-merged
+/// on preset switch). Paths containing glob metacharacters (`?`, `[`, `]`, `{`,
+/// `}`) are stored as literal entries so the runtime never expands them into
+/// wider grants.
+fn apply_path_allow_rule(profile: &mut AppProfile, path: &str, read: bool) {
+    if read {
+        let allow_read = profile
+            .sandbox
+            .filesystem
+            .allow_read
+            .get_or_insert_with(Vec::new);
+        if !allow_read.iter().any(|e| entry_path(e) == path) {
+            allow_read.push(literal_if_glob(path));
+        }
+        return;
+    }
     if !profile
         .sandbox
         .filesystem
@@ -1612,9 +1625,10 @@ pub async fn allow_blocked_path(
     app: AppHandle,
     profile_id: String,
     path: String,
+    read: bool,
 ) -> Result<(), String> {
     tauri::async_runtime::spawn_blocking(move || {
-        app.state::<SessionManager>().allow_blocked_path(&app, &profile_id, &path)
+        app.state::<SessionManager>().allow_blocked_path(&app, &profile_id, &path, read)
     })
     .await
     .map_err(|e| format!("allow_blocked_path worker panicked: {e}"))?
@@ -2206,10 +2220,42 @@ mod tests {
     }
 
     #[test]
+    fn test_read_blocked_grant_writes_allow_read() {
+        let mut profile = dummy_profile(None);
+        apply_path_allow_rule(&mut profile, "/home/u/Secret", true);
+        apply_path_allow_rule(&mut profile, "/home/u/Secret", true);
+
+        assert!(profile
+            .sandbox
+            .filesystem
+            .allow_read
+            .as_deref()
+            .is_some_and(|list| list.iter().any(|e| entry_path(e) == "/home/u/Secret")));
+        assert!(profile
+            .sandbox
+            .filesystem
+            .allow_write
+            .iter()
+            .all(|e| entry_path(e) != "/home/u/Secret"));
+        // ownDataDirs re-merge into allowWrite on every preset apply, so a read
+        // grant must never join them.
+        assert!(profile.own_data_dirs.is_empty());
+
+        let mut write_profile = dummy_profile(None);
+        apply_path_allow_rule(&mut write_profile, "/home/u/Secret", false);
+        assert!(write_profile
+            .sandbox
+            .filesystem
+            .allow_write
+            .iter()
+            .any(|e| entry_path(e) == "/home/u/Secret"));
+    }
+
+    #[test]
     fn test_apply_path_allow_rule_records_identity() {
         let mut profile = dummy_profile(None);
-        apply_path_allow_rule(&mut profile, "/home/u/.config/App");
-        apply_path_allow_rule(&mut profile, "/home/u/.config/App");
+        apply_path_allow_rule(&mut profile, "/home/u/.config/App", false);
+        apply_path_allow_rule(&mut profile, "/home/u/.config/App", false);
         assert!(profile
             .sandbox
             .filesystem
@@ -2282,7 +2328,7 @@ mod tests {
     #[test]
     fn test_apply_path_allow_rule_uses_literal_for_glob_metachars() {
         let mut profile = dummy_profile(None);
-        apply_path_allow_rule(&mut profile, "/tmp/dir[1]");
+        apply_path_allow_rule(&mut profile, "/tmp/dir[1]", false);
         assert!(matches!(
             profile.sandbox.filesystem.allow_write.last(),
             Some(FilesystemPathEntry::Literal { path, literal: true }) if path == "/tmp/dir[1]"
@@ -2417,7 +2463,7 @@ mod tests {
     #[test]
     fn test_apply_path_allow_rule_expands_tilde_in_resolved() {
         let mut profile = dummy_profile(None);
-        apply_path_allow_rule(&mut profile, "~/dotdir");
+        apply_path_allow_rule(&mut profile, "~/dotdir", false);
         let home = dirs::home_dir().expect("home dir");
         assert_eq!(profile.own_data_dirs, vec!["~/dotdir".to_string()]);
         assert_eq!(

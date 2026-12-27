@@ -75,7 +75,7 @@
     inFlightTarget = entry.target;
     actionMessage = null;
     try {
-      await sessionsApi.allowBlockedPath(profile.id, entry.target);
+      await sessionsApi.allowBlockedPath(profile.id, entry.target, entry.readBlocked === true);
       // Filesystem enforcement (bwrap binds / Seatbelt) is fixed at launch —
       // unlike network rules, this grant only takes effect on the next launch.
       actionMessage = `Allowed ${entry.target} in ${profile.name}'s rules — applies on next launch.`;
@@ -227,7 +227,7 @@
               </Button>
             {/if}
 
-            {#if entry.kind === 'files' && entry.outcome === 'blocked' && !entry.readBlocked}
+            {#if entry.kind === 'files' && entry.outcome === 'blocked'}
               <Button
                 variant="outline"
                 size="sm"
@@ -235,7 +235,7 @@
                 onclick={() => allowPath(entry)}
               >
                 <Check class="size-3" />
-                Allow
+                Allow {entry.readBlocked ? 'read' : 'write'}
               </Button>
             {/if}
           </div>
