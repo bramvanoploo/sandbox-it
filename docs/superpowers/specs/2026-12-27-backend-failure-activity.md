@@ -54,9 +54,12 @@ entry is informational, so the user just sees it and ignores it.
 entries cannot be re-reported) and, when the profile has backends, spawns a
 watch thread:
 
-- every 1 s, read the sentinel; each line → one `record_synthetic_activity`
-  entry: outcome `info`, kind `backend`, target = backend name, reason
-  pointing at the Launch tab's Backends card.
+- every 1 s, read the sentinel; each line whose name matches a **declared
+  backend** → one `record_synthetic_activity` entry: outcome `info`, kind
+  `backend`, target = backend name, reason pointing at the Launch tab's
+  Backends card. Lines with other names are dropped — the sentinel is
+  writable from inside the sandbox, so it is not a trusted source (truncation
+  of the sentinel by the sandbox remains an accepted best-effort limit).
 - the sentinel is truncated after each read (consume-once).
 - the thread exits when the profile leaves the sessions map (stop or exit).
 

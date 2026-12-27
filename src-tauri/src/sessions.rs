@@ -516,48 +516,6 @@ pub fn prepare_backend_wrapper(
     })
 }
 
-/// Push one synthetic (non-sidecar) activity entry: store, rotated JSONL log,
-/// and a batch emit to the frontend. Shared by record_synthetic_activity and
-/// the backend-failure watcher.
-fn record_synthetic(
-    app: &AppHandle,
-    activity: &Mutex<ActivityStore>,
-    writers: &Mutex<RotatedLogWriter>,
-    profile_id: &str,
-    outcome: ActivityOutcome,
-    kind: ActivityKind,
-    target: String,
-    reason: Option<String>,
-) {
-    let ts = now_iso_timestamp();
-    let entry = ActivityEntry {
-        id: 0,
-        profile_id: profile_id.to_string(),
-        timestamp: ts.clone(),
-        last_seen: ts,
-        count: 1,
-        outcome,
-        kind,
-        read_blocked: false,
-        target,
-        reason,
-        rule: None,
-        raw_line: String::new(),
-    };
-    let pushed = activity.lock().unwrap().push(entry);
-    if let Ok(logs_dir) = crate::paths::logs_dir() {
-        let mut w = writers.lock().unwrap();
-        let _ = w.append(
-            profile_id,
-            &logs_dir.join(format!("{profile_id}.jsonl")),
-            &pushed,
-            MAX_LOG_FILE_BYTES,
-        );
-        w.flush_all();
-    }
-    let _ = app.emit("sandbox-it://activity-batch", vec![pushed]);
-}
-
 /// The wrapper's failure sentinel lives in the runtime's host-visible sandbox
 /// TMPDIR (`/tmp/agents`); sandbox-it never sets CLAUDE_CODE_TMPDIR, so the
 /// default is what both sides agree on.
@@ -588,32 +546,27 @@ fn read_backend_failures(path: &Path) -> Vec<String> {
 }
 
 /// Polls the wrapper's failure sentinel while the session runs; each name
-/// becomes an informational `backend` activity entry. Exits when the profile
-/// leaves the sessions map (stop or crash).
-fn spawn_backend_failure_watch(
-    app: &AppHandle,
-    profile_id: &str,
-    sessions: &Arc<Mutex<HashMap<String, ActiveSession>>>,
-    activity: &Arc<Mutex<ActivityStore>>,
-    writers: &Arc<Mutex<RotatedLogWriter>>,
-) {
+/// matching a declared backend becomes an informational `backend` activity
+/// entry. Exits when the profile leaves the sessions map (stop or crash).
+fn spawn_backend_failure_watch(app: &AppHandle, profile_id: &str, backend_names: Vec<String>) {
     let app_c = app.clone();
     let pid = profile_id.to_string();
-    let sessions = Arc::clone(sessions);
-    let activity = Arc::clone(activity);
-    let writers = Arc::clone(writers);
     std::thread::spawn(move || {
+        let manager = app_c.state::<SessionManager>();
         let failfile = backend_failfile_path(&pid);
         loop {
             std::thread::sleep(Duration::from_secs(1));
-            if !sessions.lock().unwrap().contains_key(&pid) {
+            if !manager.sessions.lock().unwrap().contains_key(&pid) {
                 return; // stopped or exited
             }
             for name in read_backend_failures(&failfile) {
-                record_synthetic(
+                // The sentinel is writable from inside the sandbox, so only
+                // declared backend names count.
+                if !backend_names.contains(&name) {
+                    continue;
+                }
+                manager.record_synthetic_activity(
                     &app_c,
-                    &activity,
-                    &writers,
                     &pid,
                     ActivityOutcome::Info,
                     ActivityKind::Backend,
@@ -758,7 +711,33 @@ impl SessionManager {
         target: String,
         reason: Option<String>,
     ) {
-        record_synthetic(app, &self.activity, &self.log_writers, profile_id, outcome, kind, target, reason);
+        let ts = now_iso_timestamp();
+        let entry = ActivityEntry {
+            id: 0,
+            profile_id: profile_id.to_string(),
+            timestamp: ts.clone(),
+            last_seen: ts,
+            count: 1,
+            outcome,
+            kind,
+            read_blocked: false,
+            target,
+            reason,
+            rule: None,
+            raw_line: String::new(),
+        };
+        let pushed = self.activity.lock().unwrap().push(entry);
+        if let Ok(logs_dir) = crate::paths::logs_dir() {
+            let mut writers = self.log_writers.lock().unwrap();
+            let _ = writers.append(
+                profile_id,
+                &logs_dir.join(format!("{profile_id}.jsonl")),
+                &pushed,
+                MAX_LOG_FILE_BYTES,
+            );
+            writers.flush_all();
+        }
+        let _ = app.emit("sandbox-it://activity-batch", vec![pushed]);
     }
 
     pub fn handle_sidecar_line(&self, app: &AppHandle, profile_id: &str, line: &str) {
@@ -878,7 +857,11 @@ impl SessionManager {
             wrapper.runtime_profile,
             Some((wrapper.script_path.display().to_string(), Vec::new())),
         )?;
-        spawn_backend_failure_watch(app, &profile.id, &self.sessions, &self.activity, &self.log_writers);
+        spawn_backend_failure_watch(
+            app,
+            &profile.id,
+            profile.backends.iter().map(|b| b.name.clone()).collect(),
+        );
         Ok(summary)
     }
 
