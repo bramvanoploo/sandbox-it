@@ -1625,16 +1625,18 @@ mod tests {
         fs::create_dir_all(root.join("Library/Application Support/com.example.App")).unwrap();
 
         let derived = derive_own_data_dirs("TestApp", "/usr/bin/testapp", Some("com.example.App"), &root);
-        assert_eq!(
-            derived,
-            vec![
-                "~/.config/TestApp",
-                "~/.var/app/com.example.App",
-                "~/Library/Application Support/TestApp",
-                "~/Library/Caches/TestApp",
-                "~/Library/Application Support/com.example.App",
-            ]
-        );
+        let mut expected = vec![
+            "~/.config/TestApp",
+            "~/.var/app/com.example.App",
+            "~/Library/Application Support/TestApp",
+            "~/Library/Caches/TestApp",
+            "~/Library/Application Support/com.example.App",
+        ];
+        // Case-insensitive filesystems resolve the lowercased identity too; check the fs, not the OS.
+        if root.join(".config/testapp").is_dir() {
+            expected.insert(1, "~/.config/testapp");
+        }
+        assert_eq!(derived, expected);
 
         // Names with no existing dirs derive nothing — never a blind grant.
         assert!(derive_own_data_dirs("ZzNoSuchApp", "/usr/bin/zznoexist", None, &root).is_empty());
