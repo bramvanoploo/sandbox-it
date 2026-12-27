@@ -30,6 +30,10 @@ enum BridgeClientMsg {
         profile_id: String,
         pid: u32,
         token: String,
+        // Resolved by the --run CLI process (the same one that renders the
+        // wrapper), so daemon and wrapper agree on the sentinel location even
+        // when the two shells export different CLAUDE_CODE_TMPDIR/CLAUDE_TMPDIR.
+        failfile: String,
     },
     SidecarEvent {
         line: String,
@@ -179,6 +183,7 @@ fn handle_bridge_client(app: AppHandle, stream: UnixStream) {
         profile_id,
         pid,
         token,
+        failfile,
     }) = serde_json::from_str(&first_line)
     else {
         return;
@@ -194,7 +199,13 @@ fn handle_bridge_client(app: AppHandle, stream: UnixStream) {
     let (cmd_tx, cmd_rx) = mpsc::channel::<BridgeCommand>();
 
     let manager = app.state::<SessionManager>();
-    let session_id = manager.register_bridge_session(&app, profile, pid, cmd_tx);
+    let session_id = manager.register_bridge_session(
+        &app,
+        profile,
+        pid,
+        cmd_tx,
+        std::path::PathBuf::from(failfile),
+    );
 
     // Writer thread pushing ControlLine / Stop messages back to `--run` client
     std::thread::spawn(move || {
@@ -424,6 +435,13 @@ fn run_with_tray_bridge(
         return 1;
     };
 
+    // Resolve the sentinel path once, in this process — the same resolution the
+    // wrapper script embeds — and drop any stale file before the sidecar starts.
+    // The daemon learns the path via Hello, so both sides agree even when the
+    // shells that launched GUI and CLI export different tmpdir vars.
+    let failfile = crate::sessions::backend_failfile_path(&profile.id);
+    let _ = std::fs::remove_file(&failfile);
+
     let args = build_sidecar_args(runtime_path, profile, Some(3), Some(4));
     let mut cmd = Command::new(sidecar_path);
     cmd.args(&args);
@@ -463,6 +481,7 @@ fn run_with_tray_bridge(
         profile_id: profile.id.clone(),
         pid,
         token,
+        failfile: failfile.display().to_string(),
     }) {
         let _ = writeln!(stream, "{hello}");
         let _ = stream.flush();
@@ -530,11 +549,12 @@ mod tests {
             profile_id: "opencode".to_string(),
             pid: 4242,
             token: "tok".to_string(),
+            failfile: "/tmp/agents/sandbox-it-opencode.backend.log.fails".to_string(),
         })
         .unwrap();
         assert_eq!(
             hello,
-            r#"{"type":"hello","profileId":"opencode","pid":4242,"token":"tok"}"#
+            r#"{"type":"hello","profileId":"opencode","pid":4242,"token":"tok","failfile":"/tmp/agents/sandbox-it-opencode.backend.log.fails"}"#
         );
         assert!(matches!(
             serde_json::from_str::<BridgeClientMsg>(&hello).unwrap(),

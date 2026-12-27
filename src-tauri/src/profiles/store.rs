@@ -583,11 +583,12 @@ impl ProfileStore {
         }
         for backend in &profile.backends {
             if backend.name.trim().is_empty()
+                || backend.name.chars().any(|c| c.is_control())
                 || backend.command.is_empty()
                 || backend.command.iter().any(|arg| arg.trim().is_empty())
             {
                 return Err(
-                    "Backends need a name and a command with no empty arguments".to_string()
+                    "Backends need a printable name and a command with no empty arguments".to_string()
                 );
             }
         }

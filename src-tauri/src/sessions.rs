@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::fs::File;
-use std::io::{BufRead, BufReader, Write};
+use std::io::{BufRead, BufReader, Read, Write};
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 use std::sync::mpsc::{self, Sender};
@@ -421,13 +421,20 @@ pub fn render_contain_script(profile: &AppProfile) -> String {
         profile.id
     );
     let failfile = format!("{log}.fails");
+    // Paths come from env vars: quote them so a quote/$/backtick in the path
+    // cannot break the script or inject shell into the wrapper.
     script.push_str(&format!(
-        "log=\"{log}\"\n: >\"$log\" 2>/dev/null || log=/dev/null\nfailfile=\"{failfile}\"\n: >\"$failfile\" 2>/dev/null || true\nbackend_failcheck() {{\n  sleep 1\n  kill -0 \"$1\" 2>/dev/null || printf '%s\\n' \"$2\" >>\"$failfile\" 2>/dev/null || true\n}}\npids=()\ncleanup() {{\n  [ \"${{#pids[@]}}\" -gt 0 ] || return 0\n  for p in \"${{pids[@]}}\"; do kill -TERM -- \"-$p\" 2>/dev/null; done\n  sleep 0.5\n  for p in \"${{pids[@]}}\"; do kill -KILL -- \"-$p\" 2>/dev/null; done\n  pids=()\n}}\ntrap cleanup EXIT TERM INT\n"
+        "log={}\n: >\"$log\" 2>/dev/null || log=/dev/null\nfailfile={}\n: >\"$failfile\" 2>/dev/null || true\nbackend_failcheck() {{\n  sleep 1\n  kill -0 \"$1\" 2>/dev/null || printf '%s\\n' \"$2\" >>\"$failfile\" 2>/dev/null || true\n}}\npids=()\nfailpids=()\ncleanup() {{\n  [ \"${{#pids[@]}}\" -gt 0 ] || [ \"${{#failpids[@]}}\" -gt 0 ] || return 0\n  for p in \"${{pids[@]}}\" \"${{failpids[@]}}\"; do kill -TERM -- \"-$p\" 2>/dev/null; done\n  sleep 0.5\n  for p in \"${{pids[@]}}\" \"${{failpids[@]}}\"; do kill -KILL -- \"-$p\" 2>/dev/null; done\n  pids=()\n  failpids=()\n}}\ntrap cleanup EXIT TERM INT\n",
+        shell_quote(&log),
+        shell_quote(&failfile)
     ));
     for backend in &profile.backends {
         let quoted: Vec<String> = backend.command.iter().map(|a| shell_quote(a)).collect();
+        // The failcheck's own PID is tracked too: cleanup must kill it, or a
+        // failcheck that wakes after the wrapper exited writes the dead backend's
+        // name into the *next* session's sentinel — a false report.
         script.push_str(&format!(
-            "{} >>\"$log\" 2>&1 &\npids+=($!)\nbackend_failcheck \"$!\" {} &\n",
+            "{} >>\"$log\" 2>&1 &\npids+=($!)\nbackend_failcheck \"$!\" {} &\nfailpids+=($!)\n",
             quoted.join(" "),
             shell_quote(&backend.name)
         ));
@@ -534,7 +541,7 @@ fn backend_tmpdir() -> PathBuf {
         .unwrap_or_else(|| PathBuf::from("/tmp/agents"))
 }
 
-fn backend_failfile_path(profile_id: &str) -> PathBuf {
+pub(crate) fn backend_failfile_path(profile_id: &str) -> PathBuf {
     backend_tmpdir().join(format!("sandbox-it-{profile_id}.backend.log.fails"))
 }
 
@@ -550,20 +557,47 @@ fn sanitize_backend_name(name: &str) -> String {
         .to_string()
 }
 
-/// Reads pending backend-failure names and consumes the sentinel. The read is
-/// byte-bounded (the file is writable from inside the sandbox) and lossy, so
-/// invalid UTF-8 is consumed instead of retried every poll.
+/// Reads pending backend-failure names and consumes the sentinel. The file is
+/// sandbox-writable, so treat it as hostile: open O_NOFOLLOW (a sandboxed
+/// symlink must not redirect host writes), require a regular file (a FIFO
+/// would block the watcher), and read bounded to 4 KiB. Consumption unlinks
+/// the name — never truncate through a possibly-swapped path, and unlink does
+/// not follow symlinks; the wrapper recreates the file on its next append.
+/// Lossy UTF-8 means invalid bytes are consumed instead of retried every poll.
+#[cfg(unix)]
 fn read_backend_failures(path: &Path) -> Vec<String> {
-    let Ok(bytes) = std::fs::read(path) else {
+    use std::os::unix::ffi::OsStrExt;
+    let Ok(cpath) = std::ffi::CString::new(path.as_os_str().as_bytes()) else {
         return Vec::new();
     };
-    let _ = std::fs::write(path, "");
-    let capped: Vec<u8> = bytes.into_iter().take(4096).collect();
-    String::from_utf8_lossy(&capped)
+    let fd = unsafe {
+        libc::open(
+            cpath.as_ptr(),
+            libc::O_RDONLY | libc::O_NOFOLLOW | libc::O_NONBLOCK | libc::O_CLOEXEC,
+        )
+    };
+    if fd < 0 {
+        return Vec::new();
+    }
+    let mut file = unsafe { File::from_raw_fd(fd) };
+    if !file.metadata().is_ok_and(|m| m.is_file()) {
+        return Vec::new();
+    }
+    let mut buf = Vec::new();
+    let _ = (&mut file).take(4096).read_to_end(&mut buf);
+    if !buf.is_empty() {
+        let _ = std::fs::remove_file(path);
+    }
+    String::from_utf8_lossy(&buf)
         .lines()
         .map(sanitize_backend_name)
         .filter(|name| !name.is_empty())
         .collect()
+}
+
+#[cfg(not(unix))]
+fn read_backend_failures(_path: &Path) -> Vec<String> {
+    Vec::new()
 }
 
 /// Polls the wrapper's failure sentinel while this exact session runs; each
@@ -575,6 +609,7 @@ fn spawn_backend_failure_watch(
     profile_id: &str,
     session_id: u64,
     backend_names: Vec<String>,
+    failfile: PathBuf,
 ) {
     let app_c = app.clone();
     let pid = profile_id.to_string();
@@ -585,7 +620,6 @@ fn spawn_backend_failure_watch(
         .collect();
     std::thread::spawn(move || {
         let manager = app_c.state::<SessionManager>();
-        let failfile = backend_failfile_path(&pid);
         loop {
             std::thread::sleep(Duration::from_secs(1));
             let current = manager
@@ -854,6 +888,7 @@ impl SessionManager {
         profile: AppProfile,
         pid: u32,
         cmd_tx: Sender<BridgeCommand>,
+        failfile: PathBuf,
     ) -> u64 {
         let session_id = self.allocate_session_id();
         let summary = session_summary(&profile, pid);
@@ -870,14 +905,17 @@ impl SessionManager {
         );
         // Headless `--run` bridges here instead of going through
         // launch_sandboxed, so the backend-failure watch is wired separately
-        // (spec 2026-12-27-backend-failure-activity).
+        // (spec 2026-12-27-backend-failure-activity). The `--run` CLI resolved
+        // the sentinel path (its env may differ from the daemon's) and removed
+        // any stale file before spawning the sidecar, so the watch uses that
+        // exact path.
         if !profile.backends.is_empty() {
-            let _ = std::fs::remove_file(backend_failfile_path(&profile.id));
             spawn_backend_failure_watch(
                 app,
                 &profile.id,
                 session_id,
                 profile.backends.iter().map(|b| b.name.clone()).collect(),
+                failfile,
             );
         }
         self.emit_sessions_and_refresh_trays(app, false);
@@ -901,7 +939,8 @@ impl SessionManager {
         let runtime_dir = crate::paths::runtime_configs_dir()?;
         let wrapper = prepare_backend_wrapper(&profile, &runtime_dir)?;
         // Drop a previous run's sentinel so the watcher only reports this run.
-        let _ = std::fs::remove_file(backend_failfile_path(&profile.id));
+        let failfile = backend_failfile_path(&profile.id);
+        let _ = std::fs::remove_file(&failfile);
         let summary = self.launch_sandboxed_with_target(
             app,
             wrapper.runtime_profile,
@@ -921,6 +960,7 @@ impl SessionManager {
             &profile.id,
             session_id,
             profile.backends.iter().map(|b| b.name.clone()).collect(),
+            failfile,
         );
         Ok(summary)
     }
@@ -2330,8 +2370,16 @@ mod tests {
         assert!(script.contains("wait \"$fg\""), "{script}");
         // Startup-failure sentinel: checked ~1 s after launch, name reported.
         assert!(script.contains("backend_failcheck \"$!\" 'relay' &"), "{script}");
+        // The failcheck's group is tracked so cleanup kills it: an untracked
+        // failcheck that wakes after the wrapper exits would write into the
+        // next session's sentinel (false report).
+        assert!(script.contains("failpids+=($!)"), "{script}");
         assert!(script.contains("kill -0 \"$1\""), "{script}");
         assert!(script.contains("sandbox-it-opencode.backend.log.fails"), "{script}");
+        // Log/sentinel paths are single-quoted: they come from env vars and
+        // must not break the script or inject shell.
+        assert!(script.contains("log='"), "{script}");
+        assert!(script.contains("failfile='"), "{script}");
         // The runtime profile keeps the original command: app-data allowWrite is
         // derived from it, never from the wrapper path.
         assert_eq!(wrapper.runtime_profile.target.command, profile.target.command);
@@ -2367,18 +2415,58 @@ mod tests {
         let script = render_contain_script(&profile);
         let script_path = dir.join("contain.sh");
         write_wrapper_script(&script_path, &script).unwrap();
-        std::process::Command::new("bash")
+        let mut child = std::process::Command::new("bash")
             .arg(&script_path)
             .stdout(std::process::Stdio::null())
             .stderr(std::process::Stdio::null())
             .spawn()
             .unwrap();
+        // Resolve the sentinel path while the env var is still set (the script
+        // embeds absolute paths, so the child does not need the env anymore).
+        let sentinel = backend_failfile_path("opencode");
+        std::env::remove_var("CLAUDE_CODE_TMPDIR");
         // The failcheck fires ~1 s in; give it margin, then read the sentinel.
         std::thread::sleep(Duration::from_millis(2000));
-        let sentinel = backend_failfile_path("opencode");
         let content = std::fs::read_to_string(&sentinel).unwrap_or_default();
-        std::env::remove_var("CLAUDE_CODE_TMPDIR");
         assert!(content.contains("relay"), "{content}");
+        let _ = child.kill();
+        let _ = child.wait();
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    #[cfg(unix)]
+    fn sentinel_symlink_is_refused_and_target_untouched() {
+        // The sentinel is sandbox-writable: a symlink there must not redirect
+        // the host watcher's read/truncate at an arbitrary host file.
+        let dir = std::env::temp_dir().join("backend-fails-symlink-test");
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let target = dir.join("victim");
+        std::fs::write(&target, b"keep me\n").unwrap();
+        let sentinel = dir.join("sentinel.fails");
+        std::os::unix::fs::symlink(&target, &sentinel).unwrap();
+        assert!(read_backend_failures(&sentinel).is_empty());
+        assert_eq!(std::fs::read(&target).unwrap(), b"keep me\n");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    #[cfg(unix)]
+    fn sentinel_read_is_bounded_and_consumed() {
+        let dir = std::env::temp_dir().join("backend-fails-bound-test");
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("fails");
+        // One huge unterminated line after a real name: only the first 4096
+        // bytes are read, and the name is consumed (unlinked) even on a
+        // partial read.
+        let mut big = String::from("relay\n");
+        big.push_str(&"x".repeat(100_000));
+        std::fs::write(&path, big.as_bytes()).unwrap();
+        let names = read_backend_failures(&path);
+        assert!(names.len() <= 2, "{names:?}");
+        assert!(!path.exists());
         let _ = std::fs::remove_dir_all(&dir);
     }
 
