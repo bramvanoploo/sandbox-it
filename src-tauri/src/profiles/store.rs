@@ -141,7 +141,7 @@ fn valid_inference_host(host: &str) -> bool {
 /// Identity token of a command: the Flatpak app id for `flatpak run <id>`,
 /// else the lowercased basename of the executable (preserving spaces inside
 /// macOS `.app` bundle paths and stripping trailing CLI flags).
-fn command_identity(cmd: &str) -> String {
+pub(crate) fn command_identity(cmd: &str) -> String {
     let trimmed = cmd.trim();
     if trimmed.is_empty() {
         return String::new();
