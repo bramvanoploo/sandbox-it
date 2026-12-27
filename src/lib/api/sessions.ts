@@ -50,6 +50,46 @@ export function filterAndSortActivity(
   return filtered;
 }
 
+export interface ActivityGroup {
+  key: string;
+  entries: ActivityEntry[];
+  count: number;
+  lastSeen: string;
+  representative: ActivityEntry;
+}
+
+export function groupActivity(entries: ActivityEntry[], newestFirst: boolean): ActivityGroup[] {
+  const groups = new Map<string, ActivityGroup>();
+  for (const entry of entries) {
+    const key = `${entry.outcome}|${entry.kind}|${entry.target}|${entry.reason ?? ''}|${entry.readBlocked === true}`;
+    const group = groups.get(key);
+    if (group) {
+      group.entries.push(entry);
+      group.count += entry.count;
+      if (entry.lastSeen.localeCompare(group.lastSeen) > 0) {
+        group.lastSeen = entry.lastSeen;
+        group.representative = entry;
+      }
+    } else {
+      groups.set(key, {
+        key,
+        entries: [entry],
+        count: entry.count,
+        lastSeen: entry.lastSeen,
+        representative: entry,
+      });
+    }
+  }
+
+  const result = [...groups.values()];
+  result.sort((a, b) =>
+    newestFirst
+      ? b.lastSeen.localeCompare(a.lastSeen)
+      : a.lastSeen.localeCompare(b.lastSeen),
+  );
+  return result;
+}
+
 export function mergeActivityBatch(
   existing: ActivityEntry[],
   batch: ActivityEntry[],
