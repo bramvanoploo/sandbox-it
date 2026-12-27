@@ -208,6 +208,7 @@ pub fn run() {
             sessions::list_pending_asks,
             sessions::respond_to_ask,
             sessions::allow_blocked_domain,
+            sessions::allow_blocked_path,
             sessions::deny_blocked_domain,
             sessions::check_launch_conflicts,
             sessions::stop_launch_conflicts,

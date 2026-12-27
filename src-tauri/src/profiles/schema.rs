@@ -259,6 +259,10 @@ pub struct AppProfile {
     /// Backends launched inside this app's sandbox at launch time.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub backends: Vec<BackendDecl>,
+    /// Keep the app's real XDG dirs instead of the per-profile app-data redirect:
+    /// for apps that must share state with their unsandboxed install. Default false.
+    #[serde(default)]
+    pub use_host_app_data: bool,
     /// App's own data/config directories (identity): seeded into allowWrite at creation
     /// and used by the UI to protect them from deny rules.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -379,6 +383,7 @@ mod tests {
             backends: vec![],
             own_data_dirs: vec![],
             own_data_dirs_resolved: vec![],
+            use_host_app_data: false,
             icon: None,
             app_id: None,
             target: AppTarget {

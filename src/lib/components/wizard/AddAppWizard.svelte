@@ -16,6 +16,7 @@
   import Button from '$lib/components/ui/button/Button.svelte';
   import Card from '$lib/components/ui/card/Card.svelte';
   import Input from '$lib/components/ui/input/Input.svelte';
+  import Switch from '$lib/components/ui/switch/Switch.svelte';
   import CommandAutocompleteInput from '$lib/components/CommandAutocompleteInput.svelte';
   import ParametersEditor from '$lib/components/ParametersEditor.svelte';
   import AppIcon from '$lib/components/AppIcon.svelte';
@@ -63,6 +64,7 @@
   let icon = $state<string | null>(null);
   let parameters = $state<CommandParameter[]>([]);
   let workingDir = $state('');
+  let useHostAppData = $state(false);
   let showLaunchExtras = $state(false);
 
   let selectedCategory = $state<AppCategory | null>(null);
@@ -291,6 +293,7 @@
         extraAllowedDomains: catalogHit?.defaults.extraAllowedDomains,
         extraCapabilities: catalogHit?.defaults.extraCapabilities ?? undefined,
         ownDataDirs: catalogHit?.defaults.ownDataDirs,
+        useHostAppData,
         inferenceServers: inferenceEntries.length ? inferenceEntries : undefined,
       });
       onCreated(profile);
@@ -620,6 +623,19 @@
                   Browse…
                 </Button>
               </div>
+            </div>
+            <div class="flex items-center justify-between gap-4 rounded-md border border-border bg-muted/60 px-3 py-2.5">
+              <div class="min-w-0">
+                <p class="text-xs font-medium">Use the app's host data folders</p>
+                <p class="text-[11px] text-muted-foreground">
+                  Skip the sandboxed config redirect so the app keeps using its real host data folders.
+                </p>
+              </div>
+              <Switch
+                aria-label="Use host app data"
+                checked={useHostAppData}
+                onchange={(next) => (useHostAppData = next)}
+              />
             </div>
           </div>
         {/if}

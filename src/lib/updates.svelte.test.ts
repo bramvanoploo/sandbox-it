@@ -53,6 +53,10 @@ describe('bannerVisible', () => {
   it('hides the banner when update checks are disabled', () => {
     expect(bannerVisible(false, { ...IDLE, status: 'available' })).toBe(false);
   });
+
+  it('hides the banner when state failed to load (null)', () => {
+    expect(bannerVisible(true, null)).toBe(false);
+  });
 });
 
 describe('updatesStore', () => {

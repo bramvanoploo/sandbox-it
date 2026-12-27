@@ -105,7 +105,8 @@ export type ChangeArea = 'files' | 'network' | 'hardware' | 'credentials';
 export interface ChangeDescription {
   area: ChangeArea;
   label: string;
-  detail: string;
+  /** One entry per line: list deltas (+/− path) or the single on→off flag line. */
+  detail: string[];
 }
 
 type FieldMeta = {
@@ -470,14 +471,14 @@ function truncate(value: string): string {
   return value.length > MAX_VALUE_LENGTH ? `${value.slice(0, MAX_VALUE_LENGTH - 1)}…` : value;
 }
 
-function listDetail(before: string[], after: string[]): string {
+function listDetail(before: string[], after: string[]): string[] {
   const parts = [
     ...after.filter((v) => !before.includes(v)).map((v) => `+ ${truncate(v)}`),
     ...before.filter((v) => !after.includes(v)).map((v) => `− ${truncate(v)}`),
   ];
   const shown = parts.slice(0, MAX_DETAIL_ENTRIES);
   if (parts.length > shown.length) shown.push(`+${parts.length - shown.length} more`);
-  return shown.join(', ');
+  return shown;
 }
 
 /** Human-readable description of every field that differs, grouped by area. */
@@ -490,7 +491,7 @@ export function describeChanges(ctx: SandboxCompare): ChangeDescription[] {
     const after = meta.read(ctx.sandbox, ctx.inference);
     const detail = Array.isArray(before)
       ? listDetail(before, after as string[])
-      : `${before ? 'on' : 'off'} → ${after ? 'on' : 'off'}`;
+      : [`${before ? 'on' : 'off'} → ${after ? 'on' : 'off'}`];
     out.push({ area: meta.area, label: meta.label, detail });
   }
   return out;

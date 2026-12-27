@@ -295,12 +295,26 @@
     saving = true;
     saveError = null;
     try {
+      // Identity dirs (ownDataDirs) belong to this profile, not the shared
+      // preset: strip them from allowWrite before saving.
+      const own = new Set([
+        ...(profile.ownDataDirs ?? []),
+        ...(profile.ownDataDirsResolved ?? []),
+      ]);
       const input: SaveCustomPresetInput = {
         id: basedOn?.id ?? null,
         name,
         scope: saveScope,
         categoryId: saveScope === 'category' ? profile.category : null,
-        config: profile.sandbox,
+        config: {
+          ...profile.sandbox,
+          filesystem: {
+            ...profile.sandbox.filesystem,
+            allowWrite: profile.sandbox.filesystem.allowWrite.filter((e) =>
+              !own.has(typeof e === 'string' ? e : e.path),
+            ),
+          },
+        },
       };
       await customPresetsApi.save(input);
       onCustomPresetsChanged();
@@ -605,12 +619,19 @@
               </p>
               <div class="divide-y divide-border rounded-md border border-border bg-muted/60">
                 {#each rows as row (row.label)}
-                  <div class="flex items-center justify-between gap-4 px-3 py-2">
-                    <p class="text-xs font-medium">{row.label}</p>
-                    <span class="text-right font-mono text-[11px] text-muted-foreground truncate">
-                      {row.detail}
-                    </span>
-                  </div>
+                  {#if row.detail.length > 1 || row.detail[0]?.startsWith('+') || row.detail[0]?.startsWith('−')}
+                    <p class="px-3 py-1.5 text-xs font-medium">{row.label}</p>
+                    {#each row.detail as line, i (i)}
+                      <div class="px-3 py-2 text-xs font-mono truncate" title={line}>{line}</div>
+                    {/each}
+                  {:else}
+                    <div class="flex items-center justify-between gap-2 px-3 py-2">
+                      <span class="text-xs font-medium">{row.label}</span>
+                      <span class="font-mono text-[11px] text-muted-foreground">
+                        {row.detail[0]}
+                      </span>
+                    </div>
+                  {/if}
                 {/each}
               </div>
             </div>

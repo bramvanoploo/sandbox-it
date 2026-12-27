@@ -294,6 +294,7 @@ mod tests {
                     extra_allowed_domains: vec![],
                     extra_capabilities: None,
                     own_data_dirs: vec![],
+                    use_host_app_data: false,
                     inference_servers: None,
                     custom_preset_id: None,
                 },

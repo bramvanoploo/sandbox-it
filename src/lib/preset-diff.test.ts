@@ -187,12 +187,12 @@ describe('describeChanges', () => {
     expect(changes).toContainEqual({
       area: 'hardware',
       label: 'GPU Acceleration',
-      detail: 'off → on',
+      detail: ['off → on'],
     });
     expect(changes).toContainEqual({
       area: 'network',
       label: 'Allowed websites',
-      detail: '+ other.com:443',
+      detail: ['+ other.com:443'],
     });
   });
 
@@ -221,7 +221,7 @@ describe('describeChanges', () => {
     const [only] = describeChanges({ sandbox: current, baseline }).filter(
       (c) => c.label === 'Allowed websites',
     );
-    expect(only.detail).toBe('+ a.com:443, + b.com:443, + c.com:443, +2 more');
+    expect(only.detail).toEqual(['+ a.com:443', '+ b.com:443', '+ c.com:443', '+2 more']);
   });
 
   it('describes credential entries as path/name: mode', () => {
@@ -232,7 +232,7 @@ describe('describeChanges', () => {
     const [only] = describeChanges({ sandbox: current, baseline }).filter(
       (c) => c.label === 'Credential files',
     );
-    expect(only.detail).toBe('+ ~/.aws/credentials: mask');
+    expect(only.detail).toEqual(['+ ~/.aws/credentials: mask']);
   });
 });
 
@@ -305,12 +305,12 @@ describe('describeChanges details', () => {
     current.network.allowedDomains = [`${'a'.repeat(45)}.com:443`];
     const descriptions = describeChanges({ sandbox: current, baseline: baseSandbox() });
 
-    expect(descriptions.find((d) => d.label === 'Open internet')?.detail).toBe('off → on');
+    expect(descriptions.find((d) => d.label === 'Open internet')?.detail).toEqual(['off → on']);
     // fs.disabled is inverted: protection on (baseline) → off (current).
-    expect(descriptions.find((d) => d.label === 'Filesystem protection')?.detail).toBe('on → off');
-    const allowed = descriptions.find((d) => d.label === 'Allowed websites')?.detail ?? '';
-    expect(allowed).toContain('+');
+    expect(descriptions.find((d) => d.label === 'Filesystem protection')?.detail).toEqual(['on → off']);
+    const allowed = descriptions.find((d) => d.label === 'Allowed websites')?.detail ?? [];
+    expect(allowed.some((d) => d.startsWith('+'))).toBe(true);
     expect(allowed).toContain('− example.com:443');
-    expect(allowed).toContain('…');
+    expect(allowed.some((d) => d.endsWith('…'))).toBe(true);
   });
 });

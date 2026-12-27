@@ -19,7 +19,7 @@ use crate::activity::{
     ActivityStore, ParsedSidecarEvent, PendingAsk, RotatedLogWriter,
 };
 use crate::profiles::custom_presets::CustomPresetStore;
-use crate::profiles::schema::{AppCategory, AppProfile, NetworkConfig};
+use crate::profiles::schema::{entry_path, AppCategory, AppProfile, FilesystemPathEntry, NetworkConfig};
 use crate::profiles::store::ProfileStore;
 use crate::sidecar::{resolve_seccomp_path, resolve_sidecar_path};
 
@@ -224,9 +224,10 @@ pub fn expand_tilde_working_dir(raw: Option<&str>, home_dir: Option<&Path>) -> O
 pub fn prepare_app_data_env(
     profile_id: &str,
     app_type: crate::profiles::schema::AppType,
+    use_host_app_data: bool,
     cmd: &mut Command,
 ) {
-    if !crate::paths::uses_xdg_app_data(app_type) {
+    if !crate::paths::uses_xdg_app_data(app_type) || use_host_app_data {
         return;
     }
     if let Ok(base) = crate::paths::app_data_dir(profile_id) {
@@ -694,6 +695,7 @@ impl SessionManager {
             count: 1,
             outcome,
             kind,
+            read_blocked: false,
             target,
             reason,
             rule: None,
@@ -966,7 +968,7 @@ impl SessionManager {
                 .stdin(Stdio::null())
                 .stdout(Stdio::null())
                 .stderr(Stdio::piped());
-            prepare_app_data_env(&profile.id, profile.app_type, &mut cmd);
+            prepare_app_data_env(&profile.id, profile.app_type, profile.use_host_app_data, &mut cmd);
             crate::paths::apply_effective_path_env(&mut cmd);
 
             if let Some(dir) = expand_tilde_working_dir(
@@ -1446,6 +1448,50 @@ impl SessionManager {
         }
         self.set_domain_rule(app, profile_id, &target, false, permanent)
     }
+
+    pub fn allow_blocked_path(
+        &self,
+        app: &AppHandle,
+        profile_id: &str,
+        path: &str,
+    ) -> Result<(), String> {
+        let trimmed = checked_allow_path(path)?;
+        let seccomp = resolve_seccomp_path(app);
+        let store = ProfileStore::from_default_paths()?;
+        let mut profile = store.get(profile_id)?;
+        // A deny rule beats an allow at launch, so a grant under a covered deny
+        // entry would silently do nothing: refuse and point at the Files tab.
+        let working_dir = expand_tilde_working_dir(
+            profile.target.working_dir.as_deref(),
+            dirs::home_dir().as_deref(),
+        );
+        if let Some(entry) =
+            deny_covering(&profile.sandbox.filesystem.deny_write, &trimmed, working_dir.as_deref())
+        {
+            return Err(format!(
+                "Path is covered by a deny-write rule (\"{}\"); remove it in the Files & folders tab first.",
+                entry
+            ));
+        }
+        if let Some(entry) =
+            deny_covering(&profile.sandbox.filesystem.deny_read, &trimmed, working_dir.as_deref())
+        {
+            return Err(format!(
+                "Path is covered by a deny-read rule (\"{}\"); remove it in the Files & folders tab first.",
+                entry
+            ));
+        }
+        apply_path_allow_rule(&mut profile, &trimmed);
+        profile.customized = true;
+        let saved = store.save(&mut profile, seccomp.as_deref())?;
+        if let Some(s) = self.sessions.lock().unwrap().get_mut(profile_id) {
+            s.runtime_profile = saved.clone();
+        }
+        // Filesystem enforcement is fixed at launch on both platforms, so no
+        // live control swap: the persisted rule applies on next launch.
+        let _ = app.emit("sandbox-it://profile-updated", &saved);
+        Ok(())
+    }
 }
 
 /// Add `target` to one domain list and remove it from the other, so the
@@ -1460,6 +1506,74 @@ fn apply_domain_rule(network: &mut NetworkConfig, target: &str, allow: bool) {
         into.push(target.to_string());
     }
     out_of.retain(|d| d != target);
+}
+
+/// Validate an Allow target from telemetry: absolute (or ~/), wildcard-free,
+/// no NUL. Trailing slashes are trimmed (the runtime strips them too).
+fn checked_allow_path(path: &str) -> Result<String, String> {
+    let trimmed = path.trim().trim_end_matches('/');
+    if trimmed.is_empty() || trimmed.contains('*') {
+        return Err("Path cannot be empty or contain wildcards".to_string());
+    }
+    if trimmed.contains('\0') {
+        return Err("Path cannot contain a NUL byte".to_string());
+    }
+    if !(trimmed.starts_with('/') || trimmed.starts_with("~/")) {
+        return Err("Path must be absolute or start with ~/".to_string());
+    }
+    Ok(trimmed.to_string())
+}
+
+/// The first deny entry covering `path` exactly or as an ancestor dir. Relative
+/// entries resolve against the profile working dir (matching the runtime's
+/// normalizePathForSandbox); glob entries are skipped.
+/// shortcut: string-level match ignores symlinks; upgrade to canonicalized
+/// comparison if symlinked deny dirs cause false negatives.
+fn deny_covering(
+    deny: &[FilesystemPathEntry],
+    path: &str,
+    working_dir: Option<&Path>,
+) -> Option<String> {
+    for entry in deny {
+        let raw = entry_path(entry);
+        if raw.is_empty() || raw.contains('*') {
+            continue;
+        }
+        let base = if let Some(rest) = raw.strip_prefix("~/") {
+            dirs::home_dir()?.join(rest)
+        } else if raw.starts_with('/') {
+            PathBuf::from(raw)
+        } else {
+            working_dir?.join(raw)
+        };
+        let base = base.to_string_lossy().trim_end_matches('/').to_string();
+        if path == base || path.starts_with(&format!("{base}/")) {
+            return Some(raw.to_string());
+        }
+    }
+    None
+}
+
+/// Record a user-approved blocked-write path: make it writable and remember it
+/// as the app's own data dir (protected, re-merged on preset switch).
+fn apply_path_allow_rule(profile: &mut AppProfile, path: &str) {
+    if !profile
+        .sandbox
+        .filesystem
+        .allow_write
+        .iter()
+        .any(|e| entry_path(e) == path)
+    {
+        profile.sandbox.filesystem.allow_write.push(path.to_string().into());
+    }
+    if !profile.own_data_dirs.iter().any(|d| d == path) {
+        profile.own_data_dirs.push(path.to_string());
+        // Resolved copies must be absolute (the UI guard string-matches those).
+        let resolved = expand_tilde_working_dir(Some(path), dirs::home_dir().as_deref())
+            .map(|p| p.to_string_lossy().into_owned())
+            .unwrap_or_else(|| path.to_string());
+        profile.own_data_dirs_resolved.push(resolved);
+    }
 }
 
 #[tauri::command]
@@ -1612,6 +1726,19 @@ pub async fn allow_blocked_domain(
     })
     .await
     .map_err(|e| format!("allow_blocked_domain worker panicked: {e}"))?
+}
+
+#[tauri::command]
+pub async fn allow_blocked_path(
+    app: AppHandle,
+    profile_id: String,
+    path: String,
+) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        app.state::<SessionManager>().allow_blocked_path(&app, &profile_id, &path)
+    })
+    .await
+    .map_err(|e| format!("allow_blocked_path worker panicked: {e}"))?
 }
 
 #[tauri::command]
@@ -2099,14 +2226,14 @@ mod tests {
             command: vec!["browse".to_string()],
         }];
         profile.sandbox.network.allow_local_binding = None;
-        let wrapper = prepare_backend_wrapper(&profile, &dir).unwrap();
+        let _wrapper = prepare_backend_wrapper(&profile, &dir).unwrap();
         #[cfg(target_os = "macos")]
-        assert_eq!(wrapper.runtime_profile.sandbox.network.allow_local_binding, Some(true));
+        assert_eq!(_wrapper.runtime_profile.sandbox.network.allow_local_binding, Some(true));
 
         profile.sandbox.network.allow_local_binding = Some(false);
-        let wrapper = prepare_backend_wrapper(&profile, &dir).unwrap();
+        let _wrapper = prepare_backend_wrapper(&profile, &dir).unwrap();
         #[cfg(target_os = "macos")]
-        assert_eq!(wrapper.runtime_profile.sandbox.network.allow_local_binding, Some(false));
+        assert_eq!(_wrapper.runtime_profile.sandbox.network.allow_local_binding, Some(false));
         let _ = std::fs::remove_dir_all(&dir);
     }
 
@@ -2132,6 +2259,69 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
 
+    #[test]
+    fn test_apply_path_allow_rule_records_identity() {
+        let mut profile = dummy_profile(false, None);
+        apply_path_allow_rule(&mut profile, "/home/u/.config/App");
+        apply_path_allow_rule(&mut profile, "/home/u/.config/App");
+        assert!(profile
+            .sandbox
+            .filesystem
+            .allow_write
+            .iter()
+            .any(|e| crate::profiles::schema::entry_path(e) == "/home/u/.config/App"));
+        assert_eq!(profile.own_data_dirs, vec!["/home/u/.config/App".to_string()]);
+        assert_eq!(
+            profile.own_data_dirs_resolved,
+            vec!["/home/u/.config/App".to_string()]
+        );
+    }
+
+    #[test]
+    fn test_checked_allow_path_rejects_relative_and_trims_slash() {
+        assert!(checked_allow_path("").is_err());
+        assert!(checked_allow_path("foo.txt").is_err());
+        assert!(checked_allow_path("~/x*").is_err());
+        assert!(checked_allow_path("/tmp\0x").is_err());
+        assert_eq!(checked_allow_path("/tmp/x/").unwrap(), "/tmp/x");
+        assert_eq!(
+            checked_allow_path("~/Library/Application Support/App").unwrap(),
+            "~/Library/Application Support/App"
+        );
+    }
+
+    #[test]
+    fn test_deny_covering_matches_baseline_and_working_dir_entries() {
+        let home = dirs::home_dir().expect("home");
+        let deny = vec![
+            "~/.ssh".to_string().into(),
+            ".env".to_string().into(),
+            "~/.config/*".to_string().into(),
+        ];
+        assert_eq!(
+            deny_covering(&deny, &format!("{}/.ssh/id_rsa", home.to_string_lossy()), None)
+                .as_deref(),
+            Some("~/.ssh")
+        );
+        assert_eq!(deny_covering(&deny, "/tmp/other", None), None);
+        assert_eq!(
+            deny_covering(&deny, "/home/u/proj/.env", Some(Path::new("/home/u/proj"))).as_deref(),
+            Some(".env")
+        );
+    }
+
+    #[test]
+    fn test_apply_path_allow_rule_expands_tilde_in_resolved() {
+        let mut profile = dummy_profile(false, None);
+        apply_path_allow_rule(&mut profile, "~/dotdir");
+        let home = dirs::home_dir().expect("home dir");
+        assert_eq!(profile.own_data_dirs, vec!["~/dotdir".to_string()]);
+        assert_eq!(
+            profile.own_data_dirs_resolved,
+            vec![home.join("dotdir").to_string_lossy().into_owned()]
+        );
+    }
+
     fn dummy_profile(prompts_enabled: bool, network_disabled: Option<bool>) -> AppProfile {
         AppProfile {
             schema_version: 1,
@@ -2147,6 +2337,7 @@ mod tests {
             backends: vec![],
             own_data_dirs: vec![],
             own_data_dirs_resolved: vec![],
+            use_host_app_data: false,
             icon: None,
             app_id: None,
             target: AppTarget {
@@ -2399,7 +2590,7 @@ mod tests {
             AppType::Gui
         };
         let mut cmd = std::process::Command::new("/bin/true");
-        prepare_app_data_env(&id, xdg_type, &mut cmd);
+        prepare_app_data_env(&id, xdg_type, false, &mut cmd);
         let data_home = base.join("data");
         assert!(
             cmd
@@ -2408,10 +2599,17 @@ mod tests {
             "XDG_DATA_HOME not set for an XDG app-data type"
         );
         assert!(data_home.exists(), "XDG data dir was not created");
+        // use_host_app_data opts out of the redirect entirely.
+        let mut cmd3 = std::process::Command::new("/bin/true");
+        prepare_app_data_env(&id, xdg_type, true, &mut cmd3);
+        assert!(
+            !cmd3.get_envs().any(|(k, _)| k.to_str().is_some_and(|s| s.starts_with("XDG_"))),
+            "use_host_app_data must not set XDG vars"
+        );
         // On macOS, Gui does not use XDG app data: no XDG vars are set at all.
         if cfg!(target_os = "macos") {
             let mut cmd2 = std::process::Command::new("/bin/true");
-            prepare_app_data_env(&id, AppType::Gui, &mut cmd2);
+            prepare_app_data_env(&id, AppType::Gui, false, &mut cmd2);
             assert!(
                 !cmd2.get_envs().any(|(k, _)| k.to_str().is_some_and(|s| s.starts_with("XDG_"))),
                 "Gui must not get XDG vars on macOS"

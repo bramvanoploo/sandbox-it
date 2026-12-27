@@ -308,7 +308,7 @@ pub fn run_headless_profile(profile_id: &str) -> i32 {
     let args = build_sidecar_args(&runtime_path, &profile, None, None);
     let mut cmd = Command::new(&sidecar_path);
     cmd.args(&args);
-    prepare_app_data_env(&profile.id, profile.app_type, &mut cmd);
+    prepare_app_data_env(&profile.id, profile.app_type, profile.use_host_app_data, &mut cmd);
     crate::paths::apply_effective_path_env(&mut cmd);
     if let Some(dir) = work_dir.as_deref() {
         cmd.current_dir(dir);
@@ -349,7 +349,7 @@ fn run_with_tray_bridge(
     let args = build_sidecar_args(runtime_path, profile, Some(3), Some(4));
     let mut cmd = Command::new(sidecar_path);
     cmd.args(&args);
-    prepare_app_data_env(&profile.id, profile.app_type, &mut cmd);
+    prepare_app_data_env(&profile.id, profile.app_type, profile.use_host_app_data, &mut cmd);
     crate::paths::apply_effective_path_env(&mut cmd);
     if let Some(dir) = work_dir {
         cmd.current_dir(dir);

@@ -1218,6 +1218,7 @@ mod tests {
             backends: vec![],
             own_data_dirs: vec![],
             own_data_dirs_resolved: vec![],
+            use_host_app_data: false,
             expert_mode: false,
             icon: None,
             app_id: None,

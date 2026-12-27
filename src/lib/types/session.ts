@@ -27,6 +27,8 @@ export interface ActivityEntry {
   count: number;
   outcome: ActivityOutcome;
   kind: ActivityKind;
+  /** macOS read denials arrive as filesystem events; Allow grants writes only. */
+  readBlocked?: boolean;
   target: string;
   reason?: string | null;
   rule?: string | null;

@@ -149,6 +149,8 @@ export interface AppProfile {
   ownDataDirs?: string[];
   /** Absolute (home-expanded) copies of ownDataDirs, resolved by the backend at creation. */
   ownDataDirsResolved?: string[];
+  /** Skip the per-profile XDG app-data redirect: app uses its host config dir as-is. */
+  useHostAppData?: boolean;
   icon?: string | null;
   appId?: string | null;
   target: AppTarget;
@@ -190,8 +192,11 @@ export interface CreateProfileInput {
   extraAllowWrite?: string[];
   extraAllowedDomains?: string[];
   extraCapabilities?: Partial<CapabilitiesConfig>;
-  /** App's own data/config dirs from the catalog; seeded into allowWrite (non-custom). */
+  /** App's own data/config dirs; seeded into allowWrite. Backend also appends
+   * existence-checked dirs derived from name/binary/flatpak id. */
   ownDataDirs?: string[];
+  /** Skip the per-profile XDG app-data redirect (app keeps its host data dirs). */
+  useHostAppData?: boolean;
   inferenceServers?: InferenceServerEntry[];
   customPresetId?: string | null;
 }

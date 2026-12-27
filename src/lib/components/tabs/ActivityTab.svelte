@@ -71,6 +71,21 @@
     }
   }
 
+  async function allowPath(entry: ActivityEntry) {
+    inFlightTarget = entry.target;
+    actionMessage = null;
+    try {
+      await sessionsApi.allowBlockedPath(profile.id, entry.target);
+      // Filesystem enforcement (bwrap binds / Seatbelt) is fixed at launch —
+      // unlike network rules, this grant only takes effect on the next launch.
+      actionMessage = `Allowed ${entry.target} in ${profile.name}'s rules — applies on next launch.`;
+    } catch (err) {
+      actionMessage = err instanceof Error ? err.message : String(err);
+    } finally {
+      inFlightTarget = null;
+    }
+  }
+
   async function clearLog() {
     await sessionsApi.clearActivity(profile.id);
     onCleared();
@@ -209,6 +224,18 @@
                   <Ban class="size-3" />
                   Block
                 {/if}
+              </Button>
+            {/if}
+
+            {#if entry.kind === 'files' && entry.outcome === 'blocked' && !entry.readBlocked}
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={inFlightTarget === entry.target}
+                onclick={() => allowPath(entry)}
+              >
+                <Check class="size-3" />
+                Allow
               </Button>
             {/if}
           </div>
