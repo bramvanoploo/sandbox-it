@@ -26,7 +26,6 @@
   import UpdateBanner from '$lib/components/UpdateBanner.svelte';
   import ReleaseNotesOverlay from '$lib/components/ReleaseNotesOverlay.svelte';
   import AboutPage from '$lib/components/AboutPage.svelte';
-  import AskPromptModal from '$lib/components/AskPromptModal.svelte';
   import LaunchConflictModal from '$lib/components/LaunchConflictModal.svelte';
   import AddAppWizard from '$lib/components/wizard/AddAppWizard.svelte';
   import AppIcon from '$lib/components/AppIcon.svelte';
@@ -38,7 +37,6 @@
   import NetworkTab from '$lib/components/tabs/NetworkTab.svelte';
   import HardwareTab from '$lib/components/tabs/HardwareTab.svelte';
   import CredentialsTab from '$lib/components/tabs/CredentialsTab.svelte';
-  import PromptsTab from '$lib/components/tabs/PromptsTab.svelte';
   import { saveExpertMode } from '$lib/components/tabs/profile-edit';
   import ActivityTab from '$lib/components/tabs/ActivityTab.svelte';
   import LaunchTab from '$lib/components/tabs/LaunchTab.svelte';
@@ -58,9 +56,7 @@
   import type { CheckEnvResult } from '$lib/types/sandbox';
   import type {
     ActivityEntry,
-    AskDecision,
     LaunchConflict,
-    PendingAsk,
     SessionSummary,
   } from '$lib/types/session';
 
@@ -71,7 +67,6 @@
     | 'network'
     | 'hardware'
     | 'credentials'
-    | 'prompts'
     | 'activity'
     | 'launch';
 
@@ -81,7 +76,6 @@
     { id: 'network', label: 'Network' },
     { id: 'hardware', label: 'Hardware & devices' },
     { id: 'credentials', label: 'Credentials' },
-    { id: 'prompts', label: 'Prompts' },
     { id: 'activity', label: 'Activity' },
     { id: 'launch', label: 'Launch' },
   ];
@@ -140,7 +134,6 @@
   const bgMode = $derived(settingsStore.appSettings.background_animation);
 
   let sessions = $state<SessionSummary[]>([]);
-  let pendingAsks = $state<PendingAsk[]>([]);
   let activityByProfile = $state<Record<string, ActivityEntry[]>>({});
   let sessionError = $state<string | null>(null);
   let launching = $state(false);
@@ -274,12 +267,6 @@
       Boolean(envResult?.hostEnvironment.linux?.usernsRestricted),
   );
 
-  const activeAsk = $derived(pendingAsks[0] ?? null);
-  const activeAskAppName = $derived.by(() => {
-    if (!activeAsk) return '';
-    return profiles.find((p) => p.id === activeAsk.profileId)?.name ?? activeAsk.profileId;
-  });
-
   async function runCheckEnv() {
     envLoading = true;
     envError = null;
@@ -310,17 +297,15 @@
     loadingProfiles = true;
     loadError = null;
     try {
-      const [cats, list, liveSessions, liveAsks, presets] = await Promise.all([
+      const [cats, list, liveSessions, presets] = await Promise.all([
         profilesApi.listCategories(),
         profilesApi.listProfiles(),
         sessionsApi.listSessions(),
-        sessionsApi.listPendingAsks(),
         refreshCustomPresets(),
       ]);
       categories = cats;
       profiles = list;
       sessions = liveSessions;
-      pendingAsks = liveAsks;
       customPresets = presets;
       if (list.length > 0 && !selectedId) {
         selectedId = list[0].id;
@@ -440,19 +425,6 @@
     }
   }
 
-  async function handleRespondToAsk(requestId: string, decision: AskDecision) {
-    try {
-      await sessionsApi.respondToAsk(requestId, decision);
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err);
-      if (!/not found|expired|settled/i.test(msg)) {
-        sessionError = msg;
-      }
-    } finally {
-      pendingAsks = pendingAsks.filter((a) => a.requestId !== requestId);
-    }
-  }
-
   async function toggleExpertMode(enabled: boolean) {
     if (!selectedProfile) return;
     try {
@@ -496,14 +468,6 @@
           nextByProfile[pid] = mergeActivityBatch(nextByProfile[pid] ?? [], entries);
         }
         activityByProfile = nextByProfile;
-      })
-      .then((u) => unlisteners.push(u));
-
-    void sessionsApi
-      .onAskPrompt((ask) => {
-        if (!pendingAsks.some((p) => p.requestId === ask.requestId)) {
-          pendingAsks = [...pendingAsks, ask];
-        }
       })
       .then((u) => unlisteners.push(u));
 
@@ -562,14 +526,6 @@
 </script>
 
 <svelte:window onkeydown={handleGlobalKeydown} oncontextmenu={(e) => e.preventDefault()} />
-
-{#if activeAsk}
-  <AskPromptModal
-    ask={activeAsk}
-    appName={activeAskAppName}
-    onRespond={handleRespondToAsk}
-  />
-{/if}
 
 {#if launchConflicts && selectedProfile}
   <LaunchConflictModal
@@ -930,13 +886,6 @@
               {isMacOS}
               baseline={sandboxBaseline ?? selectedProfile.sandbox}
               onUpdated={handleProfileUpdated}
-            />
-          {:else if activeTab === 'prompts'}
-            <PromptsTab
-              profile={selectedProfile}
-              {isLinux}
-              onUpdated={handleProfileUpdated}
-              onOpenFiles={() => selectTab('files')}
             />
           {:else if activeTab === 'activity'}
             <ActivityTab

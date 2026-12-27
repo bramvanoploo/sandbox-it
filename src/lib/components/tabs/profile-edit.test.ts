@@ -17,15 +17,6 @@ function sampleProfile(): AppProfile {
     customized: false,
     target: { command: '/bin/true', parameters: [], args: [], chromiumProxyHint: false },
     launcher: { installed: false },
-    prompts: {
-      enabled: false,
-      network: false,
-      filesystem: false,
-      mutedNetwork: [],
-      mutedFilesystem: [],
-      alwaysAllowedNetwork: [],
-      alwaysAllowedFilesystem: [],
-    },
     sandbox: {
       network: { allowedDomains: [], deniedDomains: [] },
       filesystem: { denyRead: [], allowWrite: [], denyWrite: [] },

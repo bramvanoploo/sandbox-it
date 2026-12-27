@@ -46,15 +46,6 @@ function profile(opts: {
       chromiumProxyHint: false,
     },
     launcher: { installed: false },
-    prompts: {
-      enabled: false,
-      network: false,
-      filesystem: false,
-      mutedNetwork: [],
-      mutedFilesystem: [],
-      alwaysAllowedNetwork: [],
-      alwaysAllowedFilesystem: [],
-    },
     sandbox: {
       capabilities: opts.caps ?? caps(),
       network: { allowedDomains: [], deniedDomains: [] },

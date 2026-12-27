@@ -31,18 +31,8 @@ export const profilesApi = {
     invoke('create_profile_from_preset', { input }),
   saveProfile: (profile: AppProfile): Promise<AppProfile> =>
     invoke('save_profile', { profile }),
-  applyPreset: (
-    id: string,
-    category: AppCategory,
-    presetId: string,
-    keepPromptOverrides = false,
-  ): Promise<AppProfile> =>
-    invoke('apply_preset_to_profile', {
-      id,
-      category,
-      presetId,
-      keepPromptOverrides,
-    }),
+  applyPreset: (id: string, category: AppCategory, presetId: string): Promise<AppProfile> =>
+    invoke('apply_preset_to_profile', { id, category, presetId }),
   deleteProfile: (id: string): Promise<void> => invoke('delete_profile', { id }),
   presetBaseline: (
     category: AppCategory,

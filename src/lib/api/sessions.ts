@@ -4,10 +4,8 @@ import type { AppCategory, AppProfile } from '$lib/types/profile';
 import type {
   ActivityEntry,
   ActivityKind,
-  AskDecision,
   LaunchConflict,
   NavigatePayload,
-  PendingAsk,
   SessionSummary,
 } from '$lib/types/session';
 
@@ -95,9 +93,6 @@ export const sessionsApi = {
     invoke('list_activity', { profileId }),
   clearActivity: (profileId: string): Promise<void> =>
     invoke('clear_activity', { profileId }),
-  listPendingAsks: (): Promise<PendingAsk[]> => invoke('list_pending_asks'),
-  respondToAsk: (requestId: string, decision: AskDecision): Promise<void> =>
-    invoke('respond_to_ask', { requestId, decision }),
   allowBlockedDomain: (
     profileId: string,
     hostPort: string,
@@ -122,8 +117,6 @@ export const sessionsApi = {
     listen<SessionSummary[]>('sandbox-it://sessions-changed', (ev) => cb(ev.payload)),
   onActivityBatch: (cb: (entries: ActivityEntry[]) => void): Promise<UnlistenFn> =>
     listen<ActivityEntry[]>('sandbox-it://activity-batch', (ev) => cb(ev.payload)),
-  onAskPrompt: (cb: (ask: PendingAsk) => void): Promise<UnlistenFn> =>
-    listen<PendingAsk>('sandbox-it://ask-prompt', (ev) => cb(ev.payload)),
   onProfileUpdated: (cb: (profile: AppProfile) => void): Promise<UnlistenFn> =>
     listen<AppProfile>('sandbox-it://profile-updated', (ev) => cb(ev.payload)),
   onNavigate: (cb: (nav: NavigatePayload) => void): Promise<UnlistenFn> =>

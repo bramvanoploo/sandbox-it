@@ -38,7 +38,6 @@ describe('Tauri API wrappers', () => {
       id: 'opencode',
       category: 'ai-agent',
       presetId: 'strict',
-      keepPromptOverrides: false,
     });
 
     await sessionsApi.launchApp('opencode');
@@ -50,11 +49,6 @@ describe('Tauri API wrappers', () => {
     await sessionsApi.stopLaunchConflicts('opencode');
     expect(invoke).toHaveBeenLastCalledWith('stop_launch_conflicts', { id: 'opencode' });
 
-    await sessionsApi.respondToAsk('req-1', 'allow_once');
-    expect(invoke).toHaveBeenLastCalledWith('respond_to_ask', {
-      requestId: 'req-1',
-      decision: 'allow_once',
-    });
   });
 
   it('discovery pickers return the selected string, null otherwise', async () => {
@@ -183,8 +177,6 @@ describe('Tauri API wrappers', () => {
     expect(invoke).toHaveBeenLastCalledWith('list_activity', { profileId: 'opencode' });
     await sessionsApi.clearActivity('opencode');
     expect(invoke).toHaveBeenLastCalledWith('clear_activity', { profileId: 'opencode' });
-    await sessionsApi.listPendingAsks();
-    expect(invoke).toHaveBeenLastCalledWith('list_pending_asks');
     await sessionsApi.allowBlockedDomain('opencode', 'api.example.com:443', true);
     expect(invoke).toHaveBeenLastCalledWith('allow_blocked_domain', {
       profileId: 'opencode',

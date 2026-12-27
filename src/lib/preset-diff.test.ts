@@ -51,15 +51,6 @@ function sampleProfile(sandbox: SandboxRuntimeConfig): AppProfile {
     customized: true,
     target: { command: '/bin/true', parameters: [], args: [], chromiumProxyHint: false },
     launcher: { installed: false },
-    prompts: {
-      enabled: false,
-      network: false,
-      filesystem: false,
-      mutedNetwork: [],
-      mutedFilesystem: [],
-      alwaysAllowedNetwork: [],
-      alwaysAllowedFilesystem: [],
-    },
     sandbox,
   };
 }

@@ -138,12 +138,8 @@
           text: 'Hide sensitive files and environment variables (deny or mask). On macOS, file masking degrades to deny.',
         },
         {
-          label: 'Prompts',
-          text: 'Runtime permission prompts for network and filesystem access, per-item mute, and "always allow" lists.',
-        },
-        {
           label: 'Activity',
-          text: 'Live log of blocked and allowed events with one-click allow/deny for blocked domains (hot-swapped into running sessions).',
+          text: 'Live log of blocked and allowed events. Denied accesses fail closed until you grant or block them here — network grants hot-swap into running sessions.',
         },
         {
           label: 'Launch',

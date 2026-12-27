@@ -25,8 +25,7 @@ ai-agent profiles end with an **Inference** step in the wizard (and the Inferenc
 - **Network** — allowed/denied domains and wildcards, `host:port`, IPv4/IPv6 rules, and port lists; open internet is an explicit opt-in, never a wildcard. ai-agent profiles also get the Inference Servers card here. On macOS, expert mode also exposes `allowMachLookup`.
 - **Hardware & devices** — capabilities (display, GPU, audio, camera, clipboard, PTY), plus macOS Seatbelt options (browser subprocesses, Apple Events, process signals, weaker network isolation).
 - **Credentials** — hide files and env vars (deny or mask); unknown credential keys the GUI doesn't model are preserved on save. On macOS, file masking degrades to deny.
-- **Prompts** — let the sandboxed app ask for permission at runtime instead of pre-approving everything: network and filesystem prompts, per-item mute, and "always allow" lists.
-- **Activity** — live log of blocked and allowed events; one-click **allow/deny** for blocked domains, which hot-swaps into the running session without restarting it.
+- **Activity** — live log of blocked and allowed events; one-click **allow/deny** for blocked domains (hot-swaps into the running session), **allow** for write-blocked paths (applies next launch). This is the only place to grant access: denials fail closed until you act.
 - **Launch** — working directory, extra command parameters/args, declared backends, and native launcher install/remove.
 
 Each profile carries an **expert mode** switch (default off) that reveals advanced controls — git-config access, device nodes, local binding, unauthenticated proxy, Unix sockets. It is UI-only: toggling it never marks the profile customized and never reaches the runtime config.

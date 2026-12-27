@@ -35,22 +35,7 @@ export interface ActivityEntry {
   rawLine: string;
 }
 
-export interface PendingAsk {
-  requestId: string;
-  profileId: string;
-  host: string;
-  port: number;
-  timestamp: string;
-}
-
-export type AskDecision =
-  | 'allow_once'
-  | 'allow_session'
-  | 'always_allow'
-  | 'never_ask'
-  | 'deny';
-
 export interface NavigatePayload {
   profileId: string;
-  tab: 'overview' | 'files' | 'network' | 'hardware' | 'credentials' | 'prompts' | 'activity' | 'launch';
+  tab: 'overview' | 'files' | 'network' | 'hardware' | 'credentials' | 'activity' | 'launch';
 }

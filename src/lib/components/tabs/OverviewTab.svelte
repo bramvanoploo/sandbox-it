@@ -35,7 +35,7 @@
     baseline: SandboxRuntimeConfig;
     presetBaselines: Record<string, SandboxRuntimeConfig>;
     onUpdated: (profile: AppProfile) => void;
-    onNavigateTab: (tab: 'files' | 'prompts' | 'activity' | 'launch') => void;
+    onNavigateTab: (tab: 'files' | 'activity' | 'launch') => void;
     onCustomPresetsChanged: () => void;
   }
 
@@ -116,14 +116,6 @@
     // profile matching both a built-in and a custom preset would take the custom
     // one. Wait for the baselines before auto-applying.
     if ((category?.presets.length ?? 0) > 0 && Object.keys(presetBaselines).length === 0) return;
-    // The apply commands clear the prompt allow-list; auto-activation must not
-    // destroy user data without confirmation, so leave prompt-override profiles alone.
-    if (
-      profile.prompts.alwaysAllowedNetwork.length > 0 ||
-      profile.prompts.alwaysAllowedFilesystem.length > 0
-    ) {
-      return;
-    }
     const builtinId = matchedBuiltinId;
     if (builtinId) {
       if (isBuiltinActive(builtinId)) return;
@@ -223,7 +215,7 @@
     try {
       const updated = restart
         ? await sessionsApi.restartWithPreset(profile.id, profile.category, preset.id)
-        : await profilesApi.applyPreset(profile.id, profile.category, preset.id, false);
+        : await profilesApi.applyPreset(profile.id, profile.category, preset.id);
       pendingPreset = null;
       onUpdated(updated);
     } catch (err) {
