@@ -34,9 +34,9 @@ pub fn invalidate_profiles_cache() {
 use super::custom_presets::{CustomPreset, CustomPresetStore, PresetScope};
 use super::presets::build_preset_sandbox;
 use super::schema::{
-    entry_path, slugify_profile_id, sync_profile_invariants, validate_profile_id, AppCategory,
-    AppProfile, AppTarget, AppType, CommandParameter, InferenceServerEntry, LauncherState,
-    PromptsConfig, SeccompConfig,
+    entry_path, literal_if_glob, slugify_profile_id, sync_profile_invariants, validate_profile_id,
+    AppCategory, AppProfile, AppTarget, AppType, CommandParameter, InferenceServerEntry,
+    LauncherState, PromptsConfig, SeccompConfig,
 };
 
 #[derive(Debug, Clone, Deserialize)]
@@ -139,17 +139,40 @@ fn valid_inference_host(host: &str) -> bool {
 }
 
 /// Identity token of a command: the Flatpak app id for `flatpak run <id>`,
-/// else the lowercased basename of the first token (arguments are not part of it).
+/// else the lowercased basename of the executable (preserving spaces inside
+/// macOS `.app` bundle paths and stripping trailing CLI flags).
 fn command_identity(cmd: &str) -> String {
-    let mut tokens = cmd.split_whitespace();
+    let trimmed = cmd.trim();
+    if trimmed.is_empty() {
+        return String::new();
+    }
+    let mut tokens = trimmed.split_whitespace();
     let wrapper = tokens.next().unwrap_or("").trim_end_matches('/');
     let wrapper_name = wrapper.rsplit('/').next().unwrap_or(wrapper).to_lowercase();
     if wrapper_name == "flatpak" && tokens.next() == Some("run") {
         // Skip flatpak flags (--user, --branch, …) to reach the app id.
-        tokens.find(|t| !t.starts_with('-')).unwrap_or("").to_string()
-    } else {
-        wrapper_name
+        return tokens.find(|t| !t.starts_with('-')).unwrap_or("").to_string();
     }
+
+    let exe = if let Some(idx) = trimmed.find(".app/").or_else(|| {
+        if trimmed.ends_with(".app") {
+            Some(trimmed.len() - 4)
+        } else {
+            None
+        }
+    }) {
+        let after = idx + 4;
+        let exe_end = trimmed[after..]
+            .find(" -")
+            .map(|rel| after + rel)
+            .unwrap_or(trimmed.len());
+        trimmed[..exe_end].trim_end_matches('/')
+    } else if trimmed.starts_with('/') && !trimmed.contains(" -") && Path::new(trimmed).exists() {
+        trimmed.trim_end_matches('/')
+    } else {
+        wrapper
+    };
+    exe.rsplit('/').next().unwrap_or(exe).to_lowercase()
 }
 
 fn preset_applies_to(preset: &CustomPreset, category: AppCategory) -> bool {
@@ -171,7 +194,7 @@ fn merge_own_data_dirs(sandbox: &mut super::schema::SandboxRuntimeConfig, dirs: 
                 .iter()
                 .any(|e| entry_path(e) == trimmed)
         {
-            sandbox.filesystem.allow_write.push(trimmed.into());
+            sandbox.filesystem.allow_write.push(literal_if_glob(trimmed));
         }
     }
 }
@@ -207,7 +230,7 @@ fn derive_own_data_dirs(name: &str, command: &str, app_id: Option<&str>, home: &
     // ~/.config/Code depend on the catalog's own_data_dirs. Upgrade to a
     // case-insensitive scan of existing entries if users report misses.
     for n in [exact_name.to_string(), identity.clone()] {
-        if n.is_empty() || n.contains('.') || !is_simple_dir_component(&n) {
+        if n.is_empty() || n.contains('.') || !is_safe_path_component(&n) {
             continue;
         }
         for rel in [format!(".config/{n}"), format!(".local/share/{n}")] {
@@ -216,7 +239,12 @@ fn derive_own_data_dirs(name: &str, command: &str, app_id: Option<&str>, home: &
     }
     // Flatpak/bundle ids: ~/.var/app/<id>.
     for id in [identity, app_id.map(str::trim).unwrap_or("").to_string()] {
-        if id.contains('.') && is_simple_dir_component(&id) {
+        if id.contains('.')
+            && !id.starts_with('.')
+            && !id.ends_with('.')
+            && !id.contains("..")
+            && is_safe_path_component(&id)
+        {
             push_existing_home_dir(&mut out, &format!(".var/app/{id}"), home);
         }
     }
@@ -227,10 +255,6 @@ fn derive_own_data_dirs(name: &str, command: &str, app_id: Option<&str>, home: &
         }
     }
     out
-}
-
-fn is_simple_dir_component(s: &str) -> bool {
-    !s.is_empty() && !s.contains('/') && !s.contains("..")
 }
 
 /// Upgrade path: profiles saved before ownDataDirs existed get their identity
@@ -399,6 +423,16 @@ pub fn runtime_config_for(
     if profile.target.chromium_proxy_hint && runtime_cfg.network.disabled != Some(true) {
         runtime_cfg.network.allow_unauthenticated_http_proxy = Some(true);
     }
+    if runtime_cfg
+        .telemetry
+        .as_ref()
+        .and_then(|t| t.filesystem)
+        != Some(false)
+    {
+        // Omit redundant default telemetry block so older runtimes with strict
+        // config schemas still accept default-enabled profiles.
+        runtime_cfg.telemetry = None;
+    }
     if let Some(seccomp_path) = seccomp_apply_path {
         let has_custom = runtime_cfg
             .seccomp
@@ -523,11 +557,7 @@ impl ProfileStore {
             .map_err(|err| format!("Invalid profile JSON in {}: {err}", path.display()))
     }
 
-    pub fn save(
-        &self,
-        profile: &mut AppProfile,
-        seccomp_apply_path: Option<&Path>,
-    ) -> Result<AppProfile, String> {
+    fn validate_profile_before_save(&self, profile: &AppProfile) -> Result<PathBuf, String> {
         let profile_path = self.profile_path(&profile.id)?;
         if profile.category != AppCategory::AiAgent && profile.inference_servers.is_some() {
             return Err("Inference servers are only valid for ai-agent profiles".to_string());
@@ -561,16 +591,21 @@ impl ProfileStore {
                 );
             }
         }
-        sync_profile_invariants(profile);
+        Ok(profile_path)
+    }
 
-        // Hold the save lock across both writes so concurrent saves cannot
-        // interleave. Runtime first: if the profile write then fails, roll
-        // the runtime back to the previously stored profile so the two files
-        // never disagree.
-        let _save_guard = SAVE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    fn save_locked(
+        &self,
+        profile: &mut AppProfile,
+        profile_path: &Path,
+        seccomp_apply_path: Option<&Path>,
+    ) -> Result<AppProfile, String> {
+        // Caller must hold SAVE_LOCK. Runtime first: if the profile write then
+        // fails, roll the runtime back to the previously stored profile so the
+        // two files never disagree.
         let previous = self.get(&profile.id).ok();
         self.write_runtime_only(profile, seccomp_apply_path)?;
-        if let Err(err) = atomic_write_json(&profile_path, profile) {
+        if let Err(err) = atomic_write_json(profile_path, profile) {
             if let Some(old) = previous {
                 let _ = self.write_runtime_only(&old, seccomp_apply_path);
             } else if let Ok(runtime_path) = self.runtime_path(&profile.id) {
@@ -581,6 +616,36 @@ impl ProfileStore {
         invalidate_profiles_cache();
 
         Ok(profile.clone())
+    }
+
+    pub fn save(
+        &self,
+        profile: &mut AppProfile,
+        seccomp_apply_path: Option<&Path>,
+    ) -> Result<AppProfile, String> {
+        let profile_path = self.validate_profile_before_save(profile)?;
+        sync_profile_invariants(profile);
+        let _save_guard = SAVE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        self.save_locked(profile, &profile_path, seccomp_apply_path)
+    }
+
+    /// Perform a read-modify-write update under SAVE_LOCK so concurrent edits
+    /// (preset switches, prompt approvals, Activity path grants) never lose updates.
+    pub fn update<F>(
+        &self,
+        id: &str,
+        seccomp_apply_path: Option<&Path>,
+        mutate: F,
+    ) -> Result<AppProfile, String>
+    where
+        F: FnOnce(&mut AppProfile) -> Result<(), String>,
+    {
+        let _save_guard = SAVE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut profile = self.get(id)?;
+        mutate(&mut profile)?;
+        let profile_path = self.validate_profile_before_save(&profile)?;
+        sync_profile_invariants(&mut profile);
+        self.save_locked(&mut profile, &profile_path, seccomp_apply_path)
     }
 
     /// Write only the resolved runtime `<id>.sandbox.json` without modifying the persisted
@@ -712,7 +777,7 @@ impl ProfileStore {
                             .iter()
                             .any(|e| entry_path(e) == trimmed)
                     {
-                        sandbox.filesystem.allow_write.push(trimmed.into());
+                        sandbox.filesystem.allow_write.push(literal_if_glob(trimmed));
                     }
                 }
                 for domain in &input.extra_allowed_domains {
@@ -806,67 +871,67 @@ impl ProfileStore {
         keep_prompt_overrides: bool,
         seccomp_apply_path: Option<&Path>,
     ) -> Result<AppProfile, String> {
-        let mut profile = self.get(id)?;
-        let mut next_sandbox = build_preset_sandbox(
-            category,
-            preset_id,
-            profile.app_type,
-            profile.target.working_dir.as_deref(),
-        )?;
+        self.update(id, seccomp_apply_path, |profile| {
+            let mut next_sandbox = build_preset_sandbox(
+                category,
+                preset_id,
+                profile.app_type,
+                profile.target.working_dir.as_deref(),
+            )?;
 
-        if keep_prompt_overrides {
-            if next_sandbox.network.disabled != Some(true) {
-                for domain in &profile.prompts.always_allowed_network {
-                    if !next_sandbox.network.allowed_domains.contains(domain) {
-                        next_sandbox.network.allowed_domains.push(domain.clone());
+            if keep_prompt_overrides {
+                if next_sandbox.network.disabled != Some(true) {
+                    for domain in &profile.prompts.always_allowed_network {
+                        if !next_sandbox.network.allowed_domains.contains(domain) {
+                            next_sandbox.network.allowed_domains.push(domain.clone());
+                        }
                     }
                 }
-            }
-            for path in &profile.prompts.always_allowed_filesystem {
-                if !next_sandbox
-                    .filesystem
-                    .allow_write
-                    .iter()
-                    .any(|e| entry_path(e) == path)
-                {
-                    next_sandbox.filesystem.allow_write.push(path.clone().into());
-                }
-            }
-        } else {
-            profile.prompts.always_allowed_network.clear();
-            profile.prompts.always_allowed_filesystem.clear();
-        }
-
-        profile.category = category;
-        profile.preset_id = preset_id.to_string();
-        profile.customized = false;
-        profile.custom_preset_id = None;
-        if profile.own_data_dirs.is_empty() && !profile.use_host_app_data {
-            backfill_own_data_dirs(&mut profile);
-        }
-        merge_own_data_dirs(&mut next_sandbox, &profile.own_data_dirs);
-        strip_deny_covering_own_dirs(
-            &mut next_sandbox,
-            &[&profile.own_data_dirs, &profile.own_data_dirs_resolved],
-        );
-        profile.sandbox = next_sandbox;
-
-        // Keep the marker and its rules in sync: re-merge on ai-agent, drop
-        // the marker elsewhere (save() rejects markers on other categories).
-        if category == AppCategory::AiAgent {
-            if let Some(entries) = profile.inference_servers.clone().filter(|e| !e.is_empty()) {
-                super::presets::strip_loopback_rules(&mut profile.sandbox.network);
-                for entry in entries {
-                    for rule in super::presets::inference_rules(&entry) {
-                        super::presets::push_unique(&mut profile.sandbox.network.allowed_domains, &rule);
+                for path in &profile.prompts.always_allowed_filesystem {
+                    if !next_sandbox
+                        .filesystem
+                        .allow_write
+                        .iter()
+                        .any(|e| entry_path(e) == path)
+                    {
+                        next_sandbox.filesystem.allow_write.push(path.clone().into());
                     }
                 }
+            } else {
+                profile.prompts.always_allowed_network.clear();
+                profile.prompts.always_allowed_filesystem.clear();
             }
-        } else {
-            profile.inference_servers = None;
-        }
 
-        self.save(&mut profile, seccomp_apply_path)
+            profile.category = category;
+            profile.preset_id = preset_id.to_string();
+            profile.customized = false;
+            profile.custom_preset_id = None;
+            if profile.own_data_dirs.is_empty() {
+                backfill_own_data_dirs(profile);
+            }
+            merge_own_data_dirs(&mut next_sandbox, &profile.own_data_dirs);
+            strip_deny_covering_own_dirs(
+                &mut next_sandbox,
+                &[&profile.own_data_dirs, &profile.own_data_dirs_resolved],
+            );
+            profile.sandbox = next_sandbox;
+
+            // Keep the marker and its rules in sync: re-merge on ai-agent, drop
+            // the marker elsewhere (save() rejects markers on other categories).
+            if category == AppCategory::AiAgent {
+                if let Some(entries) = profile.inference_servers.clone().filter(|e| !e.is_empty()) {
+                    super::presets::strip_loopback_rules(&mut profile.sandbox.network);
+                    for entry in entries {
+                        for rule in super::presets::inference_rules(&entry) {
+                            super::presets::push_unique(&mut profile.sandbox.network.allowed_domains, &rule);
+                        }
+                    }
+                }
+            } else {
+                profile.inference_servers = None;
+            }
+            Ok(())
+        })
     }
 
     pub fn apply_custom_preset(
@@ -875,44 +940,44 @@ impl ProfileStore {
         preset: &CustomPreset,
         seccomp_apply_path: Option<&Path>,
     ) -> Result<AppProfile, String> {
-        let mut profile = self.get(id)?;
-        if !preset_applies_to(&preset, profile.category) {
-            return Err(format!(
-                "Preset \"{}\" is not available for this application",
-                preset.name
-            ));
-        }
-        profile.sandbox = preset.config.clone();
-        if profile.own_data_dirs.is_empty() && !profile.use_host_app_data {
-            backfill_own_data_dirs(&mut profile);
-        }
-        merge_own_data_dirs(&mut profile.sandbox, &profile.own_data_dirs);
-        strip_deny_covering_own_dirs(
-            &mut profile.sandbox,
-            &[&profile.own_data_dirs, &profile.own_data_dirs_resolved],
-        );
-        profile.custom_preset_id = Some(preset.id.clone());
-        // The applied config IS the new baseline, so nothing differs from it.
-        profile.customized = false;
-        profile.prompts.always_allowed_network.clear();
-        profile.prompts.always_allowed_filesystem.clear();
+        self.update(id, seccomp_apply_path, |profile| {
+            if !preset_applies_to(&preset, profile.category) {
+                return Err(format!(
+                    "Preset \"{}\" is not available for this application",
+                    preset.name
+                ));
+            }
+            profile.sandbox = preset.config.clone();
+            if profile.own_data_dirs.is_empty() {
+                backfill_own_data_dirs(profile);
+            }
+            merge_own_data_dirs(&mut profile.sandbox, &profile.own_data_dirs);
+            strip_deny_covering_own_dirs(
+                &mut profile.sandbox,
+                &[&profile.own_data_dirs, &profile.own_data_dirs_resolved],
+            );
+            profile.custom_preset_id = Some(preset.id.clone());
+            // The applied config IS the new baseline, so nothing differs from it.
+            profile.customized = false;
+            profile.prompts.always_allowed_network.clear();
+            profile.prompts.always_allowed_filesystem.clear();
 
-        // Keep the marker and its rules in sync (same as apply_preset): the preset
-        // config may carry loopback rules that don't match this profile's picks.
-        if profile.category == AppCategory::AiAgent {
-            if let Some(entries) = profile.inference_servers.clone().filter(|e| !e.is_empty()) {
-                super::presets::strip_loopback_rules(&mut profile.sandbox.network);
-                for entry in entries {
-                    for rule in super::presets::inference_rules(&entry) {
-                        super::presets::push_unique(&mut profile.sandbox.network.allowed_domains, &rule);
+            // Keep the marker and its rules in sync (same as apply_preset): the preset
+            // config may carry loopback rules that don't match this profile's picks.
+            if profile.category == AppCategory::AiAgent {
+                if let Some(entries) = profile.inference_servers.clone().filter(|e| !e.is_empty()) {
+                    super::presets::strip_loopback_rules(&mut profile.sandbox.network);
+                    for entry in entries {
+                        for rule in super::presets::inference_rules(&entry) {
+                            super::presets::push_unique(&mut profile.sandbox.network.allowed_domains, &rule);
+                        }
                     }
                 }
+            } else {
+                profile.inference_servers = None;
             }
-        } else {
-            profile.inference_servers = None;
-        }
-
-        self.save(&mut profile, seccomp_apply_path)
+            Ok(())
+        })
     }
 
     pub fn delete(&self, id: &str) -> Result<(), String> {
@@ -945,19 +1010,18 @@ impl ProfileStore {
         if let Some(e) = wrapper_err {
             errors.push(e);
         }
+        if !errors.is_empty() {
+            return Err(errors.join("; "));
+        }
         match fs::remove_file(&profile_path) {
             Ok(()) => {}
             Err(err) if err.kind() == ErrorKind::NotFound => {
                 return Err(format!("Profile '{id}' not found"));
             }
-            Err(err) => errors.push(format!("Failed deleting profile '{id}': {err}")),
+            Err(err) => return Err(format!("Failed deleting profile '{id}': {err}")),
         }
         invalidate_profiles_cache();
-        if errors.is_empty() {
-            Ok(())
-        } else {
-            Err(errors.join("; "))
-        }
+        Ok(())
     }
 }
 
@@ -1597,6 +1661,121 @@ mod tests {
         assert_eq!(command_identity("flatpak run org.example.App"), "org.example.App");
         assert_eq!(command_identity("flatpak run --user org.example.App"), "org.example.App");
         assert_eq!(command_identity("/Applications/Foo.app/Contents/MacOS/foo"), "foo");
+        assert_eq!(
+            command_identity("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"),
+            "google chrome"
+        );
+        assert_eq!(
+            command_identity("/Applications/Google Drive.app/Contents/MacOS/Google Drive"),
+            "google drive"
+        );
+        assert_eq!(
+            command_identity(
+                "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome --incognito"
+            ),
+            "google chrome"
+        );
+    }
+
+    #[test]
+    fn test_find_duplicate_app_distinguishes_macos_apps_with_spaces() {
+        let tmp = TempStoreDir::new("macos-spaces-dup");
+        let store = tmp.store();
+        let mut chrome = make_input("Google Chrome");
+        chrome.command =
+            "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome".to_string();
+        store.create_from_preset(chrome, None).expect("create chrome");
+
+        let mut drive = make_input("Google Drive");
+        drive.command = "/Applications/Google Drive.app/Contents/MacOS/Google Drive".to_string();
+        assert!(
+            store.create_from_preset(drive, None).is_ok(),
+            "Google Drive.app must not collide with Google Chrome.app"
+        );
+    }
+
+    #[test]
+    fn test_derive_own_data_dirs_rejects_unsafe_flatpak_ids() {
+        let unique = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos();
+        let root = std::env::temp_dir().join(format!("sandbox-it-derive-unsafe-{unique}"));
+        fs::create_dir_all(root.join(".var/app/.hidden")).unwrap();
+        for bad in [".", "..", ".hidden", "foo."] {
+            let derived = derive_own_data_dirs("App", "/usr/bin/nonexistent", Some(bad), &root);
+            assert!(
+                !derived.iter().any(|d| d.starts_with("~/.var/app/")),
+                "unsafe app_id {bad:?} must not match ~/.var/app: {derived:?}"
+            );
+        }
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn test_apply_preset_backfills_host_app_data_profiles() {
+        let unique = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos();
+        let name = format!("SbxHostBackfill{unique}");
+        let rel = format!(".config/{name}");
+        let home = dirs::home_dir().expect("home");
+
+        let tmp = TempStoreDir::new("host-backfill");
+        let store = tmp.store();
+        let mut input = make_input(&name);
+        input.command = "/usr/bin/sbxhostbackfill-noexist".to_string();
+        input.use_host_app_data = true;
+        let created = store.create_from_preset(input, None).expect("create");
+        assert!(created.own_data_dirs.is_empty());
+
+        fs::create_dir_all(home.join(&rel)).unwrap();
+        let applied = store
+            .apply_preset(&created.id, AppCategory::AudioProduction, "offline-studio", false, None)
+            .expect("apply");
+        fs::remove_dir_all(home.join(&rel)).unwrap();
+
+        assert!(
+            applied.own_data_dirs.iter().any(|d| d == &format!("~/{rel}")),
+            "use_host_app_data profile must backfill identity dirs on preset apply"
+        );
+    }
+
+    #[test]
+    fn test_merge_own_data_dirs_preserves_literal_for_glob_paths() {
+        let tmp = TempStoreDir::new("own-dirs-literal");
+        let store = tmp.store();
+        let mut input = make_input("GlobApp");
+        input.own_data_dirs = vec!["/tmp/dir[1]".to_string()];
+        let created = store.create_from_preset(input, None).expect("create");
+        let applied = store
+            .apply_preset(&created.id, AppCategory::AudioProduction, "offline-studio", false, None)
+            .expect("apply");
+        assert!(
+            applied.sandbox.filesystem.allow_write.iter().any(|e| matches!(
+                e,
+                crate::profiles::schema::FilesystemPathEntry::Literal { path, literal: true }
+                    if path == "/tmp/dir[1]"
+            )),
+            "glob own_data_dirs must remain literal: true after preset switch: {:?}",
+            applied.sandbox.filesystem.allow_write
+        );
+    }
+
+    #[test]
+    fn test_delete_preserves_profile_when_derived_removal_fails() {
+        let tmp = TempStoreDir::new("delete-preserve");
+        let store = tmp.store();
+        let created = store.create_from_preset(make_input("KeepOnFail"), None).expect("create");
+        let runtime_path = store.runtime_path(&created.id).expect("runtime path");
+        let profile_path = store.profile_path(&created.id).expect("profile path");
+
+        // Replace runtime file with a non-empty directory so fs::remove_file fails.
+        fs::remove_file(&runtime_path).unwrap();
+        fs::create_dir_all(runtime_path.join("blocker")).unwrap();
+
+        let err = store.delete(&created.id);
+        assert!(err.is_err(), "delete must fail when runtime removal fails");
+        assert!(
+            profile_path.exists(),
+            "profile JSON must remain intact when derived removal fails"
+        );
+        let _ = fs::remove_dir_all(&runtime_path);
     }
 
     #[test]

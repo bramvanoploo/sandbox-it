@@ -157,6 +157,20 @@ pub fn entry_path(entry: &FilesystemPathEntry) -> &str {
     }
 }
 
+/// Build a `FilesystemPathEntry` for a concrete path (e.g. an app's own data
+/// dir or Activity-approved path), wrapping glob metacharacters in `literal: true`
+/// so the runtime never expands them into wider grants.
+pub fn literal_if_glob(path: &str) -> FilesystemPathEntry {
+    if path.chars().any(|c| matches!(c, '?' | '[' | ']' | '{' | '}')) {
+        FilesystemPathEntry::Literal {
+            path: path.to_string(),
+            literal: true,
+        }
+    } else {
+        FilesystemPathEntry::Plain(path.to_string())
+    }
+}
+
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct FilesystemConfig {

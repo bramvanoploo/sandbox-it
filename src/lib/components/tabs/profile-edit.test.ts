@@ -63,11 +63,15 @@ describe('profile edit helpers', () => {
     expect(saved.backends).toEqual(next);
   });
 
-  it('withFileTelemetry sets the flag on a clone without mutating the original', () => {
+  it('withFileTelemetry sets false and clears back to undefined on true without mutating the original', () => {
     const original = sampleProfile();
-    const next = withFileTelemetry(original, false);
-    expect(next.sandbox.telemetry).toEqual({ filesystem: false });
+    const disabled = withFileTelemetry(original, false);
+    expect(disabled.sandbox.telemetry).toEqual({ filesystem: false });
     expect(original.sandbox.telemetry).toBeUndefined();
+
+    const reenabled = withFileTelemetry(disabled, true);
+    expect(reenabled.sandbox.telemetry).toBeUndefined();
+    expect(disabled.sandbox.telemetry).toEqual({ filesystem: false });
   });
 
   it('appendPathEntry dedupes across entry forms', () => {

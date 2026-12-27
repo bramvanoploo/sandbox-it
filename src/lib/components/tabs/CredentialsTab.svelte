@@ -7,7 +7,7 @@
   import Select from '$lib/components/ui/select/Select.svelte';
   import Switch from '$lib/components/ui/switch/Switch.svelte';
   import ModifiedField from '$lib/components/ModifiedField.svelte';
-  import { diffSandbox } from '$lib/preset-diff';
+  import { diffSandbox, ownDirsOf } from '$lib/preset-diff';
   import type {
     AppProfile,
     CredentialEnvVarConfig,
@@ -34,7 +34,14 @@
   let saving = $state(false);
   let saveError = $state<string | null>(null);
 
-  const changed = $derived(diffSandbox({ sandbox: profile.sandbox, baseline, inference: profile.inferenceServers }));
+  const changed = $derived(
+    diffSandbox({
+      sandbox: profile.sandbox,
+      baseline,
+      inference: profile.inferenceServers,
+      ownDataDirs: ownDirsOf(profile),
+    }),
+  );
 
   let credentialFiles = $state<CredentialFileConfig[]>(
     untrack(() => (profile.sandbox.credentials?.files ?? []).map((file) => ({ ...file }))),

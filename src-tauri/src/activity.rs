@@ -139,6 +139,23 @@ fn format_host_port(host: Option<&str>, port: Option<u64>, fallback: &str) -> St
     }
 }
 
+/// Seatbelt emits lines like `bash(4242) deny(1) file-read-data /path`. Match
+/// the operation token immediately after `deny`/`deny(...)` so a blocked write
+/// whose path happens to contain `"file-read"` is never misclassified.
+fn is_seatbelt_read_denial(raw_line: &str) -> bool {
+    let mut tokens = raw_line.split_whitespace();
+    while let Some(tok) = tokens.next() {
+        if tok == "deny" || tok.starts_with("deny(") {
+            if let Some(op) = tokens.next() {
+                if op.starts_with("file-read") {
+                    return true;
+                }
+            }
+        }
+    }
+    false
+}
+
 pub fn parse_sidecar_event(profile_id: &str, line: &str) -> ParsedSidecarEvent {
     let trimmed = line.trim();
     if trimmed.is_empty() {
@@ -195,7 +212,12 @@ pub fn parse_sidecar_event(profile_id: &str, line: &str) -> ParsedSidecarEvent {
                 .get("reason")
                 .and_then(|v| v.as_str())
                 .map(ToString::to_string);
-            let read_blocked = kind == ActivityKind::Files && raw_line.contains("file-read");
+            let op_is_read = obj
+                .get("operation")
+                .and_then(|v| v.as_str())
+                .is_some_and(|op| op.starts_with("file-read"));
+            let read_blocked =
+                kind == ActivityKind::Files && (op_is_read || is_seatbelt_read_denial(&raw_line));
 
             ParsedSidecarEvent::Activity(ActivityEntry {
                 id: 0,
@@ -374,7 +396,8 @@ impl ActivityStore {
                 let same_signature = last.outcome == entry.outcome
                     && last.kind == entry.kind
                     && last.target == entry.target
-                    && last.reason == entry.reason;
+                    && last.reason == entry.reason
+                    && last.read_blocked == entry.read_blocked;
                 if same_signature {
                     let within_window = match (
                         parse_iso_millis(&last.last_seen),
@@ -580,6 +603,17 @@ mod tests {
             other => panic!("unexpected: {other:?}"),
         }
 
+        let fs_write_with_read_in_path = r#"{"type":"violation","kind":"filesystem","path":"/tmp/file-read-test.log","line":"write denied /tmp/file-read-test.log","timestamp":"2026-12-17T00:00:01.700Z"}"#;
+        match parse_sidecar_event("app1", fs_write_with_read_in_path) {
+            ParsedSidecarEvent::Activity(e) => {
+                assert!(
+                    !e.read_blocked,
+                    "write denial whose path contains 'file-read' must not be flagged read-only"
+                );
+            }
+            other => panic!("unexpected: {other:?}"),
+        }
+
         let allowed = r#"{"type":"network_allowed","host":"api.openai.com","port":443,"source":"allowlist","rule":"api.openai.com:443","timestamp":"2026-12-17T00:00:02.000Z"}"#;
         match parse_sidecar_event("app1", allowed) {
             ParsedSidecarEvent::Activity(e) => {
@@ -639,6 +673,32 @@ mod tests {
         // Outside 5000ms window creates a new entry
         store.push(mk("2026-12-17T00:00:10.000Z"));
         assert_eq!(store.list("app1").len(), 2);
+    }
+
+    #[test]
+    fn test_activity_store_does_not_coalesce_read_and_write_denials() {
+        let mut store = ActivityStore::new(100, 5000);
+        let mk = |ts: &str, read_blocked: bool| ActivityEntry {
+            id: 0,
+            profile_id: "app1".to_string(),
+            timestamp: ts.to_string(),
+            last_seen: ts.to_string(),
+            count: 1,
+            outcome: ActivityOutcome::Blocked,
+            kind: ActivityKind::Files,
+            read_blocked,
+            target: "/Users/u/.ssh/id_rsa".to_string(),
+            reason: None,
+            rule: None,
+            raw_line: "line".to_string(),
+        };
+
+        store.push(mk("2026-12-17T00:00:00.000Z", true));
+        store.push(mk("2026-12-17T00:00:01.000Z", false));
+        let list = store.list("app1");
+        assert_eq!(list.len(), 2, "read and write denials must stay distinct");
+        assert!(list[0].read_blocked);
+        assert!(!list[1].read_blocked);
     }
 
     #[test]

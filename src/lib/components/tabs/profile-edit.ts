@@ -1,5 +1,5 @@
 import { profilesApi } from '$lib/api/profiles';
-import { diffSandbox, resetField } from '$lib/preset-diff';
+import { diffSandbox, ownDirsOf, resetField } from '$lib/preset-diff';
 import type { SandboxFieldKey } from '$lib/preset-diff';
 import type { AppProfile, BackendDecl, SandboxRuntimeConfig } from '$lib/types/profile';
 import { entryPath } from '$lib/utils';
@@ -39,14 +39,24 @@ export async function resetSandboxField(
   resetField(next, key, baseline);
   return persistProfile(
     next,
-    diffSandbox({ sandbox: next.sandbox, baseline, inference: profile.inferenceServers }).size > 0,
+    diffSandbox({
+      sandbox: next.sandbox,
+      baseline,
+      inference: profile.inferenceServers,
+      ownDataDirs: ownDirsOf(profile),
+    }).size > 0,
   );
 }
 
-/** File-telemetry toggle: clone and set `telemetry.filesystem`; the caller persists. */
+/** File-telemetry toggle: clone and set `telemetry.filesystem` (deleting the
+ * redundant default block when re-enabled); the caller persists. */
 export function withFileTelemetry(profile: AppProfile, enabled: boolean): AppProfile {
   const next = cloneProfile(profile);
-  next.sandbox.telemetry = { filesystem: enabled };
+  if (enabled) {
+    delete next.sandbox.telemetry;
+  } else {
+    next.sandbox.telemetry = { filesystem: false };
+  }
   return next;
 }
 

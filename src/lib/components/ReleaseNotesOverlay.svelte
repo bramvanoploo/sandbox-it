@@ -5,6 +5,18 @@
   import { updatesStore } from '$lib/updates.svelte';
 
   const post = $derived(updatesStore.postUpdate);
+
+  function handleNotesClick(event: MouseEvent) {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const link = target.closest('a[href]');
+    if (!link) return;
+    const href = link.getAttribute('href') ?? '';
+    event.preventDefault();
+    if (/^https?:\/\//i.test(href)) {
+      void openUrl(href).catch(console.warn);
+    }
+  }
 </script>
 
 {#if post?.needsOverlay}
@@ -17,7 +29,11 @@
     <div class="w-full max-w-md rounded-lg border border-border bg-background p-5 space-y-3">
       <h2 class="text-sm font-semibold">Sandbox-It updated to {post.version}</h2>
       {#if post.notes}
-        <div class="release-notes text-xs text-muted-foreground max-h-64 overflow-auto">
+        <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+        <div
+          class="release-notes text-xs text-muted-foreground max-h-64 overflow-auto"
+          onclick={handleNotesClick}
+        >
           {@html renderNotes(post.notes)}
         </div>
       {/if}
@@ -47,11 +63,26 @@
   .release-notes :global(h3) { font-size: 0.8125rem; }
   .release-notes :global(p) { margin: 0.375rem 0; }
   .release-notes :global(ul) { list-style: disc; padding-left: 1.25rem; margin: 0.25rem 0; }
+  .release-notes :global(ol) { list-style: decimal; padding-left: 1.25rem; margin: 0.25rem 0; }
   .release-notes :global(li) { margin: 0.125rem 0; }
   .release-notes :global(code) {
     background: var(--muted);
     padding: 0.05rem 0.3rem;
     border-radius: 0.25rem;
   }
+  .release-notes :global(pre) {
+    background: var(--muted);
+    padding: 0.5rem 0.625rem;
+    border-radius: 0.375rem;
+    overflow-x: auto;
+    margin: 0.375rem 0;
+  }
+  .release-notes :global(pre code) { background: transparent; padding: 0; }
+  .release-notes :global(blockquote) {
+    border-left: 2px solid var(--border);
+    padding-left: 0.625rem;
+    margin: 0.375rem 0;
+  }
+  .release-notes :global(hr) { border: 0; border-top: 1px solid var(--border); margin: 0.75rem 0; }
   .release-notes :global(a) { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
 </style>

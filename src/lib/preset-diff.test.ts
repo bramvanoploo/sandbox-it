@@ -6,6 +6,7 @@ import {
   diffSandbox,
   matchingCustomPreset,
   matchingPresetId,
+  ownDirsOf,
   resetField,
 } from './preset-diff';
 import { inferenceRules } from './inference';
@@ -313,6 +314,60 @@ describe('matchingCustomPreset', () => {
       matchingCustomPreset([preset], { sandbox: current, baseline: current, inference: [ollama] })
         ?.id,
     ).toBe('mine');
+  });
+});
+
+describe('ownDataDirs handling', () => {
+  it('ignores ownDataDirs in diffSandbox, describeChanges, and preset matching', () => {
+    const baseline = baseSandbox();
+    baseline.filesystem.denyWrite = ['.env', '~/.config/MyApp'];
+    const current = cloneSandbox(baseline);
+    current.filesystem.allowWrite = [...baseline.filesystem.allowWrite, '~/.config/MyApp'];
+    current.filesystem.denyWrite = ['.env'];
+    const ownDataDirs = ownDirsOf({
+      ownDataDirs: ['~/.config/MyApp'],
+      ownDataDirsResolved: ['/home/u/.config/MyApp'],
+    });
+    const ctx = { sandbox: current, baseline, ownDataDirs };
+
+    expect(diffSandbox(ctx).size).toBe(0);
+    expect(describeChanges(ctx)).toEqual([]);
+    const presets: PresetDefinition[] = [
+      { id: 'a', label: 'A', summary: '', protectionLevel: 'balanced', recommended: false },
+    ];
+    expect(matchingPresetId(presets, { a: baseline }, ctx)).toBe('a');
+    const custom: CustomPreset = { id: 'c', name: 'C', scope: 'global', config: baseline };
+    expect(matchingCustomPreset([custom], ctx)?.id).toBe('c');
+  });
+
+  it('resetField preserves ownDataDirs in allowWrite and strips them from denyWrite/denyRead', () => {
+    const baseline = baseSandbox();
+    baseline.filesystem.denyWrite = ['.env', '~/.config/MyApp'];
+    baseline.filesystem.denyRead = ['~/.ssh', '/home/u/.config/MyApp'];
+    const current = cloneSandbox(baseline);
+    current.filesystem.allowWrite = [
+      ...baseline.filesystem.allowWrite,
+      '~/.config/MyApp',
+      { path: '/tmp/dir[1]', literal: true },
+      '/tmp/user-extra',
+    ];
+    const profile = sampleProfile(current);
+    profile.ownDataDirs = ['~/.config/MyApp', '/tmp/dir[1]'];
+    profile.ownDataDirsResolved = ['/home/u/.config/MyApp'];
+
+    resetField(profile, 'fs.allowWrite', baseline);
+    expect(profile.sandbox.filesystem.allowWrite).toContain('~/.config/MyApp');
+    expect(profile.sandbox.filesystem.allowWrite).toContainEqual({
+      path: '/tmp/dir[1]',
+      literal: true,
+    });
+    expect(profile.sandbox.filesystem.allowWrite).not.toContain('/tmp/user-extra');
+
+    resetField(profile, 'fs.denyWrite', baseline);
+    expect(profile.sandbox.filesystem.denyWrite).toEqual(['.env']);
+
+    resetField(profile, 'fs.denyRead', baseline);
+    expect(profile.sandbox.filesystem.denyRead).toEqual(['~/.ssh']);
   });
 });
 

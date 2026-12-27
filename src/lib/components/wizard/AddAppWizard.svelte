@@ -42,11 +42,12 @@
 
   interface Props {
     categories: CategoryDefinition[];
+    isMacOS?: boolean;
     onCreated: (profile: AppProfile) => void;
     onCancel: () => void;
   }
 
-  let { categories, onCreated, onCancel }: Props = $props();
+  let { categories, isMacOS = false, onCreated, onCancel }: Props = $props();
 
   type StepNum = 1 | 2 | 3 | 4;
   let step = $state<StepNum>(1);
@@ -293,7 +294,7 @@
         extraAllowedDomains: catalogHit?.defaults.extraAllowedDomains,
         extraCapabilities: catalogHit?.defaults.extraCapabilities ?? undefined,
         ownDataDirs: catalogHit?.defaults.ownDataDirs,
-        useHostAppData,
+        useHostAppData: !isMacOS || appType !== 'gui' ? useHostAppData : false,
         inferenceServers: inferenceEntries.length ? inferenceEntries : undefined,
       });
       onCreated(profile);
@@ -624,19 +625,21 @@
                 </Button>
               </div>
             </div>
-            <div class="flex items-center justify-between gap-4 rounded-md border border-border bg-muted/60 px-3 py-2.5">
-              <div class="min-w-0">
-                <p class="text-xs font-medium">Use the app's host data folders</p>
-                <p class="text-[11px] text-muted-foreground">
-                  Skip the sandboxed config redirect so the app keeps using its real host data folders.
-                </p>
+            {#if !isMacOS || appType !== 'gui'}
+              <div class="flex items-center justify-between gap-4 rounded-md border border-border bg-muted/60 px-3 py-2.5">
+                <div class="min-w-0">
+                  <p class="text-xs font-medium">Use the app's host data folders</p>
+                  <p class="text-[11px] text-muted-foreground">
+                    Skip the sandboxed config redirect so the app keeps using its real host data folders.
+                  </p>
+                </div>
+                <Switch
+                  aria-label="Use host app data"
+                  checked={useHostAppData}
+                  onchange={(next) => (useHostAppData = next)}
+                />
               </div>
-              <Switch
-                aria-label="Use host app data"
-                checked={useHostAppData}
-                onchange={(next) => (useHostAppData = next)}
-              />
-            </div>
+            {/if}
           </div>
         {/if}
       </div>

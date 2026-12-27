@@ -7,7 +7,7 @@ use std::sync::mpsc;
 use tauri::{AppHandle, Manager};
 
 #[cfg(unix)]
-use std::os::unix::fs::PermissionsExt;
+use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
 #[cfg(unix)]
 use std::os::unix::io::FromRawFd;
 #[cfg(unix)]
@@ -74,6 +74,7 @@ fn generate_bridge_token() -> String {
             .duration_since(std::time::UNIX_EPOCH)
             .map(|d| d.as_nanos())
             .unwrap_or(0);
+        let pid = std::process::id();
         bytes = [
             (nanos >> 56) as u8,
             (nanos >> 48) as u8,
@@ -83,10 +84,10 @@ fn generate_bridge_token() -> String {
             (nanos >> 16) as u8,
             (nanos >> 8) as u8,
             nanos as u8,
-            (std::process::id() >> 8) as u8,
-            std::process::id() as u8,
-            0,
-            0,
+            (pid >> 24) as u8,
+            (pid >> 16) as u8,
+            (pid >> 8) as u8,
+            pid as u8,
             0,
             0,
             0,
@@ -116,8 +117,26 @@ pub fn start_daemon_socket_server(app: AppHandle) {
     // local process cannot register a session or inject sidecar events.
     let token = BRIDGE_TOKEN.get_or_init(generate_bridge_token).clone();
     if let Some(token_path) = bridge_token_path() {
-        let _ = fs::write(&token_path, &token);
-        let _ = fs::set_permissions(&token_path, fs::Permissions::from_mode(0o600));
+        let tmp_path = token_path.with_file_name(format!(
+            "bridge-token.tmp.{}.{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map(|d| d.as_nanos())
+                .unwrap_or(0)
+        ));
+        let written = fs::OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .mode(0o600)
+            .open(&tmp_path)
+            .and_then(|mut f| f.write_all(token.as_bytes()))
+            .and_then(|()| fs::rename(&tmp_path, &token_path));
+        if let Err(err) = written {
+            let _ = fs::remove_file(&tmp_path);
+            let _ = fs::remove_file(&token_path);
+            eprintln!("sandbox-it: failed writing bridge token {}: {err}", token_path.display());
+        }
     }
     let _ = fs::remove_file(&sock_path);
 

@@ -9,7 +9,7 @@
   import { customPresetsApi } from '$lib/api/custom-presets';
   import { profilesApi } from '$lib/api/profiles';
   import { sessionsApi } from '$lib/api/sessions';
-  import { describeChanges, matchingCustomPreset, matchingPresetId } from '$lib/preset-diff';
+  import { describeChanges, matchingCustomPreset, matchingPresetId, ownDirsOf } from '$lib/preset-diff';
   import { ownFileConflict, requiredCapabilities } from '$lib/app-compat';
   import type { SandboxCompare } from '$lib/preset-diff';
   import ModifiedPill from '$lib/components/ModifiedPill.svelte';
@@ -73,6 +73,7 @@
     sandbox: profile.sandbox,
     baseline,
     inference: profile.inferenceServers,
+    ownDataDirs: ownDirsOf(profile),
   });
   const matchedBuiltinId = $derived(
     matchingPresetId(category?.presets ?? [], presetBaselines, compare),
@@ -87,6 +88,7 @@
       sandbox: profile.sandbox,
       baseline: selectedPresetId ? presetBaselines[selectedPresetId] ?? baseline : baseline,
       inference: profile.inferenceServers,
+      ownDataDirs: ownDirsOf(profile),
     }),
   );
   /** Stored state of "this preset is actually applied" — what the badge may claim. The
@@ -297,10 +299,7 @@
     try {
       // Identity dirs (ownDataDirs) belong to this profile, not the shared
       // preset: strip them from allowWrite before saving.
-      const own = new Set([
-        ...(profile.ownDataDirs ?? []),
-        ...(profile.ownDataDirsResolved ?? []),
-      ]);
+      const own = new Set(ownDirsOf(profile));
       const input: SaveCustomPresetInput = {
         id: basedOn?.id ?? null,
         name,

@@ -19,7 +19,9 @@ use crate::activity::{
     ActivityStore, ParsedSidecarEvent, PendingAsk, RotatedLogWriter,
 };
 use crate::profiles::custom_presets::CustomPresetStore;
-use crate::profiles::schema::{entry_path, AppCategory, AppProfile, FilesystemPathEntry, NetworkConfig};
+use crate::profiles::schema::{
+    entry_path, literal_if_glob, AppCategory, AppProfile, FilesystemPathEntry, NetworkConfig,
+};
 use crate::profiles::store::ProfileStore;
 use crate::sidecar::{resolve_seccomp_path, resolve_sidecar_path};
 
@@ -156,8 +158,8 @@ fn session_summary(profile: &AppProfile, pid: u32) -> SessionSummary {
 
 /// Identity stamp for a PID, so a reused PID is never mistaken for the
 /// process we launched. Linux: /proc/<pid>/stat starttime (field 22).
-/// macOS: `ps` start time (minute resolution — `etime` ticks every second,
-/// so it would falsely flag a still-running process as reused).
+/// macOS: `ps -o lstart=` (invariant full timestamp at 1-second resolution;
+/// unlike `start=`, its format never changes as the process ages past 24h).
 #[cfg(target_os = "linux")]
 fn process_start_stamp(pid: u32) -> Option<String> {
     let stat = std::fs::read_to_string(format!("/proc/{pid}/stat")).ok()?;
@@ -169,7 +171,7 @@ fn process_start_stamp(pid: u32) -> Option<String> {
 #[cfg(target_os = "macos")]
 fn process_start_stamp(pid: u32) -> Option<String> {
     let out = std::process::Command::new("ps")
-        .args(["-o", "start=", "-p", &pid.to_string()])
+        .args(["-o", "lstart=", "-p", &pid.to_string()])
         .output()
         .ok()?;
     let stamp = String::from_utf8_lossy(&out.stdout).trim().to_string();
@@ -1174,13 +1176,25 @@ impl SessionManager {
                         libc::kill(*p as libc::pid_t, libc::SIGKILL);
                     }
                 }
+                let mut stopped = false;
                 for _ in 0..20 {
-                    if !pid_alive(pid) {
+                    let gone = {
+                        let sessions = self.sessions.lock().unwrap();
+                        sessions
+                            .get(profile_id)
+                            .map(|s| s.session_id != session_id)
+                            .unwrap_or(true)
+                    };
+                    if gone
+                        || !pid_alive(pid)
+                        || (pid_stamp.is_some() && process_start_stamp(pid) != pid_stamp)
+                    {
+                        stopped = true;
                         break;
                     }
                     std::thread::sleep(std::time::Duration::from_millis(50));
                 }
-                if pid_alive(pid) {
+                if !stopped {
                     return Err(format!(
                         "{} did not stop after SIGKILL — close it manually and retry",
                         profile_id
@@ -1296,6 +1310,25 @@ impl SessionManager {
         Ok(summary)
     }
 
+    /// Update a running session's `runtime_profile` from a newly persisted profile
+    /// while keeping launch-fixed fields (`telemetry`, `network.disabled`) that
+    /// `sandbox-runtime`'s `updateConfig()` forbids changing after `initialize()`.
+    fn sync_running_session_profile(
+        &self,
+        profile_id: &str,
+        saved: &AppProfile,
+    ) -> Option<AppProfile> {
+        let mut sessions = self.sessions.lock().unwrap();
+        let s = sessions.get_mut(profile_id)?;
+        let launch_telemetry = s.runtime_profile.sandbox.telemetry.clone();
+        let launch_net_disabled = s.runtime_profile.sandbox.network.disabled;
+        let mut live = saved.clone();
+        live.sandbox.telemetry = launch_telemetry;
+        live.sandbox.network.disabled = launch_net_disabled;
+        s.runtime_profile = live.clone();
+        Some(live)
+    }
+
     pub fn respond_to_ask(
         &self,
         app: &AppHandle,
@@ -1334,24 +1367,24 @@ impl SessionManager {
             AskDecision::AlwaysAllow => {
                 let seccomp = resolve_seccomp_path(app);
                 let store = ProfileStore::from_default_paths()?;
-                let mut profile = store.get(&ask.profile_id)?;
-                apply_domain_rule(&mut profile.sandbox.network, &host_port, true);
-                profile.customized = true;
-                if !profile
-                    .prompts
-                    .always_allowed_network
-                    .contains(&host_port)
-                {
-                    profile.prompts.always_allowed_network.push(host_port.clone());
-                }
-                let saved = store.save(&mut profile, seccomp.as_deref())?;
-                if let Some(s) = self.sessions.lock().unwrap().get_mut(&ask.profile_id) {
-                    s.runtime_profile = saved.clone();
-                }
-                if let Some(cfg_line) =
-                    serialize_runtime_control_config(&saved, seccomp.as_deref())
-                {
-                    self.send_control_line(&ask.profile_id, cfg_line);
+                let saved = store.update(&ask.profile_id, seccomp.as_deref(), |profile| {
+                    apply_domain_rule(&mut profile.sandbox.network, &host_port, true);
+                    profile.customized = true;
+                    if !profile
+                        .prompts
+                        .always_allowed_network
+                        .contains(&host_port)
+                    {
+                        profile.prompts.always_allowed_network.push(host_port.clone());
+                    }
+                    Ok(())
+                })?;
+                if let Some(live) = self.sync_running_session_profile(&ask.profile_id, &saved) {
+                    if let Some(cfg_line) =
+                        serialize_runtime_control_config(&live, seccomp.as_deref())
+                    {
+                        self.send_control_line(&ask.profile_id, cfg_line);
+                    }
                 }
                 let msg = format_ask_response_json(&ask.request_id, true, None)?;
                 self.send_control_line(&ask.profile_id, msg);
@@ -1360,14 +1393,13 @@ impl SessionManager {
             AskDecision::NeverAsk => {
                 let seccomp = resolve_seccomp_path(app);
                 let store = ProfileStore::from_default_paths()?;
-                let mut profile = store.get(&ask.profile_id)?;
-                if !profile.prompts.muted_network.contains(&host_port) {
-                    profile.prompts.muted_network.push(host_port.clone());
-                }
-                let saved = store.save(&mut profile, seccomp.as_deref())?;
-                if let Some(s) = self.sessions.lock().unwrap().get_mut(&ask.profile_id) {
-                    s.runtime_profile = saved.clone();
-                }
+                let saved = store.update(&ask.profile_id, seccomp.as_deref(), |profile| {
+                    if !profile.prompts.muted_network.contains(&host_port) {
+                        profile.prompts.muted_network.push(host_port.clone());
+                    }
+                    Ok(())
+                })?;
+                self.sync_running_session_profile(&ask.profile_id, &saved);
                 let msg =
                     format_ask_response_json(&ask.request_id, false, Some("muted-by-user"))?;
                 self.send_control_line(&ask.profile_id, msg);
@@ -1394,15 +1426,15 @@ impl SessionManager {
         let seccomp = resolve_seccomp_path(app);
         if permanent {
             let store = ProfileStore::from_default_paths()?;
-            let mut profile = store.get(profile_id)?;
-            apply_domain_rule(&mut profile.sandbox.network, target, allow);
-            profile.customized = true;
-            let saved = store.save(&mut profile, seccomp.as_deref())?;
-            if let Some(s) = self.sessions.lock().unwrap().get_mut(profile_id) {
-                s.runtime_profile = saved.clone();
-            }
-            if let Some(cfg_line) = serialize_runtime_control_config(&saved, seccomp.as_deref()) {
-                self.send_control_line(profile_id, cfg_line);
+            let saved = store.update(profile_id, seccomp.as_deref(), |profile| {
+                apply_domain_rule(&mut profile.sandbox.network, target, allow);
+                profile.customized = true;
+                Ok(())
+            })?;
+            if let Some(live) = self.sync_running_session_profile(profile_id, &saved) {
+                if let Some(cfg_line) = serialize_runtime_control_config(&live, seccomp.as_deref()) {
+                    self.send_control_line(profile_id, cfg_line);
+                }
             }
             let _ = app.emit("sandbox-it://profile-updated", &saved);
         } else {
@@ -1458,35 +1490,38 @@ impl SessionManager {
         let trimmed = checked_allow_path(path)?;
         let seccomp = resolve_seccomp_path(app);
         let store = ProfileStore::from_default_paths()?;
-        let mut profile = store.get(profile_id)?;
-        // A deny rule beats an allow at launch, so a grant under a covered deny
-        // entry would silently do nothing: refuse and point at the Files tab.
-        let working_dir = expand_tilde_working_dir(
-            profile.target.working_dir.as_deref(),
-            dirs::home_dir().as_deref(),
-        );
-        if let Some(entry) =
-            deny_covering(&profile.sandbox.filesystem.deny_write, &trimmed, working_dir.as_deref())
-        {
-            return Err(format!(
-                "Path is covered by a deny-write rule (\"{}\"); remove it in the Files & folders tab first.",
-                entry
-            ));
-        }
-        if let Some(entry) =
-            deny_covering(&profile.sandbox.filesystem.deny_read, &trimmed, working_dir.as_deref())
-        {
-            return Err(format!(
-                "Path is covered by a deny-read rule (\"{}\"); remove it in the Files & folders tab first.",
-                entry
-            ));
-        }
-        apply_path_allow_rule(&mut profile, &trimmed);
-        profile.customized = true;
-        let saved = store.save(&mut profile, seccomp.as_deref())?;
-        if let Some(s) = self.sessions.lock().unwrap().get_mut(profile_id) {
-            s.runtime_profile = saved.clone();
-        }
+        let saved = store.update(profile_id, seccomp.as_deref(), |profile| {
+            // A deny rule beats an allow at launch, so a grant under a covered deny
+            // entry would silently do nothing: refuse and point at the Files tab.
+            let working_dir = expand_tilde_working_dir(
+                profile.target.working_dir.as_deref(),
+                dirs::home_dir().as_deref(),
+            );
+            if let Some(entry) = deny_covering(
+                &profile.sandbox.filesystem.deny_write,
+                &trimmed,
+                working_dir.as_deref(),
+            ) {
+                return Err(format!(
+                    "Path is covered by a deny-write rule (\"{}\"); remove it in the Files & folders tab first.",
+                    entry
+                ));
+            }
+            if let Some(entry) = deny_covering(
+                &profile.sandbox.filesystem.deny_read,
+                &trimmed,
+                working_dir.as_deref(),
+            ) {
+                return Err(format!(
+                    "Path is covered by a deny-read rule (\"{}\"); remove it in the Files & folders tab first.",
+                    entry
+                ));
+            }
+            apply_path_allow_rule(profile, &trimmed);
+            profile.customized = true;
+            Ok(())
+        })?;
+        self.sync_running_session_profile(profile_id, &saved);
         // Filesystem enforcement is fixed at launch on both platforms, so no
         // live control swap: the persisted rule applies on next launch.
         let _ = app.emit("sandbox-it://profile-updated", &saved);
@@ -1509,7 +1544,8 @@ fn apply_domain_rule(network: &mut NetworkConfig, target: &str, allow: bool) {
 }
 
 /// Validate an Allow target from telemetry: absolute (or ~/), wildcard-free,
-/// no NUL. Trailing slashes are trimmed (the runtime strips them too).
+/// no NUL, no parent-directory traversal (`..`). Trailing slashes are trimmed
+/// (the runtime strips them too).
 fn checked_allow_path(path: &str) -> Result<String, String> {
     let trimmed = path.trim().trim_end_matches('/');
     if trimmed.is_empty() || trimmed.contains('*') {
@@ -1518,15 +1554,46 @@ fn checked_allow_path(path: &str) -> Result<String, String> {
     if trimmed.contains('\0') {
         return Err("Path cannot contain a NUL byte".to_string());
     }
-    if !(trimmed.starts_with('/') || trimmed.starts_with("~/")) {
+    if Path::new(trimmed)
+        .components()
+        .any(|c| matches!(c, std::path::Component::ParentDir))
+    {
+        return Err("Path cannot contain parent-directory traversal (..)".to_string());
+    }
+    if !(trimmed.starts_with('/') || (trimmed.starts_with("~/") && trimmed.len() > 2)) {
         return Err("Path must be absolute or start with ~/".to_string());
     }
     Ok(trimmed.to_string())
 }
 
+fn resolve_path_for_prefix(
+    raw: &str,
+    home: Option<&Path>,
+    working_dir: Option<&Path>,
+) -> Option<PathBuf> {
+    if raw == "~" {
+        home.map(Path::to_path_buf)
+    } else if let Some(rest) = raw.strip_prefix("~/") {
+        home.map(|h| h.join(rest))
+    } else if raw.starts_with('/') {
+        Some(PathBuf::from(raw))
+    } else {
+        working_dir.map(|w| w.join(raw))
+    }
+}
+
+fn normalize_prefix_str(path: &Path) -> String {
+    let s = path.to_string_lossy();
+    if s == "/" {
+        "/".to_string()
+    } else {
+        s.trim_end_matches('/').to_string()
+    }
+}
+
 /// The first deny entry covering `path` exactly or as an ancestor dir. Relative
 /// entries resolve against the profile working dir (matching the runtime's
-/// normalizePathForSandbox); glob entries are skipped.
+/// normalizePathForSandbox); plain glob entries containing `*` are skipped.
 /// shortcut: string-level match ignores symlinks; upgrade to canonicalized
 /// comparison if symlinked deny dirs cause false negatives.
 fn deny_covering(
@@ -1534,20 +1601,28 @@ fn deny_covering(
     path: &str,
     working_dir: Option<&Path>,
 ) -> Option<String> {
+    let home = dirs::home_dir();
+    let target_path = resolve_path_for_prefix(path, home.as_deref(), working_dir)
+        .unwrap_or_else(|| PathBuf::from(path));
+    let target = normalize_prefix_str(&target_path);
     for entry in deny {
         let raw = entry_path(entry);
-        if raw.is_empty() || raw.contains('*') {
+        if raw.is_empty() {
             continue;
         }
-        let base = if let Some(rest) = raw.strip_prefix("~/") {
-            dirs::home_dir()?.join(rest)
-        } else if raw.starts_with('/') {
-            PathBuf::from(raw)
-        } else {
-            working_dir?.join(raw)
+        if matches!(entry, FilesystemPathEntry::Plain(_)) && raw.contains('*') {
+            continue;
+        }
+        let Some(base_path) = resolve_path_for_prefix(raw, home.as_deref(), working_dir) else {
+            continue;
         };
-        let base = base.to_string_lossy().trim_end_matches('/').to_string();
-        if path == base || path.starts_with(&format!("{base}/")) {
+        let base = normalize_prefix_str(&base_path);
+        let covered = if base == "/" {
+            target.starts_with('/')
+        } else {
+            target == base || target.starts_with(&format!("{base}/"))
+        };
+        if covered {
             return Some(raw.to_string());
         }
     }
@@ -1555,7 +1630,9 @@ fn deny_covering(
 }
 
 /// Record a user-approved blocked-write path: make it writable and remember it
-/// as the app's own data dir (protected, re-merged on preset switch).
+/// as the app's own data dir (protected, re-merged on preset switch). Paths
+/// containing glob metacharacters (`?`, `[`, `]`, `{`, `}`) are stored as
+/// literal entries so the runtime never expands them into wider grants.
 fn apply_path_allow_rule(profile: &mut AppProfile, path: &str) {
     if !profile
         .sandbox
@@ -1564,7 +1641,7 @@ fn apply_path_allow_rule(profile: &mut AppProfile, path: &str) {
         .iter()
         .any(|e| entry_path(e) == path)
     {
-        profile.sandbox.filesystem.allow_write.push(path.to_string().into());
+        profile.sandbox.filesystem.allow_write.push(literal_if_glob(path));
     }
     if !profile.own_data_dirs.iter().any(|d| d == path) {
         profile.own_data_dirs.push(path.to_string());
@@ -1962,50 +2039,135 @@ pub fn headless_launch_conflicts(profile_id: &str) -> Result<Vec<LaunchConflict>
             .file_name()
             .map(|n| n.to_string_lossy().into_owned())
             .unwrap_or_default();
-        let mut parentage = HashMap::new();
-        let mut conflicts = Vec::new();
-        let mut any_sandboxed_process = false;
-        if let Ok(entries) = std::fs::read_dir("/proc") {
-            for entry in entries.flatten() {
+        let mut entries = Vec::new();
+        if let Ok(read_entries) = std::fs::read_dir("/proc") {
+            for entry in read_entries.flatten() {
                 let Ok(pid) = entry.file_name().to_string_lossy().parse::<u32>() else {
                     continue;
                 };
-                if is_sandboxed_comm(&crate::proc_tree::comm_of("/proc", pid)) {
-                    any_sandboxed_process = true;
-                }
-                if let Ok(stat) = std::fs::read_to_string(entry.path().join("stat")) {
-                    if let Some(close) = stat.rfind(')') {
-                        if let Some(ppid) = stat[close + 1..]
+                let comm = crate::proc_tree::comm_of("/proc", pid);
+                let cmdline = if is_sandboxed_comm(&comm) {
+                    std::fs::read(entry.path().join("cmdline")).unwrap_or_default()
+                } else {
+                    Vec::new()
+                };
+                let ppid = std::fs::read_to_string(entry.path().join("stat"))
+                    .ok()
+                    .and_then(|stat| {
+                        let close = stat.rfind(')')?;
+                        stat[close + 1..]
                             .split_whitespace()
                             .nth(1)
                             .and_then(|v| v.parse::<u32>().ok())
-                        {
-                            parentage.insert(pid, ppid);
-                        }
-                    }
-                }
-                if !exclude.contains(&pid) {
-                    if let Ok(link) = std::fs::read_link(entry.path().join("exe")) {
-                        if link == exe {
-                            conflicts.push(LaunchConflict {
-                                pid,
-                                name: name.clone(),
-                            });
-                        }
-                    }
-                }
+                    });
+                let exe_matches = !exclude.contains(&pid)
+                    && std::fs::read_link(entry.path().join("exe"))
+                        .map(|link| link == exe)
+                        .unwrap_or(false);
+                entries.push(LinuxProcEntry {
+                    pid,
+                    ppid,
+                    comm,
+                    cmdline,
+                    exe_matches,
+                });
             }
         }
-        conflicts.retain(|c| !has_sandboxed_ancestor_in_linux(&parentage, c.pid));
-        // A daemonised backend reparents to init (ppid 1) and loses its
-        // sandboxed ancestry; when a sandbox process is running, a ppid-1
-        // match is more likely that backend than a genuine external instance.
-        if any_sandboxed_process {
-            conflicts.retain(|c| parentage.get(&c.pid).copied() != Some(1));
-        }
-        conflicts.sort_by_key(|c| c.pid);
-        Ok(conflicts)
+        Ok(collect_linux_headless_conflicts(&entries, profile_id, &name, &exclude))
     }
+}
+
+#[cfg(target_os = "linux")]
+#[derive(Clone)]
+struct LinuxProcEntry {
+    pid: u32,
+    ppid: Option<u32>,
+    comm: String,
+    cmdline: Vec<u8>,
+    exe_matches: bool,
+}
+
+#[cfg(target_os = "linux")]
+fn cmdline_matches_profile(raw: &[u8], profile_id: &str) -> bool {
+    let settings_suffix = format!("/{profile_id}.sandbox.json");
+    let args: Vec<String> = raw
+        .split(|&b| b == 0)
+        .filter(|part| !part.is_empty())
+        .map(|part| String::from_utf8_lossy(part).into_owned())
+        .collect();
+    args.iter().any(|arg| arg.ends_with(&settings_suffix))
+        || args.windows(2).any(|w| w[0] == "--run" && w[1] == profile_id)
+}
+
+#[cfg(target_os = "linux")]
+fn has_sandboxed_ancestor_in_map(
+    parentage: &HashMap<u32, u32>,
+    comms: &HashMap<u32, String>,
+    pid: u32,
+) -> bool {
+    let mut cur = pid;
+    for _ in 0..32 {
+        let Some(ppid) = parentage.get(&cur).copied() else {
+            return false;
+        };
+        if ppid == 0 {
+            return false;
+        }
+        if comms
+            .get(&ppid)
+            .is_some_and(|comm| is_sandboxed_comm(comm))
+        {
+            return true;
+        }
+        cur = ppid;
+    }
+    false
+}
+
+#[cfg(target_os = "linux")]
+fn collect_linux_headless_conflicts(
+    entries: &[LinuxProcEntry],
+    profile_id: &str,
+    target_name: &str,
+    exclude: &HashSet<u32>,
+) -> Vec<LaunchConflict> {
+    let mut parentage = HashMap::new();
+    let mut comms = HashMap::new();
+    let mut profile_sandbox_running = false;
+    let mut conflicts = Vec::new();
+
+    for e in entries {
+        comms.insert(e.pid, e.comm.clone());
+        if let Some(ppid) = e.ppid {
+            parentage.insert(e.pid, ppid);
+        }
+        if !exclude.contains(&e.pid)
+            && is_sandboxed_comm(&e.comm)
+            && cmdline_matches_profile(&e.cmdline, profile_id)
+        {
+            profile_sandbox_running = true;
+        }
+        if !exclude.contains(&e.pid) && e.exe_matches {
+            conflicts.push(LaunchConflict {
+                pid: e.pid,
+                name: target_name.to_string(),
+            });
+        }
+    }
+
+    conflicts.retain(|c| !has_sandboxed_ancestor_in_map(&parentage, &comms, c.pid));
+    // A daemonised backend reparents to init (ppid 1) or systemd --user
+    // and loses its sandboxed ancestry; when another sandbox process for this
+    // profile is running, suppress those reparented matches.
+    if profile_sandbox_running {
+        conflicts.retain(|c| match parentage.get(&c.pid).copied() {
+            Some(1) => false,
+            Some(ppid) => comms.get(&ppid).map(String::as_str) != Some("systemd"),
+            None => true,
+        });
+    }
+    conflicts.sort_by_key(|c| c.pid);
+    conflicts
 }
 
 fn is_sandboxed_comm(comm: &str) -> bool {
@@ -2015,24 +2177,6 @@ fn is_sandboxed_comm(comm: &str) -> bool {
         .unwrap_or(comm)
         .to_lowercase();
     base == "sandbox-it" || base == "bwrap" || base == "sandbox-exec" || base.starts_with("srt-sidecar")
-}
-
-#[cfg(target_os = "linux")]
-fn has_sandboxed_ancestor_in_linux(parentage: &HashMap<u32, u32>, pid: u32) -> bool {
-    let mut cur = pid;
-    for _ in 0..32 {
-        let Some(ppid) = parentage.get(&cur).copied() else {
-            return false;
-        };
-        if ppid == 0 {
-            return false;
-        }
-        if is_sandboxed_comm(&crate::proc_tree::comm_of("/proc", ppid)) {
-            return true;
-        }
-        cur = ppid;
-    }
-    false
 }
 
 #[cfg(target_os = "macos")]
@@ -2283,7 +2427,14 @@ mod tests {
         assert!(checked_allow_path("foo.txt").is_err());
         assert!(checked_allow_path("~/x*").is_err());
         assert!(checked_allow_path("/tmp\0x").is_err());
+        assert!(checked_allow_path("/tmp/../home/u/.ssh").is_err());
+        assert!(checked_allow_path("~/../etc/passwd").is_err());
+        assert!(checked_allow_path("~").is_err());
+        assert!(checked_allow_path("~/").is_err());
+        assert!(checked_allow_path("/").is_err());
         assert_eq!(checked_allow_path("/tmp/x/").unwrap(), "/tmp/x");
+        assert_eq!(checked_allow_path("/tmp/foo..bar").unwrap(), "/tmp/foo..bar");
+        assert_eq!(checked_allow_path("/tmp/dir[1]").unwrap(), "/tmp/dir[1]");
         assert_eq!(
             checked_allow_path("~/Library/Application Support/App").unwrap(),
             "~/Library/Application Support/App"
@@ -2294,13 +2445,19 @@ mod tests {
     fn test_deny_covering_matches_baseline_and_working_dir_entries() {
         let home = dirs::home_dir().expect("home");
         let deny = vec![
-            "~/.ssh".to_string().into(),
             ".env".to_string().into(),
+            "~/.ssh".to_string().into(),
             "~/.config/*".to_string().into(),
         ];
+        // Relative .env before ~/.ssh with working_dir: None must NOT short-circuit.
         assert_eq!(
             deny_covering(&deny, &format!("{}/.ssh/id_rsa", home.to_string_lossy()), None)
                 .as_deref(),
+            Some("~/.ssh")
+        );
+        // ~/ target must match ~/.ssh deny rule.
+        assert_eq!(
+            deny_covering(&deny, "~/.ssh/id_rsa", None).as_deref(),
             Some("~/.ssh")
         );
         assert_eq!(deny_covering(&deny, "/tmp/other", None), None);
@@ -2308,6 +2465,151 @@ mod tests {
             deny_covering(&deny, "/home/u/proj/.env", Some(Path::new("/home/u/proj"))).as_deref(),
             Some(".env")
         );
+        // Exact "~" deny covers both ~/foo and $HOME/foo.
+        let home_deny: Vec<FilesystemPathEntry> = vec!["~".to_string().into()];
+        assert_eq!(deny_covering(&home_deny, "~/foo", None).as_deref(), Some("~"));
+        assert_eq!(
+            deny_covering(&home_deny, &format!("{}/foo", home.to_string_lossy()), None).as_deref(),
+            Some("~")
+        );
+        // Root "/" deny covers absolute paths.
+        let root_deny: Vec<FilesystemPathEntry> = vec!["/".to_string().into()];
+        assert_eq!(deny_covering(&root_deny, "/tmp/x", None).as_deref(), Some("/"));
+    }
+
+    #[test]
+    fn test_apply_path_allow_rule_uses_literal_for_glob_metachars() {
+        let mut profile = dummy_profile(false, None);
+        apply_path_allow_rule(&mut profile, "/tmp/dir[1]");
+        assert!(matches!(
+            profile.sandbox.filesystem.allow_write.last(),
+            Some(FilesystemPathEntry::Literal { path, literal: true }) if path == "/tmp/dir[1]"
+        ));
+    }
+
+    #[test]
+    fn test_sync_running_session_profile_preserves_launch_fixed_fields() {
+        let manager = SessionManager::default();
+        let mut launch_profile = dummy_profile(false, None);
+        launch_profile.id = "firefox".to_string();
+        launch_profile.sandbox.telemetry = None;
+        launch_profile.sandbox.network.disabled = None;
+
+        manager.sessions.lock().unwrap().insert(
+            "firefox".to_string(),
+            ActiveSession {
+                summary: session_summary(&launch_profile, 1234),
+                control: None,
+                runtime_profile: launch_profile,
+                session_id: 1,
+                pid_stamp: None,
+            },
+        );
+
+        let mut saved = dummy_profile(false, Some(true));
+        saved.id = "firefox".to_string();
+        saved.sandbox.telemetry = Some(crate::profiles::schema::TelemetryConfig {
+            filesystem: Some(false),
+        });
+        saved
+            .sandbox
+            .network
+            .allowed_domains
+            .push("api.example.com:443".to_string());
+
+        let live = manager
+            .sync_running_session_profile("firefox", &saved)
+            .expect("active session");
+        assert_eq!(live.sandbox.telemetry, None);
+        assert_eq!(live.sandbox.network.disabled, None);
+        assert!(live
+            .sandbox
+            .network
+            .allowed_domains
+            .contains(&"api.example.com:443".to_string()));
+
+        let json = serialize_runtime_control_config(&live, None).expect("serializes");
+        assert!(
+            !json.contains("\"telemetry\""),
+            "live update_config must not flip launch-fixed telemetry: {json}"
+        );
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn test_collect_linux_headless_conflicts_ignores_self_and_other_profiles() {
+        let proc_entry = |pid, ppid, comm: &str, cmdline: &[u8], exe_matches| LinuxProcEntry {
+            pid,
+            ppid,
+            comm: comm.to_string(),
+            cmdline: cmdline.to_vec(),
+            exe_matches,
+        };
+        let systemd_pid = 100;
+        let self_pid = 200;
+        let ext_systemd = 300;
+        let ext_shell = 301;
+        let ext_init = 302;
+        let bwrap_pid = 400;
+        let child_in_sandbox = 401;
+        let exclude = HashSet::from([self_pid]);
+
+        let base = vec![
+            proc_entry(systemd_pid, Some(1), "systemd", b"", false),
+            proc_entry(self_pid, Some(systemd_pid), "sandbox-it", b"sandbox-it\0--run\0firefox\0", false),
+            proc_entry(ext_systemd, Some(systemd_pid), "firefox", b"", true),
+            proc_entry(ext_shell, Some(999), "firefox", b"", true),
+            proc_entry(ext_init, Some(1), "firefox", b"", true),
+            proc_entry(bwrap_pid, Some(1), "bwrap", b"", false),
+            proc_entry(child_in_sandbox, Some(bwrap_pid), "firefox", b"", true),
+        ];
+
+        // Self PID must not suppress systemd/init-parented external copies.
+        let pids: Vec<u32> = collect_linux_headless_conflicts(&base, "firefox", "firefox", &exclude)
+            .into_iter()
+            .map(|c| c.pid)
+            .collect();
+        assert_eq!(pids, vec![ext_systemd, ext_shell, ext_init]);
+
+        // Other profile's sandbox and prefix-similar "--run firefox2" must not suppress firefox.
+        let mut with_other = base.clone();
+        with_other.push(proc_entry(
+            500,
+            Some(1),
+            "srt-sidecar",
+            b"srt-sidecar\0--settings\0/r/chrome.sandbox.json\0",
+            false,
+        ));
+        with_other.push(proc_entry(
+            501,
+            Some(1),
+            "sandbox-it",
+            b"sandbox-it\0--run\0firefox2\0",
+            false,
+        ));
+        let pids: Vec<u32> =
+            collect_linux_headless_conflicts(&with_other, "firefox", "firefox", &exclude)
+                .into_iter()
+                .map(|c| c.pid)
+                .collect();
+        assert_eq!(pids, vec![ext_systemd, ext_shell, ext_init]);
+
+        // Another running sandbox for this exact profile suppresses ppid==1 / systemd daemons
+        // while still reporting normal shell-parented external instances.
+        let mut with_same = base;
+        with_same.push(proc_entry(
+            600,
+            Some(1),
+            "srt-sidecar",
+            b"srt-sidecar\0--settings\0/r/firefox.sandbox.json\0",
+            false,
+        ));
+        let pids: Vec<u32> =
+            collect_linux_headless_conflicts(&with_same, "firefox", "firefox", &exclude)
+                .into_iter()
+                .map(|c| c.pid)
+                .collect();
+        assert_eq!(pids, vec![ext_shell]);
     }
 
     #[test]

@@ -6,7 +6,7 @@
   import Switch from '$lib/components/ui/switch/Switch.svelte';
   import ModifiedField from '$lib/components/ModifiedField.svelte';
   import { degradedCapabilities, requiredCapabilities } from '$lib/app-compat';
-  import { diffSandbox } from '$lib/preset-diff';
+  import { diffSandbox, ownDirsOf } from '$lib/preset-diff';
   import type { SandboxFieldKey } from '$lib/preset-diff';
   import type { AppProfile, CapabilitiesConfig, SandboxRuntimeConfig } from '$lib/types/profile';
   import { cloneProfile, persistProfile, resetSandboxField, withFileTelemetry } from './profile-edit';
@@ -25,7 +25,14 @@
   let saveError = $state<string | null>(null);
   let newDevicePath = $state('');
 
-  const changed = $derived(diffSandbox({ sandbox: profile.sandbox, baseline, inference: profile.inferenceServers }));
+  const changed = $derived(
+    diffSandbox({
+      sandbox: profile.sandbox,
+      baseline,
+      inference: profile.inferenceServers,
+      ownDataDirs: ownDirsOf(profile),
+    }),
+  );
 
   /** File-block telemetry in the Activity log (default on; runtime telemetry.filesystem). */
   const telemetryOn = $derived(profile.sandbox.telemetry?.filesystem ?? true);
@@ -348,7 +355,7 @@
     </Card>
   {/if}
 
-  {#if expertMode && !isMacOS}
+  {#if expertMode}
     <Card class="p-4 space-y-3">
       <div class="flex items-center justify-between gap-2">
         <h3 class="text-sm font-semibold">File activity telemetry</h3>
@@ -361,7 +368,9 @@
           <p class="text-xs font-medium">Log file-block events</p>
           <p class="text-[11px] text-muted-foreground">
             {telemetryOn
-              ? 'Show blocked file reads and writes from this app in the Activity log.'
+              ? isMacOS
+                ? 'Show blocked file reads and writes from this app in the Activity log.'
+                : 'Show blocked file writes from this app in the Activity log.'
               : 'Off — file-block events are hidden from the Activity log; network and session events still appear.'}
           </p>
         </div>
