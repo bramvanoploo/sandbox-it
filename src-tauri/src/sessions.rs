@@ -1411,7 +1411,14 @@ impl SessionManager {
         if profile.own_data_dirs.iter().any(|d| d == &candidate) {
             return;
         }
-        let _ = std::fs::create_dir_all(home.join(candidate.trim_start_matches("~/")));
+        let target = home.join(candidate.trim_start_matches("~/"));
+        // A symlinked own-dir could redirect the grant elsewhere; only real dirs auto-allow.
+        if std::fs::symlink_metadata(&target)
+            .map(|m| m.file_type().is_symlink())
+            .unwrap_or(false)
+        {
+            return;
+        }
         let Ok(store) = ProfileStore::from_default_paths() else {
             return;
         };
@@ -1427,6 +1434,9 @@ impl SessionManager {
         if !changed {
             return;
         }
+        // Create the folder only once the grant is persisted, so a failed write
+        // leaves no orphan dir behind.
+        let _ = std::fs::create_dir_all(&target);
         // Keep the running session and the UI in step, exactly as the manual Allow does.
         self.sync_running_session_profile(profile_id, &saved);
         let _ = app.emit("sandbox-it://profile-updated", &saved);
