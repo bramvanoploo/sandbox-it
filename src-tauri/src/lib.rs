@@ -40,6 +40,27 @@ pub fn set_hidden_launch() {
 pub fn is_hidden_launch() -> bool {
     HIDDEN_LAUNCH.load(Ordering::Relaxed)
 }
+
+static WINDOW_SHOWN: AtomicBool = AtomicBool::new(false);
+
+pub fn mark_window_shown() {
+    WINDOW_SHOWN.store(true, Ordering::Relaxed);
+}
+
+/// A hidden launcher GUI exists only to own the tray, so it quits once its last
+/// session ends — never while one is running, and never after the user opened
+/// the window.
+fn should_exit_when_idle(hidden_launch: bool, window_shown: bool, session_count: usize) -> bool {
+    hidden_launch && !window_shown && session_count == 0
+}
+
+pub fn exit_if_idle(app: &tauri::AppHandle) {
+    let count = app.state::<sessions::SessionManager>().list_sessions().len();
+    if !should_exit_when_idle(is_hidden_launch(), WINDOW_SHOWN.load(Ordering::Relaxed), count) {
+        return;
+    }
+    app.exit(0);
+}
 static PENDING_NAVIGATE: OnceLock<Mutex<Option<PendingNavigation>>> = OnceLock::new();
 
 fn should_show_window(start_hidden: bool, tray_init_ok: bool) -> bool {
@@ -76,6 +97,7 @@ pub fn apply_initial_window_bg(window: &tauri::WebviewWindow) {
 /// destroyed by close-to-tray / start-hidden. Returns `true` when recreated.
 pub fn show_or_recreate_main_window(app: &tauri::AppHandle) -> bool {
     if let Some(window) = app.get_webview_window("main") {
+        mark_window_shown();
         let _ = window.show();
         let _ = window.unminimize();
         let _ = window.emit("sandbox-it://window-visibility", true);
@@ -89,6 +111,7 @@ pub fn show_or_recreate_main_window(app: &tauri::AppHandle) -> bool {
     match tauri::WebviewWindowBuilder::from_config(app, cfg) {
         Ok(builder) => match builder.visible(true).build() {
             Ok(window) => {
+                mark_window_shown();
                 apply_initial_window_bg(&window);
                 apply_window_icon(app, &settings::load_settings().theme_mode);
                 let _ = window.show();
@@ -120,7 +143,15 @@ fn take_pending_navigation() -> Option<PendingNavigation> {
 
 #[cfg(test)]
 mod tests {
-    use super::should_show_window;
+    use super::{should_exit_when_idle, should_show_window};
+
+    #[test]
+    fn test_should_exit_when_idle() {
+        assert!(should_exit_when_idle(true, false, 0));
+        assert!(!should_exit_when_idle(true, false, 1));
+        assert!(!should_exit_when_idle(true, true, 0));
+        assert!(!should_exit_when_idle(false, false, 0));
+    }
 
     #[test]
     fn test_should_show_window_truth_table() {
@@ -175,6 +206,7 @@ pub fn run() {
                 if should_show_window(app_settings.start_hidden || is_hidden_launch(), tray_ok) {
                     apply_initial_window_bg(&window);
                     apply_window_icon(app.handle(), &app_settings.theme_mode);
+                    mark_window_shown();
                     let _ = window.show();
                 } else {
                     // Destroy the hidden webview so no WebKit processes linger at idle.

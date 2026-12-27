@@ -731,6 +731,7 @@ impl SessionManager {
 
         if removed {
             self.emit_sessions_and_refresh_trays(app, false);
+            crate::exit_if_idle(app);
         }
     }
 

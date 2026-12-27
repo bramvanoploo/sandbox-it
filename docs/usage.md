@@ -40,7 +40,7 @@ Each profile carries an **expert mode** switch (default off) that reveals advanc
 
 ## Tray & windows
 
-The system tray lists active sessions and navigates to them. Settings control start-on-login (XDG autostart on Linux, LaunchAgent on macOS — effective at next login), start-hidden, close-to-tray, UI scale, and theme (system full/accent, light, dark).
+The system tray lists active sessions and navigates to them. Quit is unavailable while a session runs, so the surface outlives nothing it still needs to serve. Settings control start-on-login (XDG autostart on Linux, LaunchAgent on macOS — effective at next login), start-hidden, close-to-tray, UI scale, and theme (system full/accent, light, dark).
 
 ## Diagnostics
 

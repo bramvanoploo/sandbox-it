@@ -393,10 +393,12 @@ fn build_app_tray_menu(
     builder = builder.item(&sandbox_toggle_item(app, &session.profile_id, session.mode)?);
     builder = builder.text(format!("close:{}", session.profile_id), "Close Application");
 
-    let menu = builder
-        .text("quit-tray", "Quit Sandbox-It (keeps running apps alive)")
-        .build()
+    let quit = MenuItemBuilder::with_id("quit-tray", "Quit Sandbox-It (keeps running apps alive)")
+        .enabled(tray_quit_available(app.state::<SessionManager>().list_sessions().len()))
+        .build(app)
         .map_err(|e| e.to_string())?;
+
+    let menu = builder.item(&quit).build().map_err(|e| e.to_string())?;
     Ok(AppTrayMenu {
         menu,
         allowed_item,
@@ -578,6 +580,12 @@ fn update_menu_label() -> Option<String> {
     ))
 }
 
+/// Quit would kill the only control surface while apps are running, so it is
+/// unavailable until the last session ends.
+fn tray_quit_available(session_count: usize) -> bool {
+    session_count == 0
+}
+
 fn build_tray_menu(
     app: &AppHandle,
     sessions: &[SessionSummary],
@@ -649,9 +657,14 @@ fn build_tray_menu(
         }
     }
 
+    let quit = MenuItemBuilder::with_id("quit-tray", "Quit Tray (keeps running apps alive)")
+        .enabled(tray_quit_available(sessions.len()))
+        .build(app)
+        .map_err(|e| e.to_string())?;
+
     builder
         .text("open-main", "Open Sandbox-It")
-        .text("quit-tray", "Quit Tray (keeps running apps alive)")
+        .item(&quit)
         .build()
         .map_err(|e| e.to_string())
 }
@@ -1291,6 +1304,12 @@ mod tests {
             session_tray_state(&mk_session("audacity", "offline-studio", SessionMode::Bypassed, 0), "offline-studio", &profiles, &cats),
             TrayState::Bypassed
         );
+    }
+
+    #[test]
+    fn test_tray_quit_available() {
+        assert!(tray_quit_available(0));
+        assert!(!tray_quit_available(1));
     }
 
     #[test]
