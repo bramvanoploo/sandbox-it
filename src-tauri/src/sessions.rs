@@ -1562,22 +1562,29 @@ fn auto_allow_own_home_dir(
     let Some(candidate) = app_home_dir_candidate(path, &home, &names) else {
         return;
     };
+    // Already granted: nothing to write and nothing new to report.
+    if profile.own_data_dirs.iter().any(|d| d == &candidate) {
+        return;
+    }
     let _ = std::fs::create_dir_all(home.join(candidate.trim_start_matches("~/")));
     let Ok(store) = ProfileStore::from_default_paths() else {
         return;
     };
     let mut changed = false;
-    if store
-        .update(profile_id, resolve_seccomp_path(app).as_deref(), |p| {
-            // An explicit deny-write rule wins: never fight it.
-            changed = grant_blocked_path_on_profile(p, &candidate, PathGrant::Write).unwrap_or(false);
-            Ok(())
-        })
-        .is_err()
-        || !changed
-    {
+    let saved = match store.update(profile_id, resolve_seccomp_path(app).as_deref(), |p| {
+        // An explicit deny-write rule wins: never fight it.
+        changed = grant_blocked_path_on_profile(p, &candidate, PathGrant::Write).unwrap_or(false);
+        Ok(())
+    }) {
+        Ok(profile) => profile,
+        Err(_) => return,
+    };
+    if !changed {
         return;
     }
+    // Keep the running session and the UI in step, exactly as the manual Allow does.
+    manager.sync_running_session_profile(profile_id, &saved);
+    let _ = app.emit("sandbox-it://profile-updated", &saved);
     let _ = app.emit(
         "sandbox-it://own-dir-allowed",
         OwnDirAllowed {

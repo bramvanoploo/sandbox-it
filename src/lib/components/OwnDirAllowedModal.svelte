@@ -34,8 +34,8 @@
       <div class="min-w-0 space-y-1">
         <h3 id="own-dir-title" class="text-sm font-semibold">Sandbox settings updated</h3>
         <p class="text-xs text-muted-foreground">
-          <strong>{allowed.appName}</strong> could not write its own folder, so it is now allowed to
-          read and write it. This folder belongs to the app and stays allowed across preset
+          <strong>{allowed.appName}</strong> could not write its own folder. It is now recorded as an
+          allowed folder, so it works the next time the app launches, and stays allowed across preset
           switches.
         </p>
         <ul class="text-xs font-mono bg-muted/70 rounded px-2 py-1.5">
