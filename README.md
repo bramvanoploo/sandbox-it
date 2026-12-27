@@ -40,7 +40,7 @@ Sandbox-It gives each app a minimal, explicit policy — the files it may write,
 - **Custom presets** — save any tuned configuration as a reusable category-scoped or global preset, and apply, promote, demote, or delete it from the wizard or Overview tab.
 - **Preset modification indication** — the Overview tab marks a tuned preset as modified and lists exactly what changed, and auto-activates a built-in or custom preset once the configuration matches it exactly.
 - **App catalog with recognition** — ~21,500 known Linux and macOS apps map straight to a category and preset; unknown commands fall back to a heuristic wizard.
-- **Crash prevention** — toggles that would break the app are locked or warned (capabilities its app type requires), the app's own data/config dirs stay writable and protected from deny rules, and an already-broken profile is flagged on Overview.
+- **Crash prevention** — toggles that would break the app are locked or warned (capabilities its app type requires), the app's own data/config dirs stay writable and protected from deny rules (a blocked write to the app's own folder is allowed automatically and the user is told), and an already-broken profile is flagged on Overview.
 
 ### AI Agent Protection
 
