@@ -626,7 +626,7 @@ impl SessionManager {
                 let is_blocked = pushed.outcome == ActivityOutcome::Blocked;
                 self.enqueue_activity_emit(app, pushed, is_blocked);
                 if denied_own_dir {
-                    auto_allow_own_home_dir(self, app, profile_id, &denied_target);
+                    self.auto_allow_own_home_dir(app, profile_id, &denied_target);
                 }
             }
             ParsedSidecarEvent::Exit { code, signal } => {
@@ -1387,6 +1387,66 @@ impl SessionManager {
         let _ = app.emit("sandbox-it://profile-updated", &saved);
         Ok(())
     }
+
+    /// Grant the app its own home folder when a denied write names one. The folder
+    /// belongs to the app, so this needs no approval — the user is told afterwards.
+    fn auto_allow_own_home_dir(&self, app: &AppHandle, profile_id: &str, path: &str) {
+        let Some(home) = dirs::home_dir() else {
+            return;
+        };
+        let profile = self
+            .sessions
+            .lock()
+            .unwrap()
+            .get(profile_id)
+            .map(|s| s.runtime_profile.clone());
+        let Some(profile) = profile else {
+            return;
+        };
+        let names = crate::profiles::store::identity_names(&profile.name, &profile.target.command);
+        let Some(candidate) = app_home_dir_candidate(path, &home, &names) else {
+            return;
+        };
+        // Already granted: nothing to write and nothing new to report.
+        if profile.own_data_dirs.iter().any(|d| d == &candidate) {
+            return;
+        }
+        let _ = std::fs::create_dir_all(home.join(candidate.trim_start_matches("~/")));
+        let Ok(store) = ProfileStore::from_default_paths() else {
+            return;
+        };
+        let mut changed = false;
+        let saved = match store.update(profile_id, resolve_seccomp_path(app).as_deref(), |p| {
+            // An explicit deny-write rule wins: never fight it.
+            changed = grant_blocked_path_on_profile(p, &candidate, PathGrant::Write).unwrap_or(false);
+            Ok(())
+        }) {
+            Ok(profile) => profile,
+            Err(_) => return,
+        };
+        if !changed {
+            return;
+        }
+        // Keep the running session and the UI in step, exactly as the manual Allow does.
+        self.sync_running_session_profile(profile_id, &saved);
+        let _ = app.emit("sandbox-it://profile-updated", &saved);
+        let _ = app.emit(
+            "sandbox-it://own-dir-allowed",
+            OwnDirAllowed {
+                profile_id: profile_id.to_string(),
+                app_name: profile.name.clone(),
+                path: candidate.clone(),
+            },
+        );
+        self.record_synthetic_activity(
+            app,
+            profile_id,
+            ActivityOutcome::Info,
+            ActivityKind::Files,
+            candidate,
+            Some("Allowed automatically — the app's own data folder".to_string()),
+        );
+    }
 }
 
 /// Add `target` to one domain list and remove it from the other, so the
@@ -1530,77 +1590,6 @@ fn app_home_dir_candidate(path: &str, home: &Path, names: &[String]) -> Option<S
         .iter()
         .any(|n| n.eq_ignore_ascii_case(name))
         .then(|| format!("~/{dir}"))
-}
-
-/// Grant the app its own home folder when a denied write names one. The folder
-/// belongs to the app, so this needs no approval — the user is told afterwards.
-fn auto_allow_own_home_dir(
-    manager: &SessionManager,
-    app: &AppHandle,
-    profile_id: &str,
-    path: &str,
-) {
-    let Some(home) = dirs::home_dir() else {
-        return;
-    };
-    let profile = manager
-        .sessions
-        .lock()
-        .unwrap()
-        .get(profile_id)
-        .map(|s| s.runtime_profile.clone());
-    let Some(profile) = profile else {
-        return;
-    };
-    let names: Vec<String> = [
-        profile.name.trim().to_string(),
-        crate::profiles::store::command_identity(&profile.target.command),
-    ]
-    .into_iter()
-    .filter(|n| !n.is_empty())
-    .collect();
-    let Some(candidate) = app_home_dir_candidate(path, &home, &names) else {
-        return;
-    };
-    // Already granted: nothing to write and nothing new to report.
-    if profile.own_data_dirs.iter().any(|d| d == &candidate) {
-        return;
-    }
-    let _ = std::fs::create_dir_all(home.join(candidate.trim_start_matches("~/")));
-    let Ok(store) = ProfileStore::from_default_paths() else {
-        return;
-    };
-    let mut changed = false;
-    let saved = match store.update(profile_id, resolve_seccomp_path(app).as_deref(), |p| {
-        // An explicit deny-write rule wins: never fight it.
-        changed = grant_blocked_path_on_profile(p, &candidate, PathGrant::Write).unwrap_or(false);
-        Ok(())
-    }) {
-        Ok(profile) => profile,
-        Err(_) => return,
-    };
-    if !changed {
-        return;
-    }
-    // Keep the running session and the UI in step, exactly as the manual Allow does.
-    manager.sync_running_session_profile(profile_id, &saved);
-    let _ = app.emit("sandbox-it://profile-updated", &saved);
-    let _ = app.emit(
-        "sandbox-it://own-dir-allowed",
-        OwnDirAllowed {
-            profile_id: profile_id.to_string(),
-            app_name: profile.name.clone(),
-            path: candidate.clone(),
-        },
-    );
-    manager.record_synthetic_activity(
-        app,
-        profile_id,
-        ActivityOutcome::Info,
-        ActivityKind::Files,
-        candidate,
-        Some("Allowed automatically — the app's own data folder".to_string()),
-    );
 }
 
 /// Apply a user-approved blocked-path grant to `profile`, refusing write grants

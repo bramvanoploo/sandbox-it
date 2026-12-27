@@ -175,6 +175,16 @@ pub(crate) fn command_identity(cmd: &str) -> String {
     exe.rsplit('/').next().unwrap_or(exe).to_lowercase()
 }
 
+/// The name tokens that identify an app: its trimmed profile name and the
+/// lowercased binary identity, empties dropped. Shared by own-dir derivation and
+/// denial-driven auto-allow so the two never disagree on what the app is called.
+pub(crate) fn identity_names(name: &str, command: &str) -> Vec<String> {
+    [name.trim().to_string(), command_identity(command)]
+        .into_iter()
+        .filter(|n| !n.is_empty())
+        .collect()
+}
+
 fn preset_applies_to(preset: &CustomPreset, category: AppCategory) -> bool {
     match preset.scope {
         PresetScope::Global => true,
@@ -241,7 +251,7 @@ fn derive_own_data_dirs(name: &str, command: &str, app_id: Option<&str>, home: &
     // shortcut: candidates match case-sensitively; mixed-case dirs like
     // ~/.config/Code depend on the catalog's own_data_dirs. Upgrade to a
     // case-insensitive scan of existing entries if users report misses.
-    for n in [exact_name.to_string(), identity.clone()] {
+    for n in identity_names(name, command) {
         if n.is_empty() || n.contains('.') || !is_safe_path_component(&n) {
             continue;
         }
