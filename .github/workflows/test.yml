@@ -10,7 +10,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     env:
       SANDBOX_RUNTIME_DIR: ${{ github.workspace }}/runtime
-      RUNTIME_VERSION: '0.9.6'
+      RUNTIME_VERSION: '0.9.7'
     strategy:
       fail-fast: false
       matrix:
