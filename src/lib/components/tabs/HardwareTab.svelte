@@ -9,7 +9,7 @@
   import { diffSandbox } from '$lib/preset-diff';
   import type { SandboxFieldKey } from '$lib/preset-diff';
   import type { AppProfile, CapabilitiesConfig, SandboxRuntimeConfig } from '$lib/types/profile';
-  import { cloneProfile, persistProfile, resetSandboxField } from './profile-edit';
+  import { cloneProfile, persistProfile, resetSandboxField, withFileTelemetry } from './profile-edit';
 
   interface Props {
     profile: AppProfile;
@@ -146,9 +146,7 @@
   }
 
   async function toggleFileTelemetry(checked: boolean) {
-    const next = cloneProfile(profile);
-    next.sandbox.telemetry = { filesystem: checked };
-    await persist(next);
+    await persist(withFileTelemetry(profile, checked));
   }
 
   async function persist(mutated: AppProfile) {

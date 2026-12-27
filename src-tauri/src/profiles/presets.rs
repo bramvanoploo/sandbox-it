@@ -882,7 +882,7 @@ mod tests {
     }
 
     #[test]
-    fn test_all_seven_categories_have_valid_presets() {
+    fn test_all_categories_have_valid_presets() {
         let categories = list_categories();
         assert_eq!(categories.len(), 9);
 

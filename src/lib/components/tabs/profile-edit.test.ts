@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const { saveProfile } = vi.hoisted(() => ({ saveProfile: vi.fn() }));
 vi.mock('$lib/api/profiles', () => ({ profilesApi: { saveProfile } }));
 
-import { appendPathEntry, persistProfile, saveBackends, saveExpertMode } from './profile-edit';
+import { appendPathEntry, persistProfile, saveBackends, saveExpertMode, withFileTelemetry } from './profile-edit';
 import type { AppProfile } from '$lib/types/profile';
 
 function sampleProfile(): AppProfile {
@@ -61,6 +61,13 @@ describe('profile edit helpers', () => {
     const saved = await saveBackends(sampleProfile(), next);
     expect(saved.customized).toBe(true);
     expect(saved.backends).toEqual(next);
+  });
+
+  it('withFileTelemetry sets the flag on a clone without mutating the original', () => {
+    const original = sampleProfile();
+    const next = withFileTelemetry(original, false);
+    expect(next.sandbox.telemetry).toEqual({ filesystem: false });
+    expect(original.sandbox.telemetry).toBeUndefined();
   });
 
   it('appendPathEntry dedupes across entry forms', () => {

@@ -74,6 +74,19 @@ describe('diffSandbox', () => {
     expect(changed).toEqual(new Set(['cap.gpu', 'net.allowed']));
   });
 
+  it('flags and resets telemetry.filesystem', () => {
+    const baseline = baseSandbox();
+    const current = cloneSandbox(baseline);
+    current.telemetry = { filesystem: false };
+
+    expect(diffSandbox({ sandbox: current, baseline }).has('telemetry.filesystem')).toBe(true);
+
+    const profile = sampleProfile(current);
+    resetField(profile, 'telemetry.filesystem', baseline);
+    expect(profile.sandbox.telemetry).toBeUndefined();
+    expect(diffSandbox({ sandbox: profile.sandbox, baseline }).size).toBe(0);
+  });
+
   it('inference picks are not modified', () => {
     const ollama = { serverId: 'ollama', host: '127.0.0.1', port: 11434 };
     const baseline = baseSandbox();
@@ -182,6 +195,7 @@ describe('describeChanges', () => {
     const current = cloneSandbox(baseline);
     current.capabilities!.gpu = true;
     current.network.allowedDomains.push('other.com:443');
+    current.telemetry = { filesystem: false };
 
     const changes = describeChanges({ sandbox: current, baseline });
     expect(changes).toContainEqual({
@@ -193,6 +207,11 @@ describe('describeChanges', () => {
       area: 'network',
       label: 'Allowed websites',
       detail: ['+ other.com:443'],
+    });
+    expect(changes).toContainEqual({
+      area: 'hardware',
+      label: 'File-block telemetry',
+      detail: ['on → off'],
     });
   });
 

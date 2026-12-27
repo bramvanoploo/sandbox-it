@@ -43,6 +43,13 @@ export async function resetSandboxField(
   );
 }
 
+/** File-telemetry toggle: clone and set `telemetry.filesystem`; the caller persists. */
+export function withFileTelemetry(profile: AppProfile, enabled: boolean): AppProfile {
+  const next = cloneProfile(profile);
+  next.sandbox.telemetry = { filesystem: enabled };
+  return next;
+}
+
 /** Backend list edits: policy edits, so mark the profile customized. */
 export async function saveBackends(profile: AppProfile, next: BackendDecl[]): Promise<AppProfile> {
   return persistProfile({ ...profile, backends: next });
