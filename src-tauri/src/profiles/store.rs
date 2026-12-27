@@ -1680,6 +1680,18 @@ mod tests {
     }
 
     #[test]
+    fn test_identity_names_trims_and_drops_empties() {
+        // Both own-dir derivation and denial-driven auto-allow share this helper,
+        // so its contract (trimmed name + identity, empties dropped) is load-bearing.
+        assert_eq!(
+            identity_names("  Foo  ", "/usr/bin/foo --flag"),
+            vec!["Foo".to_string(), "foo".to_string()]
+        );
+        assert_eq!(identity_names("", "/usr/bin/foo"), vec!["foo".to_string()]);
+        assert_eq!(identity_names("Foo", ""), vec!["Foo".to_string()]);
+    }
+
+    #[test]
     fn test_find_duplicate_app_distinguishes_macos_apps_with_spaces() {
         let tmp = TempStoreDir::new("macos-spaces-dup");
         let store = tmp.store();
