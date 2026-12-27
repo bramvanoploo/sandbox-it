@@ -3,6 +3,10 @@
 fn main() {
     let mut args = std::env::args().skip(1);
     while let Some(arg) = args.next() {
+        if arg == "--hidden" {
+            sandbox_it_lib::set_hidden_launch();
+            continue;
+        }
         if arg == "--run" {
             let Some(profile_id) = args.next() else {
                 eprintln!("Usage: sandbox-it --run <profile-id>");

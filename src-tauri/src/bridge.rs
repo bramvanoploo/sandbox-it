@@ -223,6 +223,41 @@ fn handle_bridge_client(app: AppHandle, stream: UnixStream) {
 }
 
 #[cfg(unix)]
+/// Poll the daemon socket until it answers. A launcher starts the hidden GUI
+/// asynchronously, so the first connect attempt usually misses.
+fn wait_for_daemon_socket(sock_path: &Path, timeout: std::time::Duration) -> bool {
+    let deadline = std::time::Instant::now() + timeout;
+    loop {
+        if UnixStream::connect(sock_path).is_ok() {
+            return true;
+        }
+        if std::time::Instant::now() >= deadline {
+            return false;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(100));
+    }
+}
+
+#[cfg(unix)]
+/// Start the GUI hidden so the tray (and Activity) exists while the app runs.
+/// Detached into its own session: the launcher's TTY and its SIGHUP must not
+/// take the tray down with it.
+fn spawn_hidden_gui() -> std::io::Result<Child> {
+    let mut cmd = Command::new(std::env::current_exe()?);
+    cmd.arg("--hidden")
+        .stdin(std::process::Stdio::null())
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null());
+    unsafe {
+        cmd.pre_exec(|| {
+            libc::setsid();
+            Ok(())
+        });
+    }
+    cmd.spawn()
+}
+
+#[cfg(unix)]
 pub fn run_headless_profile(profile_id: &str) -> i32 {
     let store = match ProfileStore::from_default_paths() {
         Ok(s) => s,
@@ -320,6 +355,13 @@ pub fn run_headless_profile(profile_id: &str) -> i32 {
     if let Ok(sock_path) = crate::paths::daemon_socket_path() {
         if let Ok(stream) = UnixStream::connect(&sock_path) {
             return run_with_tray_bridge(&sidecar_path, &runtime_path, &profile, work_dir.as_deref(), stream);
+        }
+        // No GUI running: start one hidden so the tray is reachable, then bridge
+        // through it. Falls back to the standalone sidecar if it never answers.
+        if spawn_hidden_gui().is_ok() && wait_for_daemon_socket(&sock_path, std::time::Duration::from_secs(10)) {
+            if let Ok(stream) = UnixStream::connect(&sock_path) {
+                return run_with_tray_bridge(&sidecar_path, &runtime_path, &profile, work_dir.as_deref(), stream);
+            }
         }
     }
 
@@ -463,6 +505,7 @@ fn run_with_tray_bridge(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::time::Duration;
 
     #[test]
     fn bridge_wire_messages_round_trip() {
@@ -506,5 +549,25 @@ mod tests {
     #[test]
     fn headless_run_fails_for_unknown_profile() {
         assert_eq!(run_headless_profile("definitely-no-such-profile"), 1);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn test_wait_for_daemon_socket() {
+        let dir = std::env::temp_dir().join(format!(
+            "sdd-wait-socket-{}",
+            std::process::id()
+        ));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("daemon.sock");
+
+        assert!(!wait_for_daemon_socket(&path, Duration::from_millis(150)));
+
+        let listener = UnixListener::bind(&path).unwrap();
+        let join = std::thread::spawn(move || listener.incoming().next());
+        assert!(wait_for_daemon_socket(&path, Duration::from_secs(2)));
+        let _ = join.join();
+        let _ = fs::remove_dir_all(&dir);
     }
 }

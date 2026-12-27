@@ -29,6 +29,17 @@ pub struct PendingNavigation {
 }
 
 static TRAY_INIT_OK: AtomicBool = AtomicBool::new(false);
+/// Set by the `--hidden` entry point: the launcher started us only to own the
+/// tray, so no window and exit once the last session ends.
+static HIDDEN_LAUNCH: AtomicBool = AtomicBool::new(false);
+
+pub fn set_hidden_launch() {
+    HIDDEN_LAUNCH.store(true, Ordering::Relaxed);
+}
+
+pub fn is_hidden_launch() -> bool {
+    HIDDEN_LAUNCH.load(Ordering::Relaxed)
+}
 static PENDING_NAVIGATE: OnceLock<Mutex<Option<PendingNavigation>>> = OnceLock::new();
 
 fn should_show_window(start_hidden: bool, tray_init_ok: bool) -> bool {
@@ -161,7 +172,7 @@ pub fn run() {
 
             if let Some(window) = app.get_webview_window("main") {
                 let app_settings = settings::load_settings();
-                if should_show_window(app_settings.start_hidden, tray_ok) {
+                if should_show_window(app_settings.start_hidden || is_hidden_launch(), tray_ok) {
                     apply_initial_window_bg(&window);
                     apply_window_icon(app.handle(), &app_settings.theme_mode);
                     let _ = window.show();
