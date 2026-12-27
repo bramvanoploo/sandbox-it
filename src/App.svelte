@@ -28,6 +28,7 @@
   import ReleaseNotesOverlay from '$lib/components/ReleaseNotesOverlay.svelte';
   import AboutPage from '$lib/components/AboutPage.svelte';
   import LaunchConflictModal from '$lib/components/LaunchConflictModal.svelte';
+  import OwnDirAllowedModal from '$lib/components/OwnDirAllowedModal.svelte';
   import AddAppWizard from '$lib/components/wizard/AddAppWizard.svelte';
   import AppIcon from '$lib/components/AppIcon.svelte';
   import BrandLogo from '$lib/components/BrandLogo.svelte';
@@ -58,6 +59,7 @@
   import type {
     ActivityEntry,
     LaunchConflict,
+    OwnDirAllowed,
     SessionSummary,
   } from '$lib/types/session';
 
@@ -148,6 +150,7 @@
   });
   let launching = $state(false);
   let launchConflicts = $state<LaunchConflict[] | null>(null);
+  let ownDirAllowed = $state<OwnDirAllowed | null>(null);
 
   let selectedId = $state<string | null>(null);
   let customPresets = $state<CustomPreset[]>([]);
@@ -488,6 +491,12 @@
       .then((u) => unlisteners.push(u));
 
     void sessionsApi
+      .onOwnDirAllowed((allowed) => {
+        ownDirAllowed = allowed;
+      })
+      .then((u) => unlisteners.push(u));
+
+    void sessionsApi
       .onNavigate((nav) => {
         selectedId = nav.profileId;
         selectTab(nav.tab);
@@ -536,6 +545,10 @@
 </script>
 
 <svelte:window onkeydown={handleGlobalKeydown} oncontextmenu={(e) => e.preventDefault()} />
+
+{#if ownDirAllowed}
+  <OwnDirAllowedModal allowed={ownDirAllowed} onDismiss={() => (ownDirAllowed = null)} />
+{/if}
 
 {#if launchConflicts && selectedProfile}
   <LaunchConflictModal
