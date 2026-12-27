@@ -60,6 +60,75 @@ export function withFileTelemetry(profile: AppProfile, enabled: boolean): AppPro
   return next;
 }
 
+/** Split a command string into argv tokens with POSIX-like quoting and escaping. */
+export function splitCommandArgs(input: string): string[] {
+  const args: string[] = [];
+  let current = '';
+  let inToken = false;
+  let quote: "'" | '"' | null = null;
+
+  for (let i = 0; i < input.length; i++) {
+    const ch = input[i];
+    if (quote === "'") {
+      if (ch === "'") {
+        quote = null;
+      } else {
+        current += ch;
+      }
+      continue;
+    }
+    if (quote === '"') {
+      if (ch === '"') {
+        quote = null;
+      } else if (ch === '\\') {
+        const next = input[i + 1];
+        if (next === undefined) {
+          throw new Error('Trailing backslash in command.');
+        }
+        if (next === '"' || next === '\\' || next === '$' || next === '`') {
+          current += next;
+          i++;
+        } else {
+          current += ch;
+        }
+      } else {
+        current += ch;
+      }
+      continue;
+    }
+
+    if (ch === "'" || ch === '"') {
+      quote = ch;
+      inToken = true;
+    } else if (ch === '\\') {
+      const next = input[i + 1];
+      if (next === undefined) {
+        throw new Error('Trailing backslash in command.');
+      }
+      current += next;
+      inToken = true;
+      i++;
+    } else if (/\s/.test(ch)) {
+      if (inToken) {
+        args.push(current);
+        current = '';
+        inToken = false;
+      }
+    } else {
+      current += ch;
+      inToken = true;
+    }
+  }
+
+  if (quote !== null) {
+    throw new Error(`Unclosed ${quote === "'" ? 'single' : 'double'} quote in command.`);
+  }
+  if (inToken) {
+    args.push(current);
+  }
+  return args;
+}
+
 /** Backend list edits: policy edits, so mark the profile customized. */
 export async function saveBackends(profile: AppProfile, next: BackendDecl[]): Promise<AppProfile> {
   return persistProfile({ ...profile, backends: next });

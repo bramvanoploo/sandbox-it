@@ -8,7 +8,6 @@ export interface SessionSummary {
   presetId: string;
   startedAt: string;
   blockedCount: number;
-  pendingAskCount: number;
 }
 
 export interface LaunchConflict {
@@ -17,7 +16,7 @@ export interface LaunchConflict {
 }
 
 export type ActivityOutcome = 'blocked' | 'allowed' | 'info';
-export type ActivityKind = 'network' | 'files' | 'system' | 'session';
+export type ActivityKind = 'network' | 'files' | 'system' | 'session' | 'backend';
 
 export interface ActivityEntry {
   id: number;
@@ -27,7 +26,7 @@ export interface ActivityEntry {
   count: number;
   outcome: ActivityOutcome;
   kind: ActivityKind;
-  /** macOS read denials arrive as filesystem events; Allow grants writes only. */
+  /** Read denial (e.g. macOS Seatbelt file-read-*); the Allow action grants read access for these and write access otherwise. */
   readBlocked?: boolean;
   target: string;
   reason?: string | null;
@@ -35,22 +34,7 @@ export interface ActivityEntry {
   rawLine: string;
 }
 
-export interface PendingAsk {
-  requestId: string;
-  profileId: string;
-  host: string;
-  port: number;
-  timestamp: string;
-}
-
-export type AskDecision =
-  | 'allow_once'
-  | 'allow_session'
-  | 'always_allow'
-  | 'never_ask'
-  | 'deny';
-
 export interface NavigatePayload {
   profileId: string;
-  tab: 'overview' | 'files' | 'network' | 'hardware' | 'credentials' | 'prompts' | 'activity' | 'launch';
+  tab: 'overview' | 'files' | 'network' | 'hardware' | 'credentials' | 'activity' | 'launch';
 }

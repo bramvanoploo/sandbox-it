@@ -61,7 +61,6 @@ function makeProfile(id: string, name: string, extra: Record<string, unknown> = 
     customized: true,
     target: { command: '/bin/true', parameters: [], args: [], chromiumProxyHint: false },
     launcher: { installed: true, path: '/bin/true' },
-    prompts,
     ...extra,
   };
 }
@@ -97,16 +96,16 @@ const customMatchProfile = makeProfile('e2e-custom-match', 'E2E Custom Match', {
 // Tuned back onto safe-browsing (its own preset) → customization clears.
 const revertProfile = makeProfile('e2e-revert', 'E2E Revert', { sandbox: clone(safeBrowsing) });
 
-// Equal to safe-browsing but carries prompt overrides: auto-apply must NOT fire,
-// because the apply commands clear the allow-list without a confirm banner.
+// Legacy: equal to safe-browsing plus an old prompts block. The block is
+// load-only now, so it must not suppress auto-apply.
 const promptProfile = makeProfile('e2e-prompt', 'E2E Prompt', {
   prompts: { ...prompts, alwaysAllowedNetwork: ['allowed.com:443'] },
   sandbox: clone(safeBrowsing),
 });
 
-// Equal to offline-browsing (a different built-in than its stored safe-browsing)
-// with prompt overrides: auto-apply suppressed, and the save card must diff
-// against the matched preset (empty → hidden), not the stored one.
+// Legacy: equal to offline-browsing (a different built-in than its stored
+// safe-browsing) plus an old prompts block; applies the matched preset as
+// usual.
 const promptOfflineProfile = makeProfile('e2e-prompt-offline', 'E2E Prompt Offline', {
   prompts: { ...prompts, alwaysAllowedNetwork: ['allowed.com:443'] },
   sandbox: clone(offlineBrowsing),
@@ -172,7 +171,6 @@ const session = {
   presetId: 'safe-browsing',
   startedAt: new Date().toISOString(),
   blockedCount: 0,
-  pendingAskCount: 0,
 };
 
 // Two blocked entries (counts 2 + 1) so the Activity tab badge must sum to 3.
@@ -304,7 +302,6 @@ export const { test, expect } = createTauriTest({
     }),
     // Plugin-internal invoke fired by the webview; harmless, keep the trace clean.
     'plugin:webview|set_webview_zoom': () => null,
-    list_pending_asks: () => [],
     list_custom_presets: () => E2E_CUSTOM_PRESETS,
     check_launch_conflicts: () => [],
     allow_blocked_path: () => undefined,

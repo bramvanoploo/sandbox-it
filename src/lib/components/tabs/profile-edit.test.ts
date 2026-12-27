@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const { saveProfile } = vi.hoisted(() => ({ saveProfile: vi.fn() }));
 vi.mock('$lib/api/profiles', () => ({ profilesApi: { saveProfile } }));
 
-import { appendPathEntry, persistProfile, saveBackends, saveExpertMode, withFileTelemetry } from './profile-edit';
+import { appendPathEntry, persistProfile, saveBackends, saveExpertMode, splitCommandArgs, withFileTelemetry } from './profile-edit';
 import type { AppProfile } from '$lib/types/profile';
 
 function sampleProfile(): AppProfile {
@@ -17,15 +17,6 @@ function sampleProfile(): AppProfile {
     customized: false,
     target: { command: '/bin/true', parameters: [], args: [], chromiumProxyHint: false },
     launcher: { installed: false },
-    prompts: {
-      enabled: false,
-      network: false,
-      filesystem: false,
-      mutedNetwork: [],
-      mutedFilesystem: [],
-      alwaysAllowedNetwork: [],
-      alwaysAllowedFilesystem: [],
-    },
     sandbox: {
       network: { allowedDomains: [], deniedDomains: [] },
       filesystem: { denyRead: [], allowWrite: [], denyWrite: [] },
@@ -82,5 +73,26 @@ describe('profile edit helpers', () => {
     expect(appendPathEntry(p, 'denyRead', '~/y')).toBe(true);
     expect(p.sandbox.filesystem.denyRead).toHaveLength(2);
     expect(p.sandbox.filesystem.denyRead[1]).toBe('~/y');
+  });
+
+  it('splitCommandArgs handles whitespace, quotes, escapes, and errors', () => {
+    expect(splitCommandArgs('')).toEqual([]);
+    expect(splitCommandArgs('   ')).toEqual([]);
+    expect(splitCommandArgs('browse serve --port 8080')).toEqual([
+      'browse',
+      'serve',
+      '--port',
+      '8080',
+    ]);
+    expect(splitCommandArgs(`my-bin 'arg with spaces' "a \\"quoted\\" \\\\ path"`)).toEqual([
+      'my-bin',
+      'arg with spaces',
+      'a "quoted" \\ path',
+    ]);
+    expect(splitCommandArgs('cmd foo\\ bar')).toEqual(['cmd', 'foo bar']);
+    expect(splitCommandArgs('cmd foo\\ ')).toEqual(['cmd', 'foo ']);
+    expect(() => splitCommandArgs(`cmd 'unclosed`)).toThrow(/single quote/i);
+    expect(() => splitCommandArgs(`cmd "unclosed`)).toThrow(/double quote/i);
+    expect(() => splitCommandArgs('cmd trailing\\')).toThrow(/backslash/i);
   });
 });

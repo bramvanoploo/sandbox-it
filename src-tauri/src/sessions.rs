@@ -16,8 +16,12 @@ use std::os::unix::process::CommandExt;
 
 use crate::activity::{
     now_iso_timestamp, parse_sidecar_event, ActivityEntry, ActivityKind, ActivityOutcome,
-    ActivityStore, ParsedSidecarEvent, PendingAsk, RotatedLogWriter,
+    ActivityStore, ParsedSidecarEvent, RotatedLogWriter,
 };
+pub use crate::backends::{
+    prepare_backend_wrapper, render_contain_script, write_wrapper_script, BackendWrapperLaunch,
+};
+use crate::backends::{prepare_backend_failfile, read_backend_failures, sanitized_backend_names};
 use crate::profiles::custom_presets::CustomPresetStore;
 use crate::profiles::schema::{
     entry_path, literal_if_glob, AppCategory, AppProfile, FilesystemPathEntry, NetworkConfig,
@@ -45,22 +49,12 @@ pub struct SessionSummary {
     pub preset_id: String,
     pub started_at: String,
     pub blocked_count: usize,
-    pub pending_ask_count: usize,
-}
-
-#[derive(Debug, Clone, Copy, Deserialize, PartialEq, Eq)]
-#[serde(rename_all = "snake_case")]
-pub enum AskDecision {
-    AllowOnce,
-    AllowSession,
-    AlwaysAllow,
-    NeverAsk,
-    Deny,
 }
 
 pub enum BridgeCommand {
     ControlLine(String),
     Stop,
+    Restart,
 }
 
 pub enum SessionControl {
@@ -73,6 +67,11 @@ pub struct ActiveSession {
     pub control: Option<SessionControl>,
     pub runtime_profile: AppProfile,
     pub session_id: u64,
+    /// True when the connected `--run` bridge client advertises `canRestart`.
+    pub bridge_can_restart: bool,
+    /// Set right before intentional Stop/Restart signaling so the backend
+    /// failure watcher exits instead of recording a false crash during teardown.
+    pub stopping: bool,
     /// Start stamp captured at registration, so stop_session can tell a reused
     /// PID apart from the process it launched. `None` on platforms without
     /// a reliable stamp.
@@ -91,7 +90,6 @@ pub struct SessionManager {
     activity: Arc<Mutex<ActivityStore>>,
     log_writers: Arc<Mutex<RotatedLogWriter>>,
     pending_activity: Arc<Mutex<PendingActivityFlush>>,
-    pending_asks: Arc<Mutex<HashMap<String, PendingAsk>>>,
     next_session_id: Arc<Mutex<u64>>,
     keep_sessions_on_exit: Arc<std::sync::atomic::AtomicBool>,
 }
@@ -103,7 +101,6 @@ impl Default for SessionManager {
             activity: Arc::new(Mutex::new(ActivityStore::default())),
             log_writers: Arc::new(Mutex::new(RotatedLogWriter::default())),
             pending_activity: Arc::new(Mutex::new(PendingActivityFlush::default())),
-            pending_asks: Arc::new(Mutex::new(HashMap::new())),
             next_session_id: Arc::new(Mutex::new(1)),
             keep_sessions_on_exit: Arc::new(std::sync::atomic::AtomicBool::new(false)),
         }
@@ -125,21 +122,16 @@ impl SessionManager {
 /// Drops the reserved launch placeholder on any early-return error path; the
 /// success path overwrites it with the real session, so forget the guard there.
 struct ReservationGuard<'a> {
-    sessions: &'a Arc<Mutex<HashMap<String, ActiveSession>>>,
+    manager: &'a SessionManager,
+    app: &'a AppHandle,
     profile_id: String,
     session_id: u64,
 }
 
 impl Drop for ReservationGuard<'_> {
     fn drop(&mut self) {
-        let mut sessions = self.sessions.lock().unwrap();
-        if sessions
-            .get(&self.profile_id)
-            .map(|s| s.session_id == self.session_id)
-            .unwrap_or(false)
-        {
-            sessions.remove(&self.profile_id);
-        }
+        self.manager
+            .release_reservation(self.app, &self.profile_id, self.session_id);
     }
 }
 
@@ -152,7 +144,6 @@ fn session_summary(profile: &AppProfile, pid: u32) -> SessionSummary {
         preset_id: profile.preset_id.clone(),
         started_at: now_iso_timestamp(),
         blocked_count: 0,
-        pending_ask_count: 0,
     }
 }
 
@@ -191,22 +182,6 @@ fn process_start_stamp(_pid: u32) -> Option<String> {
 fn pid_alive(pid: u32) -> bool {
     let rc = unsafe { libc::kill(pid as libc::pid_t, 0) };
     rc == 0
-}
-
-pub fn format_ask_response_json(
-    request_id: &str,
-    allow: bool,
-    reason: Option<&str>,
-) -> Result<String, String> {
-    let mut obj = serde_json::json!({
-        "type": "ask_response",
-        "requestId": request_id,
-        "allow": allow,
-    });
-    if let Some(r) = reason {
-        obj["reason"] = serde_json::Value::String(r.to_string());
-    }
-    serde_json::to_string(&obj).map_err(|e| format!("Failed serializing ask_response: {e}"))
 }
 
 pub fn expand_tilde_working_dir(raw: Option<&str>, home_dir: Option<&Path>) -> Option<PathBuf> {
@@ -265,16 +240,6 @@ pub fn build_sidecar_args(
     if let Some(fd) = control_fd {
         args.push("--control-fd".to_string());
         args.push(fd.to_string());
-    }
-
-    let ask_network_active = events_fd.is_some()
-        && control_fd.is_some()
-        && profile.prompts.enabled
-        && profile.prompts.network
-        && profile.sandbox.network.disabled != Some(true);
-
-    if ask_network_active {
-        args.push("--ask-network".to_string());
     }
 
     args.push("--".to_string());
@@ -430,119 +395,56 @@ pub(crate) fn shell_quote(arg: &str) -> String {
     format!("'{}'", arg.replace('\'', "'\\''"))
 }
 
-/// The declared-backends wrapper: start each backend inside this sandbox in the
-/// background (recording its PID), run the frontend, and wait — so the trap
-/// kills the backends when the frontend exits or the session is stopped, on
-/// every teardown path, not just explicit Stop. Backend output goes to a log in
-/// the sandbox's TMPDIR so a broken declaration stays diagnosable without any
-/// user-facing message; the runtime overrides TMPDIR to /tmp/agents (or
-/// CLAUDE_CODE_TMPDIR) and grants it write access on every platform (default
-/// write paths, both seatbelt and bwrap), so the redirect always lands
-/// somewhere writable — and if it ever doesn't, the log falls back to
-/// /dev/null and the backend still starts.
-pub fn render_contain_script(profile: &AppProfile) -> String {
-    // No `set -u`: macOS's bash 3.2 errors on empty-array expansion.
-    // `set -m`: each backgrounded backend becomes its own process-group
-    // leader, so cleanup can kill the backend *and its children* (killing
-    // only the recorded PID orphans descendants — observed live under
-    // Seatbelt). Job notifications stay off the sidecar's streams (verified).
-    let mut script = String::from(
-        "#!/usr/bin/env bash\n# Generated by sandbox-it — declared-backends wrapper, do not edit.\nset -m\n",
-    );
-    let log = format!("${{TMPDIR:-/tmp}}/sandbox-it-{}.backend.log", profile.id);
-    script.push_str(&format!(
-        "log=\"{log}\"\n: >\"$log\" 2>/dev/null || log=/dev/null\npids=()\ncleanup() {{\n  [ \"${{#pids[@]}}\" -gt 0 ] || return 0\n  for p in \"${{pids[@]}}\"; do kill -TERM -- \"-$p\" 2>/dev/null; done\n  sleep 0.5\n  for p in \"${{pids[@]}}\"; do kill -KILL -- \"-$p\" 2>/dev/null; done\n  pids=()\n}}\ntrap cleanup EXIT TERM INT\n"
-    ));
-    for backend in &profile.backends {
-        let quoted: Vec<String> = backend.command.iter().map(|a| shell_quote(a)).collect();
-        script.push_str(&format!("{} >>\"$log\" 2>&1 &\npids+=($!)\n", quoted.join(" ")));
-    }
-    let mut frontend: Vec<String> = vec![shell_quote(&profile.target.command)];
-    frontend.extend(profile.target.args.iter().map(|a| shell_quote(a)));
-    #[cfg(target_os = "macos")]
-    if profile.sandbox.allow_browser_process == Some(true) {
-        // Chrome's child processes each open their own nested sandbox, which
-        // seatbelt forbids; --no-sandbox skips that (the outer seatbelt profile
-        // still sandboxes them). The sidecar's own --no-sandbox flag lands on
-        // this wrapper and is ignored, so it must be rendered here too.
-        // --test-type hides the resulting unsupported-flag infobar.
-        frontend.push("--no-sandbox".to_string());
-        frontend.push("--test-type".to_string());
-    }
-    let need_hint = needs_chromium_proxy_hint(
-        profile.target.chromium_proxy_hint,
-        profile.sandbox.network.disabled != Some(true),
-        &profile.target.args,
-    );
-    #[cfg(target_os = "macos")]
-    if need_hint {
-        script.push_str(&macos_proxy_wait_lines(&frontend.join(" ")));
-        return script;
-    }
-    #[cfg(not(target_os = "macos"))]
-    if need_hint {
-        frontend.push("--proxy-server=http://127.0.0.1:3128".to_string());
-    }
-    script.push_str(&format!("{} &\nfg=$!\nwait \"$fg\"\nexit $?\n", frontend.join(" ")));
-    script
+fn should_watch_backend_failures(active: Option<(u64, bool)>, expected_session_id: u64) -> bool {
+    matches!(active, Some((id, false)) if id == expected_session_id)
 }
 
-/// The wrapper embeds the backend's argv (which can carry tokens), so write it
-/// 0700 — atomically, and tightening permissions even when the file already
-/// exists (OpenOptions::mode only applies at creation, and a stale 0644 .tmp
-/// from a prior crash must not survive the rewrite).
-pub fn write_wrapper_script(path: &Path, script: &str) -> std::io::Result<()> {
-    #[cfg(unix)]
-    {
-        use std::io::Write;
-        use std::os::unix::fs::OpenOptionsExt;
-        use std::os::unix::fs::PermissionsExt;
-        let tmp = path.with_extension("tmp");
-        let mut file = std::fs::OpenOptions::new()
-            .write(true)
-            .create(true)
-            .truncate(true)
-            .mode(0o700)
-            .open(&tmp)?;
-        file.set_permissions(std::fs::Permissions::from_mode(0o700))?;
-        file.write_all(script.as_bytes())?;
-        drop(file);
-        std::fs::rename(&tmp, path)?;
-        Ok(())
-    }
-    #[cfg(not(unix))]
-    {
-        std::fs::write(path, script)
-    }
-}
-
-/// Render and write the declared-backends wrapper, and derive the runtime
-/// profile for it. Shared by the GUI launch and headless `--run` paths so both
-/// order the runtime write identically: the runtime profile keeps the original
-/// command (app-data allowWrite is derived from it, never the wrapper path).
-pub struct BackendWrapperLaunch {
-    pub script_path: PathBuf,
-    pub runtime_profile: AppProfile,
-}
-
-pub fn prepare_backend_wrapper(
-    profile: &AppProfile,
-    runtime_dir: &Path,
-) -> Result<BackendWrapperLaunch, String> {
-    let script = render_contain_script(profile);
-    let script_path = runtime_dir.join(format!("{}.contain.sh", profile.id));
-    write_wrapper_script(&script_path, &script).map_err(|err| err.to_string())?;
-    let mut runtime_profile = profile.clone();
-    if cfg!(target_os = "macos") && runtime_profile.sandbox.network.allow_local_binding.is_none() {
-        // Seatbelt blocks loopback bind/connect unless allowLocalBinding is set.
-        // Default it on only when the profile didn't choose: an explicit `false`
-        // in the Network tab wins.
-        runtime_profile.sandbox.network.allow_local_binding = Some(true);
-    }
-    Ok(BackendWrapperLaunch {
-        script_path,
-        runtime_profile,
-    })
+/// Polls the wrapper's failure sentinel while this exact session runs; each
+/// name matching a declared backend becomes an informational `backend` activity
+/// entry. Keyed on the session id and stops immediately once `stopping` is set,
+/// so intentional Stop/Restart teardown never records a false crash.
+fn spawn_backend_failure_watch(
+    app: &AppHandle,
+    profile_id: &str,
+    session_id: u64,
+    declared_backends: &[crate::profiles::schema::BackendDecl],
+    failfile: PathBuf,
+) {
+    let app_c = app.clone();
+    let profile_id = profile_id.to_string();
+    let names = sanitized_backend_names(declared_backends);
+    std::thread::spawn(move || {
+        let manager = app_c.state::<SessionManager>();
+        loop {
+            std::thread::sleep(Duration::from_secs(1));
+            let active = manager
+                .sessions
+                .lock()
+                .unwrap()
+                .get(&profile_id)
+                .map(|s| (s.session_id, s.stopping));
+            if !should_watch_backend_failures(active, session_id) {
+                return; // stopped, stopping, exited, or relaunched
+            }
+            for name in read_backend_failures(&failfile) {
+                // The sentinel is writable from inside the sandbox, so only
+                // declared backend names count.
+                if !names.contains(&name) {
+                    continue;
+                }
+                manager.record_synthetic_activity(
+                    &app_c,
+                    &profile_id,
+                    ActivityOutcome::Info,
+                    ActivityKind::Backend,
+                    name.clone(),
+                    Some(format!(
+                        "Backend '{name}' exited unexpectedly — check its command in Launch → Backends"
+                    )),
+                );
+            }
+        }
+    });
 }
 
 fn prepare_command_with_target(
@@ -580,17 +482,12 @@ impl SessionManager {
     pub fn list_sessions(&self) -> Vec<SessionSummary> {
         let sessions = self.sessions.lock().unwrap();
         let activity = self.activity.lock().unwrap();
-        let asks = self.pending_asks.lock().unwrap();
 
         let mut list: Vec<SessionSummary> = sessions
             .values()
             .map(|s| {
                 let mut summary = s.summary.clone();
                 summary.blocked_count = activity.blocked_count(&summary.profile_id);
-                summary.pending_ask_count = asks
-                    .values()
-                    .filter(|a| a.profile_id == summary.profile_id)
-                    .count();
                 summary
             })
             .collect();
@@ -618,13 +515,6 @@ impl SessionManager {
             .unwrap()
             .batch
             .retain(|entry| entry.profile_id != profile_id);
-    }
-
-    pub fn list_pending_asks(&self) -> Vec<PendingAsk> {
-        let asks = self.pending_asks.lock().unwrap();
-        let mut items: Vec<PendingAsk> = asks.values().cloned().collect();
-        items.sort_by(|a, b| a.timestamp.cmp(&b.timestamp));
-        items
     }
 
     fn emit_sessions_and_refresh_trays(&self, app: &AppHandle, per_app_throttled: bool) {
@@ -732,38 +622,6 @@ impl SessionManager {
                 let is_blocked = pushed.outcome == ActivityOutcome::Blocked;
                 self.enqueue_activity_emit(app, pushed, is_blocked);
             }
-            ParsedSidecarEvent::Ask(ask) => {
-                let host_port = format_host_port(&ask.host, ask.port);
-                let is_muted = {
-                    let sessions = self.sessions.lock().unwrap();
-                    sessions
-                        .get(profile_id)
-                        .map(|s| {
-                            s.runtime_profile
-                                .prompts
-                                .muted_network
-                                .iter()
-                                .any(|m| m == &host_port || m == &ask.host)
-                        })
-                        .unwrap_or(false)
-                };
-
-                if is_muted {
-                    if let Ok(resp) =
-                        format_ask_response_json(&ask.request_id, false, Some("muted-by-user"))
-                    {
-                        self.send_control_line(profile_id, resp);
-                    }
-                    return;
-                }
-
-                self.pending_asks
-                    .lock()
-                    .unwrap()
-                    .insert(ask.request_id.clone(), ask.clone());
-                let _ = app.emit("sandbox-it://ask-prompt", &ask);
-                self.emit_sessions_and_refresh_trays(app, false);
-            }
             ParsedSidecarEvent::Exit { code, signal } => {
                 let msg = match (code, signal) {
                     (Some(c), _) => format!("Exited (code {c})"),
@@ -798,7 +656,12 @@ impl SessionManager {
         }
     }
 
-    pub fn remove_session_if_id(&self, app: &AppHandle, profile_id: &str, session_id: u64) {
+    fn insert_session(&self, profile_id: String, session: ActiveSession) {
+        self.sessions.lock().unwrap().insert(profile_id, session);
+        crate::bump_session_epoch();
+    }
+
+    fn remove_session_matching(&self, profile_id: &str, session_id: u64) -> bool {
         let removed = {
             let mut sessions = self.sessions.lock().unwrap();
             if sessions
@@ -812,13 +675,22 @@ impl SessionManager {
                 false
             }
         };
-
         if removed {
-            self.pending_asks
-                .lock()
-                .unwrap()
-                .retain(|_, ask| ask.profile_id != profile_id);
+            crate::bump_session_epoch();
+        }
+        removed
+    }
+
+    fn release_reservation(&self, app: &AppHandle, profile_id: &str, session_id: u64) {
+        if self.remove_session_matching(profile_id, session_id) {
+            crate::exit_if_idle(app);
+        }
+    }
+
+    pub fn remove_session_if_id(&self, app: &AppHandle, profile_id: &str, session_id: u64) {
+        if self.remove_session_matching(profile_id, session_id) {
             self.emit_sessions_and_refresh_trays(app, false);
+            crate::exit_if_idle(app);
         }
     }
 
@@ -828,20 +700,41 @@ impl SessionManager {
         profile: AppProfile,
         pid: u32,
         cmd_tx: Sender<BridgeCommand>,
+        failfile: Option<PathBuf>,
+        can_restart: bool,
     ) -> u64 {
         let session_id = self.allocate_session_id();
         let summary = session_summary(&profile, pid);
 
-        self.sessions.lock().unwrap().insert(
+        self.insert_session(
             profile.id.clone(),
             ActiveSession {
                 summary,
                 control: Some(SessionControl::Bridge(cmd_tx)),
-                runtime_profile: profile,
+                runtime_profile: profile.clone(),
                 session_id,
+                bridge_can_restart: can_restart,
+                stopping: false,
                 pid_stamp: process_start_stamp(pid),
             },
         );
+        // Headless `--run` bridges here instead of going through
+        // launch_sandboxed, so the backend-failure watch is wired separately
+        // (spec 2026-12-27-backend-failure-activity). The `--run` CLI resolved
+        // the sentinel path (its env may differ from the daemon's) and removed
+        // any stale file before spawning the sidecar, so the watch uses that
+        // exact path.
+        if let Some(failfile) = failfile {
+            if !profile.backends.is_empty() {
+                spawn_backend_failure_watch(
+                    app,
+                    &profile.id,
+                    session_id,
+                    &profile.backends,
+                    failfile,
+                );
+            }
+        }
         self.emit_sessions_and_refresh_trays(app, false);
         session_id
     }
@@ -862,11 +755,24 @@ impl SessionManager {
         }
         let runtime_dir = crate::paths::runtime_configs_dir()?;
         let wrapper = prepare_backend_wrapper(&profile, &runtime_dir)?;
-        self.launch_sandboxed_with_target(
+        let failfile = prepare_backend_failfile(&profile.id, true)
+            .expect("has_backends=true always yields a failfile path");
+        let summary = self.launch_sandboxed_with_target(
             app,
             wrapper.runtime_profile,
             Some((wrapper.script_path.display().to_string(), Vec::new())),
-        )
+        )?;
+        // The entry exists (launch just returned); if a concurrent stop removed
+        // it, u64::MAX never matches and the watcher exits at once.
+        let session_id = self
+            .sessions
+            .lock()
+            .unwrap()
+            .get(&profile.id)
+            .map(|s| s.session_id)
+            .unwrap_or(u64::MAX);
+        spawn_backend_failure_watch(app, &profile.id, session_id, &profile.backends, failfile);
+        Ok(summary)
     }
 
     fn already_running_error(&self, profile: &AppProfile) -> Option<String> {
@@ -908,12 +814,16 @@ impl SessionManager {
                     control: None,
                     runtime_profile: profile.clone(),
                     session_id,
+                    bridge_can_restart: false,
+                    stopping: false,
                     pid_stamp: None,
                 },
             );
         }
+        crate::bump_session_epoch();
         let _reservation = ReservationGuard {
-            sessions: &self.sessions,
+            manager: self,
+            app,
             profile_id: profile.id.clone(),
             session_id,
         };
@@ -1084,13 +994,15 @@ impl SessionManager {
 
             let summary = session_summary(&profile, pid);
 
-            self.sessions.lock().unwrap().insert(
+            self.insert_session(
                 profile.id.clone(),
                 ActiveSession {
                     summary: summary.clone(),
                     control: Some(SessionControl::Pipe(ctrl_tx)),
                     runtime_profile: profile.clone(),
                     session_id,
+                    bridge_can_restart: false,
+                    stopping: false,
                     pid_stamp: process_start_stamp(pid),
                 },
             );
@@ -1115,10 +1027,13 @@ impl SessionManager {
 
     pub fn stop_session(&self, app: &AppHandle, profile_id: &str) -> Result<(), String> {
         let (pid, pid_stamp, session_id, bridge_stop) = {
-            let sessions = self.sessions.lock().unwrap();
-            let Some(s) = sessions.get(profile_id) else {
+            let mut sessions = self.sessions.lock().unwrap();
+            let Some(s) = sessions.get_mut(profile_id) else {
                 return Ok(());
             };
+            // Mark stopping before signaling so the backend-failure watcher
+            // does not report a backend killed during intentional teardown.
+            s.stopping = true;
             let stop_tx = match &s.control {
                 Some(SessionControl::Bridge(tx)) => Some(tx.clone()),
                 _ => None,
@@ -1147,11 +1062,7 @@ impl SessionManager {
                 // the sidecar pid — on macOS Seatbelt there is no container
                 // teardown to reap orphans. Re-derive the tree before each
                 // signal round so a stale snapshot is never killed.
-                for p in &session_tree(pid) {
-                    unsafe {
-                        libc::kill(*p as libc::pid_t, libc::SIGTERM);
-                    }
-                }
+                signal_session_tree(pid, libc::SIGTERM);
                 for _ in 0..20 {
                     let gone = {
                         let sessions = self.sessions.lock().unwrap();
@@ -1171,11 +1082,7 @@ impl SessionManager {
                     self.remove_session_if_id(app, profile_id, session_id);
                     return Ok(());
                 }
-                for p in &session_tree(pid) {
-                    unsafe {
-                        libc::kill(*p as libc::pid_t, libc::SIGKILL);
-                    }
-                }
+                signal_session_tree(pid, libc::SIGKILL);
                 let mut stopped = false;
                 for _ in 0..20 {
                     let gone = {
@@ -1213,12 +1120,7 @@ impl SessionManager {
                 }
                 std::thread::sleep(std::time::Duration::from_millis(50));
             }
-            self.sessions.lock().unwrap().remove(profile_id);
-            self.pending_asks
-                .lock()
-                .unwrap()
-                .retain(|_, ask| ask.profile_id != profile_id);
-            self.emit_sessions_and_refresh_trays(app, false);
+            self.remove_session_if_id(app, profile_id, session_id);
             Ok(())
         }
     }
@@ -1274,16 +1176,17 @@ impl SessionManager {
             preset_id: profile.preset_id.clone(),
             started_at: now_iso_timestamp(),
             blocked_count: 0,
-            pending_ask_count: 0,
         };
 
-        self.sessions.lock().unwrap().insert(
+        self.insert_session(
             profile.id.clone(),
             ActiveSession {
                 summary: summary.clone(),
                 control: None,
                 runtime_profile: profile.clone(),
                 session_id,
+                bridge_can_restart: false,
+                stopping: false,
                 pid_stamp: process_start_stamp(pid),
             },
         );
@@ -1327,92 +1230,6 @@ impl SessionManager {
         live.sandbox.network.disabled = launch_net_disabled;
         s.runtime_profile = live.clone();
         Some(live)
-    }
-
-    pub fn respond_to_ask(
-        &self,
-        app: &AppHandle,
-        request_id: &str,
-        decision: AskDecision,
-    ) -> Result<(), String> {
-        let ask = self
-            .pending_asks
-            .lock()
-            .unwrap()
-            .remove(request_id)
-            .ok_or_else(|| format!("Pending ask '{request_id}' not found or already resolved"))?;
-
-        let host_port = format_host_port(&ask.host, ask.port);
-
-        match decision {
-            AskDecision::AllowOnce => {
-                let msg = format_ask_response_json(&ask.request_id, true, None)?;
-                self.send_control_line(&ask.profile_id, msg);
-            }
-            AskDecision::AllowSession => {
-                let seccomp = resolve_seccomp_path(app);
-                let updated_cfg_line = {
-                    let mut sessions = self.sessions.lock().unwrap();
-                    sessions.get_mut(&ask.profile_id).and_then(|s| {
-                        apply_domain_rule(&mut s.runtime_profile.sandbox.network, &host_port, true);
-                        serialize_runtime_control_config(&s.runtime_profile, seccomp.as_deref())
-                    })
-                };
-                if let Some(cfg_line) = updated_cfg_line {
-                    self.send_control_line(&ask.profile_id, cfg_line);
-                }
-                let msg = format_ask_response_json(&ask.request_id, true, None)?;
-                self.send_control_line(&ask.profile_id, msg);
-            }
-            AskDecision::AlwaysAllow => {
-                let seccomp = resolve_seccomp_path(app);
-                let store = ProfileStore::from_default_paths()?;
-                let saved = store.update(&ask.profile_id, seccomp.as_deref(), |profile| {
-                    apply_domain_rule(&mut profile.sandbox.network, &host_port, true);
-                    profile.customized = true;
-                    if !profile
-                        .prompts
-                        .always_allowed_network
-                        .contains(&host_port)
-                    {
-                        profile.prompts.always_allowed_network.push(host_port.clone());
-                    }
-                    Ok(())
-                })?;
-                if let Some(live) = self.sync_running_session_profile(&ask.profile_id, &saved) {
-                    if let Some(cfg_line) =
-                        serialize_runtime_control_config(&live, seccomp.as_deref())
-                    {
-                        self.send_control_line(&ask.profile_id, cfg_line);
-                    }
-                }
-                let msg = format_ask_response_json(&ask.request_id, true, None)?;
-                self.send_control_line(&ask.profile_id, msg);
-                let _ = app.emit("sandbox-it://profile-updated", &saved);
-            }
-            AskDecision::NeverAsk => {
-                let seccomp = resolve_seccomp_path(app);
-                let store = ProfileStore::from_default_paths()?;
-                let saved = store.update(&ask.profile_id, seccomp.as_deref(), |profile| {
-                    if !profile.prompts.muted_network.contains(&host_port) {
-                        profile.prompts.muted_network.push(host_port.clone());
-                    }
-                    Ok(())
-                })?;
-                self.sync_running_session_profile(&ask.profile_id, &saved);
-                let msg =
-                    format_ask_response_json(&ask.request_id, false, Some("muted-by-user"))?;
-                self.send_control_line(&ask.profile_id, msg);
-                let _ = app.emit("sandbox-it://profile-updated", &saved);
-            }
-            AskDecision::Deny => {
-                let msg = format_ask_response_json(&ask.request_id, false, Some("denied-by-user"))?;
-                self.send_control_line(&ask.profile_id, msg);
-            }
-        }
-
-        self.emit_sessions_and_refresh_trays(app, false);
-        Ok(())
     }
 
     fn set_domain_rule(
@@ -1481,44 +1298,80 @@ impl SessionManager {
         self.set_domain_rule(app, profile_id, &target, false, permanent)
     }
 
+    /// Restart a running session with its saved profile. Bridged `--run`
+    /// sessions that advertise `canRestart` are restarted in place by their
+    /// owning CLI process so the terminal/TTY stays attached.
+    pub fn restart_session(
+        &self,
+        app: &AppHandle,
+        profile_id: &str,
+    ) -> Result<SessionSummary, String> {
+        let (old_session_id, bridge_restart) = {
+            let mut sessions = self.sessions.lock().unwrap();
+            let Some(s) = sessions.get_mut(profile_id) else {
+                return Err("Application is not running".to_string());
+            };
+            s.stopping = true;
+            let tx = match (&s.control, s.bridge_can_restart) {
+                (Some(SessionControl::Bridge(tx)), true) => Some(tx.clone()),
+                _ => None,
+            };
+            (s.session_id, tx)
+        };
+
+        if let Some(tx) = bridge_restart {
+            return self.restart_bridge_session(
+                profile_id,
+                old_session_id,
+                tx,
+                Duration::from_secs(10),
+            );
+        }
+
+        self.stop_session(app, profile_id)?;
+        let profile = ProfileStore::from_default_paths()?.get(profile_id)?;
+        self.launch_sandboxed(app, profile)
+    }
+
+    fn restart_bridge_session(
+        &self,
+        profile_id: &str,
+        old_session_id: u64,
+        tx: Sender<BridgeCommand>,
+        timeout: Duration,
+    ) -> Result<SessionSummary, String> {
+        tx.send(BridgeCommand::Restart)
+            .map_err(|_| "Failed to reach running launcher bridge".to_string())?;
+        let deadline = std::time::Instant::now() + timeout;
+        while std::time::Instant::now() < deadline {
+            let next = self
+                .sessions
+                .lock()
+                .unwrap()
+                .get(profile_id)
+                .filter(|s| s.session_id != old_session_id)
+                .map(|s| s.summary.clone());
+            if let Some(summary) = next {
+                return Ok(summary);
+            }
+            std::thread::sleep(Duration::from_millis(50));
+        }
+        Err("Timed out waiting for bridged app to restart".to_string())
+    }
+
     pub fn allow_blocked_path(
         &self,
         app: &AppHandle,
         profile_id: &str,
         path: &str,
+        read: bool,
     ) -> Result<(), String> {
         let trimmed = checked_allow_path(path)?;
+        let grant = if read { PathGrant::Read } else { PathGrant::Write };
         let seccomp = resolve_seccomp_path(app);
         let store = ProfileStore::from_default_paths()?;
         let saved = store.update(profile_id, seccomp.as_deref(), |profile| {
-            // A deny rule beats an allow at launch, so a grant under a covered deny
-            // entry would silently do nothing: refuse and point at the Files tab.
-            let working_dir = expand_tilde_working_dir(
-                profile.target.working_dir.as_deref(),
-                dirs::home_dir().as_deref(),
-            );
-            if let Some(entry) = deny_covering(
-                &profile.sandbox.filesystem.deny_write,
-                &trimmed,
-                working_dir.as_deref(),
-            ) {
-                return Err(format!(
-                    "Path is covered by a deny-write rule (\"{}\"); remove it in the Files & folders tab first.",
-                    entry
-                ));
-            }
-            if let Some(entry) = deny_covering(
-                &profile.sandbox.filesystem.deny_read,
-                &trimmed,
-                working_dir.as_deref(),
-            ) {
-                return Err(format!(
-                    "Path is covered by a deny-read rule (\"{}\"); remove it in the Files & folders tab first.",
-                    entry
-                ));
-            }
-            apply_path_allow_rule(profile, &trimmed);
-            profile.customized = true;
+            grant_blocked_path_on_profile(profile, &trimmed, grant)?;
             Ok(())
         })?;
         self.sync_running_session_profile(profile_id, &saved);
@@ -1629,11 +1482,63 @@ fn deny_covering(
     None
 }
 
-/// Record a user-approved blocked-write path: make it writable and remember it
-/// as the app's own data dir (protected, re-merged on preset switch). Paths
-/// containing glob metacharacters (`?`, `[`, `]`, `{`, `}`) are stored as
-/// literal entries so the runtime never expands them into wider grants.
-fn apply_path_allow_rule(profile: &mut AppProfile, path: &str) {
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum PathGrant {
+    Read,
+    Write,
+}
+
+/// Apply a user-approved blocked-path grant to `profile`, refusing write grants
+/// covered by `denyWrite` (which beats `allowWrite` at launch) while allowing
+/// read grants to carve out paths within `denyRead` on both Linux and macOS.
+fn grant_blocked_path_on_profile(
+    profile: &mut AppProfile,
+    trimmed: &str,
+    grant: PathGrant,
+) -> Result<bool, String> {
+    if grant == PathGrant::Write {
+        let working_dir = expand_tilde_working_dir(
+            profile.target.working_dir.as_deref(),
+            dirs::home_dir().as_deref(),
+        );
+        if let Some(entry) = deny_covering(
+            &profile.sandbox.filesystem.deny_write,
+            trimmed,
+            working_dir.as_deref(),
+        ) {
+            return Err(format!(
+                "Path is covered by a deny-write rule (\"{}\"); remove it in the Files & folders tab first.",
+                entry
+            ));
+        }
+    }
+    let changed = apply_path_allow_rule(profile, trimmed, grant);
+    if changed {
+        profile.customized = true;
+    }
+    Ok(changed)
+}
+
+/// Record a user-approved blocked path. `PathGrant::Read` grants read access
+/// only; write grants also remember the path as the app's own data dir
+/// (protected, re-merged on preset switch). Paths containing glob metacharacters
+/// (`?`, `[`, `]`, `{`, `}`) are stored as literal entries so the runtime never
+/// expands them into wider grants. Returns whether anything changed, so a
+/// duplicate grant does not mark a clean profile customized.
+fn apply_path_allow_rule(profile: &mut AppProfile, path: &str, grant: PathGrant) -> bool {
+    if grant == PathGrant::Read {
+        let allow_read = profile
+            .sandbox
+            .filesystem
+            .allow_read
+            .get_or_insert_with(Vec::new);
+        if allow_read.iter().any(|e| entry_path(e) == path) {
+            return false;
+        }
+        allow_read.push(literal_if_glob(path));
+        return true;
+    }
+    let mut changed = false;
     if !profile
         .sandbox
         .filesystem
@@ -1642,6 +1547,7 @@ fn apply_path_allow_rule(profile: &mut AppProfile, path: &str) {
         .any(|e| entry_path(e) == path)
     {
         profile.sandbox.filesystem.allow_write.push(literal_if_glob(path));
+        changed = true;
     }
     if !profile.own_data_dirs.iter().any(|d| d == path) {
         profile.own_data_dirs.push(path.to_string());
@@ -1650,7 +1556,9 @@ fn apply_path_allow_rule(profile: &mut AppProfile, path: &str) {
             .map(|p| p.to_string_lossy().into_owned())
             .unwrap_or_else(|| path.to_string());
         profile.own_data_dirs_resolved.push(resolved);
+        changed = true;
     }
+    changed
 }
 
 #[tauri::command]
@@ -1684,19 +1592,15 @@ pub async fn restart_with_preset(
             .list_sessions()
             .iter()
             .any(|s| s.profile_id == id);
-        if was_running {
-            manager.stop_session(&app, &id)?;
-        }
         let updated = ProfileStore::from_default_paths()?.apply_preset(
             &id,
             category,
             &preset_id,
-            false,
             seccomp.as_deref(),
         )?;
         let _ = app.emit("sandbox-it://profile-updated", &updated);
         if was_running {
-            manager.launch_sandboxed(&app, updated.clone())?;
+            manager.restart_session(&app, &id)?;
         }
         Ok(updated)
     })
@@ -1717,21 +1621,29 @@ pub async fn restart_with_custom_preset(
             .list_sessions()
             .iter()
             .any(|s| s.profile_id == id);
-        if was_running {
-            manager.stop_session(&app, &id)?;
-        }
         let presets = CustomPresetStore::from_default_paths()?;
         let preset = presets.get(&preset_id)?;
         let updated = ProfileStore::from_default_paths()?
             .apply_custom_preset(&id, &preset, seccomp.as_deref())?;
         let _ = app.emit("sandbox-it://profile-updated", &updated);
         if was_running {
-            manager.launch_sandboxed(&app, updated.clone())?;
+            manager.restart_session(&app, &id)?;
         }
         Ok(updated)
     })
     .await
     .map_err(|e| format!("restart_with_custom_preset worker panicked: {e}"))?
+}
+
+/// Relaunch the running app with its saved profile, picking up rules that are
+/// fixed at exec (filesystem grants) without touching the preset.
+#[tauri::command]
+pub async fn restart_app(app: AppHandle, id: String) -> Result<SessionSummary, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        app.state::<SessionManager>().restart_session(&app, &id)
+    })
+    .await
+    .map_err(|e| format!("restart_app worker panicked: {e}"))?
 }
 
 #[tauri::command]
@@ -1768,25 +1680,6 @@ pub fn clear_activity(app: AppHandle, profile_id: String) -> Result<(), String> 
 }
 
 #[tauri::command]
-pub fn list_pending_asks(app: AppHandle) -> Vec<PendingAsk> {
-    app.state::<SessionManager>().list_pending_asks()
-}
-
-#[tauri::command]
-pub async fn respond_to_ask(
-    app: AppHandle,
-    request_id: String,
-    decision: AskDecision,
-) -> Result<(), String> {
-    tauri::async_runtime::spawn_blocking(move || {
-        app.state::<SessionManager>()
-            .respond_to_ask(&app, &request_id, decision)
-    })
-    .await
-    .map_err(|e| format!("respond_to_ask worker panicked: {e}"))?
-}
-
-#[tauri::command]
 pub async fn allow_blocked_domain(
     app: AppHandle,
     profile_id: String,
@@ -1810,9 +1703,10 @@ pub async fn allow_blocked_path(
     app: AppHandle,
     profile_id: String,
     path: String,
+    read: bool,
 ) -> Result<(), String> {
     tauri::async_runtime::spawn_blocking(move || {
-        app.state::<SessionManager>().allow_blocked_path(&app, &profile_id, &path)
+        app.state::<SessionManager>().allow_blocked_path(&app, &profile_id, &path, read)
     })
     .await
     .map_err(|e| format!("allow_blocked_path worker panicked: {e}"))?
@@ -1885,7 +1779,7 @@ fn owned_pids(app: &AppHandle) -> HashSet<u32> {
 /// The session's whole process tree (sidecar + wrapper + app + backends), used
 /// by stop_session so declared backends don't outlive the app.
 #[cfg(target_os = "linux")]
-fn session_tree(root: u32) -> HashSet<u32> {
+pub(crate) fn session_tree(root: u32) -> HashSet<u32> {
     let children = crate::proc_tree::children_of(&crate::proc_tree::parentage("/proc"));
     let mut tree = crate::proc_tree::descendants(root, &children);
     tree.insert(root);
@@ -1893,7 +1787,7 @@ fn session_tree(root: u32) -> HashSet<u32> {
 }
 
 #[cfg(target_os = "macos")]
-fn session_tree(root: u32) -> HashSet<u32> {
+pub(crate) fn session_tree(root: u32) -> HashSet<u32> {
     let parentage: HashMap<u32, u32> = crate::proc_tree::ps_process_table()
         .into_iter()
         .map(|(pid, ppid, _)| (pid, ppid))
@@ -1905,8 +1799,17 @@ fn session_tree(root: u32) -> HashSet<u32> {
 }
 
 #[cfg(not(any(target_os = "linux", target_os = "macos")))]
-fn session_tree(root: u32) -> HashSet<u32> {
+pub(crate) fn session_tree(root: u32) -> HashSet<u32> {
     HashSet::from([root])
+}
+
+#[cfg(unix)]
+pub(crate) fn signal_session_tree(root: u32, sig: libc::c_int) {
+    for p in session_tree(root) {
+        unsafe {
+            libc::kill(p as libc::pid_t, sig);
+        }
+    }
 }
 
 /// Processes whose executable is the profile's target, excluding everything
@@ -2221,165 +2124,9 @@ pub async fn stop_launch_conflicts(app: AppHandle, id: String) -> Result<(), Str
 mod tests {
     use super::*;
     use crate::profiles::schema::{
-        AppCategory, AppTarget, AppType, BackendDecl, FilesystemConfig, LauncherState,
-        NetworkConfig, PromptsConfig, SandboxRuntimeConfig,
+        AppCategory, AppTarget, AppType, FilesystemConfig, LauncherState, NetworkConfig,
+        SandboxRuntimeConfig,
     };
-
-    #[test]
-    fn write_wrapper_script_is_private() {
-        let dir = std::env::temp_dir().join("wrapper-write-test");
-        let _ = std::fs::remove_dir_all(&dir);
-        std::fs::create_dir_all(&dir).unwrap();
-        let path = dir.join("x.contain.sh");
-        write_wrapper_script(&path, "#!/usr/bin/env bash\n").unwrap();
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::PermissionsExt;
-            assert_eq!(
-                std::fs::metadata(&path).unwrap().permissions().mode() & 0o777,
-                0o700
-            );
-        }
-        let _ = std::fs::remove_dir_all(&dir);
-    }
-
-    #[test]
-    fn write_wrapper_script_tightens_existing_permissions() {
-        // A pre-existing looser file must end at 0700: the wrapper embeds the
-        // backend argv, which can carry tokens. A stale 0644 .tmp from a prior
-        // crash must not survive either.
-        let dir = std::env::temp_dir().join("wrapper-perm-test");
-        let _ = std::fs::remove_dir_all(&dir);
-        std::fs::create_dir_all(&dir).unwrap();
-        let path = dir.join("x.contain.sh");
-        std::fs::write(&path, "#!/usr/bin/env bash\n").unwrap();
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::PermissionsExt;
-            std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o644)).unwrap();
-            let tmp = dir.join("x.contain.tmp");
-            std::fs::write(&tmp, "stale").unwrap();
-            std::fs::set_permissions(&tmp, std::fs::Permissions::from_mode(0o644)).unwrap();
-        }
-        write_wrapper_script(&path, "#!/usr/bin/env bash\n# rewritten\n").unwrap();
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::PermissionsExt;
-            assert_eq!(
-                std::fs::metadata(&path).unwrap().permissions().mode() & 0o777,
-                0o700
-            );
-            assert!(!dir.join("x.contain.tmp").exists(), "stale tmp consumed by rename");
-        }
-        let _ = std::fs::remove_dir_all(&dir);
-    }
-
-    #[test]
-    fn wrapper_script_quotes_and_waits() {
-        let mut profile = dummy_profile(false, None);
-        profile.backends = vec![BackendDecl {
-            name: "b".to_string(),
-            command: vec!["backend".to_string(), "it's".to_string()],
-        }];
-        profile.target.chromium_proxy_hint = true;
-        let script = render_contain_script(&profile);
-        // Backends are backgrounded with their PID recorded, so the trap can
-        // kill them when the frontend exits or the session is stopped — the
-        // wrapper must not exec, or backends outlive the app on macOS.
-        assert!(
-            script.contains("'backend' 'it'\\''s' >>\"$log\" 2>&1 &\npids+=($!)"),
-            "{script}"
-        );
-        assert!(script.contains("trap cleanup EXIT TERM INT"), "{script}");
-        assert!(script.contains("wait \"$fg\"\nexit $?"), "{script}");
-        assert!(!script.contains("exec "), "{script}");
-        // set -m gives each backend its own process group, and cleanup kills
-        // the whole group: killing only the recorded PID orphans the backend's
-        // own children (observed live: bash -c layer dies, its sleep survives).
-        assert!(script.contains("set -m"), "{script}");
-        assert!(script.contains("kill -TERM -- \"-$p\""), "{script}");
-        assert!(script.contains("kill -KILL -- \"-$p\""), "{script}");
-        // Log is truncated per launch and falls back to /dev/null when the
-        // path is unwritable, so a denied log never skips the backend.
-        assert!(script.contains(": >\"$log\" 2>/dev/null || log=/dev/null"), "{script}");
-        #[cfg(target_os = "macos")]
-        assert!(
-            script.contains("HTTP_PROXY") && script.contains("--proxy-server=http://"),
-            "{script}"
-        );
-        #[cfg(not(target_os = "macos"))]
-        assert!(
-            script.contains("--proxy-server=http://127.0.0.1:3128 &"),
-            "{script}"
-        );
-    }
-
-    #[test]
-    fn wrapper_script_skips_hint_when_unwanted() {
-        let mut profile = dummy_profile(false, None);
-        profile.sandbox.allow_browser_process = Some(true);
-        let script = render_contain_script(&profile);
-        assert!(!script.contains("--proxy-server"), "{script}");
-        // Browsers skip their nested sandbox only on macOS, where Seatbelt forbids it.
-        // --test-type (what ChromeDriver passes) suppresses the resulting
-        // "unsupported command-line flag: --no-sandbox" infobar.
-        #[cfg(target_os = "macos")]
-        assert!(script.contains("--no-sandbox --test-type"), "{script}");
-        #[cfg(not(target_os = "macos"))]
-        assert!(!script.contains("--no-sandbox"), "{script}");
-    }
-
-    #[test]
-    fn prepare_backend_wrapper_renders_and_writes() {
-        let dir = std::env::temp_dir().join("backend-wrapper-test");
-        let _ = std::fs::remove_dir_all(&dir);
-        std::fs::create_dir_all(&dir).unwrap();
-        let mut profile = dummy_profile(false, None);
-        profile.backends = vec![BackendDecl {
-            name: "relay".to_string(),
-            command: vec!["browse".to_string(), "serve".to_string()],
-        }];
-        let wrapper = prepare_backend_wrapper(&profile, &dir).unwrap();
-        assert_eq!(wrapper.script_path, dir.join("opencode.contain.sh"));
-        let script = std::fs::read_to_string(&wrapper.script_path).unwrap();
-        assert!(script.contains("'browse' 'serve' >>\"$log\""), "{script}");
-        assert!(script.contains("pids+=($!)"), "{script}");
-        assert!(script.contains("wait \"$fg\""), "{script}");
-        // The runtime profile keeps the original command: app-data allowWrite is
-        // derived from it, never from the wrapper path.
-        assert_eq!(wrapper.runtime_profile.target.command, profile.target.command);
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::PermissionsExt;
-            assert_eq!(
-                std::fs::metadata(&wrapper.script_path).unwrap().permissions().mode() & 0o777,
-                0o700
-            );
-        }
-        let _ = std::fs::remove_dir_all(&dir);
-    }
-
-    #[test]
-    fn prepare_backend_wrapper_binding_default_and_explicit() {
-        let dir = std::env::temp_dir().join("backend-binding-test");
-        let _ = std::fs::remove_dir_all(&dir);
-        std::fs::create_dir_all(&dir).unwrap();
-        let mut profile = dummy_profile(false, None);
-        profile.backends = vec![BackendDecl {
-            name: "relay".to_string(),
-            command: vec!["browse".to_string()],
-        }];
-        profile.sandbox.network.allow_local_binding = None;
-        let _wrapper = prepare_backend_wrapper(&profile, &dir).unwrap();
-        #[cfg(target_os = "macos")]
-        assert_eq!(_wrapper.runtime_profile.sandbox.network.allow_local_binding, Some(true));
-
-        profile.sandbox.network.allow_local_binding = Some(false);
-        let _wrapper = prepare_backend_wrapper(&profile, &dir).unwrap();
-        #[cfg(target_os = "macos")]
-        assert_eq!(_wrapper.runtime_profile.sandbox.network.allow_local_binding, Some(false));
-        let _ = std::fs::remove_dir_all(&dir);
-    }
 
     #[cfg(target_os = "linux")]
     #[test]
@@ -2404,10 +2151,44 @@ mod tests {
     }
 
     #[test]
+    fn test_read_blocked_grant_writes_allow_read() {
+        let mut profile = dummy_profile(None);
+        apply_path_allow_rule(&mut profile, "/home/u/Secret", PathGrant::Read);
+        apply_path_allow_rule(&mut profile, "/home/u/Secret", PathGrant::Read);
+
+        assert!(profile
+            .sandbox
+            .filesystem
+            .allow_read
+            .as_deref()
+            .is_some_and(|list| list.iter().any(|e| entry_path(e) == "/home/u/Secret")));
+        assert!(profile
+            .sandbox
+            .filesystem
+            .allow_write
+            .iter()
+            .all(|e| entry_path(e) != "/home/u/Secret"));
+        // ownDataDirs re-merge into allowWrite on every preset apply, so a read
+        // grant must never join them.
+        assert!(profile.own_data_dirs.is_empty());
+        // A repeat grant changes nothing, so it must not mark the profile customized.
+        assert!(!apply_path_allow_rule(&mut profile, "/home/u/Secret", PathGrant::Read));
+
+        let mut write_profile = dummy_profile(None);
+        apply_path_allow_rule(&mut write_profile, "/home/u/Secret", PathGrant::Write);
+        assert!(write_profile
+            .sandbox
+            .filesystem
+            .allow_write
+            .iter()
+            .any(|e| entry_path(e) == "/home/u/Secret"));
+    }
+
+    #[test]
     fn test_apply_path_allow_rule_records_identity() {
-        let mut profile = dummy_profile(false, None);
-        apply_path_allow_rule(&mut profile, "/home/u/.config/App");
-        apply_path_allow_rule(&mut profile, "/home/u/.config/App");
+        let mut profile = dummy_profile(None);
+        apply_path_allow_rule(&mut profile, "/home/u/.config/App", PathGrant::Write);
+        apply_path_allow_rule(&mut profile, "/home/u/.config/App", PathGrant::Write);
         assert!(profile
             .sandbox
             .filesystem
@@ -2439,6 +2220,108 @@ mod tests {
             checked_allow_path("~/Library/Application Support/App").unwrap(),
             "~/Library/Application Support/App"
         );
+    }
+
+    #[test]
+    fn test_should_watch_backend_failures_stops_when_stopping() {
+        assert!(should_watch_backend_failures(Some((7, false)), 7));
+        assert!(!should_watch_backend_failures(Some((7, true)), 7));
+        assert!(!should_watch_backend_failures(Some((8, false)), 7));
+        assert!(!should_watch_backend_failures(None, 7));
+    }
+
+    #[test]
+    fn test_restart_bridge_session_sends_restart_and_waits_for_replacement() {
+        let manager = SessionManager::default();
+        let profile = dummy_profile(None);
+        let (tx, rx) = mpsc::channel();
+        manager.insert_session(
+            profile.id.clone(),
+            ActiveSession {
+                summary: session_summary(&profile, 100),
+                control: Some(SessionControl::Bridge(tx)),
+                runtime_profile: profile.clone(),
+                session_id: 1,
+                bridge_can_restart: true,
+                stopping: false,
+                pid_stamp: None,
+            },
+        );
+
+        let sessions_ref = Arc::clone(&manager.sessions);
+        let replacement = profile.clone();
+        let waiter = std::thread::spawn(move || {
+            assert!(matches!(
+                rx.recv_timeout(Duration::from_secs(1)),
+                Ok(BridgeCommand::Restart)
+            ));
+            let (new_tx, _new_rx) = mpsc::channel();
+            sessions_ref.lock().unwrap().insert(
+                replacement.id.clone(),
+                ActiveSession {
+                    summary: session_summary(&replacement, 200),
+                    control: Some(SessionControl::Bridge(new_tx)),
+                    runtime_profile: replacement,
+                    session_id: 2,
+                    bridge_can_restart: true,
+                    stopping: false,
+                    pid_stamp: None,
+                },
+            );
+        });
+
+        let tx = match &manager.sessions.lock().unwrap().get(&profile.id).unwrap().control {
+            Some(SessionControl::Bridge(tx)) => tx.clone(),
+            _ => unreachable!(),
+        };
+        let summary = manager
+            .restart_bridge_session(&profile.id, 1, tx, Duration::from_secs(2))
+            .expect("restart should return replacement summary");
+        waiter.join().unwrap();
+        assert_eq!(summary.pid, 200);
+
+        // Timeout when no replacement session registers.
+        let (tx2, _rx2) = mpsc::channel();
+        let err = manager
+            .restart_bridge_session(&profile.id, 2, tx2, Duration::from_millis(80))
+            .unwrap_err();
+        assert!(err.contains("Timed out"), "{err}");
+    }
+
+    #[test]
+    fn test_grant_blocked_path_allows_read_under_deny_read_and_blocks_write_under_deny_write() {
+        let mut profile = dummy_profile(None);
+        profile.sandbox.filesystem.deny_read = vec!["~/.aws".into()];
+        profile.sandbox.filesystem.deny_write = vec!["~/.ssh".into()];
+
+        // Read grant under denyRead succeeds (allowRead carves out denyRead).
+        assert!(grant_blocked_path_on_profile(&mut profile, "~/.aws/creds", PathGrant::Read).unwrap());
+        assert!(profile.customized);
+        assert!(profile
+            .sandbox
+            .filesystem
+            .allow_read
+            .as_deref()
+            .is_some_and(|list| list.iter().any(|e| entry_path(e) == "~/.aws/creds")));
+
+        // Write grant under denyWrite is refused and leaves allowWrite untouched.
+        let err = grant_blocked_path_on_profile(&mut profile, "~/.ssh/id_rsa", PathGrant::Write).unwrap_err();
+        assert!(err.contains("deny-write"), "{err}");
+        assert!(profile
+            .sandbox
+            .filesystem
+            .allow_write
+            .iter()
+            .all(|e| entry_path(e) != "~/.ssh/id_rsa"));
+
+        // Write grant under a path only in denyRead succeeds.
+        assert!(grant_blocked_path_on_profile(&mut profile, "~/.aws/creds", PathGrant::Write).unwrap());
+        assert!(profile
+            .sandbox
+            .filesystem
+            .allow_write
+            .iter()
+            .any(|e| entry_path(e) == "~/.aws/creds"));
     }
 
     #[test]
@@ -2479,8 +2362,8 @@ mod tests {
 
     #[test]
     fn test_apply_path_allow_rule_uses_literal_for_glob_metachars() {
-        let mut profile = dummy_profile(false, None);
-        apply_path_allow_rule(&mut profile, "/tmp/dir[1]");
+        let mut profile = dummy_profile(None);
+        apply_path_allow_rule(&mut profile, "/tmp/dir[1]", PathGrant::Write);
         assert!(matches!(
             profile.sandbox.filesystem.allow_write.last(),
             Some(FilesystemPathEntry::Literal { path, literal: true }) if path == "/tmp/dir[1]"
@@ -2490,7 +2373,7 @@ mod tests {
     #[test]
     fn test_sync_running_session_profile_preserves_launch_fixed_fields() {
         let manager = SessionManager::default();
-        let mut launch_profile = dummy_profile(false, None);
+        let mut launch_profile = dummy_profile(None);
         launch_profile.id = "firefox".to_string();
         launch_profile.sandbox.telemetry = None;
         launch_profile.sandbox.network.disabled = None;
@@ -2502,11 +2385,13 @@ mod tests {
                 control: None,
                 runtime_profile: launch_profile,
                 session_id: 1,
+                bridge_can_restart: false,
+                stopping: false,
                 pid_stamp: None,
             },
         );
 
-        let mut saved = dummy_profile(false, Some(true));
+        let mut saved = dummy_profile(Some(true));
         saved.id = "firefox".to_string();
         saved.sandbox.telemetry = Some(crate::profiles::schema::TelemetryConfig {
             filesystem: Some(false),
@@ -2614,8 +2499,8 @@ mod tests {
 
     #[test]
     fn test_apply_path_allow_rule_expands_tilde_in_resolved() {
-        let mut profile = dummy_profile(false, None);
-        apply_path_allow_rule(&mut profile, "~/dotdir");
+        let mut profile = dummy_profile(None);
+        apply_path_allow_rule(&mut profile, "~/dotdir", PathGrant::Write);
         let home = dirs::home_dir().expect("home dir");
         assert_eq!(profile.own_data_dirs, vec!["~/dotdir".to_string()]);
         assert_eq!(
@@ -2624,7 +2509,7 @@ mod tests {
         );
     }
 
-    fn dummy_profile(prompts_enabled: bool, network_disabled: Option<bool>) -> AppProfile {
+    fn dummy_profile(network_disabled: Option<bool>) -> AppProfile {
         AppProfile {
             schema_version: 1,
             id: "opencode".to_string(),
@@ -2650,11 +2535,6 @@ mod tests {
                 chromium_proxy_hint: false,
             },
             launcher: LauncherState::default(),
-            prompts: PromptsConfig {
-                enabled: prompts_enabled,
-                network: prompts_enabled,
-                ..Default::default()
-            },
             sandbox: SandboxRuntimeConfig {
                 capabilities: None,
                 network: NetworkConfig {
@@ -2669,20 +2549,6 @@ mod tests {
                 ..Default::default()
             },
         }
-    }
-
-    #[test]
-    fn test_format_ask_response_json_allow_and_deny() {
-        let allow = format_ask_response_json("req-1", true, None).unwrap();
-        let allow_val: serde_json::Value = serde_json::from_str(&allow).unwrap();
-        assert_eq!(allow_val["type"], "ask_response");
-        assert_eq!(allow_val["requestId"], "req-1");
-        assert_eq!(allow_val["allow"], true);
-
-        let deny = format_ask_response_json("req-2", false, Some("user-denied")).unwrap();
-        let deny_val: serde_json::Value = serde_json::from_str(&deny).unwrap();
-        assert_eq!(deny_val["allow"], false);
-        assert_eq!(deny_val["reason"], "user-denied");
     }
 
     #[test]
@@ -2729,29 +2595,22 @@ mod tests {
     }
 
     #[test]
-    fn test_build_sidecar_args_includes_ask_network_only_when_enabled_and_network_active() {
+    fn test_build_sidecar_args_never_passes_ask_network() {
         let cfg = Path::new("/cfg/opencode.sandbox.json");
 
-        let with_ask = dummy_profile(true, None);
-        let args_ask = build_sidecar_args(cfg, &with_ask, Some(3), Some(4));
-        assert!(args_ask.contains(&"--ask-network".to_string()));
-        assert!(args_ask.windows(2).any(|w| w == ["--events-fd", "3"]));
-        assert!(args_ask.windows(2).any(|w| w == ["--control-fd", "4"]));
-        assert!(args_ask.ends_with(&[
+        let args = build_sidecar_args(cfg, &dummy_profile(None), Some(3), Some(4));
+        assert!(!args.contains(&"--ask-network".to_string()));
+        assert!(!args.contains(&"--ask-timeout-ms".to_string()));
+        assert!(args.windows(2).any(|w| w == ["--events-fd", "3"]));
+        assert!(args.ends_with(&[
             "--".to_string(),
             "/usr/bin/opencode".to_string(),
             "--model".to_string(),
             "gpt".to_string()
         ]));
 
-        let net_disabled = dummy_profile(true, Some(true));
-        let args_no_ask = build_sidecar_args(cfg, &net_disabled, Some(3), Some(4));
-        assert!(!args_no_ask.contains(&"--ask-network".to_string()));
-
-        let standalone = dummy_profile(false, None);
-        let args_standalone = build_sidecar_args(cfg, &standalone, None, None);
-        assert!(!args_standalone.contains(&"--events-fd".to_string()));
-        assert!(!args_standalone.contains(&"--ask-network".to_string()));
+        let standalone = build_sidecar_args(cfg, &dummy_profile(None), None, None);
+        assert!(!standalone.contains(&"--events-fd".to_string()));
     }
 
     #[test]
@@ -2759,14 +2618,14 @@ mod tests {
     fn test_build_sidecar_args_appends_no_sandbox_for_browser() {
         let cfg = Path::new("/cfg/opencode.sandbox.json");
 
-        let mut browser = dummy_profile(false, None);
+        let mut browser = dummy_profile(None);
         browser.app_type = AppType::Gui;
         browser.category = AppCategory::WebBrowser;
         browser.sandbox.allow_browser_process = Some(true);
         let args = build_sidecar_args(cfg, &browser, None, None);
         assert!(args.ends_with(&["--no-sandbox".to_string(), "--test-type".to_string()]));
 
-        let mut plain = dummy_profile(false, None);
+        let mut plain = dummy_profile(None);
         plain.app_type = AppType::Gui;
         plain.category = AppCategory::WebBrowser;
         plain.sandbox.allow_browser_process = None;
@@ -2865,7 +2724,7 @@ mod tests {
 
     #[test]
     fn test_serialize_runtime_control_config_preserves_chromium_proxy_flag() {
-        let mut profile = dummy_profile(false, None);
+        let mut profile = dummy_profile(None);
         profile.target.chromium_proxy_hint = true;
         assert_eq!(profile.sandbox.network.allow_unauthenticated_http_proxy, None);
 

@@ -115,7 +115,7 @@
     {
       id: 'per-app-tabs',
       title: 'Per-app tabs',
-      paragraphs: ['Every configured app has eight tabs for inspecting and adjusting its sandbox:'],
+      paragraphs: ['Every configured app has seven tabs for inspecting and adjusting its sandbox:'],
       bullets: [
         {
           label: 'Overview',
@@ -138,16 +138,12 @@
           text: 'Hide sensitive files and environment variables (deny or mask). On macOS, file masking degrades to deny.',
         },
         {
-          label: 'Prompts',
-          text: 'Runtime permission prompts for network and filesystem access, per-item mute, and "always allow" lists.',
-        },
-        {
           label: 'Activity',
-          text: 'Live log of blocked and allowed events with one-click allow/deny for blocked domains (hot-swapped into running sessions).',
+          text: 'Live log of blocked and allowed events. Denied accesses fail closed until you grant or block them here — network grants hot-swap into running sessions.',
         },
         {
           label: 'Launch',
-          text: 'Working directory, extra command parameters/arguments, and native launcher install/remove.',
+          text: 'Working directory, extra command parameters/arguments, declared backends, and native launcher install/remove.',
         },
       ],
       footer:
@@ -164,7 +160,7 @@
         },
         {
           label: 'Native launchers',
-          text: 'Install a .desktop entry (Linux/WSL2) or wrapper .app bundle (macOS) to launch via the headless sidecar directly. On macOS, TUI/CLI wrappers open in Terminal (override with SANDBOX_IT_TERMINAL).',
+          text: 'Install a .desktop entry (Linux/WSL2) or wrapper .app bundle (macOS) that runs sandbox-it --run, bridging through the hidden tray host and falling back to the headless sidecar directly if unavailable. On macOS, TUI/CLI wrappers open in Terminal (override with SANDBOX_IT_TERMINAL).',
         },
         {
           label: 'Single-instance guard',
@@ -172,7 +168,7 @@
         },
         {
           label: 'Declared backends',
-          text: 'Backends declared on Overview → Backends launch inside the same sandbox as the app at start time.',
+          text: 'Backends declared on Launch → Backends launch inside the same sandbox as the app at start time.',
         },
         {
           label: 'Live monitoring',

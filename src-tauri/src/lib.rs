@@ -1,4 +1,5 @@
 pub mod activity;
+pub mod backends;
 pub mod bridge;
 pub mod catalog;
 pub mod discovery;
@@ -17,7 +18,7 @@ pub mod theme;
 pub mod tray;
 pub mod updates;
 
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Mutex, OnceLock};
 use tauri::{Emitter, Manager};
 
@@ -29,6 +30,107 @@ pub struct PendingNavigation {
 }
 
 static TRAY_INIT_OK: AtomicBool = AtomicBool::new(false);
+/// Set by the `--hidden` entry point: the launcher started us only to own the
+/// tray, so no window and exit once the last session ends.
+static HIDDEN_LAUNCH: AtomicBool = AtomicBool::new(false);
+
+pub fn set_hidden_launch() {
+    HIDDEN_LAUNCH.store(true, Ordering::Relaxed);
+}
+
+pub fn is_hidden_launch() -> bool {
+    HIDDEN_LAUNCH.load(Ordering::Relaxed)
+}
+
+static WINDOW_SHOWN: AtomicBool = AtomicBool::new(false);
+
+pub fn mark_window_shown() {
+    WINDOW_SHOWN.store(true, Ordering::Relaxed);
+}
+
+static SESSION_ACTIVITY_EPOCH: AtomicU64 = AtomicU64::new(0);
+
+/// Monotonic counter bumped on every session registration and removal so an
+/// older idle-exit timer cannot kill a hidden GUI while a newer session is
+/// starting up or just finished.
+pub fn bump_session_epoch() -> u64 {
+    SESSION_ACTIVITY_EPOCH.fetch_add(1, Ordering::SeqCst) + 1
+}
+
+#[derive(Debug, Clone, Copy)]
+struct IdleExitInput {
+    hidden_launch: bool,
+    window_shown: bool,
+    session_count: usize,
+    expected_epoch: u64,
+    current_epoch: u64,
+}
+
+#[derive(Debug, Clone, Copy)]
+struct PreventExitInput {
+    code_is_none: bool,
+    tray_ok: bool,
+    close_to_tray: bool,
+    hidden_unshown: bool,
+    session_count: usize,
+}
+
+/// A second concurrent `--hidden` GUI that lost the daemon lock must exit
+/// immediately instead of creating a duplicate tray icon or orphaned window.
+fn should_exit_duplicate_hidden_launch(hidden_launch: bool, daemon_bound: bool) -> bool {
+    hidden_launch && !daemon_bound
+}
+
+/// A hidden launcher GUI exists only to own the tray, so it quits once its last
+/// session ends — never while one is running, never after the user opened the
+/// window, and never if session activity occurred while the timer was sleeping.
+fn should_exit_when_idle(input: IdleExitInput) -> bool {
+    input.hidden_launch
+        && !input.window_shown
+        && input.session_count == 0
+        && input.expected_epoch == input.current_epoch
+}
+
+/// Prevent window-destroy exit when a usable tray host exists and either the
+/// user chose close-to-tray, the GUI is still running hidden before its window
+/// was ever shown, or at least one session is still active.
+fn should_prevent_exit(input: PreventExitInput) -> bool {
+    input.code_is_none
+        && input.tray_ok
+        && (input.close_to_tray || input.hidden_unshown || input.session_count > 0)
+}
+
+/// How long the idle check waits before quitting. The launcher allows 10 s for
+/// the daemon socket to appear and bridges immediately after connecting, so a
+/// launch arriving just as the last session ends registers well inside this
+/// window. Generous margin: a stray orphan lingering 30 s beats cutting a
+/// slow launcher off mid-bridge.
+const IDLE_GRACE: std::time::Duration = std::time::Duration::from_secs(30);
+
+/// Quit when idle, after a grace period. Called on session removal and once at
+/// startup, so a hidden GUI that never receives a session (launcher failed, or
+/// gave up waiting for the socket) still exits instead of lingering.
+pub fn exit_if_idle(app: &tauri::AppHandle) {
+    if !is_hidden_launch() || WINDOW_SHOWN.load(Ordering::Relaxed) {
+        return;
+    }
+    let epoch = SESSION_ACTIVITY_EPOCH.load(Ordering::SeqCst);
+    let handle = app.clone();
+    std::thread::spawn(move || {
+        std::thread::sleep(IDLE_GRACE);
+        let count = handle.state::<sessions::SessionManager>().list_sessions().len();
+        if !should_exit_when_idle(IdleExitInput {
+            hidden_launch: is_hidden_launch(),
+            window_shown: WINDOW_SHOWN.load(Ordering::Relaxed),
+            session_count: count,
+            expected_epoch: epoch,
+            current_epoch: SESSION_ACTIVITY_EPOCH.load(Ordering::SeqCst),
+        }) {
+            return;
+        }
+        handle.exit(0);
+    });
+}
 static PENDING_NAVIGATE: OnceLock<Mutex<Option<PendingNavigation>>> = OnceLock::new();
 
 fn should_show_window(start_hidden: bool, tray_init_ok: bool) -> bool {
@@ -65,6 +167,7 @@ pub fn apply_initial_window_bg(window: &tauri::WebviewWindow) {
 /// destroyed by close-to-tray / start-hidden. Returns `true` when recreated.
 pub fn show_or_recreate_main_window(app: &tauri::AppHandle) -> bool {
     if let Some(window) = app.get_webview_window("main") {
+        mark_window_shown();
         let _ = window.show();
         let _ = window.unminimize();
         let _ = window.emit("sandbox-it://window-visibility", true);
@@ -78,6 +181,7 @@ pub fn show_or_recreate_main_window(app: &tauri::AppHandle) -> bool {
     match tauri::WebviewWindowBuilder::from_config(app, cfg) {
         Ok(builder) => match builder.visible(true).build() {
             Ok(window) => {
+                mark_window_shown();
                 apply_initial_window_bg(&window);
                 apply_window_icon(app, &settings::load_settings().theme_mode);
                 let _ = window.show();
@@ -109,7 +213,70 @@ fn take_pending_navigation() -> Option<PendingNavigation> {
 
 #[cfg(test)]
 mod tests {
-    use super::should_show_window;
+    use super::{
+        should_exit_duplicate_hidden_launch, should_exit_when_idle, should_prevent_exit,
+        should_show_window, IdleExitInput, PreventExitInput,
+    };
+
+    #[test]
+    fn test_should_exit_duplicate_hidden_launch() {
+        assert!(should_exit_duplicate_hidden_launch(true, false));
+        assert!(!should_exit_duplicate_hidden_launch(true, true));
+        assert!(!should_exit_duplicate_hidden_launch(false, false));
+        assert!(!should_exit_duplicate_hidden_launch(false, true));
+    }
+
+    #[test]
+    fn test_should_exit_when_idle() {
+        let base = IdleExitInput {
+            hidden_launch: true,
+            window_shown: false,
+            session_count: 0,
+            expected_epoch: 5,
+            current_epoch: 5,
+        };
+        assert!(should_exit_when_idle(base));
+        assert!(!should_exit_when_idle(IdleExitInput { session_count: 1, ..base }));
+        assert!(!should_exit_when_idle(IdleExitInput { window_shown: true, ..base }));
+        assert!(!should_exit_when_idle(IdleExitInput { hidden_launch: false, ..base }));
+        // Stale timer after session activity must not exit.
+        assert!(!should_exit_when_idle(IdleExitInput { current_epoch: 6, ..base }));
+    }
+
+    #[test]
+    fn test_should_prevent_exit() {
+        let base = PreventExitInput {
+            code_is_none: true,
+            tray_ok: true,
+            close_to_tray: false,
+            hidden_unshown: false,
+            session_count: 0,
+        };
+        // Explicit exit code (e.g. exit_if_idle calling handle.exit(0)) always exits.
+        assert!(!should_prevent_exit(PreventExitInput {
+            code_is_none: false,
+            close_to_tray: true,
+            hidden_unshown: true,
+            session_count: 2,
+            ..base
+        }));
+        // No usable tray host: cannot hide cleanly.
+        assert!(!should_prevent_exit(PreventExitInput {
+            tray_ok: false,
+            close_to_tray: true,
+            hidden_unshown: true,
+            session_count: 2,
+            ..base
+        }));
+        // Default close_to_tray=false: hidden unshown launch stays alive.
+        assert!(should_prevent_exit(PreventExitInput { hidden_unshown: true, ..base }));
+        // Default close_to_tray=false: window closed while sessions run stays alive.
+        assert!(should_prevent_exit(PreventExitInput { session_count: 1, ..base }));
+        // Default close_to_tray=false: normal window close with no sessions exits.
+        assert!(!should_prevent_exit(base));
+        // close_to_tray=true keeps alive even with no sessions.
+        assert!(should_prevent_exit(PreventExitInput { close_to_tray: true, ..base }));
+    }
 
     #[test]
     fn test_should_show_window_truth_table() {
@@ -150,24 +317,32 @@ pub fn run() {
         .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(sessions::SessionManager::default())
         .setup(|app| {
+            let daemon_bound = bridge::start_daemon_socket_server(app.handle().clone());
+            if should_exit_duplicate_hidden_launch(is_hidden_launch(), daemon_bound) {
+                app.handle().exit(0);
+                return Ok(());
+            }
             updates::spawn_update_poller(app.handle().clone());
-            bridge::start_daemon_socket_server(app.handle().clone());
             let tray_result = tray::init_tray(app.handle());
             if let Err(err) = &tray_result {
                 eprintln!("sandbox-it tray init warning: {err}");
             }
-            let tray_ok = tray_result.is_ok();
+            let tray_ok = tray_result.is_ok() && tray::tray_host_available();
             TRAY_INIT_OK.store(tray_ok, Ordering::Relaxed);
 
             if let Some(window) = app.get_webview_window("main") {
                 let app_settings = settings::load_settings();
-                if should_show_window(app_settings.start_hidden, tray_ok) {
+                if should_show_window(app_settings.start_hidden || is_hidden_launch(), tray_ok) {
                     apply_initial_window_bg(&window);
                     apply_window_icon(app.handle(), &app_settings.theme_mode);
+                    mark_window_shown();
                     let _ = window.show();
                 } else {
                     // Destroy the hidden webview so no WebKit processes linger at idle.
                     let _ = window.destroy();
+                    // Nothing will register a session for us unless the launcher
+                    // bridges in; if it does not, exit rather than linger.
+                    exit_if_idle(app.handle());
                 }
             }
             Ok(())
@@ -201,12 +376,11 @@ pub fn run() {
             sessions::stop_app,
             sessions::restart_with_preset,
             sessions::restart_with_custom_preset,
+            sessions::restart_app,
             sessions::restart_unprotected,
             sessions::list_sessions,
             sessions::list_activity,
             sessions::clear_activity,
-            sessions::list_pending_asks,
-            sessions::respond_to_ask,
             sessions::allow_blocked_domain,
             sessions::allow_blocked_path,
             sessions::deny_blocked_domain,
@@ -227,10 +401,20 @@ pub fn run() {
         .expect("error while building sandbox-it")
         .run(|app_handle, event| {
             if let tauri::RunEvent::ExitRequested { api, code, .. } = &event {
-                if code.is_none()
-                    && TRAY_INIT_OK.load(Ordering::Relaxed)
-                    && settings::load_settings().close_to_tray
-                {
+                let app_settings = settings::load_settings();
+                let hidden_unshown = (is_hidden_launch() || app_settings.start_hidden)
+                    && !WINDOW_SHOWN.load(Ordering::Relaxed);
+                let session_count = app_handle
+                    .state::<sessions::SessionManager>()
+                    .list_sessions()
+                    .len();
+                if should_prevent_exit(PreventExitInput {
+                    code_is_none: code.is_none(),
+                    tray_ok: TRAY_INIT_OK.load(Ordering::Relaxed),
+                    close_to_tray: app_settings.close_to_tray,
+                    hidden_unshown,
+                    session_count,
+                }) {
                     api.prevent_exit();
                 }
             }

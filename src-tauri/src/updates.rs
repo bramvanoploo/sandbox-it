@@ -1,5 +1,5 @@
 use serde::Serialize;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Mutex, OnceLock};
 
 use tauri::Emitter;
@@ -157,17 +157,47 @@ fn http_client() -> &'static reqwest::Client {
     })
 }
 
-async fn gh_release_json(url: &str) -> Result<serde_json::Value, String> {
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) enum CheckError {
+    Transient(String),
+    Permanent(String),
+}
+
+impl CheckError {
+    fn is_retryable(&self) -> bool {
+        matches!(self, Self::Transient(_))
+    }
+
+    fn into_message(self) -> String {
+        match self {
+            Self::Transient(msg) | Self::Permanent(msg) => msg,
+        }
+    }
+}
+
+fn is_retryable_status(status: reqwest::StatusCode) -> bool {
+    status.is_server_error() || status == reqwest::StatusCode::REQUEST_TIMEOUT
+}
+
+async fn gh_release_json(url: &str) -> Result<serde_json::Value, CheckError> {
     let resp = http_client()
         .get(url)
         .header("User-Agent", "sandbox-it")
         .send()
         .await
-        .map_err(|e| e.to_string())?;
-    if !resp.status().is_success() {
-        return Err(format!("GitHub API returned {}", resp.status()));
+        .map_err(|e| CheckError::Transient(e.to_string()))?;
+    let status = resp.status();
+    if !status.is_success() {
+        let msg = format!("GitHub API returned {status}");
+        return Err(if is_retryable_status(status) {
+            CheckError::Transient(msg)
+        } else {
+            CheckError::Permanent(msg)
+        });
     }
-    resp.json().await.map_err(|e| e.to_string())
+    resp.json()
+        .await
+        .map_err(|e| CheckError::Permanent(e.to_string()))
 }
 
 fn gh_release_info(json: &serde_json::Value) -> ReleaseInfo {
@@ -185,12 +215,12 @@ fn gh_release_info(json: &serde_json::Value) -> ReleaseInfo {
     }
 }
 
-async fn gh_latest_release() -> Result<ReleaseInfo, String> {
+async fn gh_latest_release() -> Result<ReleaseInfo, CheckError> {
     let json = gh_release_json(&format!("{GH_API_ROOT}/releases/latest")).await?;
     Ok(gh_release_info(&json))
 }
 
-async fn gh_release_by_tag(tag: &str) -> Result<ReleaseInfo, String> {
+async fn gh_release_by_tag(tag: &str) -> Result<ReleaseInfo, CheckError> {
     let json = gh_release_json(&format!("{GH_API_ROOT}/releases/tags/{tag}")).await?;
     Ok(gh_release_info(&json))
 }
@@ -205,10 +235,15 @@ fn set_and_emit(app: &tauri::AppHandle, state: UpdateState) {
 /// Plugin manifest first when self-update is possible; on a missing manifest
 /// or manifest error, fall back to the GitHub API so users still see releases
 /// before signed artifacts exist.
-async fn check_for_release(app: &tauri::AppHandle) -> Result<Option<ReleaseInfo>, String> {
+async fn check_for_release(app: &tauri::AppHandle) -> Result<Option<ReleaseInfo>, CheckError> {
     if self_update_supported() {
         use tauri_plugin_updater::UpdaterExt;
-        match app.updater().map_err(|e| e.to_string())?.check().await {
+        match app
+            .updater()
+            .map_err(|e| CheckError::Permanent(e.to_string()))?
+            .check()
+            .await
+        {
             Ok(Some(update)) => {
                 return Ok(Some(ReleaseInfo {
                     version: update.version.clone(),
@@ -227,37 +262,115 @@ async fn check_for_release(app: &tauri::AppHandle) -> Result<Option<ReleaseInfo>
     Ok(Some(gh_latest_release().await?))
 }
 
+/// Give transient failures (e.g. network not yet up after wake) capped backoff
+/// retries before surfacing an error. Permanent errors (403/404/429, bad JSON)
+/// return immediately without burning GitHub rate-limit quota.
+const CHECK_RETRY_DELAYS: &[std::time::Duration] = &[
+    std::time::Duration::from_secs(2),
+    std::time::Duration::from_secs(4),
+    std::time::Duration::from_secs(6),
+    std::time::Duration::from_secs(8),
+];
+
+async fn retry_check<F, Fut, C>(
+    mut check: F,
+    retry_delays: &[std::time::Duration],
+    mut should_continue: C,
+) -> Option<Result<Option<ReleaseInfo>, String>>
+where
+    F: FnMut() -> Fut,
+    Fut: std::future::Future<Output = Result<Option<ReleaseInfo>, CheckError>>,
+    C: FnMut() -> bool,
+{
+    let mut last = String::from("update check failed");
+    let total_attempts = retry_delays.len() + 1;
+    for attempt in 0..total_attempts {
+        if !should_continue() {
+            return None;
+        }
+        match check().await {
+            Ok(value) => return Some(Ok(value)),
+            Err(err) => {
+                if !err.is_retryable() {
+                    return Some(Err(err.into_message()));
+                }
+                last = err.into_message();
+                if let Some(delay) = retry_delays.get(attempt) {
+                    tokio::time::sleep(*delay).await;
+                    if !should_continue() {
+                        return None;
+                    }
+                }
+            }
+        }
+    }
+    Some(Err(last))
+}
+
+fn emit_status(app: &tauri::AppHandle, status: UpdateStatus, current: String) -> UpdateState {
+    let state = UpdateState {
+        status,
+        current,
+        ..Default::default()
+    };
+    set_and_emit(app, state.clone());
+    state
+}
+
+static CHECK_GEN: AtomicU64 = AtomicU64::new(0);
+
+async fn check_with_retry(
+    app: &tauri::AppHandle,
+    gen: u64,
+) -> Option<Result<Option<ReleaseInfo>, String>> {
+    retry_check(
+        || check_for_release(app),
+        CHECK_RETRY_DELAYS,
+        move || {
+            CHECK_GEN.load(Ordering::SeqCst) == gen
+                && !demo_active()
+                && settings::load_settings().update_checks
+        },
+    )
+    .await
+}
+
 async fn run_check(app: &tauri::AppHandle) {
+    let gen = CHECK_GEN.fetch_add(1, Ordering::SeqCst) + 1;
     if demo_active() {
         return;
     }
     let current = app.package_info().version.to_string();
     let s = settings::load_settings();
     if !s.update_checks {
-        set_and_emit(
-            app,
-            UpdateState {
-                status: UpdateStatus::Idle,
-                current,
-                ..Default::default()
-            },
-        );
+        if CHECK_GEN.load(Ordering::SeqCst) == gen {
+            emit_status(app, UpdateStatus::Idle, current);
+        }
         return;
     }
-    set_and_emit(
-        app,
-        UpdateState {
-            status: UpdateStatus::Checking,
-            current: current.clone(),
-            ..Default::default()
-        },
-    );
-    let mut state = state_from_check(&current, check_for_release(app).await);
-    if demo_active() {
+    if current_state().status != UpdateStatus::Checking {
+        emit_status(app, UpdateStatus::Checking, current.clone());
+    }
+    let Some(result) = check_with_retry(app, gen).await else {
+        if CHECK_GEN.load(Ordering::SeqCst) == gen
+            && !demo_active()
+            && !settings::load_settings().update_checks
+        {
+            emit_status(app, UpdateStatus::Idle, current);
+        }
+        return;
+    };
+    let latest_settings = settings::load_settings();
+    if CHECK_GEN.load(Ordering::SeqCst) != gen || demo_active() {
         return;
     }
-    state.dismissed =
-        !state.self_update && dismissed_covers(state.latest.as_deref(), &s.dismissed_update_version);
+    if !latest_settings.update_checks {
+        emit_status(app, UpdateStatus::Idle, current);
+        return;
+    }
+    let mut state = state_from_check(&current, result);
+    state.dismissed = !state.self_update
+        && dismissed_covers(state.latest.as_deref(), &latest_settings.dismissed_update_version);
     set_and_emit(app, state);
 }
 
@@ -354,6 +467,7 @@ fn demo_active() -> bool {
 }
 
 fn set_demo(active: bool) {
+    CHECK_GEN.fetch_add(1, Ordering::SeqCst);
     DEMO_ACTIVE.store(active, Ordering::Relaxed);
 }
 
@@ -367,8 +481,21 @@ pub async fn demo_update(app: tauri::AppHandle, kind: Option<String>) -> Result<
     match kind.as_deref() {
         None => {
             set_demo(false);
-            run_check(&app).await;
-            Ok(current_state())
+            let current = app.package_info().version.to_string();
+            let checks_enabled = settings::load_settings().update_checks;
+            let status = if checks_enabled {
+                UpdateStatus::Checking
+            } else {
+                UpdateStatus::Idle
+            };
+            let next = emit_status(&app, status, current);
+            if checks_enabled {
+                let app_clone = app.clone();
+                tauri::async_runtime::spawn(async move {
+                    run_check(&app_clone).await;
+                });
+            }
+            Ok(next)
         }
         Some("available") | Some("error") => {
             set_demo(true);
@@ -589,6 +716,113 @@ mod tests {
         assert!(is_newer("0.0.2", "garbage"));
         assert_eq!(strip_tag_prefix("v0.4.1"), "0.4.1");
         assert_eq!(strip_tag_prefix("0.4.1"), "0.4.1");
+    }
+
+    #[test]
+    fn retry_check_retries_transient_until_success() {
+        use std::sync::Arc;
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        let count = Arc::new(AtomicUsize::new(0));
+        let seed = count.clone();
+        let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+        let result = rt.block_on(retry_check(
+            move || {
+                let counter = seed.clone();
+                async move {
+                    let n = counter.fetch_add(1, Ordering::SeqCst) + 1;
+                    if n < 3 {
+                        Err(CheckError::Transient("network down".to_string()))
+                    } else {
+                        Ok(None)
+                    }
+                }
+            },
+            &[std::time::Duration::ZERO; 4],
+            || true,
+        ));
+        assert!(matches!(result, Some(Ok(None))));
+        assert_eq!(count.load(Ordering::SeqCst), 3);
+    }
+
+    #[test]
+    fn retry_check_gives_up_after_all_attempts() {
+        use std::sync::Arc;
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        let count = Arc::new(AtomicUsize::new(0));
+        let seed = count.clone();
+        let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+        let result = rt.block_on(retry_check(
+            move || {
+                let counter = seed.clone();
+                async move {
+                    counter.fetch_add(1, Ordering::SeqCst);
+                    Err(CheckError::Transient("still down".to_string()))
+                }
+            },
+            &[std::time::Duration::ZERO; 3],
+            || true,
+        ));
+        assert_eq!(result.unwrap().unwrap_err(), "still down");
+        assert_eq!(count.load(Ordering::SeqCst), 4);
+    }
+
+    #[test]
+    fn retry_check_stops_immediately_on_permanent_error() {
+        use std::sync::Arc;
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        let count = Arc::new(AtomicUsize::new(0));
+        let seed = count.clone();
+        let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+        let result = rt.block_on(retry_check(
+            move || {
+                let counter = seed.clone();
+                async move {
+                    counter.fetch_add(1, Ordering::SeqCst);
+                    Err(CheckError::Permanent("GitHub API returned 403 Forbidden".to_string()))
+                }
+            },
+            &[std::time::Duration::ZERO; 4],
+            || true,
+        ));
+        assert_eq!(result.unwrap().unwrap_err(), "GitHub API returned 403 Forbidden");
+        assert_eq!(count.load(Ordering::SeqCst), 1);
+    }
+
+    #[test]
+    fn retry_check_aborts_when_cancelled() {
+        use std::sync::Arc;
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        let count = Arc::new(AtomicUsize::new(0));
+        let seed = count.clone();
+        let continue_count = count.clone();
+        let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+        let result = rt.block_on(retry_check(
+            move || {
+                let counter = seed.clone();
+                async move {
+                    counter.fetch_add(1, Ordering::SeqCst);
+                    Err(CheckError::Transient("offline".to_string()))
+                }
+            },
+            &[std::time::Duration::ZERO; 4],
+            move || continue_count.load(Ordering::SeqCst) < 2,
+        ));
+        assert!(result.is_none());
+        assert_eq!(count.load(Ordering::SeqCst), 2);
+    }
+
+    #[test]
+    fn is_retryable_status_classifies_http_codes() {
+        use reqwest::StatusCode;
+        assert!(!is_retryable_status(StatusCode::FORBIDDEN));
+        assert!(!is_retryable_status(StatusCode::TOO_MANY_REQUESTS));
+        assert!(!is_retryable_status(StatusCode::NOT_FOUND));
+        assert!(!is_retryable_status(StatusCode::UNAUTHORIZED));
+        assert!(is_retryable_status(StatusCode::REQUEST_TIMEOUT));
+        assert!(is_retryable_status(StatusCode::INTERNAL_SERVER_ERROR));
+        assert!(is_retryable_status(StatusCode::BAD_GATEWAY));
+        assert!(is_retryable_status(StatusCode::SERVICE_UNAVAILABLE));
+        assert!(is_retryable_status(StatusCode::GATEWAY_TIMEOUT));
     }
 
     #[test]

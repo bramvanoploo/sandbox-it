@@ -31,16 +31,6 @@ export interface LauncherState {
   path?: string | null;
 }
 
-export interface PromptsConfig {
-  enabled: boolean;
-  network: boolean;
-  filesystem: boolean;
-  mutedNetwork: string[];
-  mutedFilesystem: string[];
-  alwaysAllowedNetwork: string[];
-  alwaysAllowedFilesystem: string[];
-}
-
 export interface CapabilitiesConfig {
   display: boolean;
   gpu: boolean;
@@ -155,7 +145,6 @@ export interface AppProfile {
   appId?: string | null;
   target: AppTarget;
   launcher: LauncherState;
-  prompts: PromptsConfig;
   sandbox: SandboxRuntimeConfig;
 }
 

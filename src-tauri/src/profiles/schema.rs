@@ -63,25 +63,6 @@ pub struct LauncherState {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
-pub struct PromptsConfig {
-    #[serde(default)]
-    pub enabled: bool,
-    #[serde(default)]
-    pub network: bool,
-    #[serde(default)]
-    pub filesystem: bool,
-    #[serde(default)]
-    pub muted_network: Vec<String>,
-    #[serde(default)]
-    pub muted_filesystem: Vec<String>,
-    #[serde(default)]
-    pub always_allowed_network: Vec<String>,
-    #[serde(default)]
-    pub always_allowed_filesystem: Vec<String>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
-#[serde(rename_all = "camelCase")]
 pub struct CapabilitiesConfig {
     #[serde(default)]
     pub display: bool,
@@ -288,8 +269,6 @@ pub struct AppProfile {
     pub target: AppTarget,
     #[serde(default)]
     pub launcher: LauncherState,
-    #[serde(default)]
-    pub prompts: PromptsConfig,
     pub sandbox: SandboxRuntimeConfig,
 }
 
@@ -360,22 +339,6 @@ pub fn serialize_parameters(params: &[CommandParameter]) -> Vec<String> {
 pub fn sync_profile_invariants(profile: &mut AppProfile) {
     profile.schema_version = 1;
     profile.target.args = serialize_parameters(&profile.target.parameters);
-
-    let allowed_domains = &profile.sandbox.network.allowed_domains;
-    profile
-        .prompts
-        .always_allowed_network
-        .retain(|entry| allowed_domains.iter().any(|d| d == entry));
-
-    let allow_write = &profile.sandbox.filesystem.allow_write;
-    let allow_read = profile.sandbox.filesystem.allow_read.as_deref().unwrap_or(&[]);
-    profile
-        .prompts
-        .always_allowed_filesystem
-        .retain(|entry| {
-            allow_write.iter().any(|p| entry_path(p) == entry)
-                || allow_read.iter().any(|p| entry_path(p) == entry)
-        });
 }
 
 #[cfg(test)]
@@ -417,21 +380,6 @@ mod tests {
                 chromium_proxy_hint: false,
             },
             launcher: LauncherState::default(),
-            prompts: PromptsConfig {
-                enabled: true,
-                network: true,
-                filesystem: false,
-                muted_network: vec![],
-                muted_filesystem: vec![],
-                always_allowed_network: vec![
-                    "api.openai.com:443".to_string(),
-                    "removed.example.com:443".to_string(),
-                ],
-                always_allowed_filesystem: vec![
-                    "~/Projects".to_string(),
-                    "~/Secret".to_string(),
-                ],
-            },
             sandbox: SandboxRuntimeConfig {
                 capabilities: Some(CapabilitiesConfig {
                     pty: true,
@@ -504,17 +452,25 @@ mod tests {
     }
 
     #[test]
-    fn test_sync_profile_invariants_prunes_orphaned_prompt_allows() {
+    fn test_sync_profile_invariants_sets_version_and_args() {
         let mut profile = sample_profile();
         sync_profile_invariants(&mut profile);
 
         assert_eq!(profile.schema_version, 1);
         assert_eq!(profile.target.args, vec!["--port", "8080", "--verbose"]);
-        assert_eq!(
-            profile.prompts.always_allowed_network,
-            vec!["api.openai.com:443"]
-        );
-        assert_eq!(profile.prompts.always_allowed_filesystem, vec!["~/Projects"]);
+    }
+
+    #[test]
+    fn test_profile_with_legacy_prompts_block_still_loads() {
+        let mut json = serde_json::to_value(sample_profile()).unwrap();
+        json.as_object_mut()
+            .unwrap()
+            .insert("prompts".to_string(), serde_json::json!({
+                "enabled": true,
+                "mutedNetwork": ["x"],
+            }));
+        let back: AppProfile = serde_json::from_value(json).unwrap();
+        assert_eq!(back.id, sample_profile().id);
     }
 
     #[test]
@@ -574,16 +530,6 @@ mod tests {
             serde_json::json!({"path": "~/.ssh", "literal": true})
         );
         assert_eq!(serde_json::from_value::<AppProfile>(json).unwrap(), p);
-    }
-
-    #[test]
-    fn test_invariants_keep_literal_write_prompts() {
-        let mut p = sample_profile();
-        p.sandbox.filesystem.allow_write
-            .push(FilesystemPathEntry::Literal { path: "~/x".into(), literal: true });
-        p.prompts.always_allowed_filesystem = vec!["~/x".into(), "/nope".into()];
-        sync_profile_invariants(&mut p);
-        assert_eq!(p.prompts.always_allowed_filesystem, vec!["~/x".to_string()]);
     }
 
     #[test]

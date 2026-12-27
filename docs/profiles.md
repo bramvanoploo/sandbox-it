@@ -1,6 +1,6 @@
 # Profiles
 
-A profile is the per-app configuration: metadata, launcher state, prompt policy, and the sandbox policy. The sandbox policy maps **1:1** to the runtime's `SandboxRuntimeConfig` — the GUI never translates platform-specific sandbox rules itself. One profile per application: creation is rejected when an existing profile shares the app identity (`appId`) or command basename.
+A profile is the per-app configuration: metadata, launcher state, and the sandbox policy. The sandbox policy maps **1:1** to the runtime's `SandboxRuntimeConfig` — the GUI never translates platform-specific sandbox rules itself. One profile per application: creation is rejected when an existing profile shares the app identity (`appId`) or command basename.
 
 Stored at `~/.config/sandbox-it/profiles/<id>.json`; the resolved runtime config for a session is written to `~/.config/sandbox-it/runtime/<id>.json` and passed to the sidecar via `--settings`.
 
@@ -25,12 +25,6 @@ Stored at `~/.config/sandbox-it/profiles/<id>.json`; the resolved runtime config
     "chromiumProxyHint": true    // pass --proxy-server to Chromium/Electron apps
   },
   "launcher": { "installed": false },
-  "prompts": {
-    "enabled": true,
-    "network": true, "filesystem": false,
-    "mutedNetwork": [], "mutedFilesystem": [],
-    "alwaysAllowedNetwork": [], "alwaysAllowedFilesystem": []
-  },
   "sandbox": {
     "capabilities": {
       "display": true, "gpu": true, "audioPlayback": true,
@@ -58,9 +52,9 @@ When resolving a runtime config on macOS, native GUI `.app` profiles automatical
 
 Inference servers (`inferenceServers`, UI-only, `ai-agent` category) are managed by the Inference Servers card in the wizard's Inference step and the Network tab. Each `{serverId, host, port}` entry writes its allow rules into `network.allowedDomains` — loopback hosts get `localhost:port`, `127.0.0.1:port`, and `[::1]:port`; those rules are the enforcement truth. An explicit selection replaces the `local-offline` preset's loopback entries.
 
-Backends (`backends`, editable in the Overview tab's Backends card) are processes launched **inside** the app's sandbox at launch time, each `{name, command}` where `command` is an argv array. A profile with declared backends launches through the declared-backends wrapper (backend + app share one sandbox); on macOS the launch's runtime config defaults `network.allowLocalBinding` to `true` unless the profile set it. The stored profile is never mutated.
+Backends (`backends`, editable in the Launch tab's Backends card) are processes launched **inside** the app's sandbox at launch time, each `{name, command}` where `command` is an argv array. A profile with declared backends launches through the declared-backends wrapper (backend + app share one sandbox); on macOS the launch's runtime config defaults `network.allowLocalBinding` to `true` unless the profile set it. The stored profile is never mutated.
 
-Filesystem lists (`denyRead`, `allowRead`, `allowWrite`, `denyWrite`) accept plain strings or `{ "path": …, "literal": true }` entries (no glob expansion, no symlink resolution), editable in the Files & folders tab. Expert mode (`expertMode`, default `false`, UI-only) additionally exposes `filesystem.disabled`, `filesystem.allowGitConfig`, `network.allowLocalBinding`, `network.allowUnauthenticatedHttpProxy`, `network.allowAllUnixSockets`/`allowUnixSockets`, `filesystem.allowDevices`, and `telemetry.filesystem` (opt-out of file-block events in the Activity log); toggling it never marks the profile `customized`. The app shows eight tabs: **Overview**, **Files & folders**, **Network**, **Hardware & devices**, **Credentials**, **Prompts**, **Activity**, **Launch**. A profile's `ownDataDirs` names the app's own data/config dirs — kept writable and protected from deny rules in the UI. They are seeded from the catalog's `own_data_dirs`, plus existence-checked dirs derived at creation from the app's name/binary/flatpak id (e.g. `~/.config/<Name>`, `~/.var/app/<id>`, `~/Library/Application Support/<Name>` on macOS), plus paths the user approves via the Activity tab's Allow action. The identity layer lives in the profile, not in shared presets: it is re-merged into `allowWrite` on every preset apply, and a preset deny that exactly covers an own dir is dropped. `useHostAppData` (default `false`) skips the per-profile `XDG_*_HOME` redirect so apps keep using their real host data folders; it applies on Linux and on macOS CLI/TUI apps (configurable in the Add App wizard and the Launch tab). Capabilities its app type requires (display for GUI, PTY for TUI/CLI) are locked in the Hardware tab, and an already-broken profile shows a warning on Overview.
+Filesystem lists (`denyRead`, `allowRead`, `allowWrite`, `denyWrite`) accept plain strings or `{ "path": …, "literal": true }` entries (no glob expansion, no symlink resolution), editable in the Files & folders tab. Expert mode (`expertMode`, default `false`, UI-only) additionally exposes `filesystem.disabled`, `filesystem.allowGitConfig`, `network.allowLocalBinding`, `network.allowUnauthenticatedHttpProxy`, `network.allowAllUnixSockets`/`allowUnixSockets`, `filesystem.allowDevices`, and `telemetry.filesystem` (opt-out of file-block events in the Activity log); toggling it never marks the profile `customized`. The app shows seven tabs: **Overview**, **Files & folders**, **Network**, **Hardware & devices**, **Credentials**, **Activity**, **Launch**. A profile's `ownDataDirs` names the app's own data/config dirs — kept writable and protected from deny rules in the UI. They are seeded from the catalog's `own_data_dirs`, plus existence-checked dirs derived at creation from the app's name/binary/flatpak id (e.g. `~/.config/<Name>`, `~/.var/app/<id>`, `~/Library/Application Support/<Name>` on macOS), plus paths the user approves as writes via the Activity tab's Allow action (read approvals only join `allowRead`). The identity layer lives in the profile, not in shared presets: it is re-merged into `allowWrite` on every preset apply, and a preset deny that exactly covers an own dir is dropped. `useHostAppData` (default `false`) skips the per-profile `XDG_*_HOME` redirect so apps keep using their real host data folders; it applies on Linux and on macOS CLI/TUI apps (configurable in the Add App wizard and the Launch tab). Capabilities its app type requires (display for GUI, PTY for TUI/CLI) are locked in the Hardware tab, and an already-broken profile shows a warning on Overview.
 
 ## Categories & presets
 

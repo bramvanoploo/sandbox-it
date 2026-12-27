@@ -17,7 +17,6 @@
   import type {
     AppCategory,
     AppProfile,
-    BackendDecl,
     CategoryDefinition,
     CustomPreset,
     PresetDefinition,
@@ -25,7 +24,6 @@
     SandboxRuntimeConfig,
   } from '$lib/types/profile';
   import { entryPath } from '$lib/utils';
-  import { saveBackends } from './profile-edit';
 
   interface Props {
     profile: AppProfile;
@@ -37,7 +35,7 @@
     baseline: SandboxRuntimeConfig;
     presetBaselines: Record<string, SandboxRuntimeConfig>;
     onUpdated: (profile: AppProfile) => void;
-    onNavigateTab: (tab: 'files' | 'prompts' | 'activity' | 'launch') => void;
+    onNavigateTab: (tab: 'files' | 'activity' | 'launch') => void;
     onCustomPresetsChanged: () => void;
   }
 
@@ -118,14 +116,6 @@
     // profile matching both a built-in and a custom preset would take the custom
     // one. Wait for the baselines before auto-applying.
     if ((category?.presets.length ?? 0) > 0 && Object.keys(presetBaselines).length === 0) return;
-    // The apply commands clear the prompt allow-list; auto-activation must not
-    // destroy user data without confirmation, so leave prompt-override profiles alone.
-    if (
-      profile.prompts.alwaysAllowedNetwork.length > 0 ||
-      profile.prompts.alwaysAllowedFilesystem.length > 0
-    ) {
-      return;
-    }
     const builtinId = matchedBuiltinId;
     if (builtinId) {
       if (isBuiltinActive(builtinId)) return;
@@ -161,52 +151,8 @@
       pendingCustom = null;
       demoteTarget = null;
       deleteConfirmId = null;
-      newBackendName = '';
-      newBackendCommand = '';
-      backendsBusy = false;
-      backendsError = null;
     });
   });
-
-  let newBackendName = $state('');
-  let newBackendCommand = $state('');
-  let backendsBusy = $state(false);
-  let backendsError = $state<string | null>(null);
-
-  const backends = $derived(profile.backends ?? []);
-
-  async function persistBackends(next: BackendDecl[]): Promise<boolean> {
-    backendsBusy = true;
-    backendsError = null;
-    try {
-      onUpdated(await saveBackends(profile, next));
-      return true;
-    } catch (err) {
-      backendsError = err instanceof Error ? err.message : String(err);
-      return false;
-    } finally {
-      backendsBusy = false;
-    }
-  }
-
-  async function addBackend() {
-    const name = newBackendName.trim();
-    // shortcut: whitespace split only — no quoted args; add a real argv split
-    // if a backend command ever needs arguments containing spaces.
-    const command = newBackendCommand.trim().split(/\s+/).filter(Boolean);
-    if (!name || command.length === 0) {
-      backendsError = 'Name and command are required.';
-      return;
-    }
-    if (await persistBackends([...backends, { name, command }])) {
-      newBackendName = '';
-      newBackendCommand = '';
-    }
-  }
-
-  function removeBackend(index: number) {
-    void persistBackends(backends.filter((_, i) => i !== index));
-  }
 
   const networkSummary = $derived.by(() => {
     if (profile.sandbox.network.disabled) {
@@ -269,7 +215,7 @@
     try {
       const updated = restart
         ? await sessionsApi.restartWithPreset(profile.id, profile.category, preset.id)
-        : await profilesApi.applyPreset(profile.id, profile.category, preset.id, false);
+        : await profilesApi.applyPreset(profile.id, profile.category, preset.id);
       pendingPreset = null;
       onUpdated(updated);
     } catch (err) {
@@ -430,52 +376,6 @@
       <p class="text-xs font-medium truncate" title={hardwareSummary}>{hardwareSummary}</p>
     </Card>
   </div>
-
-  <!-- Backends -->
-  <Card class="p-4 space-y-3">
-    <div>
-      <h3 class="text-sm font-semibold">Backends</h3>
-      <p class="text-xs text-muted-foreground">
-        Launched inside this sandbox when the app starts, in declaration order.
-      </p>
-    </div>
-    {#if backends.length > 0}
-      <div class="space-y-1.5">
-        {#each backends as backend, i (backend)}
-          <div class="flex items-center justify-between gap-2 rounded-md border border-border bg-muted/40 px-3 py-2">
-            <div class="min-w-0">
-              <p class="text-xs font-medium truncate">{backend.name}</p>
-              <p class="text-xs font-mono text-muted-foreground truncate">
-                {backend.command.join(' ')}
-              </p>
-            </div>
-            <Button
-              variant="ghost"
-              size="sm"
-              disabled={backendsBusy}
-              onclick={() => removeBackend(i)}
-            >
-              Remove
-            </Button>
-          </div>
-        {/each}
-      </div>
-    {/if}
-    <div class="flex flex-col sm:flex-row gap-2">
-      <Input bind:value={newBackendName} placeholder="Name" class="sm:w-44 shrink-0" />
-      <Input
-        bind:value={newBackendCommand}
-        placeholder="Command, e.g. browse serve"
-        class="flex-1"
-      />
-      <Button onclick={addBackend} disabled={backendsBusy}>
-        {backendsBusy ? 'Saving…' : 'Add'}
-      </Button>
-    </div>
-    {#if backendsError}
-      <p class="text-xs text-destructive">{backendsError}</p>
-    {/if}
-  </Card>
 
   {#if showAudioSeparableWarning}
     <div

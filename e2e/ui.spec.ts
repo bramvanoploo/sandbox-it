@@ -51,7 +51,8 @@ test('blocked file entry offers an Allow action that records the path rule', asy
   // Filter to the single files entry so exactly one Allow button is visible.
   await tauriPage.getByPlaceholder('Filter by domain, path…').fill('/etc/shadow');
   // Exact: the outcome-filter chip is also a button whose name contains "Allow".
-  const allow = tauriPage.getByRole('button', { name: 'Allow', exact: true });
+  // The entry is write-blocked, so the button reads "Allow write".
+  const allow = tauriPage.getByRole('button', { name: 'Allow write', exact: true });
   await expect(allow).toHaveCount(1);
   await allow.click();
   await expect(tauriPage.getByText(/Allowed \/etc\/shadow/)).toBeVisible();
@@ -59,9 +60,47 @@ test('blocked file entry offers an Allow action that records the path rule', asy
   expect(calls).toContainEqual(
     expect.objectContaining({
       cmd: 'allow_blocked_path',
-      args: { profileId: 'e2e-ui-browser', path: '/etc/shadow' },
+      args: { profileId: 'e2e-ui-browser', path: '/etc/shadow', read: false },
     }),
   );
+});
+
+test('single-entry activity rows are not expandable and restart offer persists across tab switches', async ({
+  tauriPage,
+  page,
+}) => {
+  await expect(tauriPage.getByText('Sandbox-It').first()).toBeVisible();
+  await emitMockEvent(page, 'sandbox-it://sessions-changed', [session]);
+  await tauriPage.getByRole('button', { name: /Activity/ }).first().click();
+  await expect(tauriPage.getByText('example.com')).toBeVisible();
+  await emitMockEvent(page, 'sandbox-it://activity-batch', [
+    {
+      id: 3,
+      profileId: 'e2e-ui-browser',
+      timestamp: new Date().toISOString(),
+      lastSeen: new Date().toISOString(),
+      count: 1,
+      outcome: 'blocked',
+      kind: 'network',
+      target: 'example.com',
+      reason: 'domain not allowed',
+      rule: null,
+      rawLine: 'blocked example.com',
+    },
+  ]);
+
+  // Only the multi-entry example.com group should render an aria-expanded button;
+  // the single-entry /etc/shadow row must not.
+  const expandable = tauriPage.locator('button[aria-expanded]');
+  await expect(expandable).toHaveCount(1);
+  await expect(expandable).toContainText('example.com');
+
+  await tauriPage.getByRole('button', { name: 'Allow write', exact: true }).click();
+  await expect(tauriPage.getByRole('button', { name: 'Restart E2E Browser' })).toBeVisible();
+
+  await tauriPage.getByRole('button', { name: 'Overview', exact: true }).click();
+  await tauriPage.getByRole('button', { name: /Activity/ }).first().click();
+  await expect(tauriPage.getByRole('button', { name: 'Restart E2E Browser' })).toBeVisible();
 });
 
 test('exact match activates the built-in preset and hides the save card', async ({ tauriPage, page }) => {
@@ -79,27 +118,32 @@ test('exact match activates the built-in preset and hides the save card', async 
   expect(calls.some((c) => c.cmd === 'apply_custom_preset_to_profile')).toBe(false);
 });
 
-test('exact match with prompt overrides is not auto-applied', async ({ tauriPage, page }) => {
+test('legacy prompt overrides no longer suppress auto-apply', async ({ tauriPage, page }) => {
+  // The prompts block is legacy-only now: an exact match applies as usual,
+  // overrides included.
   await tauriPage.getByRole('button', { name: /E2E Prompt(?! Offline)/ }).click();
-  // The apply commands clear the prompt allow-list; auto-activation must not
-  // destroy user data without confirmation: the match stays un-applied and is
-  // never claimed as Active.
-  await expect(tauriPage.getByText('Active')).toHaveCount(0);
+  await expect(
+    tauriPage.getByRole('button', { name: /Safe Browsing/ }).getByText('Active'),
+  ).toBeVisible();
   await expect(tauriPage.getByText('Save as custom preset')).toHaveCount(0);
   const calls = await getCapturedInvokes(page);
-  expect(calls.some((c) => c.cmd === 'apply_preset_to_profile')).toBe(false);
+  expect(calls.filter((c) => c.cmd === 'apply_preset_to_profile')).toHaveLength(1);
   expect(calls.some((c) => c.cmd === 'apply_custom_preset_to_profile')).toBe(false);
 });
 
-test('guard-suppressed match of another preset hides the save card', async ({ tauriPage, page }) => {
+test('legacy prompt profile applies the matched built-in, not the stored one', async ({
+  tauriPage,
+  page,
+}) => {
+  // Matches offline-browsing (not its stored safe-browsing): the matched preset
+  // wins, applied once, save card hidden (empty diff against the match).
   await tauriPage.getByRole('button', { name: /E2E Prompt Offline/ }).click();
-  // Matches offline-browsing (not its stored safe-browsing); the guard suppresses
-  // the apply, the card diffs against the matched preset → hidden, and the
-  // un-applied match is never claimed as Active.
-  await expect(tauriPage.getByText('Active')).toHaveCount(0);
+  await expect(
+    tauriPage.getByRole('button', { name: /Offline Browsing/ }).getByText('Active'),
+  ).toBeVisible();
   await expect(tauriPage.getByText('Save as custom preset')).toHaveCount(0);
   const calls = await getCapturedInvokes(page);
-  expect(calls.some((c) => c.cmd === 'apply_preset_to_profile')).toBe(false);
+  expect(calls.filter((c) => c.cmd === 'apply_preset_to_profile')).toHaveLength(1);
 });
 
 test('exact match activates the custom preset', async ({ tauriPage }) => {
@@ -191,7 +235,7 @@ test('animated loading splash stays centered while profiles are pending', async 
         if (cmd === 'list_profiles') {
           return new Promise((resolve) => setTimeout(() => resolve([]), 700));
         }
-        if (cmd === 'list_categories' || cmd === 'list_sessions' || cmd === 'list_pending_asks' || cmd === 'list_custom_presets') {
+        if (cmd === 'list_categories' || cmd === 'list_sessions' || cmd === 'list_custom_presets') {
           return Promise.resolve([]);
         }
         return Promise.resolve(null);

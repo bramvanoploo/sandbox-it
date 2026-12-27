@@ -48,11 +48,12 @@ Sandbox-It gives each app a minimal, explicit policy — the files it may write,
 
 ### Runtime & Desktop Integration
 
-- **Declared backends** — a profile can declare backend services (Overview → Backends card) that launch **inside** the app's sandbox alongside the app, sharing one sandbox; no mid-run warning or containment prompt.
-- **Live sessions** — launch from the GUI, watch blocked activity in real time, allow or deny individual domains on the fly, and answer runtime permission prompts from sandboxed apps.
+- **Declared backends** — a profile can declare backend services (Launch → Backends card) that launch **inside** the app's sandbox alongside the app, sharing one sandbox; no mid-run warning or containment prompt.
+- **Live sessions** — launch from the GUI, watch blocked activity in real time, and allow or deny individual accesses from the Activity tab; the tray keeps that surface reachable while apps run.
 - **Native launchers** — install a `.desktop` entry (Linux/WSL2) or wrapper `.app` bundle (macOS) that runs the app sandboxed directly from your app menu.
 - **Single-instance launch guard** — launching an app that is already running outside the sandbox prompts you to stop the running copy and start the sandboxed one; the headless launcher enforces the same rule.
 - **System tray, autostart & diagnostics** — active sessions at a glance (optional per-app icons), optional login start, and an environment check reporting missing sandbox dependencies and platform caveats.
+- **Update notifications** — periodic GitHub release checks with an in-app banner and tray indicator; signed self-update on macOS `.app` and Linux AppImage, dismissible notices elsewhere, release notes shown once after updating.
 
 ## Supported Platforms
 

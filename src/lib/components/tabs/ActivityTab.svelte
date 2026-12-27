@@ -1,33 +1,55 @@
 <script lang="ts">
-  import { ArrowDownUp, Ban, Check, Search, Trash2 } from '@lucide/svelte';
+  import {
+    ArrowDownUp,
+    Ban,
+    Check,
+    ChevronDown,
+    ChevronRight,
+    RotateCcw,
+    Search,
+    Trash2,
+  } from '@lucide/svelte';
+  import { SvelteSet } from 'svelte/reactivity';
   import Badge from '$lib/components/ui/badge/Badge.svelte';
   import Button from '$lib/components/ui/button/Button.svelte';
   import Card from '$lib/components/ui/card/Card.svelte';
   import Input from '$lib/components/ui/input/Input.svelte';
-  import { filterAndSortActivity, sessionsApi } from '$lib/api/sessions';
+  import { filterAndSortActivity, groupActivity, sessionsApi, type ActivityGroup } from '$lib/api/sessions';
   import type { AppProfile } from '$lib/types/profile';
   import type { ActivityEntry, ActivityKind } from '$lib/types/session';
 
   interface Props {
     profile: AppProfile;
     entries: ActivityEntry[];
+    isRunning: boolean;
+    restartPending?: boolean;
+    onMarkRestartPending?: () => void;
+    onClearRestartPending?: () => void;
     onCleared: () => void;
   }
 
-  let { profile, entries, onCleared }: Props = $props();
+  let {
+    profile,
+    entries,
+    isRunning,
+    restartPending = false,
+    onMarkRestartPending,
+    onClearRestartPending,
+    onCleared,
+  }: Props = $props();
 
   type OutcomeFilter = 'all' | 'blocked' | 'allowed';
 
   const VISIBLE_STEP = 200;
 
   let outcome = $state<OutcomeFilter>('all');
-  let selectedTypes = $state<Set<ActivityKind>>(
-    new Set(['network', 'files', 'system', 'session']),
-  );
+  // SvelteSet is reactive without a $state wrapper.
+  let selectedTypes = new SvelteSet<ActivityKind>(['network', 'files', 'system', 'session', 'backend']);
   let keyword = $state('');
   let newestFirst = $state(true);
   let visibleLimit = $state(VISIBLE_STEP);
   let inFlightTarget = $state<string | null>(null);
+  let restarting = $state(false);
   let actionMessage = $state<string | null>(null);
 
   const filteredEntries = $derived(
@@ -39,17 +61,28 @@
     }),
   );
 
-  const visibleEntries = $derived(filteredEntries.slice(0, visibleLimit));
-  const remainingCount = $derived(Math.max(0, filteredEntries.length - visibleEntries.length));
+  const groups = $derived(groupActivity(filteredEntries, newestFirst));
+  const visibleGroups = $derived(groups.slice(0, visibleLimit));
+  const remainingCount = $derived(Math.max(0, groups.length - visibleGroups.length));
+  let expanded = new SvelteSet<string>();
+
+  // Expansion belongs to the profile it was made in; a switch starts clean.
+  $effect(() => {
+    profile.id;
+    expanded.clear();
+  });
 
   function toggleType(kind: ActivityKind) {
-    const next = new Set(selectedTypes);
-    if (next.has(kind)) {
-      if (next.size > 1) next.delete(kind);
+    if (selectedTypes.has(kind)) {
+      if (selectedTypes.size > 1) selectedTypes.delete(kind);
     } else {
-      next.add(kind);
+      selectedTypes.add(kind);
     }
-    selectedTypes = next;
+  }
+
+  function toggleExpanded(key: string) {
+    if (expanded.has(key)) expanded.delete(key);
+    else expanded.add(key);
   }
 
   async function applyRule(entry: ActivityEntry) {
@@ -75,10 +108,11 @@
     inFlightTarget = entry.target;
     actionMessage = null;
     try {
-      await sessionsApi.allowBlockedPath(profile.id, entry.target);
+      await sessionsApi.allowBlockedPath(profile.id, entry.target, entry.readBlocked === true);
       // Filesystem enforcement (bwrap binds / Seatbelt) is fixed at launch —
       // unlike network rules, this grant only takes effect on the next launch.
       actionMessage = `Allowed ${entry.target} in ${profile.name}'s rules — applies on next launch.`;
+      onMarkRestartPending?.();
     } catch (err) {
       actionMessage = err instanceof Error ? err.message : String(err);
     } finally {
@@ -86,8 +120,23 @@
     }
   }
 
+  async function restartApp() {
+    restarting = true;
+    actionMessage = null;
+    try {
+      await sessionsApi.restartApp(profile.id);
+      onClearRestartPending?.();
+      actionMessage = `${profile.name} restarted with the new rules.`;
+    } catch (err) {
+      actionMessage = err instanceof Error ? err.message : String(err);
+    } finally {
+      restarting = false;
+    }
+  }
+
   async function clearLog() {
     await sessionsApi.clearActivity(profile.id);
+    expanded.clear();
     onCleared();
   }
 </script>
@@ -116,6 +165,17 @@
       </div>
 
       <div class="flex items-center gap-1.5">
+        {#if isRunning && restartPending}
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={restarting}
+            onclick={restartApp}
+          >
+            <RotateCcw class="size-3.5" />
+            Restart {profile.name}
+          </Button>
+        {/if}
         <Button
           variant="outline"
           size="sm"
@@ -141,6 +201,7 @@
           { id: 'files' as const, label: 'Files' },
           { id: 'system' as const, label: 'System & Devices' },
           { id: 'session' as const, label: 'Session & Rules' },
+          { id: 'backend' as const, label: 'Backend' },
         ] as chip (chip.id)}
           {@const active = selectedTypes.has(chip.id)}
           <button
@@ -169,7 +230,7 @@
       </div>
     {/if}
 
-    {#if visibleEntries.length === 0}
+    {#if visibleGroups.length === 0}
       <div class="rounded-md border border-dashed border-border py-10 px-4 text-center space-y-1">
         <p class="text-xs font-medium">
           {entries.length === 0
@@ -182,67 +243,109 @@
       </div>
     {:else}
       <div class="max-h-96 overflow-auto divide-y divide-border rounded-md border border-border bg-muted/60">
-        {#each visibleEntries as entry (entry.id)}
-          <div class="flex items-center justify-between gap-3 px-3 py-2 text-xs">
-            <div class="min-w-0 space-y-0.5">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                {#if entry.outcome === 'blocked'}
+        {#snippet groupContent(group: ActivityGroup, rep: ActivityEntry, multi: boolean)}
+          {#if multi}
+            {#if expanded.has(group.key)}
+              <ChevronDown class="size-3.5 shrink-0 mt-0.5 text-muted-foreground" />
+            {:else}
+              <ChevronRight class="size-3.5 shrink-0 mt-0.5 text-muted-foreground" />
+            {/if}
+          {/if}
+          <span class="min-w-0 space-y-0.5">
+            <span class="flex items-center gap-1.5 flex-wrap">
+              {#if rep.kind !== 'backend'}
+                {#if rep.outcome === 'blocked'}
                   <Badge variant="destructive">Blocked</Badge>
-                {:else if entry.outcome === 'allowed'}
+                {:else if rep.outcome === 'allowed'}
                   <Badge variant="success">Allowed</Badge>
                 {:else}
                   <Badge variant="secondary">Session</Badge>
                 {/if}
-                <Badge variant="outline" class="capitalize">{entry.kind}</Badge>
-                {#if entry.count > 1}
-                  <Badge variant="secondary">×{entry.count}</Badge>
-                {/if}
-                <span class="font-mono font-medium truncate">{entry.target}</span>
-              </div>
-              <p class="text-[11px] text-muted-foreground truncate">
-                {new Date(entry.lastSeen).toLocaleTimeString()}
-                {#if entry.reason}
-                  · {entry.reason}
-                {/if}
-                {#if entry.rule}
-                  · rule: <span class="font-mono">{entry.rule}</span>
-                {/if}
-              </p>
+              {/if}
+              <Badge variant="outline" class="capitalize">{rep.kind}</Badge>
+              {#if group.count > 1}
+                <Badge variant="secondary">×{group.count}</Badge>
+              {/if}
+              <span class="font-mono font-medium truncate">{rep.target}</span>
+            </span>
+            <span class="block text-[11px] text-muted-foreground truncate">
+              {new Date(rep.lastSeen).toLocaleTimeString()}
+              {#if rep.reason}
+                · {rep.reason}
+              {/if}
+              {#if rep.rule}
+                · rule: <span class="font-mono">{rep.rule}</span>
+              {/if}
+            </span>
+          </span>
+        {/snippet}
+        {#each visibleGroups as group (group.key)}
+          {@const rep = group.representative}
+          {@const multi = group.entries.length > 1}
+          <div>
+            <div class="flex items-center justify-between gap-3 px-3 py-2 text-xs">
+              {#if multi}
+                <button
+                  type="button"
+                  class="flex min-w-0 flex-1 items-start gap-1.5 text-left cursor-pointer"
+                  aria-expanded={expanded.has(group.key)}
+                  onclick={() => toggleExpanded(group.key)}
+                >
+                  {@render groupContent(group, rep, true)}
+                </button>
+              {:else}
+                <div class="flex min-w-0 flex-1 items-start gap-1.5 text-left">
+                  {@render groupContent(group, rep, false)}
+                </div>
+              {/if}
+
+              {#if rep.kind === 'network' && (rep.outcome === 'blocked' || rep.outcome === 'allowed')}
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={inFlightTarget === rep.target}
+                  onclick={() => applyRule(rep)}
+                >
+                  {#if rep.outcome === 'blocked'}
+                    <Check class="size-3" />
+                    Allow
+                  {:else}
+                    <Ban class="size-3" />
+                    Block
+                  {/if}
+                </Button>
+              {/if}
+
+              {#if rep.kind === 'files' && rep.outcome === 'blocked'}
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={inFlightTarget === rep.target}
+                  onclick={() => allowPath(rep)}
+                >
+                  <Check class="size-3" />
+                  Allow {rep.readBlocked ? 'read' : 'write'}
+                </Button>
+              {/if}
             </div>
 
-            {#if entry.kind === 'network' && (entry.outcome === 'blocked' || entry.outcome === 'allowed')}
-              <Button
-                variant="outline"
-                size="sm"
-                disabled={inFlightTarget === entry.target}
-                onclick={() => applyRule(entry)}
-              >
-                {#if entry.outcome === 'blocked'}
-                  <Check class="size-3" />
-                  Allow
-                {:else}
-                  <Ban class="size-3" />
-                  Block
-                {/if}
-              </Button>
-            {/if}
-
-            {#if entry.kind === 'files' && entry.outcome === 'blocked' && !entry.readBlocked}
-              <Button
-                variant="outline"
-                size="sm"
-                disabled={inFlightTarget === entry.target}
-                onclick={() => allowPath(entry)}
-              >
-                <Check class="size-3" />
-                Allow
-              </Button>
+            {#if expanded.has(group.key) && multi}
+              <div class="border-t border-border/60 bg-muted/40">
+                {#each group.entries as entry (entry.id)}
+                  <div class="flex items-center gap-2 py-1 pl-8 pr-3 text-[11px] text-muted-foreground">
+                    <span class="font-mono">{new Date(entry.lastSeen).toLocaleTimeString()}</span>
+                    {#if entry.count > 1}
+                      <span class="font-medium">×{entry.count}</span>
+                    {/if}
+                  </div>
+                {/each}
+              </div>
             {/if}
           </div>
         {/each}
         {#if remainingCount > 0}
           <div class="px-3 py-2 flex items-center justify-between gap-2 text-[11px] text-muted-foreground bg-card/50">
-            <span>Showing {visibleEntries.length} of {filteredEntries.length}</span>
+            <span>Showing {visibleGroups.length} of {groups.length}</span>
             <Button
               variant="outline"
               size="sm"

@@ -4,10 +4,8 @@ import type { AppCategory, AppProfile } from '$lib/types/profile';
 import type {
   ActivityEntry,
   ActivityKind,
-  AskDecision,
   LaunchConflict,
   NavigatePayload,
-  PendingAsk,
   SessionSummary,
 } from '$lib/types/session';
 
@@ -52,6 +50,60 @@ export function filterAndSortActivity(
   return filtered;
 }
 
+export interface ActivityGroup {
+  key: string;
+  entries: ActivityEntry[];
+  count: number;
+  lastSeen: string;
+  representative: ActivityEntry;
+}
+
+export function groupActivity(entries: ActivityEntry[], newestFirst: boolean): ActivityGroup[] {
+  const groups = new Map<string, ActivityGroup>();
+  for (const entry of entries) {
+    // Mirrors the backend coalesce signature (activity.rs); a JSON array keeps
+    // `|` inside targets/reasons from colliding with field boundaries.
+    const key = JSON.stringify([
+      entry.outcome,
+      entry.kind,
+      entry.target,
+      entry.reason ?? '',
+      entry.readBlocked === true,
+    ]);
+    const group = groups.get(key);
+    if (group) {
+      group.entries.push(entry);
+      group.count += entry.count;
+      const cmp = entry.lastSeen.localeCompare(group.lastSeen);
+      if (cmp > 0 || (cmp === 0 && entry.id > group.representative.id)) {
+        group.lastSeen = entry.lastSeen;
+        group.representative = entry;
+      }
+    } else {
+      groups.set(key, {
+        key,
+        entries: [entry],
+        count: entry.count,
+        lastSeen: entry.lastSeen,
+        representative: entry,
+      });
+    }
+  }
+
+  const result = [...groups.values()];
+  const byTime = (a: ActivityGroup, b: ActivityGroup) =>
+    a.lastSeen.localeCompare(b.lastSeen) || a.representative.id - b.representative.id;
+  result.sort((a, b) => (newestFirst ? -byTime(a, b) : byTime(a, b)));
+  for (const group of result) {
+    group.entries.sort((a, b) =>
+      newestFirst
+        ? b.lastSeen.localeCompare(a.lastSeen) || b.id - a.id
+        : a.lastSeen.localeCompare(b.lastSeen) || a.id - b.id,
+    );
+  }
+  return result;
+}
+
 export function mergeActivityBatch(
   existing: ActivityEntry[],
   batch: ActivityEntry[],
@@ -90,21 +142,19 @@ export const sessionsApi = {
     invoke('restart_with_custom_preset', { id, presetId }),
   restartUnprotected: (id: string): Promise<SessionSummary> =>
     invoke('restart_unprotected', { id }),
+  restartApp: (id: string): Promise<SessionSummary> => invoke('restart_app', { id }),
   listSessions: (): Promise<SessionSummary[]> => invoke('list_sessions'),
   listActivity: (profileId: string): Promise<ActivityEntry[]> =>
     invoke('list_activity', { profileId }),
   clearActivity: (profileId: string): Promise<void> =>
     invoke('clear_activity', { profileId }),
-  listPendingAsks: (): Promise<PendingAsk[]> => invoke('list_pending_asks'),
-  respondToAsk: (requestId: string, decision: AskDecision): Promise<void> =>
-    invoke('respond_to_ask', { requestId, decision }),
   allowBlockedDomain: (
     profileId: string,
     hostPort: string,
     permanent: boolean,
   ): Promise<void> => invoke('allow_blocked_domain', { profileId, hostPort, permanent }),
-  allowBlockedPath: (profileId: string, path: string): Promise<void> =>
-    invoke('allow_blocked_path', { profileId, path }),
+  allowBlockedPath: (profileId: string, path: string, read: boolean): Promise<void> =>
+    invoke('allow_blocked_path', { profileId, path, read }),
   denyBlockedDomain: (
     profileId: string,
     hostPort: string,
@@ -122,8 +172,6 @@ export const sessionsApi = {
     listen<SessionSummary[]>('sandbox-it://sessions-changed', (ev) => cb(ev.payload)),
   onActivityBatch: (cb: (entries: ActivityEntry[]) => void): Promise<UnlistenFn> =>
     listen<ActivityEntry[]>('sandbox-it://activity-batch', (ev) => cb(ev.payload)),
-  onAskPrompt: (cb: (ask: PendingAsk) => void): Promise<UnlistenFn> =>
-    listen<PendingAsk>('sandbox-it://ask-prompt', (ev) => cb(ev.payload)),
   onProfileUpdated: (cb: (profile: AppProfile) => void): Promise<UnlistenFn> =>
     listen<AppProfile>('sandbox-it://profile-updated', (ev) => cb(ev.payload)),
   onNavigate: (cb: (nav: NavigatePayload) => void): Promise<UnlistenFn> =>

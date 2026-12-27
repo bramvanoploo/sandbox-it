@@ -25,23 +25,26 @@ ai-agent profiles end with an **Inference** step in the wizard (and the Inferenc
 - **Network** — allowed/denied domains and wildcards, `host:port`, IPv4/IPv6 rules, and port lists; open internet is an explicit opt-in, never a wildcard. ai-agent profiles also get the Inference Servers card here. On macOS, expert mode also exposes `allowMachLookup`.
 - **Hardware & devices** — capabilities (display, GPU, audio, camera, clipboard, PTY), plus macOS Seatbelt options (browser subprocesses, Apple Events, process signals, weaker network isolation).
 - **Credentials** — hide files and env vars (deny or mask); unknown credential keys the GUI doesn't model are preserved on save. On macOS, file masking degrades to deny.
-- **Prompts** — let the sandboxed app ask for permission at runtime instead of pre-approving everything: network and filesystem prompts, per-item mute, and "always allow" lists.
-- **Activity** — live log of blocked and allowed events; one-click **allow/deny** for blocked domains, which hot-swaps into the running session without restarting it.
-- **Launch** — working directory, extra command parameters/args, and native launcher install/remove.
+- **Activity** — live log of blocked and allowed events; identical events collapse into one row with a count (expand it to see the individual events), and a keyword filter narrows the list. One-click **allow/deny** for blocked domains (hot-swaps into the running session), **allow read/write** for blocked paths (filesystem rules are fixed at exec, so a grant while the app runs offers **Restart** to pick it up). Declared backends that fail to start appear as **Backend** rows (filter chip on by default) — fix the command in the Launch tab's Backends card. This is the runtime review surface: denials fail closed until you act, though rules remain editable in the Files & folders and Network tabs.
+- **Launch** — working directory, extra command parameters/args, declared backends, and native launcher install/remove.
 
 Each profile carries an **expert mode** switch (default off) that reveals advanced controls — git-config access, device nodes, local binding, unauthenticated proxy, Unix sockets. It is UI-only: toggling it never marks the profile customized and never reaches the runtime config.
 
 ## Launching
 
 - **From the GUI** — the Launch button starts the app as a monitored session; live status (Protected / Unprotected · PID) shows in the header and sidebar.
-- **From your app menu** — install a native launcher (`.desktop` on Linux/WSL2, wrapper `.app` on macOS) to run the app sandboxed without opening Sandbox-It. The launcher calls the headless sidecar directly. On macOS, TUI/CLI wrappers open in Terminal by default; set `SANDBOX_IT_TERMINAL` to use another terminal app.
+- **From your app menu** — install a native launcher (`.desktop` on Linux/WSL2, wrapper `.app` on macOS) to run the app sandboxed without opening the main window. The launcher runs `sandbox-it --run`, which bridges into the tray host (starting it hidden via `--hidden` if no GUI is running) and falls back to the headless sidecar directly if unavailable. On macOS, TUI/CLI wrappers open in Terminal by default; set `SANDBOX_IT_TERMINAL` to use another terminal app.
 - **Single-instance launch** — if the app is already running outside the sandbox, Sandbox-It prompts you to stop the running copy and start the sandboxed session; the headless launcher enforces the same rule.
-- **Declared backends** — a profile can declare backends (Overview → Backends card) that launch **inside** the app's sandbox at launch time, sharing one sandbox with the app. There is no mid-run warning or containment prompt.
+- **Declared backends** — a profile can declare backends (Launch → Backends card) that launch **inside** the app's sandbox at launch time, sharing one sandbox with the app. There is no mid-run warning or containment prompt.
 - **Test/learn mode** — GUI-launched sessions stream events live so you can watch what the app *would* have done and tighten the profile.
 
 ## Tray & windows
 
-The system tray lists active sessions and navigates to them. Settings control start-on-login (XDG autostart on Linux, LaunchAgent on macOS — effective at next login), start-hidden, close-to-tray, UI scale, and theme (system full/accent, light, dark).
+The system tray lists active sessions and navigates to them. Quit is unavailable while a session runs, so the tray cannot be closed out from under a running app. Launching from a native launcher with no GUI open starts the tray host hidden; it exits once its last session ends. Settings control start-on-login (XDG autostart on Linux, LaunchAgent on macOS — effective at next login), start-hidden, close-to-tray, per-app tray icons, UI scale, theme (system full/accent, light, dark, Sudo Systems dark/light), background animation, and update checks.
+
+## Updates
+
+Sandbox-It checks GitHub for a newer release at startup and every 5 minutes (Settings toggle, on by default). When one exists, a banner in the app and a dot on the tray icon (plus a version menu item) offer the update; a confirmation dialog precedes the restart. macOS `.app` and Linux AppImage installs self-update from signed artifacts; deb/rpm installs get a dismissible notice that opens the release page. After an update, the new release notes are shown once.
 
 ## Diagnostics
 
