@@ -1145,4 +1145,82 @@ mod tests {
 
         let _ = fs::remove_dir_all(&tmp_dir);
     }
+
+    #[test]
+    fn test_telemetry_opt_out_passes_live_srt_sidecar_strict_schema() {
+        let triple = env!("TAURI_ENV_TARGET_TRIPLE");
+        let manifest_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+        let sidecar = manifest_dir
+            .join("binaries")
+            .join(format!("srt-sidecar-{triple}"));
+
+        let is_real_binary = fs::metadata(&sidecar).map(|m| m.len() > 1024).unwrap_or(false);
+        assert!(
+            is_real_binary,
+            "compiled srt-sidecar expected at {} (run ./scripts/build-sidecar.sh)",
+            sidecar.display()
+        );
+
+        let env_out = Command::new(&sidecar)
+            .arg("--check-env")
+            .output()
+            .expect("srt-sidecar --check-env should execute");
+        assert!(
+            env_out.status.success(),
+            "srt-sidecar --check-env failed: stderr={}",
+            String::from_utf8_lossy(&env_out.stderr)
+        );
+        let env_json: serde_json::Value =
+            serde_json::from_slice(&env_out.stdout).expect("check-env JSON");
+        let version_str = env_json
+            .get("version")
+            .and_then(|v| v.as_str())
+            .unwrap_or("0.0.0");
+        let mut parts = version_str
+            .split(['.', '-', '+'])
+            .filter_map(|p| p.parse::<u32>().ok());
+        let semver = (
+            parts.next().unwrap_or(0),
+            parts.next().unwrap_or(0),
+            parts.next().unwrap_or(0),
+        );
+        assert!(
+            semver >= (0, 10, 0),
+            "bundled srt-sidecar must be >= 0.10.0 (got v{version_str}); run ./scripts/build-sidecar.sh"
+        );
+
+        let unique = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let tmp_dir = std::env::temp_dir().join(format!("sandbox-it-telemetry-zod-{unique}"));
+        fs::create_dir_all(&tmp_dir).unwrap();
+
+        let mut cfg = build_preset_sandbox(
+            AppCategory::WebBrowser,
+            "safe-browsing",
+            AppType::Gui,
+            None,
+        )
+        .unwrap();
+        cfg.telemetry = Some(super::super::schema::TelemetryConfig {
+            filesystem: Some(false),
+        });
+        let settings_path = tmp_dir.join("telemetry-off.json");
+        fs::write(&settings_path, serde_json::to_vec(&cfg).unwrap()).unwrap();
+
+        let output = Command::new(&sidecar)
+            .arg("--check-env")
+            .arg("--settings")
+            .arg(&settings_path)
+            .output()
+            .expect("srt-sidecar should execute");
+
+        let _ = fs::remove_dir_all(&tmp_dir);
+        assert!(
+            output.status.success(),
+            "srt-sidecar v{version_str} rejected telemetry.filesystem=false: stderr={}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+    }
 }

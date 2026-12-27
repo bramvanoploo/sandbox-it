@@ -9,11 +9,11 @@ permissions:
   contents: read
 
 env:
-  RUNTIME_VERSION: '0.9.6'
+  RUNTIME_VERSION: '0.10.0'
 
 jobs:
   test:
-    # Pinned: ubuntu-latest (26.04) breaks runtime 0.9.6 apply-seccomp
+    # Pinned: ubuntu-latest (26.04) breaks sandbox-runtime apply-seccomp
     # ("nested userns is capability-restricted"); 24.04 is the verified runner.
     runs-on: ubuntu-24.04
     env:
@@ -91,8 +91,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # Pinned like the test job: ubuntu-latest (26.04) breaks runtime
-          # 0.9.6 apply-seccomp ("nested userns is capability-restricted").
+          # Pinned like the test job: ubuntu-latest (26.04) breaks
+          # sandbox-runtime apply-seccomp ("nested userns is capability-restricted").
           - runner: ubuntu-24.04      # x86_64
             tauri_args: ''
           - runner: ubuntu-24.04-arm   # arm64; free for public repos
