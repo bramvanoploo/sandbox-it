@@ -182,6 +182,18 @@ fn preset_applies_to(preset: &CustomPreset, category: AppCategory) -> bool {
     }
 }
 
+/// Home directories no app may claim as its own, however its name is spelled.
+pub(crate) const SENSITIVE_HOME_NAMES: &[&str] = &[
+    "ssh",
+    "aws",
+    "gnupg",
+    "kube",
+    "config",
+    "local",
+    "var",
+    "cache",
+];
+
 /// The app's identity dirs (own_data_dirs) are preset-independent: re-merge them
 /// into a freshly built sandbox's allowWrite so preset switches don't strip them.
 fn merge_own_data_dirs(sandbox: &mut super::schema::SandboxRuntimeConfig, dirs: &[String]) {
@@ -233,7 +245,15 @@ fn derive_own_data_dirs(name: &str, command: &str, app_id: Option<&str>, home: &
         if n.is_empty() || n.contains('.') || !is_safe_path_component(&n) {
             continue;
         }
-        for rel in [format!(".config/{n}"), format!(".local/share/{n}")] {
+        // A name colliding with a well-known home dir must never win it back.
+        if SENSITIVE_HOME_NAMES.iter().any(|s| s.eq_ignore_ascii_case(&n)) {
+            continue;
+        }
+        for rel in [
+            format!(".{n}"),
+            format!(".config/{n}"),
+            format!(".local/share/{n}"),
+        ] {
             push_existing_home_dir(&mut out, &rel, home);
         }
     }
@@ -882,9 +902,7 @@ impl ProfileStore {
             profile.preset_id = preset_id.to_string();
             profile.customized = false;
             profile.custom_preset_id = None;
-            if profile.own_data_dirs.is_empty() {
-                backfill_own_data_dirs(profile);
-            }
+            backfill_own_data_dirs(profile);
             merge_own_data_dirs(&mut next_sandbox, &profile.own_data_dirs);
             strip_deny_covering_own_dirs(
                 &mut next_sandbox,
@@ -924,9 +942,7 @@ impl ProfileStore {
                 ));
             }
             profile.sandbox = preset.config.clone();
-            if profile.own_data_dirs.is_empty() {
-                backfill_own_data_dirs(profile);
-            }
+            backfill_own_data_dirs(profile);
             merge_own_data_dirs(&mut profile.sandbox, &profile.own_data_dirs);
             strip_deny_covering_own_dirs(
                 &mut profile.sandbox,
@@ -1598,6 +1614,22 @@ mod tests {
 
         // Names with no existing dirs derive nothing — never a blind grant.
         assert!(derive_own_data_dirs("ZzNoSuchApp", "/usr/bin/zznoexist", None, &root).is_empty());
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn test_derive_own_data_dirs_includes_home_dot_form() {
+        let unique = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos();
+        let root = std::env::temp_dir().join(format!("sandbox-it-dotdir-{unique}"));
+        fs::create_dir_all(root.join(".TestApp")).unwrap();
+        fs::create_dir_all(root.join(".ssh")).unwrap();
+
+        let derived = derive_own_data_dirs("TestApp", "/usr/bin/testapp", None, &root);
+        assert!(derived.contains(&"~/.TestApp".to_string()));
+
+        // A name that collides with a sensitive dir must never be derived.
+        assert!(!derive_own_data_dirs("Ssh", "/usr/bin/ssh", None, &root)
+            .contains(&"~/.ssh".to_string()));
         let _ = fs::remove_dir_all(&root);
     }
 
