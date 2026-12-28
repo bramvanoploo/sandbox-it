@@ -284,7 +284,7 @@ export const { test, expect } = createTauriTest({
         ],
       },
     ],
-    list_profiles: () => E2E_PROFILES,
+    list_profiles: () => ({ profiles: E2E_PROFILES, warnings: [] }),
     list_sessions: () => [],
     list_activity: () => E2E_ACTIVITY,
     get_preset_baseline: (args) =>

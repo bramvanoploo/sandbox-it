@@ -4,10 +4,15 @@ use std::path::PathBuf;
 
 use super::presets::build_preset_sandbox;
 use super::schema::{
-    slugify_profile_id, validate_profile_id, AppCategory, AppType, SandboxRuntimeConfig,
+    validate_profile_id, AppCategory, AppType, SandboxRuntimeConfig,
 };
-use super::store::atomic_write_json;
+use super::store::{atomic_write_json, next_unique_id_in};
 use crate::paths::config_dir;
+use std::sync::Mutex;
+
+// Serializes preset writes so concurrent saves cannot interleave or race
+// the duplicate-name check (mirrors ProfileStore::SAVE_LOCK).
+static PRESET_SAVE_LOCK: Mutex<()> = Mutex::new(());
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -95,6 +100,7 @@ impl CustomPresetStore {
     }
 
     pub fn save(&self, input: SaveCustomPresetInput) -> Result<CustomPreset, String> {
+        let _guard = PRESET_SAVE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let name = input.name.trim().to_string();
         if name.is_empty() {
             return Err("Preset name cannot be empty".to_string());
@@ -114,7 +120,13 @@ impl CustomPresetStore {
             }
         }
         let id = match input.id {
-            Some(explicit) => self.get(&explicit)?.id,
+            // Use the requested ID itself (validated), never the ID stored
+            // inside the file: a hand-edited file whose internal ID differs
+            // from its filename would otherwise write over another preset.
+            Some(explicit) => {
+                validate_profile_id(&explicit)?;
+                explicit
+            }
             None => self.next_unique_id(&name),
         };
         let preset = CustomPreset {
@@ -129,6 +141,7 @@ impl CustomPresetStore {
     }
 
     pub fn promote(&self, id: &str) -> Result<CustomPreset, String> {
+        let _guard = PRESET_SAVE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let mut preset = self.get(id)?;
         preset.scope = PresetScope::Global;
         preset.category_id = None;
@@ -137,6 +150,7 @@ impl CustomPresetStore {
     }
 
     pub fn demote(&self, id: &str, category_id: AppCategory) -> Result<CustomPreset, String> {
+        let _guard = PRESET_SAVE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let mut preset = self.get(id)?;
         preset.scope = PresetScope::Category;
         preset.category_id = Some(category_id);
@@ -145,23 +159,14 @@ impl CustomPresetStore {
     }
 
     pub fn delete(&self, id: &str) -> Result<(), String> {
+        let _guard = PRESET_SAVE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         validate_profile_id(id)?;
         fs::remove_file(self.path(id))
             .map_err(|err| format!("Failed to delete preset '{id}': {err}"))
     }
 
     fn next_unique_id(&self, name: &str) -> String {
-        let base = slugify_profile_id(name);
-        let mut candidate = base.clone();
-        let mut suffix = 2;
-        while self.path(&candidate).exists() {
-            let tail = format!("-{suffix}");
-            let max_base = 64usize.saturating_sub(tail.len());
-            let trimmed = base[..base.len().min(max_base)].trim_end_matches('-');
-            candidate = format!("{trimmed}{tail}");
-            suffix += 1;
-        }
-        candidate
+        next_unique_id_in(&self.dir, name)
     }
 }
 

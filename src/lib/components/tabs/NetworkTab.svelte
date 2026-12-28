@@ -85,7 +85,7 @@
     saving = true;
     saveError = null;
     try {
-      onUpdated(await persistProfile(mutated));
+      onUpdated(await persistProfile(mutated, undefined, profile));
     } catch (err) {
       saveError = err instanceof Error ? err.message : String(err);
     } finally {

@@ -1,9 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const { saveProfile } = vi.hoisted(() => ({ saveProfile: vi.fn() }));
-vi.mock('$lib/api/profiles', () => ({ profilesApi: { saveProfile } }));
+const { saveProfile, getProfile } = vi.hoisted(() => ({
+  saveProfile: vi.fn(),
+  getProfile: vi.fn(),
+}));
+vi.mock('$lib/api/profiles', () => ({ profilesApi: { saveProfile, getProfile } }));
 
-import { appendPathEntry, persistProfile, saveBackends, saveExpertMode, splitCommandArgs, withFileTelemetry } from './profile-edit';
+import { appendPathEntry, cloneProfile, mergeThreeWay, persistProfile, saveBackends, saveExpertMode, splitCommandArgs, withFileTelemetry } from './profile-edit';
 import type { AppProfile } from '$lib/types/profile';
 
 function sampleProfile(): AppProfile {
@@ -28,6 +31,7 @@ describe('profile edit helpers', () => {
   beforeEach(() => {
     saveProfile.mockReset();
     saveProfile.mockImplementation(async (profile) => profile);
+    getProfile.mockReset();
   });
 
   it('saveExpertMode flips expertMode without marking the profile customized', async () => {
@@ -73,6 +77,33 @@ describe('profile edit helpers', () => {
     expect(appendPathEntry(p, 'denyRead', '~/y')).toBe(true);
     expect(p.sandbox.filesystem.denyRead).toHaveLength(2);
     expect(p.sandbox.filesystem.denyRead[1]).toBe('~/y');
+  });
+
+  it('mergeThreeWay keeps concurrent changes the caller did not make', () => {
+    const base = sampleProfile();
+    const mutated = cloneProfile(base);
+    mutated.sandbox.filesystem.allowWrite = ['~/work'];
+    const fresh = cloneProfile(base);
+    fresh.sandbox.network.allowedDomains = ['api.example.com:443']; // concurrent Activity grant
+    const merged = mergeThreeWay(base, mutated, fresh);
+    expect(merged.sandbox.filesystem.allowWrite).toEqual(['~/work']);
+    expect(merged.sandbox.network.allowedDomains).toEqual(['api.example.com:443']);
+    // Untouched fields come from fresh, not from the stale base.
+    fresh.name = 'Renamed elsewhere';
+    expect(mergeThreeWay(base, mutated, fresh).name).toBe('Renamed elsewhere');
+  });
+
+  it('persistProfile with a base merges onto the fresh profile instead of overwriting', async () => {
+    const base = sampleProfile();
+    const mutated = cloneProfile(base);
+    mutated.sandbox.filesystem.allowWrite = ['~/work'];
+    const fresh = cloneProfile(base);
+    fresh.sandbox.network.allowedDomains = ['api.example.com:443'];
+    getProfile.mockResolvedValue(fresh);
+    await persistProfile(mutated, undefined, base);
+    const saved = saveProfile.mock.calls[0][0] as AppProfile;
+    expect(saved.sandbox.filesystem.allowWrite).toEqual(['~/work']);
+    expect(saved.sandbox.network.allowedDomains).toEqual(['api.example.com:443']);
   });
 
   it('splitCommandArgs handles whitespace, quotes, escapes, and errors', () => {

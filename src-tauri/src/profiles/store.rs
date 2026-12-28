@@ -18,11 +18,15 @@ pub fn cached_profiles() -> Vec<AppProfile> {
     if let Some(hit) = cache.lock().unwrap_or_else(|e| e.into_inner()).as_ref() {
         return hit.clone();
     }
-    let loaded = ProfileStore::from_default_paths()
-        .and_then(|s| s.list())
-        .unwrap_or_default();
-    *cache.lock().unwrap_or_else(|e| e.into_inner()) = Some(loaded.clone());
-    loaded
+    // Cache only a successful load: caching an error as an empty list would
+    // leave the tray empty until the next save.
+    match ProfileStore::from_default_paths().and_then(|s| s.list()) {
+        Ok(loaded) => {
+            *cache.lock().unwrap_or_else(|e| e.into_inner()) = Some(loaded.clone());
+            loaded
+        }
+        Err(_) => Vec::new(),
+    }
 }
 
 pub fn invalidate_profiles_cache() {
@@ -478,6 +482,25 @@ pub fn runtime_config_for(
     runtime_cfg
 }
 
+/// First free `<slug>[-n].json` name in `dir` (shared by profiles and custom presets).
+pub(crate) fn next_unique_id_in(dir: &Path, base_name: &str) -> String {
+    let base = slugify_profile_id(base_name);
+    if !dir.join(format!("{base}.json")).exists() {
+        return base;
+    }
+    let mut n = 2usize;
+    loop {
+        let suffix = format!("-{n}");
+        let max_base = 64usize.saturating_sub(suffix.len());
+        let prefix: String = base.chars().take(max_base).collect();
+        let candidate = format!("{}{suffix}", prefix.trim_end_matches('-'));
+        if !dir.join(format!("{candidate}.json")).exists() {
+            return candidate;
+        }
+        n += 1;
+    }
+}
+
 impl ProfileStore {
     pub fn new(profiles_dir: PathBuf, runtime_dir: PathBuf) -> Self {
         Self {
@@ -506,27 +529,17 @@ impl ProfileStore {
     }
 
     fn next_unique_id(&self, base_name: &str) -> String {
-        let base = slugify_profile_id(base_name);
-        if !self.profiles_dir.join(format!("{base}.json")).exists() {
-            return base;
-        }
-        let mut n = 2usize;
-        loop {
-            let suffix = format!("-{n}");
-            let max_base = 64usize.saturating_sub(suffix.len());
-            let prefix: String = base.chars().take(max_base).collect();
-            let candidate = format!("{}{suffix}", prefix.trim_end_matches('-'));
-            if !self.profiles_dir.join(format!("{candidate}.json")).exists() {
-                return candidate;
-            }
-            n += 1;
-        }
+        next_unique_id_in(&self.profiles_dir, base_name)
     }
 
     pub fn list(&self) -> Result<Vec<AppProfile>, String> {
+        Ok(self.list_with_warnings()?.0)
+    }
+
+    pub fn list_with_warnings(&self) -> Result<(Vec<AppProfile>, Vec<String>), String> {
         let entries = match fs::read_dir(&self.profiles_dir) {
             Ok(rd) => rd,
-            Err(err) if err.kind() == ErrorKind::NotFound => return Ok(vec![]),
+            Err(err) if err.kind() == ErrorKind::NotFound => return Ok((vec![], vec![])),
             Err(err) => {
                 return Err(format!(
                     "Failed to read profiles directory {}: {err}",
@@ -536,6 +549,19 @@ impl ProfileStore {
         };
 
         let mut profiles = Vec::new();
+        let mut warnings = Vec::new();
+        // Quarantine a bad file instead of silently dropping it on every list:
+        // the data stays recoverable as `<name>.json.invalid` and the user
+        // gets a warning instead of a profile that "disappeared".
+        let quarantine = |path: &Path, err: &str, warnings: &mut Vec<String>| {
+            let mut invalid = path.as_os_str().to_os_string();
+            invalid.push(".invalid");
+            let _ = fs::rename(path, PathBuf::from(invalid));
+            warnings.push(format!(
+                "Skipping invalid profile file {}: {err}",
+                path.display()
+            ));
+        };
         for entry in entries {
             let entry =
                 entry.map_err(|err| format!("Failed reading profile directory entry: {err}"))?;
@@ -550,14 +576,14 @@ impl ProfileStore {
             let raw = match fs::read_to_string(&path) {
                 Ok(raw) => raw,
                 Err(err) => {
-                    eprintln!("sandbox-it: skipping unreadable profile {}: {err}", path.display());
+                    quarantine(&path, &err.to_string(), &mut warnings);
                     continue;
                 }
             };
             let profile: AppProfile = match serde_json::from_str(&raw) {
                 Ok(profile) => profile,
                 Err(err) => {
-                    eprintln!("sandbox-it: skipping invalid profile {}: {err}", path.display());
+                    quarantine(&path, &err.to_string(), &mut warnings);
                     continue;
                 }
             };
@@ -571,7 +597,7 @@ impl ProfileStore {
                 .then_with(|| a.id.cmp(&b.id))
         });
 
-        Ok(profiles)
+        Ok((profiles, warnings))
     }
 
     pub fn get(&self, id: &str) -> Result<AppProfile, String> {
@@ -654,9 +680,9 @@ impl ProfileStore {
         profile: &mut AppProfile,
         seccomp_apply_path: Option<&Path>,
     ) -> Result<AppProfile, String> {
+        let _save_guard = SAVE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let profile_path = self.validate_profile_before_save(profile)?;
         sync_profile_invariants(profile);
-        let _save_guard = SAVE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         self.save_locked(profile, &profile_path, seccomp_apply_path)
     }
 
@@ -722,6 +748,10 @@ impl ProfileStore {
         if name.is_empty() {
             return Err("Application name cannot be empty".to_string());
         }
+
+        // Hold SAVE_LOCK across the duplicate check, ID allocation and the
+        // write so two concurrent creates cannot both pass the guard.
+        let _save_guard = SAVE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
 
         if let Some(existing) = self.find_duplicate_app(input.app_id.as_deref(), &command)? {
             return Err(format!(
@@ -890,7 +920,11 @@ impl ProfileStore {
             sandbox,
         };
 
-        self.save(&mut profile, seccomp_apply_path)
+        // Already holding SAVE_LOCK (see above): write directly instead of
+        // re-entering save(), which would deadlock on the non-reentrant lock.
+        let profile_path = self.validate_profile_before_save(&profile)?;
+        sync_profile_invariants(&mut profile);
+        self.save_locked(&mut profile, &profile_path, seccomp_apply_path)
     }
 
     pub fn apply_preset(

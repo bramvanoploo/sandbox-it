@@ -84,7 +84,7 @@
         else delete credentials.allowPlaintextInject;
         next.sandbox.credentials = credentials;
       }
-      onUpdated(await persistProfile(next));
+      onUpdated(await persistProfile(next, undefined, profile));
     } catch (err) {
       saveError = err instanceof Error ? err.message : String(err);
     } finally {

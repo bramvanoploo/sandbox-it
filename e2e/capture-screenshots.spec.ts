@@ -482,7 +482,7 @@ const { test, expect } = createTauriTest({
     }),
     check_env: () => SS_ENV,
     list_categories: () => SS_CATEGORIES,
-    list_profiles: () => SS_PROFILES,
+    list_profiles: () => ({ profiles: SS_PROFILES, warnings: [] }),
     list_sessions: () => SS_SESSIONS,
     list_activity: (args) =>
       args?.profileId === 'claude-code' ? SS_ACTIVITY : [],

@@ -1,5 +1,6 @@
 pub mod activity;
 pub mod backends;
+pub mod conflicts;
 pub mod bridge;
 pub mod catalog;
 pub mod discovery;
@@ -16,6 +17,7 @@ pub mod settings;
 pub mod sidecar;
 pub mod theme;
 pub mod tray;
+pub mod tray_icon;
 pub mod updates;
 
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
@@ -384,8 +386,8 @@ pub fn run() {
             sessions::allow_blocked_domain,
             sessions::allow_blocked_path,
             sessions::deny_blocked_domain,
-            sessions::check_launch_conflicts,
-            sessions::stop_launch_conflicts,
+            conflicts::check_launch_conflicts,
+            conflicts::stop_launch_conflicts,
             settings::get_app_settings,
             settings::set_app_settings,
             updates::get_update_state,

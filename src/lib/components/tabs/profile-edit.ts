@@ -19,12 +19,54 @@ export function cloneProfile(profile: AppProfile): AppProfile {
   return JSON.parse(JSON.stringify(profile)) as AppProfile;
 }
 
+function isPlainObject(v: unknown): v is Record<string, unknown> {
+  return typeof v === 'object' && v !== null && !Array.isArray(v);
+}
+
+function jsonClone<T>(v: T): T {
+  return JSON.parse(JSON.stringify(v)) as T;
+}
+
+const jsonEqual = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b);
+
+/** Three-way merge: apply only the leaf changes `mutated` made vs `base` onto
+ * `fresh` (re-read from disk), so a concurrent edit — e.g. an Activity grant —
+ * is not clobbered by a stale editor clone. Arrays and primitives are leaves. */
+export function mergeThreeWay<T>(base: T, mutated: T, fresh: T): T {
+  if (jsonEqual(mutated, base)) return jsonClone(fresh);
+  if (isPlainObject(base) && isPlainObject(mutated) && isPlainObject(fresh)) {
+    const out: Record<string, unknown> = { ...fresh };
+    for (const key of new Set([...Object.keys(base), ...Object.keys(mutated)])) {
+      if (!(key in mutated)) {
+        delete out[key]; // field deleted by the caller
+      } else if (!jsonEqual(mutated[key], base[key])) {
+        out[key] = mergeThreeWay(base[key], mutated[key], fresh[key]);
+      }
+    }
+    return out as T;
+  }
+  return jsonClone(mutated);
+}
+
 /** Policy edits: mark the profile customized so preset switching warns about replacing them.
- * `customizedOverride` lets callers recompute the flag from a field-level diff (e.g. after reset). */
+ * `customizedOverride` lets callers recompute the flag from a field-level diff (e.g. after reset).
+ * When `base` (the profile the caller cloned from) is given, the edit is merged
+ * onto a fresh read instead of overwriting concurrent changes. */
 export async function persistProfile(
   mutated: AppProfile,
   customizedOverride?: boolean,
+  base?: AppProfile,
 ): Promise<AppProfile> {
+  if (base) {
+    try {
+      const fresh = await profilesApi.getProfile(mutated.id);
+      const merged = mergeThreeWay(base, mutated, fresh);
+      merged.customized = customizedOverride ?? true;
+      return profilesApi.saveProfile(merged);
+    } catch {
+      // Fall through to saving the caller's clone if the fresh read fails.
+    }
+  }
   mutated.customized = customizedOverride ?? true;
   return profilesApi.saveProfile(mutated);
 }
@@ -45,6 +87,7 @@ export async function resetSandboxField(
       inference: profile.inferenceServers,
       ownDataDirs: ownDirsOf(profile),
     }).size > 0,
+    profile,
   );
 }
 
@@ -131,12 +174,12 @@ export function splitCommandArgs(input: string): string[] {
 
 /** Backend list edits: policy edits, so mark the profile customized. */
 export async function saveBackends(profile: AppProfile, next: BackendDecl[]): Promise<AppProfile> {
-  return persistProfile({ ...profile, backends: next });
+  return persistProfile({ ...profile, backends: next }, undefined, profile);
 }
 
 /** UI-only toggle: never marks the profile customized. */
 export async function saveExpertMode(profile: AppProfile, enabled: boolean): Promise<AppProfile> {
   const next = cloneProfile(profile);
   next.expertMode = enabled;
-  return profilesApi.saveProfile(next);
+  return persistProfile(next, false, profile);
 }

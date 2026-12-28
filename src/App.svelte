@@ -317,16 +317,19 @@
         refreshCustomPresets(),
       ]);
       categories = cats;
-      profiles = list;
+      profiles = list.profiles;
+      if (list.warnings.length > 0) {
+        loadError = list.warnings.join(' ');
+      }
       sessions = liveSessions;
       customPresets = presets;
-      if (list.length > 0 && !selectedId) {
-        selectedId = list[0].id;
-        void refreshActivityFor(list[0].id);
+      if (list.profiles.length > 0 && !selectedId) {
+        selectedId = list.profiles[0].id;
+        void refreshActivityFor(list.profiles[0].id);
       }
       if (isTauri()) {
         const pending = await sessionsApi.takePendingNavigation().catch(() => null);
-        if (pending && list.some((p) => p.id === pending.profileId)) {
+        if (pending && list.profiles.some((p) => p.id === pending.profileId)) {
           selectedId = pending.profileId;
           selectTab(pending.tab);
           mainView = 'app';

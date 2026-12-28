@@ -233,7 +233,9 @@ test('animated loading splash stays centered while profiles are pending', async 
       transformCallback: () => 0,
       invoke: (cmd: string) => {
         if (cmd === 'list_profiles') {
-          return new Promise((resolve) => setTimeout(() => resolve([]), 700));
+          return new Promise((resolve) =>
+            setTimeout(() => resolve({ profiles: [], warnings: [] }), 700),
+          );
         }
         if (cmd === 'list_categories' || cmd === 'list_sessions' || cmd === 'list_custom_presets') {
           return Promise.resolve([]);
@@ -299,7 +301,9 @@ test('splash wave grid adapts to custom bootstrap theme colors', async ({ page }
       transformCallback: () => 0,
       invoke: (cmd: string) => {
         if (cmd === 'list_profiles') {
-          return new Promise((resolve) => setTimeout(() => resolve([]), 700));
+          return new Promise((resolve) =>
+            setTimeout(() => resolve({ profiles: [], warnings: [] }), 700),
+          );
         }
         if (cmd === 'get_app_settings') {
           return Promise.resolve({ theme_mode: 'system-full', scale: 1 });

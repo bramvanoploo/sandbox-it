@@ -2,9 +2,7 @@ use serde::Serialize;
 use std::str::FromStr;
 #[cfg(not(target_os = "macos"))]
 use std::fs;
-use std::io::Read;
-use std::process::{Command, Stdio};
-use std::time::{Duration, Instant};
+use std::time::Duration;
 use tauri::utils::config::Color;
 
 // Mirror the light/dark defaults in src/app.css so the native window and the
@@ -219,40 +217,16 @@ pub fn parse_portal_accent_color(output: &str) -> Option<String> {
 }
 
 fn run_cmd_with_timeout(program: &str, args: &[&str], timeout: Duration) -> Option<String> {
-    let mut child = Command::new(program)
-        .args(args)
-        .stdout(Stdio::piped())
-        .stderr(Stdio::null())
-        .spawn()
-        .ok()?;
-
-    let deadline = Instant::now() + timeout;
-    loop {
-        match child.try_wait() {
-            Ok(Some(status)) => {
-                if !status.success() {
-                    return None;
-                }
-                let mut buf = String::new();
-                if let Some(mut stdout) = child.stdout.take() {
-                    let _ = stdout.read_to_string(&mut buf);
-                }
-                return Some(buf);
-            }
-            Ok(None) => {
-                if Instant::now() >= deadline {
-                    let _ = child.kill();
-                    let _ = child.wait();
-                    return None;
-                }
-                std::thread::sleep(Duration::from_millis(15));
-            }
-            Err(_) => {
-                let _ = child.kill();
-                return None;
-            }
-        }
-    }
+    let output = crate::sidecar::run_command_with_timeout(
+        std::path::Path::new(program),
+        args,
+        timeout,
+    )
+    .ok()?;
+    output
+        .status
+        .success()
+        .then(|| String::from_utf8_lossy(&output.stdout).into_owned())
 }
 
 #[cfg(not(target_os = "macos"))]
