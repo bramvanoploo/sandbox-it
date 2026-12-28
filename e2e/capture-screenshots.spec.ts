@@ -1,7 +1,10 @@
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { createTauriTest } from '@srsholmes/tauri-playwright';
 
+const { version: APP_VERSION } = JSON.parse(
+  readFileSync(resolve(process.cwd(), 'package.json'), 'utf8'),
+) as { version: string };
 const OUT_ROOT = resolve(process.cwd(), 'website/public/screenshots');
 mkdirSync(resolve(OUT_ROOT, 'dark'), { recursive: true });
 mkdirSync(resolve(OUT_ROOT, 'light'), { recursive: true });
@@ -441,6 +444,7 @@ const { test, expect } = createTauriTest({
   tauriFeatures: ['e2e-testing'],
   startTimeout: 60,
   ipcContext: {
+    SS_APP_VERSION: APP_VERSION,
     SS_PROFILES: profiles,
     SS_CATEGORIES: categories,
     SS_SESSIONS: sessions,
@@ -534,8 +538,8 @@ const { test, expect } = createTauriTest({
     check_launch_conflicts: () => [],
     get_update_state: () => ({
       status: 'up_to_date',
-      current: '0.5.0',
-      latest: '0.5.0',
+      current: SS_APP_VERSION,
+      latest: SS_APP_VERSION,
       selfUpdate: false,
       htmlUrl: 'https://github.com/bramvanoploo/sandbox-it/releases',
       error: null,
@@ -543,7 +547,7 @@ const { test, expect } = createTauriTest({
     }),
     get_post_update_state: () => ({
       needsOverlay: false,
-      version: '0.5.0',
+      version: SS_APP_VERSION,
       notes: '',
       htmlUrl: 'https://github.com/bramvanoploo/sandbox-it/releases',
     }),
