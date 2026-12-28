@@ -471,6 +471,9 @@ export const en: Messages = {
     wsl2: {
       title: 'Running on WSL2 / WSLg',
       body: 'Install the Linux .deb package or x86_64 AppImage inside your WSL2 distribution. Sandbox-It works with /mnt/wslg for desktop apps and /dev/dxg for GPU acceleration.',
+      debX64Button: '.deb (x86_64)',
+      debArm64Button: '.deb (ARM64)',
+      appImageButton: 'AppImage (x86_64)',
       noteTitle: 'Connecting to local AI servers on Windows',
       noteBody:
         'If Ollama or LM Studio runs on the Windows side rather than inside WSL2, allow the Windows host IP address unless mirrored networking is enabled in WSL2.',

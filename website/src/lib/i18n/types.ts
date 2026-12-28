@@ -237,6 +237,9 @@ export interface Messages {
     wsl2: {
       title: string;
       body: string;
+      debX64Button: string;
+      debArm64Button: string;
+      appImageButton: string;
       noteTitle: string;
       noteBody: string;
     };

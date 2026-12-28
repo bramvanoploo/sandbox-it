@@ -77,10 +77,10 @@ export default defineConfig(async () => {
       }),
       {
         name: 'sandbox-it-release-info',
-        resolveId(id) {
+        resolveId(id: string) {
           if (id === VIRTUAL_RELEASE_ID) return RESOLVED_VIRTUAL_RELEASE_ID;
         },
-        load(id) {
+        load(id: string) {
           if (id === RESOLVED_VIRTUAL_RELEASE_ID) {
             return `export const releaseInfo = ${JSON.stringify(releaseInfo)};`;
           }
@@ -88,7 +88,7 @@ export default defineConfig(async () => {
       },
       {
         name: 'sandbox-it-inject-app-version',
-        transformIndexHtml(html) {
+        transformIndexHtml(html: string) {
           return html.replace(/%APP_VERSION%/g, releaseInfo.version);
         },
       },
