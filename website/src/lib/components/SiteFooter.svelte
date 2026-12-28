@@ -2,8 +2,8 @@
   import { RotateCcw } from '@lucide/svelte';
   import { releaseInfo } from 'virtual:release-info';
   import BrandLogo from './BrandLogo.svelte';
-  import { AVAILABLE_LOCALES, i18n } from '../i18n/index.svelte';
-  import type { Locale } from '../i18n/types';
+  import LanguagePicker from './LanguagePicker.svelte';
+  import { i18n } from '../i18n/index.svelte';
   import { router, routePath, type RouteId } from '../router.svelte';
 
   interface Props {
@@ -49,21 +49,7 @@
             {i18n.messages.footer.replayIntro}
           </button>
 
-          {#if AVAILABLE_LOCALES.length > 1}
-            <label class="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-              <span>{i18n.messages.common.languageLabel}</span>
-              <select
-                value={i18n.locale}
-                onchange={(e) =>
-                  i18n.setLocale((e.currentTarget as HTMLSelectElement).value as Locale)}
-                class="rounded-md border border-border bg-background px-2 py-1 text-xs text-foreground"
-              >
-                {#each AVAILABLE_LOCALES as loc (loc)}
-                  <option value={loc}>{loc.toUpperCase()}</option>
-                {/each}
-              </select>
-            </label>
-          {/if}
+          <LanguagePicker direction="up" align="start" />
         </div>
       </div>
 

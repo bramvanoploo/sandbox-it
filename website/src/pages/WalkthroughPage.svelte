@@ -430,7 +430,7 @@
         class="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
       >
         {i18n.messages.walkthrough.nextCta}
-        <ArrowRight class="size-4" />
+        <ArrowRight class="size-4 rtl:rotate-180" />
       </a>
       <a
         href="/download"

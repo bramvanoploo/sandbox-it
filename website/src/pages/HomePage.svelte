@@ -29,7 +29,7 @@
     </div>
 
     <h1
-      class="hero-rise mt-6 text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl leading-[1.08]"
+      class="hero-rise mt-6 text-4xl font-bold tracking-tight text-balance text-foreground sm:text-5xl lg:text-6xl leading-[1.08]"
       style="animation-delay: 60ms;"
     >
       {i18n.messages.home.title}
@@ -55,7 +55,7 @@
         class="inline-flex min-h-11 items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
       >
         {i18n.messages.home.primaryCta}
-        <ArrowRight class="size-4" />
+        <ArrowRight class="size-4 rtl:rotate-180" />
       </a>
 
       <a
@@ -186,7 +186,7 @@
       class="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
     >
       {i18n.messages.home.nextCta}
-      <ArrowRight class="size-4" />
+      <ArrowRight class="size-4 rtl:rotate-180" />
     </a>
   </div>
 </section>

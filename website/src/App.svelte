@@ -9,6 +9,7 @@
   import WalkthroughPage from './pages/WalkthroughPage.svelte';
   import FeaturesPage from './pages/FeaturesPage.svelte';
   import DownloadPage from './pages/DownloadPage.svelte';
+  import { i18n } from './lib/i18n/index.svelte';
   import { router } from './lib/router.svelte';
   import { dismissWebsiteSplash } from './lib/splash';
   import { theme } from './lib/theme.svelte';
@@ -23,11 +24,20 @@
     lightbox = { src, alt, caption };
   }
 
+  // Keep document title synchronized when either route or active locale changes.
+  $effect(() => {
+    void i18n.locale;
+    void router.current;
+    router.syncTitle();
+  });
+
   onMount(() => {
     theme.init();
     router.init();
-    dismissWebsiteSplash(() => {
-      splashActive = false;
+    void i18n.init().finally(() => {
+      dismissWebsiteSplash(() => {
+        splashActive = false;
+      });
     });
   });
 </script>

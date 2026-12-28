@@ -20,7 +20,8 @@ Sandbox-It solves that complex problem with single-click presets, catalog automa
 - Custom domain: `https://sandbox-it.sudo.systems` (`CNAME` in built output, `base: '/'`).
 - Zero external runtime scripts/fonts: system font stack, self-hosted `splash-wave-grid.js` reused from root `public/` (never forked).
 - Single source of truth for version (`package.json` locally / GitHub Release API in CI), brand logo geometry (`scripts/brand-logo.ts`), and `splash-wave-grid.js`.
-- All user-facing copy stored in `website/src/lib/i18n/en.ts` via typed `Messages` interface; `document.documentElement.lang` synced to active locale; locale switcher hidden while `AVAILABLE_LOCALES.length <= 1`.
+- All user-facing copy stored in `website/src/lib/i18n/` (`en.ts` + 13 lazy-loaded locale modules in `locales/`) via typed `Messages` interface covering 14 languages: the 8 most widely spoken (`en`, `zh`, `hi`, `es`, `ar`, `fr`, `bn`, `pt`) plus `nl`, `sv`, `fi`, `it`, `de`, and `ja`. Browser language is auto-detected on load (defaulting to English if unsupported); Arabic (`ar`) applies full RTL layout while keeping the `Sandbox-It` brand wordmark LTR.
+- Theme auto-applies dark or light from the OS `prefers-color-scheme` setting on load (when no manual override is saved), with pre-paint bootstrap preventing flash of wrong theme or text direction.
 - Omit AUR / `yay` / `paru` instructions on `/download` (not yet published on AUR).
 - Must not break existing desktop app commands (`pnpm check`, `pnpm test`, `pnpm build`, `pnpm test:e2e`, `cargo test`).
 

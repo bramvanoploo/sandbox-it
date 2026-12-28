@@ -87,7 +87,7 @@
   </svg>
 
   {#if variant !== 'mark'}
-    <span class="{textSizeClass} font-semibold tracking-tight leading-none truncate">Sandbox<span
+    <span dir="ltr" class="{textSizeClass} font-semibold tracking-tight leading-none truncate">Sandbox<span
         class={mono ? '' : 'text-primary'}>-</span>It</span>
   {/if}
 </span>

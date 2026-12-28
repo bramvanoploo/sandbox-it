@@ -92,7 +92,7 @@
         <polygon points="42.8,25.75 32,32 32,44.5 42.8,38.25" fill="var(--primary)" />
       </g>
     </svg>
-    <span class="text-xl font-semibold tracking-tight leading-none select-none">Sandbox<span
+    <span dir="ltr" class="text-xl font-semibold tracking-tight leading-none select-none">Sandbox<span
         class="text-primary">-</span>It</span>
     <span class="-mt-2.5 text-xs tabular-nums tracking-wide opacity-55 select-none">
       {i18n.t(i18n.messages.common.badgeVersion, { version: releaseInfo.version })}

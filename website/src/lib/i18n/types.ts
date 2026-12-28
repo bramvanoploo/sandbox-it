@@ -1,4 +1,25 @@
-export type Locale = 'en';
+export type Locale =
+  | 'en'
+  | 'zh'
+  | 'hi'
+  | 'es'
+  | 'ar'
+  | 'fr'
+  | 'bn'
+  | 'pt'
+  | 'nl'
+  | 'sv'
+  | 'fi'
+  | 'it'
+  | 'de'
+  | 'ja';
+
+export interface LocaleMeta {
+  code: Locale;
+  nativeName: string;
+  englishName: string;
+  dir: 'ltr' | 'rtl';
+}
 
 export type TabId =
   | 'overview'

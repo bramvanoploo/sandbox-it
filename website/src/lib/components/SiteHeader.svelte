@@ -2,6 +2,7 @@
   import { Download, Menu, Moon, Sun, X } from '@lucide/svelte';
   import { releaseInfo } from 'virtual:release-info';
   import BrandLogo from './BrandLogo.svelte';
+  import LanguagePicker from './LanguagePicker.svelte';
   import { i18n } from '../i18n/index.svelte';
   import { router, routePath, type RouteId } from '../router.svelte';
   import { theme } from '../theme.svelte';
@@ -76,6 +77,10 @@
         {i18n.t(i18n.messages.common.badgeVersion, { version: releaseInfo.version })}
       </span>
 
+      <div class="hidden sm:block">
+        <LanguagePicker />
+      </div>
+
       <button
         type="button"
         onclick={() => theme.toggle()}
@@ -136,6 +141,9 @@
           </a>
         {/each}
       </nav>
+      <div class="mt-3 border-t border-border/70 pt-3 sm:hidden">
+        <LanguagePicker fullWidth align="start" />
+      </div>
     </div>
   {/if}
 </header>
