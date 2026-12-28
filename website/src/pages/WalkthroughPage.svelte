@@ -96,7 +96,7 @@
         href={item.href}
         onclick={(e) => scrollToSection(e, item.href)}
         aria-current={active ? 'location' : undefined}
-        class="shrink-0 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-colors sm:text-sm {active
+        class="shrink-0 whitespace-nowrap rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors sm:px-3 sm:text-sm {active
           ? 'bg-primary/12 text-foreground'
           : 'text-muted-foreground hover:bg-accent/70 hover:text-foreground'}"
       >

@@ -16,29 +16,50 @@ export function reveal(node: HTMLElement, opts?: { delay?: number }) {
     return {};
   }
 
+  // Never hide elements already inside or above the current viewport.
+  const rect = node.getBoundingClientRect();
+  if (rect.top < (window.innerHeight || 800) + 40) {
+    node.classList.add('reveal-visible');
+    return {};
+  }
+
   node.classList.add('reveal-item');
   if (delay > 0) {
     node.style.transitionDelay = `${delay}ms`;
   }
 
+  const show = () => {
+    node.classList.add('reveal-visible');
+    observer.unobserve(node);
+    window.removeEventListener('scroll', checkScroll);
+  };
+
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        if (entry.isIntersecting) {
-          node.classList.add('reveal-visible');
-          observer.unobserve(node);
+        if (entry.isIntersecting || entry.boundingClientRect.top < (window.innerHeight || 800)) {
+          show();
           break;
         }
       }
     },
-    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+    { threshold: 0.01, rootMargin: '0px 0px 60px 0px' },
   );
 
+  // Fallback for fast jumps / programmatic scrolling that skip intermediate observer ticks.
+  const checkScroll = () => {
+    if (node.getBoundingClientRect().top < (window.innerHeight || 800) + 60) {
+      show();
+    }
+  };
+
   observer.observe(node);
+  window.addEventListener('scroll', checkScroll, { passive: true });
 
   return {
     destroy() {
       observer.disconnect();
+      window.removeEventListener('scroll', checkScroll);
     },
   };
 }
