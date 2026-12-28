@@ -30,6 +30,12 @@ export const sv: Messages = {
     caption: 'Laddar Sandbox-It…',
     skipHint: 'Klicka var som helst för att hoppa över',
   },
+  earlyDev: {
+    badge: 'Tidig & aktiv utveckling',
+    splashLabel: 'Tidig & aktiv utveckling — förvänta dig buggar och saknade funktioner',
+    bannerText:
+      'Sandbox-It är i tidig, aktiv utveckling. Det kommer garanterat att innehålla buggar, skavanker och saknad funktionalitet — använd med försiktighet.',
+  },
   nav: {
     primaryAria: 'Huvudnavigering',
     home: 'Hem',

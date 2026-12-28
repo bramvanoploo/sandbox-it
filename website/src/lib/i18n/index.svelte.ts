@@ -106,6 +106,8 @@ function syncDocumentAttrs(locale: Locale, messages: Messages): void {
     splashEl.setAttribute('aria-label', messages.splash.ariaLabel);
     const caption = splashEl.querySelector('.splash-caption');
     if (caption) caption.textContent = messages.splash.caption;
+    const notice = splashEl.querySelector('.splash-notice');
+    if (notice) notice.textContent = messages.earlyDev.splashLabel;
   }
 
   const descMeta = document.querySelector('meta[name="description"]');

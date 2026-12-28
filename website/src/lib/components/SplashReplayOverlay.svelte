@@ -98,6 +98,11 @@
       {i18n.t(i18n.messages.common.badgeVersion, { version: releaseInfo.version })}
     </span>
     <span class="splash-caption text-xs opacity-65">{i18n.messages.splash.caption}</span>
+    <span
+      class="mt-1 max-w-[min(90vw,440px)] rounded-full border border-amber-600/40 bg-amber-500/14 px-3.5 py-1.5 text-center text-xs font-medium leading-snug text-amber-900 dark:border-amber-400/35 dark:text-amber-200"
+    >
+      {i18n.messages.earlyDev.splashLabel}
+    </span>
     <span class="text-[11px] opacity-40">{i18n.messages.splash.skipHint}</span>
   </div>
 </div>

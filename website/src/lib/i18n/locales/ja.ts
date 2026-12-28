@@ -30,6 +30,12 @@ export const ja: Messages = {
     caption: 'Sandbox-It を読み込み中…',
     skipHint: 'クリックでスキップ',
   },
+  earlyDev: {
+    badge: '早期・活発な開発中',
+    splashLabel: '早期・活発な開発中 — バグや未実装の機能があります',
+    bannerText:
+      'Sandbox-It は初期の活発な開発段階にあります。確実にバグや荒い部分、未実装の機能が含まれています — 注意してご利用ください。',
+  },
   nav: {
     primaryAria: 'メインナビゲーション',
     home: 'ホーム',

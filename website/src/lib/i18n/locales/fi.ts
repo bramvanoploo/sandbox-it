@@ -30,6 +30,12 @@ export const fi: Messages = {
     caption: 'Ladataan Sandbox-It…',
     skipHint: 'Ohita napsauttamalla mitä tahansa kohtaa',
   },
+  earlyDev: {
+    badge: 'Varhainen & aktiivinen kehitys',
+    splashLabel: 'Varhainen & aktiivinen kehitys — odota bugeja ja puuttuvia ominaisuuksia',
+    bannerText:
+      'Sandbox-It on varhaisessa, aktiivisessa kehitysvaiheessa. Se sisältää varmasti bugeja, keskeneräisyyksiä ja puuttuvaa toiminnallisuutta — käytä harkiten.',
+  },
   nav: {
     primaryAria: 'Päänavigaatio',
     home: 'Etusivu',

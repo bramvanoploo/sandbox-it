@@ -74,6 +74,11 @@ export interface Messages {
     caption: string;
     skipHint: string;
   };
+  earlyDev: {
+    badge: string;
+    splashLabel: string;
+    bannerText: string;
+  };
   nav: {
     primaryAria: string;
     home: string;

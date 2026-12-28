@@ -30,6 +30,12 @@ export const zh: Messages = {
     caption: '正在加载 Sandbox-It…',
     skipHint: '点击任意处跳过',
   },
+  earlyDev: {
+    badge: '早期活跃开发中',
+    splashLabel: '早期活跃开发中 — 存在缺陷与尚未完成的功能',
+    bannerText:
+      'Sandbox-It 目前处于早期活跃开发阶段，必然包含缺陷、待完善之处和缺失的功能 — 请谨慎使用。',
+  },
   nav: {
     primaryAria: '主导航',
     home: '首页',

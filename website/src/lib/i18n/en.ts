@@ -30,6 +30,12 @@ export const en: Messages = {
     caption: 'Loading Sandbox-It…',
     skipHint: 'Click anywhere to skip',
   },
+  earlyDev: {
+    badge: 'Early & active development',
+    splashLabel: 'Early & active development — expect bugs and missing functionality',
+    bannerText:
+      'Sandbox-It is in early, active development. It will certainly contain bugs, rough edges, and missing functionality — use with care.',
+  },
   nav: {
     primaryAria: 'Main navigation',
     home: 'Home',

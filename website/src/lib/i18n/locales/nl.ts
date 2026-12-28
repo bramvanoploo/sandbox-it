@@ -30,6 +30,12 @@ export const nl: Messages = {
     caption: 'Sandbox-It laden…',
     skipHint: 'Klik ergens om over te slaan',
   },
+  earlyDev: {
+    badge: 'Vroege & actieve ontwikkeling',
+    splashLabel: 'Vroege & actieve ontwikkeling — verwacht bugs en ontbrekende functies',
+    bannerText:
+      'Sandbox-It verkeert in een vroege, actieve ontwikkelingsfase. De app bevat zeker bugs, ruwe kantjes en ontbrekende functionaliteit — gebruik met zorg.',
+  },
   nav: {
     primaryAria: 'Hoofdnavigatie',
     home: 'Home',

@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import SiteFooter from './lib/components/SiteFooter.svelte';
   import SiteHeader from './lib/components/SiteHeader.svelte';
+  import EarlyDevBanner from './lib/components/EarlyDevBanner.svelte';
   import WaveGridBackground from './lib/components/WaveGridBackground.svelte';
   import ScreenshotLightbox from './lib/components/ScreenshotLightbox.svelte';
   import SplashReplayOverlay from './lib/components/SplashReplayOverlay.svelte';
@@ -48,6 +49,7 @@
 
 <div class="relative z-10 flex min-h-screen flex-col">
   <SiteHeader />
+  <EarlyDevBanner />
 
   <main id="main-content" class="flex-1">
     {#if router.current === 'home'}

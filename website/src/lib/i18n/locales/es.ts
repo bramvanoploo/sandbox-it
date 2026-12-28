@@ -30,6 +30,12 @@ export const es: Messages = {
     caption: 'Cargando Sandbox-It…',
     skipHint: 'Haz clic en cualquier lugar para omitir',
   },
+  earlyDev: {
+    badge: 'Desarrollo temprano y activo',
+    splashLabel: 'Desarrollo temprano y activo — habrá errores y funciones pendientes',
+    bannerText:
+      'Sandbox-It está en una fase temprana y activa de desarrollo. Con seguridad contiene errores, detalles por pulir y funciones que aún faltan — úsalo con cuidado.',
+  },
   nav: {
     primaryAria: 'Navegación principal',
     home: 'Inicio',
