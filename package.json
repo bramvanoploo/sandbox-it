@@ -21,7 +21,8 @@
     "website:build": "vite build --config website/vite.config.ts",
     "website:preview": "vite preview --config website/vite.config.ts",
     "website:check": "svelte-check --tsconfig ./website/tsconfig.json",
-    "website:screenshots": "playwright test --config playwright.screenshots.config.ts"
+    "website:screenshots": "playwright test --config playwright.screenshots.config.ts",
+    "website:og": "bun scripts/generate-og-image.ts"
   },
   "dependencies": {
     "@lucide/svelte": "^1.92.0",

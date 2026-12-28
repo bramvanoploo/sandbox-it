@@ -51,6 +51,12 @@ jobs:
           test -f website/dist/CNAME
           test -f website/dist/404.html
           test -f website/dist/splash-wave-grid.js
+          test -f website/dist/robots.txt
+          test -f website/dist/sitemap.xml
+          test -f website/dist/og-image.png
+          test -f website/dist/walkthrough/index.html
+          test -f website/dist/features/index.html
+          test -f website/dist/download/index.html
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

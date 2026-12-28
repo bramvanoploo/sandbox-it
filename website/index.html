@@ -4,20 +4,29 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sandbox-It — Simple App &amp; AI Agent Sandboxing</title>
+    <!-- SEO_HEAD_START -->
     <meta
       name="description"
-      content="Sandbox-It gives you simple, one-click control over what desktop apps and AI agents can access on Linux, WSL2, and macOS."
+      content="One-click least-privilege sandboxing for desktop apps and AI agents on Linux, WSL2, and macOS. Powered by bubblewrap, seccomp, and Seatbelt."
     />
+    <link rel="canonical" href="https://sandbox-it.sudo.systems/" />
+    <meta property="og:site_name" content="Sandbox-It" />
+    <meta property="og:type" content="website" />
     <meta property="og:title" content="Sandbox-It — Simple App &amp; AI Agent Sandboxing" />
     <meta
       property="og:description"
       content="Control the folders, websites, credentials, and hardware every app and AI agent can touch — without manual security setup."
     />
-    <meta property="og:url" content="https://sandbox-it.sudo.systems" />
-    <meta property="og:type" content="website" />
-    <link rel="canonical" href="https://sandbox-it.sudo.systems/" />
+    <meta property="og:url" content="https://sandbox-it.sudo.systems/" />
+    <meta property="og:image" content="https://sandbox-it.sudo.systems/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- SEO_HEAD_END -->
+    <meta name="theme-color" content="#0b0e12" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f4f4f5" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <style>
       :root {
         --background: #f4f4f5;
@@ -247,6 +256,23 @@
     </div>
     <script src="/splash-wave-grid.js"></script>
     <div id="app"></div>
+    <noscript>
+      <div style="max-width:720px;margin:48px auto;padding:0 24px;font-family:system-ui,sans-serif;line-height:1.6;">
+        <h1>Sandbox-It — Simple App &amp; AI Agent Sandboxing</h1>
+        <p>
+          One-click least-privilege sandboxing for desktop apps and AI agents on Linux, WSL2, and
+          macOS. Choose the folders, websites, credentials, and hardware each app may use —
+          enforced by bubblewrap, seccomp, and Seatbelt.
+        </p>
+        <p>
+          <a href="/">Home</a> ·
+          <a href="/walkthrough">Walkthrough</a> ·
+          <a href="/features">Safety &amp; Features</a> ·
+          <a href="/download">Download</a> ·
+          <a href="https://github.com/bramvanoploo/sandbox-it">GitHub</a>
+        </p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
