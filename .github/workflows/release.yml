@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 env:
-  RUNTIME_VERSION: '0.10.0'
+  RUNTIME_VERSION: '0.10.1'
 
 jobs:
   test:

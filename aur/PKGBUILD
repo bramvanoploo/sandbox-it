@@ -1,7 +1,7 @@
 pkgname=sandbox-it
 pkgver=0.3.2
 pkgrel=1
-_runtimever=0.10.0
+_runtimever=0.10.1
 pkgdesc="Cross-platform desktop GUI and launcher for @bramvanoploo/sandbox-runtime"
 arch=(x86_64 aarch64)
 url="https://github.com/bramvanoploo/sandbox-it"
