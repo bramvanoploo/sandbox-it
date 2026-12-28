@@ -1,8 +1,7 @@
 const SPLASH_ID = 'app-splash';
 const LEAVING_CLASS = 'splash-leaving';
-const SEEN_KEY = 'sandbox-it-splash-seen';
 const FALLBACK_REMOVE_MS = 320;
-const SPLASH_DISPLAY_MS = 4000;
+export const SPLASH_DISPLAY_MS = 4000;
 
 interface SplashWindow extends Window {
   __SANDBOX_IT_STOP_SPLASH_BG__?: () => void;
@@ -27,22 +26,13 @@ function stopSplashBackground(): void {
   delete win.__SANDBOX_IT_SPLASH_START__;
 }
 
-function markSplashSeen(): void {
-  try {
-    sessionStorage.setItem(SEEN_KEY, '1');
-  } catch {
-    // Ignore restricted sessionStorage.
-  }
-}
-
-function hasSeenSplash(): boolean {
-  try {
-    return sessionStorage.getItem(SEEN_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
-
+/**
+ * Dismiss `#app-splash` after `SPLASH_DISPLAY_MS` (4 seconds) from splash start,
+ * allowing click or Escape/Enter/Space to skip immediately. Internal SPA route
+ * switches never re-mount `#app-splash`, so every initial page load/reload shows it.
+ * Under `prefers-reduced-motion: reduce`, CSS/WebGL animations stay static and the
+ * element removes cleanly without a fade transition once the timer completes.
+ */
 export function dismissWebsiteSplash(onDone?: () => void): void {
   if (typeof document === 'undefined' || typeof window === 'undefined') {
     onDone?.();
@@ -59,20 +49,12 @@ export function dismissWebsiteSplash(onDone?: () => void): void {
     typeof window.matchMedia === 'function' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (reducedMotion || hasSeenSplash()) {
-    stopSplashBackground();
-    el.remove();
-    markSplashSeen();
-    onDone?.();
-    return;
-  }
-
   let finished = false;
   let fadeTimer = 0;
   let waitTimer = 0;
 
   const cleanupSkipListeners = () => {
-    el.removeEventListener('click', beginFadeOut);
+    el.removeEventListener('click', beginDismiss);
     window.removeEventListener('keydown', handleKey);
   };
 
@@ -84,15 +66,18 @@ export function dismissWebsiteSplash(onDone?: () => void): void {
     cleanupSkipListeners();
     el.removeEventListener('transitionend', finish);
     stopSplashBackground();
-    markSplashSeen();
     el.remove();
     onDone?.();
   };
 
-  const beginFadeOut = () => {
+  const beginDismiss = () => {
     if (finished || el.classList.contains(LEAVING_CLASS)) return;
     clearTimeout(waitTimer);
     cleanupSkipListeners();
+    if (reducedMotion) {
+      finish();
+      return;
+    }
     el.classList.add(LEAVING_CLASS);
     el.addEventListener('transitionend', finish, { once: true });
     fadeTimer = window.setTimeout(finish, FALLBACK_REMOVE_MS);
@@ -100,11 +85,11 @@ export function dismissWebsiteSplash(onDone?: () => void): void {
 
   const handleKey = (e: KeyboardEvent) => {
     if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
-      beginFadeOut();
+      beginDismiss();
     }
   };
 
-  el.addEventListener('click', beginFadeOut);
+  el.addEventListener('click', beginDismiss);
   window.addEventListener('keydown', handleKey);
 
   const startedAt = (window as SplashWindow).__SANDBOX_IT_SPLASH_START__;
@@ -112,8 +97,8 @@ export function dismissWebsiteSplash(onDone?: () => void): void {
   const remaining = Math.max(0, SPLASH_DISPLAY_MS - elapsed);
 
   if (remaining === 0) {
-    beginFadeOut();
+    beginDismiss();
   } else {
-    waitTimer = window.setTimeout(beginFadeOut, remaining);
+    waitTimer = window.setTimeout(beginDismiss, remaining);
   }
 }
