@@ -5,6 +5,8 @@
 
 Least-privilege sandboxing for every app you run — GUI, TUI, or CLI — on Linux and macOS. You choose the folders, hardware, and websites each app may use; everything else is blocked, while the app itself behaves as it normally would.
 
+Website: [sandbox-it.sudo.systems](https://sandbox-it.sudo.systems)
+
 ## Why Sandbox-It
 
 Modern tools — especially AI coding agents and harnesses — ask for far more access than they need: your SSH keys, cloud credentials, the entire filesystem, and the open internet. An agent that reads a malicious README, follows a prompt-injected instruction, or pulls a poisoned dependency inherits *all* of that access.
