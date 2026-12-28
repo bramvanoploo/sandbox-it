@@ -22,7 +22,7 @@
 
     const stopBg = canvasEl && api ? api.start(canvasEl, {}) : undefined;
 
-    const timer = window.setTimeout(onDone, 2200);
+    const timer = window.setTimeout(onDone, 4000);
     return () => {
       clearTimeout(timer);
       stopBg?.();

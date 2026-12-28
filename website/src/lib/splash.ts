@@ -2,7 +2,7 @@ const SPLASH_ID = 'app-splash';
 const LEAVING_CLASS = 'splash-leaving';
 const SEEN_KEY = 'sandbox-it-splash-seen';
 const FALLBACK_REMOVE_MS = 320;
-const SPLASH_DISPLAY_MS = 1350;
+const SPLASH_DISPLAY_MS = 4000;
 
 interface SplashWindow extends Window {
   __SANDBOX_IT_STOP_SPLASH_BG__?: () => void;
