@@ -64,6 +64,11 @@ jobs:
           pnpm test
           pnpm test:catalog
           pnpm build
+      - name: Website check & build
+        if: runner.os == 'Linux'
+        run: |
+          pnpm website:check
+          pnpm website:build
       - name: Rust tests
         run: cargo test
         working-directory: src-tauri

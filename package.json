@@ -1,7 +1,7 @@
 {
   "name": "sandbox-it",
   "private": true,
-  "version": "0.5.0",
+  "version": "0.5.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -16,7 +16,13 @@
     "tauri": "tauri",
     "test:e2e": "playwright test --config playwright.browser.config.ts",
     "test:e2e:gui": "playwright test --config playwright.gui.config.ts",
-    "build:sidecar": "./scripts/build-sidecar.sh"
+    "build:sidecar": "./scripts/build-sidecar.sh",
+    "website:dev": "vite --config website/vite.config.ts",
+    "website:build": "vite build --config website/vite.config.ts",
+    "website:preview": "vite preview --config website/vite.config.ts",
+    "website:check": "svelte-check --tsconfig ./website/tsconfig.json",
+    "website:screenshots": "playwright test --config playwright.screenshots.config.ts",
+    "website:og": "bun scripts/generate-og-image.ts"
   },
   "dependencies": {
     "@lucide/svelte": "^1.92.0",

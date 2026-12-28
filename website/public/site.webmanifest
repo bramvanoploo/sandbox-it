@@ -1,0 +1,21 @@
+{
+  "name": "Sandbox-It",
+  "short_name": "Sandbox-It",
+  "description": "One-click least-privilege sandboxing for desktop apps and AI agents on Linux, WSL2, and macOS.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0b0e12",
+  "theme_color": "#0b0e12",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
