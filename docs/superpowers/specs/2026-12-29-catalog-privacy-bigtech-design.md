@@ -55,3 +55,12 @@ Goal: make the **most important** apps recognizable *and* usable out of the box 
 - Exact MacPorts endpoint and normalization shape.
 - Which extra big-tech apps to add (keep minimal).
 - Category fit for image-editing Adobe apps.
+
+## Builder-check outcomes (calls made)
+
+The reviewer raised four forks; all are settled here as my calls (correct any you disagree with):
+
+1. **Audit bar (section C):** fix *concrete, verifiable* gaps in the ~68 curated entries via TOML `defaults` first. Shared preset edits in `presets.rs` (+ the duplicated TS mirror in `build-catalog.ts`, already out of sync, + Rust tests) only where a gap is clearly wrong and low-risk (e.g. a missing localhost port) — not exhaustive per-app domain research, and no security-relevant allowlist widening without a concrete reason.
+2. **GUI inference clients in `background-service`:** use `defaults.extra_capabilities` deltas (the existing mechanism) to grant display/GPU/portals/clipboard on `lm-studio`, `jan`, `gpt4all`. Keeps the `background-service` presets and their `test_background_service_disables_all_capabilities` invariant untouched. (Verify the delta mechanism resolves as expected during planning.)
+3. **MacPorts scope:** *filtered* ingest — only app-like ports (user-facing executables/apps), not the full ~42k index (which is full of libraries and language modules that would become bogus `binary` matchers). This honors the "no noise / no breadth-for-its-own-sake" constraint. Exact filter is the builder's call.
+4. **Inference-entry domains:** ship **zero** extra domains on inference entries. Catalog `defaults` deltas apply to *every* preset of the category, so adding model-download domains would pollute the no-internet `localhost-only` preset. Online use relies on the category's online preset; no schema/preset-specific-delta work.
