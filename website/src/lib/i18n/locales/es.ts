@@ -266,7 +266,7 @@ export const es: Messages = {
           ],
           screenshotMeta: {
             alt: 'Pestaña Actividad con eventos bloqueados agrupados y botones Permitir y Denegar.',
-            caption: 'Registros claros con botones de un clic para Permitir y Denegar.',
+            caption: 'Registros claros con botones de un clic para Permitir y Denegar, y concesiones de lectura/escritura para rutas bloqueadas.',
             windowTitle: 'Pestaña 6 — Actividad',
           },
         },

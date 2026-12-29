@@ -261,7 +261,7 @@ export const bn: Messages = {
           ],
           screenshotMeta: {
             alt: 'গ্রুপ করা ব্লক তালিকা ও অনুমতি/বাতিল বাটনসহ অ্যাক্টিভিটি ট্যাব।',
-            caption: 'সহজ লগ এবং এক-ক্লিক Allow/Deny বাটন।',
+            caption: 'সহজ লগ, এক-ক্লিক Allow/Deny বাটন এবং অবরুদ্ধ পাথের জন্য read/write অনুমতি।',
             windowTitle: 'ট্যাব ৬ — অ্যাক্টিভিটি',
           },
         },

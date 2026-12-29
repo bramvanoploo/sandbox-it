@@ -266,7 +266,7 @@ export const pt: Messages = {
           ],
           screenshotMeta: {
             alt: 'Aba Atividade com eventos bloqueados agrupados e botões Permitir e Negar.',
-            caption: 'Registros legíveis com botões diretos para Permitir e Negar.',
+            caption: 'Registros legíveis com botões diretos para Permitir e Negar, e concessões de leitura/escritura para caminhos bloqueados.',
             windowTitle: 'Aba 6 — Atividade',
           },
         },

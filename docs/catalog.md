@@ -4,7 +4,7 @@ The catalog maps known applications to a category, app type, and preset override
 
 ## Sources
 
-- **Curated entries** (~87): hand-written `catalog/apps/<letter>/<id>.toml` files covering top Linux/macOS apps across all categories.
+- **Curated entries** (~99): hand-written `catalog/apps/<letter>/<id>.toml` files covering top Linux/macOS apps across all categories.
 - **Generated entries** (~21,400): batch-classified from open registries (Flathub AppStream, Homebrew, popularity rankings) by `scripts/ingest-catalog-sources.ts` + `scripts/classify-catalog.ts` against a local OpenAI-compatible LLM, committed as TOML.
 
 ## Authoring format

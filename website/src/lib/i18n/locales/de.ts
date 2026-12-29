@@ -266,7 +266,7 @@ export const de: Messages = {
           ],
           screenshotMeta: {
             alt: 'Tab Aktivität mit gebündelten blockierten Zugriffen und Erlauben-/Blockieren-Knöpfen.',
-            caption: 'Verständliche Protokolle mit Ein-Klick-Steuerung für Erlauben und Blockieren.',
+            caption: 'Verständliche Protokolle mit Ein-Klick-Steuerung für Erlauben und Blockieren sowie Lese-/Schreib-Zugriffen für blockierte Pfade.',
             windowTitle: 'Tab 6 — Aktivität',
           },
         },

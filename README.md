@@ -1,5 +1,9 @@
 # Sandbox-It
 
+![Sandbox-It — least-privilege sandboxing for every app you run](docs/assets/readme-hero.png)
+
+[![Sandbox-It Overview tab: per-app protection level, files, network and hardware grants](website/public/screenshots/dark/hero-overview.png)](https://sandbox-it.sudo.systems)
+
 > [!WARNING]
 > **Early development — experimental.** Sandbox-It is pre-1.0: expect rough edges, breaking changes, and gaps. Sandbox enforcement is best-effort today, not a hardened security boundary — use with care.
 

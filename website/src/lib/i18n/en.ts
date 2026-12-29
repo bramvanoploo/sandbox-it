@@ -266,7 +266,7 @@ export const en: Messages = {
           ],
           screenshotMeta: {
             alt: 'Sandbox-It Activity tab showing grouped blocked network and file attempts with Allow and Deny buttons.',
-            caption: 'Clear, human-readable activity logs with one-click Allow and Deny controls.',
+            caption: 'Clear, human-readable activity logs with one-click Allow and Deny, plus read/write grants for blocked paths.',
             windowTitle: 'Tab 6 — Activity',
           },
         },

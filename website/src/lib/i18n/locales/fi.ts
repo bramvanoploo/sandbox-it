@@ -266,7 +266,7 @@ export const fi: Messages = {
           ],
           screenshotMeta: {
             alt: 'Tapahtumat-välilehti niputettuine estoineen ja Salli/Estä-painikkeineen.',
-            caption: 'Selkeä loki, jossa Salli ja Estä ovat yhden napsautuksen päässä.',
+            caption: 'Selkeä loki, jossa Salli ja Estä ovat yhden napsautuksen päässä sekä lukemis-/kirjoitusoikeudet estetyille poluille.',
             windowTitle: 'Välilehti 6 — Tapahtumat',
           },
         },

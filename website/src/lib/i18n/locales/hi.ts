@@ -261,7 +261,7 @@ export const hi: Messages = {
           ],
           screenshotMeta: {
             alt: 'समूहित ब्लॉक प्रविष्टियाँ और अनुमति/अस्वीकार बटन दिखाता गतिविधि टैब।',
-            caption: 'आसान लॉग और एक-क्लिक Allow/Deny बटन।',
+            caption: 'आसान लॉग, एक-क्लिक Allow/Deny बटन और अवरोधित पथों के लिए read/write अनुमतियाँ।',
             windowTitle: 'टैब 6 — गतिविधि',
           },
         },

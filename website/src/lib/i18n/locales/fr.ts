@@ -266,7 +266,7 @@ export const fr: Messages = {
           ],
           screenshotMeta: {
             alt: 'Onglet Activité avec tentatives bloquées regroupées et boutons Autoriser/Refuser.',
-            caption: 'Un journal lisible avec des boutons simples Autoriser et Refuser.',
+            caption: 'Un journal lisible avec des boutons simples Autoriser et Refuser, et des accès lecture/écriture pour les chemins bloqués.',
             windowTitle: 'Onglet 6 — Activité',
           },
         },

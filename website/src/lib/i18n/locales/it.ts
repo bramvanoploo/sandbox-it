@@ -266,7 +266,7 @@ export const it: Messages = {
           ],
           screenshotMeta: {
             alt: 'Scheda Attività con eventi raggruppati e pulsanti Consenti e Blocca.',
-            caption: 'Log leggibili con pulsanti immediati Consenti e Blocca.',
+            caption: 'Log leggibili con pulsanti immediati Consenti e Blocca, e concessioni in lettura/scrittura per i percorsi bloccati.',
             windowTitle: 'Scheda 6 — Attività',
           },
         },

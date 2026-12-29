@@ -266,7 +266,7 @@ export const sv: Messages = {
           ],
           screenshotMeta: {
             alt: 'Fliken Aktivitet med grupperade blockeringar och knappar för Tillåt och Neka.',
-            caption: 'Lättlästa loggar med enkla knappar för Tillåt och Neka.',
+            caption: 'Lättlästa loggar med enkla knappar för Tillåt och Neka, plus läs-/skrivbeviljningar för blockerade sökvägar.',
             windowTitle: 'Flik 6 — Aktivitet',
           },
         },

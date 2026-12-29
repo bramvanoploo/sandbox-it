@@ -261,7 +261,7 @@ export const zh: Messages = {
           ],
           screenshotMeta: {
             alt: '显示分组拦截记录及允许/拒绝按钮的活动标签页。',
-            caption: '清晰易读的活动日志，搭配一键允许与拒绝按钮。',
+            caption: '清晰易读的活动日志，一键允许与拒绝，并可为被阻止的路径授予只读或读写权限。',
             windowTitle: '标签 6 — 活动',
           },
         },

@@ -266,7 +266,7 @@ export const nl: Messages = {
           ],
           screenshotMeta: {
             alt: 'Tabblad Activiteit met gegroepeerde geblokkeerde pogingen en knoppen voor Toestaan en Weigeren.',
-            caption: 'Leesbare activiteitenlogs met één-klik knoppen voor Toestaan en Weigeren.',
+            caption: 'Leesbare activiteitenlogs met één-klik knoppen voor Toestaan en Weigeren, plus lees-/schrijftoewijzingen voor geblokkeerde paden.',
             windowTitle: 'Tabblad 6 — Activiteit',
           },
         },
