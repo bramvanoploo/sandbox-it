@@ -1,8 +1,8 @@
 id = "microsoft-excel"
-name = "microsoft-excel"
+name = "Microsoft Excel"
 category = "productivity-chat"
 app_type = "gui"
-tier = "generated"
+tier = "curated"
 
 [match]
-binaries = ["microsoft-excel"]
+bundle_ids = ["com.microsoft.Excel"]

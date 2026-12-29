@@ -1,8 +1,8 @@
 id = "microsoft-word"
-name = "microsoft-word"
+name = "Microsoft Word"
 category = "productivity-chat"
 app_type = "gui"
-tier = "generated"
+tier = "curated"
 
 [match]
-binaries = ["microsoft-word"]
+bundle_ids = ["com.microsoft.Word"]

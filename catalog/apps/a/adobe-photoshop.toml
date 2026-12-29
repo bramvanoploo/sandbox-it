@@ -1,0 +1,8 @@
+id = "adobe-photoshop"
+name = "Adobe Photoshop"
+category = "desktop-utility"
+app_type = "gui"
+tier = "curated"
+
+[match]
+bundle_ids = ["com.adobe.Photoshop"]

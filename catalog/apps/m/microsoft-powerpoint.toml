@@ -1,0 +1,8 @@
+id = "microsoft-powerpoint"
+name = "Microsoft PowerPoint"
+category = "productivity-chat"
+app_type = "gui"
+tier = "curated"
+
+[match]
+bundle_ids = ["com.microsoft.Powerpoint"]

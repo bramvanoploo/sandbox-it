@@ -1,8 +1,0 @@
-id = "microsoft-powerpoint"
-name = "microsoft-powerpoint"
-category = "productivity-chat"
-app_type = "gui"
-tier = "generated"
-
-[match]
-binaries = ["microsoft-powerpoint"]
