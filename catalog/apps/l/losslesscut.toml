@@ -5,4 +5,5 @@ app_type = "gui"
 tier = "curated"
 
 [match]
+flatpak_ids = ["no.mifi.losslesscut"]
 binaries = ["losslesscut"]

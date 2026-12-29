@@ -7,7 +7,3 @@ tier = "curated"
 [match]
 flatpak_ids = ["org.darktable.Darktable"]
 binaries = ["darktable"]
-
-[defaults]
-extra_allow_write = ["/app/user-library"]
-note = "Needs write access to photo library directory."

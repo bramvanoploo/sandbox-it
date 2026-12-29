@@ -7,3 +7,6 @@ tier = "curated"
 [match]
 flatpak_ids = ["org.musescore.MuseScore"]
 binaries = ["musescore"]
+
+[defaults]
+own_data_dirs = ["~/.config/MuseScore", "~/.local/share/MuseScore"]

@@ -5,4 +5,5 @@ app_type = "gui"
 tier = "curated"
 
 [match]
+flatpak_ids = ["com.rawtherapee.RawTherapee"]
 binaries = ["rawtherapee"]
