@@ -13,3 +13,4 @@ binaries = ["code"]
 [defaults]
 chromium_proxy_hint = true
 working_dir = "~/Projects"
+own_data_dirs = ["~/.config/Code", "~/.vscode"]

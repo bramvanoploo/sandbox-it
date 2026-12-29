@@ -9,3 +9,4 @@ binaries = ["hx"]
 
 [defaults]
 working_dir = "~/Projects"
+own_data_dirs = ["~/.config/helix"]
