@@ -16,7 +16,7 @@ export function appendPathEntry(profile: AppProfile, field: PathListField, path:
 }
 
 export function cloneProfile(profile: AppProfile): AppProfile {
-  return JSON.parse(JSON.stringify(profile)) as AppProfile;
+  return jsonClone(profile);
 }
 
 function isPlainObject(v: unknown): v is Record<string, unknown> {
@@ -29,9 +29,25 @@ function jsonClone<T>(v: T): T {
 
 const jsonEqual = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b);
 
+/** Set-merge for array leaves: concurrent additions in `fresh` the caller never
+ * deleted survive, caller deletions apply, caller additions append. Order
+ * follows `fresh`; entries compare by JSON equality.
+ * shortcut: entries merge as whole-entry sets, so a concurrent edit to a
+ * different field of the same object entry duplicates it; upgrade to a
+ * field-level merge if object-entry conflicts become real. */
+function mergeArrayLeaves(base: unknown[], mutated: unknown[], fresh: unknown[]): unknown[] {
+  const inList = (v: unknown, list: unknown[]) => list.some((e) => jsonEqual(e, v));
+  const out = fresh.filter((e) => !inList(e, base) || inList(e, mutated));
+  for (const e of mutated) {
+    if (!inList(e, base) && !inList(e, out)) out.push(e);
+  }
+  return out;
+}
+
 /** Three-way merge: apply only the leaf changes `mutated` made vs `base` onto
  * `fresh` (re-read from disk), so a concurrent edit — e.g. an Activity grant —
- * is not clobbered by a stale editor clone. Arrays and primitives are leaves. */
+ * is not clobbered by a stale editor clone. Array leaves are set-merged; other
+ * primitives are leaves. */
 export function mergeThreeWay<T>(base: T, mutated: T, fresh: T): T {
   if (jsonEqual(mutated, base)) return jsonClone(fresh);
   if (isPlainObject(base) && isPlainObject(mutated) && isPlainObject(fresh)) {
@@ -44,6 +60,9 @@ export function mergeThreeWay<T>(base: T, mutated: T, fresh: T): T {
       }
     }
     return out as T;
+  }
+  if (Array.isArray(base) && Array.isArray(mutated) && Array.isArray(fresh)) {
+    return mergeArrayLeaves(base, mutated, fresh) as T;
   }
   return jsonClone(mutated);
 }
@@ -58,14 +77,16 @@ export async function persistProfile(
   base?: AppProfile,
 ): Promise<AppProfile> {
   if (base) {
+    let merged: AppProfile;
     try {
       const fresh = await profilesApi.getProfile(mutated.id);
-      const merged = mergeThreeWay(base, mutated, fresh);
-      merged.customized = customizedOverride ?? true;
-      return profilesApi.saveProfile(merged);
+      merged = mergeThreeWay(base, mutated, fresh);
     } catch {
       // Fall through to saving the caller's clone if the fresh read fails.
+      merged = mutated;
     }
+    merged.customized = customizedOverride ?? true;
+    return profilesApi.saveProfile(merged);
   }
   mutated.customized = customizedOverride ?? true;
   return profilesApi.saveProfile(mutated);

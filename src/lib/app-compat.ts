@@ -3,6 +3,9 @@ import type { AppProfile, CapabilitiesConfig, FilesystemPathEntry } from '$lib/t
 
 type CapabilityKey = keyof CapabilitiesConfig;
 
+/** Glob metacharacters: an entry containing them is never proven to cover a target. */
+const GLOB_CHARS = /[*?[\]{}]/;
+
 /** Capabilities whose loss degrades the app but doesn't break it (advisory, never locked). */
 const DEGRADE_NOTES: Partial<Record<CapabilityKey, string>> = {
   gpu: 'Runs without hardware acceleration.',
@@ -112,8 +115,8 @@ function provenCovers(
   const raw = normalize(entryPath(entry));
   if (raw === '') return false;
   const rest = tildeRemainder(raw);
-  if (rest !== null) return /[*?[\]{}]/.test(rest) ? false : suffixCovers(rest, target);
-  if (/[*?[\]{}]/.test(raw)) return false;
+  if (rest !== null) return GLOB_CHARS.test(rest) ? false : suffixCovers(rest, target);
+  if (GLOB_CHARS.test(raw)) return false;
   if (raw.startsWith('/')) return covers(raw, target);
   if (workingDir && workingDir.startsWith('/')) {
     return covers(normalize(workingDir + '/' + raw), target);
@@ -137,7 +140,7 @@ function allowRestores(
   const raw = normalize(entryPath(entry));
   const rest = tildeRemainder(raw);
   if (rest !== null) {
-    if (/[*?[\]{}]/.test(rest)) return false;
+    if (GLOB_CHARS.test(rest)) return false;
     const underCoveringDeny = coveringDenials.some((deny) => {
       const dRest = tildeRemainder(normalize(entryPath(deny)));
       return dRest !== null && (dRest === '' || rest === dRest || rest.startsWith(dRest + '/'));
@@ -174,7 +177,7 @@ export function ownFileConflict(
   entry: FilesystemPathEntry,
 ): string | null {
   const deny = normalize(entryPath(entry));
-  if (deny === '' || /[*?[\]{}]/.test(deny)) return null;
+  if (deny === '' || GLOB_CHARS.test(deny)) return null;
   const ownPaths =
     field === 'denyRead' ? protectedOwnPaths(profile) : ownDirs(profile);
   for (const own of ownPaths) {

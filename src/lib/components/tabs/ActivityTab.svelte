@@ -20,6 +20,17 @@
   import type { AppProfile } from '$lib/types/profile';
   import type { ActivityEntry, ActivityKind, PathGrant } from '$lib/types/session';
 
+  type GrantMenuItem = { value: PathGrant; label: string };
+
+  const READ_BLOCKED_GRANTS: GrantMenuItem[] = [
+    { value: 'read', label: 'Allow read' },
+    { value: 'read_write', label: 'Allow read and write' },
+  ];
+  const HIDDEN_PATH_GRANTS: GrantMenuItem[] = [
+    { value: 'write', label: 'Allow write' },
+    { value: 'read_write', label: 'Allow read and write' },
+  ];
+
   interface Props {
     profile: AppProfile;
     entries: ActivityEntry[];
@@ -110,11 +121,15 @@
     inFlightTarget = entry.target;
     actionMessage = null;
     try {
-      await sessionsApi.allowBlockedPath(profile.id, entry.target, grant);
-      // Filesystem enforcement (bwrap binds / Seatbelt) is fixed at launch —
-      // unlike network rules, this grant only takes effect on the next launch.
-      actionMessage = `Allowed ${entry.target} in ${profile.name}'s rules — applies on next launch.`;
-      onMarkRestartPending?.();
+      const changed = await sessionsApi.allowBlockedPath(profile.id, entry.target, grant);
+      if (changed) {
+        // Filesystem enforcement (bwrap binds / Seatbelt) is fixed at launch —
+        // unlike network rules, this grant only takes effect on the next launch.
+        actionMessage = `Allowed ${entry.target} in ${profile.name}'s rules — applies on next launch.`;
+        onMarkRestartPending?.();
+      } else {
+        actionMessage = `${entry.target} is already allowed in ${profile.name}'s rules.`;
+      }
     } catch (err) {
       actionMessage = err instanceof Error ? err.message : String(err);
     } finally {
@@ -329,10 +344,7 @@
                 {#if rep.readBlocked === true}
                   <Menu
                     label="Allow"
-                    items={[
-                      { value: 'read', label: 'Allow read' },
-                      { value: 'read_write', label: 'Allow read and write' },
-                    ]}
+                    items={READ_BLOCKED_GRANTS}
                     disabled={inFlightTarget === rep.target}
                     onselect={(grant) => allowPath(rep, grant)}
                   />
@@ -349,10 +361,7 @@
                 {:else}
                   <Menu
                     label="Allow"
-                    items={[
-                      { value: 'write', label: 'Allow write' },
-                      { value: 'read_write', label: 'Allow read and write' },
-                    ]}
+                    items={HIDDEN_PATH_GRANTS}
                     disabled={inFlightTarget === rep.target}
                     onselect={(grant) => allowPath(rep, grant)}
                   />

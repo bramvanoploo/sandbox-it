@@ -157,6 +157,13 @@ fn find_external_instances(_proc_root: &str, exe: &Path, exclude: &HashSet<u32>)
     find_external_instances_in_table(&table, exe, exclude)
 }
 
+/// A PID may only be signaled (or kept in the wait loop) while its start stamp
+/// proves it is still the process we scanned: readable and equal on both sides.
+/// Unreadable on either side means identity is unproven — fail closed.
+fn stamp_proves_same(captured: Option<&str>, rechecked: Option<&str>) -> bool {
+    captured.is_some() && captured == rechecked
+}
+
 fn stop_external_instances(app: &AppHandle, id: &str) -> Result<(), String> {
     let profile = ProfileStore::from_default_paths()?.get(id)?;
     let Some(exe) = resolve_target_exe(&profile.target.command) else {
@@ -165,13 +172,16 @@ fn stop_external_instances(app: &AppHandle, id: &str) -> Result<(), String> {
     let conflicts = find_external_instances("/proc", &exe, &owned_pids(app));
     // Capture start stamps at scan time and re-check before signaling: a
     // process that exits in between may have its PID reused by an unrelated
-    // process, which must never receive our SIGTERM.
+    // process, which must never receive our SIGTERM. An unreadable stamp means
+    // identity is unproven: fail closed and leave that process alone.
     let stamps: Vec<Option<String>> = conflicts
         .iter()
         .map(|c| process_start_stamp(c.pid))
         .collect();
+    let mut signaled: Vec<(u32, String)> = Vec::new();
     for (conflict, stamp) in conflicts.iter().zip(&stamps) {
-        if stamp.is_some() && process_start_stamp(conflict.pid) != *stamp {
+        let rechecked = process_start_stamp(conflict.pid);
+        if !stamp_proves_same(stamp.as_deref(), rechecked.as_deref()) {
             continue;
         }
         if unsafe { libc::kill(conflict.pid as i32, libc::SIGTERM) } != 0 {
@@ -180,10 +190,17 @@ fn stop_external_instances(app: &AppHandle, id: &str) -> Result<(), String> {
             }
             return Err(format!("could not signal pid {} ({})", conflict.pid, conflict.name));
         }
+        signaled.push((conflict.pid, rechecked.expect("stamp_proves_same proved it readable")));
     }
+    // Wait only on the PIDs actually signaled, re-verifying each start stamp
+    // per pass: a signaled process that exits and has its PID reused within
+    // the window must not hold the loop open and fake a timeout.
     let deadline = Instant::now() + Duration::from_secs(3);
     while Instant::now() < deadline {
-        let alive = conflicts.iter().any(|c| unsafe { libc::kill(c.pid as i32, 0) } == 0);
+        let alive = signaled.iter().any(|(pid, stamp)| {
+            let alive = unsafe { libc::kill(*pid as i32, 0) } == 0;
+            alive && stamp_proves_same(Some(stamp.as_str()), process_start_stamp(*pid).as_deref())
+        });
         if !alive {
             return Ok(());
         }
@@ -191,9 +208,9 @@ fn stop_external_instances(app: &AppHandle, id: &str) -> Result<(), String> {
     }
     Err(format!(
         "{} did not stop within 3s — close it manually and retry",
-        conflicts
+        signaled
             .iter()
-            .map(|c| c.pid.to_string())
+            .map(|(pid, _)| pid.to_string())
             .collect::<Vec<_>>()
             .join(", ")
     ))
@@ -409,6 +426,19 @@ pub async fn stop_launch_conflicts(app: AppHandle, id: String) -> Result<(), Str
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn stamp_proves_same_fails_closed() {
+        // Unreadable at scan time or at re-check: identity unproven, never signal.
+        assert!(!stamp_proves_same(None, Some("100")));
+        assert!(!stamp_proves_same(Some("100"), None));
+        // Both unreadable must not count as "equal" — fail closed.
+        assert!(!stamp_proves_same(None, None));
+        // PID reused between scan and signal: the stamps differ.
+        assert!(!stamp_proves_same(Some("100"), Some("456")));
+        // Still the same process: identity proven.
+        assert!(stamp_proves_same(Some("100"), Some("100")));
+    }
 
     #[cfg(target_os = "linux")]
     #[test]

@@ -14,12 +14,14 @@ pub(crate) fn strip_tag_prefix(tag: &str) -> &str {
     tag.strip_prefix(['v', 'V']).unwrap_or(tag)
 }
 
-/// Numeric major.minor.patch plus a pre-release flag (a `-`/`+` suffix);
-/// unparseable parts count as 0. A pre-release sorts below the bare version.
+/// Numeric major.minor.patch plus a pre-release flag (a `-` suffix); build
+/// metadata (`+…`) is ignored per semver. Unparseable parts count as 0.
+/// A pre-release sorts below the bare version.
 fn parse_version(version: &str) -> ([u64; 3], bool) {
-    let (core, prerelease) = match version.split_once(['-', '+']) {
+    let without_build = version.split('+').next().unwrap_or(version);
+    let (core, prerelease) = match without_build.split_once('-') {
         Some((core, _)) => (core, true),
-        None => (version, false),
+        None => (without_build, false),
     };
     let mut parts = [0u64; 3];
     for (i, part) in core.split('.').take(3).enumerate() {
@@ -729,6 +731,10 @@ mod tests {
         assert!(!is_newer("0.4.1-rc1", "0.4.1"));
         assert!(is_newer("0.4.1-rc1", "0.4.0"));
         assert!(!is_newer("0.4.1-rc2", "0.4.1-rc1"));
+        // Build metadata does not affect precedence (semver): equal versions.
+        assert!(!is_newer("0.4.1", "0.4.1+build.1"));
+        assert!(!is_newer("0.4.1+build.1", "0.4.1"));
+        assert!(is_newer("0.4.2+build.1", "0.4.1"));
     }
 
     #[test]

@@ -119,6 +119,7 @@
   let profiles = $state<AppProfile[]>([]);
   let loadingProfiles = $state(true);
   let loadError = $state<string | null>(null);
+  let loadWarnings = $state<string[]>([]);
 
   let splashActive = $state(
     typeof document !== 'undefined' && Boolean(document.getElementById('app-splash')),
@@ -309,6 +310,7 @@
   async function loadInitialData() {
     loadingProfiles = true;
     loadError = null;
+    loadWarnings = [];
     try {
       const [cats, list, liveSessions, presets] = await Promise.all([
         profilesApi.listCategories(),
@@ -318,9 +320,7 @@
       ]);
       categories = cats;
       profiles = list.profiles;
-      if (list.warnings.length > 0) {
-        loadError = list.warnings.join(' ');
-      }
+      loadWarnings = list.warnings;
       sessions = liveSessions;
       customPresets = presets;
       if (list.profiles.length > 0 && !selectedId) {
@@ -364,9 +364,23 @@
   }
 
   function handleProfileUpdated(updated: AppProfile) {
+    const previous = profiles.find((p) => p.id === updated.id);
     profiles = profiles
       .map((p) => (p.id === updated.id ? updated : p))
       .sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
+    // A filesystem/own-dir change while the app runs only takes effect on the
+    // next launch, so offer Restart in Activity. In-memory by design: the
+    // offer is dropped on reload and when the session ends (effect at 145).
+    const rulesChanged =
+      previous &&
+      (JSON.stringify(previous.sandbox.filesystem) !==
+        JSON.stringify(updated.sandbox.filesystem) ||
+        JSON.stringify(previous.ownDataDirs ?? []) !== JSON.stringify(updated.ownDataDirs ?? []) ||
+        JSON.stringify(previous.ownDataDirsResolved ?? []) !==
+          JSON.stringify(updated.ownDataDirsResolved ?? []));
+    if (rulesChanged && sessions.some((s) => s.profileId === updated.id)) {
+      restartPendingProfiles.add(updated.id);
+    }
   }
 
   function handleProfileDeleted(deletedId: string) {
@@ -682,6 +696,21 @@
       {/key}
     {/if}
     <div class="relative z-10 flex-1 flex flex-col min-h-0 min-w-0 overflow-hidden">
+      {#if loadWarnings.length > 0}
+        <div
+          class="shrink-0 border-b border-amber-500/40 bg-amber-500/10 px-5 py-2 text-xs flex items-start justify-between gap-3"
+          role="alert"
+        >
+          <p class="text-amber-700 dark:text-amber-400">{loadWarnings.join(' ')}</p>
+          <button
+            type="button"
+            class="text-amber-700 dark:text-amber-400 hover:underline cursor-pointer shrink-0"
+            onclick={() => (loadWarnings = [])}
+          >
+            Dismiss
+          </button>
+        </div>
+      {/if}
     {#if mainView === 'wizard'}
       <div class="flex-1 min-h-0 overflow-auto p-6">
         <AddAppWizard

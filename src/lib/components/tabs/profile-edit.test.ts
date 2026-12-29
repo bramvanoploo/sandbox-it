@@ -93,6 +93,27 @@ describe('profile edit helpers', () => {
     expect(mergeThreeWay(base, mutated, fresh).name).toBe('Renamed elsewhere');
   });
 
+  it('mergeThreeWay set-merges array leaves so concurrent additions survive', () => {
+    const base = sampleProfile();
+    const mutated = cloneProfile(base);
+    mutated.sandbox.filesystem.allowWrite = ['~/work', '~/added']; // caller adds
+    const fresh = cloneProfile(base);
+    fresh.sandbox.filesystem.allowWrite = ['~/work', '~/granted']; // concurrent grant adds
+    const merged = mergeThreeWay(base, mutated, fresh);
+    expect(merged.sandbox.filesystem.allowWrite).toEqual(['~/work', '~/granted', '~/added']);
+  });
+
+  it('mergeThreeWay applies caller deletions to arrays and keeps concurrent additions', () => {
+    const base = sampleProfile();
+    base.sandbox.filesystem.allowWrite = ['~/keep', '~/drop'];
+    const mutated = cloneProfile(base);
+    mutated.sandbox.filesystem.allowWrite = ['~/keep']; // caller drops ~/drop
+    const fresh = cloneProfile(base);
+    fresh.sandbox.filesystem.allowWrite = ['~/keep', '~/drop', '~/granted']; // grant adds
+    const merged = mergeThreeWay(base, mutated, fresh);
+    expect(merged.sandbox.filesystem.allowWrite).toEqual(['~/keep', '~/granted']);
+  });
+
   it('persistProfile with a base merges onto the fresh profile instead of overwriting', async () => {
     const base = sampleProfile();
     const mutated = cloneProfile(base);
@@ -104,6 +125,16 @@ describe('profile edit helpers', () => {
     const saved = saveProfile.mock.calls[0][0] as AppProfile;
     expect(saved.sandbox.filesystem.allowWrite).toEqual(['~/work']);
     expect(saved.sandbox.network.allowedDomains).toEqual(['api.example.com:443']);
+  });
+
+  it('persistProfile propagates save errors instead of retrying with the stale clone', async () => {
+    const base = sampleProfile();
+    const mutated = cloneProfile(base);
+    mutated.name = 'Edited';
+    getProfile.mockResolvedValue(cloneProfile(base));
+    saveProfile.mockRejectedValueOnce(new Error('disk full'));
+    await expect(persistProfile(mutated, undefined, base)).rejects.toThrow('disk full');
+    expect(saveProfile).toHaveBeenCalledTimes(1);
   });
 
   it('splitCommandArgs handles whitespace, quotes, escapes, and errors', () => {

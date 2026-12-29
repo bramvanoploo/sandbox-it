@@ -6,6 +6,7 @@ import type {
   CategoryDefinition,
   CommandParameter,
   CreateProfileInput,
+  ProfileList,
   SandboxRuntimeConfig,
 } from '$lib/types/profile';
 
@@ -21,12 +22,6 @@ export function serializeParameters(params: CommandParameter[]): string[] {
     }
   }
   return args;
-}
-
-export interface ProfileList {
-  profiles: AppProfile[];
-  /** Files quarantined as `<name>.json.invalid` because they did not parse. */
-  warnings: string[];
 }
 
 export const profilesApi = {

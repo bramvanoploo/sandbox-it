@@ -125,6 +125,9 @@ impl CustomPresetStore {
             // from its filename would otherwise write over another preset.
             Some(explicit) => {
                 validate_profile_id(&explicit)?;
+                // An explicit id means "update this preset": an unknown one is
+                // stale UI, not licence to create a new preset.
+                self.get(&explicit)?;
                 explicit
             }
             None => self.next_unique_id(&name),
@@ -257,6 +260,21 @@ mod tests {
         assert_eq!(updated.id, created.id);
         assert_eq!(updated.name, "My Preset");
         assert_eq!(store.list().expect("list").len(), 1);
+    }
+
+    #[test]
+    fn save_with_unknown_explicit_id_is_rejected() {
+        let store = temp_store();
+        assert!(
+            store
+                .save(SaveCustomPresetInput {
+                    id: Some("no-such-preset".to_string()),
+                    ..input("Ghost", PresetScope::Global, None)
+                })
+                .is_err(),
+            "an explicit id that does not exist must be rejected, not create a new preset"
+        );
+        assert!(store.list().expect("list").is_empty());
     }
 
     #[test]

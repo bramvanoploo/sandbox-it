@@ -717,25 +717,7 @@ impl SessionManager {
         failfile: Option<PathBuf>,
         can_restart: bool,
     ) -> Option<u64> {
-        if self.sessions.lock().unwrap().contains_key(&profile.id) {
-            return None;
-        }
-        let session_id = self.allocate_session_id();
-        let summary = session_summary(&profile, pid);
-
-        self.insert_session(
-            profile.id.clone(),
-            ActiveSession {
-                summary,
-                control: Some(SessionControl::Bridge(cmd_tx)),
-                runtime_profile: profile.clone(),
-                session_id,
-                bridge_can_restart: can_restart,
-                stopping: false,
-                pid_stamp: process_start_stamp(pid),
-                auto_allow_attempts: HashSet::new(),
-            },
-        );
+        let session_id = self.insert_bridge_session(&profile, pid, cmd_tx, can_restart)?;
         // Headless `--run` bridges here instead of going through
         // launch_sandboxed, so the backend-failure watch is wired separately
         // (spec 2026-12-27-backend-failure-activity). The `--run` CLI resolved
@@ -754,6 +736,41 @@ impl SessionManager {
             }
         }
         self.emit_sessions_and_refresh_trays(app, false);
+        Some(session_id)
+    }
+
+    /// Check and insert under one lock: two Hellos racing for the same profile
+    /// must not both pass the check, or the second silently replaces the first.
+    /// The id is allocated only after the duplicate check, so a colliding
+    /// registration burns no session id.
+    fn insert_bridge_session(
+        &self,
+        profile: &AppProfile,
+        pid: u32,
+        cmd_tx: Sender<BridgeCommand>,
+        can_restart: bool,
+    ) -> Option<u64> {
+        let summary = session_summary(profile, pid);
+        let mut sessions = self.sessions.lock().unwrap();
+        if sessions.contains_key(&profile.id) {
+            return None;
+        }
+        let session_id = self.allocate_session_id();
+        sessions.insert(
+            profile.id.clone(),
+            ActiveSession {
+                summary,
+                control: Some(SessionControl::Bridge(cmd_tx)),
+                runtime_profile: profile.clone(),
+                session_id,
+                bridge_can_restart: can_restart,
+                stopping: false,
+                pid_stamp: process_start_stamp(pid),
+                auto_allow_attempts: HashSet::new(),
+            },
+        );
+        drop(sessions);
+        crate::bump_session_epoch();
         Some(session_id)
     }
 
@@ -1385,19 +1402,22 @@ impl SessionManager {
         profile_id: &str,
         path: &str,
         grant: PathGrant,
-    ) -> Result<(), String> {
+    ) -> Result<bool, String> {
         let trimmed = checked_allow_path(path)?;
         let seccomp = resolve_seccomp_path(app);
         let store = ProfileStore::from_default_paths()?;
+        // Return whether the grant changed anything: a duplicate grant must not
+        // trigger a restart offer for rules that did not change.
+        let mut changed = false;
         let saved = store.update(profile_id, seccomp.as_deref(), |profile| {
-            grant_blocked_path_on_profile(profile, &trimmed, grant)?;
+            changed = grant_blocked_path_on_profile(profile, &trimmed, grant)?;
             Ok(())
         })?;
         self.sync_running_session_profile(profile_id, &saved);
         // Filesystem enforcement is fixed at launch on both platforms, so no
         // live control swap: the persisted rule applies on next launch.
         let _ = app.emit("sandbox-it://profile-updated", &saved);
-        Ok(())
+        Ok(changed)
     }
 
     /// Grant the app its own home folder when a denied write names one. The folder
@@ -1861,7 +1881,7 @@ pub async fn allow_blocked_path(
     profile_id: String,
     path: String,
     grant: PathGrant,
-) -> Result<(), String> {
+) -> Result<bool, String> {
     tauri::async_runtime::spawn_blocking(move || {
         app.state::<SessionManager>()
             .allow_blocked_path(&app, &profile_id, &path, grant)
@@ -1933,6 +1953,29 @@ mod tests {
             !apply_path_allow_rule(&mut profile, "~/.pi-desktop", PathGrant::Write),
             "a repeated violation must not re-fire the notification"
         );
+    }
+
+    #[test]
+    fn concurrent_bridge_registration_admits_exactly_one() {
+        let manager = SessionManager::default();
+        let profile = dummy_profile(None);
+        let results: Vec<Option<u64>> = std::thread::scope(|scope| {
+            (0..8)
+                .map(|_| {
+                    scope.spawn(|| {
+                        let (tx, _rx) = mpsc::channel::<BridgeCommand>();
+                        manager.insert_bridge_session(&profile, 4242, tx, false)
+                    })
+                })
+                .map(|h| h.join().unwrap())
+                .collect()
+        });
+        assert_eq!(
+            results.iter().filter(|r| r.is_some()).count(),
+            1,
+            "exactly one racing bridge Hello may register"
+        );
+        assert_eq!(manager.sessions.lock().unwrap().len(), 1);
     }
 
     #[test]

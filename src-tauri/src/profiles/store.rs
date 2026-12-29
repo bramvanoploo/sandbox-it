@@ -556,11 +556,16 @@ impl ProfileStore {
         let quarantine = |path: &Path, err: &str, warnings: &mut Vec<String>| {
             let mut invalid = path.as_os_str().to_os_string();
             invalid.push(".invalid");
-            let _ = fs::rename(path, PathBuf::from(invalid));
-            warnings.push(format!(
-                "Skipping invalid profile file {}: {err}",
-                path.display()
-            ));
+            match fs::rename(path, PathBuf::from(invalid)) {
+                Ok(()) => warnings.push(format!(
+                    "Skipping invalid profile file {}: {err}",
+                    path.display()
+                )),
+                Err(rename_err) => warnings.push(format!(
+                    "Invalid profile file {}: {err} (could not quarantine as .invalid: {rename_err}); it stays in place and will be skipped again on the next load",
+                    path.display()
+                )),
+            }
         };
         for entry in entries {
             let entry =
@@ -675,15 +680,24 @@ impl ProfileStore {
         Ok(profile.clone())
     }
 
+    /// Validate, sync invariants and write. Caller must hold SAVE_LOCK.
+    fn save_unlocked(
+        &self,
+        profile: &mut AppProfile,
+        seccomp_apply_path: Option<&Path>,
+    ) -> Result<AppProfile, String> {
+        let profile_path = self.validate_profile_before_save(profile)?;
+        sync_profile_invariants(profile);
+        self.save_locked(profile, &profile_path, seccomp_apply_path)
+    }
+
     pub fn save(
         &self,
         profile: &mut AppProfile,
         seccomp_apply_path: Option<&Path>,
     ) -> Result<AppProfile, String> {
         let _save_guard = SAVE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
-        let profile_path = self.validate_profile_before_save(profile)?;
-        sync_profile_invariants(profile);
-        self.save_locked(profile, &profile_path, seccomp_apply_path)
+        self.save_unlocked(profile, seccomp_apply_path)
     }
 
     /// Perform a read-modify-write update under SAVE_LOCK so concurrent edits
@@ -700,9 +714,7 @@ impl ProfileStore {
         let _save_guard = SAVE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let mut profile = self.get(id)?;
         mutate(&mut profile)?;
-        let profile_path = self.validate_profile_before_save(&profile)?;
-        sync_profile_invariants(&mut profile);
-        self.save_locked(&mut profile, &profile_path, seccomp_apply_path)
+        self.save_unlocked(&mut profile, seccomp_apply_path)
     }
 
     /// Write only the resolved runtime `<id>.sandbox.json` without modifying the persisted
@@ -922,9 +934,7 @@ impl ProfileStore {
 
         // Already holding SAVE_LOCK (see above): write directly instead of
         // re-entering save(), which would deadlock on the non-reentrant lock.
-        let profile_path = self.validate_profile_before_save(&profile)?;
-        sync_profile_invariants(&mut profile);
-        self.save_locked(&mut profile, &profile_path, seccomp_apply_path)
+        self.save_unlocked(&mut profile, seccomp_apply_path)
     }
 
     pub fn apply_preset(

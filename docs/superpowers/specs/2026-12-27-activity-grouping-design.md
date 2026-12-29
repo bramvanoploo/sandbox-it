@@ -50,7 +50,7 @@ individual events, with the allow/block action kept on the group row. Purely pre
 - `ActivityTab.svelte` renders groups; an `expanded` SvelteSet keyed by signature toggles a
   group. Group row keeps the current row look plus a chevron; expanded children are indented and
   muted with each event's time — no buttons on children.
-- Allow/Block (network) and Allow read/write (files) stay on the group row only.
+- Allow/Block (network) and the file grants (Allow read / Allow write / Allow read and write, chosen per row state) stay on the group row only.
 - Show-more slices groups (same VISIBLE_STEP), footer reports groups.
 
 ## Left to the builder

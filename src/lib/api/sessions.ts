@@ -159,7 +159,7 @@ export const sessionsApi = {
     profileId: string,
     path: string,
     grant: PathGrant,
-  ): Promise<void> => invoke('allow_blocked_path', { profileId, path, grant }),
+  ): Promise<boolean> => invoke('allow_blocked_path', { profileId, path, grant }),
   denyBlockedDomain: (
     profileId: string,
     hostPort: string,
