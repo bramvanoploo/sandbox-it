@@ -377,6 +377,10 @@ pub fn run_headless_profile(profile_id: &str) -> i32 {
                 return 1;
             }
         };
+        // Headless runs must not re-save the profile (that would clobber
+        // concurrent GUI edits), so normalize invariants in memory: the
+        // wrapper derives its frontend args from target.parameters.
+        crate::profiles::schema::sync_profile_invariants(&mut profile);
 
         let sidecar_path = match resolve_sidecar_path_headless() {
             Ok(p) => p,
