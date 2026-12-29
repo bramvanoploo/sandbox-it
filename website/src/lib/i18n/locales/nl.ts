@@ -55,9 +55,9 @@ export const nl: Messages = {
   },
   home: {
     badge: 'v{version} · Linux, WSL2 & macOS',
-    title: 'Bepaal precies waar je apps — en AI-agents — bij mogen.',
+    title: 'Bepaal waar je apps — en AI-agents — bij mogen.',
     subtitle:
-      'De meeste software werkt als een zwarte doos, en moderne AI-tools gaan steeds vaker hun eigen gang. Sandbox-It zet elke app in een veilige ruimte met alleen de mappen, websites en apparaten die jij goedkeurt.',
+      'Apps kunnen nogal nieuwsgierig zijn, en AI-hulpjes dwalen graag af. Sandbox-It geeft elke app een nette werkruimte met alleen de mappen, websites en apparaten die jij goedkeurt.',
     primaryCta: 'Volg de rondleiding',
     secondaryCta: 'Download v{version}',
     heroScreenshot: {
@@ -65,31 +65,31 @@ export const nl: Messages = {
       caption: 'Claude Code draait veilig in Sandbox-It — zonder ingewikkelde commando’s.',
       windowTitle: 'Sandbox-It — Beschermde sessie',
     },
-    problemEyebrow: 'Waarom dit belangrijk is',
-    problemTitle: 'Software hoort geen zwarte doos te zijn.',
+    problemEyebrow: 'Waarom sandboxen?',
+    problemTitle: 'Je apps hebben de sleutels van het hele huis niet nodig.',
     problemSubtitle:
-      'Je zou niet elk programma blind toegang tot je hele computer moeten hoeven geven om gewoon je werk te doen.',
+      'Een chat-app of code-assistent heeft maar een paar mappen en sites nodig — niet je hele computer.',
     problems: [
       {
         number: '01',
-        title: 'Gewone apps zien te veel',
-        body: 'Standaardprogramma’s kunnen persoonlijke documenten, browserprofielen en opgeslagen logins lezen — en gegevens versturen zonder dat duidelijk te vragen.',
+        title: 'Gewone apps zijn net iets te nieuwsgierig',
+        body: 'Standaard kunnen de meeste programma’s meekijken in je documenten, browserprofielen en opgeslagen logins — ook als ze daar niets te zoeken hebben.',
       },
       {
         number: '02',
-        title: 'AI-agents handelen zelfstandig',
-        body: 'Code-agents en AI-harnesses lezen onbetrouwbare bestanden, draaien tools en volgen prompts. Eén verborgen instructie kan bij je SSH-sleutels, cloudsleutels of thuismap.',
+        title: 'AI-hulpjes zijn enthousiast — soms te enthousiast',
+        body: 'Code-agents en AI-tools lezen bestanden, draaien commando’s en improviseren. Een duidelijke werkruimte houdt je SSH-sleutels, cloudsleutels en persoonlijke mappen buiten schot.',
       },
       {
         number: '03',
-        title: 'Echte sandboxing is te technisch',
-        body: 'Je besturingssysteem heeft sterke beveiligingsmuren (bubblewrap, seccomp, Seatbelt), maar die handmatig instellen vereist een specialist.',
+        title: 'Zelf sandboxen vraagt meestal een handleiding',
+        body: 'Je besturingssysteem heeft prima ingebouwde muren (bubblewrap, seccomp, Seatbelt), maar die met de hand instellen is niet ieders idee van een leuke middag.',
       },
     ],
     promiseEyebrow: 'Hoe Sandbox-It helpt',
-    promiseTitle: 'Sterke bescherming, teruggebracht tot drie simpele stappen.',
+    promiseTitle: 'Solide bescherming in drie simpele stappen.',
     promiseSubtitle:
-      'Sandbox-It doet het moeilijke werk op de achtergrond, zodat iedereen binnen een minuut een app kan afschermen.',
+      'Sandbox-It regelt het lastige werk op de achtergrond, zodat iedereen binnen een minuut een app kan sandboxen.',
     steps: [
       {
         number: '1',
@@ -197,7 +197,7 @@ export const nl: Messages = {
           summary: 'Bepaal welke mappen de app mag lezen of waarin hij bestanden mag opslaan.',
           points: [
             'Geef alleen toegang tot nodige mappen, zoals één projectmap of Downloads.',
-            'Blokkeer gevoelige plekken expliciet zodat er niets per ongeluk wordt gewijzigd.',
+            'Houd gevoelige mappen verboden terrein zodat er niets per ongeluk wordt aangepast.',
             'De eigen configuratiemap van de app blijft automatisch beschermd tegen foutieve blokkades.',
           ],
           screenshotMeta: {
@@ -242,7 +242,7 @@ export const nl: Messages = {
           id: 'credentials',
           label: 'Inloggegevens',
           screenshot: 'tab-credentials',
-          summary: 'Verberg geheime sleutels, loginbestanden en omgevingstokens voor nieuwsgierige apps.',
+          summary: 'Houd je geheime sleutels, loginbestanden en omgevingstokens netjes buiten beeld.',
           points: [
             'Blokkeer of maskeer mappen zoals ~/.ssh, ~/.aws en tokenbestanden per applicatie.',
             'Houd geheime omgevingsvariabelen weg bij apps die ze niet nodig hebben.',
@@ -291,7 +291,7 @@ export const nl: Messages = {
     step4: {
       label: 'Stap 4 van 5',
       title: 'Zie wat een app probeert — en zeg ja of nee',
-      body: 'Niets mislukt stilletjes. Wanneer een app een website of bestand probeert te openen dat niet is toegestaan, verschijnt dat netjes gegroepeerd op het tabblad Activiteit.',
+      body: 'Geen vage foutmeldingen. Wanneer een actieve app een website of bestand vraagt dat nog niet op de lijst staat, verschijnt dat netjes gegroepeerd op het tabblad Activiteit.',
       bullets: [
         'Met één klik op Toestaan of Weigeren werk je website-regels live bij.',
         'Bestandsregels worden bij het starten vastgezet, dus een map toestaan biedt direct één klik op Herstarten.',
@@ -331,29 +331,29 @@ export const nl: Messages = {
     eyebrow: 'Veiligheid & functies',
     title: 'Duidelijke bescherming. Eerlijke grenzen.',
     subtitle:
-      'Sandbox-It gebruikt de echte kernel-beveiliging van je besturingssysteem — geen neppe pop-ups — en is open over wat het wel en niet doet.',
-    protectsTitle: 'Waar het je tegen beschermt',
+      'Sandbox-It gebruikt de ingebouwde sandboxregels van je besturingssysteem — zonder zeurende pop-ups — en blijft eerlijk over wat het wel en niet kan.',
+    protectsTitle: 'Rust in het dagelijks gebruik',
     protectsSubtitle:
-      'Vier dagelijkse risico’s die verdwijnen zodra elke app alleen ziet wat hij echt nodig heeft.',
+      'Vier veelvoorkomende zorgen die verdwijnen zodra elke app alleen ziet wat hij echt nodig heeft.',
     pillars: [
       {
-        title: 'Diefstal van inloggegevens',
-        body: 'Houd SSH-sleutels, cloudsleutels en geheime tokens per app verborgen of gemaskeerd.',
+        title: 'Privésleutels blijven privé',
+        body: 'Houd SSH-sleutels, cloudsleutels en geheime tokens per app netjes verborgen of gemaskeerd.',
         example: 'Voorbeeld: een code-assistent werkt aan je project zonder ooit ~/.ssh of ~/.aws te zien.',
       },
       {
-        title: 'Stille datalekken',
-        body: 'Uitgaand netwerkverkeer werkt met expliciete allowlists per domein en poort. Open internet is altijd opt-in.',
+        title: 'Geen verrassend naar huis bellen',
+        body: 'Uitgaand netwerkverkeer werkt met duidelijke allowlists per domein en poort. Open internet is altijd jouw keuze.',
         example: 'Voorbeeld: blokkeer onbekende telemetrieservers terwijl je favoriete site gewoon werkt.',
       },
       {
-        title: 'Onbedoelde bestandswijzigingen',
-        body: 'Als een AI-agent of slechte dependency andere bestanden wil aanpassen, houdt de kernel dat tegen.',
+        title: 'Geen verdwaalde bestandswijzigingen',
+        body: 'Als een overenthousiaste AI-agent of vreemd pakket andere bestanden wil aanpassen, zegt het systeem vriendelijk nee.',
         example: 'Voorbeeld: geef schrijftoegang tot één projectmap terwijl de rest van je thuismap veilig blijft.',
       },
       {
-        title: 'Stiekem hardwaregebruik',
-        body: 'Camera, microfoon, scherm, GPU, klembord en terminal zijn expliciete schakelaars.',
+        title: 'Camera & microfoon alleen op uitnodiging',
+        body: 'Camera, microfoon, scherm, GPU, klembord en terminal zijn simpele aan/uit-keuzes.',
         example: 'Voorbeeld: geef je browser webtoegang terwijl camera en microfoon uit blijven.',
       },
     ],
@@ -429,7 +429,7 @@ export const nl: Messages = {
     ],
     noWindowsNote: 'Native Windows wordt nog niet ondersteund (gebruik WSL2 / WSLg op Windows).',
     nextTitle: 'Klaar om Sandbox-It te proberen?',
-    nextBody: 'Download de nieuwste versie voor jouw systeem en bescherm je eerste app in ongeveer 60 seconden.',
+    nextBody: 'Download de nieuwste versie voor jouw systeem en sandbox je eerste app in ongeveer een minuut.',
     nextCta: 'Ga naar Downloaden',
   },
   download: {

@@ -157,7 +157,7 @@ const html = `<!doctype html>
           <span class="wordmark">Sandbox<span class="hyphen">-</span>It</span>
         </div>
 
-        <h1>Control what your apps—and AI agents—can touch.</h1>
+        <h1>Decide what your apps—and AI agents—can reach.</h1>
         <p>One-click least-privilege sandboxing for Linux, WSL2 &amp; macOS.</p>
 
         <div class="meta">

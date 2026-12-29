@@ -55,9 +55,9 @@ export const de: Messages = {
   },
   home: {
     badge: 'v{version} · Linux, WSL2 & macOS',
-    title: 'Kontrolliere, was deine Apps — und KI-Agenten — berühren dürfen.',
+    title: 'Entscheide, was deine Apps — und KI-Agenten — erreichen dürfen.',
     subtitle:
-      'Die meisten Programme sind eine Blackbox, und moderne KI-Tools handeln oft eigenmächtig. Sandbox-It gibt jeder App einen sicheren Raum mit genau den Ordnern, Websites und Geräten, die du erlaubst.',
+      'Apps können ganz schön neugierig sein, und KI-Helfer gehen gern auf Wanderschaft. Sandbox-It gibt jeder App einen aufgeräumten Arbeitsbereich mit genau den Ordnern, Websites und Geräten, die du freigibst.',
     primaryCta: 'Rundgang starten',
     secondaryCta: 'v{version} laden',
     heroScreenshot: {
@@ -65,31 +65,31 @@ export const de: Messages = {
       caption: 'Claude Code läuft sicher in Sandbox-It — ohne komplizierte Befehle.',
       windowTitle: 'Sandbox-It — Geschützte Sitzung',
     },
-    problemEyebrow: 'Warum das wichtig ist',
-    problemTitle: 'Software sollte keine Blackbox sein.',
+    problemEyebrow: 'Warum Sandboxing?',
+    problemTitle: 'Deine Apps brauchen nicht den Schlüssel fürs ganze Haus.',
     problemSubtitle:
-      'Du solltest nicht jedem Programm blind deinen ganzen Computer anvertrauen müssen, nur um damit zu arbeiten.',
+      'Ein Chat-Programm oder Code-Helfer braucht nur ein paar Ordner und Websites — nicht deinen gesamten Computer.',
     problems: [
       {
         number: '01',
-        title: 'Alltags-Apps sehen zu viel',
-        body: 'Normale Desktop-Programme können persönliche Dokumente, Browserprofile und gespeicherte Zugänge lesen — und Daten versenden, ohne klar zu fragen.',
+        title: 'Alltags-Apps sind etwas zu neugierig',
+        body: 'Standardmäßig dürfen die meisten Programme einen Blick in deine Dokumente, Browserprofile und gespeicherten Zugänge werfen — auch ganz ohne guten Grund.',
       },
       {
         number: '02',
-        title: 'KI-Agenten handeln selbstständig',
-        body: 'Coding-Agenten und KI-Harnesses lesen fremde Dateien, führen Werkzeuge aus und folgen Prompts. Eine versteckte Anweisung kann SSH-Schlüssel, Cloud-Tokens oder deinen persönlichen Ordner erreichen.',
+        title: 'KI-Helfer sind fleißig — manchmal etwas zu fleißig',
+        body: 'Coding-Agenten und KI-Tools lesen Dateien, starten Befehle und improvisieren. Ein klarer Arbeitsbereich hält deine SSH-Schlüssel, Cloud-Tokens und privaten Ordner sicher aus der Schusslinie.',
       },
       {
         number: '03',
-        title: 'Echtes Sandboxing ist zu komplex',
-        body: 'Dein Betriebssystem bringt starke Schutzmauern mit (bubblewrap, seccomp, Seatbelt), doch die manuelle Einrichtung verlangt Fachwissen.',
+        title: 'OS-Sandboxing liest sich sonst wie ein Handbuch',
+        body: 'Dein Betriebssystem hat tolle eingebaute Schutzmauern (bubblewrap, seccomp, Seatbelt), aber die von Hand einzurichten ist niemandes Traum-Nachmittag.',
       },
     ],
     promiseEyebrow: 'Wie Sandbox-It hilft',
-    promiseTitle: 'Echter Schutz in drei einfachen Schritten.',
+    promiseTitle: 'Solider Schutz in drei einfachen Schritten.',
     promiseSubtitle:
-      'Sandbox-It übernimmt die komplexe Technik im Hintergrund, damit jeder in weniger als einer Minute eine App absichern kann.',
+      'Sandbox-It übernimmt die knifflige Einrichtung im Hintergrund, damit jeder in weniger als einer Minute eine App sandboxen kann.',
     steps: [
       {
         number: '1',
@@ -197,7 +197,7 @@ export const de: Messages = {
           summary: 'Lege fest, welche Ordner die App lesen oder beschreiben darf.',
           points: [
             'Erlaube nur die wirklich nötigen Ordner, etwa ein Projekt oder Downloads.',
-            'Blockiere sensible Bereiche ausdrücklich gegen versehentliche Änderungen.',
+            'Halte sensible Ordner tabu, damit keine versehentlichen Änderungen passieren.',
             'Der eigene Konfigurationsordner der App bleibt automatisch vor Sperren geschützt.',
           ],
           screenshotMeta: {
@@ -242,7 +242,7 @@ export const de: Messages = {
           id: 'credentials',
           label: 'Zugangsdaten',
           screenshot: 'tab-credentials',
-          summary: 'Verstecke geheime Schlüssel, Login-Dateien und Tokens vor neugierigen Apps.',
+          summary: 'Halte geheime Schlüssel, Login-Dateien und Tokens sauber außer Sichtweite.',
           points: [
             'Blockiere oder maskiere Ordner wie ~/.ssh, ~/.aws und Token-Dateien je App.',
             'Halte geheime Umgebungsvariablen von Apps fern, die sie nicht brauchen.',
@@ -291,7 +291,7 @@ export const de: Messages = {
     step4: {
       label: 'Schritt 4 von 5',
       title: 'Sieh, was eine App versucht — und sag Ja oder Nein',
-      body: 'Nichts scheitert im Verborgenen. Wenn eine App eine nicht erlaubte Website oder Datei anfragt, erscheint das übersichtlich gebündelt im Tab Aktivität.',
+      body: 'Keine rätselhaften Fehler. Wenn eine laufende App eine Website oder Datei anfragt, die noch nicht auf ihrer Liste steht, erscheint sie sauber gebündelt im Tab Aktivität.',
       bullets: [
         'Ein Klick auf Erlauben oder Blockieren ändert Website-Regeln sofort im laufenden Betrieb.',
         'Dateiregeln gelten ab dem Start — beim Freigeben eines Ordners genügt ein Klick auf Neustart.',
@@ -331,29 +331,29 @@ export const de: Messages = {
     eyebrow: 'Sicherheit & Funktionen',
     title: 'Klarer Schutz. Ehrliche Grenzen.',
     subtitle:
-      'Sandbox-It nutzt den echten Kernel-Schutz deines Betriebssystems — keine Schein-Warnungen — und bleibt ehrlich bei seinen Grenzen.',
-    protectsTitle: 'Wovor es dich schützt',
+      'Sandbox-It nutzt die eingebauten Sandbox-Regeln deines Betriebssystems — ohne nervige Pop-ups — und bleibt offen dabei, was es kann und was nicht.',
+    protectsTitle: 'Entspannte Sicherheit im Alltag',
     protectsSubtitle:
-      'Vier alltägliche Risiken, die verschwinden, sobald jede App nur sieht, was sie wirklich braucht.',
+      'Vier typische Sorgen, die sich erledigen, sobald jede App nur sieht, was sie wirklich braucht.',
     pillars: [
       {
-        title: 'Diebstahl von Zugangsdaten',
-        body: 'Halte SSH-Schlüssel, Cloud-Daten und Token-Dateien je App verborgen oder maskiert.',
+        title: 'Private Schlüssel bleiben privat',
+        body: 'Halte SSH-Schlüssel, Cloud-Daten und Token-Dateien je App sauber verborgen oder maskiert.',
         example: 'Beispiel: Ein Code-Helfer bearbeitet dein Projekt, ohne ~/.ssh oder ~/.aws je zu sehen.',
       },
       {
-        title: 'Stiller Datenabfluss',
-        body: 'Ausgehender Netzwerkverkehr folgt klaren Freigabelisten nach Domain und Port. Offenes Internet ist immer Opt-in.',
+        title: 'Kein überraschendes Nach-Hause-Telefonieren',
+        body: 'Ausgehender Netzwerkverkehr folgt klaren Freigabelisten nach Domain und Port. Offenes Internet ist immer deine Wahl.',
         example: 'Beispiel: Blockiere unbekannte Telemetrie-Server, während deine gewünschte Seite funktioniert.',
       },
       {
-        title: 'Ungewollte Schreibzugriffe',
-        body: 'Wenn ein manipulierter KI-Agent oder ein fehlerhaftes Paket andere Dateien ändern will, stoppt der Kernel es.',
+        title: 'Keine verirrten Dateiänderungen',
+        body: 'Wenn ein übereifriger KI-Agent oder ein freches Paket andere Dateien ändern will, sagt das System freundlich Nein.',
         example: 'Beispiel: Erlaube Schreiben in einen Projektordner, während der Rest deines Home-Ordners geschützt bleibt.',
       },
       {
-        title: 'Unbefugter Hardwarezugriff',
-        body: 'Kamera, Mikrofon, Bildschirm, GPU, Zwischenablage und Terminal sind bewusste Schalter.',
+        title: 'Kamera & Mikro nur auf Einladung',
+        body: 'Kamera, Mikrofon, Bildschirm, GPU, Zwischenablage und Terminal sind einfache An/Aus-Schalter.',
         example: 'Beispiel: Nutze deinen Browser im Web, während Kamera und Mikrofon ausgeschaltet bleiben.',
       },
     ],
@@ -429,7 +429,7 @@ export const de: Messages = {
     ],
     noWindowsNote: 'Natives Windows wird derzeit nicht unterstützt (nutze WSL2 / WSLg unter Windows).',
     nextTitle: 'Bereit, Sandbox-It auszuprobieren?',
-    nextBody: 'Lade die aktuelle Version für dein System und schütze deine erste App in etwa 60 Sekunden.',
+    nextBody: 'Lade die aktuelle Version für dein System und sandboxe deine erste App in etwa einer Minute.',
     nextCta: 'Zum Download',
   },
   download: {

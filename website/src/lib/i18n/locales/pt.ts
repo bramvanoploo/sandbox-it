@@ -55,9 +55,9 @@ export const pt: Messages = {
   },
   home: {
     badge: 'v{version} · Linux, WSL2 & macOS',
-    title: 'Controle o que seus apps — e agentes de IA — podem tocar.',
+    title: 'Decida o que seus apps — e agentes de IA — podem alcançar.',
     subtitle:
-      'A maioria dos programas funciona como uma caixa-preta, e as ferramentas de IA agem por conta própria. O Sandbox-It coloca cada app em uma sala segura com apenas as pastas, sites e dispositivos que você aprovar.',
+      'Apps podem ser um pouco curiosos, e assistentes de IA adoram explorar por conta própria. O Sandbox-It dá a cada um um espaço organizado com apenas as pastas, sites e dispositivos que você aprovar.',
     primaryCta: 'Ver o guia passo a passo',
     secondaryCta: 'Baixar v{version}',
     heroScreenshot: {
@@ -65,31 +65,31 @@ export const pt: Messages = {
       caption: 'Claude Code protegido dentro do Sandbox-It — sem comandos para decorar.',
       windowTitle: 'Sandbox-It — Sessão protegida',
     },
-    problemEyebrow: 'Por que isso importa',
-    problemTitle: 'Software não deveria ser uma caixa-preta.',
+    problemEyebrow: 'Por que isolar?',
+    problemTitle: 'Seus apps não precisam das chaves da casa toda.',
     problemSubtitle:
-      'Você não deveria precisar entregar seu computador inteiro para cada programa só para trabalhar.',
+      'Um app de chat ou assistente de código precisa só de algumas pastas e sites — não do seu computador inteiro.',
     problems: [
       {
         number: '01',
-        title: 'Apps comuns veem demais',
-        body: 'Programas de desktop podem ler documentos pessoais, perfis de navegador e senhas salvas — e enviar dados sem pedir claramente.',
+        title: 'Apps comuns são um pouco curiosos demais',
+        body: 'Por padrão, a maioria dos programas consegue espiar seus documentos, perfis de navegador e senhas salvas — mesmo sem motivo.',
       },
       {
         number: '02',
-        title: 'Agentes de IA agem sozinhos',
-        body: 'Agentes de código leem arquivos externos, executam ferramentas e seguem instruções. Uma única ordem oculta pode alcançar suas chaves SSH ou na nuvem.',
+        title: 'Assistentes de IA são animados — às vezes demais',
+        body: 'Agentes de código leem arquivos, rodam comandos e improvisam. Um espaço claro mantém suas chaves SSH, tokens na nuvem e pastas pessoais fora de perigo.',
       },
       {
         number: '03',
-        title: 'Sandboxing real é técnico demais',
-        body: 'Seu sistema operacional já tem muros fortes (bubblewrap, seccomp, Seatbelt), mas configurá-los manualmente exige um especialista.',
+        title: 'Sandboxing no sistema costuma exigir manual',
+        body: 'Seu sistema já tem ótimas barreiras integradas (bubblewrap, seccomp, Seatbelt), mas configurar tudo na mão não é a tarde favorita de ninguém.',
       },
     ],
     promiseEyebrow: 'Como o Sandbox-It ajuda',
-    promiseTitle: 'Proteção séria em três passos simples.',
+    promiseTitle: 'Proteção sólida em três passos simples.',
     promiseSubtitle:
-      'O Sandbox-It faz a parte difícil nos bastidores para que qualquer pessoa proteja um app em menos de um minuto.',
+      'O Sandbox-It faz a parte trabalhosa nos bastidores para que qualquer pessoa isole um app em menos de um minuto.',
     steps: [
       {
         number: '1',
@@ -197,7 +197,7 @@ export const pt: Messages = {
           summary: 'Decida quais pastas o app pode ler ou onde pode salvar arquivos.',
           points: [
             'Libere só as pastas necessárias, como um projeto ou Downloads.',
-            'Bloqueie áreas sensíveis para evitar alterações acidentais.',
+            'Mantenha pastas sensíveis fora de alcance para evitar alterações acidentais.',
             'A pasta de configuração própria do app fica protegida automaticamente.',
           ],
           screenshotMeta: {
@@ -242,7 +242,7 @@ export const pt: Messages = {
           id: 'credentials',
           label: 'Credenciais',
           screenshot: 'tab-credentials',
-          summary: 'Esconda chaves secretas, arquivos de login e tokens de apps curiosos.',
+          summary: 'Deixe chaves secretas, arquivos de login e tokens bem guardados fora de vista.',
           points: [
             'Bloqueie ou mascare ~/.ssh, ~/.aws e arquivos de token por aplicativo.',
             'Mantenha variáveis secretas fora de programas que não precisam delas.',
@@ -291,7 +291,7 @@ export const pt: Messages = {
     step4: {
       label: 'Passo 4 de 5',
       title: 'Veja o que o app tenta fazer — e diga sim ou não',
-      body: 'Nada falha em silêncio. Quando um app tenta acessar um site ou arquivo não permitido, tudo aparece agrupado na aba Atividade.',
+      body: 'Sem erros misteriosos. Quando um app pede um site ou arquivo que ainda não está na lista, tudo aparece agrupado na aba Atividade.',
       bullets: [
         'Permitir ou Negar atualiza regras de sites ao vivo durante a sessão.',
         'Regras de arquivos são definidas na inicialização: liberar uma pasta oferece um botão Reiniciar.',
@@ -331,29 +331,29 @@ export const pt: Messages = {
     eyebrow: 'Segurança e recursos',
     title: 'Proteção clara. Limites honestos.',
     subtitle:
-      'O Sandbox-It usa a proteção real do kernel do seu sistema — nunca avisos falsos — e é transparente sobre seu alcance.',
-    protectsTitle: 'Contra o que ele protege',
+      'O Sandbox-It usa as regras de sandbox integradas do seu sistema — sem avisos chatos — e é transparente sobre o que pode e não pode fazer.',
+    protectsTitle: 'Tranquilidade no dia a dia',
     protectsSubtitle:
-      'Quatro riscos do dia a dia que somem quando cada app vê apenas o necessário.',
+      'Quatro preocupações comuns que somem quando cada app vê apenas o necessário.',
     pillars: [
       {
-        title: 'Roubo de credenciais',
-        body: 'Mantenha chaves SSH, acessos na nuvem e tokens ocultos ou mascarados por app.',
+        title: 'Chaves privadas seguem privadas',
+        body: 'Mantenha chaves SSH, acessos na nuvem e tokens discretamente ocultos ou mascarados por app.',
         example: 'Exemplo: um assistente de código edita seu projeto sem nunca ver ~/.ssh ou ~/.aws.',
       },
       {
-        title: 'Vazamento silencioso de dados',
-        body: 'A rede de saída usa listas explícitas por domínio e porta. Internet aberta é sempre opcional.',
+        title: 'Sem ligações surpresa para casa',
+        body: 'A rede de saída usa listas claras por domínio e porta. Internet aberta é sempre sua escolha.',
         example: 'Exemplo: bloqueie servidores de telemetria mantendo o site que você realmente usa.',
       },
       {
-        title: 'Escritas indesejadas',
-        body: 'Se um agente de IA manipulado tentar alterar outros arquivos, o kernel bloqueia.',
+        title: 'Sem edições fora do lugar',
+        body: 'Se um agente de IA empolgado demais ou um pacote tentar mexer em outros arquivos, o sistema diz educadamente que não.',
         example: 'Exemplo: permita escrita só em uma pasta de projeto e proteja o resto.',
       },
       {
-        title: 'Uso oculto de hardware',
-        body: 'Câmera, microfone, tela, GPU, área de transferência e terminal exigem escolha explícita.',
+        title: 'Câmera e microfone só se convidados',
+        body: 'Câmera, microfone, tela, GPU, área de transferência e terminal são escolhas simples.',
         example: 'Exemplo: navegue na web com câmera e microfone desligados.',
       },
     ],
@@ -429,7 +429,7 @@ export const pt: Messages = {
     ],
     noWindowsNote: 'Windows nativo ainda não é suportado (use WSL2 / WSLg no Windows).',
     nextTitle: 'Pronto para testar o Sandbox-It?',
-    nextBody: 'Baixe a última versão para o seu sistema e proteja seu primeiro app em cerca de 60 segundos.',
+    nextBody: 'Baixe a última versão para o seu sistema e isole seu primeiro app em cerca de um minuto.',
     nextCta: 'Ir para Baixar',
   },
   download: {
