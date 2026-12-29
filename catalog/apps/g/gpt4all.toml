@@ -1,0 +1,17 @@
+id = "gpt4all"
+name = "GPT4All"
+category = "background-service"
+app_type = "gui"
+tier = "curated"
+
+[match]
+binaries = ["gpt4all"]
+
+[defaults]
+own_data_dirs = ["~/.cache/gpt4all"]
+
+[defaults.extra_capabilities]
+display = true
+gpu = true
+desktopPortals = true
+clipboard = true

@@ -6,3 +6,6 @@ tier = "curated"
 
 [match]
 binaries = ["ollama"]
+
+[defaults]
+own_data_dirs = ["~/.ollama"]

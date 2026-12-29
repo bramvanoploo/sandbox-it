@@ -1,0 +1,17 @@
+id = "jan"
+name = "Jan"
+category = "background-service"
+app_type = "gui"
+tier = "curated"
+
+[match]
+binaries = ["jan"]
+
+[defaults]
+own_data_dirs = ["~/.jan"]
+
+[defaults.extra_capabilities]
+display = true
+gpu = true
+desktopPortals = true
+clipboard = true

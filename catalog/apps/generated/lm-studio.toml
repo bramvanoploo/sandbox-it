@@ -1,8 +1,0 @@
-id = "lm-studio"
-name = "lm-studio"
-category = "ai-agent"
-app_type = "gui"
-tier = "generated"
-
-[match]
-binaries = ["lm-studio"]
