@@ -1,11 +1,12 @@
-id = "org-darktable-darktable"
+id = "darktable"
 name = "darktable"
 category = "video-creative"
 app_type = "gui"
-tier = "generated"
+tier = "curated"
 
 [match]
 flatpak_ids = ["org.darktable.Darktable"]
+binaries = ["darktable"]
 
 [defaults]
 extra_allow_write = ["/app/user-library"]

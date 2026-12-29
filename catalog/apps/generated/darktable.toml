@@ -1,8 +1,0 @@
-id = "darktable"
-name = "darktable"
-category = "video-creative"
-app_type = "gui"
-tier = "generated"
-
-[match]
-binaries = ["darktable"]

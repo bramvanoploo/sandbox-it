@@ -1,8 +1,9 @@
-id = "org-musescore-musescore"
-name = "MuseScore"
+id = "musescore"
+name = "MuseScore Studio"
 category = "audio-production"
 app_type = "gui"
-tier = "generated"
+tier = "curated"
 
 [match]
 flatpak_ids = ["org.musescore.MuseScore"]
+binaries = ["musescore"]
