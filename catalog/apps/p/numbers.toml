@@ -1,0 +1,8 @@
+id = "numbers"
+name = "Numbers"
+category = "productivity-chat"
+app_type = "gui"
+tier = "curated"
+
+[match]
+bundle_ids = ["com.apple.iWork.Numbers"]

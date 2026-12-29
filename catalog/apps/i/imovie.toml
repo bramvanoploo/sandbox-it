@@ -1,0 +1,8 @@
+id = "imovie"
+name = "iMovie"
+category = "video-creative"
+app_type = "gui"
+tier = "curated"
+
+[match]
+bundle_ids = ["com.apple.iMovie"]

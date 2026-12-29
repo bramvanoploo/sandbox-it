@@ -1,0 +1,8 @@
+id = "garageband"
+name = "GarageBand"
+category = "audio-production"
+app_type = "gui"
+tier = "curated"
+
+[match]
+bundle_ids = ["com.apple.garageband"]

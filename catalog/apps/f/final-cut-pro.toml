@@ -1,0 +1,8 @@
+id = "final-cut-pro"
+name = "Final Cut Pro"
+category = "video-creative"
+app_type = "gui"
+tier = "curated"
+
+[match]
+bundle_ids = ["com.apple.finalcutpro"]
