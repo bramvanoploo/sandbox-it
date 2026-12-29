@@ -125,17 +125,26 @@ describe('dedupeAndFilter', () => {
 
 describe('normalizeMacports', () => {
   it('maps app-like ports to binary candidates', () => {
-    expect(
-      normalizeMacports([{ name: 'wget', description: 'Tool for retrieval', categories: ['net'] }]),
-    ).toEqual([{ id: 'wget', name: 'wget', summary: 'Tool for retrieval', source: 'macports', binary: 'wget' }]);
+    expect(normalizeMacports([{ name: 'wget', description: 'Tool for retrieval' }])).toEqual([
+      { id: 'wget', name: 'wget', summary: 'Tool for retrieval', source: 'macports', binary: 'wget' },
+    ]);
   });
 
-  it('drops library ports', () => {
+  it('keeps libreoffice despite the lib prefix', () => {
+    expect(normalizeMacports([{ name: 'libreoffice', description: 'office suite' }]).map((c) => c.binary)).toEqual(['libreoffice']);
+  });
+
+  it('drops language modules, versioned toolchains, and dev shims', () => {
     expect(
       normalizeMacports([
-        { name: 'py311-requests', description: 'lib', categories: ['python'] },
-        { name: 'php86-redis', description: 'lib', categories: ['php'] },
-        { name: 'node18-foo', description: 'lib', categories: ['node'] },
+        { name: 'py311-requests', description: 'lib' },
+        { name: 'php86-redis', description: 'lib' },
+        { name: 'node18-foo', description: 'lib' },
+        { name: 'p5-foo', description: 'lib' },
+        { name: 'libpng', description: 'lib' },
+        { name: 'clang-17', description: 'tool' },
+        { name: 'rust-select', description: 'shim' },
+        { name: 'foo-devel', description: 'dev' },
       ]),
     ).toEqual([]);
   });

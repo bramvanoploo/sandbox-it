@@ -6,3 +6,6 @@ tier = "curated"
 
 [match]
 binaries = ["llama-server", "llama-cli"]
+
+[defaults]
+own_data_dirs = ["~/.cache/huggingface"]
