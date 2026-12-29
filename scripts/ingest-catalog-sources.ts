@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadCatalogEntries } from './build-catalog';
 
-export type CandidateSource = 'flathub' | 'formula' | 'cask';
+export type CandidateSource = 'flathub' | 'formula' | 'cask' | 'macports';
 
 export interface Candidate {
   id: string;
@@ -66,7 +66,27 @@ export function normalizeCasks(json: unknown[]): Candidate[] {
   });
 }
 
-const SOURCE_PRIORITY: Record<CandidateSource, number> = { cask: 0, formula: 1, flathub: 2 };
+const MACPORTS_LIBRARY_RE = /^(py\d*-|php\d*-|php-|R-|ghc-|ocaml-|node\d*-|node-|rust-|perl-|go-|cabal-|gem-)/;
+
+export function normalizeMacports(
+  ports: Array<{ name?: string; description?: string; categories?: string[] }>,
+): Candidate[] {
+  const kept: Candidate[] = [];
+  for (const port of ports) {
+    if (!port || typeof port.name !== 'string' || !port.name) continue;
+    if (MACPORTS_LIBRARY_RE.test(port.name)) continue;
+    kept.push({
+      id: slugify(port.name),
+      name: port.name,
+      summary: typeof port.description === 'string' ? port.description : '',
+      source: 'macports',
+      binary: port.name,
+    });
+  }
+  return kept;
+}
+
+const SOURCE_PRIORITY: Record<CandidateSource, number> = { cask: 0, formula: 1, macports: 1, flathub: 2 };
 
 export function dedupeAndFilter(
   candidates: Candidate[],
@@ -154,6 +174,21 @@ async function brewJson(url: string): Promise<unknown[]> {
   return (await res.json()) as unknown[];
 }
 
+type MacportsPort = { name?: string; description?: string; categories?: string[] };
+
+async function fetchMacports(): Promise<MacportsPort[]> {
+  const results: MacportsPort[] = [];
+  let url: string | null = 'https://ports.macports.org/api/v1/ports/';
+  while (url) {
+    const res = await fetch(url, { headers: { accept: 'application/json' } });
+    if (!res.ok) throw new Error(`macports ports failed: ${res.status} ${res.statusText}`);
+    const data = (await res.json()) as { next?: string | null; results?: MacportsPort[] };
+    results.push(...(data.results ?? []));
+    url = data.next ?? null;
+  }
+  return results;
+}
+
 async function mapWithConcurrency<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {
   const results: R[] = new Array(items.length);
   let next = 0;
@@ -198,6 +233,7 @@ async function main(): Promise<void> {
   ]);
   let formulae = normalizeFormulae(formulaJson);
   let casks = normalizeCasks(caskJson);
+  const macports = normalizeMacports(await fetchMacports());
   if (sample) {
     formulae = formulae.slice(0, sample);
     casks = casks.slice(0, sample);
@@ -206,7 +242,7 @@ async function main(): Promise<void> {
   const curatedEntries = await loadCatalogEntries(catalogDir);
   const curated = curatedMatcherValues(curatedEntries);
   const curatedIds = new Set(curatedEntries.map((e) => (e as { id: string }).id));
-  const candidates = dedupeAndFilter([...flathubCandidates, ...casks, ...formulae], curated, curatedIds);
+  const candidates = dedupeAndFilter([...flathubCandidates, ...casks, ...formulae, ...macports], curated, curatedIds);
   console.log(`curated matchers: ${curated.size}; candidates after dedupe: ${candidates.length}`);
   writeCandidates(candidates, join(catalogDir, 'candidates.json'));
   console.log('wrote catalog/candidates.json');

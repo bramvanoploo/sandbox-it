@@ -4,6 +4,7 @@ import {
   normalizeCasks,
   normalizeFlathub,
   normalizeFormulae,
+  normalizeMacports,
   slugify,
 } from './ingest-catalog-sources';
 
@@ -119,5 +120,27 @@ describe('dedupeAndFilter', () => {
     );
     expect(out).toHaveLength(1);
     expect(out[0].summary).toBe('');
+  });
+});
+
+describe('normalizeMacports', () => {
+  it('maps app-like ports to binary candidates', () => {
+    expect(
+      normalizeMacports([{ name: 'wget', description: 'Tool for retrieval', categories: ['net'] }]),
+    ).toEqual([{ id: 'wget', name: 'wget', summary: 'Tool for retrieval', source: 'macports', binary: 'wget' }]);
+  });
+
+  it('drops library ports', () => {
+    expect(
+      normalizeMacports([
+        { name: 'py311-requests', description: 'lib', categories: ['python'] },
+        { name: 'php86-redis', description: 'lib', categories: ['php'] },
+        { name: 'node18-foo', description: 'lib', categories: ['node'] },
+      ]),
+    ).toEqual([]);
+  });
+
+  it('skips entries without a name', () => {
+    expect(normalizeMacports([{ description: 'x' }, null])).toEqual([]);
   });
 });
