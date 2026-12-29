@@ -1384,10 +1384,9 @@ impl SessionManager {
         app: &AppHandle,
         profile_id: &str,
         path: &str,
-        read: bool,
+        grant: PathGrant,
     ) -> Result<(), String> {
         let trimmed = checked_allow_path(path)?;
-        let grant = if read { PathGrant::Read } else { PathGrant::Write };
         let seccomp = resolve_seccomp_path(app);
         let store = ProfileStore::from_default_paths()?;
         let saved = store.update(profile_id, seccomp.as_deref(), |profile| {
@@ -1585,10 +1584,15 @@ fn deny_covering(
     None
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum PathGrant {
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum PathGrant {
     Read,
     Write,
+    /// Read plus write: records the `allowRead` carve-out alongside `allowWrite`,
+    /// because a write-only grant cannot restore reads on a hidden (denyRead)
+    /// path on macOS, where `allowWrite` emits `file-write*` rules only.
+    ReadWrite,
 }
 
 /// Emitted when the sandbox config changed on its own so the app can function.
@@ -1636,7 +1640,7 @@ fn grant_blocked_path_on_profile(
     trimmed: &str,
     grant: PathGrant,
 ) -> Result<bool, String> {
-    if grant == PathGrant::Write {
+    if matches!(grant, PathGrant::Write | PathGrant::ReadWrite) {
         let working_dir = expand_tilde_working_dir(
             profile.target.working_dir.as_deref(),
             dirs::home_dir().as_deref(),
@@ -1661,10 +1665,12 @@ fn grant_blocked_path_on_profile(
 
 /// Record a user-approved blocked path. `PathGrant::Read` grants read access
 /// only; write grants also remember the path as the app's own data dir
-/// (protected, re-merged on preset switch). Paths containing glob metacharacters
-/// (`?`, `[`, `]`, `{`, `}`) are stored as literal entries so the runtime never
-/// expands them into wider grants. Returns whether anything changed, so a
-/// duplicate grant does not mark a clean profile customized.
+/// (protected, re-merged on preset switch); `PathGrant::ReadWrite` records the
+/// `allowRead` carve-out too, so the grant really is read+write on hidden
+/// paths. Paths containing glob metacharacters (`?`, `[`, `]`, `{`, `}`) are
+/// stored as literal entries so the runtime never expands them into wider
+/// grants. Returns whether anything changed, so a duplicate grant does not
+/// mark a clean profile customized.
 fn apply_path_allow_rule(profile: &mut AppProfile, path: &str, grant: PathGrant) -> bool {
     if grant == PathGrant::Read {
         let allow_read = profile
@@ -1679,6 +1685,17 @@ fn apply_path_allow_rule(profile: &mut AppProfile, path: &str, grant: PathGrant)
         return true;
     }
     let mut changed = false;
+    if grant == PathGrant::ReadWrite {
+        let allow_read = profile
+            .sandbox
+            .filesystem
+            .allow_read
+            .get_or_insert_with(Vec::new);
+        if !allow_read.iter().any(|e| entry_path(e) == path) {
+            allow_read.push(literal_if_glob(path));
+            changed = true;
+        }
+    }
     if !profile
         .sandbox
         .filesystem
@@ -1843,10 +1860,11 @@ pub async fn allow_blocked_path(
     app: AppHandle,
     profile_id: String,
     path: String,
-    read: bool,
+    grant: PathGrant,
 ) -> Result<(), String> {
     tauri::async_runtime::spawn_blocking(move || {
-        app.state::<SessionManager>().allow_blocked_path(&app, &profile_id, &path, read)
+        app.state::<SessionManager>()
+            .allow_blocked_path(&app, &profile_id, &path, grant)
     })
     .await
     .map_err(|e| format!("allow_blocked_path worker panicked: {e}"))?
@@ -1949,6 +1967,111 @@ mod tests {
             .allow_write
             .iter()
             .any(|e| entry_path(e) == "/home/u/Secret"));
+    }
+
+    #[test]
+    fn test_read_write_grant_touches_both_lists() {
+        let mut profile = dummy_profile(None);
+        assert!(apply_path_allow_rule(
+            &mut profile,
+            "/home/u/Secret",
+            PathGrant::ReadWrite
+        ));
+        assert!(profile
+            .sandbox
+            .filesystem
+            .allow_read
+            .as_deref()
+            .is_some_and(|list| list.iter().any(|e| entry_path(e) == "/home/u/Secret")));
+        assert!(profile
+            .sandbox
+            .filesystem
+            .allow_write
+            .iter()
+            .any(|e| entry_path(e) == "/home/u/Secret"));
+        assert_eq!(profile.own_data_dirs, vec!["/home/u/Secret".to_string()]);
+        // A repeat grant changes nothing, so it must not mark the profile customized.
+        assert!(!apply_path_allow_rule(
+            &mut profile,
+            "/home/u/Secret",
+            PathGrant::ReadWrite
+        ));
+    }
+
+    #[test]
+    fn test_write_grant_leaves_allow_read_untouched() {
+        let mut profile = dummy_profile(None);
+        // Seed a pre-existing allowRead entry: a write grant must neither add
+        // to nor disturb the allowRead list.
+        assert!(apply_path_allow_rule(&mut profile, "/home/u/Other", PathGrant::Read));
+        apply_path_allow_rule(&mut profile, "/home/u/Secret", PathGrant::Write);
+        assert!(
+            profile
+                .sandbox
+                .filesystem
+                .allow_read
+                .as_deref()
+                .is_some_and(|list| {
+                    list.iter().any(|e| entry_path(e) == "/home/u/Other")
+                        && !list.iter().any(|e| entry_path(e) == "/home/u/Secret")
+                }),
+            "a write grant must not join or disturb allowRead entries"
+        );
+    }
+
+    #[test]
+    fn test_read_write_grant_refused_under_deny_write_and_allowed_under_deny_read() {
+        let mut profile = dummy_profile(None);
+        profile.sandbox.filesystem.deny_read = vec!["~/.aws".into()];
+        profile.sandbox.filesystem.deny_write = vec!["~/.ssh".into()];
+
+        // ReadWrite is a write-family grant: denyWrite refuses it, unchanged.
+        let err = grant_blocked_path_on_profile(&mut profile, "~/.ssh/id_rsa", PathGrant::ReadWrite).unwrap_err();
+        assert!(err.contains("deny-write"), "{err}");
+        assert!(profile
+            .sandbox
+            .filesystem
+            .allow_write
+            .iter()
+            .all(|e| entry_path(e) != "~/.ssh/id_rsa"));
+        assert!(!profile
+            .sandbox
+            .filesystem
+            .allow_read
+            .as_deref()
+            .is_some_and(|list| list.iter().any(|e| entry_path(e) == "~/.ssh/id_rsa")));
+
+        // ReadWrite under denyRead succeeds (the carve-out case the hidden
+        // dropdown offers) and records both lists.
+        assert!(grant_blocked_path_on_profile(&mut profile, "~/.aws/creds", PathGrant::ReadWrite).unwrap());
+        assert!(profile
+            .sandbox
+            .filesystem
+            .allow_read
+            .as_deref()
+            .is_some_and(|list| list.iter().any(|e| entry_path(e) == "~/.aws/creds")));
+        assert!(profile
+            .sandbox
+            .filesystem
+            .allow_write
+            .iter()
+            .any(|e| entry_path(e) == "~/.aws/creds"));
+    }
+
+    #[test]
+    fn test_path_grant_deserializes_wire_format() {
+        assert_eq!(
+            serde_json::from_str::<PathGrant>("\"read\"").unwrap(),
+            PathGrant::Read
+        );
+        assert_eq!(
+            serde_json::from_str::<PathGrant>("\"write\"").unwrap(),
+            PathGrant::Write
+        );
+        assert_eq!(
+            serde_json::from_str::<PathGrant>("\"read_write\"").unwrap(),
+            PathGrant::ReadWrite
+        );
     }
 
     #[test]

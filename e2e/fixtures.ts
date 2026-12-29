@@ -143,6 +143,17 @@ const fsDisabledProfile = makeProfile('e2e-fs-disabled', 'E2E FS Disabled', {
   },
 });
 
+// A hidden region: a write-blocked target under denyRead offers a dropdown
+// ("Allow write" / "Allow read and write"), because a write-only grant cannot
+// restore reads on macOS.
+const hiddenProfile = makeProfile('e2e-hidden', 'E2E Hidden', {
+  sandbox: {
+    capabilities: caps,
+    network: { allowedDomains: [], deniedDomains: [] },
+    filesystem: { denyRead: ['~/E2E-Hidden'], allowWrite: [], denyWrite: [] },
+  },
+});
+
 const profiles = [
   browserProfile,
   customProfile,
@@ -154,6 +165,7 @@ const profiles = [
   compatProfile,
   displayOffProfile,
   fsDisabledProfile,
+  hiddenProfile,
 ];
 
 const customPresets = [

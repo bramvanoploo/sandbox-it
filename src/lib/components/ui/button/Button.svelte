@@ -1,10 +1,7 @@
-<script lang="ts">
-  import type { Snippet } from 'svelte';
-  import type { HTMLButtonAttributes } from 'svelte/elements';
-  import { tv, type VariantProps } from 'tailwind-variants';
-  import { cn } from '$lib/utils';
+<script module lang="ts">
+  import { tv } from 'tailwind-variants';
 
-  const buttonVariants = tv({
+  export const buttonVariants = tv({
     base: 'inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 cursor-pointer',
     variants: {
       variant: {
@@ -25,6 +22,13 @@
       size: 'default',
     },
   });
+</script>
+
+<script lang="ts">
+  import type { Snippet } from 'svelte';
+  import type { HTMLButtonAttributes } from 'svelte/elements';
+  import type { VariantProps } from 'tailwind-variants';
+  import { cn } from '$lib/utils';
 
   type Props = HTMLButtonAttributes &
     VariantProps<typeof buttonVariants> & {

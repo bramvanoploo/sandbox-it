@@ -60,7 +60,102 @@ test('blocked file entry offers an Allow action that records the path rule', asy
   expect(calls).toContainEqual(
     expect.objectContaining({
       cmd: 'allow_blocked_path',
-      args: { profileId: 'e2e-ui-browser', path: '/etc/shadow', read: false },
+      args: { profileId: 'e2e-ui-browser', path: '/etc/shadow', grant: 'write' },
+    }),
+  );
+});
+
+test('read-blocked file entry offers a read vs read+write choice', async ({
+  tauriPage,
+  page,
+}) => {
+  await expect(tauriPage.getByText('Sandbox-It').first()).toBeVisible();
+  await tauriPage.getByRole('button', { name: /Activity/ }).first().click();
+  await emitMockEvent(page, 'sandbox-it://activity-batch', [
+    {
+      id: 10,
+      profileId: 'e2e-ui-browser',
+      timestamp: new Date().toISOString(),
+      lastSeen: new Date().toISOString(),
+      count: 1,
+      outcome: 'blocked',
+      kind: 'files',
+      target: '/home/u/.ssh/id_rsa',
+      reason: 'read denied',
+      rule: null,
+      rawLine: 'blocked /home/u/.ssh/id_rsa',
+      readBlocked: true,
+    },
+  ]);
+  // Exact: substring matching would also hit the "Allow read and write" item.
+  await tauriPage.getByPlaceholder('Filter by domain, path…').fill('.ssh');
+  const trigger = tauriPage.getByRole('button', { name: 'Allow', exact: true });
+  await expect(trigger).toHaveCount(1);
+  await trigger.click();
+  await tauriPage.getByRole('menuitem', { name: 'Allow read', exact: true }).click();
+  let calls = await getCapturedInvokes(page);
+  expect(calls).toContainEqual(
+    expect.objectContaining({
+      cmd: 'allow_blocked_path',
+      args: { profileId: 'e2e-ui-browser', path: '/home/u/.ssh/id_rsa', grant: 'read' },
+    }),
+  );
+  await trigger.click();
+  await tauriPage.getByRole('menuitem', { name: 'Allow read and write', exact: true }).click();
+  calls = await getCapturedInvokes(page);
+  expect(calls).toContainEqual(
+    expect.objectContaining({
+      cmd: 'allow_blocked_path',
+      args: { profileId: 'e2e-ui-browser', path: '/home/u/.ssh/id_rsa', grant: 'read_write' },
+    }),
+  );
+});
+
+test('write-blocked entry on a hidden path offers a write vs read+write choice', async ({
+  tauriPage,
+  page,
+}) => {
+  await expect(tauriPage.getByText('Sandbox-It').first()).toBeVisible();
+  await tauriPage.getByRole('button', { name: /E2E Hidden/ }).click();
+  await tauriPage.getByRole('button', { name: /Activity/ }).first().click();
+  const target = `${homedir()}/E2E-Hidden/secret.txt`;
+  await emitMockEvent(page, 'sandbox-it://activity-batch', [
+    {
+      id: 11,
+      profileId: 'e2e-hidden',
+      timestamp: new Date().toISOString(),
+      lastSeen: new Date().toISOString(),
+      count: 1,
+      outcome: 'blocked',
+      kind: 'files',
+      target,
+      reason: 'write denied',
+      rule: null,
+      rawLine: `blocked ${target}`,
+    },
+  ]);
+  // The list_activity mock answers every profile with the browser fixture's
+  // entries, so filter down to the emitted one.
+  await tauriPage.getByPlaceholder('Filter by domain, path…').fill('E2E-Hidden');
+  const trigger = tauriPage.getByRole('button', { name: 'Allow', exact: true });
+  await expect(trigger).toHaveCount(1);
+  await trigger.click();
+  await tauriPage.getByRole('menuitem', { name: 'Allow write', exact: true }).click();
+  let calls = await getCapturedInvokes(page);
+  expect(calls).toContainEqual(
+    expect.objectContaining({
+      cmd: 'allow_blocked_path',
+      args: { profileId: 'e2e-hidden', path: target, grant: 'write' },
+    }),
+  );
+  await trigger.click();
+  await tauriPage.getByRole('menuitem', { name: 'Allow read and write', exact: true }).click();
+  await expect(tauriPage.getByText(/applies on next launch/)).toBeVisible();
+  calls = await getCapturedInvokes(page);
+  expect(calls).toContainEqual(
+    expect.objectContaining({
+      cmd: 'allow_blocked_path',
+      args: { profileId: 'e2e-hidden', path: target, grant: 'read_write' },
     }),
   );
 });
