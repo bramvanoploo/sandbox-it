@@ -1,0 +1,11 @@
+id = "llama-cpp"
+name = "llama.cpp"
+category = "background-service"
+app_type = "cli"
+tier = "curated"
+
+[match]
+binaries = ["llama-server", "llama-cli"]
+
+[defaults]
+own_data_dirs = ["~/.cache/huggingface"]

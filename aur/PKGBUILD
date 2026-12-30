@@ -1,7 +1,7 @@
 pkgname=sandbox-it
 pkgver=0.3.2
 pkgrel=1
-_runtimever=0.10.0
+_runtimever=0.10.1
 pkgdesc="Cross-platform desktop GUI and launcher for @bramvanoploo/sandbox-runtime"
 arch=(x86_64 aarch64)
 url="https://github.com/bramvanoploo/sandbox-it"
@@ -13,7 +13,7 @@ source=(
   "sandbox-runtime-${_runtimever}.tar.gz::https://github.com/bramvanoploo/sandbox-runtime/archive/refs/tags/v${_runtimever}.tar.gz"
   "bramvanoploo-sandbox-runtime-${_runtimever}.tgz::https://registry.npmjs.org/@bramvanoploo/sandbox-runtime/-/sandbox-runtime-${_runtimever}.tgz"
 )
-sha256sums=('df103eb8030ee4918f1c953399fad5278fa24dd488d494c90c266ff3cc9a8243' 'fc93f0d59eb5cb0f76ce3006d7da8e9e7fabc5c33458406c23a6a01c6fe01416' '659566eace05656dd6f1008f3f46d1c4729ab7e040ea2851b6e7b6bd26b567c5')
+sha256sums=('df103eb8030ee4918f1c953399fad5278fa24dd488d494c90c266ff3cc9a8243' 'a88c6dab1dd0047ec9b88b00562187bf5264fb3ec596e27f765cbe9b672e52f4' 'bc66aaed9779053919b4583c86b7762b6c0a18b9417d7d48b90495eacc2c6006')
 
 build() {
   # makepkg's -flto=auto makes cc compile sqlite3.c into fat LTO objects that rust-lld cannot link (undefined sqlite3 symbols)

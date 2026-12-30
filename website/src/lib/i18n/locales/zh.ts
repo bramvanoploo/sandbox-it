@@ -55,9 +55,9 @@ export const zh: Messages = {
   },
   home: {
     badge: 'v{version} · Linux、WSL2 与 macOS',
-    title: '掌控你的应用和 AI 代理能触碰什么。',
+    title: '决定你的应用和 AI 代理能触及什么。',
     subtitle:
-      '大多数软件都像一个黑匣子，现代 AI 工具更是常常自行行动。Sandbox-It 会把每个应用放进安静安全的空间，只给它你批准的文件夹、网站和设备。',
+      '应用有时有点好奇，AI 助手也喜欢到处逛逛。Sandbox-It 为每个应用准备一个整洁的工作区，只放进你同意的文件夹、网站和设备。',
     primaryCta: '查看分步指南',
     secondaryCta: '下载 v{version}',
     heroScreenshot: {
@@ -65,29 +65,29 @@ export const zh: Messages = {
       caption: 'Claude Code 在 Sandbox-It 中安全运行 — 无需记忆复杂命令。',
       windowTitle: 'Sandbox-It — 受保护的会话',
     },
-    problemEyebrow: '为什么重要',
-    problemTitle: '软件不该是一个黑匣子。',
-    problemSubtitle: '你不必为了完成日常工作，就把整台电脑的权限交给每一个程序。',
+    problemEyebrow: '为什么要沙盒隔离？',
+    problemTitle: '你的应用不需要整栋房子的钥匙。',
+    problemSubtitle: '聊天应用或编程助手只需要几个文件夹和网站，不需要你的整台电脑。',
     problems: [
       {
         number: '01',
-        title: '日常应用看得太多',
-        body: '普通桌面软件可能读取你的个人文档、浏览器配置和保存的登录信息，甚至在没有明确询问的情况下向外发送数据。',
+        title: '日常应用有点过于好奇',
+        body: '默认情况下，大多数桌面应用都能偷看你的个人文档、浏览器配置和保存的登录信息——哪怕它们根本用不着。',
       },
       {
         number: '02',
-        title: 'AI 代理会自主行动',
-        body: '编程代理和 AI 工具会读取外部文件、运行工具并遵循提示。一条隐藏指令就可能接触到你的 SSH 密钥或云端令牌。',
+        title: 'AI 助手很积极——有时过于积极',
+        body: '编程代理和 AI 工具会读取文件、运行命令、临场发挥。给它们划分清楚的工作区，能把你的 SSH 密钥、云端令牌和私人文件夹留在安全范围外。',
       },
       {
         number: '03',
-        title: '真正的沙盒太难配置',
-        body: '操作系统本身已有强大的隔离机制（bubblewrap、seccomp、Seatbelt），但手动编写规则需要专业知识。',
+        title: '系统自带沙盒通常像本厚手册',
+        body: '操作系统本身已有很好的隔离墙（bubblewrap、seccomp、Seatbelt），但手动配置绝不是谁心中愉快的下午茶时光。',
       },
     ],
     promiseEyebrow: 'Sandbox-It 如何帮忙',
-    promiseTitle: '强大的保护，简化为三个轻松步骤。',
-    promiseSubtitle: 'Sandbox-It 在幕后处理复杂设置，让任何人都能在一分钟内保护好应用。',
+    promiseTitle: '可靠保护，只需三个轻松步骤。',
+    promiseSubtitle: 'Sandbox-It 在幕后搞定繁琐设置，让任何人都能在一分钟内把应用放进沙盒。',
     steps: [
       {
         number: '1',
@@ -192,7 +192,7 @@ export const zh: Messages = {
           summary: '决定应用可以读取或写入哪些文件夹。',
           points: [
             '仅授予真正需要的目录，如某个项目或下载目录。',
-            '显式阻止敏感位置，防止误写入。',
+            '让敏感文件夹保持不可访问，避免意外修改。',
             '应用自身的配置目录会自动受到保护，避免规则误伤。',
           ],
           screenshotMeta: {
@@ -237,7 +237,7 @@ export const zh: Messages = {
           id: 'credentials',
           label: '凭据',
           screenshot: 'tab-credentials',
-          summary: '对不需要的应用隐藏私钥、登录文件和令牌。',
+          summary: '把私钥、登录文件和令牌妥善收在视线之外。',
           points: [
             '按应用阻止或遮蔽 ~/.ssh、~/.aws 及令牌文件。',
             '阻止秘密环境变量泄露给无关应用。',
@@ -261,7 +261,7 @@ export const zh: Messages = {
           ],
           screenshotMeta: {
             alt: '显示分组拦截记录及允许/拒绝按钮的活动标签页。',
-            caption: '清晰易读的活动日志，搭配一键允许与拒绝按钮。',
+            caption: '清晰易读的活动日志，一键允许与拒绝，并可为被阻止的路径授予只读或读写权限。',
             windowTitle: '标签 6 — 活动',
           },
         },
@@ -286,7 +286,7 @@ export const zh: Messages = {
     step4: {
       label: '第 4 步，共 5 步',
       title: '看见应用在尝试什么 — 轻松说“允许”或“拒绝”',
-      body: '没有任何拦截会悄悄发生。每当应用尝试访问未授权的网站或文件，都会整齐分组显示在“活动”标签页。',
+      body: '没有令人摸不着头脑的报错。每当运行中的应用请求尚未列入清单的网站或文件时，都会整齐分组显示在“活动”标签页。',
       bullets: [
         '一键“允许”或“拒绝”可实时更新运行中应用的网站规则。',
         '文件规则在启动时确定，放行文件夹后提供一键重启按钮。',
@@ -324,28 +324,28 @@ export const zh: Messages = {
   features: {
     eyebrow: '安全与功能',
     title: '清晰的保护，坦诚的边界。',
-    subtitle: 'Sandbox-It 直接使用操作系统的内核级隔离，并如实说明它的能力与局限。',
-    protectsTitle: '帮你防住的四类风险',
-    protectsSubtitle: '只要每个应用只能看见真正需要的内容，这些日常隐患就会大大减少。',
+    subtitle: 'Sandbox-It 使用操作系统内置的沙盒规则——没有烦人的弹窗——并如实说明它的能力与局限。',
+    protectsTitle: '日常使用更安心',
+    protectsSubtitle: '只要每个应用只能看到真正需要的内容，这四个常见烦恼就会消失。',
     pillars: [
       {
-        title: '凭据被窃取',
-        body: '按应用隐藏或遮蔽 SSH 密钥、云端凭据和令牌文件。',
+        title: '私钥保持私密',
+        body: '按应用把 SSH 密钥、云端凭据和令牌文件妥善隐藏或遮蔽。',
         example: '示例：编程助手可修改项目代码，却永远看不到 ~/.ssh 或 ~/.aws。',
       },
       {
-        title: '静默数据外泄',
-        body: '出站网络基于域名和端口白名单，完全开放互联网始终需手动开启。',
+        title: '不会偷偷向外汇报',
+        body: '出站网络使用清晰的域名和端口白名单。开放互联网始终由你决定。',
         example: '示例：拦截未知遥测服务器，只保留你真正用到的站点。',
       },
       {
-        title: '意外文件改动',
-        body: '即使 AI 代理受到提示注入或依赖异常，内核也会阻止它修改无关文件。',
+        title: '没有误伤的文件改动',
+        body: '如果过于积极的 AI 代理或奇怪的依赖包试图碰其他文件，系统会礼貌地说“不”。',
         example: '示例：仅允许写入一个项目文件夹，保护其余个人资料。',
       },
       {
-        title: '硬件被偷窥',
-        body: '摄像头、麦克风、屏幕、GPU、剪贴板和终端都需明确授权。',
+        title: '摄像头和麦克风仅在受邀时开启',
+        body: '摄像头、麦克风、屏幕、GPU、剪贴板和终端都是简单的开关选择。',
         example: '示例：让浏览器正常上网，同时关闭摄像头与麦克风。',
       },
     ],
@@ -421,7 +421,7 @@ export const zh: Messages = {
     ],
     noWindowsNote: '暂不支持原生 Windows（Windows 用户可使用 WSL2 / WSLg）。',
     nextTitle: '准备好体验 Sandbox-It 了吗？',
-    nextBody: '下载适合你系统的最新版本，大约 60 秒就能保护第一个应用。',
+    nextBody: '下载适合你系统的最新版本，大约一分钟就能隔离好第一个应用。',
     nextCta: '前往下载',
   },
   download: {

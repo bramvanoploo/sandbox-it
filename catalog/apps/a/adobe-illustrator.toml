@@ -1,0 +1,8 @@
+id = "adobe-illustrator"
+name = "Adobe Illustrator"
+category = "desktop-utility"
+app_type = "gui"
+tier = "curated"
+
+[match]
+bundle_ids = ["com.adobe.Illustrator"]

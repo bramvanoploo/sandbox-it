@@ -7,6 +7,7 @@ import type {
   LaunchConflict,
   NavigatePayload,
   OwnDirAllowed,
+  PathGrant,
   SessionSummary,
 } from '$lib/types/session';
 
@@ -154,8 +155,11 @@ export const sessionsApi = {
     hostPort: string,
     permanent: boolean,
   ): Promise<void> => invoke('allow_blocked_domain', { profileId, hostPort, permanent }),
-  allowBlockedPath: (profileId: string, path: string, read: boolean): Promise<void> =>
-    invoke('allow_blocked_path', { profileId, path, read }),
+  allowBlockedPath: (
+    profileId: string,
+    path: string,
+    grant: PathGrant,
+  ): Promise<boolean> => invoke('allow_blocked_path', { profileId, path, grant }),
   denyBlockedDomain: (
     profileId: string,
     hostPort: string,

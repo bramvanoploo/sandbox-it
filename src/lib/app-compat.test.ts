@@ -2,11 +2,12 @@ import { describe, expect, it } from 'vitest';
 
 import {
   degradedCapabilities,
+  hasReadAccess,
   ownFileConflict,
   protectedOwnPaths,
   requiredCapabilities,
 } from './app-compat';
-import type { AppProfile, CapabilitiesConfig, FilesystemPathEntry } from '$lib/types/profile';
+import type { AppProfile, CapabilitiesConfig, FilesystemConfig, FilesystemPathEntry } from '$lib/types/profile';
 
 function caps(overrides: Partial<CapabilitiesConfig> = {}): CapabilitiesConfig {
   return {
@@ -28,6 +29,8 @@ function profile(opts: {
   caps?: CapabilitiesConfig;
   ownDataDirs?: string[];
   ownDataDirsResolved?: string[];
+  workingDir?: string | null;
+  fs?: Partial<FilesystemConfig>;
 } = {}): AppProfile {
   return {
     schemaVersion: 1,
@@ -43,13 +46,14 @@ function profile(opts: {
       command: opts.command ?? '/usr/bin/app',
       parameters: [],
       args: [],
+      workingDir: opts.workingDir ?? null,
       chromiumProxyHint: false,
     },
     launcher: { installed: false },
     sandbox: {
       capabilities: opts.caps ?? caps(),
       network: { allowedDomains: [], deniedDomains: [] },
-      filesystem: { denyRead: [], allowWrite: [], denyWrite: [] },
+      filesystem: { denyRead: [], allowWrite: [], denyWrite: [], ...opts.fs },
     },
   };
 }
@@ -142,5 +146,127 @@ describe('ownFileConflict', () => {
 
   it('denyWrite on the binary dir is not a conflict (read-only by design)', () => {
     expect(ownFileConflict(profile({ command: '/usr/bin/foo' }), 'denyWrite', '/usr')).toBeNull();
+  });
+});
+
+describe('hasReadAccess', () => {
+  const fs = (overrides: Partial<FilesystemConfig> = {}): Partial<FilesystemConfig> => ({
+    denyRead: [],
+    allowWrite: [],
+    denyWrite: [],
+    ...overrides,
+  });
+
+  it('a path outside every deny rule is readable', () => {
+    expect(hasReadAccess(profile(), '/etc/hosts')).toBe(true);
+  });
+
+  it('a path under a denyRead entry is hidden', () => {
+    const p = profile({ fs: fs({ denyRead: ['/home/u/.ssh'] }) });
+    expect(hasReadAccess(p, '/home/u/.ssh/id_rsa')).toBe(false);
+  });
+
+  it('an exact denyRead entry hides the path itself', () => {
+    const p = profile({ fs: fs({ denyRead: ['/home/u/secret'] }) });
+    expect(hasReadAccess(p, '/home/u/secret')).toBe(false);
+  });
+
+  it('an allowRead carve-out inside denyRead restores read access', () => {
+    const p = profile({
+      fs: fs({ denyRead: ['/home/u/.ssh'], allowRead: ['/home/u/.ssh/id_rsa'] }),
+    });
+    expect(hasReadAccess(p, '/home/u/.ssh/id_rsa')).toBe(true);
+  });
+
+  it('a sibling that only shares a string prefix is not covered', () => {
+    const p = profile({ fs: fs({ denyRead: ['/home/u/.ssh'] }) });
+    expect(hasReadAccess(p, '/home/u/.sshkeys')).toBe(true);
+  });
+
+  it('a trailing slash on the rule does not defeat coverage', () => {
+    const p = profile({ fs: fs({ denyRead: ['/home/u/.ssh/'] }) });
+    expect(hasReadAccess(p, '/home/u/.ssh/id_rsa')).toBe(false);
+  });
+
+  it('a glob deny entry is not proven hidden (readable)', () => {
+    const p = profile({ fs: fs({ denyRead: ['/home/u/.config/*/secrets'] }) });
+    expect(hasReadAccess(p, '/home/u/.config/app/secrets')).toBe(true);
+  });
+
+  it('with filesystem protection off everything is readable', () => {
+    const p = profile({ fs: fs({ disabled: true, denyRead: ['/home/u/.ssh'] }) });
+    expect(hasReadAccess(p, '/home/u/.ssh/id_rsa')).toBe(true);
+  });
+
+  it('a tilde deny entry hides a target under home', () => {
+    const p = profile({ fs: fs({ denyRead: ['~/.ssh'] }) });
+    expect(hasReadAccess(p, '/home/u/.ssh/id_rsa')).toBe(false);
+    expect(hasReadAccess(p, '/home/u/.ssh')).toBe(false);
+  });
+
+  it('a tilde deny entry covers nested segments', () => {
+    const p = profile({ fs: fs({ denyRead: ['~/foo/bar'] }) });
+    expect(hasReadAccess(p, '/home/u/foo/bar/baz')).toBe(false);
+  });
+
+  it('a tilde deny entry does not cover a sibling prefix', () => {
+    const p = profile({ fs: fs({ denyRead: ['~/.ssh'] }) });
+    expect(hasReadAccess(p, '/home/u/.sshkeys')).toBe(true);
+  });
+
+  it('a tilde allowRead carve-out restores read access inside a bare ~ deny', () => {
+    const p = profile({ fs: fs({ denyRead: ['~'], allowRead: ['~/secret'] }) });
+    expect(hasReadAccess(p, '/home/u/secret')).toBe(true);
+    expect(hasReadAccess(p, '/home/u/other')).toBe(false);
+  });
+
+  it('a tilde glob deny entry is not proven hidden (readable)', () => {
+    const p = profile({ fs: fs({ denyRead: ['~/foo/*'] }) });
+    expect(hasReadAccess(p, '/home/u/foo/secret')).toBe(true);
+  });
+
+  it('a tilde allowRead entry under the covering tilde deny restores read access', () => {
+    const p = profile({ fs: fs({ denyRead: ['~/.ssh'], allowRead: ['~/.ssh/id_rsa'] }) });
+    expect(hasReadAccess(p, '/home/u/.ssh/id_rsa')).toBe(true);
+  });
+
+  it('a tilde allowRead entry outside the covering deny does not restore read access', () => {
+    // Suffix matching alone would claim `/home/u/.ssh/foo` is restored by
+    // `~/foo`; containment under the covering deny entry is required.
+    const p = profile({ fs: fs({ denyRead: ['~/.ssh'], allowRead: ['~/foo'] }) });
+    expect(hasReadAccess(p, '/home/u/.ssh/foo')).toBe(false);
+  });
+
+  it('an absolute allowRead carve-out restores read access under a bare ~ deny', () => {
+    const p = profile({ fs: fs({ denyRead: ['~'], allowRead: ['/home/u/secret'] }) });
+    expect(hasReadAccess(p, '/home/u/secret')).toBe(true);
+    expect(hasReadAccess(p, '/home/u/other')).toBe(false);
+  });
+
+  it('a relative deny entry resolves against an absolute workingDir', () => {
+    const p = profile({
+      workingDir: '/home/u/proj',
+      fs: fs({ denyRead: ['.env'] }),
+    });
+    expect(hasReadAccess(p, '/home/u/proj/.env')).toBe(false);
+    expect(hasReadAccess(p, '/home/u/other/.env')).toBe(true);
+  });
+
+  it('a relative deny entry is unproven without an absolute workingDir', () => {
+    expect(hasReadAccess(profile({ fs: fs({ denyRead: ['.env'] }) }), '/home/u/proj/.env')).toBe(true);
+    expect(
+      hasReadAccess(
+        profile({ workingDir: '~/proj', fs: fs({ denyRead: ['.env'] }) }),
+        '/home/u/proj/.env',
+      ),
+    ).toBe(true);
+  });
+
+  it('a relative allowRead entry resolves against an absolute workingDir', () => {
+    const p = profile({
+      workingDir: '/home/u/proj',
+      fs: fs({ denyRead: ['.env'], allowRead: ['.env'] }),
+    });
+    expect(hasReadAccess(p, '/home/u/proj/.env')).toBe(true);
   });
 });

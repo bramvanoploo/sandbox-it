@@ -1185,8 +1185,8 @@ mod tests {
             parts.next().unwrap_or(0),
         );
         assert!(
-            semver >= (0, 10, 0),
-            "bundled srt-sidecar must be >= 0.10.0 (got v{version_str}); run ./scripts/build-sidecar.sh"
+            semver >= (0, 10, 1),
+            "bundled srt-sidecar must be >= 0.10.1 (got v{version_str}); run ./scripts/build-sidecar.sh"
         );
 
         let unique = SystemTime::now()

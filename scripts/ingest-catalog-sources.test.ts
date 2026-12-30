@@ -4,6 +4,7 @@ import {
   normalizeCasks,
   normalizeFlathub,
   normalizeFormulae,
+  normalizeMacports,
   slugify,
 } from './ingest-catalog-sources';
 
@@ -119,5 +120,36 @@ describe('dedupeAndFilter', () => {
     );
     expect(out).toHaveLength(1);
     expect(out[0].summary).toBe('');
+  });
+});
+
+describe('normalizeMacports', () => {
+  it('maps app-like ports to binary candidates', () => {
+    expect(normalizeMacports([{ name: 'wget', description: 'Tool for retrieval' }])).toEqual([
+      { id: 'wget', name: 'wget', summary: 'Tool for retrieval', source: 'macports', binary: 'wget' },
+    ]);
+  });
+
+  it('keeps libreoffice despite the lib prefix', () => {
+    expect(normalizeMacports([{ name: 'libreoffice', description: 'office suite' }]).map((c) => c.binary)).toEqual(['libreoffice']);
+  });
+
+  it('drops language modules, versioned toolchains, and dev shims', () => {
+    expect(
+      normalizeMacports([
+        { name: 'py311-requests', description: 'lib' },
+        { name: 'php86-redis', description: 'lib' },
+        { name: 'node18-foo', description: 'lib' },
+        { name: 'p5-foo', description: 'lib' },
+        { name: 'libpng', description: 'lib' },
+        { name: 'clang-17', description: 'tool' },
+        { name: 'rust-select', description: 'shim' },
+        { name: 'foo-devel', description: 'dev' },
+      ]),
+    ).toEqual([]);
+  });
+
+  it('skips entries without a name', () => {
+    expect(normalizeMacports([{ description: 'x' }, null])).toEqual([]);
   });
 });

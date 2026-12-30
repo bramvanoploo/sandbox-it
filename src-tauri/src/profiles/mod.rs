@@ -14,11 +14,22 @@ pub fn list_categories() -> Vec<CategoryDefinition> {
     presets::list_categories()
 }
 
+#[derive(serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ProfileList {
+    pub profiles: Vec<AppProfile>,
+    /// Files quarantined as `<name>.json.invalid` because they did not parse.
+    pub warnings: Vec<String>,
+}
+
 #[tauri::command]
-pub async fn list_profiles() -> Result<Vec<AppProfile>, String> {
-    tauri::async_runtime::spawn_blocking(|| ProfileStore::from_default_paths()?.list())
-        .await
-        .map_err(|err| format!("list_profiles worker panicked: {err}"))?
+pub async fn list_profiles() -> Result<ProfileList, String> {
+    tauri::async_runtime::spawn_blocking(|| {
+        let (profiles, warnings) = ProfileStore::from_default_paths()?.list_with_warnings()?;
+        Ok(ProfileList { profiles, warnings })
+    })
+    .await
+    .map_err(|err| format!("list_profiles worker panicked: {err}"))?
 }
 
 #[tauri::command]

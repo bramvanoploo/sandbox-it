@@ -1,0 +1,17 @@
+id = "lm-studio"
+name = "LM Studio"
+category = "background-service"
+app_type = "gui"
+tier = "curated"
+
+[match]
+binaries = ["lms"]
+
+[defaults]
+own_data_dirs = ["~/.lmstudio"]
+
+[defaults.extra_capabilities]
+display = true
+gpu = true
+desktopPortals = true
+clipboard = true

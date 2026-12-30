@@ -14,7 +14,7 @@ fn main() {
             };
             // Single-instance rule, headless edition: no UI to prompt with, so
             // a conflict is a clear error instead of the GUI's stop-or-cancel.
-            match sandbox_it_lib::sessions::headless_launch_conflicts(&profile_id) {
+            match sandbox_it_lib::conflicts::headless_launch_conflicts(&profile_id) {
                 Ok(conflicts) if conflicts.is_empty() => {}
                 Ok(conflicts) => {
                     let pids = conflicts

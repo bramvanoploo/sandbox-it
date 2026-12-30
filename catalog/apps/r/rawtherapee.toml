@@ -1,8 +1,9 @@
-id = "com-rawtherapee-rawtherapee"
+id = "rawtherapee"
 name = "RawTherapee"
 category = "video-creative"
 app_type = "gui"
-tier = "generated"
+tier = "curated"
 
 [match]
 flatpak_ids = ["com.rawtherapee.RawTherapee"]
+binaries = ["rawtherapee"]

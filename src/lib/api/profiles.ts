@@ -6,6 +6,7 @@ import type {
   CategoryDefinition,
   CommandParameter,
   CreateProfileInput,
+  ProfileList,
   SandboxRuntimeConfig,
 } from '$lib/types/profile';
 
@@ -25,7 +26,7 @@ export function serializeParameters(params: CommandParameter[]): string[] {
 
 export const profilesApi = {
   listCategories: (): Promise<CategoryDefinition[]> => invoke('list_categories'),
-  listProfiles: (): Promise<AppProfile[]> => invoke('list_profiles'),
+  listProfiles: (): Promise<ProfileList> => invoke('list_profiles'),
   getProfile: (id: string): Promise<AppProfile> => invoke('get_profile', { id }),
   createFromPreset: (input: CreateProfileInput): Promise<AppProfile> =>
     invoke('create_profile_from_preset', { input }),

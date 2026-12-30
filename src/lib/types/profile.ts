@@ -148,6 +148,12 @@ export interface AppProfile {
   sandbox: SandboxRuntimeConfig;
 }
 
+export interface ProfileList {
+  profiles: AppProfile[];
+  /** Files quarantined as `<name>.json.invalid` because they did not parse. */
+  warnings: string[];
+}
+
 export interface PresetDefinition {
   id: string;
   label: string;

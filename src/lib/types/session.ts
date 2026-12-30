@@ -18,6 +18,9 @@ export interface LaunchConflict {
 export type ActivityOutcome = 'blocked' | 'allowed' | 'info';
 export type ActivityKind = 'network' | 'files' | 'system' | 'session' | 'backend';
 
+/** What a user-approved Activity grant records: read-only, write, or both. */
+export type PathGrant = 'read' | 'write' | 'read_write';
+
 export interface ActivityEntry {
   id: number;
   profileId: string;
@@ -26,7 +29,9 @@ export interface ActivityEntry {
   count: number;
   outcome: ActivityOutcome;
   kind: ActivityKind;
-  /** Read denial (e.g. macOS Seatbelt file-read-*); the Allow action grants read access for these and write access otherwise. */
+  /** Read denial (e.g. macOS Seatbelt file-read-*). These rows offer a read vs
+   * read+write choice; write-blocked rows offer a write grant, or read+write
+   * when the path is hidden (no read access). */
   readBlocked?: boolean;
   target: string;
   reason?: string | null;

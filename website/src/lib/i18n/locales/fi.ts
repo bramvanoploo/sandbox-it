@@ -55,9 +55,9 @@ export const fi: Messages = {
   },
   home: {
     badge: 'v{version} · Linux, WSL2 & macOS',
-    title: 'Päätä itse, mihin sovelluksesi — ja tekoälyagentit — pääsevät käsiksi.',
+    title: 'Päätä itse, mihin sovelluksesi — ja tekoälyagentit — yltävät.',
     subtitle:
-      'Useimmat ohjelmat ovat mustia laatikoita, ja nykyaikaiset tekoälytyökalut toimivat omillaan. Sandbox-It laittaa jokaisen sovelluksen turvalliseen tilaan, jossa se näkee vain hyväksymäsi kansiot, sivustot ja laitteet.',
+      'Sovellukset voivat olla hieman uteliaita, ja tekoälyapurit tykkäävät vaeltaa ympäriinsä. Sandbox-It antaa jokaiselle siistin työtilan, jossa on vain ne kansiot, sivustot ja laitteet, joihin sanot kyllä.',
     primaryCta: 'Katso opas',
     secondaryCta: 'Lataa v{version}',
     heroScreenshot: {
@@ -65,31 +65,31 @@ export const fi: Messages = {
       caption: 'Claude Code pyörii turvallisesti Sandbox-Itissä — ilman muistettavia komentoja.',
       windowTitle: 'Sandbox-It — Suojattu istunto',
     },
-    problemEyebrow: 'Miksi tällä on väliä',
-    problemTitle: 'Ohjelmiston ei pitäisi olla musta laatikko.',
+    problemEyebrow: 'Miksi hiekkalaatikko?',
+    problemTitle: 'Sovelluksesi eivät tarvitse avaimia koko taloon.',
     problemSubtitle:
-      'Sinun ei pitäisi joutua antamaan jokaiselle ohjelmalle pääsyä koko tietokoneeseesi vain tehdäksesi työtä.',
+      'Keskusteluohjelma tai koodiapuri tarvitsee vain muutaman kansion ja sivuston — ei koko tietokonettasi.',
     problems: [
       {
         number: '01',
-        title: 'Tavalliset sovellukset näkevät liikaa',
-        body: 'Työpöytäohjelmat voivat lukea henkilökohtaisia tiedostoja, selaimen profiileja ja kirjautumisia — sekä lähettää tietoja kysymättä selkeästi.',
+        title: 'Tavalliset sovellukset ovat hieman liian uteliaita',
+        body: 'Oletuksena useimmat ohjelmat voivat kurkistaa tiedostoihisi, selaimen profiileihin ja tallennettuihin kirjautumisiin — vaikkei niillä olisi siihen mitään syytä.',
       },
       {
         number: '02',
-        title: 'Tekoälyagentit toimivat itsenäisesti',
-        body: 'Koodausagentit lukevat ulkopuolisia tiedostoja, ajavat työkaluja ja seuraavat ohjeita. Yksi piilotettu käsky voi päästä käsiksi SSH- tai pilviavaimiisi.',
+        title: 'Tekoälyapurit ovat innokkaita — joskus turhankin',
+        body: 'Koodausagentit lukevat tiedostoja, ajavat komentoja ja improvisoivat. Selkeä työtila pitää SSH-avaimet, pilvitunnukset ja omat kansiot turvallisesti sivussa.',
       },
       {
         number: '03',
-        title: 'Oikea eristys on liian monimutkaista',
-        body: 'Käyttöjärjestelmässäsi on vahvat suojaukset (bubblewrap, seccomp, Seatbelt), mutta niiden käsin asettaminen vaatii asiantuntijan.',
+        title: 'Järjestelmän hiekkalaatikko vaatii yleensä ohjekirjan',
+        body: 'Käyttöjärjestelmässäsi on jo hyvät sisäänrakennetut suojamuurit (bubblewrap, seccomp, Seatbelt), mutta niiden käsin säätäminen ei ole kenenkään unelma-iltapäivä.',
       },
     ],
     promiseEyebrow: 'Miten Sandbox-It auttaa',
-    promiseTitle: 'Vahva suoja kolmessa helpossa vaiheessa.',
+    promiseTitle: 'Jämäkkä suoja kolmessa helpossa vaiheessa.',
     promiseSubtitle:
-      'Sandbox-It hoitaa vaikeat asetukset taustalla, joten kuka tahansa voi suojata sovelluksen alle minuutissa.',
+      'Sandbox-It hoitaa hankalat asetukset taustalla, joten kuka tahansa voi laittaa sovelluksen hiekkalaatikkoon alle minuutissa.',
     steps: [
       {
         number: '1',
@@ -197,7 +197,7 @@ export const fi: Messages = {
           summary: 'Päätä, mitä kansioita sovellus saa lukea tai muokata.',
           points: [
             'Anna pääsy vain tarvittaviin kansioihin, kuten projektiin tai Latauksiin.',
-            'Estä arkaluontoiset kansiot erikseen vahinkojen varalta.',
+            'Pidä arkaluontoiset kansiot pois päältä, ettei vahinkoja pääse sattumaan.',
             'Sovelluksen oma asetuskansio pysyy suojattuna automaattisesti.',
           ],
           screenshotMeta: {
@@ -242,7 +242,7 @@ export const fi: Messages = {
           id: 'credentials',
           label: 'Tunnukset',
           screenshot: 'tab-credentials',
-          summary: 'Piilota salaiset avaimet, kirjautumistiedostot ja tokenit uteliailta sovelluksilta.',
+          summary: 'Pidä salaiset avaimet, kirjautumistiedostot ja tokenit siististi poissa näkyvistä.',
           points: [
             'Estä tai peitä ~/.ssh, ~/.aws ja tokentiedostot sovelluskohtaisesti.',
             'Pidä salaiset ympäristömuuttujat poissa turhista ohjelmista.',
@@ -266,7 +266,7 @@ export const fi: Messages = {
           ],
           screenshotMeta: {
             alt: 'Tapahtumat-välilehti niputettuine estoineen ja Salli/Estä-painikkeineen.',
-            caption: 'Selkeä loki, jossa Salli ja Estä ovat yhden napsautuksen päässä.',
+            caption: 'Selkeä loki, jossa Salli ja Estä ovat yhden napsautuksen päässä sekä lukemis-/kirjoitusoikeudet estetyille poluille.',
             windowTitle: 'Välilehti 6 — Tapahtumat',
           },
         },
@@ -291,7 +291,7 @@ export const fi: Messages = {
     step4: {
       label: 'Vaihe 4 / 5',
       title: 'Näe mitä sovellus yrittää — ja vastaa kyllä tai ei',
-      body: 'Mikään ei epäonnistu hiljaisesti. Kun sovellus yrittää avata kielletyn sivuston tai tiedoston, se näkyy selkeästi niputettuna Tapahtumat-välilehdellä.',
+      body: 'Ei arvoituksellisia virheitä. Kun sovellus pyytää sivustoa tai tiedostoa, joka ei vielä ole listalla, se näkyy selkeästi niputettuna Tapahtumat-välilehdellä.',
       bullets: [
         'Salli tai Estä päivittää sivustosäännöt välittömästi käynnissä olevaan istuntoon.',
         'Tiedostosäännöt asetetaan käynnistyksessä, joten kansion salliminen tarjoaa Käynnistä uudelleen -napin.',
@@ -331,29 +331,29 @@ export const fi: Messages = {
     eyebrow: 'Turvallisuus ja ominaisuudet',
     title: 'Selkeä suoja. Rehelliset rajat.',
     subtitle:
-      'Sandbox-It käyttää käyttöjärjestelmän omaa ytimen suojausta — ei valehälytyksiä — ja kertoo avoimesti rajoistaan.',
-    protectsTitle: 'Miltä se suojaa',
+      'Sandbox-It käyttää käyttöjärjestelmän sisäänrakennettuja hiekkalaatikkosääntöjä — ilman ärsyttäviä ponnahdusikkunoita — ja kertoo rehellisesti, mitä se voi ja ei voi tehdä.',
+    protectsTitle: 'Mielenrauhaa arkeen',
     protectsSubtitle:
-      'Neljä arkista riskiä, jotka katoavat kun jokainen sovellus näkee vain tarvitsemansa.',
+      'Neljä tavallista huolta, jotka katoavat kun jokainen sovellus näkee vain tarvitsemansa.',
     pillars: [
       {
-        title: 'Tunnusten varkaus',
-        body: 'Pidä SSH-avaimet, pilvitunnukset ja salaiset tokenit piilossa tai peitettyinä sovelluskohtaisesti.',
+        title: 'Yksityiset avaimet pysyvät yksityisinä',
+        body: 'Pidä SSH-avaimet, pilvitunnukset ja tokenit siististi piilossa tai peitettyinä sovelluskohtaisesti.',
         example: 'Esimerkki: koodausapuri muokkaa projektiasi näkemättä ~/.ssh- tai ~/.aws-kansioita.',
       },
       {
-        title: 'Huomaamaton tietovuoto',
-        body: 'Lähtevä verkkoliikenne käyttää selkeitä sallittujen listojen sääntöjä. Avoin internet on aina valinnainen.',
+        title: 'Ei yllätyksellisiä puheluita kotiin',
+        body: 'Lähtevä verkkoliikenne käyttää selkeitä listoja. Avoin internet on aina sinun valintasi.',
         example: 'Esimerkki: estä tuntemattomat telemetriapalvelimet ja pidä tarvitsemasi sivusto toiminnassa.',
       },
       {
-        title: 'Tahattomat tiedostomuutokset',
-        body: 'Jos manipuloitu tekoälyagentti tai riippuvuus yrittää muokata muita tiedostoja, ydin pysäyttää sen.',
+        title: 'Ei harhailevia tiedostomuutoksia',
+        body: 'Jos liian innokas tekoälyagentti tai paketti yrittää muokata muita tiedostoja, järjestelmä sanoo kohteliaasti ei.',
         example: 'Esimerkki: salli kirjoitus vain yhteen projektikansioon ja suojaa muu kotikansio.',
       },
       {
-        title: 'Laitteiden salakäyttö',
-        body: 'Kamera, mikrofoni, näyttö, GPU, leikepöytä ja pääte vaativat selkeän valinnan.',
+        title: 'Kamera & mikrofoni vain kutsusta',
+        body: 'Kamera, mikrofoni, näyttö, GPU, leikepöytä ja pääte ovat helppoja päälle/pois-valintoja.',
         example: 'Esimerkki: käytä selainta verkossa kamera ja mikrofoni suljettuina.',
       },
     ],
@@ -429,7 +429,7 @@ export const fi: Messages = {
     ],
     noWindowsNote: 'Natiivia Windowsia ei vielä tueta (käytä Windowsissa WSL2 / WSLg).',
     nextTitle: 'Valmis kokeilemaan Sandbox-Itiä?',
-    nextBody: 'Lataa uusin versio järjestelmällesi ja suojaa ensimmäinen sovelluksesi noin minuutissa.',
+    nextBody: 'Lataa uusin versio järjestelmällesi ja eristä ensimmäinen sovelluksesi noin minuutissa.',
     nextCta: 'Siirry lataukseen',
   },
   download: {

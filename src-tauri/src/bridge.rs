@@ -233,23 +233,30 @@ fn handle_bridge_client(app: AppHandle, stream: UnixStream) {
     };
 
     let (cmd_tx, cmd_rx) = mpsc::channel::<BridgeCommand>();
+    // Only the exact sentinel path for this profile is trusted: the watcher
+    // unlinks whatever it reads, so a client-supplied path must not be able
+    // to point it at an arbitrary file.
     let resolved_failfile = (!profile.backends.is_empty()).then(|| {
-        if failfile.is_empty() {
-            crate::backends::backend_failfile_path(&profile_id)
+        let expected = crate::backends::backend_failfile_path(&profile_id);
+        let candidate = std::path::PathBuf::from(&failfile);
+        if candidate == expected {
+            candidate
         } else {
-            std::path::PathBuf::from(failfile)
+            expected
         }
     });
 
     let manager = app.state::<SessionManager>();
-    let session_id = manager.register_bridge_session(
+    let Some(session_id) = manager.register_bridge_session(
         &app,
         profile,
         pid,
         cmd_tx,
         resolved_failfile,
         can_restart,
-    );
+    ) else {
+        return;
+    };
 
     // Writer thread pushing ControlLine / Stop / Restart messages back to `--run` client
     std::thread::spawn(move || {
@@ -370,6 +377,10 @@ pub fn run_headless_profile(profile_id: &str) -> i32 {
                 return 1;
             }
         };
+        // Headless runs must not re-save the profile (that would clobber
+        // concurrent GUI edits), so normalize invariants in memory: the
+        // wrapper derives its frontend args from target.parameters.
+        crate::profiles::schema::sync_profile_invariants(&mut profile);
 
         let sidecar_path = match resolve_sidecar_path_headless() {
             Ok(p) => p,
@@ -388,19 +399,17 @@ pub fn run_headless_profile(profile_id: &str) -> i32 {
         };
 
         // Ensure runtime .sandbox.json includes isolated per-profile app-data allowWrite,
-        // preserving any previously resolved seccomp applyPath.
+        // preserving any previously resolved seccomp applyPath. Runtime only:
+        // re-saving the whole profile would clobber concurrent GUI edits.
         let existing_seccomp = fs::read_to_string(&runtime_path)
             .ok()
             .and_then(|raw| serde_json::from_str::<crate::profiles::schema::SandboxRuntimeConfig>(&raw).ok())
             .and_then(|cfg| cfg.seccomp)
             .and_then(|s| s.apply_path)
             .map(std::path::PathBuf::from);
-        match store.save(&mut profile, existing_seccomp.as_deref()) {
-            Ok(updated) => profile = updated,
-            Err(err) => {
-                eprintln!("sandbox-it: {err}");
-                return 1;
-            }
+        if let Err(err) = store.write_runtime_only(&profile, existing_seccomp.as_deref()) {
+            eprintln!("sandbox-it: {err}");
+            return 1;
         }
 
         if profile.backends.is_empty() {
@@ -598,14 +607,14 @@ fn run_with_tray_bridge(
                     }
                     BridgeServerMsg::Stop => {
                         if !exited_flag.load(Ordering::SeqCst) {
-                            crate::sessions::signal_session_tree(pid, libc::SIGTERM);
+                            crate::conflicts::signal_session_tree(pid, libc::SIGTERM);
                         }
                         break;
                     }
                     BridgeServerMsg::Restart => {
                         restart_flag.store(true, Ordering::SeqCst);
                         if !exited_flag.load(Ordering::SeqCst) {
-                            crate::sessions::signal_session_tree(pid, libc::SIGTERM);
+                            crate::conflicts::signal_session_tree(pid, libc::SIGTERM);
                             for _ in 0..40 {
                                 if exited_flag.load(Ordering::SeqCst) {
                                     break;
@@ -613,7 +622,7 @@ fn run_with_tray_bridge(
                                 std::thread::sleep(std::time::Duration::from_millis(50));
                             }
                             if !exited_flag.load(Ordering::SeqCst) {
-                                crate::sessions::signal_session_tree(pid, libc::SIGKILL);
+                                crate::conflicts::signal_session_tree(pid, libc::SIGKILL);
                             }
                         }
                         break;

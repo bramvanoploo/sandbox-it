@@ -14,9 +14,22 @@
   import Button from '$lib/components/ui/button/Button.svelte';
   import Card from '$lib/components/ui/card/Card.svelte';
   import Input from '$lib/components/ui/input/Input.svelte';
+  import Menu from '$lib/components/ui/menu/Menu.svelte';
+  import { hasReadAccess } from '$lib/app-compat';
   import { filterAndSortActivity, groupActivity, sessionsApi, type ActivityGroup } from '$lib/api/sessions';
   import type { AppProfile } from '$lib/types/profile';
-  import type { ActivityEntry, ActivityKind } from '$lib/types/session';
+  import type { ActivityEntry, ActivityKind, PathGrant } from '$lib/types/session';
+
+  type GrantMenuItem = { value: PathGrant; label: string };
+
+  const READ_BLOCKED_GRANTS: GrantMenuItem[] = [
+    { value: 'read', label: 'Allow read' },
+    { value: 'read_write', label: 'Allow read and write' },
+  ];
+  const HIDDEN_PATH_GRANTS: GrantMenuItem[] = [
+    { value: 'write', label: 'Allow write' },
+    { value: 'read_write', label: 'Allow read and write' },
+  ];
 
   interface Props {
     profile: AppProfile;
@@ -104,15 +117,19 @@
     }
   }
 
-  async function allowPath(entry: ActivityEntry) {
+  async function allowPath(entry: ActivityEntry, grant: PathGrant) {
     inFlightTarget = entry.target;
     actionMessage = null;
     try {
-      await sessionsApi.allowBlockedPath(profile.id, entry.target, entry.readBlocked === true);
-      // Filesystem enforcement (bwrap binds / Seatbelt) is fixed at launch —
-      // unlike network rules, this grant only takes effect on the next launch.
-      actionMessage = `Allowed ${entry.target} in ${profile.name}'s rules — applies on next launch.`;
-      onMarkRestartPending?.();
+      const changed = await sessionsApi.allowBlockedPath(profile.id, entry.target, grant);
+      if (changed) {
+        // Filesystem enforcement (bwrap binds / Seatbelt) is fixed at launch —
+        // unlike network rules, this grant only takes effect on the next launch.
+        actionMessage = `Allowed ${entry.target} in ${profile.name}'s rules — applies on next launch.`;
+        onMarkRestartPending?.();
+      } else {
+        actionMessage = `${entry.target} is already allowed in ${profile.name}'s rules.`;
+      }
     } catch (err) {
       actionMessage = err instanceof Error ? err.message : String(err);
     } finally {
@@ -317,15 +334,38 @@
               {/if}
 
               {#if rep.kind === 'files' && rep.outcome === 'blocked'}
-                <Button
-                  variant="outline"
-                  size="sm"
-                  disabled={inFlightTarget === rep.target}
-                  onclick={() => allowPath(rep)}
-                >
-                  <Check class="size-3" />
-                  Allow {rep.readBlocked ? 'read' : 'write'}
-                </Button>
+                <!-- Grant affordances for blocked file entries. A write-only grant
+                     cannot fix a read denial, so read-blocked entries offer
+                     "Allow read" / "Allow read and write" only. A readable path
+                     needs only write permission added, so it keeps a plain
+                     "Allow write" button. A hidden path offers "Allow write" /
+                     "Allow read and write" — on macOS a write-only grant still
+                     leaves reads denied by the denyRead mask. -->
+                {#if rep.readBlocked === true}
+                  <Menu
+                    label="Allow"
+                    items={READ_BLOCKED_GRANTS}
+                    disabled={inFlightTarget === rep.target}
+                    onselect={(grant) => allowPath(rep, grant)}
+                  />
+                {:else if hasReadAccess(profile, rep.target)}
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    disabled={inFlightTarget === rep.target}
+                    onclick={() => allowPath(rep, 'write')}
+                  >
+                    <Check class="size-3" />
+                    Allow write
+                  </Button>
+                {:else}
+                  <Menu
+                    label="Allow"
+                    items={HIDDEN_PATH_GRANTS}
+                    disabled={inFlightTarget === rep.target}
+                    onselect={(grant) => allowPath(rep, grant)}
+                  />
+                {/if}
               {/if}
             </div>
 

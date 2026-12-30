@@ -55,9 +55,9 @@ export const fr: Messages = {
   },
   home: {
     badge: 'v{version} · Linux, WSL2 & macOS',
-    title: 'Contrôlez ce que vos applications — et agents IA — peuvent toucher.',
+    title: 'Décidez de ce que vos apps — et agents IA — peuvent atteindre.',
     subtitle:
-      'La plupart des logiciels fonctionnent comme une boîte noire, et les outils IA modernes prennent des initiatives. Sandbox-It place chaque app dans un espace sûr avec uniquement les dossiers, sites et appareils que vous autorisez.',
+      'Les apps peuvent être un peu curieuses, et les assistants IA adorent se promener. Sandbox-It offre à chacun un espace bien rangé avec uniquement les dossiers, sites et appareils que vous autorisez.',
     primaryCta: 'Suivre la visite guidée',
     secondaryCta: 'Télécharger v{version}',
     heroScreenshot: {
@@ -65,31 +65,31 @@ export const fr: Messages = {
       caption: 'Claude Code tourne en sécurité dans Sandbox-It — sans commande à mémoriser.',
       windowTitle: 'Sandbox-It — Session protégée',
     },
-    problemEyebrow: 'Pourquoi c’est important',
-    problemTitle: 'Un logiciel ne devrait pas être une boîte noire.',
+    problemEyebrow: 'Pourquoi isoler ?',
+    problemTitle: 'Vos apps n’ont pas besoin des clés de toute la maison.',
     problemSubtitle:
-      'Vous ne devriez pas avoir à confier tout votre ordinateur à chaque programme simplement pour l’utiliser.',
+      'Une messagerie ou un assistant de code n’a besoin que de quelques dossiers et sites — pas de tout votre ordinateur.',
     problems: [
       {
         number: '01',
-        title: 'Les apps du quotidien en voient trop',
-        body: 'Les logiciels classiques peuvent lire vos documents personnels, profils de navigateur et identifiants — et envoyer des données sans demander clairement.',
+        title: 'Les apps du quotidien sont un peu trop curieuses',
+        body: 'Par défaut, la plupart des logiciels peuvent jeter un œil à vos documents, profils de navigateur et identifiants — même sans bonne raison.',
       },
       {
         number: '02',
-        title: 'Les agents IA agissent seuls',
-        body: 'Les assistants de code lisent des fichiers externes, lancent des outils et suivent des instructions. Une seule consigne piégée peut atteindre vos clés SSH ou cloud.',
+        title: 'Les assistants IA sont zélés — parfois un peu trop',
+        body: 'Les agents de code lisent des fichiers, lancent des commandes et improvisent. Un espace clair garde vos clés SSH, jetons cloud et dossiers personnels hors de portée.',
       },
       {
         number: '03',
-        title: 'Le vrai sandboxing est trop technique',
-        body: 'Votre système dispose déjà de protections solides (bubblewrap, seccomp, Seatbelt), mais les configurer à la main demande un expert.',
+        title: 'Le sandboxing système demande d’habitude un manuel',
+        body: 'Votre système dispose déjà d’excellents murs intégrés (bubblewrap, seccomp, Seatbelt), mais les configurer à la main ne fait rêver personne un dimanche après-midi.',
       },
     ],
     promiseEyebrow: 'Comment Sandbox-It aide',
-    promiseTitle: 'Une vraie protection en trois étapes simples.',
+    promiseTitle: 'Une protection solide en trois étapes simples.',
     promiseSubtitle:
-      'Sandbox-It s’occupe des réglages complexes en coulisses pour que chacun puisse protéger une app en moins d’une minute.',
+      'Sandbox-It gère les réglages délicats en coulisses pour que chacun puisse isoler une app en moins d’une minute.',
     steps: [
       {
         number: '1',
@@ -197,7 +197,7 @@ export const fr: Messages = {
           summary: 'Choisissez quels dossiers l’app peut lire ou modifier.',
           points: [
             'N’accordez que les dossiers utiles, comme un projet précis ou Téléchargements.',
-            'Bloquez explicitement les zones sensibles pour éviter toute écriture accidentelle.',
+            'Gardez les zones sensibles hors d’atteinte pour éviter toute modification accidentelle.',
             'Le dossier de configuration propre à l’app reste protégé automatiquement.',
           ],
           screenshotMeta: {
@@ -242,7 +242,7 @@ export const fr: Messages = {
           id: 'credentials',
           label: 'Identifiants',
           screenshot: 'tab-credentials',
-          summary: 'Cachez vos clés secrètes, fichiers de connexion et jetons aux apps indiscrètes.',
+          summary: 'Gardez vos clés secrètes, fichiers de connexion et jetons bien à l’abri des regards.',
           points: [
             'Bloquez ou masquez ~/.ssh, ~/.aws et vos fichiers de jetons par application.',
             'Écartez les variables d’environnement sensibles des apps qui n’en ont pas besoin.',
@@ -266,7 +266,7 @@ export const fr: Messages = {
           ],
           screenshotMeta: {
             alt: 'Onglet Activité avec tentatives bloquées regroupées et boutons Autoriser/Refuser.',
-            caption: 'Un journal lisible avec des boutons simples Autoriser et Refuser.',
+            caption: 'Un journal lisible avec des boutons simples Autoriser et Refuser, et des accès lecture/écriture pour les chemins bloqués.',
             windowTitle: 'Onglet 6 — Activité',
           },
         },
@@ -291,7 +291,7 @@ export const fr: Messages = {
     step4: {
       label: 'Étape 4 sur 5',
       title: 'Voyez ce qu’une app essaie — et répondez oui ou non',
-      body: 'Rien n’échoue en silence. Quand une app tente d’ouvrir un site ou un fichier non autorisé, cela apparaît clairement regroupé dans l’onglet Activité.',
+      body: 'Plus d’erreurs mystérieuses. Quand une app demande un site ou un fichier absent de sa liste, cela apparaît proprement regroupé dans l’onglet Activité.',
       bullets: [
         'Autoriser ou Bloquer un site met à jour la session en cours immédiatement.',
         'Les règles de fichiers sont fixées au démarrage : autoriser un dossier propose un bouton Redémarrer.',
@@ -331,29 +331,29 @@ export const fr: Messages = {
     eyebrow: 'Sécurité & fonctionnalités',
     title: 'Protection claire. Limites honnêtes.',
     subtitle:
-      'Sandbox-It s’appuie sur le noyau de votre système — jamais sur de fausses alertes — et reste transparent sur ce qu’il fait.',
-    protectsTitle: 'Contre quoi il vous protège',
+      'Sandbox-It utilise les règles de bac à sable intégrées à votre système — sans pop-ups agaçants — et reste franc sur ce qu’il fait et ne fait pas.',
+    protectsTitle: 'La tranquillité au quotidien',
     protectsSubtitle:
-      'Quatre risques quotidiens qui disparaissent quand chaque app ne voit que le nécessaire.',
+      'Quatre soucis courants qui disparaissent quand chaque app ne voit que le nécessaire.',
     pillars: [
       {
-        title: 'Vol d’identifiants',
-        body: 'Gardez vos clés SSH, accès cloud et fichiers de jetons cachés ou masqués par application.',
+        title: 'Vos clés privées restent privées',
+        body: 'Gardez vos clés SSH, accès cloud et fichiers de jetons sagement cachés ou masqués par application.',
         example: 'Exemple : un assistant de code modifie votre projet sans jamais voir ~/.ssh ni ~/.aws.',
       },
       {
-        title: 'Fuite silencieuse de données',
-        body: 'Le réseau sortant fonctionne par listes explicites de domaines et ports. L’internet ouvert reste optionnel.',
+        title: 'Pas d’appels surprise vers l’extérieur',
+        body: 'Le réseau sortant fonctionne par listes claires de domaines et ports. L’internet ouvert reste toujours votre choix.',
         example: 'Exemple : bloquez des serveurs de télémétrie tout en gardant le site utile.',
       },
       {
-        title: 'Écritures non désirées',
-        body: 'Si un agent IA manipulé ou une dépendance tente de modifier d’autres fichiers, le noyau l’arrête.',
+        title: 'Aucune écriture égarée',
+        body: 'Si un agent IA un peu trop zélé ou un paquet douteux vise d’autres fichiers, le système dit poliment non.',
         example: 'Exemple : autorisez l’écriture dans un seul dossier projet et protégez le reste.',
       },
       {
-        title: 'Accès discret au matériel',
-        body: 'Caméra, micro, écran, GPU, presse-papiers et terminal sont des choix explicites.',
+        title: 'Caméra & micro sur invitation',
+        body: 'Caméra, micro, écran, GPU, presse-papiers et terminal sont de simples interrupteurs oui/non.',
         example: 'Exemple : laissez votre navigateur accéder au web avec micro et caméra coupés.',
       },
     ],
@@ -429,7 +429,7 @@ export const fr: Messages = {
     ],
     noWindowsNote: 'Windows natif n’est pas encore pris en charge (utilisez WSL2 / WSLg).',
     nextTitle: 'Prêt à essayer Sandbox-It ?',
-    nextBody: 'Téléchargez la dernière version et protégez votre première app en environ 60 secondes.',
+    nextBody: 'Téléchargez la dernière version et isolez votre première app en une minute environ.',
     nextCta: 'Aller au téléchargement',
   },
   download: {

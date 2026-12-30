@@ -34,8 +34,8 @@ pub struct ActivityEntry {
     pub count: u32,
     pub outcome: ActivityOutcome,
     pub kind: ActivityKind,
-    /// macOS Seatbelt labels read denials as filesystem events too; the Allow
-    /// action grants reads for these and writes otherwise.
+    /// macOS Seatbelt labels read denials as filesystem events too; Activity
+    /// offers read vs read+write grants for these, write grants otherwise.
     #[serde(default)]
     pub read_blocked: bool,
     pub target: String,

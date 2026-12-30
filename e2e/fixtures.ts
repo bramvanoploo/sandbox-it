@@ -143,6 +143,17 @@ const fsDisabledProfile = makeProfile('e2e-fs-disabled', 'E2E FS Disabled', {
   },
 });
 
+// A hidden region: a write-blocked target under denyRead offers a dropdown
+// ("Allow write" / "Allow read and write"), because a write-only grant cannot
+// restore reads on macOS.
+const hiddenProfile = makeProfile('e2e-hidden', 'E2E Hidden', {
+  sandbox: {
+    capabilities: caps,
+    network: { allowedDomains: [], deniedDomains: [] },
+    filesystem: { denyRead: ['~/E2E-Hidden'], allowWrite: [], denyWrite: [] },
+  },
+});
+
 const profiles = [
   browserProfile,
   customProfile,
@@ -154,6 +165,7 @@ const profiles = [
   compatProfile,
   displayOffProfile,
   fsDisabledProfile,
+  hiddenProfile,
 ];
 
 const customPresets = [
@@ -284,7 +296,7 @@ export const { test, expect } = createTauriTest({
         ],
       },
     ],
-    list_profiles: () => E2E_PROFILES,
+    list_profiles: () => ({ profiles: E2E_PROFILES, warnings: [] }),
     list_sessions: () => [],
     list_activity: () => E2E_ACTIVITY,
     get_preset_baseline: (args) =>
@@ -304,7 +316,7 @@ export const { test, expect } = createTauriTest({
     'plugin:webview|set_webview_zoom': () => null,
     list_custom_presets: () => E2E_CUSTOM_PRESETS,
     check_launch_conflicts: () => [],
-    allow_blocked_path: () => undefined,
+    allow_blocked_path: () => true,
     launch_app: () => E2E_SESSION,
     get_update_state: () => E2E_UPDATE,
     dismiss_update: () => undefined,

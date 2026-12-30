@@ -45,7 +45,10 @@ sandboxed app is running.
 - `prompts.alwaysAllowed*` are mirrored into `network.allowedDomains` / `filesystem.allowWrite`;
   `muted*` only suppress an ask that would deny anyway. Both collapse without losing anything.
 - Activity entries are already deduped with a `count` and `lastSeen`. Network rows get live
-  Allow/Block, file rows get Allow (next launch, offered as a restart while the app runs), including read-blocked rows (Allow read).
+  Allow/Block; file rows get a grant on the group row (next launch, offered as a restart while the
+  app runs): read-blocked rows offer Allow read / Allow read and write, write-blocked rows offer
+  Allow write / Allow read and write. Write grants also record the path as the app's own data dir
+  (identity-protected on preset switches); glob-metacharacter paths are stored literal.
 
 ## Approaches
 
@@ -95,7 +98,8 @@ sandboxed app is running.
 - After a filesystem grant while an app is running, Activity offers **Restart**. GUI-launched
   sessions stop and relaunch; bridged `--run` sessions advertising `canRestart` receive
   `BridgeServerMsg::Restart` so the owning CLI process restarts the sidecar in place with
-  its TTY still attached.
+  its TTY still attached. Bridged sessions that do not advertise `canRestart` fall back to the
+  GUI path: the bridge stops the sidecar and the app relaunches from the GUI (terminal detached).
 
 ## Left to the builder
 

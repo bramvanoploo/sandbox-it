@@ -1,0 +1,8 @@
+id = "koboldcpp"
+name = "KoboldCPP"
+category = "background-service"
+app_type = "cli"
+tier = "curated"
+
+[match]
+binaries = ["koboldcpp"]

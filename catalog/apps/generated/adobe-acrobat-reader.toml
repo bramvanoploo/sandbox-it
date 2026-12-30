@@ -1,8 +1,0 @@
-id = "adobe-acrobat-reader"
-name = "adobe-acrobat-reader"
-category = "desktop-utility"
-app_type = "gui"
-tier = "generated"
-
-[match]
-binaries = ["adobe-acrobat-reader"]

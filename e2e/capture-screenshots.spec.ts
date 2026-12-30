@@ -416,7 +416,7 @@ const installedApps = [
 ];
 
 const envResult = {
-  version: '0.10.0',
+  version: '0.10.1',
   dependencies: { errors: [], warnings: [] },
   hostEnvironment: {
     platform: 'linux',
@@ -482,7 +482,7 @@ const { test, expect } = createTauriTest({
     }),
     check_env: () => SS_ENV,
     list_categories: () => SS_CATEGORIES,
-    list_profiles: () => SS_PROFILES,
+    list_profiles: () => ({ profiles: SS_PROFILES, warnings: [] }),
     list_sessions: () => SS_SESSIONS,
     list_activity: (args) =>
       args?.profileId === 'claude-code' ? SS_ACTIVITY : [],

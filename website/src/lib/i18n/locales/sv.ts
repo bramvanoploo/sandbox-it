@@ -55,9 +55,9 @@ export const sv: Messages = {
   },
   home: {
     badge: 'v{version} · Linux, WSL2 & macOS',
-    title: 'Bestäm vad dina appar — och AI-agenter — får röra.',
+    title: 'Bestäm vad dina appar — och AI-agenter — får nå.',
     subtitle:
-      'De flesta program fungerar som en svart låda, och moderna AI-verktyg har en egen vilja. Sandbox-It placerar varje app i ett säkert rum med bara de mappar, webbplatser och enheter du godkänner.',
+      'Appar kan vara lite nyfikna, och AI-hjälpare älskar att strosa runt. Sandbox-It ger varje app en prydlig arbetsyta med bara de mappar, webbplatser och enheter du säger ja till.',
     primaryCta: 'Följ guiden',
     secondaryCta: 'Ladda ner v{version}',
     heroScreenshot: {
@@ -65,31 +65,31 @@ export const sv: Messages = {
       caption: 'Claude Code körs säkert i Sandbox-It — utan kommandon att komma ihåg.',
       windowTitle: 'Sandbox-It — Skyddad session',
     },
-    problemEyebrow: 'Varför det spelar roll',
-    problemTitle: 'Programvara ska inte vara en svart låda.',
+    problemEyebrow: 'Varför sandboxing?',
+    problemTitle: 'Dina appar behöver inte nycklarna till hela huset.',
     problemSubtitle:
-      'Du ska inte behöva ge varje program fri tillgång till hela datorn bara för att få jobbet gjort.',
+      'En chattapp eller kodhjälpare behöver bara några mappar och sajter — inte hela din dator.',
     problems: [
       {
         number: '01',
-        title: 'Vanliga appar ser för mycket',
-        body: 'Skrivbordsprogram kan läsa personliga dokument, webbläsarprofiler och sparade inloggningar — och skicka data utan att fråga tydligt.',
+        title: 'Vanliga appar är lite för nyfikna',
+        body: 'Som standard kan de flesta program kika i dina dokument, webbläsarprofiler och sparade inloggningar — även utan någon bra anledning.',
       },
       {
         number: '02',
-        title: 'AI-agenter agerar på egen hand',
-        body: 'Kodagenter och AI-verktyg läser opålitliga filer, kör kommandon och följer instruktioner. En dold instruktion kan nå dina SSH-nycklar eller molninloggningar.',
+        title: 'AI-hjälpare är ivriga — ibland lite väl ivriga',
+        body: 'Kodagenter och AI-verktyg läser filer, kör kommandon och improviserar. En tydlig arbetsyta håller SSH-nycklar, molntokens och privata mappar utom skotthåll.',
       },
       {
         number: '03',
-        title: 'Riktig sandboxing är för teknisk',
-        body: 'Ditt operativsystem har redan starka skyddsväggar (bubblewrap, seccomp, Seatbelt), men att ställa in dem manuellt kräver expertis.',
+        title: 'OS-sandboxing kräver oftast en handbok',
+        body: 'Ditt operativsystem har redan bra inbyggda väggar (bubblewrap, seccomp, Seatbelt), men att ställa in dem för hand är ingens idé om en kul eftermiddag.',
       },
     ],
     promiseEyebrow: 'Så hjälper Sandbox-It',
-    promiseTitle: 'Stark säkerhet i tre enkla steg.',
+    promiseTitle: 'Tryggt skydd i tre enkla steg.',
     promiseSubtitle:
-      'Sandbox-It sköter det svåra i bakgrunden så att vem som helst kan skydda en app på under en minut.',
+      'Sandbox-It sköter det kluriga i bakgrunden så att vem som helst kan sandboxa en app på under en minut.',
     steps: [
       {
         number: '1',
@@ -197,7 +197,7 @@ export const sv: Messages = {
           summary: 'Bestäm vilka mappar appen får läsa eller spara filer i.',
           points: [
             'Ge bara tillgång till det som behövs, som en projektmapp eller Hämtade filer.',
-            'Blockera känsliga områden uttryckligen mot oavsiktliga ändringar.',
+            'Håll känsliga mappar förbjudna så att inga misstag råkar ske.',
             'Appens egen konfigurationsmapp skyddas automatiskt mot trasiga blockeringar.',
           ],
           screenshotMeta: {
@@ -242,7 +242,7 @@ export const sv: Messages = {
           id: 'credentials',
           label: 'Inloggningar',
           screenshot: 'tab-credentials',
-          summary: 'Dölj hemliga nycklar, inloggningsfiler och tokens från nyfikna appar.',
+          summary: 'Håll hemliga nycklar, inloggningsfiler och tokens prydligt utom synhåll.',
           points: [
             'Blockera eller maskera ~/.ssh, ~/.aws och tokenfiler per app.',
             'Håll hemliga miljövariabler borta från appar som inte behöver dem.',
@@ -266,7 +266,7 @@ export const sv: Messages = {
           ],
           screenshotMeta: {
             alt: 'Fliken Aktivitet med grupperade blockeringar och knappar för Tillåt och Neka.',
-            caption: 'Lättlästa loggar med enkla knappar för Tillåt och Neka.',
+            caption: 'Lättlästa loggar med enkla knappar för Tillåt och Neka, plus läs-/skrivbeviljningar för blockerade sökvägar.',
             windowTitle: 'Flik 6 — Aktivitet',
           },
         },
@@ -291,7 +291,7 @@ export const sv: Messages = {
     step4: {
       label: 'Steg 4 av 5',
       title: 'Se vad en app försöker göra — och säg ja eller nej',
-      body: 'Inget misslyckas i det tysta. När en app försöker nå en webbplats eller fil som inte är tillåten visas det grupperat under Aktivitet.',
+      body: 'Inga mystiska fel. När en app frågar efter en webbplats eller fil som ännu inte står på listan visas det snyggt grupperat under Aktivitet.',
       bullets: [
         'Ett klick på Tillåt eller Neka uppdaterar webbregler direkt i en aktiv session.',
         'Filregler bestäms vid start, så att tillåta en mapp erbjuder en snabb Starta om-knapp.',
@@ -331,29 +331,29 @@ export const sv: Messages = {
     eyebrow: 'Säkerhet och funktioner',
     title: 'Tydligt skydd. Ärliga gränser.',
     subtitle:
-      'Sandbox-It använder operativsystemets riktiga kärnskydd — inga fejkade varningar — och är öppen med vad den gör.',
-    protectsTitle: 'Vad den skyddar dig mot',
+      'Sandbox-It använder operativsystemets inbyggda sandbox-regler — inga tjatiga popup-rutor — och är rak med vad den kan och inte kan.',
+    protectsTitle: 'Sinnesro i vardagen',
     protectsSubtitle:
-      'Fyra vardagsrisker som försvinner när varje app bara ser det den faktiskt behöver.',
+      'Fyra vanliga bekymmer som försvinner när varje app bara ser det den faktiskt behöver.',
     pillars: [
       {
-        title: 'Stöld av inloggningsuppgifter',
-        body: 'Håll SSH-nycklar, molnnycklar och tokenfiler dolda eller maskerade per app.',
+        title: 'Privata nycklar förblir privata',
+        body: 'Håll SSH-nycklar, molnnycklar och tokenfiler prydligt dolda eller maskerade per app.',
         example: 'Exempel: en kodassistent redigerar projektet utan att någonsin se ~/.ssh eller ~/.aws.',
       },
       {
-        title: 'Tyst dataläckage',
-        body: 'Utgående nätverk använder tydliga tillåtelselistor per domän och port. Öppet internet är alltid valfritt.',
+        title: 'Inga överraskande samtal hem',
+        body: 'Utgående nätverk använder tydliga listor per domän och port. Öppet internet är alltid ditt val.',
         example: 'Exempel: blockera okända telemetriservrar men behåll sidan du använder.',
       },
       {
-        title: 'Oönskade filändringar',
-        body: 'Om en manipulerad AI-agent eller ett paket försöker ändra andra filer stoppar kärnan det.',
+        title: 'Inga förlupna filändringar',
+        body: 'Om en överentusiastisk AI-agent eller ett paket råkar vilja ändra andra filer säger systemet vänligt nej.',
         example: 'Exempel: tillåt skrivning i en enda projektmapp och skydda resten av hemmappen.',
       },
       {
-        title: 'Dold hårdvaruåtkomst',
-        body: 'Kamera, mikrofon, skärm, GPU, urklipp och terminal kräver aktiva val.',
+        title: 'Kamera & mikrofon bara när de bjuds in',
+        body: 'Kamera, mikrofon, skärm, GPU, urklipp och terminal är enkla på/av-val.',
         example: 'Exempel: låt webbläsaren surfa med kamera och mikrofon avstängda.',
       },
     ],
@@ -429,7 +429,7 @@ export const sv: Messages = {
     ],
     noWindowsNote: 'Native Windows stöds ännu inte (använd WSL2 / WSLg på Windows).',
     nextTitle: 'Redo att testa Sandbox-It?',
-    nextBody: 'Hämta den senaste versionen för ditt system och skydda din första app på ungefär 60 sekunder.',
+    nextBody: 'Hämta den senaste versionen för ditt system och sandboxa din första app på ungefär en minut.',
     nextCta: 'Gå till Ladda ner',
   },
   download: {

@@ -17,10 +17,10 @@ pkgbase = sandbox-it
 	depends = socat
 	depends = hicolor-icon-theme
 	source = sandbox-it-0.3.2.tar.gz::https://github.com/bramvanoploo/sandbox-it/archive/refs/tags/v0.3.2.tar.gz
-	source = sandbox-runtime-0.10.0.tar.gz::https://github.com/bramvanoploo/sandbox-runtime/archive/refs/tags/v0.10.0.tar.gz
-	source = bramvanoploo-sandbox-runtime-0.10.0.tgz::https://registry.npmjs.org/@bramvanoploo/sandbox-runtime/-/sandbox-runtime-0.10.0.tgz
+	source = sandbox-runtime-0.10.1.tar.gz::https://github.com/bramvanoploo/sandbox-runtime/archive/refs/tags/v0.10.1.tar.gz
+	source = bramvanoploo-sandbox-runtime-0.10.1.tgz::https://registry.npmjs.org/@bramvanoploo/sandbox-runtime/-/sandbox-runtime-0.10.1.tgz
 	sha256sums = df103eb8030ee4918f1c953399fad5278fa24dd488d494c90c266ff3cc9a8243
-	sha256sums = fc93f0d59eb5cb0f76ce3006d7da8e9e7fabc5c33458406c23a6a01c6fe01416
-	sha256sums = 659566eace05656dd6f1008f3f46d1c4729ab7e040ea2851b6e7b6bd26b567c5
+	sha256sums = a88c6dab1dd0047ec9b88b00562187bf5264fb3ec596e27f765cbe9b672e52f4
+	sha256sums = bc66aaed9779053919b4583c86b7762b6c0a18b9417d7d48b90495eacc2c6006
 
 pkgname = sandbox-it

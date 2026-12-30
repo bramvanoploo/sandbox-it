@@ -24,6 +24,7 @@
     SandboxRuntimeConfig,
   } from '$lib/types/profile';
   import { entryPath } from '$lib/utils';
+  import { persistProfile } from './profile-edit';
 
   interface Props {
     profile: AppProfile;
@@ -265,7 +266,7 @@
       onCustomPresetsChanged();
       // In-place save: the preset now equals the profile's sandbox → nothing customized.
       if (basedOn) {
-        const savedProfile = await profilesApi.saveProfile({ ...profile, customized: false });
+        const savedProfile = await persistProfile({ ...profile, customized: false }, false, profile);
         onUpdated(savedProfile);
       }
       saveName = '';

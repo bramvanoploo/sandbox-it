@@ -55,9 +55,9 @@ export const en: Messages = {
   },
   home: {
     badge: 'v{version} · Linux, WSL2 & macOS',
-    title: 'Control what your apps—and AI agents—can touch.',
+    title: 'Decide what your apps—and AI agents—can reach.',
     subtitle:
-      'Most software works like a black box, and modern AI tools have a mind of their own. Sandbox-It puts each app in a quiet, safe room where it only gets the folders, websites, and devices you approve.',
+      'Apps can be a little nosy, and AI helpers love to wander. Sandbox-It gives each one a tidy workspace with only the folders, websites, and devices you say yes to.',
     primaryCta: 'Take the walkthrough',
     secondaryCta: 'Download v{version}',
     heroScreenshot: {
@@ -65,31 +65,31 @@ export const en: Messages = {
       caption: 'Claude Code running safely inside Sandbox-It — no commands to memorize.',
       windowTitle: 'Sandbox-It — Protected Session',
     },
-    problemEyebrow: 'Why this matters',
-    problemTitle: 'Software shouldn’t be a black box.',
+    problemEyebrow: 'Why sandbox?',
+    problemTitle: 'Your apps don’t need the keys to the whole house.',
     problemSubtitle:
-      'You shouldn’t have to trust every program with your entire computer just to get your work done.',
+      'A chat app or coding helper only needs a few folders and sites — not your entire computer.',
     problems: [
       {
         number: '01',
-        title: 'Everyday apps see too much',
-        body: 'Normal desktop programs can read personal documents, browser profiles, and saved logins — and send data out without asking clearly.',
+        title: 'Everyday apps are a bit too curious',
+        body: 'By default, most desktop apps can peek at your documents, browser profiles, and saved logins — even when they have no reason to.',
       },
       {
         number: '02',
-        title: 'AI agents act on their own',
-        body: 'Coding agents and AI harnesses read untrusted files, run tools, and follow prompts. One hidden instruction can reach your SSH keys, cloud tokens, or home folder.',
+        title: 'AI helpers are eager—sometimes too eager',
+        body: 'Coding agents and AI tools read files, run commands, and improvise. Giving them a clear workspace keeps your SSH keys, cloud tokens, and personal folders out of the splash zone.',
       },
       {
         number: '03',
-        title: 'Real sandboxing is too technical',
-        body: 'Your operating system already has strong safety walls (bubblewrap, seccomp, Seatbelt), but configuring them by hand takes an expert.',
+        title: 'OS sandboxing usually takes a manual',
+        body: 'Your operating system already has great built-in walls (bubblewrap, seccomp, Seatbelt), but setting them up by hand is nobody’s idea of a fun afternoon.',
       },
     ],
     promiseEyebrow: 'How Sandbox-It helps',
-    promiseTitle: 'Serious protection, turned into three easy steps.',
+    promiseTitle: 'Solid protection in three easy steps.',
     promiseSubtitle:
-      'Sandbox-It handles the hard setup behind the scenes, so anyone can lock down an app in under a minute.',
+      'Sandbox-It handles the tricky setup behind the scenes, so anyone can sandbox an app in under a minute.',
     steps: [
       {
         number: '1',
@@ -197,7 +197,7 @@ export const en: Messages = {
           summary: 'Decide which folders the app is allowed to read or save files into.',
           points: [
             'Grant only the folders it actually needs, like a single project folder or Downloads.',
-            'Block sensitive areas explicitly so accidental writes cannot happen.',
+            'Keep sensitive folders off-limits so accidental edits never happen.',
             'The app’s own config folder stays protected from broken deny rules automatically.',
           ],
           screenshotMeta: {
@@ -242,7 +242,7 @@ export const en: Messages = {
           id: 'credentials',
           label: 'Credentials',
           screenshot: 'tab-credentials',
-          summary: 'Hide your secret keys, login files, and environment tokens from prying apps.',
+          summary: 'Keep your secret keys, login files, and environment tokens tucked neatly out of sight.',
           points: [
             'Block or mask folders like ~/.ssh, ~/.aws, and token files per application.',
             'Keep secret environment variables out of apps that don’t need them.',
@@ -266,7 +266,7 @@ export const en: Messages = {
           ],
           screenshotMeta: {
             alt: 'Sandbox-It Activity tab showing grouped blocked network and file attempts with Allow and Deny buttons.',
-            caption: 'Clear, human-readable activity logs with one-click Allow and Deny controls.',
+            caption: 'Clear, human-readable activity logs with one-click Allow and Deny, plus read/write grants for blocked paths.',
             windowTitle: 'Tab 6 — Activity',
           },
         },
@@ -291,7 +291,7 @@ export const en: Messages = {
     step4: {
       label: 'Step 4 of 5',
       title: 'See what an app tries — and say yes or no',
-      body: 'Nothing fails in silence. When a running app tries to reach a website or read a file you didn’t allow, it shows up in the Activity tab grouped neatly so it’s never noisy.',
+      body: 'No mystery errors. When a running app asks for a website or file that isn’t on its list yet, it shows up neatly grouped in the Activity tab.',
       bullets: [
         'One-click Allow or Deny for blocked websites updates the running session live.',
         'File rules are fixed when the app starts, so allowing a folder offers a simple one-click Restart.',
@@ -331,29 +331,29 @@ export const en: Messages = {
     eyebrow: 'Safety & features',
     title: 'Clear protection. Honest limits.',
     subtitle:
-      'Sandbox-It uses your operating system’s own kernel enforcement — never fake popups — and stays upfront about what it is and isn’t.',
-    protectsTitle: 'What it protects you from',
+      'Sandbox-It uses your operating system’s built-in sandbox rules — no nagging popups — and stays upfront about what it can and can’t do.',
+    protectsTitle: 'Everyday peace of mind',
     protectsSubtitle:
-      'Four everyday risks that vanish when every app only sees what it actually needs.',
+      'Four common worries that disappear when every app only sees what it actually needs.',
     pillars: [
       {
-        title: 'Credential theft',
-        body: 'Keep SSH keys, cloud credentials, and secret token files hidden or masked per app.',
+        title: 'Private keys stay private',
+        body: 'Keep SSH keys, cloud credentials, and secret token files neatly hidden or masked per app.',
         example: 'Example: a code helper can edit your project without ever seeing ~/.ssh or ~/.aws.',
       },
       {
-        title: 'Silent data exfiltration',
-        body: 'Outgoing network access uses explicit allowlists by domain and port. Open internet is always opt-in.',
+        title: 'No surprise phone-homes',
+        body: 'Outgoing network access uses clear allowlists by domain and port. Open internet is always your choice.',
         example: 'Example: block unknown telemetry servers while keeping the one site you actually use.',
       },
       {
-        title: 'Unintended file writes',
-        body: 'If a prompt-injected AI agent or bad dependency tries to alter unrelated files, the kernel stops it.',
+        title: 'No stray file edits',
+        body: 'If an over-enthusiastic AI agent or rogue package tries to touch unrelated files, the OS politely says no.',
         example: 'Example: allow writing to one project folder while the rest of your home stays out of reach.',
       },
       {
-        title: 'Hardware snooping',
-        body: 'Camera, microphone, display, GPU, clipboard, and terminal access are explicit choices.',
+        title: 'Camera & mic only when invited',
+        body: 'Camera, microphone, display, GPU, clipboard, and terminal access are simple on/off choices.',
         example: 'Example: give your browser full web access with webcam and mic turned off.',
       },
     ],
@@ -429,7 +429,7 @@ export const en: Messages = {
     ],
     noWindowsNote: 'Native Windows is not currently supported (use WSL2 / WSLg on Windows machines).',
     nextTitle: 'Ready to try Sandbox-It?',
-    nextBody: 'Grab the latest release for your platform and protect your first app in about 60 seconds.',
+    nextBody: 'Grab the latest release for your platform and sandbox your first app in about a minute.',
     nextCta: 'Go to Download',
   },
   download: {

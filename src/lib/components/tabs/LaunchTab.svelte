@@ -11,7 +11,7 @@
   import { profilesApi } from '$lib/api/profiles';
   import { sessionsApi } from '$lib/api/sessions';
   import type { AppProfile, AppType, BackendDecl, CommandParameter } from '$lib/types/profile';
-  import { cloneProfile, saveBackends, splitCommandArgs } from './profile-edit';
+  import { cloneProfile, persistProfile, saveBackends, splitCommandArgs } from './profile-edit';
 
   interface Props {
     profile: AppProfile;
@@ -121,7 +121,7 @@
       next.target.chromiumProxyHint = chromiumProxyHint;
       next.useHostAppData = !isMacOS || appType !== 'gui' ? useHostAppData : false;
 
-      const saved = await profilesApi.saveProfile(next);
+      const saved = await persistProfile(next, profile.customized, profile);
       onUpdated(saved);
     } catch (err) {
       saveError = err instanceof Error ? err.message : String(err);

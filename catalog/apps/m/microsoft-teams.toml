@@ -1,8 +1,8 @@
 id = "microsoft-teams"
-name = "microsoft-teams"
+name = "Microsoft Teams"
 category = "productivity-chat"
 app_type = "gui"
-tier = "generated"
+tier = "curated"
 
 [match]
-binaries = ["microsoft-teams"]
+bundle_ids = ["com.microsoft.teams"]

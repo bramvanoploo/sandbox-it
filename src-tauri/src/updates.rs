@@ -11,20 +11,29 @@ const GH_API_ROOT: &str = "https://api.github.com/repos/bramvanoploo/sandbox-it"
 
 /// "v0.4.1" → "0.4.1"; unprefixed tags pass through unchanged.
 pub(crate) fn strip_tag_prefix(tag: &str) -> &str {
-    tag.strip_prefix('v').unwrap_or(tag)
+    tag.strip_prefix(['v', 'V']).unwrap_or(tag)
 }
 
-/// Numeric major.minor.patch compare; unparseable parts count as 0.
-fn parse_version(version: &str) -> [u64; 3] {
+/// Numeric major.minor.patch plus a pre-release flag (a `-` suffix); build
+/// metadata (`+…`) is ignored per semver. Unparseable parts count as 0.
+/// A pre-release sorts below the bare version.
+fn parse_version(version: &str) -> ([u64; 3], bool) {
+    let without_build = version.split('+').next().unwrap_or(version);
+    let (core, prerelease) = match without_build.split_once('-') {
+        Some((core, _)) => (core, true),
+        None => (without_build, false),
+    };
     let mut parts = [0u64; 3];
-    for (i, part) in version.split('.').take(3).enumerate() {
+    for (i, part) in core.split('.').take(3).enumerate() {
         parts[i] = part.trim().parse().unwrap_or(0);
     }
-    parts
+    (parts, prerelease)
 }
 
 pub(crate) fn is_newer(candidate: &str, baseline: &str) -> bool {
-    parse_version(candidate) > parse_version(baseline)
+    let (cand, cand_pre) = parse_version(candidate);
+    let (base, base_pre) = parse_version(baseline);
+    cand > base || (cand == base && base_pre && !cand_pre)
 }
 
 /// Overlay shows once per update: seen empty (first launch) never shows.
@@ -715,7 +724,17 @@ mod tests {
         assert!(!is_newer("garbage", "0.0.1"));
         assert!(is_newer("0.0.2", "garbage"));
         assert_eq!(strip_tag_prefix("v0.4.1"), "0.4.1");
+        assert_eq!(strip_tag_prefix("V0.4.1"), "0.4.1");
         assert_eq!(strip_tag_prefix("0.4.1"), "0.4.1");
+        // A pre-release is older than the bare version, newer than the previous one.
+        assert!(is_newer("0.4.1", "0.4.1-rc1"));
+        assert!(!is_newer("0.4.1-rc1", "0.4.1"));
+        assert!(is_newer("0.4.1-rc1", "0.4.0"));
+        assert!(!is_newer("0.4.1-rc2", "0.4.1-rc1"));
+        // Build metadata does not affect precedence (semver): equal versions.
+        assert!(!is_newer("0.4.1", "0.4.1+build.1"));
+        assert!(!is_newer("0.4.1+build.1", "0.4.1"));
+        assert!(is_newer("0.4.2+build.1", "0.4.1"));
     }
 
     #[test]

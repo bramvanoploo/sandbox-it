@@ -1,8 +1,9 @@
 id = "losslesscut"
-name = "losslesscut"
+name = "LosslessCut"
 category = "video-creative"
 app_type = "gui"
-tier = "generated"
+tier = "curated"
 
 [match]
+flatpak_ids = ["no.mifi.losslesscut"]
 binaries = ["losslesscut"]

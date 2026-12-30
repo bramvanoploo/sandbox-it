@@ -12,3 +12,4 @@ binaries = ["brave"]
 
 [defaults]
 chromium_proxy_hint = true
+own_data_dirs = ["~/.config/BraveSoftware"]

@@ -1,0 +1,11 @@
+id = "vllm"
+name = "vLLM"
+category = "background-service"
+app_type = "cli"
+tier = "curated"
+
+[match]
+binaries = ["vllm"]
+
+[defaults]
+own_data_dirs = ["~/.cache/huggingface"]

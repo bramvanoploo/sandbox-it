@@ -1,0 +1,11 @@
+id = "localai"
+name = "LocalAI"
+category = "background-service"
+app_type = "cli"
+tier = "curated"
+
+[match]
+binaries = ["local-ai"]
+
+[defaults]
+own_data_dirs = ["~/.local/share/localai"]

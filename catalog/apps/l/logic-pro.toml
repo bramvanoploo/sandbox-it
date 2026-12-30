@@ -1,0 +1,8 @@
+id = "logic-pro"
+name = "Logic Pro"
+category = "audio-production"
+app_type = "gui"
+tier = "curated"
+
+[match]
+bundle_ids = ["com.apple.logic.pro"]

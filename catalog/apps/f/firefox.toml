@@ -9,3 +9,6 @@ desktop_ids = ["firefox"]
 flatpak_ids = ["org.mozilla.firefox"]
 bundle_ids = ["org.mozilla.firefox"]
 binaries = ["firefox"]
+
+[defaults]
+own_data_dirs = ["~/.mozilla"]

@@ -6,6 +6,9 @@ use std::time::Duration;
 const MAX_ICON_BYTES: u64 = 2 * 1024 * 1024;
 const UI_ICON_MAX_PX: u32 = 64;
 const CACHE_TTL: Duration = Duration::from_secs(30 * 86400);
+// Misses expire fast: an app installed after a failed lookup must not stay
+// icon-less for the full 30-day hit TTL.
+const MISS_TTL: Duration = Duration::from_secs(86400);
 
 fn downscale_png_if_needed(bytes: &[u8], max_px: u32) -> Vec<u8> {
     let Ok(img) = image::load_from_memory(bytes) else {
@@ -511,11 +514,18 @@ fn read_disk_cache(dir: &Path, name: &str) -> DiskCacheEntry {
         Some(m) => m,
         None => return DiskCacheEntry::Absent,
     };
-    if mtime.elapsed().map_or(true, |elapsed| elapsed > CACHE_TTL) {
+    let elapsed = mtime.elapsed().map_or(true, |e| e > CACHE_TTL);
+    if elapsed {
         return DiskCacheEntry::Absent;
     }
     match std::fs::read_to_string(&path) {
-        Ok(contents) if contents.is_empty() => DiskCacheEntry::Miss,
+        Ok(contents) if contents.is_empty() => {
+            if mtime.elapsed().map_or(true, |e| e > MISS_TTL) {
+                DiskCacheEntry::Absent
+            } else {
+                DiskCacheEntry::Miss
+            }
+        }
         Ok(contents) => DiskCacheEntry::Hit(contents),
         Err(_) => DiskCacheEntry::Absent,
     }
@@ -578,7 +588,8 @@ fn resolve_app_icon(name: &str) -> Option<String> {
                 return Some(url);
             }
             DiskCacheEntry::Miss => {
-                cache.lock().unwrap().insert(name.to_string(), None);
+                // Do not pin misses in memory either: a newly installed app
+                // should resolve on the next request, not at process exit.
                 return None;
             }
             DiskCacheEntry::Absent => {}
@@ -588,7 +599,9 @@ fn resolve_app_icon(name: &str) -> Option<String> {
     if let Some(dir) = &dir {
         write_disk_cache(dir, name, result.as_deref());
     }
-    cache.lock().unwrap().insert(name.to_string(), result.clone());
+    if let Some(url) = &result {
+        cache.lock().unwrap().insert(name.to_string(), Some(url.clone()));
+    }
     result
 }
 

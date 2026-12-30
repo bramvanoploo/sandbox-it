@@ -187,11 +187,17 @@ describe('Tauri API wrappers', () => {
     expect(invoke).toHaveBeenLastCalledWith('restart_unprotected', { id: 'opencode' });
     await sessionsApi.restartApp('opencode');
     expect(invoke).toHaveBeenLastCalledWith('restart_app', { id: 'opencode' });
-    await sessionsApi.allowBlockedPath('opencode', '/home/u/.config/App', true);
+    await sessionsApi.allowBlockedPath('opencode', '/home/u/.config/App', 'read');
     expect(invoke).toHaveBeenLastCalledWith('allow_blocked_path', {
       profileId: 'opencode',
       path: '/home/u/.config/App',
-      read: true,
+      grant: 'read',
+    });
+    await sessionsApi.allowBlockedPath('opencode', '/home/u/Secret', 'read_write');
+    expect(invoke).toHaveBeenLastCalledWith('allow_blocked_path', {
+      profileId: 'opencode',
+      path: '/home/u/Secret',
+      grant: 'read_write',
     });
     await sessionsApi.listSessions();
     expect(invoke).toHaveBeenLastCalledWith('list_sessions');

@@ -1,0 +1,8 @@
+id = "adobe-lightroom-classic"
+name = "Adobe Lightroom Classic"
+category = "desktop-utility"
+app_type = "gui"
+tier = "curated"
+
+[match]
+bundle_ids = ["com.adobe.LightroomClassic"]
