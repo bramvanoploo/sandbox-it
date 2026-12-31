@@ -144,7 +144,7 @@ jobs:
           echo "$info"
           echo "$info" | grep -q x86_64
           echo "$info" | grep -qi arm64
-          file src-tauri/binaries/srt-sidecar-universal-apple-darwin
+          file src-tauri/binaries/srt-sidecar-universal-apple-darwin | grep -q "universal binary"
       - name: Build bundles and upload to release
         uses: tauri-apps/tauri-action@v1
         env:
