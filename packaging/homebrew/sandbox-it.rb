@@ -1,6 +1,6 @@
 cask "sandbox-it" do
-  version "0.5.2"
-  sha256 "afc9f0bf72d28a5c7dc836567132856a04255cab657be3b5fcf604e68466c2ad"
+  version "0.5.3"
+  sha256 "54ff7308743a4aedddc3567586b19bc897297229170e7de38ddb0e4a9ab93c7a"
 
   url "https://github.com/bramvanoploo/sandbox-it/releases/download/v#{version}/Sandbox-It_#{version}_universal.dmg",
       verified: "github.com/bramvanoploo/sandbox-it/"
