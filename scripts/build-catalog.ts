@@ -401,7 +401,7 @@ function pushUnique(list: string[], value: string): void {
   if (trimmed && !list.includes(trimmed)) list.push(trimmed);
 }
 
-function applyDeltas(cfg: RuntimeConfig, defaults: CatalogEntry['defaults']): void {
+export function applyDeltas(cfg: RuntimeConfig, defaults: CatalogEntry['defaults']): void {
   if (!defaults) return;
   for (const path of defaults.extra_allow_write ?? []) pushUnique(cfg.filesystem.allowWrite, path);
   for (const path of defaults.own_data_dirs ?? []) pushUnique(cfg.filesystem.allowWrite, path);

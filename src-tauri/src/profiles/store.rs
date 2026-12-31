@@ -2125,6 +2125,76 @@ mod tests {
         );
     }
 
+    #[test]
+    fn test_delta_merge_matches_shared_parity_fixture() {
+        let fixture: serde_json::Value = serde_json::from_str(include_str!(
+            "../../../scripts/fixtures/delta-merge.json"
+        ))
+        .unwrap();
+        let tmp = TempStoreDir::new("delta-parity");
+        let store = tmp.store();
+
+        let name = format!("SbxParity{}", std::process::id());
+        let mut input = make_input(&name);
+        input.category = AppCategory::AiAgent;
+        input.preset_id = fixture["preset"].as_str().unwrap().to_string();
+        input.app_type = AppType::Tui;
+        input.extra_allow_write = vec![
+            fixture["defaults"]["extra_allow_write"][0]
+                .as_str()
+                .unwrap()
+                .to_string(),
+        ];
+        input.extra_allowed_domains = vec![
+            fixture["defaults"]["extra_allowed_domains"][0]
+                .as_str()
+                .unwrap()
+                .to_string(),
+        ];
+        input.own_data_dirs = vec![
+            fixture["defaults"]["own_data_dirs"][0]
+                .as_str()
+                .unwrap()
+                .to_string(),
+        ];
+        input.extra_capabilities =
+            Some(crate::profiles::schema::CapabilitiesConfig {
+                audio_capture: true,
+                ..Default::default()
+            });
+
+        let profile = store.create_from_preset(input, None).unwrap();
+        for path in fixture["expected"]["allow_write_contains"].as_array().unwrap() {
+            let path = path.as_str().unwrap();
+            let matches: Vec<_> = profile
+                .sandbox
+                .filesystem
+                .allow_write
+                .iter()
+                .filter(|e| entry_path(e) == path)
+                .collect();
+            assert_eq!(matches.len(), 1, "allow_write must contain {path} exactly once");
+        }
+        for domain in fixture["expected"]["allowed_domains_contains"]
+            .as_array()
+            .unwrap()
+        {
+            let domain = domain.as_str().unwrap();
+            assert_eq!(
+                profile
+                    .sandbox
+                    .network
+                    .allowed_domains
+                    .iter()
+                    .filter(|d| d == &domain)
+                    .count(),
+                1,
+                "allowed_domains must contain {domain} exactly once"
+            );
+        }
+        assert!(profile.sandbox.capabilities.as_ref().unwrap().audio_capture);
+    }
+
     fn inference_entry(server_id: &str, host: &str, port: u16) -> InferenceServerEntry {
         InferenceServerEntry {
             server_id: server_id.to_string(),
