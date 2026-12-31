@@ -120,7 +120,7 @@ pub async fn delete_profile(app: tauri::AppHandle, id: String) -> Result<(), Str
             .stop_session(&app, &id)?;
         let store = ProfileStore::from_default_paths()?;
         delete_profile_files(&store, &id, || {
-            crate::launcher::remove_installed_launcher(&store, &id, None)
+            crate::launcher::remove_profile_launcher(&store, &id)
         })?;
         crate::tray::sync_app_trays(&app);
         Ok(())
@@ -140,11 +140,60 @@ fn delete_profile_files(
     store.delete(id)
 }
 
+#[tauri::command]
+pub async fn list_custom_presets() -> Result<Vec<CustomPreset>, String> {
+    tauri::async_runtime::spawn_blocking(|| CustomPresetStore::from_default_paths()?.list())
+        .await
+        .map_err(|err| format!("list_custom_presets worker panicked: {err}"))?
+}
+
+#[tauri::command]
+pub async fn save_custom_preset(input: SaveCustomPresetInput) -> Result<CustomPreset, String> {
+    tauri::async_runtime::spawn_blocking(move || CustomPresetStore::from_default_paths()?.save(input))
+        .await
+        .map_err(|err| format!("save_custom_preset worker panicked: {err}"))?
+}
+
+#[tauri::command]
+pub async fn promote_custom_preset(id: String) -> Result<CustomPreset, String> {
+    tauri::async_runtime::spawn_blocking(move || CustomPresetStore::from_default_paths()?.promote(&id))
+        .await
+        .map_err(|err| format!("promote_custom_preset worker panicked: {err}"))?
+}
+
+#[tauri::command]
+pub async fn demote_custom_preset(id: String, category_id: AppCategory) -> Result<CustomPreset, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        CustomPresetStore::from_default_paths()?.demote(&id, category_id)
+    })
+    .await
+    .map_err(|err| format!("demote_custom_preset worker panicked: {err}"))?
+}
+
+#[tauri::command]
+pub async fn delete_custom_preset(id: String) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || CustomPresetStore::from_default_paths()?.delete(&id))
+        .await
+        .map_err(|err| format!("delete_custom_preset worker panicked: {err}"))?
+}
+
+/// Baseline sandbox config for a built-in preset (same source as profile creation).
+#[tauri::command]
+pub fn get_preset_baseline(
+    category: AppCategory,
+    preset_id: String,
+    app_type: AppType,
+    working_dir: Option<String>,
+) -> Result<SandboxRuntimeConfig, String> {
+    preset_baseline(category, &preset_id, app_type, working_dir)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::profiles::schema::{AppCategory, AppType};
     use crate::profiles::store::CreateProfileInput;
+    use std::path::Path;
     use std::path::PathBuf;
     use std::time::{SystemTime, UNIX_EPOCH};
 
@@ -218,52 +267,66 @@ mod tests {
         delete_profile_files(&store, &profile.id, || Ok(())).unwrap();
         assert!(store.get(&profile.id).is_err(), "profile must be gone after success");
     }
-}
 
-#[tauri::command]
-pub async fn list_custom_presets() -> Result<Vec<CustomPreset>, String> {
-    tauri::async_runtime::spawn_blocking(|| CustomPresetStore::from_default_paths()?.list())
-        .await
-        .map_err(|err| format!("list_custom_presets worker panicked: {err}"))?
-}
+    #[test]
+    fn test_delete_profile_removes_installed_launcher_files() {
+        let tmp = TempDirs::new("delete-launcher");
+        let store = tmp.store();
+        let profile = mk_profile(&store, "SandboxedApp");
+        let apps_dir = tmp.root.join("applications");
+        std::fs::create_dir_all(&apps_dir).unwrap();
 
-#[tauri::command]
-pub async fn save_custom_preset(input: SaveCustomPresetInput) -> Result<CustomPreset, String> {
-    tauri::async_runtime::spawn_blocking(move || CustomPresetStore::from_default_paths()?.save(input))
-        .await
-        .map_err(|err| format!("save_custom_preset worker panicked: {err}"))?
-}
+        #[cfg(target_os = "macos")]
+        crate::macos_launcher::install_macos_launcher_in_dir(
+            &store,
+            &profile.id,
+            &apps_dir,
+            Path::new("/usr/bin/true"),
+            None,
+        )
+        .unwrap();
+        #[cfg(not(target_os = "macos"))]
+        crate::launcher::install_launcher_in_dir(
+            &store,
+            &profile.id,
+            &apps_dir,
+            Path::new("/usr/bin/true"),
+            None,
+        )
+        .unwrap();
 
-#[tauri::command]
-pub async fn promote_custom_preset(id: String) -> Result<CustomPreset, String> {
-    tauri::async_runtime::spawn_blocking(move || CustomPresetStore::from_default_paths()?.promote(&id))
-        .await
-        .map_err(|err| format!("promote_custom_preset worker panicked: {err}"))?
-}
+        let launcher_path = store
+            .get(&profile.id)
+            .unwrap()
+            .launcher
+            .path
+            .clone()
+            .unwrap();
+        assert!(Path::new(&launcher_path).exists(), "launcher must be installed");
 
-#[tauri::command]
-pub async fn demote_custom_preset(id: String, category_id: AppCategory) -> Result<CustomPreset, String> {
-    tauri::async_runtime::spawn_blocking(move || {
-        CustomPresetStore::from_default_paths()?.demote(&id, category_id)
-    })
-    .await
-    .map_err(|err| format!("demote_custom_preset worker panicked: {err}"))?
-}
+        // delete_profile equivalent: real launcher removal, then store delete.
+        delete_profile_files(&store, &profile.id, || {
+            #[cfg(target_os = "macos")]
+            {
+                crate::macos_launcher::remove_macos_launcher_in_dir(
+                    &store,
+                    &profile.id,
+                    &apps_dir,
+                    None,
+                )?;
+            }
+            #[cfg(not(target_os = "macos"))]
+            {
+                crate::launcher::remove_launcher_in_dir(&store, &profile.id, &apps_dir, None)?;
+            }
+            Ok(())
+        })
+        .unwrap();
 
-#[tauri::command]
-pub async fn delete_custom_preset(id: String) -> Result<(), String> {
-    tauri::async_runtime::spawn_blocking(move || CustomPresetStore::from_default_paths()?.delete(&id))
-        .await
-        .map_err(|err| format!("delete_custom_preset worker panicked: {err}"))?
-}
-
-/// Baseline sandbox config for a built-in preset (same source as profile creation).
-#[tauri::command]
-pub fn get_preset_baseline(
-    category: AppCategory,
-    preset_id: String,
-    app_type: AppType,
-    working_dir: Option<String>,
-) -> Result<SandboxRuntimeConfig, String> {
-    preset_baseline(category, &preset_id, app_type, working_dir)
+        assert!(
+            !Path::new(&launcher_path).exists(),
+            "launcher must be gone after delete"
+        );
+        assert!(store.get(&profile.id).is_err(), "profile must be gone");
+    }
 }
