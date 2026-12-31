@@ -59,6 +59,7 @@ jobs:
         run: SANDBOX_RUNTIME_DIR="$GITHUB_WORKSPACE/runtime" ./scripts/build-sidecar.sh
       - name: Frontend tests & build
         run: |
+          pnpm catalog:build
           pnpm catalog:validate
           pnpm check
           pnpm test
