@@ -5,6 +5,8 @@ name: Optional macos-26 coverage
 # continue-on-error — so keeping macos-26 out of test.yml means its outcome
 # can never taint the blocking Tests run. Best-effort: bounded queue wait,
 # and the pipeline proceeds without it.
+# Known gap: macOS 26 (Tahoe) Seatbelt/TCC behavior is only covered here,
+# never in the blocking matrix — accepted while hosted arm64 queues are flaky.
 
 on:
   pull_request:
