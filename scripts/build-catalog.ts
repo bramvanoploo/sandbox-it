@@ -29,7 +29,7 @@ export const CATEGORIES = [
 ] as const;
 export type Category = (typeof CATEGORIES)[number];
 
-const CAPABILITY_KEYS = [
+export const CAPABILITY_KEYS = [
   'display',
   'gpu',
   'audioPlayback',
@@ -39,6 +39,7 @@ const CAPABILITY_KEYS = [
   'clipboard',
   'pty',
 ] as const;
+export type CapabilityKey = (typeof CAPABILITY_KEYS)[number];
 
 // Distro wrappers and desktop-environment launchers are never canonical upstream identifiers.
 const WRAPPER_RE =
@@ -79,6 +80,7 @@ const entrySchema = z
   .strict();
 
 type CatalogEntry = z.infer<typeof entrySchema>;
+export type CatalogDefaults = CatalogEntry['defaults'];
 
 export function validateEntry(raw: unknown): string[] {
   const parsed = entrySchema.safeParse(raw);
