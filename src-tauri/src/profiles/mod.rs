@@ -191,68 +191,12 @@ pub fn get_preset_baseline(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::profiles::schema::{AppCategory, AppType};
-    use crate::profiles::store::CreateProfileInput;
+    use crate::test_support::{profile_input, TempDir};
     use std::path::Path;
-    use std::path::PathBuf;
-    use std::time::{SystemTime, UNIX_EPOCH};
-
-    struct TempDirs {
-        root: PathBuf,
-    }
-
-    impl TempDirs {
-        fn new(tag: &str) -> TempDirs {
-            let unique = SystemTime::now()
-                .duration_since(UNIX_EPOCH)
-                .unwrap()
-                .as_nanos();
-            let root = std::env::temp_dir().join(format!("sandbox-it-delprefix-{tag}-{unique}"));
-            std::fs::create_dir_all(&root).unwrap();
-            TempDirs { root }
-        }
-
-        fn store(&self) -> ProfileStore {
-            ProfileStore::new(
-                self.root.join("profiles"),
-                self.root.join("runtime"),
-            )
-        }
-    }
-
-    impl Drop for TempDirs {
-        fn drop(&mut self) {
-            let _ = std::fs::remove_dir_all(&self.root);
-        }
-    }
-
-    fn mk_profile(store: &ProfileStore, name: &str) -> crate::profiles::schema::AppProfile {
-        let input = CreateProfileInput {
-            id: None,
-            name: name.to_string(),
-            app_type: AppType::Gui,
-            category: AppCategory::AudioProduction,
-            preset_id: "offline-studio".to_string(),
-            icon: None,
-            app_id: None,
-            command: "/usr/bin/true".to_string(),
-            parameters: vec![],
-            working_dir: None,
-            chromium_proxy_hint: false,
-            extra_allow_write: vec![],
-            extra_allowed_domains: vec![],
-            extra_capabilities: None,
-            own_data_dirs: vec![],
-            use_host_app_data: false,
-            inference_servers: None,
-            custom_preset_id: None,
-        };
-        store.create_from_preset(input, None).unwrap()
-    }
 
     #[test]
     fn test_delete_profile_files_aborts_on_launcher_removal_failure() {
-        let tmp = TempDirs::new("abort");
+        let tmp = TempDir::new("abort");
         let store = tmp.store();
         let profile = mk_profile(&store, "Keep");
 
@@ -268,12 +212,16 @@ mod tests {
         assert!(store.get(&profile.id).is_err(), "profile must be gone after success");
     }
 
+    fn mk_profile(store: &ProfileStore, name: &str) -> crate::profiles::schema::AppProfile {
+        store.create_from_preset(profile_input(name), None).unwrap()
+    }
+
     #[test]
     fn test_delete_profile_removes_installed_launcher_files() {
-        let tmp = TempDirs::new("delete-launcher");
+        let tmp = TempDir::new("delete-launcher");
         let store = tmp.store();
         let profile = mk_profile(&store, "SandboxedApp");
-        let apps_dir = tmp.root.join("applications");
+        let apps_dir = tmp.apps_dir();
         std::fs::create_dir_all(&apps_dir).unwrap();
 
         #[cfg(target_os = "macos")]
@@ -304,20 +252,16 @@ mod tests {
             .unwrap();
         assert!(Path::new(&launcher_path).exists(), "launcher must be installed");
 
-        // delete_profile equivalent: real launcher removal, then store delete.
+        // delete_profile equivalent: real launcher removal (files-only, like
+        // production), then store delete.
         delete_profile_files(&store, &profile.id, || {
             #[cfg(target_os = "macos")]
             {
-                crate::macos_launcher::remove_macos_launcher_in_dir(
-                    &store,
-                    &profile.id,
-                    &apps_dir,
-                    None,
-                )?;
+                crate::macos_launcher::remove_macos_launcher_files(&store, &profile.id, &apps_dir)?;
             }
             #[cfg(not(target_os = "macos"))]
             {
-                crate::launcher::remove_launcher_in_dir(&store, &profile.id, &apps_dir, None)?;
+                crate::launcher::remove_launcher_files(&store, &profile.id, &apps_dir)?;
             }
             Ok(())
         })

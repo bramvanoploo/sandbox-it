@@ -19,6 +19,8 @@ pub mod theme;
 pub mod tray;
 pub mod tray_icon;
 pub mod updates;
+#[cfg(test)]
+pub(crate) mod test_support;
 
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Mutex, OnceLock};

@@ -176,6 +176,7 @@ pub async fn inference_is_server_installed(server_id: String) -> Result<bool, St
 #[cfg(test)]
 mod tests {
     use super::{installed, installed_in_app_dirs, probe};
+    use crate::test_support::TempDir;
     use std::io::{Read, Write};
     use std::net::TcpListener;
     use std::thread;
@@ -240,30 +241,14 @@ mod tests {
         assert!(!installed("nope"));
     }
 
-    /// Removes temp dirs even when a test panics mid-assertion.
-    struct TempAppDirs(Vec<std::path::PathBuf>);
-    impl Drop for TempAppDirs {
-        fn drop(&mut self) {
-            for dir in &self.0 {
-                let _ = std::fs::remove_dir_all(dir);
-            }
-        }
-    }
-
     #[test]
     fn installed_app_bundles_checked_in_given_dirs() {
-        let unique = std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .unwrap()
-            .as_nanos();
-        let root = std::env::temp_dir().join(format!("sandbox-it-infer-{unique}"));
-        let empty = std::env::temp_dir().join(format!("sandbox-it-infer-empty-{unique}"));
-        std::fs::create_dir_all(root.join("LM Studio.app")).unwrap();
-        std::fs::create_dir_all(&empty).unwrap();
-        let _guard = TempAppDirs(vec![root.clone(), empty.clone()]);
+        let root = TempDir::new("infer");
+        let empty = TempDir::new("infer-empty");
+        std::fs::create_dir_all(root.root.join("LM Studio.app")).unwrap();
 
-        assert!(installed_in_app_dirs("lmstudio", &[root.clone()]));
-        assert!(!installed_in_app_dirs("lmstudio", &[empty.clone()]));
-        assert!(!installed_in_app_dirs("ollama", &[root.clone()]));
+        assert!(installed_in_app_dirs("lmstudio", &[root.root.clone()]));
+        assert!(!installed_in_app_dirs("lmstudio", &[empty.root.clone()]));
+        assert!(!installed_in_app_dirs("ollama", &[root.root.clone()]));
     }
 }

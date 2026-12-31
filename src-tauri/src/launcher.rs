@@ -101,6 +101,18 @@ pub fn remove_launcher_in_dir(
     apps_dir: &Path,
     seccomp: Option<&Path>,
 ) -> Result<AppProfile, String> {
+    let mut profile = remove_launcher_files(store, id, apps_dir)?;
+    store.save(&mut profile, seccomp)
+}
+
+/// Remove the desktop file without persisting state. The profile-delete path
+/// uses this: the profile is removed right after, so the interactive save
+/// would be redundant I/O — and a failed save there would block the delete.
+pub(crate) fn remove_launcher_files(
+    store: &ProfileStore,
+    id: &str,
+    apps_dir: &Path,
+) -> Result<AppProfile, String> {
     let mut profile = store.get(id)?;
     let desktop_path = desktop_file_path(apps_dir, id)?;
 
@@ -120,7 +132,7 @@ pub fn remove_launcher_in_dir(
         path: None,
     };
 
-    store.save(&mut profile, seccomp)
+    Ok(profile)
 }
 
 #[cfg(not(target_os = "macos"))]
@@ -167,31 +179,41 @@ pub async fn install_launcher(app: tauri::AppHandle, id: String) -> Result<AppPr
 }
 
 /// Remove the profile's launcher (desktop file on Linux, wrapper .app on macOS)
-/// from the user's applications dir. The underlying removers treat a missing
+/// from the user's applications dir, without persisting state — the profile
+/// itself is deleted right after. The underlying removers treat a missing
 /// file as success, so this is safe to call unconditionally — a stale launcher
 /// file with a wrong `installed` flag still gets cleaned.
 pub fn remove_profile_launcher(store: &ProfileStore, id: &str) -> Result<(), String> {
-    remove_launcher_in_user_apps(store, id, None)?;
+    remove_launchers_in_user_apps(store, id, None, false)?;
     Ok(())
 }
 
 /// Platform dispatch for launcher removal: resolve the user applications dir,
-/// then remove via the platform remover. Shared by the `remove_launcher`
-/// command and the profile-delete path.
-fn remove_launcher_in_user_apps(
+/// then remove via the platform remover. `persist` saves the updated launcher
+/// state (interactive removal yes; profile delete no — the profile goes next).
+fn remove_launchers_in_user_apps(
     store: &ProfileStore,
     id: &str,
     seccomp: Option<&Path>,
+    persist: bool,
 ) -> Result<AppProfile, String> {
     #[cfg(target_os = "macos")]
     {
         let apps_dir = user_macos_applications_dir()?;
-        crate::macos_launcher::remove_macos_launcher_in_dir(store, id, &apps_dir, seccomp)
+        if persist {
+            crate::macos_launcher::remove_macos_launcher_in_dir(store, id, &apps_dir, seccomp)
+        } else {
+            crate::macos_launcher::remove_macos_launcher_files(store, id, &apps_dir)
+        }
     }
     #[cfg(not(target_os = "macos"))]
     {
         let apps_dir = user_applications_dir()?;
-        remove_launcher_in_dir(store, id, &apps_dir, seccomp)
+        if persist {
+            remove_launcher_in_dir(store, id, &apps_dir, seccomp)
+        } else {
+            remove_launcher_files(store, id, &apps_dir)
+        }
     }
 }
 
@@ -200,7 +222,7 @@ pub async fn remove_launcher(app: tauri::AppHandle, id: String) -> Result<AppPro
     let seccomp = resolve_seccomp_path(&app);
     tauri::async_runtime::spawn_blocking(move || {
         let store = ProfileStore::from_default_paths()?;
-        remove_launcher_in_user_apps(&store, &id, seccomp.as_deref())
+        remove_launchers_in_user_apps(&store, &id, seccomp.as_deref(), true)
     })
     .await
     .map_err(|err| format!("remove_launcher worker panicked: {err}"))?
@@ -210,78 +232,27 @@ pub async fn remove_launcher(app: tauri::AppHandle, id: String) -> Result<AppPro
 mod tests {
     use super::*;
     use crate::profiles::schema::{AppCategory, AppType};
-    use crate::profiles::store::CreateProfileInput;
-    use std::fs;
-    use std::path::PathBuf;
-    use std::time::{SystemTime, UNIX_EPOCH};
-
-    struct TempLauncherEnv {
-        root: PathBuf,
-    }
-
-    impl TempLauncherEnv {
-        fn new(tag: &str) -> Self {
-            let unique = SystemTime::now()
-                .duration_since(UNIX_EPOCH)
-                .unwrap()
-                .as_nanos();
-            let root = std::env::temp_dir().join(format!("sandbox-it-launcher-{tag}-{unique}"));
-            fs::create_dir_all(&root).unwrap();
-            Self { root }
-        }
-
-        fn store(&self) -> ProfileStore {
-            ProfileStore::new(self.root.join("profiles"), self.root.join("runtime"))
-        }
-
-        fn apps_dir(&self) -> PathBuf {
-            self.root.join("applications")
-        }
-    }
-
-    impl Drop for TempLauncherEnv {
-        fn drop(&mut self) {
-            let _ = fs::remove_dir_all(&self.root);
-        }
-    }
+    use crate::test_support::{profile_input, TempDir};
 
     fn make_profile(store: &ProfileStore, name: &str, app_type: AppType) -> AppProfile {
-        store
-            .create_from_preset(
-                CreateProfileInput {
-                    id: None,
-                    name: name.to_string(),
-                    app_type,
-                    category: match app_type {
-                        AppType::Gui => AppCategory::AudioProduction,
-                        AppType::Tui | AppType::Cli => AppCategory::AiAgent,
-                    },
-                    preset_id: match app_type {
-                        AppType::Gui => "offline-studio".to_string(),
-                        AppType::Tui | AppType::Cli => "project-only".to_string(),
-                    },
-                    icon: Some("audacity".to_string()),
-                    app_id: None,
-                    command: format!("/usr/bin/{}", name.to_lowercase()),
-                    parameters: vec![],
-                    working_dir: None,
-                    chromium_proxy_hint: false,
-                    extra_allow_write: vec![],
-                    extra_allowed_domains: vec![],
-                    extra_capabilities: None,
-                    own_data_dirs: vec![],
-                    use_host_app_data: false,
-                    inference_servers: None,
-                    custom_preset_id: None,
-                },
-                None,
-            )
-            .unwrap()
+        let mut input = profile_input(name);
+        input.app_type = app_type;
+        input.category = match app_type {
+            AppType::Gui => AppCategory::AudioProduction,
+            AppType::Tui | AppType::Cli => AppCategory::AiAgent,
+        };
+        input.preset_id = match app_type {
+            AppType::Gui => "offline-studio".to_string(),
+            AppType::Tui | AppType::Cli => "project-only".to_string(),
+        };
+        input.icon = Some("audacity".to_string());
+        input.command = format!("/usr/bin/{}", name.to_lowercase());
+        store.create_from_preset(input, None).unwrap()
     }
 
     #[test]
     fn test_render_desktop_entry_gui_and_tui_quoting() {
-        let env = TempLauncherEnv::new("render");
+        let env = TempDir::new("render");
         let store = env.store();
 
         let gui = make_profile(&store, "Audacity", AppType::Gui);
@@ -302,7 +273,7 @@ mod tests {
 
     #[test]
     fn test_install_and_remove_launcher_updates_profile_and_disk() {
-        let env = TempLauncherEnv::new("install");
+        let env = TempDir::new("install");
         let store = env.store();
         let apps_dir = env.apps_dir();
         make_profile(&store, "Audacity", AppType::Gui);
