@@ -9,11 +9,14 @@ description Run desktop apps and AI agents inside OS sandbox profiles
 long_description Sandbox-It wraps apps in OS sandbox profiles (Seatbelt on macOS) with per-app presets, network allow/deny lists, and an activity log.
 homepage https://github.com/bramvanoploo/sandbox-it
 master_sites https://github.com/bramvanoploo/sandbox-it/releases/download/v${version}
-distname Sandbox-It_${version}_universal.dmg
+distname Sandbox-It_${version}_universal
+distfiles Sandbox-It_${version}_universal.dmg
 checksums sha256 afc9f0bf72d28a5c7dc836567132856a04255cab657be3b5fcf604e68466c2ad
 
 use_configure no
 
+# No default extract/build: the DMG is mounted manually in destroot.
+extract {}
 build {}
 
 destroot {
