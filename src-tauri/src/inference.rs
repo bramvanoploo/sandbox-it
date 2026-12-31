@@ -126,7 +126,6 @@ pub fn installed(server_id: &str) -> bool {
     }
     #[cfg(not(target_os = "macos"))]
     {
-        let _ = server_id;
         false
     }
 }
@@ -241,6 +240,16 @@ mod tests {
         assert!(!installed("nope"));
     }
 
+    /// Removes temp dirs even when a test panics mid-assertion.
+    struct TempAppDirs(Vec<std::path::PathBuf>);
+    impl Drop for TempAppDirs {
+        fn drop(&mut self) {
+            for dir in &self.0 {
+                let _ = std::fs::remove_dir_all(dir);
+            }
+        }
+    }
+
     #[test]
     fn installed_app_bundles_checked_in_given_dirs() {
         let unique = std::time::SystemTime::now()
@@ -251,12 +260,10 @@ mod tests {
         let empty = std::env::temp_dir().join(format!("sandbox-it-infer-empty-{unique}"));
         std::fs::create_dir_all(root.join("LM Studio.app")).unwrap();
         std::fs::create_dir_all(&empty).unwrap();
+        let _guard = TempAppDirs(vec![root.clone(), empty.clone()]);
 
         assert!(installed_in_app_dirs("lmstudio", &[root.clone()]));
         assert!(!installed_in_app_dirs("lmstudio", &[empty.clone()]));
         assert!(!installed_in_app_dirs("ollama", &[root.clone()]));
-
-        let _ = std::fs::remove_dir_all(&root);
-        let _ = std::fs::remove_dir_all(&empty);
     }
 }
