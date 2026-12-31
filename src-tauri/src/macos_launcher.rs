@@ -388,6 +388,17 @@ mod tests {
                 "wrapper bundle must be signed: {}",
                 String::from_utf8_lossy(&verify.stderr)
             );
+            // Launch sanity: the signed launcher script must still parse as sh.
+            let syntax = std::process::Command::new("sh")
+                .arg("-n")
+                .arg(&launcher_bin)
+                .output()
+                .unwrap();
+            assert!(
+                syntax.status.success(),
+                "launcher script must parse after signing: {}",
+                String::from_utf8_lossy(&syntax.stderr)
+            );
         }
         assert!(installed.launcher.installed);
         assert_eq!(
