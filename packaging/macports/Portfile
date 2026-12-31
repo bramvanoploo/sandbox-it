@@ -11,7 +11,8 @@ homepage https://github.com/bramvanoploo/sandbox-it
 master_sites https://github.com/bramvanoploo/sandbox-it/releases/download/v${version}
 distname Sandbox-It_${version}_universal
 distfiles Sandbox-It_${version}_universal.dmg
-checksums sha256 afc9f0bf72d28a5c7dc836567132856a04255cab657be3b5fcf604e68466c2ad
+checksums rmd160 1a800e05d1af275b21c383f4c36aca8ce9397546 \
+    sha256 afc9f0bf72d28a5c7dc836567132856a04255cab657be3b5fcf604e68466c2ad
 
 use_configure no
 
@@ -32,5 +33,6 @@ post-activate {
     system "xattr -dr com.apple.quarantine ${applications_dir}/Sandbox-It.app"
 }
 
-# Per-release update: bump `version` and replace the sha256 with the hash of the
-# new Sandbox-It_<version>_universal.dmg asset (see packaging/homebrew/sandbox-it.rb).
+# Per-release update: bump `version` and replace both checksums with the hashes
+# of the new Sandbox-It_<version>_universal.dmg asset (see the cask in
+# packaging/homebrew/sandbox-it.rb for the sha256 one-liner).

@@ -77,3 +77,15 @@ jobs:
         run: |
           pnpm exec playwright install --with-deps chromium
           pnpm test:e2e
+
+  packaging:
+    name: Packaging lint (brew)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Homebrew is preinstalled on the macOS runners; the cask is linted here
+      # because it is not (yet) in a tap.
+      - name: brew style + audit cask
+        run: |
+          brew style packaging/homebrew/sandbox-it.rb
+          brew audit --cask --strict packaging/homebrew/sandbox-it.rb
