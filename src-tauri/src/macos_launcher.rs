@@ -204,7 +204,11 @@ pub fn remove_macos_launcher_in_dir(
 }
 
 /// Remove the wrapper bundle without persisting state — for the
-/// profile-delete path, where the profile is removed right after.
+/// profile-delete path, where the profile is removed right after. The expected
+/// bundle is only removed when this profile actually installed it: display
+/// names are not unique, so an uninstalled profile must not delete a
+/// same-named other profile's wrapper. A stored launcher path is still cleaned
+/// when present (stale `installed` flag), under the same safety checks.
 pub(crate) fn remove_macos_launcher_files(
     store: &ProfileStore,
     id: &str,
@@ -213,7 +217,10 @@ pub(crate) fn remove_macos_launcher_files(
     let mut profile = store.get(id)?;
     let expected_bundle = bundle_dir_path(apps_dir, &profile)?;
 
-    let mut targets = vec![expected_bundle];
+    let mut targets = vec![];
+    if profile.launcher.installed {
+        targets.push(expected_bundle);
+    }
     if let Some(stored) = profile.launcher.path.as_deref() {
         let stored_path = PathBuf::from(stored);
         let safe_name = stored_path

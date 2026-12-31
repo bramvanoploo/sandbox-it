@@ -203,15 +203,35 @@ pub(crate) fn command_identity(cmd: &str) -> String {
     exe.rsplit('/').next().unwrap_or(exe).to_lowercase()
 }
 
-/// The command as a single plain executable path, or None when it is a bare
-/// name (PATH-resolved) or carries wrapper/flag arguments (whitespace) and
-/// cannot be compared as a path.
+/// The command as a single executable path, or None when it is a bare name
+/// (PATH-resolved) or carries wrapper arguments that make a path comparison
+/// meaningless. macOS bundle executables keep their full path even with
+/// trailing flags — the path itself may contain spaces
+/// ("…/MacOS/Google Chrome --incognito"); only the flags separate it.
 fn plain_path_command(cmd: &str) -> Option<&str> {
-    if cmd.is_empty() || cmd.contains(char::is_whitespace) {
+    let trimmed = cmd.trim();
+    if trimmed.is_empty() {
         return None;
     }
-    if cmd.starts_with('/') || cmd.starts_with("./") || cmd.starts_with("~/") {
-        Some(cmd)
+    if !trimmed.contains(char::is_whitespace) {
+        return if trimmed.starts_with('/')
+            || trimmed.starts_with("./")
+            || trimmed.starts_with("~/")
+        {
+            Some(trimmed)
+        } else {
+            None
+        };
+    }
+    let idx = trimmed.find(".app/")?;
+    let after = idx + 4;
+    let exe_end = trimmed[after..]
+        .find(" -")
+        .map(|rel| after + rel)
+        .unwrap_or(trimmed.len());
+    let exe = trimmed[..exe_end].trim_end_matches('/');
+    if exe.starts_with('/') || exe.starts_with("./") || exe.starts_with("~/") {
+        Some(exe)
     } else {
         None
     }
@@ -808,11 +828,13 @@ impl ProfileStore {
                 return Ok(Some(profile));
             }
             let existing = profile.target.command.trim();
-            // When both commands are single plain paths, only canonicalized
-            // path equality is a duplicate — two different binaries sharing a
-            // basename are distinct apps, and symlink/`~` aliases of the same
-            // binary still collide. Wrapper and flag-bearing commands
-            // (`flatpak run …`, `code --foo`) parse ambiguously and fall
+            // When both commands resolve to a single executable path, only
+            // canonicalized path equality is a duplicate — two different
+            // binaries sharing a basename are distinct apps, and symlink/`~`
+            // aliases of the same binary still collide. macOS bundle
+            // executables keep their full path even with trailing flags (the
+            // path itself may contain spaces). Wrapper commands (`flatpak
+            // run …`, bare names with flags) parse ambiguously and fall
             // through to the basename identity.
             let existing_path = plain_path_command(existing).map(canonical_command_path);
             if let (Some(a), Some(b)) = (&new_path, &existing_path) {
@@ -1879,6 +1901,33 @@ mod tests {
         assert!(
             store.create_from_preset(drive, None).is_ok(),
             "Google Drive.app must not collide with Google Chrome.app"
+        );
+
+        // Same executable basename under a different space-containing bundle:
+        // full-path comparison must distinguish them (basename would collide).
+        let mut chrome_beta = make_input("Chrome Beta");
+        chrome_beta.command = "/Applications/Chrome Beta.app/Contents/MacOS/Chrome".to_string();
+        assert!(
+            store.create_from_preset(chrome_beta, None).is_ok(),
+            "Chrome Beta.app/Chrome must not collide with Google Chrome.app/Google Chrome"
+        );
+
+        // Same bundle path — and the same bundle with a trailing flag — is a
+        // duplicate.
+        let mut chrome_again = make_input("Chrome Again");
+        chrome_again.command =
+            "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome".to_string();
+        assert!(
+            store.create_from_preset(chrome_again, None).is_err(),
+            "same bundle path must collide"
+        );
+
+        let mut chrome_flagged = make_input("Chrome Flagged");
+        chrome_flagged.command =
+            "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome --incognito".to_string();
+        assert!(
+            store.create_from_preset(chrome_flagged, None).is_err(),
+            "same bundle path with trailing flag must collide"
         );
     }
 

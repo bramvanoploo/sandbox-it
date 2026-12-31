@@ -36,7 +36,7 @@
 - Create: `packaging/macports/Portfile` (fetch universal .dmg, hdiutil attach, copy app, xattr in post-activate)
 - Modify: `.github/workflows/optional-macos26.yml` (comment: Tahoe gap stays, kept optional)
 
-- [ ] No automated test; verify cask/Portfile by eye against Homebrew/MacPorts conventions. Commit.
+- [x] No automated test; verify cask/Portfile by eye against Homebrew/MacPorts conventions. Commit.
 
 ### Task 2: Ad-hoc codesign wrapper launchers (finding 2)
 
@@ -44,7 +44,7 @@
 - Modify: `src-tauri/src/macos_launcher.rs` (`install_macos_launcher_in_dir`: codesign bundle after plist write, macOS only)
 - Test: extend `test_install_and_remove_macos_wrapper_app_bundle_and_icns_copy` with `codesign --verify`
 
-- [ ] Test asserts the installed bundle passes `codesign --verify --deep`. Run `cargo test test_install_and_remove_macos_wrapper` on macOS. Commit.
+- [x] Test asserts the installed bundle passes `codesign --verify --deep`. Run `cargo test test_install_and_remove_macos_wrapper` on macOS. Commit.
 
 ### Task 3: Inference `~/Applications` (finding 4)
 
@@ -52,7 +52,7 @@
 - Modify: `src-tauri/src/inference.rs` (`installed`: also check `~/Applications`)
 - Test: new test with a temp HOME? `installed` uses `/Applications` literal — refactor to accept dirs? Smallest: extract `installed_in_app_dirs(server_id, dirs)` and test with temp dir.
 
-- [ ] Test: LM Studio.app in temp dir → true; absent → false. Commit.
+- [x] Test: LM Studio.app in temp dir → true; absent → false. Commit.
 
 ### Task 4: Microsecond PID stamps on macOS (finding 5)
 
@@ -60,7 +60,7 @@
 - Modify: `src-tauri/src/sessions.rs` (`process_start_stamp` macOS: `proc_pidinfo`/`PROC_PIDTBSDINFO` p_starttime, fallback to `ps`)
 - Test: stamp of a live `sleep` process is non-empty, stable across calls, and contains sub-second precision (digits beyond seconds); dead PID → None.
 
-- [ ] Run `cargo test process_start_stamp`. Commit.
+- [x] Run `cargo test process_start_stamp`. Commit.
 
 ### Task 5: Quarantine suffix + fsync (findings 6, 16)
 
@@ -68,7 +68,7 @@
 - Modify: `src-tauri/src/profiles/store.rs` (quarantine: unique `.invalid.N` suffix; `atomic_write_json`: fsync temp file before rename, fsync parent dir after, cfg(unix))
 - Test: two corrupt saves in sequence keep two `.invalid*` backups; atomic write still leaves one final file.
 
-- [ ] Run `cargo test` in store tests. Commit.
+- [x] Run `cargo test` in store tests. Commit.
 
 ### Task 6: CI lipo check + catalog error logging (findings 7, 8)
 
@@ -76,7 +76,7 @@
 - Modify: `.github/workflows/release.yml` (build job, macos-latest: `lipo -info` + `file` check after sidecar build)
 - Modify: `src-tauri/src/catalog.rs` (`find_by_matcher`: eprintln on query/parse errors; keep None)
 
-- [ ] No unit test for CI step; catalog logging verified by `cargo test` in catalog tests. Commit.
+- [x] No unit test for CI step; catalog logging verified by `cargo test` in catalog tests. Commit.
 
 ### Task 7: delete_profile removes launchers; untrack catalog.db (findings 9, 10)
 
@@ -86,7 +86,7 @@
 - Modify: `src-tauri/tauri.conf.json` (`beforeDevCommand`: `pnpm catalog:build && pnpm dev`)
 - Test: new test — profile with launcher installed in temp apps dir, `delete_profile`-equivalent (store delete + launcher removal) leaves no desktop file/bundle.
 
-- [ ] Verify `pnpm catalog:validate` still passes and tree stays clean after `pnpm catalog:build`. Commit.
+- [x] Verify `pnpm catalog:validate` still passes and tree stays clean after `pnpm catalog:build`. Commit.
 
 ### Task 8: Shared delta-merge fixture (finding 11)
 
@@ -96,7 +96,7 @@
 - Create: `scripts/delta-merge.test.ts` (bun test: applyDeltas matches fixture)
 - Modify: `src-tauri/src/profiles/store.rs` tests (create_from_preset with same deltas matches fixture expectations)
 
-- [ ] Run `bun test scripts/delta-merge.test.ts` and `cargo test delta`. Commit.
+- [x] Run `bun test scripts/delta-merge.test.ts` and `cargo test delta`. Commit.
 
 ### Task 9: Lean + guard fixes (findings 12, 14, 15)
 
@@ -106,15 +106,15 @@
 - Modify: `src-tauri/src/bridge.rs` (Stop relay: remove SIGTERM, keep break)
 - Test: duplicate guard — two same-basename paths allowed, same path rejected.
 
-- [ ] Run `cargo test`. Commit.
+- [x] Run `cargo test`. Commit.
 
 ### Task 10: Icon cache key (finding 13)
 
 **Files:**
 - Verify: `src/lib/components/AppIcon.svelte` input — if `profile.icon` is a path, cache key already matches resolution key; document decision, no change. If display-name only, key on profile id + name in `get_app_icon` callers.
 
-- [ ] No commit unless change needed.
+- [x] No commit unless change needed.
 
 ### Task 11: Full verification
 
-- [ ] `pnpm check`, `pnpm test`, `pnpm test:catalog`, `cargo test` (src-tauri). All green. Final commit if anything changed.
+- [x] `pnpm check`, `pnpm test`, `pnpm test:catalog`, `cargo test` (src-tauri). All green. Final commit if anything changed.

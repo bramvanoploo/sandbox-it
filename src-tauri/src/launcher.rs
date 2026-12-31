@@ -143,7 +143,7 @@ fn user_applications_dir() -> Result<PathBuf, String> {
 }
 
 #[cfg(target_os = "macos")]
-fn user_macos_applications_dir() -> Result<PathBuf, String> {
+fn user_applications_dir() -> Result<PathBuf, String> {
     dirs::home_dir()
         .map(|h| h.join("Applications"))
         .ok_or_else(|| "Could not determine user home directory".to_string())
@@ -159,7 +159,7 @@ pub async fn install_launcher(app: tauri::AppHandle, id: String) -> Result<AppPr
 
         #[cfg(target_os = "macos")]
         {
-            let apps_dir = user_macos_applications_dir()?;
+            let apps_dir = user_applications_dir()?;
             crate::macos_launcher::install_macos_launcher_in_dir(
                 &store,
                 &id,
@@ -179,41 +179,48 @@ pub async fn install_launcher(app: tauri::AppHandle, id: String) -> Result<AppPr
 }
 
 /// Remove the profile's launcher (desktop file on Linux, wrapper .app on macOS)
-/// from the user's applications dir, without persisting state — the profile
-/// itself is deleted right after. The underlying removers treat a missing
-/// file as success, so this is safe to call unconditionally — a stale launcher
-/// file with a wrong `installed` flag still gets cleaned.
-pub fn remove_profile_launcher(store: &ProfileStore, id: &str) -> Result<(), String> {
-    remove_launchers_in_user_apps(store, id, None, false)?;
+/// without persisting state — the profile-delete path uses it, and the profile
+/// goes right after. `apps_dir` defaults to the user's applications dir; tests
+/// inject a temp dir so this dispatch is exercised end to end. The underlying
+/// removers treat a missing file as success, so this is safe to call
+/// unconditionally — a stale launcher file with a wrong `installed` flag still
+/// gets cleaned via its stored path.
+pub(crate) fn remove_profile_launcher(
+    store: &ProfileStore,
+    id: &str,
+    apps_dir: Option<&Path>,
+) -> Result<(), String> {
+    let apps_dir = match apps_dir {
+        Some(dir) => dir.to_path_buf(),
+        None => user_applications_dir()?,
+    };
+    #[cfg(target_os = "macos")]
+    {
+        crate::macos_launcher::remove_macos_launcher_files(store, id, &apps_dir)?;
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        remove_launcher_files(store, id, &apps_dir)?;
+    }
     Ok(())
 }
 
-/// Platform dispatch for launcher removal: resolve the user applications dir,
-/// then remove via the platform remover. `persist` saves the updated launcher
-/// state (interactive removal yes; profile delete no — the profile goes next).
+/// Platform dispatch for interactive launcher removal: resolve the user
+/// applications dir, then remove via the platform remover (state is saved —
+/// the profile stays).
 fn remove_launchers_in_user_apps(
     store: &ProfileStore,
     id: &str,
     seccomp: Option<&Path>,
-    persist: bool,
 ) -> Result<AppProfile, String> {
+    let apps_dir = user_applications_dir()?;
     #[cfg(target_os = "macos")]
     {
-        let apps_dir = user_macos_applications_dir()?;
-        if persist {
-            crate::macos_launcher::remove_macos_launcher_in_dir(store, id, &apps_dir, seccomp)
-        } else {
-            crate::macos_launcher::remove_macos_launcher_files(store, id, &apps_dir)
-        }
+        crate::macos_launcher::remove_macos_launcher_in_dir(store, id, &apps_dir, seccomp)
     }
     #[cfg(not(target_os = "macos"))]
     {
-        let apps_dir = user_applications_dir()?;
-        if persist {
-            remove_launcher_in_dir(store, id, &apps_dir, seccomp)
-        } else {
-            remove_launcher_files(store, id, &apps_dir)
-        }
+        remove_launcher_in_dir(store, id, &apps_dir, seccomp)
     }
 }
 
@@ -222,7 +229,7 @@ pub async fn remove_launcher(app: tauri::AppHandle, id: String) -> Result<AppPro
     let seccomp = resolve_seccomp_path(&app);
     tauri::async_runtime::spawn_blocking(move || {
         let store = ProfileStore::from_default_paths()?;
-        remove_launchers_in_user_apps(&store, &id, seccomp.as_deref(), true)
+        remove_launchers_in_user_apps(&store, &id, seccomp.as_deref())
     })
     .await
     .map_err(|err| format!("remove_launcher worker panicked: {err}"))?

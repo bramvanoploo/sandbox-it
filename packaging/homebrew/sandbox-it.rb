@@ -21,6 +21,7 @@ cask "sandbox-it" do
   zap trash: [
     "~/Library/Application Support/sandbox-it",
     "~/Library/Caches/sandbox-it",
+    "~/Library/LaunchAgents/com.sandbox-it.app.plist",
   ]
 end
 

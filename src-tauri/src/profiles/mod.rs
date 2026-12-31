@@ -120,7 +120,7 @@ pub async fn delete_profile(app: tauri::AppHandle, id: String) -> Result<(), Str
             .stop_session(&app, &id)?;
         let store = ProfileStore::from_default_paths()?;
         delete_profile_files(&store, &id, || {
-            crate::launcher::remove_profile_launcher(&store, &id)
+            crate::launcher::remove_profile_launcher(&store, &id, None)
         })?;
         crate::tray::sync_app_trays(&app);
         Ok(())
@@ -252,18 +252,10 @@ mod tests {
             .unwrap();
         assert!(Path::new(&launcher_path).exists(), "launcher must be installed");
 
-        // delete_profile equivalent: real launcher removal (files-only, like
-        // production), then store delete.
+        // delete_profile equivalent: the same dispatch production uses
+        // (files-only removal), with the temp apps dir injected.
         delete_profile_files(&store, &profile.id, || {
-            #[cfg(target_os = "macos")]
-            {
-                crate::macos_launcher::remove_macos_launcher_files(&store, &profile.id, &apps_dir)?;
-            }
-            #[cfg(not(target_os = "macos"))]
-            {
-                crate::launcher::remove_launcher_files(&store, &profile.id, &apps_dir)?;
-            }
-            Ok(())
+            crate::launcher::remove_profile_launcher(&store, &profile.id, Some(&apps_dir))
         })
         .unwrap();
 
