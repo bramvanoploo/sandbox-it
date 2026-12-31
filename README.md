@@ -79,7 +79,7 @@ Release `.dmg` builds are not notarized (no Apple Developer ID). After moving th
 xattr -dr com.apple.quarantine /Applications/Sandbox-It.app
 ```
 
-Or install with the [Homebrew cask](packaging/homebrew/sandbox-it.rb) or the [MacPorts Portfile](packaging/macports/Portfile) in `packaging/` — both handle the quarantine bit on install. Per-release checksum updates are described in the comments of those files.
+Templates for a [Homebrew cask](packaging/homebrew/sandbox-it.rb) and a [MacPorts Portfile](packaging/macports/Portfile) live in `packaging/` — they are not submitted to a tap or ports tree yet, so they are not installable as-is. Both handle the quarantine bit on install; per-release checksum updates are described in the comments of those files.
 
 ## Quick Start
 
