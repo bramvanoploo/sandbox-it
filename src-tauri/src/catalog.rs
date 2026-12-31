@@ -124,7 +124,7 @@ fn find_by_matcher(conn: &Connection, kind: &str, value: &str) -> Option<Resolve
         // A broken database must not look like "no match" in silence.
         Err(rusqlite::Error::QueryReturnedNoRows) => return None,
         Err(err) => {
-            eprintln!("catalog query failed ({kind}={normalized}): {err}");
+            eprintln!("sandbox-it: catalog query failed ({kind}={normalized}): {err}");
             return None;
         }
     };
@@ -132,15 +132,35 @@ fn find_by_matcher(conn: &Connection, kind: &str, value: &str) -> Option<Resolve
     let payload: CatalogPayload = match serde_json::from_str(&raw.payload_json) {
         Ok(payload) => payload,
         Err(err) => {
-            eprintln!("catalog payload invalid for app {}: {err}", raw.id);
+            eprintln!("sandbox-it: catalog payload invalid for app {}: {err}", raw.id);
+            return None;
+        }
+    };
+    let category = match serde_json::from_str(&format!("\"{}\"", raw.category)) {
+        Ok(value) => value,
+        Err(err) => {
+            eprintln!(
+                "sandbox-it: catalog category invalid for app {} ({}): {err}",
+                raw.id, raw.category
+            );
+            return None;
+        }
+    };
+    let app_type = match serde_json::from_str(&format!("\"{}\"", raw.app_type)) {
+        Ok(value) => value,
+        Err(err) => {
+            eprintln!(
+                "sandbox-it: catalog app_type invalid for app {} ({}): {err}",
+                raw.id, raw.app_type
+            );
             return None;
         }
     };
     Some(ResolvedCatalogApp {
         id: raw.id,
         name: raw.name,
-        category: serde_json::from_str(&format!("\"{}\"", raw.category)).ok()?,
-        app_type: serde_json::from_str(&format!("\"{}\"", raw.app_type)).ok()?,
+        category,
+        app_type,
         tier: raw.tier,
         defaults: CatalogDefaults {
             chromium_proxy_hint: payload.defaults.chromium_proxy_hint,
