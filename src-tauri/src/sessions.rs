@@ -153,8 +153,8 @@ fn session_summary(profile: &AppProfile, pid: u32) -> SessionSummary {
 
 /// Identity stamp for a PID, so a reused PID is never mistaken for the
 /// process we launched. Linux: /proc/<pid>/stat starttime (field 22).
-/// macOS: `ps -o lstart=` (invariant full timestamp at 1-second resolution;
-/// unlike `start=`, its format never changes as the process ages past 24h).
+/// macOS: `proc_pidinfo` start time at microsecond precision (the PID-reuse
+/// guard needs sub-second resolution); `ps -o lstart=` is the fallback.
 #[cfg(target_os = "linux")]
 pub(crate) fn process_start_stamp(pid: u32) -> Option<String> {
     let stat = std::fs::read_to_string(format!("/proc/{pid}/stat")).ok()?;
@@ -2387,15 +2387,20 @@ mod tests {
         );
     }
 
+    // macOS-only: asserts the proc_pidinfo stamp has sub-second precision and
+    // disappears once the PID is reaped. Linux stamps come from /proc and have
+    // no precision guarantee to assert.
+    #[cfg(target_os = "macos")]
     #[test]
     fn test_process_start_stamp_has_sub_second_precision() {
-        let mut child = std::process::Command::new("sleep").arg("5").spawn().unwrap();
+        let mut child = std::process::Command::new("sleep").arg("30").spawn().unwrap();
         let pid = child.id();
         let stamp = process_start_stamp(pid);
         assert!(stamp.is_some(), "live process must have a stamp");
         let s = stamp.unwrap();
         assert_eq!(s, process_start_stamp(pid).unwrap(), "stamp must be stable");
         assert!(s.contains('.'), "sub-second precision expected, got {s}");
+        child.kill().unwrap();
         let _ = child.wait();
         assert!(process_start_stamp(pid).is_none(), "reaped process must have no stamp");
     }
