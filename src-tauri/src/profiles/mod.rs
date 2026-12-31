@@ -118,12 +118,106 @@ pub async fn delete_profile(app: tauri::AppHandle, id: String) -> Result<(), Str
     tauri::async_runtime::spawn_blocking(move || {
         app.state::<crate::sessions::SessionManager>()
             .stop_session(&app, &id)?;
-        ProfileStore::from_default_paths()?.delete(&id)?;
+        let store = ProfileStore::from_default_paths()?;
+        delete_profile_files(&store, &id, || {
+            crate::launcher::remove_installed_launcher(&store, &id, None)
+        })?;
         crate::tray::sync_app_trays(&app);
         Ok(())
     })
     .await
     .map_err(|err| format!("delete_profile worker panicked: {err}"))?
+}
+
+/// Remove the launcher first, then the profile: a failed launcher removal must
+/// abort the delete, never orphan a launcher pointing at a missing profile.
+fn delete_profile_files(
+    store: &ProfileStore,
+    id: &str,
+    remove_launcher: impl FnOnce() -> Result<(), String>,
+) -> Result<(), String> {
+    remove_launcher()?;
+    store.delete(id)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::profiles::schema::{AppCategory, AppType};
+    use crate::profiles::store::CreateProfileInput;
+    use std::path::PathBuf;
+    use std::time::{SystemTime, UNIX_EPOCH};
+
+    struct TempDirs {
+        root: PathBuf,
+    }
+
+    impl TempDirs {
+        fn new(tag: &str) -> TempDirs {
+            let unique = SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .unwrap()
+                .as_nanos();
+            let root = std::env::temp_dir().join(format!("sandbox-it-delprefix-{tag}-{unique}"));
+            std::fs::create_dir_all(&root).unwrap();
+            TempDirs { root }
+        }
+
+        fn store(&self) -> ProfileStore {
+            ProfileStore::new(
+                self.root.join("profiles"),
+                self.root.join("runtime"),
+            )
+        }
+    }
+
+    impl Drop for TempDirs {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.root);
+        }
+    }
+
+    fn mk_profile(store: &ProfileStore, name: &str) -> crate::profiles::schema::AppProfile {
+        let input = CreateProfileInput {
+            id: None,
+            name: name.to_string(),
+            app_type: AppType::Gui,
+            category: AppCategory::AudioProduction,
+            preset_id: "offline-studio".to_string(),
+            icon: None,
+            app_id: None,
+            command: "/usr/bin/true".to_string(),
+            parameters: vec![],
+            working_dir: None,
+            chromium_proxy_hint: false,
+            extra_allow_write: vec![],
+            extra_allowed_domains: vec![],
+            extra_capabilities: None,
+            own_data_dirs: vec![],
+            use_host_app_data: false,
+            inference_servers: None,
+            custom_preset_id: None,
+        };
+        store.create_from_preset(input, None).unwrap()
+    }
+
+    #[test]
+    fn test_delete_profile_files_aborts_on_launcher_removal_failure() {
+        let tmp = TempDirs::new("abort");
+        let store = tmp.store();
+        let profile = mk_profile(&store, "Keep");
+
+        let err = delete_profile_files(&store, &profile.id, || Err("launcher stuck".to_string()))
+            .unwrap_err();
+        assert!(err.contains("launcher stuck"), "got: {err}");
+        assert!(
+            store.get(&profile.id).is_ok(),
+            "profile must survive a failed launcher removal"
+        );
+
+        delete_profile_files(&store, &profile.id, || Ok(())).unwrap();
+        assert!(store.get(&profile.id).is_err(), "profile must be gone after success");
+    }
 }
 
 #[tauri::command]

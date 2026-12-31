@@ -166,6 +166,30 @@ pub async fn install_launcher(app: tauri::AppHandle, id: String) -> Result<AppPr
     .map_err(|err| format!("install_launcher worker panicked: {err}"))?
 }
 
+/// Remove the profile's launcher (desktop file on Linux, wrapper .app on macOS)
+/// if the profile says one is installed. No-op otherwise.
+pub fn remove_installed_launcher(
+    store: &ProfileStore,
+    id: &str,
+    seccomp: Option<&Path>,
+) -> Result<(), String> {
+    let profile = store.get(id)?;
+    if !profile.launcher.installed {
+        return Ok(());
+    }
+    #[cfg(target_os = "macos")]
+    {
+        let apps_dir = user_macos_applications_dir()?;
+        crate::macos_launcher::remove_macos_launcher_in_dir(store, id, &apps_dir, seccomp)?;
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        let apps_dir = user_applications_dir()?;
+        remove_launcher_in_dir(store, id, &apps_dir, seccomp)?;
+    }
+    Ok(())
+}
+
 #[tauri::command]
 pub async fn remove_launcher(app: tauri::AppHandle, id: String) -> Result<AppProfile, String> {
     let seccomp = resolve_seccomp_path(&app);
