@@ -27,6 +27,7 @@ end
 
 # Per-release update: bump `version`, and replace `sha256` with the hash of the
 # new Sandbox-It_<version>_universal.dmg asset:
-#   curl -sL https://github.com/bramvanoploo/sandbox-it/releases/download/v<version>/Sandbox-It_<version>_universal.dmg | shasum -a 256
+#   curl -sL https://github.com/bramvanoploo/sandbox-it/releases/download/v<version>/
+#       Sandbox-It_<version>_universal.dmg | shasum -a 256
 # Releases are not notarized; Homebrew installs do not set com.apple.quarantine,
 # so no extra step is needed here.
