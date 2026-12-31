@@ -123,9 +123,34 @@ pub(crate) fn atomic_write_json<T: Serialize>(path: &Path, value: &T) -> Result<
         return Err(format!("Failed to write {}: {err}", tmp_path.display()));
     }
 
+    #[cfg(unix)]
+    {
+        // Durability: the bytes must be on disk before the rename makes them
+        // the profile, and the directory entry must be durable after it.
+        use std::os::unix::fs::FileExt;
+        let file = fs::File::open(&tmp_path).map_err(|err| {
+            let _ = fs::remove_file(&tmp_path);
+            format!("Failed to open {}: {err}", tmp_path.display())
+        })?;
+        file.sync_data().map_err(|err| {
+            let _ = fs::remove_file(&tmp_path);
+            format!("Failed to sync {}: {err}", tmp_path.display())
+        })?;
+    }
+
     if let Err(err) = fs::rename(&tmp_path, path) {
         let _ = fs::remove_file(&tmp_path);
         return Err(format!("Failed to finalize {}: {err}", path.display()));
+    }
+
+    #[cfg(unix)]
+    {
+        if let Some(parent) = path.parent() {
+            // Best effort: a failed dir sync does not lose the profile.
+            if let Ok(dir) = fs::File::open(parent) {
+                let _ = dir.sync_all();
+            }
+        }
     }
 
     Ok(())
@@ -552,18 +577,30 @@ impl ProfileStore {
         let mut warnings = Vec::new();
         // Quarantine a bad file instead of silently dropping it on every list:
         // the data stays recoverable as `<name>.json.invalid` and the user
-        // gets a warning instead of a profile that "disappeared".
+        // gets a warning instead of a profile that "disappeared". A second
+        // corruption of the same name gets `.invalid.1`, `.invalid.2`, … so no
+        // backup is ever overwritten.
         let quarantine = |path: &Path, err: &str, warnings: &mut Vec<String>| {
             let mut invalid = path.as_os_str().to_os_string();
             invalid.push(".invalid");
-            match fs::rename(path, PathBuf::from(invalid)) {
+            let mut candidate = PathBuf::from(&invalid);
+            for n in 1.. {
+                if !candidate.exists() {
+                    break;
+                }
+                let mut name = path.as_os_str().to_os_string();
+                name.push(format!(".invalid.{n}"));
+                candidate = PathBuf::from(name);
+            }
+            match fs::rename(path, &candidate) {
                 Ok(()) => warnings.push(format!(
                     "Skipping invalid profile file {}: {err}",
                     path.display()
                 )),
                 Err(rename_err) => warnings.push(format!(
-                    "Invalid profile file {}: {err} (could not quarantine as .invalid: {rename_err}); it stays in place and will be skipped again on the next load",
-                    path.display()
+                    "Invalid profile file {}: {err} (could not quarantine as {}: {rename_err}); it stays in place and will be skipped again on the next load",
+                    path.display(),
+                    candidate.display()
                 )),
             }
         };
@@ -1101,6 +1138,30 @@ mod tests {
         fn drop(&mut self) {
             let _ = fs::remove_dir_all(&self.root);
         }
+    }
+
+    #[test]
+    fn test_quarantine_keeps_every_backup() {
+        let tmp = TempStoreDir::new("quarantine-twice");
+        let store = tmp.store();
+        fs::create_dir_all(&store.profiles_dir).unwrap();
+        let path = store.profiles_dir.join("broken.json");
+
+        fs::write(&path, b"{not json").unwrap();
+        let (_, warnings) = store.list_with_warnings().unwrap();
+        assert_eq!(warnings.len(), 1, "first corruption must warn");
+
+        fs::write(&path, b"{also not json").unwrap();
+        let (_, warnings) = store.list_with_warnings().unwrap();
+        assert_eq!(warnings.len(), 1, "second corruption must warn");
+
+        let backups: Vec<String> = fs::read_dir(&store.profiles_dir)
+            .unwrap()
+            .filter_map(|e| e.ok())
+            .map(|e| e.file_name().to_string_lossy().into_owned())
+            .filter(|n| n.starts_with("broken.json.invalid"))
+            .collect();
+        assert_eq!(backups.len(), 2, "both backups must survive: {backups:?}");
     }
 
     fn make_input(name: &str) -> CreateProfileInput {
