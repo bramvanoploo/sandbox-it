@@ -1,0 +1,17 @@
+{
+  "_comment": "Shared fixture pinning catalog delta merging (scripts/build-catalog.ts applyDeltas vs src-tauri/src/profiles/store.rs create_from_preset). Avoids cases where the two sides differ by design (wildcards, blank entries, glob paths). capabilities_true uses TS camelCase keys; the Rust side maps to snake_case fields.",
+  "category": "ai-agent",
+  "preset": "project-only",
+  "appType": "tui",
+  "defaults": {
+    "extra_allow_write": ["~/.config/FixtureApp"],
+    "extra_allowed_domains": ["fixture.example.com:443"],
+    "own_data_dirs": ["~/.local/share/FixtureApp"],
+    "extra_capabilities": { "audioCapture": true }
+  },
+  "expected": {
+    "allow_write_contains": ["~/.config/FixtureApp", "~/.local/share/FixtureApp"],
+    "allowed_domains_contains": ["fixture.example.com:443"],
+    "capabilities_true": ["audioCapture"]
+  }
+}

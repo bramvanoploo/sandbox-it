@@ -1,10 +1,10 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Sandbox-It",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "identifier": "com.sandbox-it.app",
   "build": {
-    "beforeDevCommand": "pnpm dev",
+    "beforeDevCommand": "pnpm catalog:build && pnpm dev",
     "devUrl": "http://localhost:1420",
     "beforeBuildCommand": "pnpm catalog:build && pnpm build",
     "frontendDist": "../dist"

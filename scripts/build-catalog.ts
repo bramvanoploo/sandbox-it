@@ -29,7 +29,7 @@ export const CATEGORIES = [
 ] as const;
 export type Category = (typeof CATEGORIES)[number];
 
-const CAPABILITY_KEYS = [
+export const CAPABILITY_KEYS = [
   'display',
   'gpu',
   'audioPlayback',
@@ -39,6 +39,7 @@ const CAPABILITY_KEYS = [
   'clipboard',
   'pty',
 ] as const;
+export type CapabilityKey = (typeof CAPABILITY_KEYS)[number];
 
 // Distro wrappers and desktop-environment launchers are never canonical upstream identifiers.
 const WRAPPER_RE =
@@ -79,6 +80,7 @@ const entrySchema = z
   .strict();
 
 type CatalogEntry = z.infer<typeof entrySchema>;
+export type CatalogDefaults = CatalogEntry['defaults'];
 
 export function validateEntry(raw: unknown): string[] {
   const parsed = entrySchema.safeParse(raw);
@@ -401,7 +403,7 @@ function pushUnique(list: string[], value: string): void {
   if (trimmed && !list.includes(trimmed)) list.push(trimmed);
 }
 
-function applyDeltas(cfg: RuntimeConfig, defaults: CatalogEntry['defaults']): void {
+export function applyDeltas(cfg: RuntimeConfig, defaults: CatalogEntry['defaults']): void {
   if (!defaults) return;
   for (const path of defaults.extra_allow_write ?? []) pushUnique(cfg.filesystem.allowWrite, path);
   for (const path of defaults.own_data_dirs ?? []) pushUnique(cfg.filesystem.allowWrite, path);

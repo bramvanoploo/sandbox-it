@@ -59,6 +59,7 @@ jobs:
         run: SANDBOX_RUNTIME_DIR="$GITHUB_WORKSPACE/runtime" ./scripts/build-sidecar.sh
       - name: Frontend tests & build
         run: |
+          pnpm catalog:build
           pnpm catalog:validate
           pnpm check
           pnpm test
@@ -76,3 +77,20 @@ jobs:
         run: |
           pnpm exec playwright install --with-deps chromium
           pnpm test:e2e
+
+  packaging:
+    name: Packaging lint (brew)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Homebrew is preinstalled on the macOS runners; the cask is linted here
+      # because it is not (yet) in a tap. Current Homebrew refuses `brew audit`
+      # on file paths and requires explicit trust for non-official taps (6.0+),
+      # so use a throwaway local tap and trust just this cask.
+      - name: brew style + audit cask
+        run: |
+          brew tap-new --no-git bramvanoploo/local
+          cp packaging/homebrew/sandbox-it.rb "$(brew --repo bramvanoploo/local)/Casks/sandbox-it.rb"
+          brew trust --cask bramvanoploo/local/sandbox-it
+          brew style bramvanoploo/local/sandbox-it
+          brew audit --cask --strict bramvanoploo/local/sandbox-it

@@ -123,9 +123,33 @@ pub(crate) fn atomic_write_json<T: Serialize>(path: &Path, value: &T) -> Result<
         return Err(format!("Failed to write {}: {err}", tmp_path.display()));
     }
 
+    #[cfg(unix)]
+    {
+        // Durability: the bytes must be on disk before the rename makes them
+        // the profile, and the directory entry must be durable after it.
+        let file = fs::File::open(&tmp_path).map_err(|err| {
+            let _ = fs::remove_file(&tmp_path);
+            format!("Failed to open {}: {err}", tmp_path.display())
+        })?;
+        file.sync_data().map_err(|err| {
+            let _ = fs::remove_file(&tmp_path);
+            format!("Failed to sync {}: {err}", tmp_path.display())
+        })?;
+    }
+
     if let Err(err) = fs::rename(&tmp_path, path) {
         let _ = fs::remove_file(&tmp_path);
         return Err(format!("Failed to finalize {}: {err}", path.display()));
+    }
+
+    #[cfg(unix)]
+    {
+        if let Some(parent) = path.parent() {
+            // Best effort: a failed dir sync does not lose the profile.
+            if let Ok(dir) = fs::File::open(parent) {
+                let _ = dir.sync_all();
+            }
+        }
     }
 
     Ok(())
@@ -177,6 +201,55 @@ pub(crate) fn command_identity(cmd: &str) -> String {
         wrapper
     };
     exe.rsplit('/').next().unwrap_or(exe).to_lowercase()
+}
+
+/// The command as a single executable path, or None when it is a bare name
+/// (PATH-resolved) or carries wrapper arguments that make a path comparison
+/// meaningless. macOS bundle executables keep their full path even with
+/// trailing flags — the path itself may contain spaces
+/// ("…/MacOS/Google Chrome --incognito"); only the flags separate it.
+fn plain_path_command(cmd: &str) -> Option<&str> {
+    let trimmed = cmd.trim();
+    if trimmed.is_empty() {
+        return None;
+    }
+    if !trimmed.contains(char::is_whitespace) {
+        return if trimmed.starts_with('/')
+            || trimmed.starts_with("./")
+            || trimmed.starts_with("~/")
+        {
+            Some(trimmed)
+        } else {
+            None
+        };
+    }
+    let idx = trimmed.find(".app/")?;
+    let after = idx + 4;
+    let exe_end = trimmed[after..]
+        .find(" -")
+        .map(|rel| after + rel)
+        .unwrap_or(trimmed.len());
+    let exe = trimmed[..exe_end].trim_end_matches('/');
+    if exe.starts_with('/') || exe.starts_with("./") || exe.starts_with("~/") {
+        Some(exe)
+    } else {
+        None
+    }
+}
+
+/// Expand `~` and canonicalize a command path for duplicate comparison;
+/// falls back to the raw string when the path does not exist yet.
+fn canonical_command_path(cmd: &str) -> String {
+    let expanded = match cmd.strip_prefix("~/") {
+        Some(rest) => match dirs::home_dir() {
+            Some(home) => home.join(rest).to_string_lossy().into_owned(),
+            None => cmd.to_string(),
+        },
+        None => cmd.to_string(),
+    };
+    fs::canonicalize(&expanded)
+        .map(|p| p.to_string_lossy().into_owned())
+        .unwrap_or(expanded)
 }
 
 /// The name tokens that identify an app: its trimmed profile name and the
@@ -552,18 +625,30 @@ impl ProfileStore {
         let mut warnings = Vec::new();
         // Quarantine a bad file instead of silently dropping it on every list:
         // the data stays recoverable as `<name>.json.invalid` and the user
-        // gets a warning instead of a profile that "disappeared".
+        // gets a warning instead of a profile that "disappeared". A second
+        // corruption of the same name gets `.invalid.1`, `.invalid.2`, … so no
+        // backup is ever overwritten.
         let quarantine = |path: &Path, err: &str, warnings: &mut Vec<String>| {
             let mut invalid = path.as_os_str().to_os_string();
             invalid.push(".invalid");
-            match fs::rename(path, PathBuf::from(invalid)) {
+            let mut candidate = PathBuf::from(&invalid);
+            for n in 1.. {
+                if !candidate.exists() {
+                    break;
+                }
+                let mut name = path.as_os_str().to_os_string();
+                name.push(format!(".invalid.{n}"));
+                candidate = PathBuf::from(name);
+            }
+            match fs::rename(path, &candidate) {
                 Ok(()) => warnings.push(format!(
                     "Skipping invalid profile file {}: {err}",
                     path.display()
                 )),
                 Err(rename_err) => warnings.push(format!(
-                    "Invalid profile file {}: {err} (could not quarantine as .invalid: {rename_err}); it stays in place and will be skipped again on the next load",
-                    path.display()
+                    "Invalid profile file {}: {err} (could not quarantine as {}: {rename_err}); it stays in place and will be skipped again on the next load",
+                    path.display(),
+                    candidate.display()
                 )),
             }
         };
@@ -735,12 +820,30 @@ impl ProfileStore {
         app_id: Option<&str>,
         command: &str,
     ) -> Result<Option<AppProfile>, String> {
-        let identity = command_identity(command);
+        let trimmed = command.trim();
+        let identity = command_identity(trimmed);
+        let new_path = plain_path_command(trimmed).map(canonical_command_path);
         for profile in self.list()? {
             if app_id.is_some() && app_id == profile.app_id.as_deref() {
                 return Ok(Some(profile));
             }
-            if !identity.is_empty() && command_identity(&profile.target.command) == identity {
+            let existing = profile.target.command.trim();
+            // When both commands resolve to a single executable path, only
+            // canonicalized path equality is a duplicate — two different
+            // binaries sharing a basename are distinct apps, and symlink/`~`
+            // aliases of the same binary still collide. macOS bundle
+            // executables keep their full path even with trailing flags (the
+            // path itself may contain spaces). Wrapper commands (`flatpak
+            // run …`, bare names with flags) parse ambiguously and fall
+            // through to the basename identity.
+            let existing_path = plain_path_command(existing).map(canonical_command_path);
+            if let (Some(a), Some(b)) = (&new_path, &existing_path) {
+                if a == b {
+                    return Ok(Some(profile));
+                }
+                continue;
+            }
+            if !identity.is_empty() && command_identity(existing) == identity {
                 return Ok(Some(profile));
             }
         }
@@ -1074,66 +1177,50 @@ mod tests {
     use super::*;
     use crate::profiles::custom_presets::SaveCustomPresetInput;
     use crate::profiles::schema::BackendDecl;
+    use crate::test_support::{profile_input, TempDir};
     use std::fs;
-    use std::time::{SystemTime, UNIX_EPOCH};
 
-    struct TempStoreDir {
-        root: PathBuf,
-    }
+    #[test]
+    fn test_quarantine_keeps_every_backup() {
+        let tmp = TempDir::new("quarantine-twice");
+        let store = tmp.store();
+        fs::create_dir_all(&store.profiles_dir).unwrap();
+        let path = store.profiles_dir.join("broken.json");
 
-    impl TempStoreDir {
-        fn new(tag: &str) -> Self {
-            let unique = SystemTime::now()
-                .duration_since(UNIX_EPOCH)
-                .unwrap()
-                .as_nanos();
-            let root = std::env::temp_dir().join(format!("sandbox-it-store-{tag}-{unique}"));
-            fs::create_dir_all(&root).unwrap();
-            Self { root }
-        }
+        fs::write(&path, b"{not json").unwrap();
+        let (_, warnings) = store.list_with_warnings().unwrap();
+        assert_eq!(warnings.len(), 1, "first corruption must warn");
 
-        fn store(&self) -> ProfileStore {
-            ProfileStore::new(self.root.join("profiles"), self.root.join("runtime"))
-        }
-    }
+        fs::write(&path, b"{also not json").unwrap();
+        let (_, warnings) = store.list_with_warnings().unwrap();
+        assert_eq!(warnings.len(), 1, "second corruption must warn");
 
-    impl Drop for TempStoreDir {
-        fn drop(&mut self) {
-            let _ = fs::remove_dir_all(&self.root);
-        }
+        let backups: Vec<String> = fs::read_dir(&store.profiles_dir)
+            .unwrap()
+            .filter_map(|e| e.ok())
+            .map(|e| e.file_name().to_string_lossy().into_owned())
+            .filter(|n| n.starts_with("broken.json.invalid"))
+            .collect();
+        assert_eq!(backups.len(), 2, "both backups must survive: {backups:?}");
     }
 
     fn make_input(name: &str) -> CreateProfileInput {
-        CreateProfileInput {
-            id: None,
-            name: name.to_string(),
-            app_type: AppType::Gui,
-            category: AppCategory::AudioProduction,
-            preset_id: "offline-studio".to_string(),
-            icon: Some("audacity".to_string()),
-            app_id: None,
-            command: "/usr/bin/audacity".to_string(),
-            parameters: vec![CommandParameter {
-                flag: "--new-instance".to_string(),
-                value: None,
-            }],
-            working_dir: Some("~/Music".to_string()),
-            chromium_proxy_hint: false,
-            extra_allow_write: vec![],
-            extra_allowed_domains: vec![],
-            extra_capabilities: None,
-            own_data_dirs: vec![],
-            use_host_app_data: false,
-            inference_servers: None,
-            custom_preset_id: None,
-        }
+        let mut input = profile_input(name);
+        input.icon = Some("audacity".to_string());
+        input.command = "/usr/bin/audacity".to_string();
+        input.parameters = vec![CommandParameter {
+            flag: "--new-instance".to_string(),
+            value: None,
+        }];
+        input.working_dir = Some("~/Music".to_string());
+        input
     }
 
-    fn custom_preset_store(tmp: &TempStoreDir) -> CustomPresetStore {
+    fn custom_preset_store(tmp: &TempDir) -> CustomPresetStore {
         CustomPresetStore::new(tmp.root.join("presets"))
     }
 
-    fn store_with_presets(tmp: &TempStoreDir) -> ProfileStore {
+    fn store_with_presets(tmp: &TempDir) -> ProfileStore {
         let mut store = tmp.store();
         store.custom_presets = Some(custom_preset_store(tmp));
         store
@@ -1163,7 +1250,7 @@ mod tests {
 
     #[test]
     fn test_create_with_custom_preset_uses_preset_config() {
-        let tmp = TempStoreDir::new("custom-create");
+        let tmp = TempDir::new("custom-create");
         let presets = custom_preset_store(&tmp);
         let preset = presets
             .save(test_preset("My Studio", PresetScope::Global, None))
@@ -1182,7 +1269,7 @@ mod tests {
 
     #[test]
     fn test_create_matches_category_scoped_presets() {
-        let tmp = TempStoreDir::new("custom-scope");
+        let tmp = TempDir::new("custom-scope");
         let presets = custom_preset_store(&tmp);
         let matching = presets
             .save(test_preset(
@@ -1216,7 +1303,7 @@ mod tests {
 
     #[test]
     fn test_create_rejects_unknown_preset() {
-        let tmp = TempStoreDir::new("custom-unknown");
+        let tmp = TempDir::new("custom-unknown");
         let store = store_with_presets(&tmp);
         let mut input = make_input("Audacity");
         input.custom_preset_id = Some("does-not-exist".to_string());
@@ -1227,7 +1314,7 @@ mod tests {
 
     #[test]
     fn test_apply_custom_preset_sets_sandbox_marker_and_customized() {
-        let tmp = TempStoreDir::new("custom-apply");
+        let tmp = TempDir::new("custom-apply");
         let presets = custom_preset_store(&tmp);
         let preset = presets
             .save(test_preset("Apply Me", PresetScope::Global, None))
@@ -1246,7 +1333,7 @@ mod tests {
 
     #[test]
     fn test_apply_custom_preset_resyncs_inference_rules() {
-        let tmp = TempStoreDir::new("custom-inference");
+        let tmp = TempDir::new("custom-inference");
         let presets = custom_preset_store(&tmp);
         // Preset config keeps the preset's loopback trio; the profile picks ollama.
         let config = build_preset_sandbox(AppCategory::AiAgent, "local-offline", AppType::Tui, None)
@@ -1286,7 +1373,7 @@ mod tests {
 
     #[test]
     fn test_save_and_get_writes_dual_files_atomically() {
-        let tmp = TempStoreDir::new("dual");
+        let tmp = TempDir::new("dual");
         let store = tmp.store();
         let seccomp = PathBuf::from("/usr/lib/sandbox-it/apply-seccomp");
 
@@ -1315,7 +1402,7 @@ mod tests {
 
     #[test]
     fn test_list_returns_sorted_profiles_and_ignores_non_json() {
-        let tmp = TempStoreDir::new("list");
+        let tmp = TempDir::new("list");
         let store = tmp.store();
 
         let mut zed = make_input("Zed");
@@ -1335,7 +1422,7 @@ mod tests {
 
     #[test]
     fn test_delete_removes_profile_runtime_and_wrapper_files() {
-        let tmp = TempStoreDir::new("delete");
+        let tmp = TempDir::new("delete");
         let store = tmp.store();
 
         store
@@ -1356,7 +1443,7 @@ mod tests {
 
     #[test]
     fn test_save_rejects_blank_backends() {
-        let tmp = TempStoreDir::new("backends");
+        let tmp = TempDir::new("backends");
         let store = tmp.store();
         let mut profile = store
             .create_from_preset(make_input("Audacity"), None)
@@ -1401,7 +1488,7 @@ mod tests {
 
     #[test]
     fn test_store_rejects_traversal_id() {
-        let tmp = TempStoreDir::new("traversal");
+        let tmp = TempDir::new("traversal");
         let store = tmp.store();
 
         assert!(store.get("../secret").is_err());
@@ -1414,7 +1501,7 @@ mod tests {
 
     #[test]
     fn test_apply_preset_resets_sandbox() {
-        let tmp = TempStoreDir::new("apply");
+        let tmp = TempDir::new("apply");
         let store = tmp.store();
 
         let mut profile = store
@@ -1438,7 +1525,7 @@ mod tests {
 
     #[test]
     fn test_apply_preset_remerges_own_data_dirs() {
-        let tmp = TempStoreDir::new("apply-identity");
+        let tmp = TempDir::new("apply-identity");
         let store = tmp.store();
         let mut input = make_input("Audacity");
         input.own_data_dirs = vec!["~/.config/App".to_string()];
@@ -1460,7 +1547,7 @@ mod tests {
 
     #[test]
     fn test_create_rejects_duplicate_app_id() {
-        let tmp = TempStoreDir::new("dup-appid");
+        let tmp = TempDir::new("dup-appid");
         let store = tmp.store();
 
         let mut first = make_input("Firefox");
@@ -1478,7 +1565,7 @@ mod tests {
 
     #[test]
     fn test_create_rejects_legacy_duplicate_by_basename_case_insensitive() {
-        let tmp = TempStoreDir::new("dup-base");
+        let tmp = TempDir::new("dup-base");
         let store = tmp.store();
 
         let mut legacy = make_input("Firefox");
@@ -1503,7 +1590,7 @@ mod tests {
 
     #[test]
     fn test_create_allows_distinct_apps() {
-        let tmp = TempStoreDir::new("distinct");
+        let tmp = TempDir::new("distinct");
         let store = tmp.store();
 
         let mut a = make_input("Audacity");
@@ -1519,7 +1606,7 @@ mod tests {
 
     #[test]
     fn test_same_slug_distinct_apps_get_suffix_not_blocked() {
-        let tmp = TempStoreDir::new("slug-suffix");
+        let tmp = TempDir::new("slug-suffix");
         let store = tmp.store();
 
         let mut a = make_input("Foo Bar");
@@ -1536,7 +1623,7 @@ mod tests {
 
     #[test]
     fn test_catalog_deltas_merge_onto_preset_config() {
-        let tmp = TempStoreDir::new("deltas");
+        let tmp = TempDir::new("deltas");
         let store = tmp.store();
 
         let mut input = make_input("Antigravity");
@@ -1587,7 +1674,7 @@ mod tests {
     #[test]
     fn test_own_data_dirs_seed_for_all_presets() {
         // Non-custom: seeded into allow_write and recorded on the profile.
-        let tmp = TempStoreDir::new("own-dirs");
+        let tmp = TempDir::new("own-dirs");
         let store = tmp.store();
         let mut input = make_input("OwnDirs");
         input.name = "OwnDirsNoExist".to_string();
@@ -1613,7 +1700,7 @@ mod tests {
 
         // Custom preset: identity is seeded into allow_write too (spec: every
         // preset gets the app's identity layer at creation).
-        let tmp2 = TempStoreDir::new("own-dirs-custom");
+        let tmp2 = TempDir::new("own-dirs-custom");
         let presets = custom_preset_store(&tmp2);
         let preset = presets
             .save(test_preset("Mine", PresetScope::Global, None))
@@ -1736,8 +1823,73 @@ mod tests {
     }
 
     #[test]
+    fn test_duplicate_guard_distinguishes_same_basename_paths() {
+        let tmp = TempDir::new("dup-basename");
+        let store = tmp.store();
+        let bin1 = tmp.root.join("bin1");
+        let bin2 = tmp.root.join("bin2");
+        fs::create_dir_all(&bin1).unwrap();
+        fs::create_dir_all(&bin2).unwrap();
+        fs::write(bin1.join("foo"), b"#!/bin/sh\n").unwrap();
+        fs::write(bin2.join("foo"), b"#!/bin/sh\n").unwrap();
+
+        let mut a = make_input("FooA");
+        a.command = bin1.join("foo").to_string_lossy().into_owned();
+        store.create_from_preset(a, None).expect("first foo");
+
+        let mut b = make_input("FooB");
+        b.command = bin2.join("foo").to_string_lossy().into_owned();
+        assert!(
+            store.create_from_preset(b, None).is_ok(),
+            "different binaries named foo must not collide"
+        );
+
+        let mut c = make_input("FooC");
+        c.command = bin1.join("foo").to_string_lossy().into_owned();
+        assert!(
+            store.create_from_preset(c, None).is_err(),
+            "the same binary must collide"
+        );
+    }
+
+    #[test]
+    fn test_duplicate_guard_catches_wrappers_and_symlink_aliases() {
+        let tmp = TempDir::new("dup-wrapper-symlink");
+        let store = tmp.store();
+
+        // Path-prefixed flatpak wrapper: flag variants must not evade the guard.
+        let mut fp = make_input("FlatpakFoo");
+        fp.command = "/usr/bin/flatpak run --user org.example.foo".to_string();
+        store.create_from_preset(fp, None).expect("flatpak foo");
+        let mut fp2 = make_input("FlatpakFoo2");
+        fp2.command = "/usr/bin/flatpak run org.example.foo".to_string();
+        assert!(
+            store.create_from_preset(fp2, None).is_err(),
+            "flag variants of the same flatpak app must collide"
+        );
+
+        // A symlink to an existing binary is the same app after canonicalization.
+        #[cfg(unix)]
+        {
+            let bin = tmp.root.join("bin");
+            fs::create_dir_all(&bin).unwrap();
+            fs::write(bin.join("bar"), b"#!/bin/sh\n").unwrap();
+            std::os::unix::fs::symlink(bin.join("bar"), tmp.root.join("bar-link")).unwrap();
+            let mut real = make_input("BarReal");
+            real.command = bin.join("bar").to_string_lossy().into_owned();
+            store.create_from_preset(real, None).expect("bar");
+            let mut link = make_input("BarLink");
+            link.command = tmp.root.join("bar-link").to_string_lossy().into_owned();
+            assert!(
+                store.create_from_preset(link, None).is_err(),
+                "symlink to an existing binary must collide"
+            );
+        }
+    }
+
+    #[test]
     fn test_find_duplicate_app_distinguishes_macos_apps_with_spaces() {
-        let tmp = TempStoreDir::new("macos-spaces-dup");
+        let tmp = TempDir::new("macos-spaces-dup");
         let store = tmp.store();
         let mut chrome = make_input("Google Chrome");
         chrome.command =
@@ -1749,6 +1901,33 @@ mod tests {
         assert!(
             store.create_from_preset(drive, None).is_ok(),
             "Google Drive.app must not collide with Google Chrome.app"
+        );
+
+        // Same executable basename under a different space-containing bundle:
+        // full-path comparison must distinguish them (basename would collide).
+        let mut chrome_beta = make_input("Chrome Beta");
+        chrome_beta.command = "/Applications/Chrome Beta.app/Contents/MacOS/Chrome".to_string();
+        assert!(
+            store.create_from_preset(chrome_beta, None).is_ok(),
+            "Chrome Beta.app/Chrome must not collide with Google Chrome.app/Google Chrome"
+        );
+
+        // Same bundle path — and the same bundle with a trailing flag — is a
+        // duplicate.
+        let mut chrome_again = make_input("Chrome Again");
+        chrome_again.command =
+            "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome".to_string();
+        assert!(
+            store.create_from_preset(chrome_again, None).is_err(),
+            "same bundle path must collide"
+        );
+
+        let mut chrome_flagged = make_input("Chrome Flagged");
+        chrome_flagged.command =
+            "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome --incognito".to_string();
+        assert!(
+            store.create_from_preset(chrome_flagged, None).is_err(),
+            "same bundle path with trailing flag must collide"
         );
     }
 
@@ -1774,7 +1953,7 @@ mod tests {
         let rel = format!(".config/{name}");
         let home = dirs::home_dir().expect("home");
 
-        let tmp = TempStoreDir::new("host-backfill");
+        let tmp = TempDir::new("host-backfill");
         let store = tmp.store();
         let mut input = make_input(&name);
         input.command = "/usr/bin/sbxhostbackfill-noexist".to_string();
@@ -1796,7 +1975,7 @@ mod tests {
 
     #[test]
     fn test_merge_own_data_dirs_preserves_literal_for_glob_paths() {
-        let tmp = TempStoreDir::new("own-dirs-literal");
+        let tmp = TempDir::new("own-dirs-literal");
         let store = tmp.store();
         let mut input = make_input("GlobApp");
         input.own_data_dirs = vec!["/tmp/dir[1]".to_string()];
@@ -1817,7 +1996,7 @@ mod tests {
 
     #[test]
     fn test_delete_preserves_profile_when_derived_removal_fails() {
-        let tmp = TempStoreDir::new("delete-preserve");
+        let tmp = TempDir::new("delete-preserve");
         let store = tmp.store();
         let created = store.create_from_preset(make_input("KeepOnFail"), None).expect("create");
         let runtime_path = store.runtime_path(&created.id).expect("runtime path");
@@ -1843,7 +2022,7 @@ mod tests {
         let rel = format!(".config/{name}");
         let home = dirs::home_dir().expect("home");
 
-        let tmp = TempStoreDir::new("legacy-backfill");
+        let tmp = TempDir::new("legacy-backfill");
         let store = tmp.store();
         let mut input = make_input(&name);
         input.command = "/usr/bin/sbxlegacy-noexist".to_string();
@@ -1873,7 +2052,7 @@ mod tests {
 
     #[test]
     fn test_apply_custom_preset_drops_deny_covering_own_dirs() {
-        let tmp = TempStoreDir::new("custom-deny-strip");
+        let tmp = TempDir::new("custom-deny-strip");
         let presets = custom_preset_store(&tmp);
         let mut input = test_preset("DenyStrip", PresetScope::Global, None);
         input.config.filesystem.deny_write.push("~/.config/App".into());
@@ -1907,7 +2086,7 @@ mod tests {
 
     #[test]
     fn test_create_honors_use_host_app_data() {
-        let tmp = TempStoreDir::new("host-app-data-create");
+        let tmp = TempDir::new("host-app-data-create");
         let store = tmp.store();
         let mut input = make_input("HostFlagApp");
         input.use_host_app_data = true;
@@ -1917,7 +2096,7 @@ mod tests {
 
     #[test]
     fn test_use_host_app_data_skips_redirect_grant() {
-        let tmp = TempStoreDir::new("host-app-data");
+        let tmp = TempDir::new("host-app-data");
         let store = tmp.store();
         let mut input = make_input("HostApp");
         // Cli uses the XDG app-data redirect on Linux and macOS alike.
@@ -1954,7 +2133,7 @@ mod tests {
 
     #[test]
     fn test_delta_guard_skips_blank_and_wildcard_entries() {
-        let tmp = TempStoreDir::new("delta-guard");
+        let tmp = TempDir::new("delta-guard");
         let store = tmp.store();
 
         let mut input = make_input("Weird");
@@ -1982,7 +2161,7 @@ mod tests {
 
     #[test]
     fn test_chromium_hint_sets_unauthenticated_proxy_on_runtime_only() {
-        let tmp = TempStoreDir::new("chromium-hint");
+        let tmp = TempDir::new("chromium-hint");
         let store = tmp.store();
 
         let mut input = make_input("Chrome");
@@ -2035,7 +2214,7 @@ mod tests {
             sidecar.display()
         );
 
-        let tmp = TempStoreDir::new("sidecar-deltas");
+        let tmp = TempDir::new("sidecar-deltas");
         let store = tmp.store();
 
         let mut input = make_input("Antigravity");
@@ -2065,6 +2244,97 @@ mod tests {
         );
     }
 
+    #[derive(serde::Deserialize)]
+    struct ParityFixture {
+        category: AppCategory,
+        preset: String,
+        #[serde(rename = "appType")]
+        app_type: AppType,
+        defaults: ParityDefaults,
+        expected: ParityExpected,
+    }
+
+    #[derive(serde::Deserialize)]
+    struct ParityDefaults {
+        extra_allow_write: Vec<String>,
+        extra_allowed_domains: Vec<String>,
+        own_data_dirs: Vec<String>,
+        extra_capabilities: serde_json::Value,
+    }
+
+    #[derive(serde::Deserialize)]
+    struct ParityExpected {
+        allow_write_contains: Vec<String>,
+        allowed_domains_contains: Vec<String>,
+        capabilities_true: Vec<String>,
+    }
+
+    #[test]
+    fn test_delta_merge_matches_shared_parity_fixture() {
+        let fixture: ParityFixture = serde_json::from_str(include_str!(
+            "../../../scripts/fixtures/delta-merge.json"
+        ))
+        .unwrap();
+        let tmp = TempDir::new("delta-parity");
+        let store = tmp.store();
+
+        let name = format!("SbxParity{}", std::process::id());
+        let mut input = make_input(&name);
+        input.category = fixture.category;
+        input.preset_id = fixture.preset;
+        input.app_type = fixture.app_type;
+        input.extra_allow_write = fixture.defaults.extra_allow_write;
+        input.extra_allowed_domains = fixture.defaults.extra_allowed_domains;
+        input.own_data_dirs = fixture.defaults.own_data_dirs;
+        // CapabilitiesConfig serde is camelCase, so the fixture's keys
+        // deserialize directly. Unknown keys must fail: both sides have to
+        // agree on the capability set, not silently drop new keys.
+        let caps: crate::profiles::schema::CapabilitiesConfig =
+            serde_json::from_value(fixture.defaults.extra_capabilities.clone()).unwrap();
+        let round_tripped = serde_json::to_value(&caps).unwrap();
+        for key in fixture.defaults.extra_capabilities.as_object().unwrap().keys() {
+            assert!(
+                round_tripped.get(key).is_some(),
+                "unknown capability key in fixture: {key}"
+            );
+        }
+        input.extra_capabilities = Some(caps);
+
+        let profile = store.create_from_preset(input, None).unwrap();
+        for path in &fixture.expected.allow_write_contains {
+            let matches: Vec<_> = profile
+                .sandbox
+                .filesystem
+                .allow_write
+                .iter()
+                .filter(|e| entry_path(e) == path.as_str())
+                .collect();
+            assert_eq!(matches.len(), 1, "allow_write must contain {path} exactly once");
+        }
+        for domain in &fixture.expected.allowed_domains_contains {
+            assert_eq!(
+                profile
+                    .sandbox
+                    .network
+                    .allowed_domains
+                    .iter()
+                    .filter(|d| d == &domain)
+                    .count(),
+                1,
+                "allowed_domains must contain {domain} exactly once"
+            );
+        }
+        let caps_value =
+            serde_json::to_value(profile.sandbox.capabilities.as_ref().unwrap()).unwrap();
+        for key in &fixture.expected.capabilities_true {
+            assert_eq!(
+                caps_value.get(key),
+                Some(&serde_json::Value::Bool(true)),
+                "capability {key} must be true"
+            );
+        }
+    }
+
     fn inference_entry(server_id: &str, host: &str, port: u16) -> InferenceServerEntry {
         InferenceServerEntry {
             server_id: server_id.to_string(),
@@ -2085,7 +2355,7 @@ mod tests {
             sidecar.display()
         );
 
-        let tmp = TempStoreDir::new("sidecar-ipv6");
+        let tmp = TempDir::new("sidecar-ipv6");
         let store = tmp.store();
 
         let mut input = make_input("Opencode");
@@ -2110,7 +2380,7 @@ mod tests {
 
     #[test]
     fn test_concurrent_atomic_writes_leave_valid_file_and_no_temp_leftovers() {
-        let tmp = TempStoreDir::new("atomic-concurrent");
+        let tmp = TempDir::new("atomic-concurrent");
         let path = tmp.root.join("profile.json");
         let threads: Vec<std::thread::JoinHandle<()>> = (0..8)
             .map(|i| {
@@ -2132,7 +2402,7 @@ mod tests {
 
     #[test]
     fn test_inference_servers_round_trip_through_save() {
-        let tmp = TempStoreDir::new("inference-marker");
+        let tmp = TempDir::new("inference-marker");
         let store = tmp.store();
         let mut input = make_input("Opencode");
         input.category = AppCategory::AiAgent;
@@ -2153,7 +2423,7 @@ mod tests {
 
     #[test]
     fn test_save_rejects_malformed_inference_entries() {
-        let tmp = TempStoreDir::new("inference-invalid");
+        let tmp = TempDir::new("inference-invalid");
         let store = tmp.store();
 
         let mut input = make_input("Bad");
@@ -2187,7 +2457,7 @@ mod tests {
 
     #[test]
     fn test_create_merges_inference_entries_into_allowed_domains() {
-        let tmp = TempStoreDir::new("inference-create");
+        let tmp = TempDir::new("inference-create");
         let store = tmp.store();
 
         let mut input = make_input("Opencode");
@@ -2218,7 +2488,7 @@ mod tests {
 
     #[test]
     fn test_create_replaces_local_offline_loopback_trio() {
-        let tmp = TempStoreDir::new("inference-offline");
+        let tmp = TempDir::new("inference-offline");
         let store = tmp.store();
 
         let mut input = make_input("Offline Agent");
@@ -2249,7 +2519,7 @@ mod tests {
 
     #[test]
     fn test_create_without_inference_entries_leaves_preset_unchanged() {
-        let tmp = TempStoreDir::new("inference-none");
+        let tmp = TempDir::new("inference-none");
         let store = tmp.store();
 
         let mut input = make_input("Plain Agent");
@@ -2269,7 +2539,7 @@ mod tests {
 
     #[test]
     fn test_inference_marker_rejected_on_non_ai_agent() {
-        let tmp = TempStoreDir::new("inference-category");
+        let tmp = TempDir::new("inference-category");
         let store = tmp.store();
         let mut profile = store
             .create_from_preset(make_input("Audacity"), None)
@@ -2281,7 +2551,7 @@ mod tests {
 
     #[test]
     fn test_apply_preset_remerges_inference_rules() {
-        let tmp = TempStoreDir::new("inference-apply");
+        let tmp = TempDir::new("inference-apply");
         let store = tmp.store();
 
         let mut input = make_input("Opencode");
@@ -2307,7 +2577,7 @@ mod tests {
 
     #[test]
     fn test_apply_preset_to_other_category_drops_marker() {
-        let tmp = TempStoreDir::new("inference-apply-drop");
+        let tmp = TempDir::new("inference-apply-drop");
         let store = tmp.store();
 
         let mut input = make_input("Opencode");
@@ -2337,7 +2607,7 @@ mod tests {
 
     #[test]
     fn test_write_runtime_only_does_not_overwrite_stored_profile() {
-        let tmp = TempStoreDir::new("runtime-only");
+        let tmp = TempDir::new("runtime-only");
         let store = tmp.store();
         let mut p = make_input("TestApp");
         p.command = "/Applications/TestApp.app/Contents/MacOS/TestApp".to_string();
@@ -2406,7 +2676,7 @@ mod tests {
     #[test]
     #[cfg(target_os = "macos")]
     fn test_gui_app_data_grants_darwin_temp_dir() {
-        let tmp = TempStoreDir::new("temp-dir-grant");
+        let tmp = TempDir::new("temp-dir-grant");
         let store = tmp.store();
         let mut input = make_input("Chrome");
         input.command = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome".to_string();

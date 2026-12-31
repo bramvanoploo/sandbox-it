@@ -71,6 +71,16 @@ Sandbox-It gives each app a minimal, explicit policy — the files it may write,
 
 No Windows support.
 
+### macOS install note
+
+Release `.dmg` builds are not notarized (no Apple Developer ID). After moving the app to `/Applications`, clear the quarantine bit once:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Sandbox-It.app
+```
+
+Templates for a [Homebrew cask](packaging/homebrew/sandbox-it.rb) and a [MacPorts Portfile](packaging/macports/Portfile) live in `packaging/` — they are not submitted to a tap or ports tree yet, so they are not installable as-is. The MacPorts Portfile clears the quarantine bit on install; Homebrew installs do not set it, so the cask needs no extra step. Per-release checksum updates are described in the comments of those files.
+
 ## Quick Start
 
 ### Prerequisites

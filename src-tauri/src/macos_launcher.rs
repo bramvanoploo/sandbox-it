@@ -169,6 +169,22 @@ pub fn install_macos_launcher_in_dir(
         .to_file_xml(&plist_path)
         .map_err(|err| format!("Failed to write {}: {err}", plist_path.display()))?;
 
+    #[cfg(target_os = "macos")]
+    {
+        // Ad-hoc sign so Gatekeeper accepts the bundle on first double-click.
+        let sign = std::process::Command::new("codesign")
+            .args(["--force", "--sign", "-", "-vv"])
+            .arg(&bundle_dir)
+            .output()
+            .map_err(|err| format!("Failed to codesign wrapper bundle: {err}"))?;
+        if !sign.status.success() {
+            return Err(format!(
+                "Failed to codesign wrapper bundle: {}",
+                String::from_utf8_lossy(&sign.stderr)
+            ));
+        }
+    }
+
     profile.launcher = LauncherState {
         installed: true,
         path: Some(bundle_dir.to_string_lossy().into_owned()),
@@ -183,10 +199,28 @@ pub fn remove_macos_launcher_in_dir(
     apps_dir: &Path,
     seccomp: Option<&Path>,
 ) -> Result<AppProfile, String> {
+    let mut profile = remove_macos_launcher_files(store, id, apps_dir)?;
+    store.save(&mut profile, seccomp)
+}
+
+/// Remove the wrapper bundle without persisting state — for the
+/// profile-delete path, where the profile is removed right after. The expected
+/// bundle is only removed when this profile actually installed it: display
+/// names are not unique, so an uninstalled profile must not delete a
+/// same-named other profile's wrapper. A stored launcher path is still cleaned
+/// when present (stale `installed` flag), under the same safety checks.
+pub(crate) fn remove_macos_launcher_files(
+    store: &ProfileStore,
+    id: &str,
+    apps_dir: &Path,
+) -> Result<AppProfile, String> {
     let mut profile = store.get(id)?;
     let expected_bundle = bundle_dir_path(apps_dir, &profile)?;
 
-    let mut targets = vec![expected_bundle];
+    let mut targets = vec![];
+    if profile.launcher.installed {
+        targets.push(expected_bundle);
+    }
     if let Some(stored) = profile.launcher.path.as_deref() {
         let stored_path = PathBuf::from(stored);
         let safe_name = stored_path
@@ -220,7 +254,7 @@ pub fn remove_macos_launcher_in_dir(
         path: None,
     };
 
-    store.save(&mut profile, seccomp)
+    Ok(profile)
 }
 
 #[cfg(test)]
@@ -228,41 +262,9 @@ mod tests {
     use super::*;
     use crate::macos_discovery::parse_macos_app_bundle;
     use crate::profiles::schema::{AppCategory, AppType};
-    use crate::profiles::store::CreateProfileInput;
+    use crate::test_support::{profile_input, TempDir};
     use std::fs;
     use std::os::unix::fs::PermissionsExt;
-    use std::path::PathBuf;
-    use std::time::{SystemTime, UNIX_EPOCH};
-
-    struct TempMacLauncherEnv {
-        root: PathBuf,
-    }
-
-    impl TempMacLauncherEnv {
-        fn new(tag: &str) -> Self {
-            let unique = SystemTime::now()
-                .duration_since(UNIX_EPOCH)
-                .unwrap()
-                .as_nanos();
-            let root = std::env::temp_dir().join(format!("sandbox-it-maclaunch-{tag}-{unique}"));
-            fs::create_dir_all(&root).unwrap();
-            Self { root }
-        }
-
-        fn store(&self) -> ProfileStore {
-            ProfileStore::new(self.root.join("profiles"), self.root.join("runtime"))
-        }
-
-        fn apps_dir(&self) -> PathBuf {
-            self.root.join("Applications")
-        }
-    }
-
-    impl Drop for TempMacLauncherEnv {
-        fn drop(&mut self) {
-            let _ = fs::remove_dir_all(&self.root);
-        }
-    }
 
     fn mk_profile(
         store: &ProfileStore,
@@ -270,42 +272,24 @@ mod tests {
         app_type: AppType,
         icon: Option<String>,
     ) -> AppProfile {
-        store
-            .create_from_preset(
-                CreateProfileInput {
-                    id: None,
-                    name: name.to_string(),
-                    app_type,
-                    category: match app_type {
-                        AppType::Gui => AppCategory::AudioProduction,
-                        AppType::Tui | AppType::Cli => AppCategory::AiAgent,
-                    },
-                    preset_id: match app_type {
-                        AppType::Gui => "offline-studio".to_string(),
-                        AppType::Tui | AppType::Cli => "project-only".to_string(),
-                    },
-                    icon,
-                    app_id: None,
-                    command: format!("/Applications/{}.app/Contents/MacOS/{}", name, name),
-                    parameters: vec![],
-                    working_dir: None,
-                    chromium_proxy_hint: false,
-                    extra_allow_write: vec![],
-                    extra_allowed_domains: vec![],
-                    extra_capabilities: None,
-                    own_data_dirs: vec![],
-                    use_host_app_data: false,
-                    inference_servers: None,
-                    custom_preset_id: None,
-                },
-                None,
-            )
-            .unwrap()
+        let mut input = profile_input(name);
+        input.app_type = app_type;
+        input.category = match app_type {
+            AppType::Gui => AppCategory::AudioProduction,
+            AppType::Tui | AppType::Cli => AppCategory::AiAgent,
+        };
+        input.preset_id = match app_type {
+            AppType::Gui => "offline-studio".to_string(),
+            AppType::Tui | AppType::Cli => "project-only".to_string(),
+        };
+        input.icon = icon;
+        input.command = format!("/Applications/{}.app/Contents/MacOS/{}", name, name);
+        store.create_from_preset(input, None).unwrap()
     }
 
     #[test]
     fn test_render_macos_launcher_script_gui_and_tui() {
-        let env = TempMacLauncherEnv::new("script");
+        let env = TempDir::new("script");
         let store = env.store();
 
         let gui = mk_profile(&store, "Audacity", AppType::Gui, None);
@@ -328,7 +312,7 @@ mod tests {
 
     #[test]
     fn test_install_and_remove_macos_wrapper_app_bundle_and_icns_copy() {
-        let env = TempMacLauncherEnv::new("bundle");
+        let env = TempDir::new("bundle");
         let store = env.store();
         let apps_dir = env.apps_dir();
         let fake_icns = env.root.join("Original.icns");
@@ -360,6 +344,30 @@ mod tests {
         assert_ne!(fs::metadata(&launcher_bin).unwrap().permissions().mode() & 0o111, 0);
         assert_eq!(fs::read(&copied_icns).unwrap(), b"icns-bytes");
         assert!(info_plist.is_file());
+        #[cfg(target_os = "macos")]
+        {
+            let verify = std::process::Command::new("codesign")
+                .args(["--verify", "--deep", "-vv"])
+                .arg(&bundle_dir)
+                .output()
+                .unwrap();
+            assert!(
+                verify.status.success(),
+                "wrapper bundle must be signed: {}",
+                String::from_utf8_lossy(&verify.stderr)
+            );
+            // Launch sanity: the signed launcher script must still parse as sh.
+            let syntax = std::process::Command::new("sh")
+                .arg("-n")
+                .arg(&launcher_bin)
+                .output()
+                .unwrap();
+            assert!(
+                syntax.status.success(),
+                "launcher script must parse after signing: {}",
+                String::from_utf8_lossy(&syntax.stderr)
+            );
+        }
         assert!(installed.launcher.installed);
         assert_eq!(
             installed.launcher.path.as_deref(),
@@ -375,7 +383,7 @@ mod tests {
 
     #[test]
     fn test_remove_macos_launcher_ignores_stored_path_outside_apps_dir() {
-        let env = TempMacLauncherEnv::new("outside-path");
+        let env = TempDir::new("outside-path");
         let store = env.store();
         let apps_dir = env.apps_dir();
         fs::create_dir_all(&apps_dir).unwrap();
@@ -397,7 +405,7 @@ mod tests {
 
     #[test]
     fn test_macos_wrapper_info_plist_parses_and_is_skipped_by_discovery() {
-        let env = TempMacLauncherEnv::new("plist");
+        let env = TempDir::new("plist");
         let store = env.store();
         let apps_dir = env.apps_dir();
         mk_profile(&store, "Audacity", AppType::Gui, None);

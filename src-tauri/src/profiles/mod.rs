@@ -118,12 +118,26 @@ pub async fn delete_profile(app: tauri::AppHandle, id: String) -> Result<(), Str
     tauri::async_runtime::spawn_blocking(move || {
         app.state::<crate::sessions::SessionManager>()
             .stop_session(&app, &id)?;
-        ProfileStore::from_default_paths()?.delete(&id)?;
+        let store = ProfileStore::from_default_paths()?;
+        delete_profile_files(&store, &id, || {
+            crate::launcher::remove_profile_launcher(&store, &id, None)
+        })?;
         crate::tray::sync_app_trays(&app);
         Ok(())
     })
     .await
     .map_err(|err| format!("delete_profile worker panicked: {err}"))?
+}
+
+/// Remove the launcher first, then the profile: a failed launcher removal must
+/// abort the delete, never orphan a launcher pointing at a missing profile.
+fn delete_profile_files(
+    store: &ProfileStore,
+    id: &str,
+    remove_launcher: impl FnOnce() -> Result<(), String>,
+) -> Result<(), String> {
+    remove_launcher()?;
+    store.delete(id)
 }
 
 #[tauri::command]
@@ -172,4 +186,83 @@ pub fn get_preset_baseline(
     working_dir: Option<String>,
 ) -> Result<SandboxRuntimeConfig, String> {
     preset_baseline(category, &preset_id, app_type, working_dir)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::test_support::{profile_input, TempDir};
+    use std::path::Path;
+
+    #[test]
+    fn test_delete_profile_files_aborts_on_launcher_removal_failure() {
+        let tmp = TempDir::new("abort");
+        let store = tmp.store();
+        let profile = mk_profile(&store, "Keep");
+
+        let err = delete_profile_files(&store, &profile.id, || Err("launcher stuck".to_string()))
+            .unwrap_err();
+        assert!(err.contains("launcher stuck"), "got: {err}");
+        assert!(
+            store.get(&profile.id).is_ok(),
+            "profile must survive a failed launcher removal"
+        );
+
+        delete_profile_files(&store, &profile.id, || Ok(())).unwrap();
+        assert!(store.get(&profile.id).is_err(), "profile must be gone after success");
+    }
+
+    fn mk_profile(store: &ProfileStore, name: &str) -> crate::profiles::schema::AppProfile {
+        store.create_from_preset(profile_input(name), None).unwrap()
+    }
+
+    #[test]
+    fn test_delete_profile_removes_installed_launcher_files() {
+        let tmp = TempDir::new("delete-launcher");
+        let store = tmp.store();
+        let profile = mk_profile(&store, "SandboxedApp");
+        let apps_dir = tmp.apps_dir();
+        std::fs::create_dir_all(&apps_dir).unwrap();
+
+        #[cfg(target_os = "macos")]
+        crate::macos_launcher::install_macos_launcher_in_dir(
+            &store,
+            &profile.id,
+            &apps_dir,
+            Path::new("/usr/bin/true"),
+            None,
+        )
+        .unwrap();
+        #[cfg(not(target_os = "macos"))]
+        crate::launcher::install_launcher_in_dir(
+            &store,
+            &profile.id,
+            &apps_dir,
+            Path::new("/usr/bin/true"),
+            None,
+        )
+        .unwrap();
+
+        let launcher_path = store
+            .get(&profile.id)
+            .unwrap()
+            .launcher
+            .path
+            .clone()
+            .unwrap();
+        assert!(Path::new(&launcher_path).exists(), "launcher must be installed");
+
+        // delete_profile equivalent: the same dispatch production uses
+        // (files-only removal), with the temp apps dir injected.
+        delete_profile_files(&store, &profile.id, || {
+            crate::launcher::remove_profile_launcher(&store, &profile.id, Some(&apps_dir))
+        })
+        .unwrap();
+
+        assert!(
+            !Path::new(&launcher_path).exists(),
+            "launcher must be gone after delete"
+        );
+        assert!(store.get(&profile.id).is_err(), "profile must be gone");
+    }
 }

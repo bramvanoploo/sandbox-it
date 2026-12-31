@@ -437,7 +437,7 @@ pub fn theme_logo_accent(theme_mode: &str) -> Option<[u8; 3]> {
     }
 }
 
-fn hex_radius(dx: f32, dy: f32) -> f32 {
+pub(crate) fn hex_radius(dx: f32, dy: f32) -> f32 {
     (dx.abs() * 1.1547005).max(dx.abs() * 0.57735027 + dy.abs())
 }
 

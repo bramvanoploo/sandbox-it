@@ -606,9 +606,8 @@ fn run_with_tray_bridge(
                         }
                     }
                     BridgeServerMsg::Stop => {
-                        if !exited_flag.load(Ordering::SeqCst) {
-                            crate::conflicts::signal_session_tree(pid, libc::SIGTERM);
-                        }
+                        // The requester (stop_session) already signalled the
+                        // session tree; this relay only tears its own pipe down.
                         break;
                     }
                     BridgeServerMsg::Restart => {

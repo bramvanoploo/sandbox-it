@@ -21,7 +21,7 @@
 | `pnpm test:e2e:gui` | Tauri-mode GUI e2e: real webview via socket bridge (needs a display; local only) |
 | `pnpm website:dev` / `website:build` / `website:check` | Promotional website dev server / production build (`website/dist/`) / type-check |
 | `pnpm website:screenshots` / `website:og` | Refresh all 22 Dark & Light app screenshots / regenerate the `1200×630` Open Graph card |
-| `cd src-tauri && cargo test` | Rust unit tests + headless sandbox e2e harness (real sidecar + Seatbelt/bwrap; skips when the sidecar is not built) |
+| `cd src-tauri && cargo test` | Rust unit tests + headless sandbox e2e harness (real sidecar + Seatbelt/bwrap; skips when the sidecar is not built; needs `src-tauri/resources/catalog.db` — run `pnpm catalog:build` on a fresh clone) |
 
 `pnpm tauri build` runs `catalog:build && build` first (configured as `beforeBuildCommand`).
 
@@ -29,7 +29,7 @@
 
 ```bash
 pnpm catalog:validate && pnpm check && pnpm test && pnpm test:catalog \
-  && pnpm build && (cd src-tauri && cargo test && cargo check)
+  && pnpm build && pnpm catalog:build && (cd src-tauri && cargo test && cargo check)
 ```
 
 ## Notes

@@ -118,19 +118,31 @@ pub fn installed(server_id: &str) -> bool {
     }
     #[cfg(target_os = "macos")]
     {
-        const APPS: &[(&str, &str)] = &[
-            ("lmstudio", "LM Studio.app"),
-            ("jan", "Jan.app"),
-            ("gpt4all", "GPT4All.app"),
-            ("splash", "Splash.app"),
-        ];
-        if APPS.iter().any(|(id, app)| {
-            *id == server_id && std::path::Path::new("/Applications").join(app).exists()
-        }) {
-            return true;
+        let mut dirs = vec![std::path::PathBuf::from("/Applications")];
+        if let Some(home) = dirs::home_dir() {
+            dirs.push(home.join("Applications"));
         }
+        return installed_in_app_dirs(server_id, &dirs);
     }
-    false
+    #[cfg(not(target_os = "macos"))]
+    {
+        false
+    }
+}
+
+/// App bundles that mark a server as installed, checked in the given directories
+/// (macOS: /Applications and ~/Applications).
+#[cfg(any(target_os = "macos", test))]
+fn installed_in_app_dirs(server_id: &str, app_dirs: &[std::path::PathBuf]) -> bool {
+    const APPS: &[(&str, &str)] = &[
+        ("lmstudio", "LM Studio.app"),
+        ("jan", "Jan.app"),
+        ("gpt4all", "GPT4All.app"),
+        ("splash", "Splash.app"),
+    ];
+    APPS.iter().any(|(id, app)| {
+        *id == server_id && app_dirs.iter().any(|dir| dir.join(app).exists())
+    })
 }
 
 #[tauri::command]
@@ -163,7 +175,8 @@ pub async fn inference_is_server_installed(server_id: String) -> Result<bool, St
 
 #[cfg(test)]
 mod tests {
-    use super::{installed, probe};
+    use super::{installed, installed_in_app_dirs, probe};
+    use crate::test_support::TempDir;
     use std::io::{Read, Write};
     use std::net::TcpListener;
     use std::thread;
@@ -226,5 +239,16 @@ mod tests {
     #[test]
     fn installed_unknown_server_is_false() {
         assert!(!installed("nope"));
+    }
+
+    #[test]
+    fn installed_app_bundles_checked_in_given_dirs() {
+        let root = TempDir::new("infer");
+        let empty = TempDir::new("infer-empty");
+        std::fs::create_dir_all(root.root.join("LM Studio.app")).unwrap();
+
+        assert!(installed_in_app_dirs("lmstudio", &[root.root.clone()]));
+        assert!(!installed_in_app_dirs("lmstudio", &[empty.root.clone()]));
+        assert!(!installed_in_app_dirs("ollama", &[root.root.clone()]));
     }
 }
