@@ -1,5 +1,7 @@
 //! Tray icon rasterizer: draws the 32x32 shield and status dot into RGBA.
 
+use crate::theme::hex_radius;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TrayState {
     Idle,
@@ -15,12 +17,6 @@ fn blend_pixel(buf: &mut [u8], x: i32, y: i32, rgba: [u8; 4]) {
     }
     let idx = ((y as usize) * 32 + (x as usize)) * 4;
     buf[idx..idx + 4].copy_from_slice(&rgba);
-}
-
-/// Pointy-top regular hexagon distance metric (circumradius = 1 at edges along Y,
-/// scaled by 2/sqrt(3) along X so all 6 sides are equidistant from the origin).
-fn hex_radius(dx: f32, dy: f32) -> f32 {
-    (dx.abs() * 1.1547005).max(dx.abs() * 0.57735027 + dy.abs())
 }
 
 pub(crate) const VAULT_FG: [u8; 4] = [235, 238, 245, 255];

@@ -771,12 +771,25 @@ impl ProfileStore {
         app_id: Option<&str>,
         command: &str,
     ) -> Result<Option<AppProfile>, String> {
-        let identity = command_identity(command);
+        let trimmed = command.trim();
+        let identity = command_identity(trimmed);
+        let new_is_path = trimmed.starts_with('/') || trimmed.starts_with('~');
         for profile in self.list()? {
             if app_id.is_some() && app_id == profile.app_id.as_deref() {
                 return Ok(Some(profile));
             }
-            if !identity.is_empty() && command_identity(&profile.target.command) == identity {
+            let existing = profile.target.command.trim();
+            // When both commands are plain paths, only full-path equality is a
+            // duplicate — two different binaries sharing a basename are distinct
+            // apps. The basename identity stays the fallback for wrapper and
+            // flag-bearing commands (e.g. `flatpak run …`, `code --foo`).
+            if new_is_path && (existing.starts_with('/') || existing.starts_with('~')) {
+                if !trimmed.is_empty() && trimmed == existing {
+                    return Ok(Some(profile));
+                }
+                continue;
+            }
+            if !identity.is_empty() && command_identity(existing) == identity {
                 return Ok(Some(profile));
             }
         }
@@ -1793,6 +1806,36 @@ mod tests {
         );
         assert_eq!(identity_names("", "/usr/bin/foo"), vec!["foo".to_string()]);
         assert_eq!(identity_names("Foo", ""), vec!["Foo".to_string()]);
+    }
+
+    #[test]
+    fn test_duplicate_guard_distinguishes_same_basename_paths() {
+        let tmp = TempStoreDir::new("dup-basename");
+        let store = tmp.store();
+        let bin1 = tmp.root.join("bin1");
+        let bin2 = tmp.root.join("bin2");
+        fs::create_dir_all(&bin1).unwrap();
+        fs::create_dir_all(&bin2).unwrap();
+        fs::write(bin1.join("foo"), b"#!/bin/sh\n").unwrap();
+        fs::write(bin2.join("foo"), b"#!/bin/sh\n").unwrap();
+
+        let mut a = make_input("FooA");
+        a.command = bin1.join("foo").to_string_lossy().into_owned();
+        store.create_from_preset(a, None).expect("first foo");
+
+        let mut b = make_input("FooB");
+        b.command = bin2.join("foo").to_string_lossy().into_owned();
+        assert!(
+            store.create_from_preset(b, None).is_ok(),
+            "different binaries named foo must not collide"
+        );
+
+        let mut c = make_input("FooC");
+        c.command = bin1.join("foo").to_string_lossy().into_owned();
+        assert!(
+            store.create_from_preset(c, None).is_err(),
+            "the same binary must collide"
+        );
     }
 
     #[test]
