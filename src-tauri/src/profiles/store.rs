@@ -203,6 +203,35 @@ pub(crate) fn command_identity(cmd: &str) -> String {
     exe.rsplit('/').next().unwrap_or(exe).to_lowercase()
 }
 
+/// The command as a single plain executable path, or None when it is a bare
+/// name (PATH-resolved) or carries wrapper/flag arguments (whitespace) and
+/// cannot be compared as a path.
+fn plain_path_command(cmd: &str) -> Option<&str> {
+    if cmd.is_empty() || cmd.contains(char::is_whitespace) {
+        return None;
+    }
+    if cmd.starts_with('/') || cmd.starts_with("./") || cmd.starts_with("~/") {
+        Some(cmd)
+    } else {
+        None
+    }
+}
+
+/// Expand `~` and canonicalize a command path for duplicate comparison;
+/// falls back to the raw string when the path does not exist yet.
+fn canonical_command_path(cmd: &str) -> String {
+    let expanded = match cmd.strip_prefix("~/") {
+        Some(rest) => match dirs::home_dir() {
+            Some(home) => home.join(rest).to_string_lossy().into_owned(),
+            None => cmd.to_string(),
+        },
+        None => cmd.to_string(),
+    };
+    fs::canonicalize(&expanded)
+        .map(|p| p.to_string_lossy().into_owned())
+        .unwrap_or(expanded)
+}
+
 /// The name tokens that identify an app: its trimmed profile name and the
 /// lowercased binary identity, empties dropped. Shared by own-dir derivation and
 /// denial-driven auto-allow so the two never disagree on what the app is called.
@@ -773,18 +802,21 @@ impl ProfileStore {
     ) -> Result<Option<AppProfile>, String> {
         let trimmed = command.trim();
         let identity = command_identity(trimmed);
-        let new_is_path = trimmed.starts_with('/') || trimmed.starts_with('~');
+        let new_path = plain_path_command(trimmed).map(canonical_command_path);
         for profile in self.list()? {
             if app_id.is_some() && app_id == profile.app_id.as_deref() {
                 return Ok(Some(profile));
             }
             let existing = profile.target.command.trim();
-            // When both commands are plain paths, only full-path equality is a
-            // duplicate — two different binaries sharing a basename are distinct
-            // apps. The basename identity stays the fallback for wrapper and
-            // flag-bearing commands (e.g. `flatpak run …`, `code --foo`).
-            if new_is_path && (existing.starts_with('/') || existing.starts_with('~')) {
-                if !trimmed.is_empty() && trimmed == existing {
+            // When both commands are single plain paths, only canonicalized
+            // path equality is a duplicate — two different binaries sharing a
+            // basename are distinct apps, and symlink/`~` aliases of the same
+            // binary still collide. Wrapper and flag-bearing commands
+            // (`flatpak run …`, `code --foo`) parse ambiguously and fall
+            // through to the basename identity.
+            let existing_path = plain_path_command(existing).map(canonical_command_path);
+            if let (Some(a), Some(b)) = (&new_path, &existing_path) {
+                if a == b {
                     return Ok(Some(profile));
                 }
                 continue;
@@ -1839,6 +1871,41 @@ mod tests {
     }
 
     #[test]
+    fn test_duplicate_guard_catches_wrappers_and_symlink_aliases() {
+        let tmp = TempStoreDir::new("dup-wrapper-symlink");
+        let store = tmp.store();
+
+        // Path-prefixed flatpak wrapper: flag variants must not evade the guard.
+        let mut fp = make_input("FlatpakFoo");
+        fp.command = "/usr/bin/flatpak run --user org.example.foo".to_string();
+        store.create_from_preset(fp, None).expect("flatpak foo");
+        let mut fp2 = make_input("FlatpakFoo2");
+        fp2.command = "/usr/bin/flatpak run org.example.foo".to_string();
+        assert!(
+            store.create_from_preset(fp2, None).is_err(),
+            "flag variants of the same flatpak app must collide"
+        );
+
+        // A symlink to an existing binary is the same app after canonicalization.
+        #[cfg(unix)]
+        {
+            let bin = tmp.root.join("bin");
+            fs::create_dir_all(&bin).unwrap();
+            fs::write(bin.join("bar"), b"#!/bin/sh\n").unwrap();
+            std::os::unix::fs::symlink(bin.join("bar"), tmp.root.join("bar-link")).unwrap();
+            let mut real = make_input("BarReal");
+            real.command = bin.join("bar").to_string_lossy().into_owned();
+            store.create_from_preset(real, None).expect("bar");
+            let mut link = make_input("BarLink");
+            link.command = tmp.root.join("bar-link").to_string_lossy().into_owned();
+            assert!(
+                store.create_from_preset(link, None).is_err(),
+                "symlink to an existing binary must collide"
+            );
+        }
+    }
+
+    #[test]
     fn test_find_duplicate_app_distinguishes_macos_apps_with_spaces() {
         let tmp = TempStoreDir::new("macos-spaces-dup");
         let store = tmp.store();
@@ -2168,9 +2235,34 @@ mod tests {
         );
     }
 
+    #[derive(serde::Deserialize)]
+    struct ParityFixture {
+        category: AppCategory,
+        preset: String,
+        #[serde(rename = "appType")]
+        app_type: AppType,
+        defaults: ParityDefaults,
+        expected: ParityExpected,
+    }
+
+    #[derive(serde::Deserialize)]
+    struct ParityDefaults {
+        extra_allow_write: Vec<String>,
+        extra_allowed_domains: Vec<String>,
+        own_data_dirs: Vec<String>,
+        extra_capabilities: serde_json::Value,
+    }
+
+    #[derive(serde::Deserialize)]
+    struct ParityExpected {
+        allow_write_contains: Vec<String>,
+        allowed_domains_contains: Vec<String>,
+        capabilities_true: Vec<String>,
+    }
+
     #[test]
     fn test_delta_merge_matches_shared_parity_fixture() {
-        let fixture: serde_json::Value = serde_json::from_str(include_str!(
+        let fixture: ParityFixture = serde_json::from_str(include_str!(
             "../../../scripts/fixtures/delta-merge.json"
         ))
         .unwrap();
@@ -2179,50 +2271,38 @@ mod tests {
 
         let name = format!("SbxParity{}", std::process::id());
         let mut input = make_input(&name);
-        input.category = AppCategory::AiAgent;
-        input.preset_id = fixture["preset"].as_str().unwrap().to_string();
-        input.app_type = AppType::Tui;
-        input.extra_allow_write = vec![
-            fixture["defaults"]["extra_allow_write"][0]
-                .as_str()
-                .unwrap()
-                .to_string(),
-        ];
-        input.extra_allowed_domains = vec![
-            fixture["defaults"]["extra_allowed_domains"][0]
-                .as_str()
-                .unwrap()
-                .to_string(),
-        ];
-        input.own_data_dirs = vec![
-            fixture["defaults"]["own_data_dirs"][0]
-                .as_str()
-                .unwrap()
-                .to_string(),
-        ];
-        input.extra_capabilities =
-            Some(crate::profiles::schema::CapabilitiesConfig {
-                audio_capture: true,
-                ..Default::default()
-            });
+        input.category = fixture.category;
+        input.preset_id = fixture.preset;
+        input.app_type = fixture.app_type;
+        input.extra_allow_write = fixture.defaults.extra_allow_write;
+        input.extra_allowed_domains = fixture.defaults.extra_allowed_domains;
+        input.own_data_dirs = fixture.defaults.own_data_dirs;
+        // CapabilitiesConfig serde is camelCase, so the fixture's keys
+        // deserialize directly. Unknown keys must fail: both sides have to
+        // agree on the capability set, not silently drop new keys.
+        let caps: crate::profiles::schema::CapabilitiesConfig =
+            serde_json::from_value(fixture.defaults.extra_capabilities.clone()).unwrap();
+        let round_tripped = serde_json::to_value(&caps).unwrap();
+        for key in fixture.defaults.extra_capabilities.as_object().unwrap().keys() {
+            assert!(
+                round_tripped.get(key).is_some(),
+                "unknown capability key in fixture: {key}"
+            );
+        }
+        input.extra_capabilities = Some(caps);
 
         let profile = store.create_from_preset(input, None).unwrap();
-        for path in fixture["expected"]["allow_write_contains"].as_array().unwrap() {
-            let path = path.as_str().unwrap();
+        for path in &fixture.expected.allow_write_contains {
             let matches: Vec<_> = profile
                 .sandbox
                 .filesystem
                 .allow_write
                 .iter()
-                .filter(|e| entry_path(e) == path)
+                .filter(|e| entry_path(e) == path.as_str())
                 .collect();
             assert_eq!(matches.len(), 1, "allow_write must contain {path} exactly once");
         }
-        for domain in fixture["expected"]["allowed_domains_contains"]
-            .as_array()
-            .unwrap()
-        {
-            let domain = domain.as_str().unwrap();
+        for domain in &fixture.expected.allowed_domains_contains {
             assert_eq!(
                 profile
                     .sandbox
@@ -2235,7 +2315,15 @@ mod tests {
                 "allowed_domains must contain {domain} exactly once"
             );
         }
-        assert!(profile.sandbox.capabilities.as_ref().unwrap().audio_capture);
+        let caps_value =
+            serde_json::to_value(profile.sandbox.capabilities.as_ref().unwrap()).unwrap();
+        for key in &fixture.expected.capabilities_true {
+            assert_eq!(
+                caps_value.get(key),
+                Some(&serde_json::Value::Bool(true)),
+                "capability {key} must be true"
+            );
+        }
     }
 
     fn inference_entry(server_id: &str, host: &str, port: u16) -> InferenceServerEntry {

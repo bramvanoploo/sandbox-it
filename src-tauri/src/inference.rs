@@ -133,6 +133,7 @@ pub fn installed(server_id: &str) -> bool {
 
 /// App bundles that mark a server as installed, checked in the given directories
 /// (macOS: /Applications and ~/Applications).
+#[cfg(any(target_os = "macos", test))]
 fn installed_in_app_dirs(server_id: &str, app_dirs: &[std::path::PathBuf]) -> bool {
     const APPS: &[(&str, &str)] = &[
         ("lmstudio", "LM Studio.app"),
