@@ -169,6 +169,22 @@ pub fn install_macos_launcher_in_dir(
         .to_file_xml(&plist_path)
         .map_err(|err| format!("Failed to write {}: {err}", plist_path.display()))?;
 
+    #[cfg(target_os = "macos")]
+    {
+        // Ad-hoc sign so Gatekeeper accepts the bundle on first double-click.
+        let sign = std::process::Command::new("codesign")
+            .args(["--force", "--sign", "-", "-vv"])
+            .arg(&bundle_dir)
+            .output()
+            .map_err(|err| format!("Failed to codesign wrapper bundle: {err}"))?;
+        if !sign.status.success() {
+            return Err(format!(
+                "Failed to codesign wrapper bundle: {}",
+                String::from_utf8_lossy(&sign.stderr)
+            ));
+        }
+    }
+
     profile.launcher = LauncherState {
         installed: true,
         path: Some(bundle_dir.to_string_lossy().into_owned()),
@@ -360,6 +376,19 @@ mod tests {
         assert_ne!(fs::metadata(&launcher_bin).unwrap().permissions().mode() & 0o111, 0);
         assert_eq!(fs::read(&copied_icns).unwrap(), b"icns-bytes");
         assert!(info_plist.is_file());
+        #[cfg(target_os = "macos")]
+        {
+            let verify = std::process::Command::new("codesign")
+                .args(["--verify", "--deep", "-vv"])
+                .arg(&bundle_dir)
+                .output()
+                .unwrap();
+            assert!(
+                verify.status.success(),
+                "wrapper bundle must be signed: {}",
+                String::from_utf8_lossy(&verify.stderr)
+            );
+        }
         assert!(installed.launcher.installed);
         assert_eq!(
             installed.launcher.path.as_deref(),
