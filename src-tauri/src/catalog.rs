@@ -1,4 +1,4 @@
-use rusqlite::{params, Connection, OptionalExtension};
+use rusqlite::{params, Connection};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
@@ -104,28 +104,38 @@ fn find_by_matcher(conn: &Connection, kind: &str, value: &str) -> Option<Resolve
     if normalized.is_empty() {
         return None;
     }
-    let raw = conn
-        .query_row(
-            "SELECT a.id, a.name, a.category, a.app_type, a.tier, a.payload_json \
-             FROM matchers m JOIN apps a ON a.id = m.app_id \
-             WHERE m.kind = ?1 AND m.value = ?2",
-            params![kind, normalized],
-            |row| {
-                Ok(RawAppRow {
-                    id: row.get(0)?,
-                    name: row.get(1)?,
-                    category: row.get(2)?,
-                    app_type: row.get(3)?,
-                    tier: row.get(4)?,
-                    payload_json: row.get(5)?,
-                })
-            },
-        )
-        .optional()
-        .ok()
-        .flatten()?;
+    let raw = match conn.query_row(
+        "SELECT a.id, a.name, a.category, a.app_type, a.tier, a.payload_json \
+         FROM matchers m JOIN apps a ON a.id = m.app_id \
+         WHERE m.kind = ?1 AND m.value = ?2",
+        params![kind, normalized],
+        |row| {
+            Ok(RawAppRow {
+                id: row.get(0)?,
+                name: row.get(1)?,
+                category: row.get(2)?,
+                app_type: row.get(3)?,
+                tier: row.get(4)?,
+                payload_json: row.get(5)?,
+            })
+        },
+    ) {
+        Ok(row) => row,
+        // A broken database must not look like "no match" in silence.
+        Err(rusqlite::Error::QueryReturnedNoRows) => return None,
+        Err(err) => {
+            eprintln!("catalog query failed ({kind}={normalized}): {err}");
+            return None;
+        }
+    };
 
-    let payload: CatalogPayload = serde_json::from_str(&raw.payload_json).ok()?;
+    let payload: CatalogPayload = match serde_json::from_str(&raw.payload_json) {
+        Ok(payload) => payload,
+        Err(err) => {
+            eprintln!("catalog payload invalid for app {}: {err}", raw.id);
+            return None;
+        }
+    };
     Some(ResolvedCatalogApp {
         id: raw.id,
         name: raw.name,

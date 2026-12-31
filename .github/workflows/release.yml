@@ -137,6 +137,13 @@ jobs:
           cp -r "$RUNNER_TEMP"/package/vendor/seccomp/. runtime/vendor/seccomp/
       - name: Build sidecar
         run: SANDBOX_RUNTIME_DIR="$GITHUB_WORKSPACE/runtime" ./scripts/build-sidecar.sh
+      - name: Verify universal sidecar slices
+        if: matrix.runner == 'macos-latest'
+        run: |
+          info=$(lipo -info src-tauri/binaries/srt-sidecar-universal-apple-darwin)
+          echo "$info"
+          echo "$info" | grep -q x86_64
+          echo "$info" | grep -qi arm64
       - name: Build bundles and upload to release
         uses: tauri-apps/tauri-action@v1
         env:

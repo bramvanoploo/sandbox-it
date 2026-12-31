@@ -127,7 +127,6 @@ pub(crate) fn atomic_write_json<T: Serialize>(path: &Path, value: &T) -> Result<
     {
         // Durability: the bytes must be on disk before the rename makes them
         // the profile, and the directory entry must be durable after it.
-        use std::os::unix::fs::FileExt;
         let file = fs::File::open(&tmp_path).map_err(|err| {
             let _ = fs::remove_file(&tmp_path);
             format!("Failed to open {}: {err}", tmp_path.display())
