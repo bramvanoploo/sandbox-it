@@ -152,3 +152,40 @@ jobs:
         with:
           tagName: ${{ github.ref_name }}
           args: ${{ matrix.tauri_args }}
+
+  tap:
+    # Derive the tap cask from packaging/homebrew/sandbox-it.rb once the DMG
+    # exists, so the tap and this template never drift. Needs the
+    # HOMEBREW_TAP_TOKEN secret (a PAT scoped to bramvanoploo/homebrew-sandbox-it,
+    # contents: read/write); skips cleanly until it is set so releases stay green.
+    needs: [build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update tap cask (version + sha256)
+        env:
+          GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "HOMEBREW_TAP_TOKEN not set; skipping tap update."
+            exit 0
+          fi
+          set -euo pipefail
+          ver="${TAG#v}"
+          repo=bramvanoploo/homebrew-sandbox-it
+          path=Casks/sandbox-it.rb
+          dmg="https://github.com/bramvanoploo/sandbox-it/releases/download/${TAG}/Sandbox-It_${ver}_universal.dmg"
+          sha=$(curl -fsSL "$dmg" | shasum -a 256 | awk '{print $1}')
+          if ! [[ "$sha" =~ ^[0-9a-f]{64}$ ]]; then
+            echo "Failed to compute sha256 for $dmg (got: '$sha')"
+            exit 1
+          fi
+          new=$(sed -e "s/version \"[^\"]*\"/version \"$ver\"/" -e "s/sha256 \"[^\"]*\"/sha256 \"$sha\"/" packaging/homebrew/sandbox-it.rb)
+          blob=$(gh api "repos/$repo/contents/$path" --jq .sha)
+          gh api -X PUT "repos/$repo/contents/$path" \
+            -f message="chore: release $TAG" \
+            -f content="$(printf '%s\n' "$new" | base64)" \
+            -f sha="$blob" \
+            -f branch=main
+          echo "Tap updated to $ver (sha256 $sha)"

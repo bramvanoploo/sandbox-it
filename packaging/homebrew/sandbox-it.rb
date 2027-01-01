@@ -1,6 +1,6 @@
 cask "sandbox-it" do
-  version "0.5.2"
-  sha256 "afc9f0bf72d28a5c7dc836567132856a04255cab657be3b5fcf604e68466c2ad"
+  version "0.5.3"
+  sha256 "54ff7308743a4aedddc3567586b19bc897297229170e7de38ddb0e4a9ab93c7a"
 
   url "https://github.com/bramvanoploo/sandbox-it/releases/download/v#{version}/Sandbox-It_#{version}_universal.dmg",
       verified: "github.com/bramvanoploo/sandbox-it/"
@@ -25,9 +25,7 @@ cask "sandbox-it" do
   ]
 end
 
-# Per-release update: bump `version`, and replace `sha256` with the hash of the
-# new Sandbox-It_<version>_universal.dmg asset:
-#   curl -sL https://github.com/bramvanoploo/sandbox-it/releases/download/v<version>/
-#       Sandbox-It_<version>_universal.dmg | shasum -a 256
-# Releases are not notarized; Homebrew installs do not set com.apple.quarantine,
-# so no extra step is needed here.
+# Updated automatically on each release by .github/workflows/release.yml, which
+# derives this cask for the tap and sets the release version + sha256. Bump
+# `version` here per release to keep this template current. Releases are not
+# notarized; Homebrew installs do not set com.apple.quarantine.

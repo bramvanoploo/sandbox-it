@@ -1,7 +1,7 @@
 PortSystem 1.0
 
 name sandbox-it
-version 0.5.2
+version 0.5.3
 categories aqua
 license GPL-2.0
 maintainers bramvanoploo
@@ -11,8 +11,8 @@ homepage https://github.com/bramvanoploo/sandbox-it
 master_sites https://github.com/bramvanoploo/sandbox-it/releases/download/v${version}
 distname Sandbox-It_${version}_universal
 distfiles Sandbox-It_${version}_universal.dmg
-checksums rmd160 1a800e05d1af275b21c383f4c36aca8ce9397546 \
-    sha256 afc9f0bf72d28a5c7dc836567132856a04255cab657be3b5fcf604e68466c2ad
+checksums rmd160 2f0f820d0df851ae83818c24fa0a3dff12a8a955 \
+    sha256 54ff7308743a4aedddc3567586b19bc897297229170e7de38ddb0e4a9ab93c7a
 
 use_configure no
 
