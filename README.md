@@ -11,6 +11,26 @@ Least-privilege sandboxing for every app you run — GUI, TUI, or CLI — on Lin
 
 Website: [sandbox-it.sudo.systems](https://sandbox-it.sudo.systems)
 
+## Install
+
+**macOS — Homebrew** ([tap](https://github.com/bramvanoploo/homebrew-sandbox-it)):
+
+```bash
+brew tap bramvanoploo/homebrew-sandbox-it
+brew install --cask sandbox-it
+```
+
+Homebrew 6 trusts non-official taps only explicitly; if the short-name install
+above is refused, trust this cask once first:
+
+```bash
+brew trust --cask bramvanoploo/sandbox-it/sandbox-it
+```
+
+Releases are not notarized, but Homebrew does not set the quarantine bit, so no
+extra step is needed. For a manual `.dmg`, see the macOS note under Supported
+Platforms.
+
 ## Why Sandbox-It
 
 Modern tools — especially AI coding agents and harnesses — ask for far more access than they need: your SSH keys, cloud credentials, the entire filesystem, and the open internet. An agent that reads a malicious README, follows a prompt-injected instruction, or pulls a poisoned dependency inherits *all* of that access.
@@ -79,7 +99,7 @@ Release `.dmg` builds are not notarized (no Apple Developer ID). After moving th
 xattr -dr com.apple.quarantine /Applications/Sandbox-It.app
 ```
 
-The Homebrew cask lives in the [`bramvanoploo/homebrew-sandbox-it`](https://github.com/bramvanoploo/homebrew-sandbox-it) tap — `brew tap bramvanoploo/homebrew-sandbox-it && brew install --cask sandbox-it` — and is updated automatically per release; [`packaging/homebrew/sandbox-it.rb`](packaging/homebrew/sandbox-it.rb) is the template it is seeded from. The [MacPorts Portfile](packaging/macports/Portfile) is not submitted to a ports tree yet. MacPorts installs clear the quarantine bit on install; Homebrew installs do not set it, so the cask needs no extra step.
+The Homebrew cask lives in the [`bramvanoploo/homebrew-sandbox-it`](https://github.com/bramvanoploo/homebrew-sandbox-it) tap and is updated automatically per release; [`packaging/homebrew/sandbox-it.rb`](packaging/homebrew/sandbox-it.rb) is the template it is seeded from. The [MacPorts Portfile](packaging/macports/Portfile) is not submitted to a ports tree yet. MacPorts installs clear the quarantine bit on install; Homebrew installs do not set it, so the cask needs no extra step.
 
 ## Quick Start
 
