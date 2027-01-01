@@ -152,3 +152,34 @@ jobs:
         with:
           tagName: ${{ github.ref_name }}
           args: ${{ matrix.tauri_args }}
+
+  tap:
+    # Publish the cask to the Homebrew tap once the DMG exists. Needs the
+    # HOMEBREW_TAP_TOKEN secret (a PAT scoped to bramvanoploo/homebrew-sandbox-it,
+    # contents: read/write); skips cleanly until it is set so releases stay green.
+    needs: [test, release, build]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Update tap cask (version + sha256)
+        env:
+          GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "HOMEBREW_TAP_TOKEN not set; skipping tap update."
+            exit 0
+          fi
+          ver="${TAG#v}"
+          repo=bramvanoploo/homebrew-sandbox-it
+          path=Casks/sandbox-it.rb
+          dmg="https://github.com/bramvanoploo/sandbox-it/releases/download/${TAG}/Sandbox-It_${ver}_universal.dmg"
+          sha=$(curl -sL "$dmg" | shasum -a 256 | awk '{print $1}')
+          cur=$(gh api "repos/$repo/contents/$path" --jq .content | base64 -d)
+          new=$(printf '%s\n' "$cur" | sed -e "s/version \"[^\"]*\"/version \"$ver\"/" -e "s/sha256 \"[^\"]*\"/sha256 \"$sha\"/")
+          blob=$(gh api "repos/$repo/contents/$path" --jq .sha)
+          gh api -X PUT "repos/$repo/contents/$path" \
+            -f message="chore: release $TAG" \
+            -f content="$(printf '%s\n' "$new" | base64)" \
+            -f sha="$blob" \
+            -f branch=main
+          echo "Tap updated to $ver (sha256 $sha)"
