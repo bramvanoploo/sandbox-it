@@ -158,7 +158,7 @@ jobs:
     # exists, so the tap and this template never drift. Needs the
     # HOMEBREW_TAP_TOKEN secret (a PAT scoped to bramvanoploo/homebrew-sandbox-it,
     # contents: read/write); skips cleanly until it is set so releases stay green.
-    needs: [test, release, build]
+    needs: [build]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
